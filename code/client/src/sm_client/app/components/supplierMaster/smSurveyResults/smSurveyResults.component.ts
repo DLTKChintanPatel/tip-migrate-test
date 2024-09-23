@@ -29,6 +29,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -208,10 +209,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             this.emptySiteInfo();
         }
         let vendorSurveyRequestDTO: VendorSurveyRequestDTO = {
-            "businessUnit":             curBU,
-            "siteCode":                 curSite,
-            "supplierNumber":           curSup,
-            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+            "businessUnit":                curBU,
+            "siteCode":                    curSite,
+            "supplierNumber":              curSup,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
         this.smSurveyResultsService.getSurveyRecord(vendorSurveyRequestDTO)
             .subscribe(data => {
@@ -584,6 +586,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             smRecordParams.siteCode = this.domain.getCurrentSiteCode();
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
             smRecordParams.businessUnit = this.domain.getSupplierBusinessUnit();
+            smRecordParams.manageSupplierBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false;
+            smRecordParams.defaultBusinessUnitSiteCode = this.userData.businessUnitObj.defaultSiteCode;
             this.smSurveyResultsService.saveSurveyRecord(smRecordParams)
                 .subscribe(data => {
                     $log.info('survey Received: ', data);
@@ -911,6 +915,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+        this.commentsAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Survey Results Comments", this.domain.currentSupplier.supplier);
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 

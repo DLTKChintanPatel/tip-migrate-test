@@ -117,9 +117,9 @@ export class RiParametersCommonController extends BaseComponentController {
     }
 
     initializeCustomDataFields() : void {
-        this.domain.currentSelectedRevision.custom1Label = this.domain.currentSelectedRevision.custom1Label || 'Custom 1';
-        this.domain.currentSelectedRevision.custom2Label = this.domain.currentSelectedRevision.custom2Label || 'Custom 2';
-        this.domain.currentSelectedRevision.custom3Label = this.domain.currentSelectedRevision.custom3Label || 'Custom 3';
+        this.domain.currentSelectedRevision.custom1Label = this.domain.currentSelectedRevision.custom1Label || this.getVariMessage['CUSTOM1_LABEL'];
+        this.domain.currentSelectedRevision.custom2Label = this.domain.currentSelectedRevision.custom2Label || this.getVariMessage['CUSTOM2_LABEL'];
+        this.domain.currentSelectedRevision.custom3Label = this.domain.currentSelectedRevision.custom3Label || this.getVariMessage['CUSTOM3_LABEL'];
         this.domain.currentSelectedRevision.custom1Lock = this.domain.currentSelectedRevision.custom1Lock || 'T';
         this.domain.currentSelectedRevision.custom2Lock = this.domain.currentSelectedRevision.custom2Lock || 'T';
         this.domain.currentSelectedRevision.custom3Lock = this.domain.currentSelectedRevision.custom3Lock || 'T';

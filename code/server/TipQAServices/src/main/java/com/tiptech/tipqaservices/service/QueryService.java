@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
@@ -36,7 +38,9 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
@@ -46,7 +50,7 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -66,6 +70,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -73,7 +78,12 @@ import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import static java.util.Map.entry;
 import static java.util.Objects.isNull;
+import static java.util.stream.Collectors.groupingBy;
+import static java.util.stream.Collectors.toList;
+import static org.apache.commons.collections4.CollectionUtils.collect;
+import static org.hibernate.internal.util.config.ConfigurationHelper.toMap;
 
 /**
  *
@@ -115,6 +125,16 @@ public class QueryService {
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
+    @Autowired
+    private RiSetupDAO riSetupDAO;
+
+    private final Map<String, Long> RI_CUSTOM_FIELD_IDS = Map.ofEntries(
+            entry("CUSTOM1", 1430L),
+            entry("CUSTOM2", 1431L),
+            entry("CUSTOM3", 1432L)
+    );
+
+
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         if ("RI_M".equals(qType)) {
             qType = "RI";
@@ -123,6 +143,9 @@ public class QueryService {
         Set<String> opNeeded = new HashSet<>();
 
         List<QFieldDTO> temp = queryDAO.getQueryFields(qType, userInfo.getBusinessUnit());
+        temp.stream().forEach(item -> item.setDisplayName(PropertyUtil.getString(item.getDisplayKey())));
+        List<QFieldDTO> sortedQFields = sortQFieldsByDisplayName(temp);
+        temp = sortedQFields;
         if ("SFE_TI".equals(qType) || "SFE_WO".equals(qType)) {
             List<QFieldDTO> temp2 = temp.stream().filter( item -> item.getId() < 100000).collect( Collectors.toList());
             temp = temp2;
@@ -148,6 +171,25 @@ public class QueryService {
                 temp = temp2;
             }
         }
+        if("RI".equalsIgnoreCase(qType)) {
+            RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
+            List<QFieldDTO> updateRIFields = temp.stream().map(item -> {
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM1")) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom1Label()) ? PropertyUtil.getString("CUSTOM1_LABEL") : riSetup.getCustom1Label());
+                }
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM2")) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom2Label()) ? PropertyUtil.getString("CUSTOM2_LABEL") : riSetup.getCustom2Label());
+                }
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM3")) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom3Label()) ? PropertyUtil.getString("CUSTOM3_LABEL") : riSetup.getCustom3Label());
+                }
+
+                return item;
+            }).collect(Collectors.toList());
+
+            temp = updateRIFields;
+        }
+
         response.setFields(temp);
         for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
@@ -250,15 +292,14 @@ public class QueryService {
             List<Long> updatedSecGroups = req.getSecurityGroups();
             if ("T".equals(req.getSavePublic())) {
                 // Deactivate secGroups
-
-                List<QSavedQuerySecGrpRel> needUpdate = existingSecGroups.stream()
+                List<QSavedQuerySecGrpRel> relToSave = new ArrayList<>();
+                List<QSavedQuerySecGrpRel> relToDelete = existingSecGroups.stream()
                         .filter(item -> updatedSecGroups.stream().filter(item2 -> item2 == item.getAcSecurityGroupPk()).collect(Collectors.toList()).size() < 1)
                         .collect(Collectors.toList());
 
                 Date currentDate = dateUtils.getCurrentUTCDate();
 
-                needUpdate.forEach(item -> {
-                    item.setrStatus("I");
+                relToDelete.forEach(item -> {
                     item.setDateModified(currentDate);
                     item.setWhoModified(userInfo.getLoginId());
                 });
@@ -274,16 +315,18 @@ public class QueryService {
                     if (!found) {
                         QSavedQuerySecGrpRel newSecGrpRel = new QSavedQuerySecGrpRel();
                         newSecGrpRel.setqSavedQueryId(sq.getId());
-                        newSecGrpRel.setrStatus("A");
                         newSecGrpRel.setAcSecurityGroupPk(updatedSecGroups.get(i));
                         newSecGrpRel.setWhoModified(userInfo.getLoginId());
                         newSecGrpRel.setDateModified(currentDate);
-                        needUpdate.add(newSecGrpRel);
+                        relToSave.add(newSecGrpRel);
                     }
                 }
 
-                if (needUpdate.size() > 0) {
-                    queryDAO.saveOrUpdateObjects(needUpdate);
+                if (relToDelete.size() > 0) {
+                    queryDAO.deleteObjects(relToDelete);
+                }
+                if (relToSave.size() > 0) {
+                    queryDAO.saveOrUpdateObjects(relToSave);
                 }
 
             } else if (req.getId() != 0) {
@@ -306,8 +349,8 @@ public class QueryService {
         boolean result = false;
         if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
-            queryDAO.deavtivateAllSecGrp(req.getId());
-            queryDAO.deactivateAllAcIdRel(req.getId());
+            queryDAO.deleteAllSecGrp(req.getId());
+            queryDAO.deleteAllAcIdRel(req.getId());
         }
         response.setSuccess(result);
         return response;
@@ -1598,5 +1641,19 @@ public class QueryService {
 
         crit.append(template);
         return varCnt;
+    }
+
+    public   List<QFieldDTO> sortQFieldsByDisplayName(List<QFieldDTO> temp) {
+        List<QFieldDTO> sortedQFieldList = new ArrayList<>();
+        Map<String, List<QFieldDTO>> groupes = temp.stream()
+                .collect(Collectors.groupingBy(QFieldDTO::getGroupingKey, LinkedHashMap::new, Collectors.toList()));
+
+        groupes.forEach((key, qFields) -> {
+            List<QFieldDTO> sortedQfields = qFields.stream()
+                    .sorted(Comparator.comparing(QFieldDTO::getDisplayName, String.CASE_INSENSITIVE_ORDER))
+                    .collect(Collectors.toList());
+            sortedQfields.forEach(qField -> sortedQFieldList.add(qField));
+        });
+        return sortedQFieldList;
     }
 }

@@ -17,6 +17,7 @@ import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
 	selector: 'ip-type-params',
     templateUrl: './ipTypeParams.html'
@@ -467,22 +468,32 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.domain.savedCurrentIpTypeParamsRecordIndex = this.domain.ipTypeParamsGridData.findIndex(ipType => ipType.ipTypePk == this.domain.selectedListRow.ipTypePk);
+                this.domain.savedSelectedListRow = lodash.cloneDeep(this.domain.selectedListRow);
+                this.domain.savedCurrentGridResults = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
+                this.domain.savedIpTypeParamsGridData = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
+                this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
                 this.domain.showIpTypeHistory = true;
                 this.domain.ipTypeParamsGridData = data.types ? data.types : [];
+                this.domain.currentGridResults = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
                 this.domain.selectedListRow = {};
                 this.resetFlags();
                 this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
+                setTimeout(() => {
+                    this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
+                }, 400);
             }
         });
     }
 
     getIpTypeList() {
         this.domain.showIpTypeHistory = false;
-        this.domain.selectedListRow = {};
-        this.domain.originalRecord = null;
-        this.domain.ipTypeParamsGridData = [];
-        this.domain.currentGridResults = [];
-        this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
+        this.domain.currentIpTypeParamsRecordIndex = this.domain.savedCurrentIpTypeParamsRecordIndex;
+        this.domain.selectedListRow = this.domain.savedSelectedListRow;
+        this.domain.currentGridResults = this.domain.savedCurrentGridResults;
+        this.domain.ipTypeParamsGridData = this.domain.savedIpTypeParamsGridData;
+        this.domain.gridSettings = this.domain.savedGridSettings;
+        this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
     }
 
     getOperationStatusList() {
@@ -518,6 +529,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.allAttachmentBars.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.selectedListRow.typeCode, null, null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }

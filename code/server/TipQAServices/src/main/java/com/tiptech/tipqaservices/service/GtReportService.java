@@ -88,7 +88,7 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
-import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
@@ -110,7 +110,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;

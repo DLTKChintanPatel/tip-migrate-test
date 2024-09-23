@@ -15,6 +15,10 @@ import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHi
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+
 
 @Component({
 	selector: 'nc-type-setup',
@@ -47,6 +51,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.domain.allAttachmentBars = [];
         this.domain.accessType = this.userData.menuAccessMap?.NCfrmNcType372?.accessType;
         this.getNcProcessReportTypeList();
+        this.loadPopupCodeSetupData();
     }
 
     ngOnDestroy(): void {
@@ -205,10 +210,15 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                         this.domain.originalNcType = lodash.cloneDeep(this.domain.ncType);
                         if ( !params.newNcType ) {
                             this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.ncType;
+                            let rowIndex = this.domain.ncTypeGridResults.findIndex(rec => rec.typeCode == data.ncType.typeCode);
+                            if ( rowIndex > -1 ) {
+                                this.domain.ncTypeGridResults[rowIndex] = data.ncType;
+                            }
                         } else {
                             this.domain.ncTypeListGridData.push( data.ncType );
                             this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
                         }
+                        this.updateNcTypeGridData(params.newNcType);
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
@@ -218,6 +228,27 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             });
         });
     }
+
+    updateNcTypeGridData( newNcType ) {
+		if ( !newNcType  ) {
+			if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0) {
+				let rowIndex = this.domain.ncTypeListGridData.findIndex(item => item.ncTypePk == this.domain.ncType.ncTypePk );
+				if (rowIndex != -1) {
+					this.domain.ncTypeListGridData[rowIndex] = this.domain.ncType;
+				}
+			}
+			if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 0) {
+				let rowIndex = this.domain.ncTypeGridResults.findIndex(item => item.ncTypePk == this.domain.ncType.ncTypePk);
+				if (rowIndex != -1) {
+					this.domain.ncTypeGridResults[rowIndex] = this.domain.ncType;
+				}
+			}
+		} else {
+			this.domain.ncTypeListGridData.push(this.domain.ncType);
+			this.domain.ncTypeGridResults.push(this.domain.ncType);
+            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+		}
+	}
 
     cancelData() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
@@ -387,7 +418,24 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.domain.allAttachmentBars.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.ncType.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.ncType.typeCode,
+                null, null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
+    }
+
+    loadPopupCodeSetupData(): void {
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ncTypeSetupService.getPopupCodeSetupData(params)
+            .subscribe(data => {
+                $log.info('popupCodeSetupData: ', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.popupCodeSetupData = data;
+                }
+            });
     }
 }

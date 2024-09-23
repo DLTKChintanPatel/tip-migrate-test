@@ -144,6 +144,24 @@ export class ReceivingInspectionTraceableCodesService {
                 "dataField":    'concatenatedUid',
                 "caption":      lang["CONCATENATED_UID"]
             },
+            {
+                "alignment":    "center",
+                "dataField":    "custom1",
+                "allowEditing": true,
+                "caption":      domain.riSetup.custom1Label || lang["CUSTOM1_LABEL"]
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "custom2",
+                "allowEditing": true,
+                "caption":      domain.riSetup.custom2Label || lang["CUSTOM2_LABEL"]
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "custom3",
+                "allowEditing": true,
+                "caption":      domain.riSetup.custom3Label || lang["CUSTOM3_LABEL"]
+            },
         ];
         return columns;
     }

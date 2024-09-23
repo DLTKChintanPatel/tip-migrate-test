@@ -120,6 +120,13 @@ export class SupplierFindFormComponent implements OnInit {
             },
         ];
 
+        if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') {
+            let index: number = columns.findIndex((column: any) => column.dataField == 'siteCode');
+            if(index != -1) {
+                columns.splice(index, 1);
+            }        
+        }
+
         return columns;
     }
 

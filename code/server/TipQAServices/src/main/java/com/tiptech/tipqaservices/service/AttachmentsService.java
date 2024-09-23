@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -268,21 +268,42 @@ public class AttachmentsService {
         }
 
     }
-	
+
+    @Transactional
+    public long copyAttachments(String srcModule, String srcBusinessUnit, long srcAttachmentGroup,
+                                String destModule, String destBusinessUnit) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return copyAttachments(srcModule, srcBusinessUnit, srcAttachmentGroup, destModule, destBusinessUnit, session);
+    }
+
+    public long copyAttachments(String srcModule, String srcBusinessUnit, long srcAttachmentGroup,
+                                String destModule, String destBusinessUnit, Session session) throws SQLException {
+        AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO(srcModule, "A", srcAttachmentGroup, srcBusinessUnit);
+        AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO(destModule, "A", 0, destBusinessUnit);
+        AttachmentCopyRequestDTO copyAttachmentsDTO = new AttachmentCopyRequestDTO(copyFromAttachmentDTO, copyToAttachmentDTO);
+        return copyAttachments(copyAttachmentsDTO, session);
+    }
+
+    @Transactional
     public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return copyAttachments(request, session);
+    }
+
+    public long copyAttachments(AttachmentCopyRequestDTO request, Session session) throws SQLException {
         long attachGrp;
         AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
-        
+
         AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
-        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
-        
-        
+        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(session, fromCopy);
+
+
         AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
         copyProperties(attachmentTo, updateRequest, getNullPropertyNames(attachmentTo));
         updateRequest.setUpdateKind(UpdateKind.MoveGroup);
         updateRequest.setLoginId(userInfo.getLoginId());
-        
-        AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
+
+        AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest, session);
 
         attachGrp = moveGroupResponse.getAttachmentGrp();
         
@@ -291,17 +312,17 @@ public class AttachmentsService {
             copyProperties(attachmentFrom, dto, getNullPropertyNames(attachmentFrom));
             dto.setModuleType(fromCopy.getModuleType());
             dto.setrStatus(fromCopy.getrStatus());
-            
-            AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(dto); 
-            
+
+            AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(session, dto);
+
             copyProperties(attachment, updateRequest, getNullPropertyNames(attachment));
             updateRequest.setUpdateKind(UpdateKind.Insert);
             updateRequest.setModuleType(attachmentTo.getModuleType());
             updateRequest.setAttachmentGrp(0);
             updateRequest.setBusinessUnit(request.getCopyToAttachmentDTO().getBusinessUnit());
-            attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+            attachmentsDAO.updateAttachment(updateRequest, attachGrp, session);
         }
-        
+
         return attachGrp;
     }
     

@@ -12,6 +12,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import CaTypeCommonController from './caTypeCommonController';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 @Component({
@@ -606,6 +607,8 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         this.domain.allAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type,
+                null, null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

@@ -8,4 +8,7 @@ export interface CmProcessStatusRequestDTO extends BaseRequestDTO {
     reassignCommentText?: string;
     reassignCommentAttachmentGrp?: number;
     approvalOrLoginId?: string;
+    cmWhoResp?: string;
+    forceLoginidUse?: boolean;
+    isCreateApprovalGroup?: boolean;
 }

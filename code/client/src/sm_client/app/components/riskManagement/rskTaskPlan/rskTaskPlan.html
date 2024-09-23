@@ -31,6 +31,7 @@
                         <dx-html-editor id='rskTaskPlanHTMLEditor1' #taskDescHtmlEditor
                             [(value)]="taskDescText"
                             [readOnly]="isScreenViewOnly"
+                            (click)="clickOnRiskComment()"
                         ></dx-html-editor>
                     </div>
                 </div>

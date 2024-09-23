@@ -6,12 +6,13 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author JC
  */
-public class  VendorSurveyRequestDTO {    
+public class  VendorSurveyRequestDTO {
     
     private String businessUnit;
     private String siteCode;
     private String supplierNumber;
     private boolean manageSupplierBySiteCode;
+    private String defaultBusinessUnitSiteCode;
 
     public VendorSurveyRequestDTO() {    
     }
@@ -47,7 +48,15 @@ public class  VendorSurveyRequestDTO {
     public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
         this.manageSupplierBySiteCode = manageSupplierBySiteCode;
     }
-    
+
+    public String getDefaultBusinessUnitSiteCode() {
+        return defaultBusinessUnitSiteCode;
+    }
+
+    public void setDefaultBusinessUnitSiteCode(String defaultBusinessUnitSiteCode) {
+        this.defaultBusinessUnitSiteCode = defaultBusinessUnitSiteCode;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getSupplierNumber() == null) {

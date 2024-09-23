@@ -9,6 +9,8 @@ import lodash from "lodash";
 import {InternalCustSerialNumRelCommonController} from "./internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../utils/observableUtils";
 import {TipAttachmentBarComponent} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
     selector: 'internal-cust-serial-num-rel',
@@ -171,6 +173,9 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     updateDmWhereUsedList(): void {
         this.domain.internalCustRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.internalCustRelAttachmentBarComponent.settings.attachmentGrp;
         this.domain.internalCustRelAttachmentBarComponent.settings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
+        this.domain.internalCustRelAttachmentBarComponent.settings.whereUsedModule = MODULE_NAME.SN;
+        this.domain.internalCustRelAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
+            this.domain.selectedListRow.serialnum, "Internal/Customer SN Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.internalCustRelAttachmentBarComponent]);
     }
 }

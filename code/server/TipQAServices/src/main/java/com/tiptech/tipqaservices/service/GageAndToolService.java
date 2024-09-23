@@ -91,6 +91,7 @@ import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
@@ -177,6 +178,8 @@ import com.tiptech.tipqaservices.dto.ConsumableTransactionResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.ExistingCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ExistingCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
@@ -478,6 +481,9 @@ public class GageAndToolService {
 
     @Autowired
     private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -1360,8 +1366,13 @@ public class GageAndToolService {
                     if(!isNullorEmpty(gtMaster.getRecalcCalDue()) && "T".equals(gtMaster.getRecalcCalDue()) && gtMaster.getRecalcCalStatusDate() == null) {
                         gtMaster.setRecalcCalStatusDate(now);
                     }
-                    if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
-                        gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
+                    List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});
+                    if (outTransactions.contains(gtMaster.getGtStatusCode())) {
+                        gtMaster.setEscCalibLoginid(null);
+                        if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
+                            gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
+
+                        }
                     }
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
@@ -4238,6 +4249,7 @@ public class GageAndToolService {
         }
         if(!isNullorEmpty(updateCalRecord.getCritCode())){
         gtProcessDAO.saveGtCalResult(updateCalRecord);
+        insertRecordOnDmWhere(gtMaster, updateCalRecord.getCritCode(), 0L, updateCalRecord.getInstAttachmentGrp());
 
         copyProperties( updateCalRecord, response );
         } else {
@@ -4566,6 +4578,9 @@ public class GageAndToolService {
 
                 //TIPQA doesn't save hidden criteria
                 gtProcessDAO.saveGtCalResult( calResult );
+
+                GtMaster gtMaster = gtMasterDao.getGtMaster(crit.getBusinessUnit(), crit.getToolNum());
+                insertRecordOnDmWhere(gtMaster, calResult.getCritCode(), 0L, calResult.getInstAttachmentGrp());
 
                 //TIPQA doesn't save hidden criteria
                 gtToolCriteriaDTO toolCriteria = new gtToolCriteriaDTO();
@@ -6482,5 +6497,29 @@ public class GageAndToolService {
             request.getCustomerScreenInfo().setDateOfExpectedReturn( dateUtils.addDay(currentDate, dateDifference.intValue()));
         }
 
+    }
+
+    private void insertRecordOnDmWhere(GtMaster gtMaster, String critCode, long prevAttGrp, long currAttGrp) throws SQLException {
+
+        if(isNull(gtMaster)) {
+            return;
+        }
+
+        long gtsn = !isNull(gtMaster.getCalGtsn()) ? gtMaster.getCalGtsn() : gtMaster.getPmGtsn();
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("GT");
+        dmWhereUsedDTO.setBusinessUnit(gtMaster.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(gtsn));
+        dmWhereUsedDTO.setPartAssetNum(gtMaster.getToolNum());
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 }

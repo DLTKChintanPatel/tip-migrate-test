@@ -213,7 +213,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -457,18 +457,18 @@ public class WorkOrderService {
         SFEInstructionDataRequestDTO specificInstruction = new SFEInstructionDataRequestDTO();
         specificInstruction.setOperationCode(operation);
         specificInstruction.setrStatus("A");
-        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
+        specificInstruction.setWorkOrder(workOrder);
+        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionList(specificInstruction, businessUnitList);
         boolean specInstHasDataSegment = false;
         if(specificInstructions != null) {
             for (SnSpecInstructions snSpecInstruction : specificInstructions.getSpecificInstructionList()) {
-                if (workOrder.equals(snSpecInstruction.getWorkOrder())) {
-                    CustomElementGetRequestDTO customElementGetRequestDTO =
-                            new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(),
-                                    snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
-                    CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
-                    if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
-                        specInstHasDataSegment = true;
-                    }
+                CustomElementGetRequestDTO customElementGetRequestDTO =
+                        new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(),
+                                snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
+                CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
+                if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
+                    specInstHasDataSegment = true;
+                    break;
                 }
             }
         }
@@ -483,34 +483,18 @@ public class WorkOrderService {
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         logger.debug("TWJ-8149: Started Fetching Operation List.");
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
-        for(WorkOrderOperationsResponseDTO opStep: resultList) {
-            GOperation operationData = operationDAO.getOperationByPk(opStep.getGOperationPk());
-            GUiCustomRecords gUiCustomRecords = null;
-            if (operationData != null) {
-                gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationData.getGOperationPk(), operationData.getRevision(), "SN");
-            }
-            if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getWorkOrder(), opStep.getOperationCode(),businessUnitList )) {
-                opStep.setDataCapture("T");
-            } else {
-                opStep.setDataCapture("F");
-            }
-        }
-
 
         logger.debug("TWJ-8149: Completed Fetching Operation List.");
         logger.debug("TWJ-8149: Total Record Fetched: " + resultList.size());
-        if(!isNull(resultList) && resultList.size() > 0) {
+        if(!isNull(resultList) && resultList.size() > 0 && logger.isDebugEnabled()) {
             for(WorkOrderOperationsResponseDTO opStep: resultList) {
                 logger.debug("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
             }
         }
-//        if(resultList != null && resultList.size() > 0){
-//            resultList = resultList.stream()
-//                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
-//                    .collect(Collectors.toList());
-//        }
+
         // for each response
         Map<String, NcTypeExtDTO> tmap = new HashMap<>();
+        Map<Long, String> operationMap = new HashMap<>();
 
         if (!isNull(gWorkOrder.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrder.getPlanApprovalStatus())) {
             List<WorkOrderOperationStepModifiedResponseDTO> modifiedOperations = workOrderDAO.getOperationStepsModifiedNotApproved(request.getWorkOrder(), request.getBusinessUnit(), request.getRouteRev());
@@ -647,6 +631,24 @@ public class WorkOrderService {
                 if (!isNull(operationCode)) {
                     item.setCommonOperation(operationCode.getCommonOperation());
                     item.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
+                    String dataCaptureValue = operationMap.get(operationCode.getGOperationPk());
+                    if (dataCaptureValue != null) {
+                        item.setDataCapture(dataCaptureValue);
+                    } else {
+                        logger.debug("Started population of Data Capture flag for Step Order " + item.getStepOrder() + " Sub Step Order " + item.getStepOrderSub());
+                        GUiCustomRecords gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationCode.getGOperationPk(), operationCode.getRevision(), "SN");
+                        try {
+                            if ((gUiCustomRecords != null && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(item.getWorkOrder(), item.getOperationCode(), businessUnitList)) {
+                                item.setDataCapture("T");
+                            } else {
+                                item.setDataCapture("F");
+                            }
+                            operationMap.put(operationCode.getGOperationPk(), item.getDataCapture());
+                        } catch (SQLException e) {
+                            throw new RuntimeException(e);
+                        }
+                        logger.debug("Completed population of Data Capture flag for Step Order " + item.getStepOrder() + " Sub Step Order " + item.getStepOrderSub());
+                    }
                 }
             }
         });
@@ -657,7 +659,7 @@ public class WorkOrderService {
         response.setWorkOrderOperationsList(resultList);
         response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));
 
-        if(!isNull(resultList) && resultList.size() > 0) {
+        if(!isNull(resultList) && resultList.size() > 0 && logger.isDebugEnabled()) {
             logger.debug("TWJ-8149: Finally total Op Step Remains: " + resultList.size());
             for(WorkOrderOperationsResponseDTO opStep: resultList) {
                 logger.debug("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
@@ -793,6 +795,8 @@ public class WorkOrderService {
         }
         BeanUtils.copyProperties(request.getWorkOrderRecord(), workOrder);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderDAO.saveGWorkOrders(workOrder);
         response.setWorkOrder(workOrder);
         return response;
@@ -948,7 +952,7 @@ public class WorkOrderService {
         Set<String> newInstructionSnAndBu = new HashSet<>();
         now = DateUtils.truncate(now);
         workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
-        workOrderNew.setDateModifiedRouting(now);
+        workOrderNew.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision()+1L);
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
         if(request.isIsNew()) {
@@ -1092,7 +1096,7 @@ public class WorkOrderService {
                         }
                         op.setRouteRev(workOrderNew.getRouteRev());
                         op.setWhoModifiedStep(userInfo.getLoginId());
-                        op.setDateModifiedStep(now);
+                        op.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                         if(null != op.getAltOperation() && "Y".equals(op.getAltOperation())){
                             op.setOperationStatus("A");
                         }else if(isNullorEmpty(op.getOperationStatus())) {
@@ -1347,11 +1351,8 @@ public class WorkOrderService {
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
 
-        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
-        Date now = dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), buTimeZoneId);
-        now = DateUtils.truncate(now);
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
-        workOrder.setDateModifiedRouting(now);
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
 
         dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
@@ -1396,6 +1397,7 @@ public class WorkOrderService {
         memoReq.setBusinessUnit(userInfo.getBusinessUnit());
         response.setText(memoService.getMemoText(memoReq, req.getBusinessUnit()).getText());
         response.setAttachmentGrp(workOrder.getAttachmentGrp());
+        response.setNotesMtsn(workOrder.getWorkOrderNoteMtsn());
 
         return response;
     }
@@ -1411,9 +1413,11 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
-        workOrderDAO.saveGWorkOrders(workOrder);
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         long workOrderMtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn());
-        workOrderDAO.updateWorkOrderMtsn(req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit());
+        workOrder.setWorkOrderNoteMtsn(workOrderMtsn);
+        workOrderDAO.saveGWorkOrders(workOrder);
         WorkOrderNotesRequestDTO ret = new WorkOrderNotesRequestDTO();
         ret.setWorkOrder(req.getWorkOrder());
         ret.setBusinessUnit(req.getBusinessUnit());
@@ -1455,7 +1459,7 @@ public class WorkOrderService {
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
             logger.debug("TWJ-8149: Started fetching Operation Steps.");
-            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev());
             logger.debug("TWJ-8149: Ended fetching Operation Steps.");
             logger.debug("TWJ-8149: List of operation steps below:");
             for(WoOpStepResultDTO opStep: WoOpStepRelList) {
@@ -1496,7 +1500,7 @@ public class WorkOrderService {
                 memoReq.setMtsn(step.getStepOrderMtsn());
                 memoReq.setrStatus("A");
                 memoReq.setBusinessUnit(userInfo.getBusinessUnit());
-                step.setText(memoService.getMemoText(memoReq, step.getBusinessUnit()).getText());
+                step.setText(memoService.getMemoTextAudit(memoReq, step.getBusinessUnit()).getText());
             }
             WoOpStepRelTextList.add(step);
         }
@@ -1898,7 +1902,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder, GWorkOrders gWorkOrders) {
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder, GWorkOrders gWorkOrders) throws SQLException {
         if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
@@ -2117,6 +2121,20 @@ public class WorkOrderService {
                     }
                 }
             }
+        }
+
+        List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(gWorkOrders.getWorkOrder(), null, null, null, gWorkOrders.getBusinessUnit());
+        if(actionItemList.size() > 0) {
+
+            String openAction = actionItemList.stream().filter(action -> !action.getStatus().equals("CLS")).
+                    map(action -> action.getStepOrder() + "/" + action.getStepOrderSub()).
+                    distinct().
+                    collect((Collectors.joining(",")));
+            if(openAction.length() > 0 ) {
+                response.setCanClose("N");
+                response.getResults().add("One or more unresolved action items exist for Operation Step/Sub-Steps: " + openAction);
+            }
+
         }
 
         if("N".equals(response.getCanClose())) {
@@ -2721,6 +2739,7 @@ public class WorkOrderService {
             copiedSnSpecInstruction.setMrpRouteRev(workOrderNew.getMrpRouteRev());
             copiedSnSpecInstruction.setRouteCode(null);
             copiedSnSpecInstruction.setRouteNumber(null);
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);
             newInstructionSnAndBu.add(getInstructionKey(copiedSnSpecInstruction));
             oldInstructionSns.add(instruction);
             newInstructionList.add(copiedSnSpecInstruction);
@@ -3283,7 +3302,7 @@ public class WorkOrderService {
         return pieceLevelSerialDTOList;
     }
 
-    private CustomElementDTO elementInCustomElementList(List<CustomElementDTO> elementList, String elementType) {
+    public CustomElementDTO elementInCustomElementList(List<CustomElementDTO> elementList, String elementType) {
         return elementList.stream().filter(element -> elementType.equals(element.getElementType())).findAny().orElse(null);
     }
 
@@ -3417,6 +3436,7 @@ public class WorkOrderService {
             if(!instruction.getBusinessUnit().equals(workOrder.getBusinessUnit())) {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, workOrder.getBusinessUnit());
             }
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, instruction.getBusinessUnit().equals(workOrder.getBusinessUnit()));
             instructionsList.add(instruction);
 
             if (dataSegments.size() > 0) {

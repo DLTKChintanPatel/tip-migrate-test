@@ -12,6 +12,7 @@ import { RskTypeDomain } from "./rskType.domain";
 import { RskTypeService } from "./rskType.svc";
 import { RskTypeCommonController } from "./rskTypeCommon.controller";
 import { RskTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeDeleteRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'rsk-type',
@@ -237,6 +238,16 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
             this.useHistory = null;
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
+            if(this.domain.currentSelectedRecordOriginalData) {
+                let rowIndex = this.domain.rskTypeGridData.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecordOriginalData.rskTypePk);
+                if(rowIndex > -1) {
+                    this.domain.rskTypeGridData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+                rowIndex = this.domain.rskTypeGridResults.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecordOriginalData.rskTypePk);
+                if(rowIndex > -1) {
+                    this.domain.rskTypeGridResults[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+            }
             this.setRecord(this.domain.currentSelectedRecordOriginalData);
         });
     }
@@ -253,10 +264,10 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
-                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
+                        this.domain.savedCurrentRecordIndex = this.domain.rskTypeGridData.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecord.rskTypePk);
                         this.domain.savedCurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         this.domain.savedRskTypeGridData = lodash.cloneDeep(this.domain.rskTypeGridData);
-                        this.domain.savedRskTypeGridResults = lodash.cloneDeep(this.domain.rskTypeGridResults);
+                        this.domain.savedRskTypeGridResults = lodash.cloneDeep(this.domain.rskTypeGridData);
                         this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
                         this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
                         this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeHistList);
@@ -291,6 +302,8 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
         this.domain.allAttachmentBars.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
+                null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }

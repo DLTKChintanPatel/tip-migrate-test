@@ -80,7 +80,7 @@ export class FaiListService {
             {
                 alignment: "center",
                 dataField: 'reason',
-                caption:   lang['PARTIAL_REASON']
+                caption:   lang['FAI_FULL_PARTIAL_REASON']
             },
             {
                 alignment: "center",
@@ -111,7 +111,7 @@ export class FaiListService {
             {
                 alignment: "center",
                 dataField: 'ipsn',
-                caption:   lang['SEQUENCE_NUMBER']
+                caption:   lang['FAI_IDENTIFIER']
             },
             {
                 alignment: "center",

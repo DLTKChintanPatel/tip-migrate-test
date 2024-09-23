@@ -15,6 +15,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'ch-type',
@@ -242,6 +243,16 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            if(this.domain.currentSelectedRecordOriginalData) {
+                let rowIndex = this.domain.chTypeGridOriginalData.findIndex(chType => chType.chTypePk == this.domain.currentSelectedRecordOriginalData.chTypePk);
+                if(rowIndex > -1) {
+                    this.domain.chTypeGridOriginalData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+                rowIndex = this.domain.chTypeGridData.findIndex(chType => chType.chTypePk == this.domain.currentSelectedRecordOriginalData.chTypePk);
+                if(rowIndex > -1) {
+                    this.domain.chTypeGridData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+            }
             this.domain.currentSelectedRecord = !lodash.isEmpty(this.domain.currentSelectedRecordOriginalData) ? lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData) : this.getNewCHType();
             this.setAccess();
             this.domain.clearFlags();
@@ -437,12 +448,12 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
-                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
-                        this.domain.savedCurrentSelectedRecord = this.domain.currentSelectedRecord;
-                        this.domain.savedChTypeGridOriginalData = this.domain.chTypeGridOriginalData;
-                        this.domain.savedChTypeGridData = this.domain.chTypeGridData;
-                        this.domain.savedChTypeFilterValue = this.domain.chTypeFilterValue;
-                        this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
+                        this.domain.savedCurrentRecordIndex = this.domain.chTypeGridOriginalData.findIndex(chType => chType.chTypePk == this.domain.currentSelectedRecord.chTypePk)
+                        this.domain.savedCurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.savedChTypeGridOriginalData = lodash.cloneDeep(this.domain.chTypeGridOriginalData);
+                        this.domain.savedChTypeGridData = lodash.cloneDeep(this.domain.chTypeGridOriginalData);
+                        this.domain.savedChTypeFilterValue = lodash.cloneDeep(this.domain.chTypeFilterValue);
+                        this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
                         let dateModifiedData = data.chTypeList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
@@ -473,6 +484,8 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
         this.domain.allAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.chType, null,
+                null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

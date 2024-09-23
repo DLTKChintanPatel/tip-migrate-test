@@ -66,6 +66,10 @@ public class EmailReportService {
                 reportResponse = riCodeMaintenanceService.generateRiReport(request.getReceivingInspectionRecordRequestDTO());
                 request.setMessageType("RI");
                 break;
+            case "GtMasterReportRequestDTO":
+                reportResponse = gtReportService.generateGtMasterReport(request.getGtMasterReportRequestDTO());
+                request.setMessageType("GT");
+                break;
             default:
                 break;
         }

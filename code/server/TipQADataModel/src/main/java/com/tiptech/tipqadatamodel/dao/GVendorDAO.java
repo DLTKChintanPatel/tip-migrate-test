@@ -17,7 +17,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.type.IntegerType;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -256,7 +255,7 @@ public class GVendorDAO extends BaseDAO{
     public int getSubtierParentCount(long vendor_pk) {
         String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_pk = :pk";
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+        NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
         query.setParameter("pk", vendor_pk);
         int cnt = (Integer) query.uniqueResult();
         return cnt;
@@ -266,7 +265,7 @@ public class GVendorDAO extends BaseDAO{
     public int getSubtierChildCount(String v_num, String busunit) {
         String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_sites_pk in (select G_VENDOR_SITES_PK from G_VENDOR_SITES where v_number = :vnum and business_unit = :busu)";
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+        NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
         query.setParameter("vnum", v_num);
         query.setParameter("busu", busunit);
         int cnt = (Integer) query.uniqueResult();
@@ -678,7 +677,6 @@ public class GVendorDAO extends BaseDAO{
                             }
                         }
 
-
                         if(!StringHelper.isNullorEmpty(req.getSiteCode())){
                             if(req.getSiteCode().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.SITE_CODE like :siteCode) \n");
@@ -792,9 +790,6 @@ public class GVendorDAO extends BaseDAO{
                 sql.setParameter("supplierName2", req.getSupplierName2());
             }
 
-            if(!StringHelper.isNullorEmpty(req.getSiteCode())){
-                sql.setParameter("siteCode", req.getSiteCode());
-            }
 
             if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                 sql.setParameter("dateLastSurvayedFrom", req.getDateLastSurvayedFrom());
@@ -814,6 +809,10 @@ public class GVendorDAO extends BaseDAO{
 
             if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
+            }
+
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+                sql.setParameter("siteCode", req.getSiteCode());
             }
 
             if(!StringHelper.isNullorEmpty(req.getCalibrationSupplier())){

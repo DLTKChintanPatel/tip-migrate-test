@@ -140,6 +140,8 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSESSED}}" >{{vari[0].DATE_ASSESSED}}</label>
                         <tip-date-field
+                            [elementId]="'dateAssessedId'" 
+                            [inputId]="'dateAssessedId'"
                             [readOnly]="isScreenReadOnly()"
                             [(value)]="domain.currentRecord.dateAssessed"
                             (onValueChanged)="domain.recordIsEdited()"
@@ -156,6 +158,8 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_HIRED}}" >{{vari[0].DATE_HIRED}}</label>
                         <tip-date-field
+                            [elementId]="'dateHiredId'" 
+                            [inputId]="'dateHiredId'"
                             [readOnly]="isScreenReadOnly()"
                             [(value)]="domain.currentRecord.dateHired"
                             (onValueChanged)="domain.recordIsEdited()"
@@ -174,6 +178,8 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_NEXT_ASSESSMENT}}" >{{vari[0].DATE_NEXT_ASSESSMENT}}</label>
                         <tip-date-field
+                            [elementId]="'nextAssessmentDateId'" 
+                            [inputId]="'nextAssessmentDateId'"
                             [readOnly]="isScreenReadOnly()"
                             [(value)]="domain.currentRecord.nextAssessmentDate"
                             (onValueChanged)="domain.recordIsEdited()"
@@ -191,6 +197,8 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_ASSIGNED}}" >{{vari[0].DATE_ASSIGNED}}</label>
                         <tip-date-field
+                            [elementId]="'dateAssignedId'" 
+                            [inputId]="'dateAssignedId'"
                             [readOnly]="isScreenReadOnly()"
                             [(value)]="domain.currentRecord.dateAssigned"
                             (onValueChanged)="domain.recordIsEdited()"

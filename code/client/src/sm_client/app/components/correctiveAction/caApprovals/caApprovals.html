@@ -19,6 +19,15 @@
                 [gridConfig]="caApprovalsGridConfig"
                 [lang]="vari[0]"
                 [results]="caApprovalsGridData"
+                [templates]="[
+                    {
+                        templateName: 'approvedbyDrillDown',
+                        template: approvedbyDrillDown
+                    },
+                    {
+                        templateName: 'prespDrillDown',
+                        template: prespDrillDown
+                    }]"
             ></tip-grid>
         </div>
         <br/>
@@ -195,7 +204,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-grid 
-                        #forceLoginIdGrid
+                        #forceLoginIdApprGrid
                         [gridContainer]="forceLoginIdApprContainer"
                         [gridConfig]="forceLoginIdApprGridConfig"
                         [lang]="vari[0]"

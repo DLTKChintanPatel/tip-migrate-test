@@ -139,13 +139,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
+    recordLockIsProcessing: boolean = false;
 
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
-        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAfrmCaType416.accessType') == 'E';
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAtsDiscrepancy336.accessType') == 'E';
     }
 
     onInit(): void {
@@ -672,6 +673,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showWarningMessage(this.warningMessage);
+                    return Promise.reject();
+                }
+                else{
+                    return Promise.resolve();
                 }
             });
         } else {
@@ -1070,6 +1075,18 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.domain.setSelectedViewOnlyStatus(true);
             this.setReassignButton();
             this.updateLockStatus(0, false);
+        }
+    }
+
+    lockCaRecord(casn): Promise<RecordLockStatusDTO> {
+        if (this.domain.lockedSn != this.caRecord.casn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockCa(casn).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
         }
     }
 

@@ -36,6 +36,7 @@ import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCr
 import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid from 'devextreme/ui/data_grid';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface ExtendedGtCommCrit extends GtCommCrit {
     instText?: string,
@@ -569,9 +570,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
             "enabled": false,
             "pageSize": 10,
         };
-        gridConfig['editing'] = {
-            "mode": 'column',
-        };
+        
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.critRecord.toolNumbersRequired == 'F') return;
@@ -788,7 +787,11 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.critRecord.critCode, "Criteria Instructions", null);
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.critRecord.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 

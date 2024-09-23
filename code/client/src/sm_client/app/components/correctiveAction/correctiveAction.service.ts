@@ -24,6 +24,7 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { ReassignCaRequestDTO } from "../../common/dataservice/dto/reassignCaRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { VendorContactInfoRequestDTO } from "../../common/dataservice/dto/vendorContactInfoRequestDTO.model";
+import { Correct } from "../../common/dataservice/domain/correct.model";
 
 @Injectable({
     providedIn: "root"
@@ -35,7 +36,14 @@ export class CorrectiveActionService {
     }
 
     getCaRecord ( params: CorrectiveActionRequestDTO ) {
-        return this.angularDataService.getCaRecord( params, false ).pipe(map(result => result.body));
+        return this.angularDataService.getCaRecord( params, false ).pipe(map(result => {
+            if(result.body.caResults) {
+                result.body.caResults = this.updateCaRevisedPropertiesToFalse(result.body.caResults);
+
+            }
+
+            return result.body;
+        }));
     }
 
     reverseCa(params: CaReverseRequestDTO) {
@@ -43,7 +51,14 @@ export class CorrectiveActionService {
     }
 
     processCa(params: CaProcessRequestDTO) {
-        return this.angularDataService.processCa(params).pipe(map(result => result.body));
+        return this.angularDataService.processCa(params).pipe(map(result => {
+            if(result.body.caRecord) {
+                result.body.caRecord = this.updateCaRevisedPropertiesToFalse(result.body.caRecord);
+
+            }
+
+            return result.body;
+        }));
     }
 
     unlockCa(params: RecordLockingRequestDTO, cleanUp: boolean, hideLoadPanel: boolean) {
@@ -257,6 +272,17 @@ export class CorrectiveActionService {
             }
         ];
         return columns;
+    }
+
+    updateCaRevisedPropertiesToFalse(caRecord: Correct): Correct {
+        caRecord.isFollowupTextRevised = 'F';
+        caRecord.isFollowupAttachmentRevised = 'F';
+        caRecord.isEffectTextRevised = 'F';
+        caRecord.isEffectAttachmentRevised = 'F';
+        caRecord.isApprovalTextRevised = 'F';
+        caRecord.isApprovalAttachmentRevised = 'F';
+
+        return caRecord;
     }
 
 }

@@ -237,7 +237,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

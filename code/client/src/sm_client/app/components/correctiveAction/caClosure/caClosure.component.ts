@@ -28,6 +28,7 @@ import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'ca-follow-up',
@@ -103,6 +104,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
 		}
+		this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
 			this.domain.clear();
@@ -344,7 +346,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -801,7 +803,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			let effectMemoText = this.domain.getMemoText(effectivenessMemoReqDto.mtsn);
 
 			if (effectMemoText != null) {
-				this.caRecord.followupText = effectMemoText;
+				this.caRecord.effectivenessText = effectMemoText;
 			} else {
 				this.caClosureService.getMemoText(effectivenessMemoReqDto)
 					.subscribe(data => {
@@ -856,6 +858,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			}
 		}
 		this.caRecord.isEffectAttachmentRevised = 'F';
+		this.caRecord.isEffectTextRevised = 'F';
 	}
 
 	drawAsterisks() {
@@ -983,7 +986,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								this.warningMessage = this.vari[0][message];
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						} else {
+						} else {							
 							this.caData.caClosure = data?.calineClsList;
 							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
 							this.domain.setIsCaCreating(false);
@@ -991,10 +994,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
 								this.unlockCa(this.domain.getCaRecord().casn);
 							}
-							this.updateEffectivenessText();
+							
 							this.saveCAData().then(() => {
 								this.resetMemoTextFlags();
 							});
+							this.updateDmWhereUsedList();
+							this.caDataCopy = lodash.cloneDeep(this.caData);
 							Promise.resolve([]);
 						}
 					});
@@ -1002,50 +1007,47 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 	}
 
-	saveCAData() {
-        return new Promise( (resolve, reject) => {
-            //if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
-            this.caRecord.isFollowupTextRevised = "F";
-            this.caRecord.isFollowupAttachmentRevised = "F";
-            let coRecordParams = lodash.clone( this.caRecord );
-            coRecordParams.correct = lodash.clone(this.caRecord);
-            this.formatDatesDB ( coRecordParams );
-            this.formatDatesDB ( coRecordParams.correct );
-            coRecordParams.loginId = this.userData.loginId;
-            coRecordParams.isCaCreating = false;
-            coRecordParams.isCaUpdating = true;
-            coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
-            coRecordParams.businessUnit = this.userData.businessUnit;
-            coRecordParams.followupText = this.caRecord.followupText;
-            coRecordParams.effectivenessText = this.caRecord.effectivenessText;
-            return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams ))
-                .then( data => {
-                    let message = data?.message;
-                    if ( message ) {
-                        if (this.vari[0][message]) {
-                            this.warningMessage = this.vari[0][message];
-                        } else {
-                            this.warningMessage = message;
-                        }
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.setIsCaCreating( false );
-                        this.domain.setIsCaUpdating( false );
-                        this.caRecord = this.caData.caResults = lodash.clone( data?.caRecord );
-                        this.formatDatesUX(this.caRecord);
-                        this.domain.setCaRecord( this.caRecord );
-                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                            this.unlockCa(this.domain.getCaRecord().casn);
-                        }
-						if (this.updateHeader) {
-							this.domain.setHeaderInfo( this.caRecord);
-							this.updateViews();
-						}
-						this.updateHeader = true;
-						Promise.resolve([]);
-                    }
-                } );
-        });
+	saveCAData(): Promise<void> {        
+		//if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
+		this.caRecord.isFollowupTextRevised = "F";
+		this.caRecord.isFollowupAttachmentRevised = "F";
+		let coRecordParams = lodash.clone( this.caRecord );
+		coRecordParams.correct = lodash.clone(this.caRecord);
+		this.formatDatesDB ( coRecordParams );
+		this.formatDatesDB ( coRecordParams.correct );
+		coRecordParams.loginId = this.userData.loginId;
+		coRecordParams.isCaCreating = false;
+		coRecordParams.isCaUpdating = true;
+		coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
+		coRecordParams.businessUnit = this.userData.businessUnit;
+		coRecordParams.followupText = this.caRecord.followupText;
+		coRecordParams.effectivenessText = this.caRecord.effectivenessText;
+		return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams ))
+			.then( data => {
+				let message = data?.message;
+				if ( message ) {
+					if (this.vari[0][message]) {
+						this.warningMessage = this.vari[0][message];
+					} else {
+						this.warningMessage = message;
+					}
+					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+				} else {
+					this.domain.setIsCaCreating( false );
+					this.domain.setIsCaUpdating( false );
+					this.caRecord = this.caData.caResults = lodash.clone( data?.caRecord );
+					this.formatDatesUX(this.caRecord);
+					this.domain.setCaRecord( this.caRecord );
+					if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
+						this.unlockCa(this.domain.getCaRecord().casn);
+					}
+					if (this.updateHeader) {
+						this.domain.setHeaderInfo( this.caRecord);
+						this.updateViews();
+					}
+					this.updateHeader = true;
+				}
+			} );
     }
 
 	async process(reassignTo?: string): Promise<void> {
@@ -1312,10 +1314,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	dataModified () {
         this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	setLanguageFromUiConfiguration() {
@@ -1444,10 +1443,45 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-		this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
-		this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+		let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+		let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
+		if (clsAttachment) {
+			clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
+			clsAttachment.settings.dmWhereUsedDTOList = []
+			for (let savedLine of this.caData.caClosure) {
+				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
+				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+					let tempObjForDmWhereDTO = {
+						moduleType:     clsAttachment.settings.moduleType,
+						businessUnit:   clsAttachment.settings.businessUnit,
+						partAssetNum:   this.domain.getCaRecord().caPn,
+						critTaskSerial: null,
+						seqSuppNum:     this.domain.getCaRecord().casn.toString(), 
+						attachBarName:  "Closure Comments",
+					};
+					clsAttachment.settings.dmWhereUsedDTOList.push({
+						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+						attachmentGrp: savedLine.attachmentGrp ?? 0,
+						...tempObjForDmWhereDTO,
+					});
+					dmAttachmentBarComponents.push(clsAttachment);
+				}
+			}
+			
+		}
+        let effectivenessAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "effectivenessText");
+		if (effectivenessAttachment) {
+			    let prevAttachGrp = effectivenessAttachment.settings.attachmentGrp;
+				if(prevAttachGrp !=  this.domain.getCaRecord().effectAttachmentGrp) {
+					effectivenessAttachment.settings.prevAttachGrp = prevAttachGrp;
+					effectivenessAttachment.settings.attachmentGrp = this.domain.getCaRecord().effectAttachmentGrp;
+					effectivenessAttachment.settings.dmWhereUsedDTOList = [];
+					this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
+					this.domain.getCaRecord().caPn, null, "Effectiveness Comments", this.domain.getCaRecord().casn);
+					dmAttachmentBarComponents.push(effectivenessAttachment);
+				}
+		}
+		TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {

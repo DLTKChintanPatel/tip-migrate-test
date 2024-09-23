@@ -137,11 +137,22 @@ public class PurchasingDetailService {
 
         response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), 
                 request.getPoLine(), businessUnits, request.getReleaseNumber()));
-        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceiptsMbuCbuEnabled(request.getPoNumber(),
-                 request.getPoLine(), businessUnits));
-        response.setShipments(purchasingDetailDao.getPuchasingDetailShipment(request.getPoNumber(), request.getPoLine(),
-                request.getReleaseNumber(), businessUnits));
 
+        return response;
+    }
+
+    public PurchasingDetailResponseDTO getPurchasingDetailShipment(PurchasingDetailRequestDTO request) throws Exception {
+        PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        response.setShipments(purchasingDetailDao.getPuchasingDetailShipment(request.getPoNumber(), request.getPoLine(),
+               request.getReleaseNumber(), businessUnits));
+        return response;
+    }
+
+    public PurchasingDetailResponseDTO getPuchasingDetailReceiptsMbuCbuEnabled(PurchasingDetailRequestDTO request) throws Exception {
+        PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceiptsMbuCbuEnabled(request.getPoNumber(), request.getPoLine(), businessUnits));
         return response;
     }
 

@@ -43,6 +43,7 @@ import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataser
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -317,7 +318,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly = true;
         }
 
-        if ((this.domain.currentOperationInfo.woOperationStepRecord.stepQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if (this.priorStepOrdersIncomplete() || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 
@@ -512,7 +513,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     clearPartial(): void {
         $log.info('Reset Partial Data');
-
+        this.isRetest = false;
         this.dataObject.serialNumberList = [];
         this.domain.currentOperationInfo.woOperationStepRecord.workCenter = null;
         this.domain.selectedWorkOrderData.partNumber = null;
@@ -520,17 +521,19 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.resultAttachSettings.attachmentGrp = 0;
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
-        this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
+        this.selectDefectCode();
+        this.dataObject.inspPartRevision = null;
         this.componentDetails.partNumber = null;
         this.componentDetails.serialNumber = null;
         this.componentDetails.operatorResponsible = null;
         this.componentDetails.refDesignator = null;
         this.componentDetails.dateCode = null;
+        this.componentDetails.heatCode = null;
         this.componentDetails.lotCode = null;
         this.componentDetails.traceCode = null;
         this.componentDetails.supplier = null;
         this.componentDetails.siteCode = null;
-
         this.isMultiple = false; //set to single Defect
         this.dataObject.isPass = true;
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
@@ -643,6 +646,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     saveResultAttachments(attachmentGrp): void {
         $log.info('saveResultAttachments');
+        this.resultAttachSettings.attachmentGrp = attachmentGrp;
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
@@ -2662,8 +2666,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     updateDmWhereUsedList(): void {
-        this.resultAttachmentComponent.settings.prevAttachGrp = this.resultAttachmentComponent.settings.attachmentGrp;
-        this.resultAttachmentComponent.settings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+        this.resultAttachmentComponent.settings.prevAttachGrp = 0;
+        this.resultAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
+            null, "Test & Insp Result Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
     }
 }

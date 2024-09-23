@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CaHumanFactoryCategory ],
-  entryComponents: []
+  
 })
 class CaHumanFactoryCategoryModule { }
 

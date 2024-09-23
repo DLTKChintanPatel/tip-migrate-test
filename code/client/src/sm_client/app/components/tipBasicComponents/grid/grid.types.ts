@@ -1,5 +1,5 @@
 import { DxDataGridComponent } from "devextreme-angular";
-import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
+import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoLoadPanelComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent,
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent,
@@ -70,6 +70,13 @@ export type PagingConfig = {
     pageSize?: DxoPagingComponent["pageSize"]
  
 }
+
+export type GridLoadingPanelConfig = {
+    showIndicator?: DxoLoadPanelComponent["showIndicator"];
+    showPane?: DxoLoadPanelComponent["showPane"];
+    text?: DxoLoadPanelComponent["text"];
+}
+
 export type ScrollingConfig = {
     mode?: DxoScrollingComponent["mode"];
     showScrollbar?: DxoScrollingComponent["showScrollbar"];
@@ -141,6 +148,8 @@ export type TipGridConfig<TRowData> = {
     onOptionChanged?:($event: OptionChangedEvent) => any;
     onInitialized?: ($event: InitializedEvent) => any;
     onFocusedCellChanging?: ($event: FocusedCellChangingEvent) => any;
+    onFocusedCellChanged?: ($event:  FocusedCellChangedEvent) => any;
+
 
     // Other types
     columnChooser?: ColumnChooser,
@@ -157,7 +166,8 @@ export type TipGridConfig<TRowData> = {
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
-    masterDetail?: MasterDetailConfig
+    masterDetail?: MasterDetailConfig,
+    loadPanel?: GridLoadingPanelConfig,
     // preLoadEnabled?: PreLoadEnabled
 }
 

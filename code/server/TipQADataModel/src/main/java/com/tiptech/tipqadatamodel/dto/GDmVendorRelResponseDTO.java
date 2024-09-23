@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.util.Date;
+import java.util.List;
 
 
 public class GDmVendorRelResponseDTO extends BaseDTO {
@@ -18,7 +19,19 @@ public class GDmVendorRelResponseDTO extends BaseDTO {
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
+    private List<DmSupplierDTO> suppliers;
+
+    public java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> getDmNotifications() {
+        return dmNotifications;
+    }
+
+    public void setDmNotifications(java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotifications) {
+        this.dmNotifications = dmNotifications;
+    }
+
     private GDmVendorRel dmVendorRel;
+
+    private java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotifications;
 
     public GDmVendorRel getDmVendorRel() {
         return dmVendorRel;
@@ -61,5 +74,13 @@ public class GDmVendorRelResponseDTO extends BaseDTO {
 
     public void setRevisedBy(String revisedBy) {
         this.revisedBy = revisedBy;
+    }
+
+    public List<DmSupplierDTO> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(List<DmSupplierDTO> suppliers) {
+        this.suppliers = suppliers;
     }
 }

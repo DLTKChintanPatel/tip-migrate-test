@@ -93,7 +93,7 @@ import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryTransListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryTransListResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
@@ -148,15 +148,14 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
@@ -451,17 +450,11 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getAssetStatusList", method = RequestMethod.PUT)
     public GetAssetStatusListResponseDTO getAssetStatusList(@RequestBody GetAssetStatusListRequestDTO request) {
         GetAssetStatusListResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmGtMaintBase231", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233",
-        "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmGTCalibration231"};
+        //end point is being used from assetNumberFindForm
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = gageAndToolService.getAssetStatusList(request);
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAssetStatusListResponseDTO();
@@ -1013,7 +1006,7 @@ public class GageAndToolController {
         } catch (Throwable e) {
             response = new GtResultToolUsageHistResponseDTO();
             logger.error(e.getMessage(), e);
-            String message = org.apache.commons.lang.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            String message = org.apache.commons.lang3.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

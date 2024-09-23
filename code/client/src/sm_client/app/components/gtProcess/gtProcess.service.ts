@@ -4,7 +4,6 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import { AssetStatusRequestDTO } from '../../common/dataservice/dto/assetStatusRequestDTO.model';
 import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtPreventMaintenanceRequestDTO } from '../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
 import { GtPreventMaintenanceResponseListDTO } from '../../common/dataservice/dto/gtPreventMaintenanceResponseListDTO.model';
@@ -13,6 +12,8 @@ import { GtReverseRequestDTO } from '../../common/dataservice/dto/gtReverseReque
 import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { SaveUpdateGtProcessRequestDTO } from '../../common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
 import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
+import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { RecordLockingResponseDTO } from '../../common/dataservice/dto/recordLockingResponseDTO.model';
 
 
 @Injectable({
@@ -189,4 +190,8 @@ export class GtProcessService {
             .pipe(map(result => result.body));
     }
 
+    lockGtRecord(params: RecordLockingRequestDTO): Observable<RecordLockingResponseDTO> {
+        return this.angularDataService.lockRecord(params)
+            .pipe(map(response => response.body));
+    }
 }

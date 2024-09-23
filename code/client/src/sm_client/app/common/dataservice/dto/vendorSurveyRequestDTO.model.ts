@@ -4,4 +4,5 @@ export interface VendorSurveyRequestDTO {
     siteCode?: string;
     supplierNumber?: string;
     manageSupplierBySiteCode?: boolean;
+    defaultBusinessUnitSiteCode?: string;
 }

@@ -40,7 +40,7 @@ import java.util.HashMap;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -221,8 +221,8 @@ public class AttachmentController {
                 //MediaType myMediaType = new MediaType("application","msword");
                 //headers.setContentType(myMediaType);
                 String filename = attachment.getFilename();
-
-                headers.setContentDispositionFormData("attachment", filename);
+                String encodedFileName = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString()).replace("+", "%20");
+                headers.setContentDispositionFormData("attachment", encodedFileName);
                 //headers.setContentDispositionFormData("inline", filename);
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");

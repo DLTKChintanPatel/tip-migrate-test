@@ -34,6 +34,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-approvals',
@@ -117,7 +118,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
-			this.process(true);
+			this.process(true, true);
 		});
 
 		if (this.stateParams.reverse) {
@@ -177,7 +178,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 						}
 					} else {
 						if (this.notificationService) {
-							this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+							this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
 					}
 				}
@@ -405,9 +406,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
                 .subscribe(data => {
                     this.ncData.descriptionText = data.text;
+                    this.previousComments = this.ncData.descriptionText;
                 });
         } else {
             this.ncData.descriptionText = '';
+            this.previousComments =  '';
         }
     }
 
@@ -458,7 +461,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process(canAutoProcess: boolean = false): void {
+    process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
         if (canAutoProcess) {
             let approvedList = [];
             for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
@@ -474,6 +477,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
             if (count == 0) {
                 this.processToNextNcStatus();
+            } else {
+                if (processButtonPressed) {
+                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         }
     }
@@ -1238,9 +1246,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.showNcApprovalsWarning();
                 } else {
                     if (data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -1359,8 +1367,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.updateCommentsAttachment.settings.attachmentGrp;
         this.updateCommentsAttachment.settings.attachmentGrp = this.ncRecord.attachGrpAppr;
+        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

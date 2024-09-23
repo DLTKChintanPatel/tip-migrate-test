@@ -4,14 +4,14 @@ import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
-import { WorkInstructionDomain } from "../../workInstruction.domain";
+import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import angular from 'angular';
-import { addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
@@ -26,6 +26,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 
 @Component({
@@ -86,7 +87,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     specificInstructionAuditListHelper: GridHelper;
     opCodeCustomDataCalcGridHelper: GridHelper;
     customDataCalcGridGenericName: string;
-    specificInstructionAuditTrailListGridConfig: any
+    specificInstructionAuditTrailListGridConfig: any;
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
     @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
@@ -305,10 +307,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 [ 'view', [ 'fullscreen' ] ]
             ],
             'callbacks': {
-                // "onKeyup": function(e) {
-                //     console.log('Key is released:', e.keyCode);
-                // },
-                "onChange": function(contents, $editable) {
+                "onChange": (contents, $editable) => {
                     if (self.domain.workInstructions.recordEdited == false && self.canEditOrDeleteSpecificInstruction()
                         && self.domain.workInstructions.specificInstructionsHeaderText !== contents) {
                         self.updateSpecificInstructionText();
@@ -320,6 +319,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             self.findSubSelectorAndSetFont(selector);
                         }
                     }
+                    self.removeDuplicateCustomElement();
                 }
             },
             'height': 450,
@@ -331,6 +331,24 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             'disableDragAndDrop': true
         };
         return config;
+    }
+
+    createNewLineAndMoveCursor() {
+        // Create a new <br> element
+        let br = document.createElement('br');
+
+        // Get the current selection
+        let selection = window.getSelection();
+        let range = selection.getRangeAt(0);
+
+        // Insert the <br> element at the caret position
+        range.insertNode(br);
+
+        // Move the caret after the <br> element
+        range.setStartAfter(br);
+        range.setEndAfter(br);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
     findSubSelectorAndSetFont(selector) { /// simple DFS approach
@@ -348,7 +366,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     replaceFont(font) {
         font = font ? font.replace("\"", "").replace("'", "") : null;
         if (font) {
-            return "Unifont";
+            return "Open Sans";
         }
         return font;
     }
@@ -389,7 +407,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
 
         this.setAttachmentGrps();
-        this.htmlElementTemp = this.domain.workInstructions.specificInstructionsHeaderText;
+        this.htmlElementTemp = "";
+        this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText);
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
@@ -401,6 +420,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         this.summernoteDisabled = true;
                     } else {
                         $('.note-editable').attr('contenteditable', "true");
+                        $('#summernote').summernote('focus');
                         $('.note-editable').on('drop', (event) => {
                             event.preventDefault();
                         });
@@ -411,6 +431,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             } else {
                 setTimeout(() => {
                     $('.note-editable').attr('contenteditable', "true");
+                    $('#summernote').summernote('focus');
                     $('.note-editable').on('drop', (event) => {
                         event.preventDefault();
                     });
@@ -419,6 +440,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }, 500);
             }
         } else {
+            cleanInstructionEditor(this.elementRef);
+
             setTimeout(() => {
                 $('.note-editable').attr('contenteditable', "false");
                 this.summernoteDisabled = true;
@@ -577,8 +600,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
                         this.customDataCaptureView = data.elements;
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
-                        this.buildCustomDataElements(false);
                     }
+                    this.buildCustomDataElements(false);
                 }
             });
         }
@@ -615,32 +638,29 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
         }
         return html;
     }
 
     buildCustomDataElements(isAuditTrail) {
         let self = this;
-        let fillElements = this.getFillElements(isAuditTrail);
+        let fillElements = Array.from(this.getFillElements(isAuditTrail));
         let elementIdMap: Map<string | number, string | number> = new Map<string | number , string | number>();
-        for (var n = 0; n < fillElements.length; n++) {
-            let elemId = this.getElementIdFromID(fillElements[n].id);
+        fillElements.forEach((element: any) => {
+            let elemId = this.getElementIdFromID(element.id);
             if(!lodash.isEmpty(elementIdMap.get(elemId))) {
                 //preparing for paint all the segments freshly
-                removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
-                continue;
+                removeDataSegmentElementFromEditor(element.id, this.renderer);
+                return;
             }
-            elementIdMap.set(elemId, fillElements[n].id);
+            elementIdMap.set(elemId, element.id);
             //preparing for paint all the segments freshly
-            removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
-        }
-        elementIdMap.forEach((value: string | number, key: string | number) => {
-            if(key != 0 ) {
-                let html = this.getDataSegmentHtml(isAuditTrail, value)
-                self.cancelDataModified(isAuditTrail);
-            }
+            removeDataSegmentElementFromEditor(element.id, this.renderer);
         })
+        let parentSummernoteEditorElement = cleanInstructionEditor(this.elementRef);
+
+        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds);
         self.cancelDataModified(isAuditTrail);
     }
 
@@ -1186,7 +1206,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         //     let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
@@ -2171,9 +2191,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     setAttachmentGrps() {
@@ -2208,7 +2228,27 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         });
         this.visibleAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrpViewable;
         this.specificAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrp;
+        this.specificAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
+            null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    removeDuplicateCustomElement() {
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                const id = element.id;
+                if (id) {
+                  if (idMap.has(id) && !this.isNullOrUndefined(element.parentNode)) {
+                    element.parentNode.removeChild(element);
+                  } else {
+                    idMap.set(id, element);
+                  }
+                }
+            }
+        }
     }
 }
 

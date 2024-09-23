@@ -1,3 +1,4 @@
+import { isNullOrEmptyString } from "./objectUtils";
 
 export function stripTagsAndWhitespaceFromHTML(memoText: string): string {
     if (memoText) {
@@ -37,4 +38,8 @@ export function isNumericString(str): boolean {
     if (typeof str != "string") return false // we only process strings!  
     return !isNaN(+str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
            !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
+}
+
+export function areNonEmptyEqualStrings(a: string, b:string): boolean {
+    return !isNullOrEmptyString(a) && !isNullOrEmptyString(b) && a === b;
 }

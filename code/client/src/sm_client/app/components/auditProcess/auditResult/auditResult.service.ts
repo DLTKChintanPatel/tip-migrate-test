@@ -195,8 +195,11 @@ export class AuditResultService {
                 "caption":      lang.WEIGHT
             },
             {
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.score',
+                "editCellTemplate": 'scoreEditTemplate',
+                "cellTemplate": 'scoreViewTemplate',
                 "caption":   lang.SCORE
             },
             {
@@ -214,6 +217,7 @@ export class AuditResultService {
                 }
             },
             {
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment":    'center',
                 "dataField":    'amResult.pfCode',
                 "caption":      lang.PASS_OR_FAIL,
@@ -230,6 +234,7 @@ export class AuditResultService {
                 }
             },
             {
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment":          'center',
                 "dataField":          'amResult.caRequired',
                 "caption":            lang.CA_REQUIRED,
@@ -247,6 +252,7 @@ export class AuditResultService {
                 }
             },
             {
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.operationStatus',
                 "caption":   lang.CRITERIA_STATUS,

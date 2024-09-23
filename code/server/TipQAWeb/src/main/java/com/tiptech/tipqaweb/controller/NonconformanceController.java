@@ -83,16 +83,15 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 @RestController(value = "NonconformanceController")
@@ -1619,7 +1618,7 @@ public class NonconformanceController {
         ApprovalGroupResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsCauseCorrect349",
-                                        "NCtsApprovals349", "CHfrmChProcess502", "CHtsEvaluation503", "CHtsClosure503", "CHtsCause503", "CHtsApprovals503"};
+                                        "NCtsApprovals349", "CHfrmChProcess502", "CHtsEvaluation503", "CHtsClosure503", "CHtsCause503", "CHtsApprovals503", "CMfrmCmProcess1130"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2085,7 +2084,7 @@ public class NonconformanceController {
     ncPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ncPwAdminResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "NCfrmNcProcess65", "IPfrmIpInspect4", "GTfrmGTCalibration231", "DMtsEvaluation659", "CHfrmChProcess502", "ACfrmGMotd326"};
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "NCfrmNcProcess65", "IPfrmIpInspect4", "GTfrmGTCalibration231", "DMtsEvaluation659", "CHfrmChProcess502", "ACfrmGMotd326", "SFEfrmSfeProcess822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -2996,6 +2995,29 @@ public class NonconformanceController {
         } catch (Exception e) {
             response = new NcActionHistoryResponseDTO();
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nc/getLinkedNCCount", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetLinkedNCCountResponseDTO getOpenLinkedNCCount(@RequestBody GetTotalNcQtyForLinkedNCRequestDTO req) {
+        GetLinkedNCCountResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpFirstReceipt121", "RIfrmRIInspect2", "RIfrmRiFirstArticle70"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceService.getTotalLinkedNC(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            response = new GetLinkedNCCountResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
         return response;

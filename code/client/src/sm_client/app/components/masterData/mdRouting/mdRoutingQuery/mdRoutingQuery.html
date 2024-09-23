@@ -62,12 +62,9 @@
                             maxlength="50" (focus)="helpModalListener(vari[0].ORIGINAL_ROUTE_CODE, 'Original_Route_Code', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:8')" >
                         </div>
                         <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].NC_NUMBER}}">{{vari[0].NC_NUMBER}}</label>
-                            <input id='mdRoutingQuery9' type="text" class="form-control uppercase" [(ngModel)]="queryData.ncNumber" name="none" autocomplete="off"
-                            maxlength="10" (focus)="helpModalListener(vari[0].NC_NUMBER, 'NC_Number', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:9')" >
-                            <span (click)="openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
+                            <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                            <input id='mdRoutingQuery12' type="text" class="form-control" [(ngModel)]="queryData.revisedBy" name="none" autocomplete="off"
+                            maxlength="8" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:12')" >
                         </div>
                     </div>
                     <div class="row">
@@ -87,11 +84,6 @@
                                     </div>
                                 </div>
                             </fieldset>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
-                            <input id='mdRoutingQuery12' type="text" class="form-control" [(ngModel)]="queryData.revisedBy" name="none" autocomplete="off"
-                            maxlength="8" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:12')" >
                         </div>
                     </div>
                     

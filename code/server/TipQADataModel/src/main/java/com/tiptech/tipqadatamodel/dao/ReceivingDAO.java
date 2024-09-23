@@ -58,7 +58,7 @@ import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -70,10 +70,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.text.SimpleDateFormat;
@@ -1608,7 +1608,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.R_STATUS, \n");
         sql.append("  G_PROJECT.PROJECT_DESC, \n");
         sql.append("  RI_RECORD.PURCHASING_UOM, \n");
-        sql.append("  RI_RECORD.BUSINESS_UNIT \n");
+        sql.append("  RI_RECORD.BUSINESS_UNIT, \n");
+        sql.append("  RI_RECORD.RECEIPT_NUM \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1683,6 +1684,8 @@ public class ReceivingDAO extends BaseDAO {
                 sql.append("\n");
             }
         }
+
+        sql.append(" ORDER BY RI_RECORD.RI_RECORD_PK \n");
 
         logger.debug("queryRiList: " + sql.toString());
 
@@ -1891,7 +1894,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 101;
+                int i = 102;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1914,6 +1917,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setWdsProjectDesc((String)item[99]);
             dto.setPurchasingUom((String) item[100]);
             dto.setBusinessUnit((String) item[101]);
+            dto.setReceiptNum((String) item[102]);
             results.add(dto);
         }
 
@@ -2399,7 +2403,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
         sql.append("RI_TRANSACT.SHELF_LIFE_EXPIRE, \n");
         sql.append("G_MANUFACTURER.MANUFACTURER_DESC, \n");  // 35
-        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER\n");
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER, \n");
+        sql.append("RI_TRANSACT.CUSTOM1, \n");
+        sql.append("RI_TRANSACT.CUSTOM2, \n");
+        sql.append("RI_TRANSACT.CUSTOM3 \n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :businessUnits ) \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
@@ -2477,6 +2484,10 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setManufacturerDesc((String)item[35]);
             dto.setInventoryItemNumber((String) item[36]);
+            dto.setCustom1((String)item[37]);
+            dto.setCustom2((String)item[38]);
+            dto.setCustom3((String)item[39]);
+
             return dto;
         } else {
             return null;
@@ -3538,7 +3549,7 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public RiNumCustDataCalcHist saveRiNumCustomDataCalcHist(RiNumCustDataCalcHist riNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         riNumCustDataCalcHist.setCustomDataCalc(clob);
         boolean success = saveOrUpdate(riNumCustDataCalcHist);
         if(success) {
@@ -3805,8 +3816,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("	   GT_CAL_RECORD.GTSN \n");
         sql.append("FROM RI_RESULT_TOOL_USAGE \n");
         sql.append("LEFT JOIN AC_IDS ON ( \n");
-        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID AND \n");
-        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = AC_IDS.DFLT_BUSINESS_UNIT) \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID) \n");
         sql.append("LEFT JOIN GT_MASTER ON ( \n");
         sql.append("	RI_RESULT_TOOL_USAGE.TOOL_NUM = GT_MASTER.TOOL_NUM AND \n");
         sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) \n");
@@ -3986,7 +3996,7 @@ public class ReceivingDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select * from RI_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
+        sql.append("select RI_PWADMIN.* from RI_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
         sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         Session session = sessionFactory.getCurrentSession();
@@ -4033,7 +4043,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.RI_FIRST_ARTICLE_ID, \n");
         sql.append("fr.REVISION, \n");   // 25
         sql.append("fr.ORIGINATING_BUSINESS_UNIT, \n");
-        sql.append("rec.WORK_ORDER \n");
+        sql.append("rec.WORK_ORDER, \n");
+        sql.append("fr.FAI_SCOPE_MTSN \n");
         sql.append("from ri_first_article fr \n");
         sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
@@ -4184,6 +4195,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setOriginatingBusinessUnit((String) item[26]);
                 dto.setWorkOrder((String) item[27]);
+                dto.setFaiScopeMtsn(item[28] != null? ( (BigDecimal) item[28] ).longValueExact(): 0l);
                 resultList.add(dto);
             }
         }
@@ -4343,7 +4355,7 @@ public class ReceivingDAO extends BaseDAO {
     public List<RiSetup> getLatestRiSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM RI_SETUP A" );
         sb.append( " WHERE A.RISETUP_SN = " );
         sb.append( " (SELECT MAX(B.RISETUP_SN) " );

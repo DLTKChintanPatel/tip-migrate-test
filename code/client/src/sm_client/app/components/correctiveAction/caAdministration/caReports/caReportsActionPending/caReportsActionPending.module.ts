@@ -48,7 +48,7 @@ import { caReportsActionPendingState } from './caReportsActionPending.state';
     })
   ],
   declarations: [ CaReportsActionPending ],
-  entryComponents: []
+  
 })
 class CaReportsActionPendingModule { }
 

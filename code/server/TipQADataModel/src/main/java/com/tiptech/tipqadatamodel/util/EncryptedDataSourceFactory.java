@@ -39,7 +39,7 @@ public class EncryptedDataSourceFactory extends BasicDataSourceFactory {
     }
     
     @Override
-    public Object getObjectInstance(Object obj, Name name, Context context, Hashtable<?, ?> environment) throws InvalidKeyException, IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, Exception {
+    public Object getObjectInstance(Object obj, Name name, Context context, Hashtable<?, ?> environment)  {
         BasicDataSource ds = null;
         try {
             log.debug(
@@ -57,7 +57,7 @@ public class EncryptedDataSourceFactory extends BasicDataSourceFactory {
             }
         } catch (Exception ex) {
             log.error("Exception occured during DB initialization : " + ex.getMessage(), ex);
-            throw ex;
+//            throw ex;
         }
         return ds;
     }

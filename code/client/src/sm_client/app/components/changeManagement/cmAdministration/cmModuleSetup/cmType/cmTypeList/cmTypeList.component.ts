@@ -45,8 +45,8 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         });
 
         this.subscribeToEventQueueService(this.domain, "CM_SHOW_HISTORY_CHANGED", () => {
-            this.clearSortAndFilter();
             this.cmTypeListGridDataSource.refreshMapSource();
+            this.cmTypeListGridHelper.clearSortAndFilter(this.dataGrid, this.cmTypeListGridHelper);
             this.changeSelectedRow();
         });
 
@@ -85,7 +85,12 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                     this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeList) {
-                        data.cmTypeList.forEach(record => record.dateModified = dateToFrmtDateDetailed(record.dateModified));
+                        data.cmTypeList.forEach((record) => {
+                            record.dateModified = dateToFrmtDateDetailed(record.dateModified);
+                            if (record.cmStyle != 'documentManagementChangeRequest') {
+                                record.reqDmNumber = 'F';
+                            }
+                        });
                         this.domain.cmTypeGridData = lodash.cloneDeep(data.cmTypeList);
                         this.domain.cmTypeGridResults = lodash.cloneDeep(data.cmTypeList);
 
@@ -112,7 +117,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.paging = {
             "enabled":  false,
@@ -164,15 +169,6 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
             }, 0);
         });
-    }
-
-    clearSortAndFilter(): void {
-        let dataGrid = this.dataGrid.getGridInstance();
-        if (dataGrid) {
-            dataGrid.clearSorting();
-            dataGrid.clearFilter();
-            this.cmTypeListGridHelper.flashSelectedGridConfig();
-        }
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {

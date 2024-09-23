@@ -90,6 +90,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     rskTaskPlanGridData: RskTaskPlan[];
     potentialAreasOfImpactList: RskPotAreaOfImpact[];
     showDetailed: boolean;
+    topicSubscribers: any[] = [];
     constructor () {
         super();
         this.userData = {};

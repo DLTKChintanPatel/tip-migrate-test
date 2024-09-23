@@ -9,6 +9,7 @@ import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChIntegrationService } from './chIntegration.service';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'ch-integration',
@@ -29,7 +30,7 @@ export class ChIntegrationComponent extends ChTypeCommonController implements On
     }
 
     loadNcTypes(): void {
-        if (!this.domain.ncTypes) {
+        if (listNullOrEmpty(this.domain.ncTypes)) {
             let params: NcTypeRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "modLinkFrom":  "CH"

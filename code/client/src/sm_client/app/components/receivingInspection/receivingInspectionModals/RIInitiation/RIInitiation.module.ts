@@ -13,6 +13,7 @@ import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
 import { RiTraceableElementSelectModule } from "../riTraceableElementSelect/riTraceableElementSelect.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";
 
 @NgModule({
   imports: [
@@ -28,10 +29,11 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
     RISerialNumberModule,
     RiTraceableElementSelectModule,
     TipAttributeDirectivesModule,
+    ProgramFindFormModule,
 
 ],
   declarations: [RIInitiation],
-  entryComponents: [],
+  
   exports:[RIInitiation]
 })
 export class RIInitiationModule { }

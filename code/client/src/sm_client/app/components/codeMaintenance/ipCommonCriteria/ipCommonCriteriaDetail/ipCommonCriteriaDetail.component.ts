@@ -479,10 +479,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
               $log.info('onContentReady', e);
               superOnContentReady(e);
           };
-        
-        gridConfig['editing'] = {
-            "mode": 'column',
-        };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -719,7 +715,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.ipCommonCriteriaDomain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
-                this.critRecord.aql = null;
             } else {
                 this.aqlDisable = false;
             }
@@ -968,7 +963,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.critRecord = {};
         this.critRecord.measurementType = "A";
         this.critRecord.planCode = this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt ? this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt : "";
-        this.critRecord.aql = this.ipCommonCriteriaDomain.ipSetup.aqlDflt ? this.ipCommonCriteriaDomain.ipSetup.aqlDflt : "";
+        this.critRecord.aql = this.ipCommonCriteriaDomain.ipSetup.aqlDflt ? this.ipCommonCriteriaDomain.ipSetup.aqlDflt : 0;
         this.critRecord.inspectionLevel = this.ipCommonCriteriaDomain.ipSetup.inspLevelDflt ? this.ipCommonCriteriaDomain.ipSetup.inspLevelDflt : "";
         this.critRecord.units2 = this.ipCommonCriteriaDomain.ipSetup.defUnits ? this.ipCommonCriteriaDomain.ipSetup.defUnits : "";
         this.critRecord.classification = this.ipCommonCriteriaDomain.ipSetup.dfltClassification ? this.ipCommonCriteriaDomain.ipSetup.dfltClassification : "";

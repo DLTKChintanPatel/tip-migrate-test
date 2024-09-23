@@ -100,7 +100,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Clob;
@@ -2747,8 +2747,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         hostRecordDate = (Date) queryResult[0];
 
-                        StgRouting stgRouting = new StgRouting();
-                        stgRouting.generateDefaultValues(agentInfo);
+                        StgRouting stgRouting = populateDefaultValuesForStgRouting(agentInfo);
                         stgRouting.setHostLastModifiedDate(hostRecordDate);
                         stgRouting.setHostOrganization((queryResult[1] != null)? queryResult[1].toString() : "");
 
@@ -2765,11 +2764,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setOperationCode((queryResult[12] != null)? (String) queryResult[12] : "  ");
                         stgRouting.setOperationDesc(Objects.toString(queryResult[15], null));
 
-                        stgRouting.setRoutingSequenceId(1L);
-
-                        stgRouting.setSupersedePrev("F");
-                        stgRouting.setLaunchExternalType("N");
-                        stgRouting.setAltOperation("N");
                         stgRouting.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgRouting.setStepOrderSub((queryResult[13] != null)? ((Number)queryResult[13]).longValue() : 1L);
                         stgRouting.setWorkCenter(Objects.toString(queryResult[14], null));
@@ -2791,6 +2785,19 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             completeAgentLogForAgent("Routing", interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private StgRouting populateDefaultValuesForStgRouting(AgentInfoDTO agentInfo) {
+        StgRouting stgRouting = new StgRouting();
+        stgRouting.generateDefaultValues(agentInfo);
+        stgRouting.setAltOperation("N");
+        stgRouting.setLaunchExternalType("N");
+        stgRouting.setOpControlInspection("F");
+        stgRouting.setOpControlManufacturing("F");
+        stgRouting.setOpControlOsp("F");
+        stgRouting.setRoutingSequenceId(1L);
+        stgRouting.setSupersedePrev("F");
+        return stgRouting;
     }
 
     @Override

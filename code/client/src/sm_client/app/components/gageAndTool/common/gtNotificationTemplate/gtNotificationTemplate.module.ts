@@ -15,7 +15,7 @@ import { gtNotificationTemplateState } from "./gtNotificationTemplate.state";
   
   ],
   declarations: [ GtNotificationTemplate],
-  entryComponents: []
+  
 })
 class GtNotificationTemplateModule { }
 

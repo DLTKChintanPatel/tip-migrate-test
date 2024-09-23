@@ -15,6 +15,7 @@ import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumbe
 import { ReceiverFindFormModule } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { NonconformanceFindFormModule } from "../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module";
 
 @NgModule({
   imports: [
@@ -30,6 +31,7 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    NonconformanceFindFormModule,
     UIRouterModule.forChild({
       states: [
         ncVoidQueryState

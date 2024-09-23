@@ -43,6 +43,7 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { EventInfo } from 'devextreme/events';
 import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 
 @Component({
     selector: 'supplier-category',
@@ -114,6 +115,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     certValue: Record<string, string>;
     ratingOptions: Record<string, string>;
     SkipLotRatingOptions: Record<string, string>;
+    integrateSmPartStatusDm: string;
 
     // correctiveActionTab
     caPoints: number;
@@ -522,7 +524,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let gridConfig: TipGridConfig<SrCategoryDTO> = GridComponent.getGridDefaultConfig(this.categoryListGridContainer);  // Load default config from Grid Component
         gridConfig.columns = this.supplierCategoryService.getListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":' row',
+            "mode":'row',
         };
         gridConfig.scrolling = {
             "mode":            "standard",
@@ -966,6 +968,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.caStatusRate = this.srCategorySpecificData?.supplierCategory?.caStatusRate;
         this.useCaCcaCode = this.srCategorySpecificData?.supplierCategory?.useCaCcaCode;
         this.ncAllowNegative = this.srCategorySpecificData?.supplierCategory?.ncAllowNegative;
+        this.integrateSmPartStatusDm = this.srCategorySpecificData?.supplierCategory?.integrateSmPartStatusDm ;
 
         // History
         this.historyGridData = this.srCategorySpecificData?.supplierCategoryHist;
@@ -1165,6 +1168,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.caStatusRate = "";
         this.useCaCcaCode = "F";
         this.ncAllowNegative = "F";
+        this.integrateSmPartStatusDm = "F";
 
         // caTab
         this.caPoints = null;
@@ -1474,7 +1478,9 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "useWorkDays":                      this.useWorkDays,
             "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
             "lockParentVNumberFld":             this.lockParentVNumberFld,
-            "parentVNumberValidate":            this.parentVNumberValidate
+            "parentVNumberValidate":            this.parentVNumberValidate,
+            "ncAllowNegative":                  this.ncAllowNegative,
+            "integrateSmPartStatusDm":          this.integrateSmPartStatusDm
         };
 
         let isValidSrCategory: boolean = this.validateSrcategorySetup();
@@ -1993,6 +1999,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     updateDmWhereUsedList(): void {
         this.commentAttachment.settings.prevAttachGrp = this.prevAttachmentGrp;
         this.commentAttachment.settings.attachmentGrp = this.commentAttachSettings.attachmentGrp;
+        this.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.srCategorySpecificData.supplierCategory.srCategory, null, null, "Supplier Category Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
     }
 }

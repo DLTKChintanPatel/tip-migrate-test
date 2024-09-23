@@ -74,7 +74,8 @@ export class NcApprovalsService {
             {
                 "alignment":    'center',
                 "dataField":    'presp',
-                "caption":      lang["RESP_FOR_APPROVAL"]
+                "caption":      lang["RESP_FOR_APPROVAL"],
+                "cellTemplate": "prespDrillDown"
             },
             {
                 "alignment": 'center',
@@ -86,7 +87,8 @@ export class NcApprovalsService {
             {
                 "alignment":    'center',
                 "dataField":    'approvedby',
-                "caption":      lang["TRANSACTED_BY"]
+                "caption":      lang["TRANSACTED_BY"],
+                "cellTemplate": "approvedbyDrillDown"
             },
             {
                 "alignment": 'center',

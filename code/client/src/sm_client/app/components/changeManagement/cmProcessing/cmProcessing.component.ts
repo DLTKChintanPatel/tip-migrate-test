@@ -58,6 +58,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import DxDataGrid, { CellPreparedEvent, Column } from 'devextreme/ui/data_grid';
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 interface CmProcessingRecord extends ExtendedCmRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -1583,25 +1584,23 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     saveCmProcessingRelationChanges(): void {
         let record: CmEngChngReqRelDTO = lodash.cloneDeep(this.currentProcessingGridRecord);
-        if (this.validateGridRecordBeforeSave(record)) {
-            let params: CmEngChngReqRelSaveDeleteRequestDTO = {
-                "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
-                "businessUnit":    this.userData.businessUnit
-            };
+        let params: CmEngChngReqRelSaveDeleteRequestDTO = {
+            "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
+            "businessUnit":    this.userData.businessUnit
+        };
 
-            this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (data.cmEngChngReqRel) {
-                    let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
-                    if (index != -1) {
-                        this.cmProcessingGridData[index] = data.cmEngChngReqRel;
-                    }
-                    this.clearFlags();
-                    this.addCustomElementDataToCmProcessingGridRecords();
+        this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data.cmEngChngReqRel) {
+                let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
+                if (index != -1) {
+                    this.cmProcessingGridData[index] = data.cmEngChngReqRel;
                 }
-            });
-        }
+                this.clearFlags();
+                this.addCustomElementDataToCmProcessingGridRecords();
+            }
+        });
     }
 
     openDeleteRelationConfirmation(): void {
@@ -1906,20 +1905,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         });
     }
 
-    validateGridRecordBeforeSave(record: CmEngChngReqRelDTO): boolean {
-        this.validationWarningMessage = "";
-
-        this.validateGridRequiredCustomFields(record);
-        this.validateGridRequiredNonCustomFields(record);
-
-        if (!isNullOrEmptyString(this.validationWarningMessage)) {
-            this.showWarningMessage(this.validationWarningMessage);
-            return false;
-        }
-
-        return true;
-    }
-
     clearProcessingGridFieldsValues(processingGridRowIndex: number, columnFieldName: string): void {
         if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
             if (!this.domain.processingGridDataEdited) {
@@ -1989,6 +1974,21 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        let processingCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "processingComment");
+        if (processingCommentAttach) {
+            processingCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Processing Comments", this.cmRecord.cmsn);
+        }
+        let changeDescCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "changeDescComment");
+        if (changeDescCommentAttach) {
+            changeDescCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Change Description", this.cmRecord.cmsn);
+        }
+        let reasonForChangeCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "reasonForChangeComment");
+        if (reasonForChangeCommentAttach) {
+            reasonForChangeCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Reason For Change", this.cmRecord.cmsn);
+        }
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

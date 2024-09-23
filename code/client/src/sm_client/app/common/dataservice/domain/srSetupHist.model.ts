@@ -131,4 +131,5 @@ export interface SrSetupHist extends DomainBase {
     includeDpmoCalc?: string;
     lockParentVNumberFld?: string;
     parentVNumberValidate?: string;
+    integrateSmPartStatusDm?: string;
 }

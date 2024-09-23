@@ -5,6 +5,18 @@ import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 public class DmWhereUsedDTO extends DmWhereUsed {
     private long prevAttachGrp;
 
+    public DmWhereUsedDTO() {
+    }
+
+    public DmWhereUsedDTO(long attachmentGrp, String moduleType, String businessUnit,
+                          String partAssetNum, String attachBarName) {
+        this.setAttachmentGrp(attachmentGrp);
+        this.setModuleType(moduleType);
+        this.setBusinessUnit(businessUnit);
+        this.setPartAssetNum(partAssetNum);
+        this.setAttachBarName(attachBarName);
+    }
+
     public long getPrevAttachGrp() {
         return prevAttachGrp;
     }

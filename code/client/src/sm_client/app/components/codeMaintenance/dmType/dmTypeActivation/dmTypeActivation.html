@@ -10,14 +10,14 @@
                             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DM_TYPE_CODE">{{vari[0].DM_TYPE_CODE}}</label>
                             <input type="text" id="dmTypeCode" capitalize="true"
                                 [disabled]="(domain.dmType.dmTypePk > 0)" class="form-control"
-                                [(ngModel)]="domain.dmType.dmTypeCode" name="dmTypeCode" autocomplete="off"
+                                [(ngModel)]="domain.dmType.dmTypeCode" name="dmTypeCode" autocomplete="off" maxlength="30"
                                 (focus)="helpModalListener(vari[0].DM_TYPE_CODE, 'DM_Type', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:0')" />
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
                             <input id='dmTypeActivation1' type="text" class="form-control" [(ngModel)]="domain.dmType.typeDesc"
                                 (ngModelChange)="domain.setEditedDMType('typeDesc', domain.dmType.typeDesc);"
-                                [disabled]="screenIsViewOnly" name="none" autocomplete="off"
+                                [disabled]="screenIsViewOnly" name="none" autocomplete="off" maxlength="60"
                                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:1')" />
                         </div>
                         <div class="col-md-3">
@@ -245,9 +245,10 @@
                                         [attr.title]="vari[0].AUTO_FILL_OWNER">{{vari[0].AUTO_FILL_OWNER}}</label>
                                     <input id='dmTypeActivation13' type="text" class="form-control  has-feedback" id="autoAssignDocOwner"
                                         [(ngModel)]="domain.dmType.autoAssignDocOwner"
-                                        [disabled]="domain.screenIsViewOnly"
-                                        (ngModelChange)="domain.setEditedDMType('autoAssignDocOwner', domain.dmType.autoAssignDocOwner);" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTO_FILL_OWNER, 'Auto_Document_Processing_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:21')"><span
-                                        (click)="lookupAssignedTo()"
+                                        (ngModelChange)="domain.setEditedDMType('autoAssignDocOwner', domain.dmType.autoAssignDocOwner);"
+                                        [disabled]="domain.screenIsViewOnly" maxlength="8" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].AUTO_FILL_OWNER, 'Auto_Document_Processing_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:21')" />
+                                    <span (click)="lookupAssignedTo()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                         class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>

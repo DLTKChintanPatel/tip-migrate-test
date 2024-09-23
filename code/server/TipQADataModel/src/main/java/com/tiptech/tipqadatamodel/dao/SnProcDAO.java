@@ -22,7 +22,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -34,7 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -107,7 +107,7 @@ public class SnProcDAO extends BaseDAO {
 //        sb.append( "        	      from SN_SETUP  " );
 //        sb.append( "		     where BUSINESS_UNIT = :BUSINESS_UNIT) " );
 //
-//        SQLQuery query = session.createSQLQuery( sb.toString() );
+//        SQLQuery query = session.createNativeQuery( sb.toString() );
 //        query.addEntity( SnSetup.class );
 //        query.setParameter( "BUSINESS_UNIT", businessUnit );
 //        SnSetup snSetup = (SnSetup) query.uniqueResult();
@@ -250,7 +250,7 @@ public class SnProcDAO extends BaseDAO {
         session.saveOrUpdate( snTransCurr );
         session.flush();
 
-        SnTransCurr savedCurr = getSnTranCurrRecord(snTransCurr.getPartNumber(), snTransCurr.getSerialnum(), snTransCurr.getBusinessUnit(), session);
+        SnTransCurr savedCurr = getSnTransCurrRec(snTransCurr.getBusinessUnit(), snTransCurr.getSnsn(), session);
         
         SnTransCurrAudit snTransCurrAudit = new SnTransCurrAudit();
         PropertyHelper.copyProperties( savedCurr, snTransCurrAudit );
@@ -1795,9 +1795,13 @@ public class SnProcDAO extends BaseDAO {
         response.setTraceElementStatusList(recordList);
         return response;
     }
-    
-    public SnTransCurr getSnTransCurrRec ( String businessUnit, long snsn) {
+
+    public SnTransCurr getSnTransCurrRec (String businessUnit, long snsn) {
         Session session = sessionFactory.getCurrentSession();
+        return getSnTransCurrRec(businessUnit, snsn, session);
+    }
+    
+    public SnTransCurr getSnTransCurrRec (String businessUnit, long snsn, Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));

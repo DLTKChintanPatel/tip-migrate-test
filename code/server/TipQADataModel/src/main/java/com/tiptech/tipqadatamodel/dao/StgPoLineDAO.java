@@ -15,11 +15,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -258,6 +256,27 @@ public class StgPoLineDAO extends BaseDAO{
         return gClauseCode;
     }
 
+    public GClauseCode getClauseCode(String businessUnit, String clauseCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit",businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode",clauseCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<GClauseCode> gClauseCodeList = queryList(GClauseCode.class, conditions, session);
+        GClauseCode gClauseCode = null;
+        if (gClauseCodeList.size() > 0) {
+            gClauseCode = gClauseCodeList.get(0);
+        }
+        if(Objects.isNull(gClauseCode)) {
+            gClauseCode = new GClauseCode();
+            gClauseCode.setRStatus("A");
+            gClauseCode.setClauseCode(clauseCode);
+            gClauseCode.setBusinessUnit(businessUnit);
+        }
+        return gClauseCode;
+    }
+
 
     public List<StgPoLineItemClause> getPolineItemClauses(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -282,7 +301,7 @@ public class StgPoLineDAO extends BaseDAO{
             tx.setTimeout(1000);
             StringBuilder sb = new StringBuilder(200);
             sb.append("DELETE FROM RI_PO_LINE_ITEM_CLAUSE WHERE RI_PO_LINE_ITEM_CLAUSE_PK = :PK");
-            NativeQuery query = session.createSQLQuery(sb.toString());
+            NativeQuery query = session.createNativeQuery(sb.toString());
             query.setParameter("PK", pk);
             query.executeUpdate();
             tx.commit();

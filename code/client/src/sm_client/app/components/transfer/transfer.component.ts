@@ -703,6 +703,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
     }
 
     reAuthAttemptNo() {
+        window.localStorage.clear();
 		setTimeout(() => {
             window.close();
         }, 2000);
