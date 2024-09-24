@@ -6458,11 +6458,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupViewOnly() {
-        return this.isStatusViewOnly 
-                || this.objectIsNullOrEmpty(this.ncLineItem)
-                || (this.ncRecord.ncStatus != 'WD' && this.ncRecord.ncStatus != 'CLS' && this.ncRecord.ncStatus != 'VD' && (this.ncPwAdmin.alwEditWoRev === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || (this.ncRecord.ncStatus === 'CLS' && (this.ncPwAdmin.alwEditWoRevCls === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || !this.screenPerm;
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWd === 'F' && this.ncRecord.ncStatus != 'WD');
     }
 
     popupDataOkclicked(): void {
@@ -6480,7 +6476,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupRequired() {
-        return (this.ncType?.frcCmpltDisPop == 'T');
+        return (this.ncType?.frcCmpltDisPop == 'T' && this.ncRecord?.ncStatus == 'WD');
     }
 
     getAllAttachments() {
