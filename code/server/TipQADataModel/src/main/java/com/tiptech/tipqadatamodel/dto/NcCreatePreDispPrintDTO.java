@@ -1,6 +1,9 @@
 // LINT_TAG B7FA0970C18855A172D42252294E4F252AAD1671F0049ACBA26FCFC849CF312
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 
 import java.util.List;
@@ -32,10 +35,16 @@ public class NcCreatePreDispPrintDTO {
     private String parentDocumentModule;
     private String parentDocumentSN;
     private List<DataSegmentForReportDTO> dataSegmentList;
-
     private List<NcPopup> ncPredispPopup2List;
+    private List<NcPopup> ncPredispPopup4List;
+    private List<NcPopup> ncPredispPopup1List;
+    private List<NcGenericPop8> ncPredispPopup7List;
+    private List<NcPopup> ncPredispPopup3List;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+    private Long popupId;
     private boolean showCauseCode;
     private boolean showPreDisp;
+    private List<NcGenericPop6> ncGenericPop6List;
 
     public String getLetter() {
         return letter;
@@ -267,5 +276,59 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcPredispPopup2List(List<NcPopup> ncPredispPopup2List) {
         this.ncPredispPopup2List = ncPredispPopup2List;
+    }
+
+    public List<NcPopup> getNcPredispPopup4List() {
+        return ncPredispPopup4List;
+    }
+
+    public void setNcPredispPopup4List(List<NcPopup> ncPredispPopup4List) {
+        this.ncPredispPopup4List = ncPredispPopup4List;
+    }
+
+    public List<NcPopup> getNcPredispPopup1List() {
+        return ncPredispPopup1List;
+    }
+
+    public void setNcPredispPopup1List(List<NcPopup> ncPredispPopup1List) {
+        this.ncPredispPopup1List = ncPredispPopup1List;
+    }
+
+    public List<NcGenericPop8> getNcPredispPopup7List() {
+        return ncPredispPopup7List;
+    }
+
+    public void setNcPredispPopup7List(List<NcGenericPop8> ncPredispPopup7List) {
+        this.ncPredispPopup7List = ncPredispPopup7List;
+    }
+
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
+    }
+
+    public List<NcPopup> getNcPredispPopup3List() {
+        return ncPredispPopup3List;
+    }
+
+    public void setNcPredispPopup3List(List<NcPopup> ncPredispPopup3List) {
+        this.ncPredispPopup3List = ncPredispPopup3List;
+    }
+    public List<NcGenericPop6> getNcGenericPop6List() {
+        return ncGenericPop6List;
+    }
+    public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
+        this.ncGenericPop6List = ncGenericPop6List;
     }
 }

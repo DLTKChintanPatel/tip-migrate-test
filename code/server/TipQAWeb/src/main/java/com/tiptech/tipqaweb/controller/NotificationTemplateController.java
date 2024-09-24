@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -34,7 +34,7 @@ public class NotificationTemplateController {
     public @ResponseBody GetNotificationTemplateResponseDTO getNotificationTemplates(@RequestBody GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"APQfrmApqType1080", "DMfrmDmType651", "CAfrmCaType416", "FMEfrmFmeType", "NCfrmNcType372", "RSKfrmRskType1124"};
+        String[] menuAccessMapValues = {"APQfrmApqType1080", "DMfrmDmType651", "CAfrmCaType416", "FMEfrmFmeType", "NCfrmNcType372", "RSKfrmRskType1124", "MDfrmPlanningApprovalType953"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {

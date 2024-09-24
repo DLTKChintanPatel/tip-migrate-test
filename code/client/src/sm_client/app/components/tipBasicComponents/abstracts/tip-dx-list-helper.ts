@@ -431,9 +431,9 @@ export class TipDxListHelper {
     }
 
     static initDragging ( gridInstance, popupContent ) {
-        let firstChild = $(popupContent).children().first();
-        if(firstChild.length > 0) {
-            firstChild.addClass('dx-scrollable-native dx-scrollable-native-generic');
+        let scrollElement = $(popupContent).find(".dx-scrollable");
+        if(scrollElement.length > 0) {
+            scrollElement.addClass('dx-scrollable-native dx-scrollable-native-generic');
         }
 
         $(popupContent).find(".dx-scrollable-scrollbar").remove();
