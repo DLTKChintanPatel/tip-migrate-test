@@ -10204,8 +10204,11 @@ public class NonconformanceService {
 
         for(NclineC line: ccaLines) {
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                popupCodeFieldSet.addAll(this.validateNcConclusionPopup(ncSn, line.getNcLetter(), 0)); // 0 means no line
-                letterSet.add(line.getNcLetter());
+                Set<String> emptyFieldSet = this.validateNcConclusionPopup(ncSn, line.getNcLetter(), 0);
+                if(!emptyFieldSet.isEmpty()) {
+                    popupCodeFieldSet.addAll(emptyFieldSet); // 0 means no line
+                    letterSet.add(line.getNcLetter());
+                }
             }
         }
 
@@ -10219,8 +10222,11 @@ public class NonconformanceService {
 
         for(NclineD line: dispositionLines) {
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                popupCodeFieldSet.addAll(this.validateNcConclusionPopup(ncSn, line.getNcLetter(), line.getLineNumber()));
-                letterSet.add(line.getNcLetter() + line.getLineNumber());
+                Set<String> emptyFieldSet = this.validateNcConclusionPopup(ncSn, line.getNcLetter(), line.getLineNumber());
+                if(!emptyFieldSet.isEmpty()) {
+                    popupCodeFieldSet.addAll(emptyFieldSet);
+                    letterSet.add(line.getNcLetter() + line.getLineNumber());
+                }
             }
         }
 
@@ -10234,8 +10240,11 @@ public class NonconformanceService {
 
         for(NclineCls line: closureLines) {
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                popupCodeFieldSet.addAll(this.validateNcConclusionPopup(ncSn, line.getNcLetter(), line.getLineNumber()));
-                letterSet.add(line.getNcLetter() + line.getLineNumber());
+                Set<String> emptyFieldSet = this.validateNcConclusionPopup(ncSn, line.getNcLetter(), line.getLineNumber());
+                if(!emptyFieldSet.isEmpty()) {
+                    popupCodeFieldSet.addAll(emptyFieldSet);
+                    letterSet.add(line.getNcLetter() + line.getLineNumber());
+                }
             }
         }
 
@@ -10244,7 +10253,7 @@ public class NonconformanceService {
 
     private String prepareMessageForMissingPopupData(Set<String> popupCodeFieldSet, Set<String> letterSet) {
         String validationMessage = null;
-        if(!popupCodeFieldSet.isEmpty() && letterSet.isEmpty()) {
+        if(!popupCodeFieldSet.isEmpty() && !letterSet.isEmpty()) {
             validationMessage = PropertyUtil.getString("NO_CODE_POPULATED_FOR_POPUP_FOR_LETTER");
             validationMessage = validationMessage.replace("%1%", String.join(", ", popupCodeFieldSet));
             validationMessage = validationMessage.replace("%2%", String.join(", ", letterSet));
