@@ -190,7 +190,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     goingToStateParam: any;
     alreadyWarnedForClockOn: boolean;
     doExtendChecks: boolean;
-    defaultContacts: SupplierContactDTO[];
     currentWorkflow: WorkFlowDataType;
 	ncTypeListGenericName: string;
 	customElementData: any;

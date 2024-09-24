@@ -1399,7 +1399,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncType = this.domain.getNcType();
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
             this.getDefaultContacts().then(() => {
-                if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+                if (this.userData.restrictSupplier && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_CONTACT_FOR_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.lockNc(this.domain.ncData.ncsn).then(data => {
@@ -3286,12 +3286,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        if (isNullOrEmpty(this.defaultContacts)) {
-                            this.defaultContacts = [];
+                        if (isNullOrEmpty(this.domain.defaultContacts)) {
+                            this.domain.defaultContacts = [];
                         }
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
