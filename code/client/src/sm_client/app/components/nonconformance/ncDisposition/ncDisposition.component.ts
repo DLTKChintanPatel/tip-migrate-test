@@ -6438,6 +6438,24 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openPopup(popupVal: number): void {
+        if(this.ncType.typeDisPopup && this.ncType.typePurchPopup && this.ncType.purchPopupScreen !== 'C'){
+            let confirmMessage = this.vari[0].SHOW_PURCHASING_POP_UP_INSTEAD_OF_DISPOSITION_POP_UP;
+            this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.openPopupView(this.ncType.typePurchPopup);
+                    this.domain.showPurchInsteadOfDispPopup = true;
+                }else if(response == this.enums.MESSAGE_DIALOG_BOX.NO){
+                    this.openPopupView(popupVal);
+                    this.domain.showPurchInsteadOfDispPopup = false;
+                }
+            });
+        }else{
+            this.openPopupView(popupVal);
+        }
+    }
+
+    openPopupView(popupVal: number): void{
         if (popupVal === 67) {
             this.openPopup67();
         } else if (popupVal === 84) {

@@ -2809,7 +2809,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //IP Type Find Form
   IP_TYPE_FIND_FORM_GRID_CONTAINER = "ipTypeFindFormGridContainer",
-  
+
   //DM > Evaluation
   DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER = "supplierPartNumberGridContainer",
 
@@ -3109,6 +3109,7 @@ export enum TIP_POPUP_IDS {
   FIVE_WHY_POPUP = 82,
   NC_GENERIC_POPUP_2 = 32,
   NC_CONC_PROD_PERMIT_POPUP = 19,
+  NC_PURCHASING_POPUP_1 = 23,
 }
 
 export enum TIP_POPUP_CODE_TYPES {
