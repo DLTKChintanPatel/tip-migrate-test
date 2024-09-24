@@ -2,6 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { map } from 'rxjs/operators';
+import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
+import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
 @Injectable({
     providedIn: 'root',
 })
@@ -10,5 +13,18 @@ export class CaTypeCaPopUpService {
     angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
+    }
+
+    getPopupListData(params: GDllFormsRequestDTO) {
+        return this.angularDataService.getPopupListData(params).pipe(map(response => response.body));
+    }
+
+    getCaPopupIds() {
+      return  [
+        TIP_POPUP_IDS.CA_GENERIC_POPUP_2,
+        TIP_POPUP_IDS.CA_6M_POPUP,
+        TIP_POPUP_IDS.SUPPLIER_RECOVERY_POPUP,
+        TIP_POPUP_IDS.FIVE_WHY_POPUP
+      ]
     }
 }

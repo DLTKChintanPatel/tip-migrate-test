@@ -502,7 +502,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public GManufacturingPlan getLatestManufacturingPlanByPlanNumber(Long planNumber, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append(" SELECT * FROM G_MANUFACTURING_PLAN A  ");
+        sql.append(" SELECT A.* FROM G_MANUFACTURING_PLAN A  ");
         sql.append(" INNER JOIN ( ");
         sql.append(" SELECT MAX(PLAN_REVISION) PLAN_REVISION, PLAN_NUMBER, BUSINESS_UNIT FROM G_MANUFACTURING_PLAN ");
         sql.append(" GROUP BY PLAN_NUMBER, BUSINESS_UNIT ");
