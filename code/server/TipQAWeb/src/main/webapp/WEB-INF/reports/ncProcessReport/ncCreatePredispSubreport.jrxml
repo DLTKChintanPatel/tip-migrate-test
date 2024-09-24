@@ -44,6 +44,10 @@
 	<field name="ncPredispPopup4List" class="java.util.List"/>
 	<field name="ncPredispPopup1List" class="java.util.List"/>
 	<field name="ncPredispPopup7List" class="java.util.List"/>
+	<field name="ncPredispPopup3List" class="java.util.List"/>
+	<field name="ncGenericPop6List" class="java.util.List"/>
+	<field name="ncMarineLocationPopupList" class="java.util.ArrayList"/>
+	<field name="popupId" class="java.lang.Long"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -270,6 +274,7 @@
 		</band>
 		<band height="50">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{ncPredispPopup4List} != null)]]></printWhenExpression>
 			<subreport>
 				<reportElement x="1" y="18" width="546" height="22" uuid="82096947-e28f-485b-b25b-a962b86c5d43">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -279,15 +284,25 @@
 				<subreportExpression><![CDATA["ncPredispPopup4.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="092e4c2f-1845-40a2-8fbf-514bf9cb2af9">
+				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="539" height="15" printWhenGroupChanges="ReportContents" backcolor="#CCCCCC" uuid="092e4c2f-1845-40a2-8fbf-514bf9cb2af9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{ncPredispPopup4List} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Nc Predisposition Popup(4)"]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="23">
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="550" height="17" uuid="5b47bfa5-fe2b-4c3f-94b9-78dd16559628">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+					<printWhenExpression><![CDATA[new Boolean($F{ncGenericPop6List} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenericPop6List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncGenPopup2.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="35">
 			<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null && !$F{descriptionText1}.trim().isEmpty())]]></printWhenExpression>
@@ -436,7 +451,7 @@
 				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="91969bd9-8c93-4bc7-8d83-8165e7d51a5a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Nc Predisposition Popup(7)"]]></textFieldExpression>
@@ -445,6 +460,42 @@
 				<reportElement x="2" y="15" width="542" height="22" uuid="cee041d8-731a-4ad8-b7a1-b9460adec94b"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncPredispPopup7List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncPredispPopup7.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="63">
+			<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPopup3List} != null)]]></printWhenExpression>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="a809739c-19b6-498a-be06-397dae0b3231">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement rotation="None">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nc Predisposition Popup(3)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="2" y="15" width="542" height="22" uuid="fa96fa2d-fc90-48f8-882e-be80bb885355">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncPredispPopup3List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncPredispPopup3.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="25">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 64)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="543" height="17" uuid="50a5ac03-8daa-4aa6-a5f2-a06e5ba3c8ca">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncMarineLocationPopupList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncMarineLocationPopup.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
