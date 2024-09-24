@@ -995,7 +995,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtAssetToStockRoomRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ExternalClockData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmPgrpToCritHist.hbm.xml"/>
-	    <mapping resource="com/tiptech/tipqadatamodel/domain/ActionItem.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/ActionItem.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProgramCodeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProgramCodeRelAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharMngmntPartNumRel.hbm.xml"/>
@@ -1021,5 +1021,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcConclusionPopupHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop8.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
