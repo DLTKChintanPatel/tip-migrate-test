@@ -215,9 +215,11 @@ public class DatabaseConnection {
 
                     if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
                         if (!isSrAttachmentMigrated(connectionSettings, migrateSrAttachmentUtil)) {
+                            Log.appendLog("2207815 : Going to transferAttachmentsAfterMigration");
                             transferAttachmentsAfterMigration(connectionSettings, migrateSrAttachmentUtil);
                         }
                     } else {
+                        Log.appendLog("2207815 : Going to executeSRAttachmentMigration");
                         executeSRAttachmentMigration(connectionSettings, migrateSrAttachmentUtil);
                     }
                 }

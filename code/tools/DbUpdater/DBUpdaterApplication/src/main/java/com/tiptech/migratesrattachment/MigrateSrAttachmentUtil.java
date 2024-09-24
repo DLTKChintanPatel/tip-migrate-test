@@ -150,7 +150,9 @@ where ssh.ATTACHMENT_GRP > 0;
 
         createZNextIdHashMap(connectionSettings);
 
+        Log.appendLog("2207815 : Beginning Migration SR_ATTACH from transferAttachmentsAfterMigration");
         for (SrAttachments srAttachment : srAttachmentsList) {
+            Log.appendLog("2207815 : MIGRATING SR_ATTACH( AtSn: " + srAttachment.getAtSn() + " AttachmentGrp: " + srAttachment.getAttachmentGrp() + " BusinessUnit: " + srAttachment.getBusinessUnit());
             if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
                 nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
                 addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
@@ -223,6 +225,7 @@ where ssh.ATTACHMENT_GRP > 0;
         insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
         //save the updated records(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit) to the database
         updateCorrespondingRecord(connectionSettings);
+        Log.appendLog("2207815 : Finished Migration transferAttachmentsAfterMigration");
     }
 
     private boolean isSrAttachmentBelongsToGVendor(Pair<Long, String> pair, Date gVendorScriptCompletionDate) {
@@ -257,8 +260,10 @@ where ssh.ATTACHMENT_GRP > 0;
         long lastAtSn = 0l;
         long lastGroup = 0l;
         srAttachmentsList = getSrAttachments(connectionSettings);
+        Log.appendLog("2207815 : Beginning Migration No Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
         if (isSrCritAttachAndSrGrpToAttachEmpty(connectionSettings)) {
             for (SrAttachments srAttachment : srAttachmentsList) {
+                Log.appendLog("2207815 : MIGRATING SR_ATTACH( AtSn: " + srAttachment.getAtSn() + " AttachmentGrp: " + srAttachment.getAttachmentGrp() + " BusinessUnit: " + srAttachment.getBusinessUnit());
                 if (!oldBusinessUnit.isEmpty() && !oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
                     addToZNextIdHashMap(oldBusinessUnit, "SR_CRIT_ATTACH", "ATTACHMENT", lastAtSn);
                     addToZNextIdHashMap(oldBusinessUnit, "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", lastGroup);
@@ -275,6 +280,7 @@ where ssh.ATTACHMENT_GRP > 0;
             }
             inserOrUpdateZNextId(connectionSettings);
             insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
+            Log.appendLog("2207815 : Finished Migration No Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
         } else {
             // SR_CRIT_ATTACH or SR_GRP_TO_ATTACH has pre-existing data
             createDataMapsForMigration(connectionSettings, false);
@@ -284,7 +290,9 @@ where ssh.ATTACHMENT_GRP > 0;
             long nextAtSn = 0l;
             long nextGroup = 0l;
             int count = 1;
+            Log.appendLog("2207815 : Beginning Migration Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
             for (SrAttachments srAttachment : srAttachmentsList) {
+                Log.appendLog("2207815 : MIGRATING SR_ATTACH( AtSn: " + srAttachment.getAtSn() + " AttachmentGrp: " + srAttachment.getAttachmentGrp() + " BusinessUnit: " + srAttachment.getBusinessUnit());
                 if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
                     nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
                 } else {
@@ -307,6 +315,7 @@ where ssh.ATTACHMENT_GRP > 0;
             insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
             //save the updated records(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit) to the database
             updateCorrespondingRecord(connectionSettings);
+            Log.appendLog("2207815 : Finished Migration Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
         }
     }
 
