@@ -1433,6 +1433,7 @@ public class NonconformanceReportService {
              }
              if(shouldIncludePopUpInfoInReport) {
                  letter.setIncludePopUpInformation(true);
+                 letter.setPopupId(ncType.getTypeCaPopup());
                  if (ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue())) {
                      List<NcCaPopup> ncCaPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()
                              , ncRecord.getNcsn(), ncLineC.getNcLetter(), true)).getNcCaPopupList();
@@ -1661,8 +1662,9 @@ public class NonconformanceReportService {
                  letter.setPopupId(ncType.getTypeDisPopup());
              }
 
-             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue())) {
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue())) {
                  letter.setIncludePopUpInformation(true);
+                 letter.setPopupId(ncType.getTypeDisPopup());
                  List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = this.fetchNcConclusionPopupRecordForReport(ncRecord.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber());
                  if(!ListUtils.isListNullOrEmpty(ncConclusionPopupReportDTOList)) {
                      letter.setNcConclusionPopupList(ncConclusionPopupReportDTOList);
@@ -1874,6 +1876,7 @@ public class NonconformanceReportService {
 
              if(isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop())) {
                  letter.setIncludePopUpInformation(true);
+                 letter.setPopupId(ncType.getTypeClsPopup());
                  TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true));
                  addPopupDataToNcClosureLetter(letter, popupData, ncType.getTypePrePopup());
