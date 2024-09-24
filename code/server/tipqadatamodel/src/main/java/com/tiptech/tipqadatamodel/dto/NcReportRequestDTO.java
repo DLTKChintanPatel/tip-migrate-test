@@ -22,9 +22,6 @@ public class NcReportRequestDTO {
     private boolean onlySelectedLines;
     private boolean customerReportable;
 
-    private boolean showPurchInsteadOfDispPopup;
-
-    private boolean showPurchInsteadOfClsPopup;
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
@@ -153,21 +150,6 @@ public class NcReportRequestDTO {
         this.customerReportable = customerReportable;
     }
 
-    public boolean isShowPurchInsteadOfDispPopup() {
-        return showPurchInsteadOfDispPopup;
-    }
-
-    public void setShowPurchInsteadOfDispPopup(boolean showPurchInsteadOfDispPopup) {
-        this.showPurchInsteadOfDispPopup = showPurchInsteadOfDispPopup;
-    }
-
-    public boolean isShowPurchInsteadOfClsPopup() {
-        return showPurchInsteadOfClsPopup;
-    }
-
-    public void setShowPurchInsteadOfClsPopup(boolean showPurchInsteadOfClsPopup) {
-        this.showPurchInsteadOfClsPopup = showPurchInsteadOfClsPopup;
-    }
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
