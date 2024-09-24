@@ -664,7 +664,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncLineItem = this.getNCLineCls(i);
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
 
-            if (!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls) && this.ncType.typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+            if (this.checkPopupId(this.ncType.typeClsPopup) && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls)) {
                 return false;
             }
 
@@ -819,9 +819,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    ncStatusPermitsAutoDisplay(ncStatus: string) {
-        return ncStatus == 'WCL';
-    }
+
 
     isPhysicalQtyGreaterThanNcQty(): boolean {
         let physicalQty = 0;
@@ -2157,10 +2155,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return !this.ncType?.typeClsPopup
                 || !this.ncLineItem
                 || !this.ncLineItem?.ncLetter
-                || !this.domain.userHasEditAccess
+                || ( this.ncRecord?.ncStatus != 'WCL' && !this.domain.userHasEditAccess)
                 || this.isFromNcUIConfig
                 || !this.domain.relatedNcTypeAllowsEdit
-                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.isStatusViewOnly);
+                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);
     }
 
     popupDataOkclicked(): void {
@@ -2178,7 +2176,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     isPopupRequired() {
-        return (this.ncType?.frcCmpltClsPop == 'T');
+        return (this.ncType?.frcCmpltClsPop == 'T' && this.ncRecord?.ncStatus == 'WCL');
     }
 
 }

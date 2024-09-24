@@ -1711,4 +1711,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 || !this.ncLineItem 
                 || !this.ncLineItem?.ncLetter;
     }
+
+    isPopupRequired(): boolean {
+        return this.ncType?.frcCmpltCaPop == 'T' && this.ncRecord?.ncStatus == 'WCA';
+    }
 }
