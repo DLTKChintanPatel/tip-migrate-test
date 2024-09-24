@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -18,8 +20,7 @@ import java.util.Date;
 
 
 public class NcClosureReportDTO {
-    private String letter; // letter with line
-    private String ncLetter; // letter without line
+    private String letter;
     private BigDecimal phyQuantity;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -30,7 +31,10 @@ public class NcClosureReportDTO {
     private String attachment;
     private String traceableItemsAlloc;
     private String revisedBy;
+    private Long popupId;
     private List<DataSegmentForReportDTO> dataSegmentList;
+    private List<NcGenericPop6> ncGenericPop6List;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
 
     private boolean includePopUpInformation;
     private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
@@ -49,14 +53,6 @@ public class NcClosureReportDTO {
 
     public void setLetter(String letter) {
         this.letter = letter;
-    }
-
-    public String getNcLetter() {
-        return ncLetter;
-    }
-
-    public void setNcLetter(String ncLetter) {
-        this.ncLetter = ncLetter;
     }
 
     public BigDecimal getPhyQuantity() {
@@ -137,5 +133,29 @@ public class NcClosureReportDTO {
 
     public void setNcConclusionPopupList(List<NcConclusionPopupReportDTO> ncConclusionPopupList) {
         this.ncConclusionPopupList = ncConclusionPopupList;
+    }
+
+    public List<NcGenericPop6> getNcGenericPop6List() {
+        return ncGenericPop6List;
+    }
+
+    public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
+        this.ncGenericPop6List = ncGenericPop6List;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
+    }
+
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
     }
 }

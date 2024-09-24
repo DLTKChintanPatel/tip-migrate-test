@@ -1664,12 +1664,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
             }
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams.modalWidth = "1500px";
+            }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, additionalParams);
         }
     }
 
     isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA');
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA') || !this.screenPerm;
     }
 
 	getAllAttachments() {
@@ -1702,5 +1705,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             updatedNcLine.popupComplete = 'T';
             this.saveData();
         }
+    }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeDisPopup 
+                || this.isFromNcUIConfig 
+                || !this.domain.relatedNcTypeAllowsEdit 
+                || !this.ncLineItem 
+                || !this.ncLineItem?.ncLetter;
     }
 }

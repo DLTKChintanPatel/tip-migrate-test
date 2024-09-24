@@ -23,7 +23,6 @@ export const ncDisPopup3: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
-                "maxlength":            2,
             },
             {
                 "id":                   "ncWd3SpecNumber",
