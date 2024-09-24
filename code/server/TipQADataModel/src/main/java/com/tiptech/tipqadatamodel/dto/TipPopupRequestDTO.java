@@ -28,6 +28,15 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
         this.lineNumber = lineNumber;
     }
 
+    public TipPopupRequestDTO(long popupId, long moduleSn, String letter, Boolean fromReport, String businessUnit) {
+        this.popupId = popupId;
+        this.moduleSn = moduleSn;
+        this.letter = letter;
+        this.fromReport = fromReport;
+        this.lineNumber = lineNumber;
+        super.setBusinessUnit(businessUnit);
+    }
+
     public String getLetter() {
         return letter;
     }

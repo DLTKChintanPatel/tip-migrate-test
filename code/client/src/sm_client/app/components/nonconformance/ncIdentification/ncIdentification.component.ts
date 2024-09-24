@@ -1771,9 +1771,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     createSerial(): void {
         //Modal for Serial Number generation
         this.disOkRemoveSerialBtn = true;
-        showModal('#traceBySerial');
         this.ncPn = this.ncRecord.ncPn;
         this.loadTraceBySerialGrid();
+        setTimeout(() => {
+            showModal('#traceBySerial');
+        });
     }
 
     getSerialCreate(): void {
