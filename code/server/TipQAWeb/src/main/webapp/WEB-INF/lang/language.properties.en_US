@@ -12013,4 +12013,5 @@ REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP=Not all required Red Bordered fields hav
 NC_DIS_POPUP_1=NC Pop Up ID 16 - Nc Disposition Popup(1)
 W_O_NUMBER=W/O Number
 ENG_ORDER=E.O.\#
+HIGHEST_CHANGE_EVENT=Highest Change Event
 

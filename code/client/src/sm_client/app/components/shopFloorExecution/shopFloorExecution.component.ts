@@ -479,6 +479,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     skipLowerLevelValidation: boolean;
     isTcLowerGridFirstLoad: boolean;
     fractionDigits: number = 4;
+    highestChangeEvent: number;
+    workOrderStatus: string;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
