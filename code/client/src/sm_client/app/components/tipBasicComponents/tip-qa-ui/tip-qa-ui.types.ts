@@ -3,6 +3,7 @@ import { TipGridConfig } from "../grid/grid.types";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../grid/grid.component";
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
+import { EditorStyle } from "devextreme/ui/html_editor_types";
 
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
@@ -13,6 +14,7 @@ export type TipQaUiElement = {
     cssStyleParent?: any;
     cssStyle?: any;
     cssStyleLabel?: any;
+    cssStyleTipQaUiLabel?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -113,6 +115,7 @@ export type TipQaUiElement = {
     isSummaryElement?: boolean;
     multi?: boolean;
     groupNo?: number;
+    stylingMode?: EditorStyle;
     /**
      * dropdownselection can be a list of type TipQaDropDownSelectOptions
      * or
@@ -134,6 +137,7 @@ export type TipQaUiElement = {
     gridConfig?: TipGridConfig<any>;
     spcDataEntryListContainer?: string;
     spcDataEntryGenericName?: string;
+    height?: string;
     width?: string;
     spcDataEntryListConfig?: TipGridConfig<any>;
     spcDataEntryList?: any[];
@@ -151,6 +155,7 @@ export type TipQaUiElement = {
     defaultValue?: any;
     defaultValue2?: any;
     iconPosition?: string;
+    codeTypeSn?: number;
     selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;
@@ -204,7 +209,10 @@ export type TipQaUiElement = {
     canPrint?: boolean;
     isPrintIconVisible?: boolean;
     showSeconds?: boolean;
+    title?: string;
     displayGrouBoxTitle?: string;
+    tabTitle?: string;
+    isTabActive?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {

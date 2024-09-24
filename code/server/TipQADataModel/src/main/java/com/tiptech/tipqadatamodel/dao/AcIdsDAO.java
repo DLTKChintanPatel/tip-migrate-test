@@ -16,11 +16,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,7 +57,7 @@ public class AcIdsDAO extends BaseDAO {
             session = sessionFactory.openSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append("Select\n" +
-                    " *\n" +
+                    " AC.*\n" +
                     " FROM\n" +
                     " AC_IDS AC\n" +
                     " WHERE\n" +
@@ -80,7 +80,7 @@ public class AcIdsDAO extends BaseDAO {
             if(acIds == null || isNull(acIds)) {
                 sql = new StringBuilder(1024);
                 sql.append("Select\n" +
-                        " *\n" +
+                        " AC.*\n" +
                         " FROM\n" +
                         " AC_IDS AC\n" +
                         " WHERE\n" +
@@ -91,7 +91,7 @@ public class AcIdsDAO extends BaseDAO {
                 }
                 sql.append(" )");
 
-                sqlQuery = session.createSQLQuery(sql.toString());
+                sqlQuery = session.createNativeQuery(sql.toString());
                 if(!StringHelper.isNullorEmpty(loginAlias)){
                     sqlQuery.setParameter("loginAlias", loginAlias);
                 }

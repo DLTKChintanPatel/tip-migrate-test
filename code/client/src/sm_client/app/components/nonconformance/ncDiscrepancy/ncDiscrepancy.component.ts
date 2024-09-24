@@ -80,9 +80,10 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
-import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
+import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -1569,9 +1570,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     });
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -2186,7 +2187,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.ncType = data.ncType;
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
-                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
@@ -2301,7 +2301,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (pass) {
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
-                this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
@@ -3898,8 +3897,28 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+            let additionalParams: PopupAdditionalParamsType = {};
+            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                additionalParams = {"modalWidth": "1350px"};
+                this.populateDropDownDataForNcPredisp7(additionalParams);
+            }
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams.modalWidth = "1500px";
+            }
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
         }
+    }
+
+    populateDropDownDataForNcPredisp7(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "majMinList": ["Maj", "Min"],
+            "observationCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_OBSV_FIND && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "inspectionTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
     }
 
     isPopupViewOnly(): boolean {
@@ -5823,7 +5842,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     checkAutoDisplayPopup(): void {
         let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
         if (isAutoDisplayPopup) {
-            this.openNcPopup(this.ncType.typePrePopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+           this.openPopup(this.ncType.typePrePopup);
         }
     }
 
@@ -5838,11 +5857,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkPopupDataCompleted(): Promise<void> {
         return new Promise((resolve,reject) => {
-            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines)) {
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines, this.ncType.typePrePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null)) {
                 resolve();
             } else {
                 reject();
             }
         });
+    }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typePrePopup || this.isFromNcUIConfig 
+            || (this.isPopup75ModalReadOnly && this.ncType?.typePrePopup === 75) 
+            || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter;
     }
 }

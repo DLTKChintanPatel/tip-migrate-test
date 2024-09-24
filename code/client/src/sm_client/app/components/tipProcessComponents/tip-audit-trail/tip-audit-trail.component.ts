@@ -93,7 +93,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     this.subscriptions.forEach(r => r.unsubscribe());
   }
 
-  showAuditTrail(moduleName, moduleParam, businessUnit) {
+  showAuditTrail(moduleName: string, moduleParam: string | number, businessUnit: string) {
     $log.info('showAuditTrail clicked');
     if (!moduleName || !moduleParam) {
       $log.error('Select record to view audit trail.');
@@ -105,7 +105,16 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     this.allAuditTrails = [];
     this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
       this.allAuditTrailsLoaded = true;
-      this.auditTrailModule = (moduleName == "GT_CAL_RESULT") ? "GT" : moduleName;
+      switch(moduleName) {
+        case "GT_CAL_RESULT":
+          this.auditTrailModule = "GT";
+          break;
+        case "WO_OP":
+          this.auditTrailModule = "G";
+          break;
+        default:
+          this.auditTrailModule = moduleName;
+      }
       this.initAuditTrailGridHeader();
       this.initAuditTrailGridContainers();
       this.initAuditTrailGridHelpersWithNullValues();
@@ -123,7 +132,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     }
   }
 
-  private getAllAuditTrails(moduleName, moduleParam, businessUnit) {
+  private getAllAuditTrails(moduleName: string, moduleParam: any, businessUnit: string) {
     if (!businessUnit) {
       businessUnit = this.userData.businessUnit;
     }

@@ -8,6 +8,7 @@ import { DevExtremeModule, DxCheckBoxModule, DxTemplateModule } from "devextreme
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CommonModule } from "@angular/common";
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 
 @NgModule({
   imports: [
@@ -18,6 +19,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
     ReassigneeFindFormModule,
+    NotificationTemplateFindFormModule,
     UIRouterModule.forChild({
       states: [
         PlanningApprovalTypeFormViewState

@@ -294,12 +294,8 @@ public class TestInspectService {
         TestInspectCreateSetupResponseDTO response = new TestInspectCreateSetupResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setSnSetup(snSetupDAO.getSnSetup(request.getBusinessUnit()));
-
-        GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode("0",businessUnits,request.getBusinessUnit());
         List<GDefectCodes> defectCodesList = new ArrayList<>();
-        if(!isNull(gDefectCodes)) {
-            defectCodesList.add(gDefectCodes);
-        }
+        defectCodesList = defectCodesDAO.getGDefectCodes(businessUnits, "appliesToSn", "A");
         response.setDefectCodeList(defectCodesList);
         response.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(businessUnits, "SN"));
         response.setSkillsToEmpList(userService.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit()));
