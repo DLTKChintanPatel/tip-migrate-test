@@ -85,6 +85,37 @@ export class TipDxListHelper {
         return config;
     }
 
+    initGridStateStoringForPagination(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
+        let config: CommonStateStoringConfig = {
+            "enabled": true,
+            "savingTimeout": 0,
+            "type": 'custom',
+            "customLoad": () => {
+                if (!setSelectedRowKeysEmpty) {
+                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state) => {
+                        state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
+                        state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
+                        return state;
+                    });
+                } else {
+                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=> {
+                        state.selectedRowKeys = [];
+                        state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
+                        state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
+                        return state;
+                    });
+                }
+                
+            },
+            "customSave": (e) => {
+                e.pageIndex = e.pageIndex !== undefined ? e.pageIndex : 0;
+                e.pageSize = e.pageSize !== undefined ? e.pageSize : 20;  
+                return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
+            }
+        };
+        return config;
+    } 
+
     handleGridConfigSaveClick() {
         showModal('#' + this.container + 'Config');
     }

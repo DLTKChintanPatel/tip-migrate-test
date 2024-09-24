@@ -1552,7 +1552,7 @@ public class AuditDAO extends BaseDAO{
 
 
         if(sortSelector.isEmpty()){
-            sql.append("ORDER BY PR.AUDIT_TYPE");
+            sql.append("ORDER BY PR.AMSN");
         }else if(!sortSelector.isEmpty()){
             Map<String, String> columnInfo = AuditListCoulmns.getMappedColumn(sortSelector);
 
@@ -1810,18 +1810,20 @@ public class AuditDAO extends BaseDAO{
             Map<String, String> mappedColumn = AuditListCoulmns.getMappedColumn(column);
 
 
+            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
 
-            if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1")) {
+                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
                 dbColumnInfo.append(mappedColumn.get("dbName"));
                 dbColumnInfo.append(".");
                 dbColumnInfo.append(mappedColumn.get("columnName1"));
             }
 
-            if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName2")){
-                dbColumnInfo1.append(mappedColumn.get("dbName"));
-                dbColumnInfo1.append(".");
-                dbColumnInfo1.append(mappedColumn.get("columnName2"));
-            }
+//            if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName2")){
+//                dbColumnInfo1.append(mappedColumn.get("dbName"));
+//                dbColumnInfo1.append(".");
+//                dbColumnInfo1.append(mappedColumn.get("columnName2"));
+//            }
 
 
             // Handle numbers and strings
@@ -1832,27 +1834,17 @@ public class AuditDAO extends BaseDAO{
                     value = filterOptions.get(2).asText();
                 }
             } else {
-                if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
-                     splitValue = filterOptions.get(2).asText().split("\\s+");
-                }else{
                     if("contains".equals(operator)){
                         value = "'%" + filterOptions.get(2).asText() + "%'";
                     }else{
                         value = "'" + filterOptions.get(2).asText() + "'";
                     }
-                }
             }
 
-            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS") && splitValue != null && splitValue.length == 2){
-                baseResultInfo.append(dbColumnInfo + " "+ operator + " " + "'" +splitValue[0].toString()+ "'");
-                baseResultInfo.append(" AND ");
-                baseResultInfo.append(dbColumnInfo1 + " "+ operator + " " + "'" +splitValue[1].toString()+ "'");
+            if ("contains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
             }else{
-                if ("contains".equals(operator)) {
-                    baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
-                }else{
-                    baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
-                }
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
             }
 
             return baseResultInfo.toString();

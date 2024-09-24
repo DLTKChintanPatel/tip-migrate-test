@@ -230,7 +230,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     allowPrev() {
-        if (this.domain.recordChanged) {
+        if (this.domain.recordChanged || this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
             return false;
         }else{
             return true;
@@ -240,7 +240,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     allowNext() {
-        if (this.domain.recordChanged) {
+        if (this.domain.recordChanged || this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
             return false;
         }else{
             return true;
@@ -743,18 +743,18 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         params.reportOption = this.processReport.reportOption;
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.headerImage = this.processReport.headerImage;
-        if (this.processReport.reportOption == "selectedCurAm") {
-            params.amsnList = [];
-            if (this.domain.selectedListRow && this.domain.selectedListRow.amsn) {
-                params.amsnList.push(this.domain.selectedListRow.amsn);
-            }
-        } else if (this.processReport.reportOption == "selectedAm") {
+        if (this.processReport.reportOption == "selectedAm") {
             let selectedRows = this.domain.allSelectedListRows;
             params.amsnList = selectedRows.map(item => item.amsn);
+            
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.amsn = this.domain.selectedListRow.amsn;
         } else {
-            params.amsnList = this.domain.auditListGridData.map(item => item.amsn);
+            this.auditProcessService.triggerDataLoad();
+            this.auditProcessService.dataLoaded$.subscribe((data) => {
+                params.amsnList = data.map(item => item.amsn);
+            });
+            
         }
         params.amsn = this.domain.selectedListRow.amsn;
         return params;

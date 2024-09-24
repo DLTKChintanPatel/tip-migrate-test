@@ -30,6 +30,9 @@ import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCusto
 import { viewAllocationsState } from '../temperatureControlledMaterial/viewAllocations/viewAllocations.state';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
+import { ViewChild } from '@angular/core';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { Subscription } from 'rxjs';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -44,7 +47,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
-
+    
     constructor(public name: string, 
         public auditProcessService: AuditProcessService,
         public domain: AuditProcessDomain,
@@ -726,4 +729,6 @@ export class AuditProcessCommonController extends BaseComponentController {
     setCaRequired(val) {
         this.domain.caRequired = val;
     }
+
+    
 }

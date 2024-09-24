@@ -19,7 +19,7 @@ import { LoadOptions } from "devextreme/data";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
-    | "AM_COMPLETE";
+    | "AM_COMPLETE" | "AM_DOWNLOAD_REPORT_ALL_RECORDS_CURR_QUERY";
 
 
 type modifiedType = "amRecord";
@@ -95,6 +95,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     currentPageIndex: number;
     pageSize: number;
     selectedRowKeys: any[] = [];
+    lastSelectedRowData: any;
+    auditListForDownload: any;
     
     constructor() {
         super();

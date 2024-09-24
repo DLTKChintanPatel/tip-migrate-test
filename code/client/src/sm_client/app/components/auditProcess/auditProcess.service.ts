@@ -31,6 +31,14 @@ export class AuditProcessService {
 
     private navigateSubject = new Subject<{ action: string }>();
 
+    private loadDataSubject = new Subject<void>();
+
+    private dataLoadedSubject = new Subject<any>();
+
+    public loadData$ = this.loadDataSubject.asObservable();
+
+    public dataLoaded$ = this.dataLoadedSubject.asObservable();
+
     deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
         return this.angularDataService.deleteAudit(params).pipe(
             map(res => res.body)
@@ -188,5 +196,14 @@ export class AuditProcessService {
   navigateToLastRecord() {
     this.navigateSubject.next({ action: 'last' });
   }
+
+  triggerDataLoad() {
+    this.loadDataSubject.next();
+  }
+
+  notifyDataLoaded(data: any) {
+    this.dataLoadedSubject.next(data);
+  }
+
 
 }
