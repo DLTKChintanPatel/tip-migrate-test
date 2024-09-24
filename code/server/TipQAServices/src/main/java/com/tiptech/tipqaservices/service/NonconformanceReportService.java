@@ -1831,13 +1831,13 @@ public class NonconformanceReportService {
 
              if(isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop())) {
                  TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
-                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true));
+                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, ncRecord.getBusinessUnit()));
                  addPopupDataToNcClosureLetter(letter, popupData, ncType.getTypePrePopup());
              }
 
              if (isIncludePopUpInformation) {
                  List<NcClsPopup> ncClsPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue()
-                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true)).getNcConcProdPemitPopupList();
+                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber())).getNcConcProdPemitPopupList();
                  List<NcConProdPopupPrintReportDTO> ncConProdPopupPrintReportList = new ArrayList<>();
                  for (NcClsPopup ncClsPopup : ncClsPopupList) {
                      NcConProdPopupPrintReportDTO ncConProdPopupPrint = new NcConProdPopupPrintReportDTO();
