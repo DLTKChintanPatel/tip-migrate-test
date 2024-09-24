@@ -111,13 +111,15 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'AM_RELOAD', () => {
             this.reloadGridData();
         });
+
+       
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-        if (this.navigationSubscription) {
-            this.navigationSubscription.unsubscribe();
-          }
+        // if (this.navigationSubscription) {
+        //     this.navigationSubscription.unsubscribe();
+        //   }
     }
 
     ngAfterViewInit(): void {
@@ -143,8 +145,18 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.refreshData();
         }
 
-        this.setupNavigation();
-       
+        this.navigationSubscription = this.auditProcessService.navigate$.subscribe(async navAction => {
+            this.setupNavigation(navAction);
+        });
+
+        this.auditProcessService.loadData$.subscribe(() => {
+            if(this.domain.lastQuery)
+            {
+                 this.loadAuditList(this.domain.lastQuery, undefined, true);
+                 this.auditProcessService.notifyDataLoaded(this.domain.auditListForDownload);
+
+            } 
+        });
 
         // else if (this.domain.getAuditList().length > 0) {
         //     this.domain.auditListGridData = this.domain.getAuditList();
@@ -158,64 +170,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         // } 
     }
 
-    async setupNavigation(){
-        this.navigationSubscription = this.auditProcessService.navigate$.subscribe(async navAction => {
-            const dataGrid =  this.auditListGridComponent.getGridInstance();
-            dataGrid.clearSelection();
-            this.domain.selectedRowKeys = [];
-            const currentPageIndex = dataGrid.pageIndex();  // Get current page index
-            const pageSize = dataGrid.pageSize(); 
-            if (dataGrid) {
-              switch (navAction.action) {
-                case 'first':
-                   await dataGrid.pageIndex(0)  // Go to the first page
-                    .then(() => dataGrid.selectRowsByIndexes([0]));
-                    this.domain.currentAuditRecordIndex = 0;
-                    await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                  break;
-                case 'previous':
-                    console.log("currentPageIndex from previous", currentPageIndex);
-                    console.log("currentAuditRecordIndex from previous", this.domain.currentAuditRecordIndex);
-                    if (this.domain.currentAuditRecordIndex === 0) {
-                       await dataGrid.pageIndex(currentPageIndex - 1);  // Load the previous page
-                        console.log("currentGridResult", this.domain.currentGridResults);
-                       await dataGrid.selectRowsByIndexes([pageSize - 1]);  // Select last row of the previous page
-                        this.domain.currentAuditRecordIndex = pageSize - 1;
-                        console.log("currentAuditRecordIndex after loading the previosu page", this.domain.currentAuditRecordIndex);
-                    } else {
-                        this.domain.currentAuditRecordIndex--;
-                        await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);
-                    }
-                    await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                    
-                  break;
-                case 'next':
-                    console.log("currentAuditRecordIndex before incrementing ===>", this.domain.currentAuditRecordIndex);
-                    if(this.domain.currentAuditRecordIndex === pageSize - 1) {
-                       await dataGrid.pageIndex(currentPageIndex + 1);  // Load the next page
-                        this.domain.currentAuditRecordIndex = 0;
-                       await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);  // Select first row of the next page
-                        } else {
-                            this.domain.currentAuditRecordIndex++;
-                          await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);
-                            console.log("currentAuditRecordIndex after incrementing ===>", this.domain.currentAuditRecordIndex);
-                        }
-                        await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]); 
-                  break;
-                case 'last':
-                    let lastPage = dataGrid.pageCount() - 1;
-                   await dataGrid.pageIndex(lastPage)
-                      .then(async () => {
-                        const lastRowIndex = dataGrid.totalCount() % dataGrid.pageSize() || dataGrid.pageSize();
-                       await dataGrid.selectRowsByIndexes([lastRowIndex - 1]);  // Select the last record on the last page
-                       this.domain.currentAuditRecordIndex = lastRowIndex - 1;
-                      });
-                      await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                    break;
-              }
-            }
-          });
-    }
+   
 
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
@@ -247,7 +202,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     activate() {
         super.activate();
-        this.gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer, true);
+        this.gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer, false);
         this.gridConfig.columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
         this.gridConfig.dataSource = this.customStore as any;
        // this.gridConfig.keyExpr = 'amsn';
@@ -262,6 +217,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 "allowExportSelectedData": true
             };
         }
+
         this.gridConfig.remoteOperations = {
             "paging": true,
             "filtering": true,
@@ -276,13 +232,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.gridConfig.wordWrapEnabled = true;
         this.gridConfig.paging = {
             "enabled" : true,
-            "pageSize": 10
+            "pageSize": 20
         };
         this.gridConfig.pager = {
             "visible": true,
             "showInfo": true,
             "showNavigationButtons": true,
-            "allowedPageSizes":     [ 10, 100, 300, 500, 1000, 3000 ]
+            "allowedPageSizes":     [ 20, 50, 100 ],
+            "displayMode": 'compact'
         }; 
         this.gridConfig.height = 500;
         this.gridConfig.scrolling = {
@@ -311,7 +268,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
             // Remove deselected keys
             this.domain.selectedRowKeys = this.domain.selectedRowKeys.filter((key: any) => !removedKeys.includes(key));
-           // this.domain.allSelectedListRows = e.selectedRowsData;
+            this.domain.allSelectedListRows = e.selectedRowsData;
            
            const currentPageRowKeys = e.component.getDataSource().items().map((row: any) => row.id);
            const selectedRowOnCurrentPage = addedKeys.find(key => currentPageRowKeys.includes(key));
@@ -320,6 +277,27 @@ export class AuditListComponent extends AuditProcessCommonController implements 
            if (selectedRowOnCurrentPage) {
              GridHelper.scrollToSelectedListRowStandard(this.auditListGridComponent.getGridInstance());
            }
+
+            const selectedRowData = e.selectedRowsData[e.selectedRowsData[0]];  // Get the last selected row's data
+        //    this.domain.lastSelectedRowData = selectedRowData;
+        
+        //     // Get the visible rows in the current page
+             const visibleRows = dataGrid.getVisibleRows();
+        
+            if(selectedRowData){
+                const rowIndex = visibleRows.findIndex(row => row.data.id === selectedRowData.id);  // Use unique key, e.g., 'id'
+
+            // If the row is found, the rowIndex will be >= 0, otherwise -1
+            if (rowIndex >= 0) {
+                console.log("Row index of the selected row:", rowIndex);
+                // Update any state or header information based on the selected row
+                this.domain.currentAuditRecordIndex = rowIndex;
+                this.setRecord(selectedRowData);
+                
+            }
+            }
+            // Find the row index of the selected row by comparing with visible rows' data
+            
           
         };
         this.gridConfig.onRowClick = (e) => {
@@ -444,9 +422,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             }
         };
 
+        this.gridConfig.onOptionChanged = (e) => {
+            
+        };
+        
+
         this.gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
       
-       // this.gridConfig.stateStoring = this.auditListGridHelper.initGridStateStoring();
+        this.gridConfig.stateStoring = this.auditListGridHelper.initGridStateStoringForPagination();
         this.gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(this.gridConfig.columns);
         this.gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         this.gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
@@ -456,8 +439,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.loadAuditList(queryParams.params, queryParams.querySource);
     }
 
-    loadAuditList(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
-        if (qsource == 'QF') {
+    loadAuditList(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
         this.domain.currentAuditRecordIndex = 0;
@@ -501,13 +484,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                             params.loadOptions = plainObject;
                             this.domain.loadOptions = plainObject; 
                         }                  
-                        if(this.isExporting){
+                        if(this.isExporting || (!isNullOrUndefined(downloadReport) && downloadReport)){
                             params.exportingData = true;
                         }else{
                             params.exportingData = false;
                         }
                         params.requireTotalCount = true;
-                        return firstValueFrom(this.auditListService.queryAuditList(params))
+                      return firstValueFrom(this.auditListService.queryAuditList(params))
                         .then((data) => {
                             if (data.message && data.messageType != "INFO") {
                                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -519,6 +502,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                                 if (data.message) {
                                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
+                               
                                 this.pivotGridConfig = {};
                                 this.loadPivotGrid = false;
                                 this.domain.clearAndInitiate(false);
@@ -618,5 +602,77 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     getAuditListGridInstance(){
         return this.auditListGridComponent.getGridInstance();
     }
+
+    async setupNavigation(navAction){
+            const dataGrid =  this.auditListGridComponent.getGridInstance();
+            dataGrid.clearSelection();
+            this.domain.selectedRowKeys = [];
+            const currentPageIndex = dataGrid.pageIndex();  // Get current page index
+            const pageSize = dataGrid.pageSize(); 
+            if (dataGrid) {
+              switch (navAction.action) {
+                case 'first':
+                   await dataGrid.pageIndex(0)  // Go to the first page
+                    .then(() => dataGrid.selectRowsByIndexes([0]));
+                    this.domain.currentAuditRecordIndex = 0;
+                    await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+                    if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
+                        this.domain.dispatchEvent("AM_RECORD_CHANGED");  
+                    }
+                  break;
+                case 'previous':
+                    console.log("currentPageIndex from previous", currentPageIndex);
+                    console.log("currentAuditRecordIndex from previous", this.domain.currentAuditRecordIndex);
+                   
+                    if (this.domain.currentAuditRecordIndex === 0) {
+                       await dataGrid.pageIndex(currentPageIndex - 1);  // Load the previous page
+                        console.log("currentGridResult", this.domain.currentGridResults);
+                       await dataGrid.selectRowsByIndexes([pageSize - 1]);  // Select last row of the previous page
+                        this.domain.currentAuditRecordIndex = pageSize - 1;
+                        console.log("currentAuditRecordIndex after loading the previosu page", this.domain.currentAuditRecordIndex);
+                    } else {
+                        this.domain.currentAuditRecordIndex--;
+                        await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);
+                    }
+                    await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+                    if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
+                        this.domain.dispatchEvent("AM_RECORD_CHANGED");  
+                    }
+                  break;
+                case 'next':
+                    console.log("currentAuditRecordIndex before incrementing next ===>", this.domain.currentAuditRecordIndex);    
+                    if(this.domain.currentAuditRecordIndex === pageSize - 1) {
+                       await dataGrid.pageIndex(currentPageIndex + 1);  // Load the next page
+                        this.domain.currentAuditRecordIndex = 0;
+                       await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);  // Select first row of the next page
+                        } else {
+                            this.domain.currentAuditRecordIndex++;
+                          await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);
+                            console.log("currentAuditRecordIndex after incrementing ===>", this.domain.currentAuditRecordIndex);
+                        }
+                        await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]); 
+                        if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
+                            this.domain.dispatchEvent("AM_RECORD_CHANGED");  
+                        }
+                  break;
+                case 'last':
+                    let lastPage = dataGrid.pageCount() - 1;
+                   await dataGrid.pageIndex(lastPage)
+                      .then(async () => {
+                        const lastRowIndex = dataGrid.totalCount() % dataGrid.pageSize() || dataGrid.pageSize();
+                       await dataGrid.selectRowsByIndexes([lastRowIndex - 1]);  // Select the last record on the last page
+                       this.domain.currentAuditRecordIndex = lastRowIndex - 1;
+                      });
+                      await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+                      if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
+                        this.domain.dispatchEvent("AM_RECORD_CHANGED");  
+                      }
+                    break;
+              }
+            }
+    }
+
+  
+ 
 }
 

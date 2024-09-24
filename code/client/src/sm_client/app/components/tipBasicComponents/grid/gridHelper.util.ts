@@ -11,6 +11,8 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 
 export class GridHelper extends TipDxListHelper{
+   
+    
     constructor(angularDataService: AngularDataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(angularDataService, gridContainer, genericConfigName, gridInstance)
     }
@@ -262,4 +264,10 @@ export class GridHelper extends TipDxListHelper{
             }
         }
     }
+
+    // static saveGridConfigOkClick(confirm) {
+    //     super.saveGridConfigOkClick(confirm);
+    // }
+
+    
 }
