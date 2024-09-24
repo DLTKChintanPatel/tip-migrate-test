@@ -20,6 +20,7 @@
 	<field name="suplrAddress2" class="java.lang.String"/>
 	<field name="suplrAddress3" class="java.lang.String"/>
 	<field name="suplrAddress4" class="java.lang.String"/>
+	<field name="letterAndLine" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -36,7 +37,7 @@
 				<reportElement x="0" y="70" width="50" height="30" uuid="4224404b-6f8f-4c47-9831-b59761aebea2">
 					<printWhenExpression><![CDATA[new Boolean($F{ncLetter} != null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{ncLetter}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{letterAndLine}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="50" y="70" width="90" height="30" uuid="945581f8-83a9-4c82-adcb-5e3a86e0d148"/>
@@ -81,22 +82,6 @@
 			<textField>
 				<reportElement x="0" y="170" width="150" height="30" uuid="a3099402-0162-4c49-bfd5-d0ed64c6f29c"/>
 				<textFieldExpression><![CDATA[$F{buyersMemo}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="160" y="140" width="220" height="30" uuid="16eec56a-8a4d-4bdd-9787-57fa13f6f296"/>
-				<text><![CDATA[Buyers Auth]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="160" y="170" width="220" height="30" uuid="e2155425-cb84-46fc-8491-d84cfc5b9890"/>
-				<textFieldExpression><![CDATA[$F{buyersAuth}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="410" y="140" width="140" height="30" uuid="0a7cf958-eb5a-42b5-a4d2-44a3f6fe3c56"/>
-				<text><![CDATA[Date]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="410" y="170" width="140" height="30" uuid="43160af4-d839-46c3-8b07-54746ce56f1c"/>
-				<textFieldExpression><![CDATA[$F{buyersDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="25" y="220" width="55" height="30" uuid="6db74154-4b1f-4c29-ade0-5da21cd80ed1"/>
@@ -153,6 +138,24 @@
 				</textElement>
 				<text><![CDATA[Nc Purchasing Popup(1)]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="150" y="140" width="250" height="30" uuid="b450b931-796e-4065-be5b-fe96767ffc6d"/>
+				<text><![CDATA[Buyers Auth]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="170" width="250" height="30" uuid="08fc126e-8147-4132-b537-2eefe83cf2b4"/>
+				<textFieldExpression><![CDATA[$F{buyersAuth}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="400" y="140" width="150" height="30" uuid="1e5c48cb-aee7-443b-b488-86419e5673eb"/>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="400" y="170" width="150" height="30" uuid="1c8aeb03-5297-47fb-804c-232511d59439">
+					<printWhenExpression><![CDATA[$F{buyersDate} != null]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{buyersDate}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
