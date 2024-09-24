@@ -73,7 +73,7 @@ import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcReq
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
-import { TIP_POPUP_CODE_TYPES } from "../common/enums-angular";
+import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -2195,5 +2195,13 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
+    }
+
+    checkPopupId(typeClsPopup: number): boolean {
+        if(typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || typeClsPopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_2) {
+            return true;
+        }
+
+        return false;
     }
 }
