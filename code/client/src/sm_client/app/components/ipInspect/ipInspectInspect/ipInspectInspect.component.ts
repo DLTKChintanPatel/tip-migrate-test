@@ -24,7 +24,7 @@ import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
 import {IpNumCustDataCalcHistDTO} from "../../../common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
-import {isNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
@@ -1138,7 +1138,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     reqSerialMeasurement () {
         var canContinue = true;
         if ( this.inspectionData.ipRec.isSerialized == 'T' && this.ipType.requireSerialMeasurements == 'T' ) {
-            if ( this.domain.selectedCriteria.serialNumber === 'undefined' || this.domain.selectedCriteria.serialNumber == null ) {
+            if (isNullOrEmptyString(this.domain.selectedCriteria.serialNumber) || isNullOrUndefined(this.domain.selectedCriteria.serialNumber)) {
                 if ( this.domain.selectedCriteria.measure ) {
                     canContinue = false;
                     let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
