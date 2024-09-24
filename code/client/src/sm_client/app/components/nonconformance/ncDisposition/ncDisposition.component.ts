@@ -6450,16 +6450,15 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 additionalParams.modalWidth = "1150px";
                 lineNumber = null;
             }
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams.modalWidth ="1500px";
+            }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
     isPopupViewOnly() {
-        return this.isStatusViewOnly 
-                || this.objectIsNullOrEmpty(this.ncLineItem)
-                || (this.ncRecord.ncStatus != 'WD' && this.ncRecord.ncStatus != 'CLS' && this.ncRecord.ncStatus != 'VD' && (this.ncPwAdmin.alwEditWoRev === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || (this.ncRecord.ncStatus === 'CLS' && (this.ncPwAdmin.alwEditWoRevCls === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || !this.screenPerm;
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWd === 'F' && this.ncRecord.ncStatus != 'WD');
     }
 
     popupDataOkclicked(): void {
@@ -6477,7 +6476,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupRequired() {
-        return (this.ncType?.frcCmpltDisPop == 'T');
+        return (this.ncType?.frcCmpltDisPop == 'T' && this.ncRecord?.ncStatus == 'WD');
     }
 
     getAllAttachments() {
@@ -6580,5 +6579,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         
 
         return desc;
+    }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeDisPopup 
+                || this.isFromNcUIConfig 
+                || !this.domain.relatedNcTypeAllowsEdit 
+                || !this.ncLineItem 
+                || !this.ncLineItem?.ncLetter;
     }
 }
