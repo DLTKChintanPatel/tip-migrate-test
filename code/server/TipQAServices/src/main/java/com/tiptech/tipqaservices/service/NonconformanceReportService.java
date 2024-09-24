@@ -1856,7 +1856,7 @@ public class NonconformanceReportService {
                  addPopupDataToNcClosureLetter(letter, popupData, ncType.getTypePrePopup());
              }
 
-             if (isIncludePopUpInformation) {
+             if (isIncludePopUpInformation && showPurchInsteadOfClsPopup == false) {
                  List<NcClsPopup> ncClsPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue()
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber())).getNcConcProdPemitPopupList();
                  List<NcConProdPopupPrintReportDTO> ncConProdPopupPrintReportList = new ArrayList<>();
