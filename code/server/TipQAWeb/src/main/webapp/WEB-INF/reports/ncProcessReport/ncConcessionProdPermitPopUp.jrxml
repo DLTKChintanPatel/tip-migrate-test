@@ -272,7 +272,7 @@
 				<text><![CDATA[* Minor]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="418" y="68" width="50" height="15" uuid="9bb0a598-fab8-46ea-8804-cd736b752b05">
+				<reportElement stretchType="ElementGroupHeight" x="418" y="68" width="62" height="15" uuid="9bb0a598-fab8-46ea-8804-cd736b752b05">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -333,7 +333,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[5. . Customer endorsement (Hard Copy Signature)]]></text>
+				<text><![CDATA[5. Customer endorsement (Hard Copy Signature)]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="28" y="221" width="50" height="15" uuid="9f66b16c-ed42-4ff5-85b1-c08d475d8684">
