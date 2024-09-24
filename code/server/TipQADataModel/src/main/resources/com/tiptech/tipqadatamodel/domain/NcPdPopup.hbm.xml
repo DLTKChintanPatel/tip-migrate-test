@@ -162,12 +162,11 @@
     <database-object>
         <create>
 
-            CREATE OR REPLACE TRIGGER NC_PD_POPUP_TRG
+            CREATE OR REPLACE TRIGGER "NC_PD_POPUP_TRG"
             BEFORE INSERT ON NC_PD_POPUP
             FOR EACH ROW
-            WHEN ((NEW.NC_PD_POPUP_PK IS NULL) OR (NEW.NC_PD_POPUP_PK < 1))
-            BEGIN
-            :NEW.NC_PD_POPUP_PK := NC_PD_POPUP_SEQ.NEXTVAL;
+            WHEN ((NEW.NC_PD_POPUP_PK IS NULL) OR (NEW.NC_PD_POPUP_PK &lt; 1)) BEGIN
+             :NEW.NC_PD_POPUP_PK := NC_PD_POPUP_SEQ.NEXTVAL;
             END;
         </create>
         <drop></drop>
