@@ -9887,19 +9887,26 @@ public class NonconformanceService {
                     ncPopup.setHistory(history);
                 }
             }
-        } else if (!request.isFromReport()) {
+        } else {
             NcPopup ncPopup = new NcPopup();
             ncPopup.setNcLetter(request.getLetter());
             ncPopup.setBusinessUnit(request.getBusinessUnit());
             ncPopup.setRStatus("A");
             ncPopup.setNcsn(request.getModuleSn());
-            ncPopup.setUnitNmbr("F");
-            ncPopup.setSerialNmbr("F");
-            ncPopup.setCostPlus("F");
-            ncPopup.setInspComp("F");
-            ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
-            ncPopupList.add(ncPopup);
+
+            if (!request.isFromReport()) {
+                ncPopup.setUnitNmbr("F");
+                ncPopup.setSerialNmbr("F");
+                ncPopup.setCostPlus("F");
+                ncPopup.setExpire("F");
+                ncPopup.setInspComp("F");
+                ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
+                ncPopupList.add(ncPopup);
+            } else if (request.isFromReport()) {
+                ncPopupList.add(new NcPopup());
+            }
         }
+
         response.setNcPopupList(ncPopupList);
         return response;
     }
@@ -9936,6 +9943,9 @@ public class NonconformanceService {
             ncDisPopup.setDesChgReq("F");
             ncDisPopup.setLineNumber(request.getLineNumber());
             ncDisPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
+            if (request.getPopupId() == 16) {
+                ncDisPopup.setMajorMinor("MINOR");
+            }
             ncDisPopupList.add(ncDisPopup);
         }
         ncDisPopupList.stream().map(item -> {
@@ -9947,7 +9957,59 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcDisPopupData(TipPopupRequestResponseDTO request) {
-        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcDisPopupList());
+        List<NcDisPopup> ncDisPopupList = request.getNcDisPopupList();
+        for(NcDisPopup ncDisPopup: ncDisPopupList) {
+            ncDisPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ncDisPopup.setWhoModified(userInfo.getLoginId());
+            codeMaintenanceUtilDAO.saveOrUpdate(ncDisPopup);
+        }
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcMarineLocationPopupData(TipPopupRequestDTO request){
+        List<NcMarineLocationPopup> ncMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcMarineLocationPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncMarineLocationPopupList)) {
+            NcMarineLocationPopup ncMarineLocationPopup = new NcMarineLocationPopup();
+            setDefaultValForMarineLocationPop(ncMarineLocationPopup,request);
+            ncMarineLocationPopupList.add(ncMarineLocationPopup);
+        }
+        pupulateMarineLocationComment(ncMarineLocationPopupList);
+        response.setNcMarineLocationPopupList(ncMarineLocationPopupList);
+        return response;
+    }
+    public void setDefaultValForMarineLocationPop(NcMarineLocationPopup ncMarineLocationPopup, TipPopupRequestDTO request) {
+        ncMarineLocationPopup.setNcLetter(request.getLetter());
+        ncMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
+        if (!request.isFromReport()) {
+            ncMarineLocationPopup.setNcsn(request.getModuleSn());
+            ncMarineLocationPopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
+            ncMarineLocationPopup.setAftForwardFrame("N");
+            ncMarineLocationPopup.setPortCentStarbFrame("N");
+            ncMarineLocationPopup.setAboveBelowDeckLevel("N");
+            ncMarineLocationPopup.setWhoModified(userInfo.getLoginId());
+            ncMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+    }
+
+    public void pupulateMarineLocationComment( List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        for (NcMarineLocationPopup ncMarineLocationPopup :ncMarineLocationPopupList) {
+            if (ncMarineLocationPopup.getLocationCommentMtsn() != null && ncMarineLocationPopup.getLocationCommentMtsn() > 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncMarineLocationPopup.getLocationCommentMtsn(), ncMarineLocationPopup.getBusinessUnit());
+                ncMarineLocationPopup.setCommentsText(memoService.getMemoText(memoRequestDTO, ncMarineLocationPopup.getBusinessUnit()).getText());
+            }
+        }
+    }
+
+    public BaseDTO saveNcMarineLocationPopupData(TipPopupRequestResponseDTO request) {
+        List<NcMarineLocationPopup> ncMarineLocationPopupList = new ArrayList<>();
+        ncMarineLocationPopupList = request.getNcMarineLocationPopupList();
+        for (NcMarineLocationPopup ncMarineLocationPopup: ncMarineLocationPopupList) {
+            ncMarineLocationPopup.setLocationCommentMtsn((memoService.saveMemo(request.getModuleType(), ncMarineLocationPopup.getBusinessUnit(), ncMarineLocationPopup.getCommentsText(), 0L)));
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcMarineLocationPopupList());
         return new BaseDTO();
     }
 
@@ -10216,5 +10278,59 @@ public class NonconformanceService {
             popupCodeFieldSet.add(PropertyUtil.getString("REMEDIAL_ACTION_CODE"));
         }
         return popupCodeFieldSet;
+    }
+
+    public TipPopupRequestResponseDTO getNcGenericPop6Data(TipPopupRequestDTO request){
+        request.setLineNumber(Long.valueOf(0));
+        List<NcGenericPop6> ncGenericPop6List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop6.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncGenericPop6List) && !request.isFromReport()) {
+            NcGenericPop6 ncGenericPop6 = new NcGenericPop6();
+            ncGenericPop6.setNcLetter(request.getLetter());
+            ncGenericPop6.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPop6.setNcsn(request.getModuleSn());
+            if(!isNull(request.getLineNumber())) {
+                ncGenericPop6.setLineNumber(request.getLineNumber());
+            }
+            ncGenericPop6List.add(ncGenericPop6);
+        }
+
+        for(NcGenericPop6 ncGenericPop6: ncGenericPop6List) {
+            MemoRequestDTO memoReq = new MemoRequestDTO();
+            MemoResponseDTO memo;
+
+            if(!isNull(ncGenericPop6.getCharasticMtsn())){
+                memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("NC");
+                memoReq.setMtsn(ncGenericPop6.getCharasticMtsn());
+                memoReq.setrStatus("A");
+                memo = memoService.getMemoText(memoReq, ncGenericPop6.getBusinessUnit());
+                ncGenericPop6.setCharasticText(memo.getText());
+            }
+
+            if(!isNull(ncGenericPop6.getExtentMtsn())) {
+                memoReq.setModuleType("NC");
+                memoReq.setMtsn(ncGenericPop6.getExtentMtsn());
+                memoReq.setrStatus("A");
+                memo = memoService.getMemoText(memoReq, ncGenericPop6.getBusinessUnit());
+                ncGenericPop6.setExtentText(memo.getText());
+            }
+        }
+
+        response.setNcGenericPop6List(ncGenericPop6List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPop6Data(TipPopupRequestResponseDTO request) {
+        List<NcGenericPop6> ncGenericPop6List = request.getNcGenericPop6List();
+        for(NcGenericPop6 ncGenericPop6: ncGenericPop6List) {
+            ncGenericPop6.setLineNumber(0);
+            ncGenericPop6.setCharasticMtsn(memoService.saveMemo(request.getModuleType(), ncGenericPop6.getBusinessUnit(), ncGenericPop6.getCharasticText(), 0L));
+            ncGenericPop6.setExtentMtsn(memoService.saveMemo(request.getModuleType(), ncGenericPop6.getBusinessUnit(), ncGenericPop6.getExtentText(), 0L));
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(ncGenericPop6List);
+        return new BaseDTO();
     }
 }

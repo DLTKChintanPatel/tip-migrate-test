@@ -17,6 +17,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
 import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 
 @Component({
     selector: 'tip-popup',
@@ -50,11 +52,19 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     activeTabIndex: number = 0;
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     additionalParams: any;
     moduleSn: any;
     dropDownStaticValues: any[];
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
+    }
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(element);
+    }
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
+        this.factoryFindForm.componentSetter(element);
     }
 
     auditGridContainer: string;
@@ -253,6 +263,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             	}
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
+                    if (this.popupId ==TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 ) {
+                        document.getElementById("tipPopupModalBody").classList.add("no-padding");
+                    }
                 } else {
                     document.getElementById("tipPopupModalDialog").style.width = "1000px";
                 }
@@ -262,7 +275,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     clickPopupCancelFunction() {
         this.dataEdited = false;
-        this.activeTabTitle.classList.remove('active');
+        this.activeTabTitle?.classList.remove('active');
     }
 
     clickAudit() {
@@ -313,12 +326,38 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
-        this.currentPopupData.wcCode = selectedRow[0].workCenter;
         if ('workCenter' in this.currentPopupData) {
             this.currentPopupData.workCenter = selectedRow[0].workCenter;
         } else if ('wcCode' in this.currentPopupData) {
             this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        } else if('workCenterResp' in this.currentPopupData) {
+            this.currentPopupData.workCenterResp = selectedRow[0].workCenter;
         }
+        this.dataModified();
+    }
+
+    openLocationFindForm(): void {
+        this.locationFindForm.loadComponent().then(element => {
+            let findFormParams = {
+                "moduleType":               "NC"
+            };
+            element.showFindForm(findFormParams);
+        });
+    }
+
+    locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
+        this.currentPopupData.locationResp = selectedRow[0].locateCode;
+        this.dataModified();
+    }
+
+    openFactoryFindForm(): void {
+        this.factoryFindForm.loadComponent().then(element => {
+            element.showFindForm("NC", false);
+        });
+    }
+
+    factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
+        this.currentPopupData.departmentResp = selectedRow[0].factoryCode;
         this.dataModified();
     }
 
