@@ -151,6 +151,29 @@
         <drop></drop>
     </database-object>
 
+    <database-object>
+        <create>
+            CREATE SEQUENCE NC_PD_POPUP_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER NC_PD_POPUP_TRG
+            BEFORE INSERT ON NC_PD_POPUP
+            FOR EACH ROW
+            WHEN ((NEW.NC_PD_POPUP_PK IS NULL) OR (NEW.NC_PD_POPUP_PK < 1))
+            BEGIN
+            :NEW.NC_PD_POPUP_PK := NC_PD_POPUP_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
 
 
 </hibernate-mapping>
