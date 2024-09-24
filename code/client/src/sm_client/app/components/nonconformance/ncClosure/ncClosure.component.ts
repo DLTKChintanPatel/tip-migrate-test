@@ -666,6 +666,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.currentLetterScope.currentNumber = i;
             this.ncLineItem = this.getNCLineCls(i);
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+
+            if (!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls) && this.ncType.typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                return false;
+            }
+
             if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeClsPopup !== 84) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2118,12 +2123,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = null;
-            if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams = {"modalWidth": "1500px"};
+            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                 additionalParams = {"modalWidth": "1200px"};
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             } 
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, null, additionalParams);
-        } 
+        }
     }
 
     isPopupViewOnly(): boolean {
@@ -2132,8 +2139,18 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         || this.isStatusViewOnly ;    
     }
 
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeClsPopup 
+                || !this.ncLineItem 
+                || !this.ncLineItem?.ncLetter 
+                || !this.domain.userHasEditAccess 
+                || this.isFromNcUIConfig 
+                || !this.domain.relatedNcTypeAllowsEdit 
+                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.isStatusViewOnly);
+    }
+
     popupDataOkclicked(): void {
-        if (this.ncType?.frcCmpltClsPop == 'T') {
+        if (this.isPopupRequired()) {
             let updatedNcLine = this.ncData.nclinesCls.find(
                 (ncLine) => (
                     ncLine.ncLetter == this.domain.popupOkClickedData.letter
@@ -2144,6 +2161,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             updatedNcLine.popupComplete = 'T';
             this.saveData();
         }
+    }
+
+    isPopupRequired() {
+        return (this.ncType?.frcCmpltClsPop == 'T');
     }
 
 }
