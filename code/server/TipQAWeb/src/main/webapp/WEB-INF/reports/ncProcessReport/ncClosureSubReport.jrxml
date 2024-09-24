@@ -44,6 +44,7 @@
 	<field name="ncGenericPop6List" class="java.util.List"/>
 	<field name="ncMarineLocationPopupList" class="java.util.ArrayList"/>
 	<field name="popupId" class="java.lang.Long"/>
+	<field name="ncGenPopup1List" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -200,6 +201,22 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncMarineLocationPopupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncMarineLocationPopup.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="8" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="ae5efc5f-0bd4-4d3f-b58b-ab2819f50702">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nc Generic Popup(1)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="8" y="20" width="546" height="20" uuid="d6cd332f-ba28-4655-af2f-1188197f7da0"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["ncGenPopup1.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

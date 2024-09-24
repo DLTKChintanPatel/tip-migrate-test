@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncGenPopup1" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="da03a05a-82fb-48e2-adcd-1d631b876c51">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="procTest" class="java.lang.String"/>
+	<field name="paragraph" class="java.lang.String"/>
+	<field name="envCode" class="java.lang.String"/>
+	<field name="etm" class="java.lang.String"/>
+	<field name="refDes" class="java.lang.String"/>
+	<field name="darNbr" class="java.lang.String"/>
+	<field name="techIdTest" class="java.lang.String"/>
+	<field name="procFail" class="java.lang.String"/>
+	<field name="symptomCode" class="java.lang.String"/>
+	<field name="systemCorrected" class="java.lang.String"/>
+	<field name="coatReq" class="java.lang.String"/>
+	<field name="nextTfr" class="java.lang.String"/>
+	<field name="techIdFailure" class="java.lang.String"/>
+	<field name="operIdFailure" class="java.lang.String"/>
+	<field name="qualIdFailure" class="java.lang.String"/>
+	<field name="qualDateFailure" class="java.lang.String"/>
+	<field name="operDateFailure" class="java.lang.String"/>
+	<field name="manufactureCode" class="java.lang.String"/>
+	<field name="dateCodeOut" class="java.lang.String"/>
+	<field name="dateCodeIn" class="java.lang.String"/>
+	<field name="serialNoOut" class="java.lang.String"/>
+	<field name="serialNoIn" class="java.lang.String"/>
+	<field name="operIdRemove" class="java.lang.String"/>
+	<field name="operDateRemove" class="java.lang.String"/>
+	<field name="qualIdRemove" class="java.lang.String"/>
+	<field name="qualDateRemove" class="java.lang.String"/>
+	<field name="testTechDate" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="444" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="9576c787-825c-4834-ae13-597f681e4d8d"/>
+				<text><![CDATA[Test Data]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="20" width="100" height="20" uuid="856e7e50-f6da-4dde-974d-93c146e2c149"/>
+				<text><![CDATA[Test Procedure No.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="40" width="100" height="20" uuid="f61aa844-8f17-4489-80a7-07fedc8bfa1a"/>
+				<text><![CDATA[Environment]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="60" width="100" height="20" uuid="b2226f70-d33b-4e05-afd6-89a65327d034"/>
+				<text><![CDATA[ETM]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="80" width="100" height="20" uuid="76efff9b-6783-4414-ad75-42ae0a42d11b"/>
+				<text><![CDATA[DAR no.]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="20" width="100" height="20" uuid="ca0a833b-c2d1-4fe3-8ada-442e550fe8f2"/>
+				<textFieldExpression><![CDATA[$F{procTest}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="40" width="100" height="20" uuid="0762cad7-da35-4de6-8ef1-c5db402d6d9b"/>
+				<textFieldExpression><![CDATA[$F{envCode}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="60" width="100" height="20" uuid="8a954a1f-2dca-45b3-9153-26f87c43c9d5"/>
+				<textFieldExpression><![CDATA[$F{etm}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="80" width="100" height="20" uuid="4d3cce94-54a9-423a-945b-4891325068c0"/>
+				<textFieldExpression><![CDATA[$F{darNbr}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="330" y="20" width="100" height="20" uuid="e36ebdf1-82fc-4475-8daf-60bf35a6f3a4"/>
+				<text><![CDATA[Paragraph]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="440" y="20" width="100" height="20" uuid="6e54af81-926f-407a-b56e-3b73bccad227"/>
+				<textFieldExpression><![CDATA[$F{paragraph}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="330" y="40" width="100" height="20" uuid="73faa6b6-65d3-49bf-8e58-e5236359fd78"/>
+				<text><![CDATA[Ref Desc]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="440" y="40" width="100" height="20" uuid="6b9c9143-fe4a-4465-b86b-79cabf60e636"/>
+				<textFieldExpression><![CDATA[$F{refDes}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="330" y="60" width="100" height="20" uuid="f4431c0f-4304-4b03-b52f-bebe24dbbcab"/>
+				<text><![CDATA[Test Tech Stamp]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="440" y="60" width="100" height="20" uuid="0b3a82dd-8248-483c-afe5-442c7e413e8b"/>
+				<textFieldExpression><![CDATA[$F{techIdTest}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="110" width="100" height="20" uuid="9aa5c80c-4e66-4f14-9fb0-4cd42bf500e0"/>
+				<text><![CDATA[Removal Data]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="160" width="100" height="20" uuid="ec2e743f-ca51-45af-b2aa-0e40f9cf317e"/>
+				<text><![CDATA[Date Code Out]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="180" width="100" height="20" uuid="60c97055-ed55-4234-b544-6bfd9a92ce8c"/>
+				<text><![CDATA[Serial No Out]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="200" width="100" height="20" uuid="cacad211-e09f-4a1e-b6d8-10744aca4a68"/>
+				<text><![CDATA[Date Code In]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="220" width="100" height="20" uuid="dc8c51df-32d8-48a5-ba82-8e050c595662"/>
+				<text><![CDATA[Serial No In]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="140" width="140" height="20" uuid="995adcae-ad5f-41b0-9336-3b21111e660a"/>
+				<text><![CDATA[Manufacturer of Part Removed]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="260" y="140" width="100" height="20" uuid="fa966443-7826-47df-94a5-21318356c910"/>
+				<textFieldExpression><![CDATA[$F{manufactureCode}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="160" width="100" height="20" uuid="f1fc651f-07ae-4940-914c-1940a47aabe4"/>
+				<textFieldExpression><![CDATA[$F{dateCodeOut}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="180" width="100" height="20" uuid="80fbb09a-6ee1-43e4-ac14-d5319e66d237"/>
+				<textFieldExpression><![CDATA[$F{serialNoOut}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="200" width="100" height="20" uuid="785a2d1a-56c3-4f75-8c64-9ea0563588e0"/>
+				<textFieldExpression><![CDATA[$F{dateCodeIn}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="220" width="100" height="20" uuid="7926515f-96f8-4f23-9226-3d84b463d664"/>
+				<textFieldExpression><![CDATA[$F{serialNoIn}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="440" y="160" width="100" height="20" uuid="06c7e471-ebd8-485d-997f-5c24bf759c0a"/>
+				<textFieldExpression><![CDATA[$F{operIdRemove}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="440" y="180" width="100" height="20" uuid="b39c05f1-b742-418e-9d7c-172cf48a51a2"/>
+				<textFieldExpression><![CDATA[$F{operDateRemove}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="440" y="200" width="100" height="20" uuid="3acb9be9-c622-4a51-9e9c-6742d4cf9c95"/>
+				<textFieldExpression><![CDATA[$F{qualIdRemove}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="440" y="220" width="100" height="20" uuid="5a4aa5cb-9df4-40d3-bf63-8f8c79af4d26"/>
+				<textFieldExpression><![CDATA[$F{qualDateRemove}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="330" y="160" width="100" height="20" uuid="122ec58a-a25a-4107-9c2c-bd2b80953bce"/>
+				<text><![CDATA[Operator Stamp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="330" y="180" width="100" height="20" uuid="cc10b1e9-563e-4086-893e-7d1cc8cbfa44"/>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="330" y="200" width="100" height="20" uuid="9e511f95-f765-49f1-b2d2-d09535e18219"/>
+				<text><![CDATA[Quality Stamp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="330" y="220" width="100" height="20" uuid="c56ac240-ffde-42e4-934d-7cae0b288125"/>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="260" width="100" height="20" uuid="46d74d78-0325-4ccb-a85f-c13ebc4bac12"/>
+				<text><![CDATA[Failure Data]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="280" width="100" height="20" uuid="f4ad1e37-dde5-4f05-ac32-0b3a725497f0"/>
+				<text><![CDATA[Cannnot Verify Failure]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="300" width="100" height="20" uuid="e04b5123-394e-4348-80cc-eeb017abb174"/>
+				<text><![CDATA[Symptom Verified - Not UUIT Is]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="320" width="100" height="20" uuid="07d617e2-49d2-476f-b53c-0e2feb20bdf5"/>
+				<text><![CDATA[Symptom Corrected]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="340" width="100" height="20" uuid="0b8731b2-f171-468a-9d5e-ee4528c19a29"/>
+				<text><![CDATA[Tech Test Stamp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="360" width="160" height="20" uuid="94602678-8491-472a-9013-b143dec0117a"/>
+				<text><![CDATA[Conformal Coat and RTV Required]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="400" width="100" height="20" uuid="f6157ce7-8207-48e3-8c96-6ba1323b097b"/>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="380" width="100" height="20" uuid="320ad01d-acd4-49f0-a5f5-8912b2ed4b46"/>
+				<text><![CDATA[Operator Stamp]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="280" width="100" height="20" uuid="a94b7e95-c3c0-4376-9895-9a5f516a24d4"/>
+				<textFieldExpression><![CDATA[$F{procFail}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="300" width="100" height="20" uuid="fa7f8626-a287-46f2-9f8d-bc32553bb71d"/>
+				<textFieldExpression><![CDATA[$F{symptomCode}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="320" width="100" height="20" uuid="44a55891-6337-4064-b591-61cb98b5d29a"/>
+				<textFieldExpression><![CDATA[$F{systemCorrected}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="340" width="100" height="20" uuid="4574eca1-e9ac-403f-b435-368f0ca8ffe6"/>
+				<textFieldExpression><![CDATA[$F{techIdFailure}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="360" width="100" height="20" uuid="f84de01d-e654-4b26-ba94-58efe0413d81"/>
+				<textFieldExpression><![CDATA[$F{coatReq}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="380" width="100" height="20" uuid="ac3578d4-e929-4e8b-9176-6e3e0f2013b9"/>
+				<textFieldExpression><![CDATA[$F{operIdFailure}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="400" width="100" height="20" uuid="d7f0817a-81c1-4be1-9809-fb63405b9c0b"/>
+				<textFieldExpression><![CDATA[$F{operDateFailure}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="320" y="320" width="100" height="20" uuid="0cb114f1-3564-4dee-99b8-0161708bf98d"/>
+				<text><![CDATA[Next TFR No.(s)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="340" width="100" height="20" uuid="5f12fad7-dd52-424c-9ab5-7fe8e0542f46"/>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="360" width="100" height="20" uuid="e4ff7fcc-2444-4b29-9ffe-052f9ffb7ccc"/>
+				<text><![CDATA[Quality Stamp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="380" width="100" height="20" uuid="4a9ba90c-85ac-4fd6-ac63-5dfc23ca9ed8"/>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="430" y="320" width="100" height="20" uuid="b25d0346-1a80-418b-ae27-2e5311c783b0"/>
+				<textFieldExpression><![CDATA[$F{nextTfr}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="430" y="340" width="100" height="20" uuid="b9145b02-58ef-45e4-b3c1-9816219f7b27"/>
+				<textFieldExpression><![CDATA[$F{testTechDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="430" y="360" width="100" height="20" uuid="c189a383-9bee-4851-a1c1-2bc775b0ca66"/>
+				<textFieldExpression><![CDATA[$F{qualIdFailure}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="430" y="380" width="100" height="20" uuid="d7d050fa-85a6-4f45-bf61-8a5e97f94019"/>
+				<textFieldExpression><![CDATA[$F{qualDateFailure}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
