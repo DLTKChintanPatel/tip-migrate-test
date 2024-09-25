@@ -2201,4 +2201,12 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }
+
+    checkPopupId(typeClsPopup: number): boolean {
+        if(typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || typeClsPopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_2) {
+            return true;
+        }
+
+        return false;
+    }
 }
