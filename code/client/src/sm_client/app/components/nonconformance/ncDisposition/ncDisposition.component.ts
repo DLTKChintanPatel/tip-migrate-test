@@ -1575,7 +1575,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     process(): void {
-        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD)) {
+        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, null, this.ncType.typeDisPopup)) {
             return;
         }
         if (!this.useDispositionManager) {
@@ -1725,7 +1725,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.checkModifyNclineD();
                 return Promise.reject('nclines not valid');
             }
-            if (this.ncType.frcCmpltDisPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeDisPopup !== 84) {
+            if (this.ncType.frcCmpltDisPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeDisPopup !== 84 && this.ncType.typeDisPopup !== TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.displayErrorMessage(this.warningMessage);
                 this.checkModifyNclineD();
@@ -2903,7 +2903,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.processToNextNcStatus(params)
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.getVariMessage(data.message);
                     if (!this.warningMessage) {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
@@ -6438,6 +6438,24 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openPopup(popupVal: number): void {
+        if(this.ncType.typeDisPopup && this.ncType.typePurchPopup && this.ncType.purchPopupScreen !== 'C'){
+            let confirmMessage = this.vari[0].SHOW_PURCHASING_POP_UP_INSTEAD_OF_DISPOSITION_POP_UP;
+            this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.openPopupView(this.ncType.typePurchPopup);
+                    this.domain.showPurchInsteadOfDispPopup = true;
+                }else if(response == this.enums.MESSAGE_DIALOG_BOX.NO){
+                    this.openPopupView(popupVal);
+                    this.domain.showPurchInsteadOfDispPopup = false;
+                }
+            });
+        }else{
+            this.openPopupView(popupVal);
+        }
+    }
+
+    openPopupView(popupVal: number): void{
         if (popupVal === 67) {
             this.openPopup67();
         } else if (popupVal === 84) {
@@ -6447,8 +6465,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let additionalParams: PopupAdditionalParamsType = {};
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
-                additionalParams.modalWidth = "1150px";
-                lineNumber = null;
             }
             if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth ="1500px";
@@ -6458,11 +6474,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupViewOnly() {
-        return this.isStatusViewOnly 
-                || this.objectIsNullOrEmpty(this.ncLineItem)
-                || (this.ncRecord.ncStatus != 'WD' && this.ncRecord.ncStatus != 'CLS' && this.ncRecord.ncStatus != 'VD' && (this.ncPwAdmin.alwEditWoRev === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || (this.ncRecord.ncStatus === 'CLS' && (this.ncPwAdmin.alwEditWoRevCls === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || !this.screenPerm;
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWd === 'F' && this.ncRecord.ncStatus != 'WD');
     }
 
     popupDataOkclicked(): void {
@@ -6480,7 +6492,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupRequired() {
-        return (this.ncType?.frcCmpltDisPop == 'T');
+        return (this.ncType?.frcCmpltDisPop == 'T' && this.ncRecord?.ncStatus == 'WD');
     }
 
     getAllAttachments() {
