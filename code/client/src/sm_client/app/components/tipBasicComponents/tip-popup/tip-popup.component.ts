@@ -171,8 +171,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         } else {
                             this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
                             if(!isNullOrUndefined(data.containsDefault) && data.containsDefault) {
-                                // to ensure popup data is saved when popup is populated with default data, and user doesn't change anything before saving.
-                                this.dataModified();
+                                if(this.screenIsViewOnly) {
+                                    // view only popup should not be displaying default data
+                                    this.currentPopupData = {}
+                                } else {
+                                    // to ensure popup data is saved when popup is populated with default data, and user doesn't change anything before saving.
+                                    this.dataModified();
+                                }
                             }
                         }
                     }
