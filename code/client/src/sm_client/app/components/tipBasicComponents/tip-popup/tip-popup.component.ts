@@ -471,6 +471,21 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.activeTabTitle = document.getElementById(this.tabTitlePrefix + newActiveTabIndex);
 	    this.activeTabTitle.classList.add(this.activeClassName);
     }
+
+    ncGenPop1StampValChanged(event, element) {
+        let today = new Date();  // Get today's date
+        let yesterday = new Date(today);  // Clone today's date
+        yesterday.setDate(today.getDate() - 1);
+        if (element.bindValue == 'operIdRemove') {
+            this.currentPopupData['operDateRemove'] = yesterday;
+        } else if (element.bindValue == 'qualIdRemove') {
+            this.currentPopupData['qualDateRemove'] = yesterday;
+        } else if (element.bindValue == 'operIdFailure') {
+            this.currentPopupData['operDateFailure'] = yesterday;
+        } else if (element.bindValue == 'qualIdFailure') {
+            this.currentPopupData['qualDateFailure'] = yesterday;
+        }
+    }
 }
 
 export type TipPopupUiElement = {
