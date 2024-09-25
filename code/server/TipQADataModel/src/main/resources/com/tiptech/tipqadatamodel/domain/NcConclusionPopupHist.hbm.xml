@@ -66,7 +66,7 @@
                 <comment>A numerical value used to reference the Approval attachment information.</comment>
             </column>
         </property>
-        <property name="revision" type="java.lang.Long">
+        <property name="revision" type="long">
             <column name="REVISION" not-null="true" precision="10" scale="0">
                 <comment>A numerical value denoting the number of times the document, code, type, etc. has been revised from one or more statuses and reprocessed in the system.</comment>
             </column>

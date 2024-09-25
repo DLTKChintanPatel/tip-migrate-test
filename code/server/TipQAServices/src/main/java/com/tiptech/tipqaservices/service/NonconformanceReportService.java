@@ -598,13 +598,10 @@ public class NonconformanceReportService {
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
         fillDispositionDataFromUI(
-                ncDispositionData, ncRecord, printSubassy, selectedLetters,
-                "T".equals(ncProcessReport.getShowBlankWd()),
-                "T".equals(ncProcessReport.getSuppressSubassy()),
-                attachmentList, ncType.getNcTypePk(),
+                ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()),
+                "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(),
                 reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(),
-                request.isIncludePopUpInformation(),
-                ncType, request.isShowPurchInsteadOfDispPopup()
+                request.isIncludePopUpInformation(), ncType, request.isShowPurchInsteadOfDispPopup()
         );
         JRBeanCollectionDataSource ncDispositionDataSource = null;
 
@@ -620,13 +617,9 @@ public class NonconformanceReportService {
 
         //NC Cause/Corrective action data
         ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCaFromUI(
-                session, ncCauseCa, ncRecord, selectedLetters,
-                "T".equals(ncProcessReport.getShowBlankWca()),
-                attachmentList, ncType.getNcTypePk(),
-                reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(),
-                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()),
-                ncType
+        fillNcCauseCaFromUI(session, ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()),
+                attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(),
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()), ncType
         );
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowCauseCa()) && "F".equals(ncProcessReport.getShowBlankWca())) || ncCauseCa.isEmpty()) {
@@ -656,11 +649,8 @@ public class NonconformanceReportService {
         
         //NC Closure Data        
         ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureDataFromUI(
-                ncClosureData, ncRecord, selectedLetters,
-                "T".equals(ncProcessReport.getShowBlankWcl()),
-                attachmentList, ncType.getNcTypePk(),
-                request.isCustomerReportable(),
+        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()),
+                attachmentList, ncType.getNcTypePk(), request.isCustomerReportable(),
                 request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()),
                 ncType, request.isShowPurchInsteadOfClsPopup(), request.isIncludePopUpInformation()
         );
@@ -1391,10 +1381,9 @@ public class NonconformanceReportService {
     }
     
      private void fillNcCauseCaFromUI(Session session, ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord,
-                                      List<String> selectedLetters,
-                                      boolean printIfNoData, List <Long> attachmentList,
-                                      long ncTypePk, boolean customerReportable,
-                                      boolean shouldIncludePopUpInfoInReport, NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+                                      List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList,
+                                      long ncTypePk, boolean customerReportable, boolean shouldIncludePopUpInfoInReport,
+                                      NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(session, ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
