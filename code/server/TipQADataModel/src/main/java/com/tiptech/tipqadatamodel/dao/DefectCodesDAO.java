@@ -509,7 +509,7 @@ public class DefectCodesDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if (!isNullorEmpty(rStatus)) {
+        if (!isNullorEmpty(appliesTo)) {
             conditions.add(new QueryCondition(ConditionType.EQ, appliesTo, "T"));
         }
         if (!isNullorEmpty(rStatus)) {

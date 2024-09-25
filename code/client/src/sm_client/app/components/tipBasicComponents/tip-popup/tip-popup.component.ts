@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
-import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -17,6 +17,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
 import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'tip-popup',
@@ -50,11 +53,19 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     activeTabIndex: number = 0;
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     additionalParams: any;
     moduleSn: any;
     dropDownStaticValues: any[];
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
+    }
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(element);
+    }
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
+        this.factoryFindForm.componentSetter(element);
     }
 
     auditGridContainer: string;
@@ -127,7 +138,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         };
         let params = lodash.cloneDeep(this.currentPopupData);
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
-        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements)];
+        let excludeDateConversionElementId: TipQaUiElementId[] = ['ncConcProdPermitPopupReviewDate']
+        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
         return popupParams;
     }
 
@@ -158,6 +170,15 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                             this.currentPopupHistDataList = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model] : [];
                         } else {
                             this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
+                            if(!isNullOrUndefined(data.containsDefault) && data.containsDefault) {
+                                if(this.screenIsViewOnly) {
+                                    // view only popup should not be displaying default data
+                                    this.currentPopupData = {}
+                                } else {
+                                    // to ensure popup data is saved when popup is populated with default data, and user doesn't change anything before saving.
+                                    this.dataModified();
+                                }
+                            }
                         }
                     }
                     resolve('');
@@ -213,12 +234,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(this.isPreview) {
             return Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
-            if(isObjectNullOrEmpty(this.currentPopupData)) {
-                this.currentPopupData.ncsn = this.moduleSn;
-                this.currentPopupData.ncLetter = this.letter;
-                this.currentPopupData.businessUnit = this.record.businessUnit;
+            if(this.currentPopupData.revision === 0) {
+                this.currentPopupData.revision = null;
             }
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
+        } else if( this.popupId === TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
+            this.currentPopupData.lineNumber = this.lineNumber;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }
@@ -254,6 +277,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             	}
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
+                    if (this.popupId ==TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 ) {
+                        document.getElementById("tipPopupModalBody").classList.add("no-padding");
+                    }
                 } else {
                     document.getElementById("tipPopupModalDialog").style.width = "1000px";
                 }
@@ -263,7 +289,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     clickPopupCancelFunction() {
         this.dataEdited = false;
-        this.activeTabTitle.classList.remove('active');
+        this.activeTabTitle?.classList.remove('active');
     }
 
     clickAudit() {
@@ -314,12 +340,38 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
-        this.currentPopupData.wcCode = selectedRow[0].workCenter;
         if ('workCenter' in this.currentPopupData) {
             this.currentPopupData.workCenter = selectedRow[0].workCenter;
         } else if ('wcCode' in this.currentPopupData) {
             this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        } else if('workCenterResp' in this.currentPopupData) {
+            this.currentPopupData.workCenterResp = selectedRow[0].workCenter;
         }
+        this.dataModified();
+    }
+
+    openLocationFindForm(): void {
+        this.locationFindForm.loadComponent().then(element => {
+            let findFormParams = {
+                "moduleType":               "NC"
+            };
+            element.showFindForm(findFormParams);
+        });
+    }
+
+    locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
+        this.currentPopupData.locationResp = selectedRow[0].locateCode;
+        this.dataModified();
+    }
+
+    openFactoryFindForm(): void {
+        this.factoryFindForm.loadComponent().then(element => {
+            element.showFindForm("NC", false);
+        });
+    }
+
+    factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
+        this.currentPopupData.departmentResp = selectedRow[0].factoryCode;
         this.dataModified();
     }
 
@@ -414,6 +466,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     makeTitleActive(newActiveTabIndex: number): void {
         this.activeTabTitle = document.getElementById(this.tabTitlePrefix + newActiveTabIndex);
 	    this.activeTabTitle.classList.add(this.activeClassName);
+    }
+
+    ncConcessionProdPopupReviewButtonClicked(): void {
+        this.currentPopupData.insp = this.userData.loginId;
+        this.currentPopupData.inspDate = dateToFrmtDateDetailedWithoutAmPm(new Date());
+        this.dataModified();
     }
 }
 

@@ -13,6 +13,7 @@ import { ncPredispPopup7 } from './popup-list/ncPredispPopup7';
 import { ncDisPopup3 } from './popup-list/ncDisPopup3';
 import { ncDispopup4 } from './popup-list/ncDispopup4';
 import { ncDisPopup2 } from './popup-list/ncDisPopup2';
+import { ncMarineLocationPopup64 } from './popup-list/ncMarineLocationPopup64';
 import { ncConclusionPopup } from './popup-list/ncConclusionPopup';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
@@ -21,10 +22,12 @@ import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
+import { ncPurchasingPopup1 } from './popup-list/ncPurchasingPopup1';
 import { ncDisPopup1 } from './popup-list/ncDisPopup1';
 import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
 import { ncGenericPopup2 } from './popup-list/ncGenericPopup2';
+import { ncConcProdPermitPopup } from './popup-list/ncConcessionProdPopup';
 
 @Injectable({
   providedIn: 'root',
@@ -47,9 +50,12 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup4);
         this.popupViewList.push(ncConclusionPopup);
         this.popupViewList.push(ncDisPopup1);
+        this.popupViewList.push(ncMarineLocationPopup64);
         this.popupViewList.push(ncPredispPopup3);
         this.popupViewList.push(caGenPopup2);
         this.popupViewList.push(ncGenericPopup2);
+        this.popupViewList.push(ncConcProdPermitPopup);
+        this.popupViewList.push(ncPurchasingPopup1);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -126,6 +132,6 @@ export class TipPopupService {
 
         return emptyCodeListName;
     }
-       
+
 }
 

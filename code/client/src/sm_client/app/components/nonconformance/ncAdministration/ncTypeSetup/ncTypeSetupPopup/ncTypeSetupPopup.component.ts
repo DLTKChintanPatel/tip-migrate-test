@@ -28,6 +28,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popupListforWPD: GDllForms[];
     popupListforCLS: GDllForms[];
     popupListforCA: GDllForms[];
+    popupListforPur : GDllForms[];
     fiveWhyPopUpTitle: string;
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
@@ -105,8 +106,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populatePopupLists(data: GDllFormsResponseDTO) {
         this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
         this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
-        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T');
-        this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0);
+        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T' || rec.appliesToPur == 'T');
+        this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0 || rec.appliesToPur == 'T');
+        this.popupListforPur = data.gDllFormsList.filter((rec) => rec.dllFormSn == 0 || rec.appliesToPur == 'T');
     }
 
     popupModified() {
@@ -130,6 +132,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             this.domain.ncType.frcCmpltClsPop = "F";
             this.domain.ncType.frcDsplyClsPop = "F";
             this.domain.ncType.printClsPop = "F";
+        }
+        if (this.domain.ncType && this.domain.ncType.typePurchPopup == 0) {
+            this.domain.ncType.printPurPop = "F";
         }
         this.dataModified();
     }
@@ -186,8 +191,10 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 } else if(typePopup == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                     this.populateDropdownDataForNcConclusionPop(additionalParams);
                     additionalParams.modalWidth = "1150px";
+                } else if (typePopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                    additionalParams.modalWidth = "1500px";
                 }
-                params.additionalParams = additionalParams;
+                params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
              });
         }
