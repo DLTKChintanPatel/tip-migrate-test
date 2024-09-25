@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -43,14 +44,12 @@ public class NcDispositionReportDTO {
     private String traceableItemsAlloc;
     private String dispositionDesc;
     private String causeCodeDesc;
-
     private Long popupId;
     private List<SubassyComponentPartInfoDTO> ncSubAssayList;
     private List<DataSegmentForReportDTO> dataSegmentList;
-
     private List<NcDisPopupPrintReportDTO> ncDisPopupDataList;
+    private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
     private List<NcGenericPop6> ncGenericPop6List;
-
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
 
     private List<NcPdPopup> ncPdPopupList;
@@ -401,6 +400,14 @@ public class NcDispositionReportDTO {
 
     public void setPopupId(Long popupId) {
         this.popupId = popupId;
+    }
+
+    public List<NcConclusionPopupReportDTO> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopupReportDTO> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
     }
 
     public List<NcGenericPop6> getNcGenericPop6List() {
