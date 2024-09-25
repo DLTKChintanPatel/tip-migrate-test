@@ -587,6 +587,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             scope.mrpRevision = rowData.mrpRouteRev;
             scope.alternate = rowData.alternate;
             scope.populateSfHeaderTextAndImage(rowData);
+            scope.highestChangeEvent = rowData.changeEventNum;
+            scope.workOrderStatus = rowData.workOrderStatus;
         } else {
             //no selected work order, need to clear header info
             scope.initializeSfeHeaderInfo();

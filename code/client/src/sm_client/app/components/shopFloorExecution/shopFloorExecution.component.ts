@@ -949,6 +949,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.sfHeaderText = '';
         this.routeCode = '';
         this.routeNumber = null;
+        this.highestChangeEvent = 0;
+        this.workOrderStatus = '';
     }
 
     shopDataModalOnScroll(): void {
