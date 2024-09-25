@@ -2729,7 +2729,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             this.hasSelected = e.selectedRowsData.length > 0;
@@ -3156,7 +3156,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "drawingRev":          this.inspectionData.ipRec.drawingRev,
             "transactionList":     this.getSelectedMrbSerials(),
             "ncQty":               0,
-            "inspectionQty":       0
+            "inspectionQty":       this.inspectionData.ipRec.lotQty
         };
         if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
