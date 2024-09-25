@@ -11,7 +11,6 @@ import { AssetFamilyFindFormModule } from '../../../common/findFormAngular/asset
 import { AssetNumberFindFormModule } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { NgxSummernoteModule } from 'ngx-summernote';
 import { DxTextBoxModule } from "devextreme-angular";
 import { EditorModule } from '@tinymce/tinymce-angular'
 
@@ -27,7 +26,6 @@ import { EditorModule } from '@tinymce/tinymce-angular'
         TipOperationUpdateFormModule,
         GridModule,
         DxTextBoxModule,
-        NgxSummernoteModule,
         EditorModule,
         UIRouterModule.forChild({
             states: [

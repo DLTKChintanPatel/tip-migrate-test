@@ -3,20 +3,17 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, Compiler, ComponentRef, Injector, ViewContainerRef, NgModule, NgModuleRef, ComponentFactoryResolver, ComponentFactory, ChangeDetectorRef } from '@angular/core';
-import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartitionedHtmlStringsAndSpanIds, SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
-import DevExpress from 'devextreme';
-import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement } from '../../../../utils/htmlComponentUtils';
-import { delay, map } from 'rxjs/operators';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement } from '../../../../utils/htmlComponentUtils';
+import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -29,15 +26,12 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
 import DataSource from 'devextreme/data/data_source';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import 'summernote';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
-import { NgxSummernoteDirective } from 'ngx-summernote';
-import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
-import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.state';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { EditorComponent } from '@tinymce/tinymce-angular';
+import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -54,7 +48,6 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     customElementData: any;
     buildElementsList: any;
     originalTimeLapseEvents: any[];
-    summerNoteConfig: any;
     displaySpecInstHeader: boolean;
     stateParams: any;
     uiRouter: UIRouter;
@@ -110,19 +103,13 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     customDataCalcGridInstance: any;
     timeLapseEventListData: any[];
     operationCodes: any[];
-    summernoteDisabled: boolean;
     renderer: Renderer2;
     opCodeCustomDataCalcGridLoaded: boolean;
-	summernoteOptions: any;
     tinyMceConfig: any;
     elementRef: ElementRef;
     partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
-    tinyMceDisabled: boolean;
     tinyMceLoaded: boolean;
-    tinyMceContent: string;
-    tinyMceContentEdited: boolean;
     tinymceFirstLoad: boolean;
-    tinyMceContentT: string;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -144,15 +131,10 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     }
     @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
     @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
-    @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
     @ViewChild('extraElementArgumentsTemplate') private extraElementArgumentsTemplate: TemplateRef<any>;
     @ViewChild('container', { static: true }) containerRef!: ElementRef;
     @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('ngxSummerNote', { static: true }) ngxSummerNote: ElementRef;
-    @ViewChild('ngxSummerNote', {read: ViewContainerRef}) ngxSummerNoteViewContainerRef: ViewContainerRef;
-    @ViewChild(NgxSummernoteDirective, {read: ViewContainerRef}) summerNoteRef: ViewContainerRef;
-    @ViewChild(NgxSummernoteDirective, { static: false }) summernote: NgxSummernoteDirective;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
 
@@ -187,14 +169,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAuditTrailSelectedRecord = {};
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
-        this.summernoteOptions = this.getSummerNoteConfig();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.tinyMceConfig = this.configureTinyMce();
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinyMceLoaded = false;
-        this.tinyMceContent = '';
-        this.tinyMceContentEdited = false;
         this.tinymceFirstLoad = true;
-        this.tinyMceContentT = '';
 
         if (this.displaySpecInstHeader == null) {
             this.displaySpecInstHeader = true;
@@ -296,7 +274,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     ngAfterViewInit(): void {
         this.initAttachmentBars();
-        //this.tinyMceConfig = this.configureTinyMce();
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
@@ -317,50 +294,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     performPostNavigationOperationOnMfgPlan(self: any) {
         self.domain.reloadOpSteps = true;
         self.getOperationStepsOfRoutingUnderMFGPlan();
-    }
-
-    getSummerNoteConfig() {
-        let self = this;
-        let config = {
-            'toolbar':   [
-                [ 'headline', [ 'style' ] ],
-                [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
-                [ 'textsize', [ 'fontsize' ] ],
-                [ 'color', [ 'color' ] ],
-                [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
-                [ 'height', [ 'height' ] ],
-                //[ 'table', [ 'table' ] ],
-                [ 'insert', [ 'link', 'picture', 'video', 'hr' ] ],
-                [ 'view', [ 'fullscreen' ] ]
-            ],
-            'callbacks': {
-                "onChange": (contents, $editable) => {
-                    if (self.domain.isDataModified == false && !self.firstLoad) {
-                        self.updateSpecificInstructionText();
-                    }
-                    self.firstLoad = false;
-                    if (contents.includes('font-family')) {
-                        let allSpans = $editable[0].querySelectorAll('span');
-                        allSpans.forEach(span => {
-                            let font = span.style.fontFamily;
-                            font = font ? font.replace("\"", "").replace("'", "") : null;
-                            if (font) {
-                                span.style.fontFamily = "Open Sans";
-                            }
-                        });
-                    }
-                    self.removeDuplicateCustomElement();
-                }
-            },
-            'popover': {
-                "image": [],
-                "link":  [],
-                "air":   []
-            },
-            'disableDragAndDrop': true,
-            'height': 450
-        };
-        return config;
     }
 
     createNewLineAndMoveCursor() {
@@ -515,8 +448,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             cleanTinyMCEEditor(this.tinyMceEditor);
                
         }
-        this.tinyMceContentEdited = false;
-        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
     }
 
     cancelChanges () {
@@ -529,8 +460,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
         }
-        this.tinyMceContentEdited = false;
-        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
     }
 
     toggleSpecInstHeader() {
@@ -577,8 +506,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         await this.checkIfTinyMceLoaded();
         this.checkForEditable();
         this.loadSpecificInstrucion();
-        this.tinyMceContentEdited = false;
-        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
     }
 
     getDefaultEmptySpecificInstructionRecord() {
@@ -964,7 +891,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         this.firstLoad = true;
-                        //cleanInstructionEditor(this.elementRef);
                         this.specificInstructionRecord.specificInstruction = '';
                         this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(data.memoHtml);
                         this.domain.cancelDataModified(this);
@@ -972,7 +898,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         return this.loadElements(instruction);
                     } );
             } else {
-                //cleanInstructionEditor(this.elementRef);
                 cleanTinyMCEEditor(this.tinyMceEditor);
                 this.specificInstructionRecord.specificInstruction = '';
                 this.domain.cancelDataModified(this);
@@ -1065,8 +990,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
                         this.updateDmWhereUsedList();
-                        this.tinyMceContentEdited = false;
-                        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
                     }
                 } );
             }
@@ -1124,9 +1047,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     updateHtml5ToSave() {
         let saveHtml:any = "";
-        //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
-        // saveHtml = $('#summernote').summernote('code');
-        //let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
         let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor);
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         let elements = editorElement.getElementsByClassName("customElement");
@@ -1413,8 +1333,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.tinymceFirstLoad = true;
                         this.tinyMceEditor.editor.save();
                         this.tinyMceEditor.editor.setDirty(false);
-                        this.tinyMceContentT = this.tinyMceEditor.editor.getContent();
-                        //this.setTinymceContentEditable();
                     }, 100);
                 }
             //});
@@ -1424,9 +1342,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     getFillElements(isAuditTrail) {
         let fillElements:any = [];
         if (!isAuditTrail) {
-            // if (document.getElementsByClassName("form-control input-md summernote")[0]) {
-            //     document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
-            // }
             fillElements = document.getElementsByClassName("customElement");
         } else {
             let auditTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
@@ -1454,13 +1369,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
 
-            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
-            // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.
-            if(!parentSummernoteEditorElement) {
-                parentSummernoteEditorElement = $('.note-editable')[0];
-            }
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "specificInstructions", "#" , this.tinyMceEditor.editor);
+            addSingleCustomElementToEditor(customElements, fillElementId, true, this.angularDataService, this.renderer, this, "specificInstructions" , this.tinyMceEditor.editor);
             //  html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
             //  if (isNaN(fillElementId)) {
             //      html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
@@ -1486,9 +1395,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             removeDataSegmentElementFromEditor(element.id, this.renderer, this.tinyMceEditor.editor);
         })
 
-        let parentSummernoteEditorElement = cleanInstructionEditor(this.elementRef);
-        cleanTinyMCEEditor(this.tinyMceEditor);
-        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, this.tinyMceEditor.editor);
+        addElementsToEditor( this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, this.tinyMceEditor.editor);
         this.domain.cancelDataModified(this);
     }
 
@@ -1773,8 +1680,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
-            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", "#", this.tinyMceEditor.editor);
+            addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", this.tinyMceEditor.editor);
             this.isSpecificInstructionCommentUpdated = true;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
@@ -1858,6 +1764,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig['scrolling'] = {
+            "mode": 'virtual',
+            "useNative": true,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
         gridConfig['bindingOptions'] = {
             'editing.allowUpdating': 'false'
         };
@@ -2213,6 +2125,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = GridComponent.getGridDefaultConfig(selectedRow.timeLapseEventListGridConainer);   //Load default config from Grid Component
         gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0], this.domain.screenIsViewOnly);
+        gridConfig['scrolling'] = {
+            "mode": 'virtual',
+            "useNative": true,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -2278,8 +2196,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             }
                         });
                         valueChangedSuper(args);
-                        //enable summernote?
-                        //$('#summernote').summernote('insertText', '');
                     };
                 }
             }
@@ -2533,17 +2449,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             });
     }
 
-    // setFocusAtCursorPosition() {
-    //     $('#summernote').summernote('editor.saveRange');
-    //     $('#summernote').summernote('editor.restoreRange');
-    //     $('#summernote').summernote('editor.focus');
-    // }
-
-    // enableSummerNoteFullScreenButton() {
-    //     $('.btn-fullscreen').attr('disabled', "false");
-    //     $('.btn-fullscreen').removeClass('disabled');
-    // }
-
     canEditOrDeleteSpecificInstruction(){
         if(this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit)
         {
@@ -2573,25 +2478,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return editorElementCopy[0].innerHTML;
     }
 
-    removeDuplicateCustomElement() {
-        //let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
-        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor);
-        const idMap = new Map();
-        let allElements = editorElement.getElementsByClassName("customElement");
-        if (allElements.length > 0) {
-            for (let element of allElements) {
-                const id = element.id;
-                if (id) {
-                  if (idMap.has(id) && !isNullOrUndefined(element.parentNode)) {
-                    element.parentNode.removeChild(element);
-                  } else {
-                    idMap.set(id, element);
-                  }
-                }
-            }
-        }
-    }
-
     checkForDuplicateCustomElement(elementId) {
         let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor)
         const idMap = new Map();
@@ -2616,61 +2502,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
-//apiKey='oklggx5pyrd9y5d8i62epif3035tfpldnamztaypc6le770x'
-    configureTinyMce() {
-        let editorConfig = {
-            license_key: 'gpl',
-            branding: false,
-            base_url: 'assets/tinymce', // Root for resources
-            suffix: '.min',
-            content_css: [
-                'assets/global/css/tinymceCustom.css',
-                'assets/global/css/bootstrap.css',
-                'assets/global/css/devExTheme.css'
-            ],
-            menubar: false,
-            plugins: [
-                'advlist', 'autolink', 'link', 'image', 'lists', 
-                'searchreplace', 'fullscreen', 'media'
-              ],
-            toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
-                'bullist numlist outdent indent | link image media fullscreen',
-            setup: (editor) => {
-                editor.on('change', (event) => {
-                    let cc = this.tinyMceEditor.editor.getContent();
-                    if (this.tinymceFirstLoad) {
-                       this.tinymceFirstLoad = false;
-                    } else {
-                        this.updateSpecificInstructionText();
-                        this.removeDuplicateCustomElement();
-                    }
-                });
-                editor.on('click', (event) => {
-                    if (event.target.type === 'checkbox') {
-                        setTimeout(() => {
-                            const checkboxElement = event.target;
-
-                            checkboxElement.checked = !checkboxElement.checked;
-                            checkboxElement.dispatchEvent(new Event('change'));
-                        }, 300);
-                        this.updateSpecificInstructionText();
-                    }
-                });
-                editor.on('focus', (editor) => {
-                    console.log('Editor focused!');
-                    // if (editor.getContent() === '') {
-                    //     editor.setContent(''); // This ensures no <p> tag is added
-                    // }
-                });
-            },
-            init_instance_callback: (editor) => {
-                this.tinyMceLoaded = true;
-                this.tinyMceEditor.editor.off('blur');
-            },
-            content_style: 'body { padding: 10px; font-family: "Open Sans", sans-serif;}'
-        };
-        return editorConfig;
-    }
 }   
 
 
