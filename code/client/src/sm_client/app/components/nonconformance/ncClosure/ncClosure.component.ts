@@ -652,6 +652,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.saveData().then(() => {
             let promise1 = this.loadCustomElementsDataForValidation(this.ncData.nclinesCls);
             Promise.all([promise1]).then(() => {
+                if(!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup)) {
+                    return;
+                }
                 this.validateNcLinesData();
             });
         });
@@ -664,11 +667,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncLineItem = this.getNCLineCls(i);
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
 
-            if (this.checkPopupId(this.ncType.typeClsPopup) && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls)) {
+            if (this.checkPopupId(this.ncType.typeClsPopup)
+                && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup)
+            ) {
                 return false;
             }
 
-            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeClsPopup !== 84) {
+            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F'
+                && this.ncType.typeClsPopup !== 84
+                && this.ncType.typeClsPopup !== TIP_POPUP_IDS.NC_CONCLUSION_POPUP
+            ) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -880,8 +888,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         };
         this.ncClosureService.processToNextNcStatus(params)
             .subscribe(data => {
-                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message) &&
-                    data.message != "OPERATION_COMPLETED") {
+                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"
+                    && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED"
+                    && !this.IsJsonString(data.message) &&
+                    data.message != "OPERATION_COMPLETED"
+                ) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
@@ -891,7 +902,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.showNextSplittedWarningMessage();
                     } else {
                         this.userAcceptedAllWarnings = false;
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.getVariMessage(data.message);
                         if (isNullOrEmpty(this.warningMessage)) {
                             this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         }
@@ -2136,12 +2147,15 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
-        }else {
-            let additionalParams: PopupAdditionalParamsType = null;
-            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
-                additionalParams = {"modalWidth": "1500px"};
+        } else {
+            let additionalParams: PopupAdditionalParamsType = {};
+            let lineNumber = this.ncLineItem.lineNumber;
+            if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+                this.populateDropdownDataForNcConclusionPop(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams.modalWidth = "1500px";
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 

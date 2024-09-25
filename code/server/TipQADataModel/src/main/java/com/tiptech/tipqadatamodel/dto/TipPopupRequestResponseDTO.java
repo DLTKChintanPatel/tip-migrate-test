@@ -17,6 +17,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     private String moduleType;
     private long popupId;
+    private boolean containsDefault;
     private List<NcCaPopup> ncCaPopupList;
     private List<NcDisPopup> ncDisPopupList;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
@@ -24,7 +25,6 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcConclusionPopup> ncConclusionPopupList;
     private List<NcGenericPop8> ncPredispPopup7List;
     private List<NcGenericPop6> ncGenericPop6List;
-
     private List<CaGenericPop2> caGenericPop2List;
     private List<NcClsPopup> ncConcProdPemitPopupList;
 
@@ -53,6 +53,14 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setPopupId(long popupId) {
         this.popupId = popupId;
+    }
+
+    public boolean isContainsDefault() {
+        return containsDefault;
+    }
+
+    public void setContainsDefault(boolean containsDefault) {
+        this.containsDefault = containsDefault;
     }
 
     public List<NcPopup> getNcPopupList() {
