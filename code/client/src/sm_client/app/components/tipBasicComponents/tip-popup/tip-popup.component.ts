@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
-import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -19,6 +19,7 @@ import { GridComponent } from '../grid/grid.component';
 import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'tip-popup',
@@ -137,7 +138,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         };
         let params = lodash.cloneDeep(this.currentPopupData);
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
-        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements)];
+        let excludeDateConversionElementId: TipQaUiElementId[] = ['ncConcProdPermitPopupReviewDate']
+        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
         return popupParams;
     }
 
@@ -228,6 +230,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
+        } else if( this.popupId === TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
+            this.currentPopupData.lineNumber = this.lineNumber;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }
@@ -452,6 +458,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     makeTitleActive(newActiveTabIndex: number): void {
         this.activeTabTitle = document.getElementById(this.tabTitlePrefix + newActiveTabIndex);
 	    this.activeTabTitle.classList.add(this.activeClassName);
+    }
+
+    ncConcessionProdPopupReviewButtonClicked(): void {
+        this.currentPopupData.insp = this.userData.loginId;
+        this.currentPopupData.inspDate = dateToFrmtDateDetailedWithoutAmPm(new Date());
+        this.dataModified();
     }
 }
 
