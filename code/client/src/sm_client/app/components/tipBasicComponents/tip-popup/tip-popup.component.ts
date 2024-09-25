@@ -12,14 +12,14 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
 import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'tip-popup',
