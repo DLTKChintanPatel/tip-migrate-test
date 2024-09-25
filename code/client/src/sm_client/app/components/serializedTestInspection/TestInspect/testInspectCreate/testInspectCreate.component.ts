@@ -1594,7 +1594,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         if (this.isMultiple) {
             this.dataObject.component.forEach(row => {
                 let param = {
-                    "serials":                  this.dataObject.selectedSerials,
+                    "serials":                  this.dataObject.isSerialOnly ? this.dataObject.selectedSerials : [],
                     "defectCode":               row.defectCode,
                     "defectQty":                row.defectQty,
                     "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
@@ -1613,7 +1613,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
         } else {
             let param = {
-                "serials":                  this.dataObject.selectedSerials,
+                "serials":                  this.dataObject.isSerialOnly ? this.dataObject.selectedSerials : [],
                 "defectCode":               this.dataObject.selectedDefectCode.defectCode,
                 "defectQty":                this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
@@ -1631,7 +1631,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let nonconformanceListDto = {
             "modLinkSn":         null,
             "modLinkFrom":       "SN",
-            "isSerialized":      this.isSerialized,
+            "isSerialized":      this.dataObject.isSerialOnly ? this.isSerialized : false,
             "lotQty":            this.dataObject.inspQty,
             "ncQtyNc":           this.dataObject.inspQty,
             "ncQtyInsp":         this.dataObject.inspQty,
