@@ -2203,6 +2203,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                 return {"name": code.codeId, "description": code.codeDesc}}),
             "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
                 return {"name": code.codeId, "description": code.codeDesc}}),
+            "manufactuerList": this.domain.manufactuerList.map(code => {
+                    return {"name": code.manufacturer, "description": code.manufacturerDesc}})
         };
     }
 }
