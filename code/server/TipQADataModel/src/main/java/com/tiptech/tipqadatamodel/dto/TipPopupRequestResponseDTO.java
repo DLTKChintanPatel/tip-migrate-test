@@ -4,8 +4,10 @@ import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
+import com.tiptech.tipqadatamodel.domain.NcClsPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
+import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcConclusionPopup;
@@ -16,6 +18,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     private String moduleType;
     private long popupId;
+    private boolean containsDefault;
     private List<NcCaPopup> ncCaPopupList;
     private List<NcDisPopup> ncDisPopupList;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
@@ -23,8 +26,11 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcConclusionPopup> ncConclusionPopupList;
     private List<NcGenericPop8> ncPredispPopup7List;
     private List<NcGenericPop6> ncGenericPop6List;
-
     private List<CaGenericPop2> caGenericPop2List;
+    private List<NcClsPopup> ncConcProdPemitPopupList;
+
+    private List<NcPdPopup> ncPdPopupList;
+
     private List<NcGenericPop1> ncGenericPopup1List;
 
     public List<NcCaPopup> getNcCaPopupList() {
@@ -49,6 +55,14 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setPopupId(long popupId) {
         this.popupId = popupId;
+    }
+
+    public boolean isContainsDefault() {
+        return containsDefault;
+    }
+
+    public void setContainsDefault(boolean containsDefault) {
+        this.containsDefault = containsDefault;
     }
 
     public List<NcPopup> getNcPopupList() {
@@ -91,6 +105,14 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
         this.ncPredispPopup7List = ncPredispPopup7List;
     }
 
+    public List<NcPdPopup> getNcPdPopupList() {
+        return ncPdPopupList;
+    }
+
+    public void setNcPdPopupList(List<NcPdPopup> ncPdPopupList) {
+        this.ncPdPopupList = ncPdPopupList;
+    }
+
     public List<CaGenericPop2> getCaGenericPop2List() {
         return caGenericPop2List;
     }
@@ -104,6 +126,14 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
         this.ncGenericPop6List = ncGenericPop6List;
+    }
+
+    public List<NcClsPopup> getNcConcProdPemitPopupList() {
+        return ncConcProdPemitPopupList;
+    }
+
+    public void setNcConcProdPemitPopupList(List<NcClsPopup> ncConcProdPemitPopupList) {
+        this.ncConcProdPemitPopupList = ncConcProdPemitPopupList;
     }
     public List<NcGenericPop1> getNcGenericPopup1List() {
         return ncGenericPopup1List;
