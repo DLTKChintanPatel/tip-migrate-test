@@ -3672,20 +3672,14 @@ export class IpInspectCommonController extends BaseComponentController {
                     let ncQtyNc = 0;
                     let ncLotQty = 0;
                     let ncInspQty = 0;
-                    if ( inspectionData.ipRec.isSerialized == "T" ) {
-                        for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
-                            ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
-                        }
-                        ncInspQty = ncQtyNc;
-                    } else if (nonconformanceListDto.traceableElements && nonconformanceListDto.traceableElements.length > 0) {
+                    if (nonconformanceListDto.traceableElements && nonconformanceListDto.traceableElements.length > 0) {
                         for (let element of nonconformanceListDto.traceableElements) {
                             ncQtyNc = ncQtyNc + element.quantity;
                         }
-                        ncInspQty = ncQtyNc;
                     } else {
                         ncQtyNc = nonconformanceListDto.ncQty;
-                        ncInspQty = nonconformanceListDto.inspectionQty;
                     }
+                    ncInspQty = nonconformanceListDto.inspectionQty;
                     ncLotQty = nonconformanceListDto.lotQty;
                     let ncRecordParams = {
                         "loginId":                 this.userData.loginId,
