@@ -28,6 +28,7 @@ import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
 import { ncGenericPopup2 } from './popup-list/ncGenericPopup2';
 import { ncConcProdPermitPopup } from './popup-list/ncConcessionProdPopup';
+import { ncPredispPopup9 } from './popup-list/ncPredispPopup9';
 
 @Injectable({
   providedIn: 'root',
@@ -56,6 +57,7 @@ export class TipPopupService {
         this.popupViewList.push(ncGenericPopup2);
         this.popupViewList.push(ncConcProdPermitPopup);
         this.popupViewList.push(ncPurchasingPopup1);
+        this.popupViewList.push(ncPredispPopup9);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -85,6 +87,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcPredispPopup7Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 emptyCodeListName = this.validateNcConclusionPopupData(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+                emptyCodeListName = this.validateNcPredispPopup9Data(self);
             } else {
                 resolve('');
             }
@@ -133,5 +137,14 @@ export class TipPopupService {
         return emptyCodeListName;
     }
 
+    validateNcPredispPopup9Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.postMortemAnalysisCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['POST_MORTEM_ANALYSIS'];
+        }
+
+        return emptyCodeListName;
+    }
+       
 }
 
