@@ -44,7 +44,7 @@ import { Enums, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
@@ -1516,6 +1516,21 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         }
 
+        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
+            let isValid = true;
+            for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
+                if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
+                    isValid = false;
+                    break;
+                }
+            }
+            if(!isValid) {
+                let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                ok = false;
+            }
+        }
+        
         return ok;
     }
 
