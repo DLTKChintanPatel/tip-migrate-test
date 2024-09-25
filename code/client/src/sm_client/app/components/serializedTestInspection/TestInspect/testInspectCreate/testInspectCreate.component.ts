@@ -185,6 +185,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     isDateCodeEntryVisible: boolean;
     defectCode: string;
     defectCodeList: string[];
+    orginalDefectCodeList: GDefectCodes[];
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindFormComponent.componentSetter(element);
@@ -418,6 +419,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         };
         this.testInspectCreateService.getTestInspectionSetup(params).subscribe(results => {
             let data = results;
+            this.orginalDefectCodeList = data.defectCodeList;
             this.dataObject.defectCodeList = data.defectCodeList;
             this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
             this.dataObject.standardRemarksList = data.standardRemarksList;
@@ -1184,6 +1186,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.parentSerialNumber = null;
         this.dataObject.parentPartNumber = null;
         this.clearComponents();
+        this.resetDefectCodeAndOperationCode();
     }
 
     clearComponents(): void {
@@ -2618,6 +2621,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
         } else {
             this.isOperationFail = false;
+            this.resetDefectCodeAndOperationCode();
         }
     }
 
@@ -2891,6 +2895,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     defectConfirmNo() {
         if(!this.isMultiple) {
             this.dataObject.selectedDefectCode = this.preDefCode;
+            this.defectCode = this.preDefCode.defectCode;
         } else {
             this.addNewDefCode = false;
             this.copyNewDefCode = false;
@@ -2985,4 +2990,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
         return true;
     }
+
+    resetDefectCodeAndOperationCode() {
+        this.dataObject.defectCodeList = this.orginalDefectCodeList;
+        this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
+        this.lastOperationCode = "";
+    }
 }
+
