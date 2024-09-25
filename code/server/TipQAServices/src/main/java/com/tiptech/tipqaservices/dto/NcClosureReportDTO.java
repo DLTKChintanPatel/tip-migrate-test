@@ -8,9 +8,12 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -34,6 +37,12 @@ public class NcClosureReportDTO {
     private List<DataSegmentForReportDTO> dataSegmentList;
     private List<NcGenericPop6> ncGenericPop6List;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+    private List<NcConProdPopupPrintReportDTO> ncConProdPopupDataList;
+
+    private List<NcPdPopup> ncPdPopups;
+
+    private boolean includePopUpInformation;
+    private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -115,6 +124,30 @@ public class NcClosureReportDTO {
         this.dataSegmentList = dataSegmentList;
     }
 
+    public boolean isIncludePopUpInformation() {
+        return includePopUpInformation;
+    }
+
+    public void setIncludePopUpInformation(boolean includePopUpInformation) {
+        this.includePopUpInformation = includePopUpInformation;
+    }
+
+    public List<NcConclusionPopupReportDTO> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopupReportDTO> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
+    }
+
+    public List<NcPdPopup> getNcPdPopups() {
+        return ncPdPopups;
+    }
+
+    public void setNcPdPopups(List<NcPdPopup> ncPdPopups) {
+        this.ncPdPopups = ncPdPopups;
+    }
+
     public List<NcGenericPop6> getNcGenericPop6List() {
         return ncGenericPop6List;
     }
@@ -137,5 +170,13 @@ public class NcClosureReportDTO {
 
     public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
         this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
+    public List<NcConProdPopupPrintReportDTO> getNcConProdPopupDataList() {
+        return ncConProdPopupDataList;
+    }
+
+    public void setNcConProdPopupDataList(List<NcConProdPopupPrintReportDTO> ncConProdPopupDataList) {
+        this.ncConProdPopupDataList = ncConProdPopupDataList;
     }
 }
