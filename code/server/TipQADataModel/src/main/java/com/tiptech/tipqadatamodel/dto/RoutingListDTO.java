@@ -57,50 +57,53 @@ public class RoutingListDTO {
      private String partRevision;
     
      public RoutingListDTO(Object[] queryResult) {
-
-         this.workCenter = queryResult[0].toString();
-        this.workCenterDesc = queryResult[1].toString(); // TODO: Remove Work Center and Work Center Desc from the query result array.
-        this.routeCode = (String)queryResult[2];
-        this.routeDesc = (String)queryResult[3];
-        if(queryResult[4] != null){
-            this.routeRev = ((BigDecimal)queryResult[4]).longValue();
-        }
-        this.RStatus = queryResult[5] instanceof String? (String)queryResult[5] : queryResult[5].toString();
-        this.whoModified = (String)queryResult[6];
-        this.dateModified = (Date)queryResult[7];
-        this.businessUnit = (String)queryResult[8];
-        if(queryResult[9] != null){
-          this.ncsn = ((BigDecimal)queryResult[9]).longValue();  
-        }
-        this.ncnumber = (String)queryResult[10];
-        this.ncLetter = (String)queryResult[11];
-        if(queryResult[12] != null){
-            this.lineNumber = ((BigDecimal)queryResult[12]).longValue();
-        }
-        this.origRouteCode = (String)queryResult[13];
-        this.workOrder = (String)queryResult[14];
-        this.mrpRouteRev = (String)queryResult[15];
-        this.supersedePrev = (String)queryResult[16];
-        this.hostMrpType = (String)queryResult[17];
-        this.hostOrganization = (String)queryResult[18];
-        this.hostLastImportDate = (Date)queryResult[19];
-        this.routeType = (String)queryResult[20];
-        this.routeReleased = (String)queryResult[21];
-        if(queryResult[22] != null){
-            this.routeNumber = ((BigDecimal)queryResult[22]).longValue();
-        }
-        if(queryResult[23] != null){
-            this.routingSequenceId = ((BigDecimal)queryResult[23]).longValue();
-        }
-        this.alternate = (String)queryResult[24];
-        if(queryResult[25] != null){
-            this.GRouteCodePk = ((BigDecimal)queryResult[25]).longValue();
-        }
-        this.planNumber = queryResult[26] == null ? 0L : ((Number) queryResult[26]).longValue();
-        this.planRevision = queryResult[27] == null ? 0L : ((Number) queryResult[27]).longValue();
-        
-        this.partNumber = (String)queryResult[28];
-        this.partRevision = (String)queryResult[29];
+         int i = 0;
+         this.routeCode = (String)queryResult[i++]; // 0
+         this.routeDesc = (String)queryResult[i++]; // 1
+         if(queryResult[i] != null){
+             this.routeRev = ((BigDecimal)queryResult[i]).longValue(); // 2
+         }
+         i++;
+         this.RStatus = queryResult[i] instanceof String? (String)queryResult[i++] : queryResult[i++].toString(); // 3
+         this.whoModified = (String)queryResult[i++]; // 4
+         this.dateModified = (Date)queryResult[i++]; // 5
+         this.businessUnit = (String)queryResult[i++]; // 6
+         if(queryResult[i] != null){
+             this.ncsn = ((BigDecimal)queryResult[i]).longValue(); // 7
+         }
+         i++;
+         this.ncnumber = (String)queryResult[i++]; // 8
+         this.ncLetter = (String)queryResult[i++]; //9
+         if(queryResult[i] != null){
+             this.lineNumber = ((BigDecimal)queryResult[i]).longValue(); //10
+         }
+         i++;
+         this.origRouteCode = (String)queryResult[i++]; // 11
+         this.workOrder = (String)queryResult[i++]; // 12
+         this.mrpRouteRev = (String)queryResult[i++]; // 13
+         this.supersedePrev = (String)queryResult[i++]; // 14
+         this.hostMrpType = (String)queryResult[i++]; // 15
+         this.hostOrganization = (String)queryResult[i++]; // 16
+         this.hostLastImportDate = (Date)queryResult[i++]; // 17
+         this.routeType = (String)queryResult[i++]; //18
+         this.routeReleased = (String)queryResult[i++]; //19
+         if(queryResult[i] != null){
+             this.routeNumber = ((BigDecimal)queryResult[i]).longValue(); // 20
+         }
+         i++;
+         if(queryResult[i] != null){
+             this.routingSequenceId = ((BigDecimal)queryResult[i]).longValue(); //21
+         }
+         i++;
+         this.alternate = (String)queryResult[i++]; // 22
+         if(queryResult[i] != null){
+             this.GRouteCodePk = ((BigDecimal)queryResult[i]).longValue(); //23
+         }
+         i++;
+         this.planNumber = queryResult[i] == null ? 0L : ((Number) queryResult[i++]).longValue(); // 24
+         this.planRevision = queryResult[i] == null ? 0L : ((Number) queryResult[i++]).longValue(); //25
+         this.partNumber = (String)queryResult[i++]; // 26
+         this.partRevision = (String)queryResult[i]; // 27
      }
 
     public String getWorkCenter() {
