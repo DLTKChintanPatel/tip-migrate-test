@@ -1408,10 +1408,10 @@ public class NonconformanceReportService {
              }
              if(shouldIncludePopUpInfoInReport) {
                  if(ncType.getTypeCaPopup() != null && ncType.getTypeCaPopup() == 32) {
-                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
+                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
                              ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit()));
                      letter.setNcGenericPop6List(popupData.getNcGenericPop6List());
-                     addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypePrePopup());
+                     addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
                  } else {
                      List<NcCaPopup> ncCaPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()
                              , ncRecord.getNcsn(), ncLineC.getNcLetter(), true)).getNcCaPopupList();
@@ -1666,9 +1666,9 @@ public class NonconformanceReportService {
              }
 
              if(includePopup && ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 32) {
-                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()));
-                 addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypePrePopup());
+                 addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
                  letter.setIncludePopUpInformation(true);
              }
 
@@ -1837,9 +1837,9 @@ public class NonconformanceReportService {
              }
 
              if(isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop())) {
-                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeClsPopup()
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, ncRecord.getBusinessUnit()));
-                 addPopupDataToNcClosureLetter(letter, popupData, ncType.getTypePrePopup());
+                 addPopupDataToNcClosureLetter(letter, popupData, ncType.getTypeClsPopup());
              }
 
              if (isIncludePopUpInformation) {
