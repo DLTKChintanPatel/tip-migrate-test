@@ -2,7 +2,7 @@ import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiElement } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { dateToFrmtDate } from "./dateUtils";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
@@ -201,9 +201,9 @@ export function isTraceableElement(element: string): boolean {
     return false;
 }
 
-export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[]) {
+export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
     elementList.forEach(element => {
-        if (element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) {
+        if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
             params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
         }
     });

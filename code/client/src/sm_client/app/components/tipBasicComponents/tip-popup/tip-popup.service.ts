@@ -23,10 +23,12 @@ import { ncGenPopup1 } from './popup-list/ncGenPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
+import { ncPurchasingPopup1 } from './popup-list/ncPurchasingPopup1';
 import { ncDisPopup1 } from './popup-list/ncDisPopup1';
 import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
 import { ncGenericPopup2 } from './popup-list/ncGenericPopup2';
+import { ncConcProdPermitPopup } from './popup-list/ncConcessionProdPopup';
 
 @Injectable({
   providedIn: 'root',
@@ -132,7 +134,7 @@ export class TipPopupService {
 
         return emptyCodeListName;
     }
-
+    
     validateNcGenericPopup1Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.environmentList", [])) == 0) {
@@ -144,6 +146,5 @@ export class TipPopupService {
 
         return emptyCodeListName;
     }
-       
-}
 
+}

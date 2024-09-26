@@ -150,6 +150,7 @@ public class NcReportRequestDTO {
         this.customerReportable = customerReportable;
     }
 
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

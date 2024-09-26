@@ -1379,7 +1379,9 @@ public final class EnumTypes {
         NC_PREDISP_POPUP_3(14),
         NC_GENERIC_POPUP_2(32),
         NC_MARINE_LOCATION_POPUP_64(64),
-        NC_GENERIC_POPUP_1(24);
+        NC_CONC_PROD_PERMIT_POPUP(19),
+        NC_PURCHASING_POPUP_1(23),
+	NC_GENERIC_POPUP_1(24);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {
@@ -1396,6 +1398,10 @@ public final class EnumTypes {
         NC_PREDISP_ESCAPE_TYPE (10L),
         NC_PREDISP_INSP_TYPE(9L),
         NC_PREDISP_OBSER_CODE(15L),
+        NC_CONCLUSION_POPUP_METHOD_CODE(16L),
+        NC_CONCLUSION_POPUP_RESULT_CODE(17L),
+        NC_CONCLUSION_POPUP_CONCLUSION_CODE(18L),
+        NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE(19L),
         NC_GEN_POP_1_ENV (1L),
         NC_GEN_POP_1_SYMPTOM(2L);
 
