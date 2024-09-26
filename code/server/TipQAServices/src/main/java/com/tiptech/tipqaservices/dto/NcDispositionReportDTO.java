@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -53,6 +54,7 @@ public class NcDispositionReportDTO {
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
 
     private List<NcPdPopup> ncPdPopupList;
+    private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
 
     //Nc Cost Popup
     private BigDecimal shopTime;
@@ -432,5 +434,12 @@ public class NcDispositionReportDTO {
 
     public void setNcPdPopupList(List<NcPdPopup> ncPdPopupList) {
         this.ncPdPopupList = ncPdPopupList;
+    }
+    public List<NcGenPop1PrintReportDTO> getNcGenPopup1List() {
+        return ncGenPopup1List;
+    }
+
+    public void setNcGenPopup1List(List<NcGenPop1PrintReportDTO> ncGenPopup1List) {
+        this.ncGenPopup1List = ncGenPopup1List;
     }
 }
