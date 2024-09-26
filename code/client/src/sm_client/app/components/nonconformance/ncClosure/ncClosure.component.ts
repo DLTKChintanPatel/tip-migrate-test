@@ -2131,10 +2131,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.openPopupView(this.ncType.typePurchPopup);
-                    this.domain.showPurchInsteadOfClsPopup = true;
                 }else if(response == this.enums.MESSAGE_DIALOG_BOX.NO){
                     this.openPopupView(popupVal);
-                    this.domain.showPurchInsteadOfClsPopup = false;
                 }
             });
         }else{
