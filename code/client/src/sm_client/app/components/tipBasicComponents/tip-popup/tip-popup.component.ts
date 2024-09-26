@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -58,6 +58,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     additionalParams: any;
     moduleSn: any;
     dropDownStaticValues: any[];
+    isDataSaveEnabled: boolean;
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -104,18 +105,24 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     clickPopupOkFunction() {
-        if (this.isPreview || !this.dataEdited) {
-            hideModal('#tipPopupModal');
+        if(this.isDataSaveEnabled) {
+            if (this.isPreview || !this.dataEdited) {
+                hideModal('#tipPopupModal');
+            } else {
+                let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
+                this.tipPopupService.saveTipPopupData(params).subscribe(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        hideModal('#tipPopupModal');
+                    }
+                });
+            }
         } else {
-            let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
-            this.tipPopupService.saveTipPopupData(params).subscribe(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    hideModal('#tipPopupModal');
-                }
-            });
+            let warningMessage = this.lang['COULD_NOT_CHNG_POP_INFO'];
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
+
         if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
             this.onOkClicked.emit({record: this.record, letter: this.letter});
         }
@@ -179,6 +186,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                                     this.dataModified();
                                 }
                             }
+                            this.isDataSaveEnabled = this.canSavePopupData();
                         }
                     }
                     resolve('');
@@ -242,6 +250,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
             this.currentPopupData.lineNumber = this.lineNumber;
             Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
+            this.currentPopupData.lineNumber = this.lineNumber;
+            this.currentPopupData.ncLetter = this.letter;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }
@@ -261,6 +274,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.lineNumber = params.lineNumber;
         this.currentPopupInfo = this.tipPopupService.getPopupView(this);
         this.dataEdited = false;
+        this.isDataSaveEnabled = true;
 
         this.getPopupData(false).then(() => {
             return this.preparePopupSpecificData();
@@ -290,6 +304,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     clickPopupCancelFunction() {
         this.dataEdited = false;
         this.activeTabTitle?.classList.remove('active');
+        this.isDataSaveEnabled = true;
     }
 
     clickAudit() {
@@ -472,6 +487,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.currentPopupData.insp = this.userData.loginId;
         this.currentPopupData.inspDate = dateToFrmtDateDetailedWithoutAmPm(new Date());
         this.dataModified();
+    }
+
+    canSavePopupData(): boolean {
+        if(this.popupId === TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+            return !(this.lineNumber > 0 && this.currentPopupData.lineNumber == 0 && !isNullOrEmptyString(this.currentPopupData.ncLetter));
+        } else {
+            return true;
+        }
     }
 }
 

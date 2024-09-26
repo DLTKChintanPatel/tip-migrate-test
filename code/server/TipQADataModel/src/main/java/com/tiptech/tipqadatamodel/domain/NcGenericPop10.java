@@ -26,6 +26,12 @@ public class NcGenericPop10 extends DomainBase {
     private String fieldE;
     private String businessUnit;
 
+    //non-db field
+    private String ncLetterAndLineNumber;
+
+    public NcGenericPop10() {
+    }
+
     public long getNcGenericPop10Pk() {
         return ncGenericPop10Pk;
     }
@@ -199,5 +205,13 @@ public class NcGenericPop10 extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getNcLetterAndLineNumber() {
+        return ncLetterAndLineNumber;
+    }
+
+    public void setNcLetterAndLineNumber(String ncLetterAndLineNumber) {
+        this.ncLetterAndLineNumber = ncLetterAndLineNumber;
     }
 }
