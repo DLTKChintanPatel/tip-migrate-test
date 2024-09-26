@@ -1513,21 +1513,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 ok = false;
             }
         }
-
-        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
-            let isValid = true;
-            for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
-                if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
-                    isValid = false;
-                    break;
-                }
-            }
-            if(!isValid) {
-                this.warningMessage = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
-                ok = false;
-            }
-        }
-        
         return ok;
     }
 
