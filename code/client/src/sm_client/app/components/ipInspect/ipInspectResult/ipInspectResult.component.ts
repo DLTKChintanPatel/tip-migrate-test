@@ -1529,7 +1529,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 ok = false;
             }
         }
-        
         return ok;
     }
 
