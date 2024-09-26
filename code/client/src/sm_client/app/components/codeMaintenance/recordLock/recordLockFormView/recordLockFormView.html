@@ -53,7 +53,7 @@
                 [(ngModel)]="record.recordLockedValue" (change)="valueChanged()"
                 (focus)="helpModalListener(vari[0].LOCK_STATUS, 'Lock_Status', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:5')" ></div> -->
                 <label>{{vari[0].LOCK_STATUS}}</label>
-                <dx-check-box id="rlLockStatus" [(value)]="record.recordLockedValue" disabled="record.businessUnit != userData.businessUnit || readOnly" onValueChanged="valueChanged()"></dx-check-box>
+                <input id="rlLockStatus" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="record.recordLockedValue" [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly" (ngModelChange)="valueChanged()">
             </div>
         </div>
     </div>
