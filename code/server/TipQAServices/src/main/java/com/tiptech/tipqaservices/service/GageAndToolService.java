@@ -6483,7 +6483,7 @@ public class GageAndToolService {
             return;
         }
 
-        long gtsn = !isNull(gtMaster.getCalGtsn()) ? gtMaster.getCalGtsn() : gtMaster.getPmGtsn();
+        long gtsn = !isNull(gtMaster.getCalGtsn()) ? gtMaster.getCalGtsn().longValue() : (!isNull(gtMaster.getPmGtsn()) ? gtMaster.getPmGtsn().longValue() : 0);
 
         DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
         List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
