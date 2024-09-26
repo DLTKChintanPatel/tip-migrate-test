@@ -55,7 +55,6 @@ import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTa
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
@@ -72,16 +71,10 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../c
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
 import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
+import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
-
-export type PopupAdditionalParamsType = {
-    popupCodeSetupData?: PopupSetupResponseDTO;
-    modalWidth?: string;
-    dropDownData?: any;
-}
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     causeCodeList?: GCauseCodes[];
@@ -2208,5 +2201,16 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
         return false;
+    }
+
+    populateDropDownDataForNcGenericPopup1(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "environmentList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_ENVIRONMENT && code.rstatus == 'A').map((code) => {
+                return {"name": code.codeId, "description": code.codeDesc}}),
+            "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
+                return {"name": code.codeId, "description": code.codeDesc}}),
+            "manufactuerList": this.domain.manufactuerList.map(code => {
+                    return {"name": code.manufacturer, "description": code.manufacturerDesc}})
+        };
     }
 }
