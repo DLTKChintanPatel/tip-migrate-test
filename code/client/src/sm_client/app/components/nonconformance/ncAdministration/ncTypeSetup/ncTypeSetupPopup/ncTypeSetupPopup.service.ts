@@ -38,6 +38,7 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_GENERIC_POPUP_2,
         TIP_POPUP_IDS.NC_PREDISP_POPUP_3,
         TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP,
+        TIP_POPUP_IDS.NC_PURCHASING_POPUP_1,
       ]
     }
 }

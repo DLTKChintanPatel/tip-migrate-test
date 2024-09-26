@@ -1022,5 +1022,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop8.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcPdPopup.hbm.xml" />
 	</session-factory>
 </hibernate-configuration>

@@ -22,6 +22,7 @@ import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
+import { ncPurchasingPopup1 } from './popup-list/ncPurchasingPopup1';
 import { ncDisPopup1 } from './popup-list/ncDisPopup1';
 import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
@@ -54,6 +55,7 @@ export class TipPopupService {
         this.popupViewList.push(caGenPopup2);
         this.popupViewList.push(ncGenericPopup2);
         this.popupViewList.push(ncConcProdPermitPopup);
+        this.popupViewList.push(ncPurchasingPopup1);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -130,6 +132,6 @@ export class TipPopupService {
 
         return emptyCodeListName;
     }
-       
+
 }
 
