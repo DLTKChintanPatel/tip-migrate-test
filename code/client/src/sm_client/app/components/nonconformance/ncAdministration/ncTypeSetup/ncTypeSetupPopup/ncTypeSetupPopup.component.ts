@@ -196,6 +196,8 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 } else if (typePopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                     additionalParams.modalWidth = "1200px";
                     this.populateDropDownDataForNcGenericPopup1(additionalParams);
+                } else if (typePopup == TIP_POPUP_IDS.NC_CLS_POPUP_1) {
+                    additionalParams.modalWidth = "1150px";
                 }
                 params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
