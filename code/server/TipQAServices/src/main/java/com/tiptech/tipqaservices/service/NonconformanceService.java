@@ -10402,5 +10402,43 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
+    public TipPopupRequestResponseDTO getNcGenericPop10Data(TipPopupRequestDTO requestDTO) {
+        List<NcGenericPop10> ncGenericPop10List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop10.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn());
+        for (NcGenericPop10 ncGenericPop10 : ncGenericPop10List) {
+            ncGenericPop10.setNcLetterAndLineNumber(ncGenericPop10.getNcLetter() + ncGenericPop10.getLineNumber());
+        }
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if(requestDTO.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            if (ncGenericPop10List.size() > 1) {
+                for (Iterator<NcGenericPop10> iterator = ncGenericPop10List.iterator(); iterator.hasNext(); ) {
+                    NcGenericPop10 ncGenericPop10 = iterator.next();
+                    if (ncGenericPop10.getLineNumber() != requestDTO.getLineNumber()) {
+                        iterator.remove();
+                    } else {
+                        ncGenericPop10.setNcLetterAndLineNumber(ncGenericPop10List.get(0).getNcLetter() + ncGenericPop10List.get(0).getLineNumber());
+                    }
+                }
+            }
+        }
+
+        if (ListUtils.isListNullOrEmpty(ncGenericPop10List) && !requestDTO.isFromReport()) {
+            NcGenericPop10 ncGenericPop10 = new NcGenericPop10();
+            ncGenericPop10.setBusinessUnit(requestDTO.getBusinessUnit());
+            ncGenericPop10.setNcsn(requestDTO.getModuleSn());
+            ncGenericPop10List.add(ncGenericPop10);
+        } else if(requestDTO.isFromReport()) {
+            ncGenericPop10List.add(new NcGenericPop10());
+        }
+        response.setNcGenericPop10List(ncGenericPop10List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPop10Data(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPop10List());
+        return new BaseDTO();
+    }
+
 
 }

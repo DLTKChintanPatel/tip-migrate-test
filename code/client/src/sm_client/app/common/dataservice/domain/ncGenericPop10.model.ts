@@ -23,4 +23,7 @@ export interface NcGenericPop10 extends DomainBase {
     fieldD?: string;
     fieldE?: string;
     businessUnit?: string;
+
+    //Non-DB field(s)
+    ncLetterAndLineNumber?: string;
 }

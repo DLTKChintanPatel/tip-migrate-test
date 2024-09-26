@@ -12100,9 +12100,10 @@ POST_MORTEM_ANALYSIS=Post Mortem Analysis
 REPORT_REASON_FAILURE=Reason For Report Is Failure
 ELAPSED_TIME_METER_IN=Elapsed Time Meter In
 ELAPSED_TIME_METER_OUT=Elapsed Time Meter Out
-A=A
-B=B
-C=C
-D=D
-E=E
-
+FIELD_A=A
+FIELD_B=B
+FIELD_C=C
+FIELD_D=D
+FIELD_E=E
+COULD_NOT_CHNG_POP_INFO=Could not post changes to Pop Up information
+NC_PREDISP_POPUP_9=Nc Predisposition Popup(9)
