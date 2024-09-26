@@ -29,6 +29,7 @@ import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
 import { ncGenericPopup2 } from './popup-list/ncGenericPopup2';
 import { ncConcProdPermitPopup } from './popup-list/ncConcessionProdPopup';
+import { caConclusionPopup } from './popup-list/caConclusionPopup';
 
 @Injectable({
   providedIn: 'root',
@@ -56,6 +57,7 @@ export class TipPopupService {
         this.popupViewList.push(caGenPopup2);
         this.popupViewList.push(ncGenericPopup2);
         this.popupViewList.push(ncGenPopup1);
+        this.popupViewList.push(caConclusionPopup);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -87,6 +89,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcConclusionPopupData(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                 emptyCodeListName = this.validateNcGenericPopup1Data(self);
+            } else if (self.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+                emptyCodeListName = this.validateCaConclusionPopupData(self);
             } else {
                 resolve('');
             }
@@ -145,6 +149,23 @@ export class TipPopupService {
         }
 
         return emptyCodeListName;
+    }
+
+    validateCaConclusionPopupData(self: TipPopupComponent): string {
+        let emptyCodeList = [];
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.validationRequiredList", [])) == 0) {
+            emptyCodeList.push(self.lang['VALIDATION_REQUIRED']);
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.verifiedList", [])) == 0) {
+            emptyCodeList.push(self.lang['VERIFIED']);
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.caEffectivityRequiredList", [])) == 0) {
+            emptyCodeList.push(self.lang['CA_EFFECTIVITY_REQUIRED']);
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.adverseEffectOnDeviceList", [])) == 0) {
+            emptyCodeList.push(self.lang['ADVERSE_EFFECT_ON_DEVICE']);
+        }
+        return emptyCodeList.join(", ");
     }
 
 }
