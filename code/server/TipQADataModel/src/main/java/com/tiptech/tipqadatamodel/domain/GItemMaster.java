@@ -113,7 +113,6 @@ public class GItemMaster  extends DomainBase {
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
-    private Long lifeLimitDays;
     private String dfltLocationAccept;
     private String partType;
     private long revision;
@@ -129,6 +128,7 @@ public class GItemMaster  extends DomainBase {
     private String manufacturingPlanRequired;
     private String intervalControlledItem;
     private String availableForMtbfReporting;
+    private Long lifeLimitDays;
 
     public GItemMaster() {
         super();
