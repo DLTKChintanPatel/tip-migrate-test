@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { NcLineItem, NonconformanceCommonController, PopupAdditionalParamsType } from "../nonconformanceCommon.controller";
+import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -46,6 +46,7 @@ import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExt
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 
 interface NcSerialClosure extends NcSerialMaster {

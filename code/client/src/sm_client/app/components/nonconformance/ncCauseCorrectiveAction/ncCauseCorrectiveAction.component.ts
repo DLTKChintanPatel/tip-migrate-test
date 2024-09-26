@@ -15,7 +15,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
-import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController, PopupAdditionalParamsType } from "../nonconformanceCommon.controller";
+import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcCauseCorrectiveActionService } from "./ncCauseCorrectiveAction.service";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -40,6 +40,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { StateParams } from "@uirouter/core";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 @Component({
     selector: 'nc-cause-corrective-action',

@@ -81,7 +81,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from "../../common/enums-angular";
-import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
