@@ -19,7 +19,7 @@ import { GridComponent } from '../grid/grid.component';
 import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'tip-popup',
@@ -170,6 +170,15 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                             this.currentPopupHistDataList = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model] : [];
                         } else {
                             this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
+                            if(!isNullOrUndefined(data.containsDefault) && data.containsDefault) {
+                                if(this.screenIsViewOnly) {
+                                    // view only popup should not be displaying default data
+                                    this.currentPopupData = {}
+                                } else {
+                                    // to ensure popup data is saved when popup is populated with default data, and user doesn't change anything before saving.
+                                    this.dataModified();
+                                }
+                            }
                         }
                     }
                     resolve('');
@@ -225,10 +234,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(this.isPreview) {
             return Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
-            if(isObjectNullOrEmpty(this.currentPopupData)) {
-                this.currentPopupData.ncsn = this.moduleSn;
-                this.currentPopupData.ncLetter = this.letter;
-                this.currentPopupData.businessUnit = this.record.businessUnit;
+            if(this.currentPopupData.revision === 0) {
+                this.currentPopupData.revision = null;
             }
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
         } else if( this.popupId === TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP) {

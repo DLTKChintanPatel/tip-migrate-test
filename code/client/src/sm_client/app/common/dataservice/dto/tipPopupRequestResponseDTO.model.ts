@@ -10,12 +10,13 @@ import { NcPdPopup } from '../domain/ncPdPopup.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
+    popupId?: number;
+    containsDefault?: boolean;
     ncCaPopupList?: NcCaPopup[];
     ncDisPopupList?: NcDisPopup[];
     ncPopupList?: NcPopup[];
     ncMarineLocationPopupList?: NcMarineLocationPopup[];
     ncPdPopupList?: NcPdPopup[];
-    popupId?: number;
     ncConclusionPopupList?: NcConclusionPopup[];
     ncGenericPop6List?: NcGenericPop6[];
     ncConcProdPemitPopupList?: NcClsPopup[];
