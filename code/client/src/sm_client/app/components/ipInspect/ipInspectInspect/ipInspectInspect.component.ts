@@ -270,7 +270,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }, reason => {
                 $log.info("validateCriteria reason: ", reason);
                 if (reason) {
-                    this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
+                    then(() => {
+                        if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
+                            this.focusSerialNumberColumn();
+                        }
+                    });
                 }
             }).finally(()=>{
                 this.changeSelectedRow();
@@ -411,7 +416,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         }, reason => {
                             $log.info("validateCriteria reason: ", reason);
                             if (reason) {
-                                this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
+                                then(() => {
+                                    if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
+                                        this.focusSerialNumberColumn();
+                                    }
+                                });
                             }
                         });
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
@@ -903,7 +913,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         if (this.isViewOnly) {
             this.domain.selectedCriteria = selectedRowsData[0];
             this.loadInspectionData();
-        } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
+        } else if (this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
             let currentRow = this.domain.ipInspectInspectionGridData.indexOf(selectedRowsData[0]);
             if (currentRow != -1) {
                 //$( "#instructionsMemo" ).html( this.domain.selectedCriteria.instructions );
@@ -962,7 +972,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     }, reason => {
                         $log.info("validateCriteria reason: ", reason);
                         if (reason) {
-                            this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.changeSelectedRow();
+                            this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
+                            then(() => {
+                                if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
+                                    this.focusSerialNumberColumn();
+                                }
+                            });
                         }
                     });
                 } else {
@@ -986,13 +1002,21 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     }, reason => {
                         $log.info("validateSingleRow reason: ", reason);
                         if (reason) {
-                            this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.changeSelectedRow();
+                            this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
+                            then(() => {
+                                if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
+                                    this.focusSerialNumberColumn();
+                                }
+                            });
                         }
                     });
                 }
             } else {
                 this.loadInspectionData();
             }
+        } else if(selectedRowsData.length === 0 && this.domain.selectedCriteria) {
+            this.changeSelectedRow();
         }
         if (selectedRowsData && selectedRowsData.length > 0 && selectedRowsData[0]) {
             this.criteriaAccountabilityType = selectedRowsData[0].accountability;
@@ -1174,6 +1198,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         p = this.duplicateSnCheckValidation( this );
         plist.push(p);
         p = this.validatePassFailQty(rows);
+        plist.push(p);
+        p = this.validateSerialNumberforMeasurement(rows);
         plist.push(p);
         return Promise.all(plist);
     }
@@ -3620,6 +3646,35 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsCommentsAttachment, this.instructionEditAttachment]);
+    }
+
+    validateSerialNumberforMeasurement(rows) {
+        let canContinue = true;
+        if ( this.inspectionData.ipRec.isSerialized == 'T' && this.ipType.requireSerialMeasurements == 'T' ) {
+            for(let i=0; i < rows.length; i++) {
+                if(rows[i].measure && isNullOrEmptyZeroAsNotNull(rows[i].serialNumber)) {
+                    canContinue = false;
+                    break;
+                }
+            }
+        }
+        if(!canContinue) {
+            let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+            return Promise.reject(message);
+        }
+
+        return Promise.resolve();
+
+    }
+
+    focusSerialNumberColumn() {
+        let grid = this.dataGrid.getGridInstance();
+        let keys = grid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = grid.getRowIndexByKey(keys[0]);
+            grid.focus(grid.getCellElement(index, "serialNumber"));
+            grid.editCell(index, "serialNumber");
+        }
     }
 }
 
