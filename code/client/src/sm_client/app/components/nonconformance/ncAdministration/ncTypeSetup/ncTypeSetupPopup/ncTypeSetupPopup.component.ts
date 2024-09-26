@@ -193,6 +193,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     additionalParams.modalWidth = "1150px";
                 } else if (typePopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                     additionalParams.modalWidth = "1500px";
+                } else if (typePopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                    additionalParams.modalWidth = "1200px";
+                    this.populateDropDownDataForNcGenericPopup1(additionalParams);
                 }
                 params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
@@ -208,6 +211,15 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
             "inspectionTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
+    }
+
+    populateDropDownDataForNcGenericPopup1(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "environmentList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_ENVIRONMENT && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
         };
     }

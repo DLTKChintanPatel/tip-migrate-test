@@ -19,6 +19,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
+import { ncGenPopup1 } from './popup-list/ncGenPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
@@ -56,6 +57,7 @@ export class TipPopupService {
         this.popupViewList.push(ncGenericPopup2);
         this.popupViewList.push(ncConcProdPermitPopup);
         this.popupViewList.push(ncPurchasingPopup1);
+	    this.popupViewList.push(ncGenPopup1);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -85,6 +87,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcPredispPopup7Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 emptyCodeListName = this.validateNcConclusionPopupData(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                emptyCodeListName = this.validateNcGenericPopup1Data(self);
             } else {
                 resolve('');
             }
@@ -132,6 +136,17 @@ export class TipPopupService {
 
         return emptyCodeListName;
     }
+    
+    validateNcGenericPopup1Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.environmentList", [])) == 0) {
+            emptyCodeListName += self.lang['ENVIRONMENT'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.symptomList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['SYMPTOM'];
+        }
+
+        return emptyCodeListName;
+    }
 
 }
-

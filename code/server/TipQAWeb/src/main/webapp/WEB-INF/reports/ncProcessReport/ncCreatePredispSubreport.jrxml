@@ -48,6 +48,7 @@
 	<field name="ncGenericPop6List" class="java.util.List"/>
 	<field name="ncMarineLocationPopupList" class="java.util.ArrayList"/>
 	<field name="popupId" class="java.lang.Long"/>
+	<field name="ncGenPopup1List" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -496,6 +497,13 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncMarineLocationPopupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncMarineLocationPopup.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="57">
+			<subreport>
+				<reportElement x="0" y="0" width="522" height="20" uuid="1fc70e86-3485-4225-9b3f-f71ab5825b9e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenPopup1List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncGenPopup1.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
