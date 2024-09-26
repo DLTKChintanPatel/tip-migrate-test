@@ -5,16 +5,21 @@ import { NcDisPopup } from '../domain/ncDisPopup.model';
 import { NcConclusionPopup } from '../domain/ncConclusionPopup.model';
 import { NcGenericPop6 } from '../domain/ncGenericPop6.model';
 import { NcMarineLocationPopup } from '../domain/ncMarineLocationPopup.model';
+import { NcClsPopup } from '../domain/ncClsPopup.model';
+import { NcPdPopup } from '../domain/ncPdPopup.model';
 import { NcGenericPop1 } from '../domain/ncGenericPop1.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
+    popupId?: number;
+    containsDefault?: boolean;
     ncCaPopupList?: NcCaPopup[];
     ncDisPopupList?: NcDisPopup[];
     ncPopupList?: NcPopup[];
     ncMarineLocationPopupList?: NcMarineLocationPopup[];
-    popupId?: number;
+    ncPdPopupList?: NcPdPopup[];
     ncConclusionPopupList?: NcConclusionPopup[];
     ncGenericPop6List?: NcGenericPop6[];
+    ncConcProdPemitPopupList?: NcClsPopup[];
     ncGenericPopup1List?: NcGenericPop1[];
 }

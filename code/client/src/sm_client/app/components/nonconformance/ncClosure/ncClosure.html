@@ -24,7 +24,7 @@
                         <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
                         <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
                         <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeClsPopup)"
-                            [ngClass]="{'required-button': ncType?.frcCmpltClsPop == 'T'}"
+                            [ngClass]="{'required-button': isPopupRequired()}"
                             [disabled]="isPopupDetailsDisabled()">{{vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>
