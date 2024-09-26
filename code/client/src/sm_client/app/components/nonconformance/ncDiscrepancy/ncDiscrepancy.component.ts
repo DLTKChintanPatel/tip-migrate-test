@@ -83,7 +83,7 @@ import { map } from "rxjs/operators";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
-import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
