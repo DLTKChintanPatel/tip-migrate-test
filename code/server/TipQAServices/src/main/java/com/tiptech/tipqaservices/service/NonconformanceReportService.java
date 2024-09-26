@@ -651,7 +651,7 @@ public class NonconformanceReportService {
         ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
         fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()),
                 attachmentList, ncType.getNcTypePk(), request.isCustomerReportable(),
-                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()),
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintClsPop()),
                 ncType, request.isIncludePopUpInformation()
         );
          // OT - 39335 - Commented code 
