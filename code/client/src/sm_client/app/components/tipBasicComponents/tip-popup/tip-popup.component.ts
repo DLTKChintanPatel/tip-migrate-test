@@ -188,11 +188,28 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     populateDropDownValues() {
-        this.currentPopupInfo.elements.forEach(element => {
-            if (element.elementType.toLowerCase().includes('dropdown')) {
-                this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
-            }
-        });
+        if (this.currentPopupInfo.isMultipleTab) {
+            this.currentPopupInfo.elements.forEach(element => {
+                if (element.subElements) {
+                    element.subElements.forEach(subElement => {
+                        if (subElement.subElements) {
+                            subElement.subElements.forEach(ele => {
+                                if (ele.elementType.toLowerCase().includes('dropdown')) {
+                                    this.currentPopupData[ele.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+ele.dropdownselection,[]);
+                                }
+                            })
+                        }
+                    })
+                }
+
+            });
+        } else {
+            this.currentPopupInfo.elements.forEach(element => {
+                if (element.elementType.toLowerCase().includes('dropdown')) {
+                    this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
+                }
+            });
+        }
     }
 
     fetchTextFromMtsn(moduleType: string, textField: string, mtsnField: string, fromAuditTrail: boolean = false): Promise<void> {
@@ -472,6 +489,21 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.currentPopupData.insp = this.userData.loginId;
         this.currentPopupData.inspDate = dateToFrmtDateDetailedWithoutAmPm(new Date());
         this.dataModified();
+    }
+
+    ncGenPop1StampValChanged(event, element) {
+        let today = new Date();  // Get today's date
+        let yesterday = new Date(today);  // Clone today's date
+        yesterday.setDate(today.getDate() - 1);
+        if (element.bindValue == 'operIdRemove') {
+            this.currentPopupData['operDateRemove'] = yesterday;
+        } else if (element.bindValue == 'qualIdRemove') {
+            this.currentPopupData['qualDateRemove'] = yesterday;
+        } else if (element.bindValue == 'operIdFailure') {
+            this.currentPopupData['operDateFailure'] = yesterday;
+        } else if (element.bindValue == 'qualIdFailure') {
+            this.currentPopupData['qualDateFailure'] = yesterday;
+        }
     }
 }
 
