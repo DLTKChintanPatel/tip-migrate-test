@@ -11,7 +11,6 @@ import { RouteCodeFindFormComponent } from "../common/findFormAngular/routeCodeF
 import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
 import { MassUpdateRouteController } from './workInstructionModals/massUpdateRoute/massUpdateRoute.component';
 import { MassUpdateWorkOrderController } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.component';
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
@@ -60,8 +59,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     @ViewChild(MassUpdateWorkOrderController) massUpdateWorkOrderComponent : MassUpdateWorkOrderController;
     @ViewChild('travelerReportGrid') travelerReportGrid : GridComponent
 
-    displayDetail: boolean;
-    
     constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
         super( 'workInstruction', domain, tipSharedService );
     }
@@ -86,10 +83,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.partNumberMRUValues = [];
         this.planApprovalTypes = [];
         this.travelerReportSelectedSteps = [];
-
-        if (this.displayDetail == null) {
-            this.displayDetail = false;
-        }
 
         if ( !this.domain.workInstructions ) {
             this.domain.workInstructions = {
@@ -340,7 +333,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
     }
 
-    openPartNumberFindForm (routeCode, pnData) {
+    openPartNumberFindForm (routeCode?: string, pnData?: GItemMaster) {
         if ( this.domain.workInstructions.queryType == 'routing' ) {
             this.pnData = {};
             if (routeCode) {
@@ -519,10 +512,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.domain.workInstructions.specificInstructionList = data.specInstructionList;
                 }
             } );
-    }
-
-    toggleHeader() {
-        this.displayDetail = !this.displayDetail;
     }
 
     changeEventDisabled() {
