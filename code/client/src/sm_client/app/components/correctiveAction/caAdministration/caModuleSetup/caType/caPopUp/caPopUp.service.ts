@@ -5,6 +5,9 @@ import { AngularDataService } from '../../../../../../common/dataservice/angular
 import { map } from 'rxjs/operators';
 import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
 import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { Observable } from 'rxjs';
+import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -20,11 +23,16 @@ export class CaTypeCaPopUpService {
     }
 
     getCaPopupIds() {
-      return  [
-        TIP_POPUP_IDS.CA_GENERIC_POPUP_2,
-        TIP_POPUP_IDS.CA_6M_POPUP,
-        TIP_POPUP_IDS.SUPPLIER_RECOVERY_POPUP,
-        TIP_POPUP_IDS.FIVE_WHY_POPUP
-      ]
+        return [
+            TIP_POPUP_IDS.CA_GENERIC_POPUP_2,
+            TIP_POPUP_IDS.CA_6M_POPUP,
+            TIP_POPUP_IDS.SUPPLIER_RECOVERY_POPUP,
+            TIP_POPUP_IDS.FIVE_WHY_POPUP,
+            TIP_POPUP_IDS.CA_CONCLUSION_POPUP,
+        ];
+    }
+
+    getPopupCodeSetupData(params: BaseDTO): Observable<PopupSetupResponseDTO> {
+        return this.angularDataService.getPopupCodeSetupData(params).pipe(map(response => response.body));
     }
 }
