@@ -25,6 +25,7 @@ import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gD
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -78,7 +79,6 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
         this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
         this.getPopupListForCa();
-        this.loadPopupCodeSetupData();
     }
 
     ngOnDestroy(): void {
@@ -137,21 +137,27 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                     element.openPopup5Why(params);
                  });
             } else {
-                this.tipPopupComponent.loadComponent().then((element) => {
-                    let params : any = {
-                        popupId:            typePopup,
-                        screenIsViewOnly:   true,
-                        isPreview:          true,
-                    }
-                    let additionalParams: PopupAdditionalParamsType = {};
-                    if(typePopup == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
-                        this.populateadditionalParamsForCaConclusionPopup(additionalParams);
-                    }
-                    params.additionalParams = additionalParams;
-                    element.openTipPopup(params);
-                 });
+                this.loadPopupCodeSetupData().then(() => {
+                    this.openTipPopup(typePopup);
+                });
             }
         }
+    }
+
+    openTipPopup(popupId: number): void {
+        this.tipPopupComponent.loadComponent().then((element) => {
+            let params : any = {
+                popupId:            popupId,
+                screenIsViewOnly:   true,
+                isPreview:          true,
+            }
+            let additionalParams: PopupAdditionalParamsType = {};
+            if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+                this.populateadditionalParamsForCaConclusionPopup(additionalParams);
+            }
+            params.additionalParams = additionalParams;
+            element.openTipPopup(params);
+         });
     }
 
     clickCa6mPopUpOkFunction () {
@@ -364,16 +370,22 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         this.flwPopUps = data.gDllFormsList.filter((rec) => rec.appliesToFlw === 'T' || rec.dllFormSn == 0);
     }
 
-    loadPopupCodeSetupData(): void {
-        let params: BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.caTypeCaPopUpService.getPopupCodeSetupData(params).subscribe(data => {
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.popupCodeSetupData = data;
-            }
+    loadPopupCodeSetupData(): Promise<void> {
+        if(!isNullOrUndefined(this.popupCodeSetupData)) {
+            return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+            let params: BaseRequestDTO = {
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.caTypeCaPopUpService.getPopupCodeSetupData(params).subscribe(data => {
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.popupCodeSetupData = data;
+                }
+                resolve();
+            });
         });
     }
 
