@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import lodash, { isNull } from "lodash";
 import $log from 'hlog';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -726,7 +726,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     changeCalibrationSupplier() {
-        if (this.smRecord.calibrationSupplier == 'F') {
+        if (this.smRecord?.calibrationSupplier !== 'T') {
             this.smRecord.suppressEscalationEmail = 'F';
         }
         if (this.lookUpUIElementById) {
@@ -1067,7 +1067,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             this.lookUpUIElementById.get("parentSupplierID").isReadOnly = smType.lockParentVNumberFld === 'T';
             this.lookUpUIElementById.get("srCategory").isReadOnly = this.domain.isCreating;
         }
-        if (this.smRecord && this.smRecord.calibrationSupplier === 'T') {
+        if (this.smRecord?.calibrationSupplier === 'T') {
             this.lookUpUIElementById.get("suppressEscalationEmail").isReadOnly = false;
         } else {
             this.lookUpUIElementById.get("suppressEscalationEmail").isReadOnly = true;
