@@ -46,6 +46,7 @@ import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 import { caIdentificationState } from "./caIdentification/caIdentification.state";
 import { ClipboardLinkParamsType } from "../../utils/utilTypes";
+import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -133,6 +134,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
+
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
+    }
 
 	constructor(public uiRouter: UIRouter,
 		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -1630,5 +1635,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 this.domain.dispatchEvent("CA_RECORD_PROCESS")
             });
         }
+    }
+
+    caTipPopupClickOk(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("TIP_POPUP_OK_CLICKED");
     }
 }

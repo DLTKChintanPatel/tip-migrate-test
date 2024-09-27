@@ -36,8 +36,9 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { CaStdLines } from "src/sm_client/app/common/dataservice/domain/caStdLines.model";
 import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
-import { isNullOrUndefined } from '../../../utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { PopupAdditionalParamsType, TipPopupComponent } from '../../tipBasicComponents/tip-popup/tip-popup.component';
+import { TIP_POPUP_IDS } from '../../common/enums-angular';
 
 @Component({
 	selector: 'ca-follow-up',
@@ -1742,9 +1743,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.ca6mPopUpFindForm.loadComponent().then((element) => {
                     element.openCa6mPopUp(params);
                  });
+            } else {
+                this.openCaPopup(this.caData.caTypes.typeFlwPopup, this.isPopupViewOnly(), this.caRecord, this.caData.caTypes.frcCmpltFlwPop == 'T');
             }
         }
-     }
+    }
+
+    isPopupViewOnly(): boolean {
+        return this.caRecord?.caStatus !== 'WFL' || this.isStatusViewOnly;
+    }
 
 	 cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );
