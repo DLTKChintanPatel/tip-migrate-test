@@ -21,7 +21,8 @@ export class NcTypeSetupPopupService {
     }
 
     getNcPopupIds() {
-      return  [TIP_POPUP_IDS.NC_CA_POPUP,
+      return  [
+        TIP_POPUP_IDS.NC_CA_POPUP,
         TIP_POPUP_IDS.NC_COST_POPUP,
         TIP_POPUP_IDS.TRCABLE_SUBCOM_INFO_POPUP,
         TIP_POPUP_IDS.NC_5_WHY_POPUP,
@@ -39,6 +40,7 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_PREDISP_POPUP_3,
         TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP,
         TIP_POPUP_IDS.NC_PURCHASING_POPUP_1,
+        TIP_POPUP_IDS.NC_CLOSURE_POPUP_4,
       ]
     }
 }
