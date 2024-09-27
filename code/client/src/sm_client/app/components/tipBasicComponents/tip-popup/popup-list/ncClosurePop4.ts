@@ -169,7 +169,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "dataSourceName":       dataSourceName,
             "bindValue":            "qtyRequired",
             "ngChangeEvent":        self.dataModified.bind(self),
-            "maxlength":            9,
+            "integerLen":           10,
             "cssClass":             "col-sm-1 form-control",
             "cssClassLabel":        "col-sm-2",
             "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",

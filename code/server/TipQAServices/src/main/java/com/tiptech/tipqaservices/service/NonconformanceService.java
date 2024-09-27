@@ -10408,18 +10408,18 @@ public class NonconformanceService {
         TipPopupRequestResponseDTO responseDTO = this.getNcGenericPopup5Data(
                 new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue(), ncSn, letter, true, line)
         );
-        if(!ListUtils.isListNullOrEmpty(responseDTO.getNcGenericPop5List())) {
+        if (!ListUtils.isListNullOrEmpty(responseDTO.getNcGenericPop5List())) {
             List<NcGenericPop5> popupList = responseDTO.getNcGenericPop5List();
-            if(isNullorEmpty(popupList.get(0).getActivity())) {
+            if (isNullorEmpty(popupList.get(0).getActivity())) {
                 popupCodeFieldSet.add(PropertyUtil.getString("ACTIVITY_CODE"));
             }
-            if(isNullorEmpty(popupList.get(0).getTestType())) {
+            if (isNullorEmpty(popupList.get(0).getTestType())) {
                 popupCodeFieldSet.add(PropertyUtil.getString("TEST_TYPE_CODE"));
             }
-            if(isNullorEmpty(popupList.get(0).getTemperature())) {
+            if (isNullorEmpty(popupList.get(0).getTemperature())) {
                 popupCodeFieldSet.add(PropertyUtil.getString("TEMPERATURE_CODE"));
             }
-            if(isNullorEmpty(popupList.get(0).getFaultCorrected())) {
+            if (isNullorEmpty(popupList.get(0).getFaultCorrected())) {
                 popupCodeFieldSet.add(PropertyUtil.getString("FAULT_CORRECTED_CODE"));
             }
         } else {
