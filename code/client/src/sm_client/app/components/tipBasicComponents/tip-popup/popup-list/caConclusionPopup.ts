@@ -7,7 +7,7 @@ export const caConclusionPopup: TipPopupUiElement = {
     "popupId":          TIP_POPUP_IDS.CA_CONCLUSION_POPUP,
     "popupTitle":       "CA_CONCLUSION_POPUP",
     "popupAuditTitle":  "CA_CONCLUSION_POPUP_HISTORY",
-    "model":            "ncConclusionPopupList",
+    "model":            "caConclusionPopupList",
     "moduleType":       "CA",
     "auditTrail":       true,
     "elements":         [],
