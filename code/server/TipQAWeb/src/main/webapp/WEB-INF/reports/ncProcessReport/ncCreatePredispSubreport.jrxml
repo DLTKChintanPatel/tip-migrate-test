@@ -452,7 +452,7 @@
 				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="91969bd9-8c93-4bc7-8d83-8165e7d51a5a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle" markup="">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Nc Predisposition Popup(7)"]]></textFieldExpression>
