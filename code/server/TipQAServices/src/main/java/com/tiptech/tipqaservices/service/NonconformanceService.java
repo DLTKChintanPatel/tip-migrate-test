@@ -10182,12 +10182,12 @@ public class NonconformanceService {
                 break;
             case WD:
                 if(!isNull(ncTypeHist.getTypeDisPopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltDisPop())) {
-                    validationMessage = this.validateDispositionPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeCaPopup());
+                    validationMessage = this.validateDispositionPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeDisPopup());
                 }
                 break;
             case WCL:
                 if(!isNull(ncTypeHist.getTypeClsPopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltClsPop())) {
-                    validationMessage = this.validateClosurePopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeCaPopup());
+                    validationMessage = this.validateClosurePopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeClsPopup());
                 }
                 break;
             default:
@@ -10399,6 +10399,50 @@ public class NonconformanceService {
 
     public BaseDTO saveNcPurchasingPopupData(TipPopupRequestResponseDTO request) {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcPdPopupList());
+        return new BaseDTO();
+    }
+    private void populateDfltValsForNcGenericPopup1(List<NcGenericPop1> ncGenericPopup1List) {
+        List<GDllCodes> gDllCodesForNcGenericPopup1 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(Arrays.asList(EnumTypes.G_DLL_CODE_TYPE_SN.NC_GEN_POP_1_ENV.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_GEN_POP_1_SYMPTOM.getValue()), userInfo.getBusinessUnit());
+        String environment = gDllCodesForNcGenericPopup1.stream().filter(gDllCode ->
+                gDllCode.getCodetypeSn() == 1).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+        String symptom = gDllCodesForNcGenericPopup1.stream().filter(gDllCode ->
+                gDllCode.getCodetypeSn() == 2).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+
+        for (NcGenericPop1 ncGenericPop1: ncGenericPopup1List) {
+            if (isNullorEmpty(ncGenericPop1.getEnvCode())) {
+                ncGenericPop1.setEnvCode(environment);
+            }
+            if (isNullorEmpty(ncGenericPop1.getSymptomCode())) {
+                ncGenericPop1.setSymptomCode(symptom);
+            }
+        }
+    }
+
+    public TipPopupRequestResponseDTO getNcGenPopup1Data(TipPopupRequestDTO request) {
+        List<NcGenericPop1> ncGenericPopup1List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop1.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncGenericPopup1List) && !request.isFromReport()) {
+            NcGenericPop1 ncGenericPopup1 = new NcGenericPop1();
+            ncGenericPopup1.setNcLetter(request.getLetter());
+            ncGenericPopup1.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPopup1.setNcsn(request.getModuleSn());
+            ncGenericPopup1List.add(ncGenericPopup1);
+        } else if (ListUtils.isListNullOrEmpty(ncGenericPopup1List)) {
+            NcGenericPop1 ncGenericPopup1 = new NcGenericPop1();
+            ncGenericPopup1List.add(ncGenericPopup1);
+            response.setNcGenericPopup1List(ncGenericPopup1List);
+            return response;
+        }
+        populateDfltValsForNcGenericPopup1(ncGenericPopup1List);
+        response.setNcGenericPopup1List(ncGenericPopup1List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenPopup1Data(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPopup1List());
         return new BaseDTO();
     }
 

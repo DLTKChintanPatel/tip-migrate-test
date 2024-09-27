@@ -20,6 +20,7 @@ import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 
 @Component({
     selector: 'tip-popup',
@@ -55,7 +56,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    additionalParams: any;
+    additionalParams: PopupAdditionalParamsType;
     moduleSn: any;
     dropDownStaticValues: any[];
     isDataSaveEnabled: boolean;
@@ -196,11 +197,28 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     populateDropDownValues() {
-        this.currentPopupInfo.elements.forEach(element => {
-            if (element.elementType.toLowerCase().includes('dropdown')) {
-                this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
-            }
-        });
+        if (this.currentPopupInfo.isMultipleTab) {
+            this.currentPopupInfo.elements.forEach(element => {
+                if (element.subElements) {
+                    element.subElements.forEach(subElement => {
+                        if (subElement.subElements) {
+                            subElement.subElements.forEach(ele => {
+                                if (ele.elementType.toLowerCase().includes('dropdown')) {
+                                    this.currentPopupData[ele.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+ele.dropdownselection,[]);
+                                }
+                            })
+                        }
+                    })
+                }
+
+            });
+        } else {
+            this.currentPopupInfo.elements.forEach(element => {
+                if (element.elementType.toLowerCase().includes('dropdown')) {
+                    this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
+                }
+            });
+        }
     }
 
     fetchTextFromMtsn(moduleType: string, textField: string, mtsnField: string, fromAuditTrail: boolean = false): Promise<void> {
@@ -260,8 +278,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
     }
 
-    openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
-    record?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number, lineNumber?: number}) {
+    openTipPopup(params: {
+        popupId: number, screenIsViewOnly: boolean, letter?: string, record?: any,
+        isPreview?: boolean, isRequired?: boolean, additionalParams?: PopupAdditionalParamsType,
+        moduleSn?: number, lineNumber?: number
+    }) {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
@@ -489,6 +510,21 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.dataModified();
     }
 
+    ncGenPop1StampValChanged(event, element) {
+        let today = new Date();  // Get today's date
+        let yesterday = new Date(today);  // Clone today's date
+        yesterday.setDate(today.getDate() - 1);
+        if (element.bindValue == 'operIdRemove') {
+            this.currentPopupData['operDateRemove'] = yesterday;
+        } else if (element.bindValue == 'qualIdRemove') {
+            this.currentPopupData['qualDateRemove'] = yesterday;
+        } else if (element.bindValue == 'operIdFailure') {
+            this.currentPopupData['operDateFailure'] = yesterday;
+        } else if (element.bindValue == 'qualIdFailure') {
+            this.currentPopupData['qualDateFailure'] = yesterday;
+        }
+    }
+
     canSavePopupData(): boolean {
         if(this.popupId === TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
             return !(this.lineNumber > 0 && this.currentPopupData.lineNumber == 0 && !isNullOrEmptyString(this.currentPopupData.ncLetter));
@@ -517,3 +553,8 @@ export type popupOkClickType = {
     letter: string
 }
 
+export type PopupAdditionalParamsType = {
+    popupCodeSetupData?: PopupSetupResponseDTO;
+    modalWidth?: string;
+    dropDownData?: any;
+}
