@@ -1375,13 +1375,16 @@ public final class EnumTypes {
         NC_DISP_POPUP_3(21),
         NC_DIS_POPUP_4 (22),
 	    NC_PREDISP_POPUP_7(36),
+        NC_PREDISP_POPUP_7(36),
         NC_CONCLUSION_POPUP(46),
         NC_PREDISP_POPUP_3(14),
         NC_GENERIC_POPUP_2(32),
         NC_MARINE_LOCATION_POPUP_64(64),
         NC_CONC_PROD_PERMIT_POPUP(19),
         NC_CLOSURE_POPUP4(31),
-        NC_PURCHASING_POPUP_1(23);
+        NC_PURCHASING_POPUP_1(23),
+        NC_GENERIC_POPUP_1(24),
+        CA_CONCLUSION_POPUP(59);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {
@@ -1405,7 +1408,9 @@ public final class EnumTypes {
         NC_CLOSURE_POPUP_4_ACTIVITY_CODE(4),
         NC_CLOSURE_POPUP_4_TEMPERATURE_CODE(5),
         NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE(6),
-        NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE(19L);
+        NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE(19L),
+        NC_GEN_POP_1_ENV (1L),
+        NC_GEN_POP_1_SYMPTOM(2L);
 
         private final long value;
         private G_DLL_CODE_TYPE_SN(long value) {

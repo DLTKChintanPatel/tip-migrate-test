@@ -19,6 +19,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
+import { ncGenPopup1 } from './popup-list/ncGenPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
@@ -29,6 +30,7 @@ import { caGenPopup2 } from './popup-list/caGenPopup2';
 import { ncGenericPopup2 } from './popup-list/ncGenericPopup2';
 import { ncConcProdPermitPopup } from './popup-list/ncConcessionProdPopup';
 import { ncClosurePopup4 } from './popup-list/ncClosurePop4';
+import { caConclusionPopup } from './popup-list/caConclusionPopup';
 
 @Injectable({
   providedIn: 'root',
@@ -55,7 +57,8 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup3);
         this.popupViewList.push(caGenPopup2);
         this.popupViewList.push(ncGenericPopup2);
-        this.popupViewList.push(ncConcProdPermitPopup);
+        this.popupViewList.push(ncGenPopup1);
+        this.popupViewList.push(caConclusionPopup);
         this.popupViewList.push(ncPurchasingPopup1);
         this.popupViewList.push(ncClosurePopup4);
     }
@@ -87,6 +90,10 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcPredispPopup7Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 emptyCodeListName = this.validateNcConclusionPopupData(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                emptyCodeListName = this.validateNcGenericPopup1Data(self);
+            } else if (self.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+                emptyCodeListName = this.validateCaConclusionPopupData(self);
             } else {
                 resolve('');
             }
@@ -134,6 +141,34 @@ export class TipPopupService {
 
         return emptyCodeListName;
     }
+    
+    validateNcGenericPopup1Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.environmentList", [])) == 0) {
+            emptyCodeListName += self.lang['ENVIRONMENT'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.symptomList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['SYMPTOM'];
+        }
+
+        return emptyCodeListName;
+    }
+
+    validateCaConclusionPopupData(self: TipPopupComponent): string {
+        let emptyCodeList = [];
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.validationRequiredList", [])) == 0) {
+            emptyCodeList.push(self.lang['VALIDATION_REQUIRED']);
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.verifiedList", [])) == 0) {
+            emptyCodeList.push(self.lang['VERIFIED']);
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.caEffectivityRequiredList", [])) == 0) {
+            emptyCodeList.push(self.lang['CA_EFFECTIVITY_REQUIRED']);
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.adverseEffectOnDeviceList", [])) == 0) {
+            emptyCodeList.push(self.lang['ADVERSE_EFFECT_ON_DEVICE']);
+        }
+        return emptyCodeList.join(", ");
+    }
 
 }
-
