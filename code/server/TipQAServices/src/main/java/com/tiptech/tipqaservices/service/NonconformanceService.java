@@ -10053,10 +10053,8 @@ public class NonconformanceService {
                 ncConclusionPopup.setBusinessUnit(request.getBusinessUnit());
                 long line = isNull(request.getLineNumber()) ? 1 : request.getLineNumber();
                 ncConclusionPopup.setLineNumber(line);
-                this.populateDefaultCodesForNcConclusionPopup(ncConclusionPopup);
-                isDefaultSet = true;
-                // we are not using the following properties, but they are required in DB
-                ncConclusionPopup.setAttachmentGrp(0);
+                isDefaultSet = this.populateDefaultCodesForNcConclusionPopup(ncConclusionPopup);
+                ncConclusionPopup.setAttachmentGrp(0); // we are not using this property, but it is required in DB
                 ncConclusionPopupList = List.of(ncConclusionPopup);
             }
             response.setNcConclusionPopupList(ncConclusionPopupList);
@@ -10066,7 +10064,7 @@ public class NonconformanceService {
         return response;
     }
 
-    private void populateDefaultCodesForNcConclusionPopup(NcConclusionPopup ncConclusionPopup) {
+    private boolean populateDefaultCodesForNcConclusionPopup(NcConclusionPopup ncConclusionPopup) {
         List<Long> codeTypeSnList = Arrays.asList(
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_METHOD_CODE.getValue(),
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_RESULT_CODE.getValue(),
@@ -10074,6 +10072,9 @@ public class NonconformanceService {
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE.getValue()
         );
         List<GDllCodes> gDllCodesForNcConclusion = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(codeTypeSnList, userInfo.getBusinessUnit());
+        if(ListUtils.isListNullOrEmpty(gDllCodesForNcConclusion)) {
+            return false;
+        }
 
         for(Long codeTypeSn: codeTypeSnList) {
             String dllCode = gDllCodesForNcConclusion.stream()
@@ -10092,6 +10093,7 @@ public class NonconformanceService {
                 }
             }
         }
+        return true;
     }
 
     public BaseDTO saveNcConclusionPopupData(TipPopupRequestResponseDTO request) {
