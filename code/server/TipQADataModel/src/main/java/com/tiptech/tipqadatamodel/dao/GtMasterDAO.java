@@ -432,9 +432,11 @@ public class GtMasterDAO extends BaseDAO {
         }
     
     }
+
     public void gtMasterSelect(StringBuilder sql) {
         gtMasterSelect(sql, 0);
     }
+
     public void gtMasterSelect(StringBuilder sql, int limit) {
         sql.append("SELECT DISTINCT  ");
         if (limit > 0) {
