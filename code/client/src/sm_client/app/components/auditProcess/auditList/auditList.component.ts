@@ -23,9 +23,7 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
-import { HttpParams } from '@angular/common/http';
-import { exportDataGrid } from 'devextreme/excel_exporter';
-import { Subscription } from 'rxjs';
+
 @Component({
     selector: 'audit-list',
     templateUrl: './auditList.html'
@@ -54,9 +52,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     @ViewChild(GridComponent) auditListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     isExporting: boolean = false;
-    private navigationSubscription: Subscription;
-    
-
+    lastSelectedRow: any;
+   
     constructor(private auditListService: AuditListService, 
             public auditProcessService: AuditProcessService, 
             public domain: AuditProcessDomain,
@@ -104,24 +101,20 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
             $log.info("passedQuery: ", this.passedQuery);
         }
-
-        this.subscribeToEventQueueService(this.domain, 'AM_RECORD_CHANGED', () => {
-            this.changeSelectedRow();
-        });
+        if(!isNullOrUndefined(this.domain.getSelectedListRow()) && (this.fromState.includes('auditidentification') || this.fromState.includes('auditresult')))
+        {
+            this.lastSelectedRow = this.domain.getSelectedListRow();
+        }   
         this.subscribeToEventQueueService(this.domain, 'AM_RELOAD', () => {
             this.reloadGridData();
-        });
-
-       
+        });  
     }
+    
 
     ngOnDestroy(): void {
         super.onDestroy();
-        // if (this.navigationSubscription) {
-        //     this.navigationSubscription.unsubscribe();
-        //   }
     }
-
+  
     ngAfterViewInit(): void {
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
         this.setPwadmin().then(() => {
@@ -142,36 +135,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.passedQuery = null;
         } 
         else {
-            this.refreshData();
+             this.refreshData();  
         }
-
-        this.navigationSubscription = this.auditProcessService.navigate$.subscribe(async navAction => {
-            this.setupNavigation(navAction);
-        });
-
-        this.auditProcessService.loadData$.subscribe(() => {
-            if(this.domain.lastQuery)
-            {
-                 this.loadAuditList(this.domain.lastQuery, undefined, true);
-                 this.auditProcessService.notifyDataLoaded(this.domain.auditListForDownload);
-
-            } 
-        });
-
-        // else if (this.domain.getAuditList().length > 0) {
-        //     this.domain.auditListGridData = this.domain.getAuditList();
-        //     this.mapSource = new DataSource({
-        //         "store":    this.domain.auditListGridData,
-        //         "paginate": true
-        //     });
-        //     setTimeout(() => {
-        //         this.setPivotGridConfig();
-        //     }, 100);
-        // } 
     }
-
-   
-
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
         this.domain.setSelectedListRow(rowData);
@@ -205,7 +171,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer, false);
         this.gridConfig.columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
         this.gridConfig.dataSource = this.customStore as any;
-       // this.gridConfig.keyExpr = 'amsn';
         if (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwProcessGridExport == 'F') {
             this.gridConfig.export = {
                 "enabled":                 false,
@@ -249,13 +214,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             "scrollByContent": true,
             "scrollByThumb": true
         };
-        // this.gridConfig.summary = {
-        //     totalItems: [{
-        //         column: 'amsn',          // Column to show the summary in
-        //         summaryType: 'count',  // Type of summary (count in this case)
-        //         showInColumn: 'amsn'     // Column where the summary should be displayed
-        //       }]
-        // };
         this.gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             console.log("OnSelectionChanged", e);
@@ -263,41 +221,29 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             const addedKeys = e.selectedRowKeys.filter((key: any) => !this.domain.selectedRowKeys.includes(key));
             const removedKeys = this.domain.selectedRowKeys.filter((key: any) => !e.selectedRowKeys.includes(key));
 
-             // Add new selected keys
-             this.domain.selectedRowKeys = [...this.domain.selectedRowKeys, ...addedKeys];
+            this.domain.selectedRowKeys = [...this.domain.selectedRowKeys, ...addedKeys];
 
-            // Remove deselected keys
             this.domain.selectedRowKeys = this.domain.selectedRowKeys.filter((key: any) => !removedKeys.includes(key));
             this.domain.allSelectedListRows = e.selectedRowsData;
            
            const currentPageRowKeys = e.component.getDataSource().items().map((row: any) => row.id);
            const selectedRowOnCurrentPage = addedKeys.find(key => currentPageRowKeys.includes(key));
-            
-           console.log("selectedRowOnCurrentPage ==>", selectedRowOnCurrentPage);
+    
            if (selectedRowOnCurrentPage) {
              GridHelper.scrollToSelectedListRowStandard(this.auditListGridComponent.getGridInstance());
            }
 
-            const selectedRowData = e.selectedRowsData[e.selectedRowsData[0]];  // Get the last selected row's data
-        //    this.domain.lastSelectedRowData = selectedRowData;
-        
-        //     // Get the visible rows in the current page
-             const visibleRows = dataGrid.getVisibleRows();
-        
-            if(selectedRowData){
-                const rowIndex = visibleRows.findIndex(row => row.data.id === selectedRowData.id);  // Use unique key, e.g., 'id'
-
-            // If the row is found, the rowIndex will be >= 0, otherwise -1
-            if (rowIndex >= 0) {
-                console.log("Row index of the selected row:", rowIndex);
-                // Update any state or header information based on the selected row
-                this.domain.currentAuditRecordIndex = rowIndex;
-                this.setRecord(selectedRowData);
-                
-            }
-            }
-            // Find the row index of the selected row by comparing with visible rows' data
-            
+           if(e.selectedRowsData.length >= 0){
+                const selectedRowData = e.selectedRowsData[0]; 
+                const visibleRows = dataGrid.getVisibleRows();
+                if(selectedRowData){
+                    const rowIndex = visibleRows.findIndex(row => row.data.amsn === selectedRowData.amsn);
+                    if (rowIndex >= 0) {
+                        this.domain.currentAuditRecordIndex = rowIndex;
+                        this.setRecord(selectedRowData);
+                    }
+                }
+           }
           
         };
         this.gridConfig.onRowClick = (e) => {
@@ -327,88 +273,40 @@ export class AuditListComponent extends AuditProcessCommonController implements 
              var dataGrid = e.component;
              this.domain.currentPageIndex = dataGrid.pageIndex();
              this.domain.pageSize = dataGrid.pageSize();
-            //  if (this.mapSource) {
-            //     this.domain.setCurrentGridResults(this.domain.auditListGridData);
-            //     if (!this.firstLoad && this.domain.currentAuditRecordIndex > -1) {
-            //         this.domain.currentAuditRecordIndex = 0;
-            //         this.setRecord(this.domain.getCurrentGridResults()[this.domain.currentAuditRecordIndex]);
-            //        // this.changeSelectedRow();
-            //     } 
-                 
-            // }
+             this.domain.pageCount = dataGrid.pageCount();
+             this.domain.totalCount =  dataGrid.totalCount();
              if (this.domain.auditListGridData && this.domain.auditListGridData.length > 0 ) {
-              //   this.firstLoad = false;
                  var lastSelectedRow = this.domain.getSelectedListRow();
                  var keys = e.component.getSelectedRowKeys();
-                 console.log("Selected Keys ===>", keys);
-                if(keys.length == 0 && lastSelectedRow){
-                    e.component.selectRowsByIndexes([0]);
-                    if (e.component.getSelectedRowsData()[0]) {
-                        this.domain.currentAuditRecordIndex = 0;
-                        this.domain.setAuditIdentificationParams(e.component.getSelectedRowsData()[0]);
-                        this.setHeaderInfo(e.component.getSelectedRowsData()[0]);
-                        this.domain.setSelectedListRow(e.component.getSelectedRowsData()[0]);
-                    }
-                } 
-                else if (lastSelectedRow && this.domain.selectedRowKeys.length <= 1) {
-                            let rowIndex = e.component.getRowIndexByKey(lastSelectedRow);
+                    if(lastSelectedRow && keys.length == 0){
+                        const rowIndex = e.component.getRowIndexByKey(lastSelectedRow.amsn);
+                        if (rowIndex !== -1) {
                             e.component.selectRowsByIndexes([rowIndex]);
                             this.setHeaderInfo(lastSelectedRow);
-                            this.domain.currentAuditRecordIndex = this.domain.currentGridResults.indexOf(lastSelectedRow);
-                            this.domain.setSelectedListRow(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                            this.domain.setAuditIdentificationParams(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                }else{
-                    dataGrid.selectRows(this.domain.selectedRowKeys, false);
-                }
-                
+                            this.domain.currentAuditRecordIndex = rowIndex;
+                            this.domain.setSelectedListRow(lastSelectedRow);
+                            this.domain.setAuditIdentificationParams(lastSelectedRow);
+                        } else {
+                            e.component.selectRowsByIndexes([0]);
+                            if (e.component.getSelectedRowsData()[0]) {
+                                this.domain.currentAuditRecordIndex = 0;
+                                this.domain.setAuditIdentificationParams(e.component.getSelectedRowsData()[0]);
+                                this.setHeaderInfo(e.component.getSelectedRowsData()[0]);
+                                this.domain.setSelectedListRow(e.component.getSelectedRowsData()[0]);
+                            }
+                        }
+                    } else if(keys.length > 1){
+                        dataGrid.selectRows(this.domain.selectedRowKeys, false);
+                    }else{
+                        e.component.selectRowsByIndexes([0]);
+                        if (e.component.getSelectedRowsData()[0]) {
+                            this.domain.currentAuditRecordIndex = 0;
+                            this.domain.setAuditIdentificationParams(e.component.getSelectedRowsData()[0]);
+                            this.setHeaderInfo(e.component.getSelectedRowsData()[0]);
+                            this.domain.setSelectedListRow(e.component.getSelectedRowsData()[0]);
+                        }
+                    }     
              }
-            
-
-           // let dataGrid = this.auditListGridComponent.getGridInstance();
-           // let filter = dataGrid.getCombinedFilter();
-         //   $log.info('filter', filter);
-          //  let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            // if (this.mapSource) {
-            //     this.mapSource.filter(filter ? filter : null);
-            //     this.mapSource.sort(sortOptions ? sortOptions : null);
-            //     this.domain.setCurrentGridResults((this.mapSource.store() as any)._array.slice());
-            // }
-
-            // if(this.mapSource){
-            //     this.domain.setCurrentGridResults((this.mapSource.store() as any));
-            // }
-            // let lastSelectedRow = this.domain.getSelectedListRow();
-            // let keys = dataGrid.getSelectedRowKeys();
-            // if (keys.length == 0 && lastSelectedRow == null) {
-            //     e.component.selectRowsByIndexes([0]);
-            //     if (e.component.getSelectedRowsData()[0]) {
-            //         this.domain.currentAuditRecordIndex = 0;
-            //         this.domain.setAuditIdentificationParams(e.component.getSelectedRowsData()[0]);
-            //         this.setHeaderInfo(e.component.getSelectedRowsData()[0]);
-            //         this.domain.setSelectedListRow(e.component.getSelectedRowsData()[0]);
-            //     }
-            // } else if (lastSelectedRow) {
-            //     let rowIndex = e.component.getRowIndexByKey(lastSelectedRow);
-            //     e.component.selectRowsByIndexes([rowIndex]);
-            //     this.setHeaderInfo(lastSelectedRow);
-            //     this.domain.currentAuditRecordIndex = this.domain.currentGridResults.indexOf(lastSelectedRow);
-            //     this.domain.setSelectedListRow(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-            //     this.domain.setAuditIdentificationParams(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-            // }
-            // if (this.mapSource && (filter || sortOptions)) {
-            //     this.mapSource.load()
-            //         .then((items) => {
-            //             $log.info('My filtered datasource', items);
-            //             this.domain.setCurrentGridResults(items);
-            //             if (!this.firstLoad && this.domain.currentAuditRecordIndex > -1) {
-            //                 this.domain.currentAuditRecordIndex = 0;
-            //                 this.setRecord(this.domain.getCurrentGridResults()[this.domain.currentAuditRecordIndex]);
-            //                 this.changeSelectedRow();
-            //             } else {
-            //                 this.firstLoad = false;
-            //             }
-            //         });
-            // }
             e.component.endUpdate();
         };
 
@@ -422,10 +320,17 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             }
         };
 
-        this.gridConfig.onOptionChanged = (e) => {
-            
+        this.gridConfig.onInitialized = (e) => {
+            this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.auditListGenericName, null).then((state)=> {
+                if(!isNullOrUndefined(state)){
+                    e.component?.state(state);
+                }
+            });
+            const state = e.component?.state();
+            if (!state.pageSize) {
+                e.component?.pageSize(20); // Set default page size if none is set
+            }
         };
-        
 
         this.gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
       
@@ -479,12 +384,11 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                         map.forEach((value, key) => {
                             plainObject[key] = value;
                         });
-                        console.log("loadOptions Map ===>> ", plainObject);
                         if(plainObject){
                             params.loadOptions = plainObject;
                             this.domain.loadOptions = plainObject; 
                         }                  
-                        if(this.isExporting || (!isNullOrUndefined(downloadReport) && downloadReport)){
+                        if(this.isExporting ){
                             params.exportingData = true;
                         }else{
                             params.exportingData = false;
@@ -509,33 +413,28 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                                 this.domain.setQuery(params);
                                 this.domain.auditListGridData = data.auditResponseDTO;
                                 this.domain.currentGridResults = this.domain.auditListGridData;
+                               
                                 this.mapSource =   new DataSource({
                                     "store":    this.domain.auditListGridData,
                                 });
                                 if (this.domain.auditListGridData) {
                                     this.domain.setAuditList(this.domain.auditListGridData);
-                                    if (this.domain.auditListGridData.length > 0 && isNullOrUndefined(this.domain.getSelectedListRow())) {
-                                        //this.domain.setSelectedListRow(null);
-                                        this.domain.currentAuditRecordIndex = 0;
-                                        this.domain.setSelectedListRow(this.domain.auditListGridData[0]);
+                                    let isMatch = this.domain.auditListGridData.some(record => record.amsn == this.lastSelectedRow?.amsn);
+                                    if (this.domain.auditListGridData.length > 0 ) {
+                                        if (isNullOrUndefined(this.lastSelectedRow)){
+                                            this.domain.currentAuditRecordIndex = 0;
+                                            this.domain.setSelectedListRow(this.domain.auditListGridData[0]);
+                                        }else if(this.lastSelectedRow && isMatch){
+                                            let rowIndex =  this.domain.auditListGridData.findIndex(record => record.amsn === this.lastSelectedRow.amsn);
+                                            if(rowIndex !== -1){
+                                                this.domain.currentAuditRecordIndex = rowIndex;
+                                            }
+                                            this.domain.setSelectedListRow(this.lastSelectedRow);
+                                        }
                                     } else {
                                         this.clearHeaderInfo();
                                     }
-                                    if (this.domain.auditListGridData.length == 1 && params.previewQuery != true) {
-                                        this.domain.currentAuditRecordIndex = 0;
-                                        let record = this.domain.auditListGridData[0];
-                                        this.domain.setSelectedListRow(record);
-                                     //   this.navigateBasedOnStatus(record);
-                                    }
                                 }
-                                // setTimeout(() => {
-                                //     if (this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
-                                //         this.loadPivotGrid = true;
-                                //         this.buildAdditionalGridColumns();
-                                //         this.setPivotGridConfig();
-                                //         this.setPivotGridConfig();
-                                //     }
-                                // }, 100);
                                 return Promise.resolve( {
                                     "data":       data.auditResponseDTO,
                                     "totalCount": data.totalCount
@@ -551,7 +450,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     
                 }
             });
-
+             setTimeout(() => {
+                if (this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
+                    this.loadPivotGrid = true;
+                    this.buildAdditionalGridColumns();
+                    this.setPivotGridConfig();
+                    this.setPivotGridConfig();
+                }
+            }, 100);
         }
     }
 
@@ -563,15 +469,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     reloadGridData() {
-        // this.domain.auditListGridData = this.domain.getCurrentGridResults();
-        // this.changeSelectedRow();
         this.refreshData();
-    }
-
-    changeSelectedRow() {
-        //  let dataGrid = this.auditListGridComponent.getGridInstance();
-        //  dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);
-        // dataGrid.selectRows([this.domain.selectedListRow], false);
     }
 
     setPivotGridConfig() {
@@ -602,77 +500,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     getAuditListGridInstance(){
         return this.auditListGridComponent.getGridInstance();
     }
-
-    async setupNavigation(navAction){
-            const dataGrid =  this.auditListGridComponent.getGridInstance();
-            dataGrid.clearSelection();
-            this.domain.selectedRowKeys = [];
-            const currentPageIndex = dataGrid.pageIndex();  // Get current page index
-            const pageSize = dataGrid.pageSize(); 
-            if (dataGrid) {
-              switch (navAction.action) {
-                case 'first':
-                   await dataGrid.pageIndex(0)  // Go to the first page
-                    .then(() => dataGrid.selectRowsByIndexes([0]));
-                    this.domain.currentAuditRecordIndex = 0;
-                    await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                    if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
-                        this.domain.dispatchEvent("AM_RECORD_CHANGED");  
-                    }
-                  break;
-                case 'previous':
-                    console.log("currentPageIndex from previous", currentPageIndex);
-                    console.log("currentAuditRecordIndex from previous", this.domain.currentAuditRecordIndex);
-                   
-                    if (this.domain.currentAuditRecordIndex === 0) {
-                       await dataGrid.pageIndex(currentPageIndex - 1);  // Load the previous page
-                        console.log("currentGridResult", this.domain.currentGridResults);
-                       await dataGrid.selectRowsByIndexes([pageSize - 1]);  // Select last row of the previous page
-                        this.domain.currentAuditRecordIndex = pageSize - 1;
-                        console.log("currentAuditRecordIndex after loading the previosu page", this.domain.currentAuditRecordIndex);
-                    } else {
-                        this.domain.currentAuditRecordIndex--;
-                        await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);
-                    }
-                    await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                    if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
-                        this.domain.dispatchEvent("AM_RECORD_CHANGED");  
-                    }
-                  break;
-                case 'next':
-                    console.log("currentAuditRecordIndex before incrementing next ===>", this.domain.currentAuditRecordIndex);    
-                    if(this.domain.currentAuditRecordIndex === pageSize - 1) {
-                       await dataGrid.pageIndex(currentPageIndex + 1);  // Load the next page
-                        this.domain.currentAuditRecordIndex = 0;
-                       await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);  // Select first row of the next page
-                        } else {
-                            this.domain.currentAuditRecordIndex++;
-                          await dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);
-                            console.log("currentAuditRecordIndex after incrementing ===>", this.domain.currentAuditRecordIndex);
-                        }
-                        await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]); 
-                        if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
-                            this.domain.dispatchEvent("AM_RECORD_CHANGED");  
-                        }
-                  break;
-                case 'last':
-                    let lastPage = dataGrid.pageCount() - 1;
-                   await dataGrid.pageIndex(lastPage)
-                      .then(async () => {
-                        const lastRowIndex = dataGrid.totalCount() % dataGrid.pageSize() || dataGrid.pageSize();
-                       await dataGrid.selectRowsByIndexes([lastRowIndex - 1]);  // Select the last record on the last page
-                       this.domain.currentAuditRecordIndex = lastRowIndex - 1;
-                      });
-                      await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-                      if(!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')){
-                        this.domain.dispatchEvent("AM_RECORD_CHANGED");  
-                      }
-                    break;
-              }
-            }
-    }
-
-  
- 
+      
 }
 

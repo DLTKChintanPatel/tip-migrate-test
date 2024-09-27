@@ -107,12 +107,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', params);
     }
 
-    setRecord(record) {
-        console.log("Here is the record from setRecord", record);
-        this.setHeaderInfo(record);
-        this.domain.setSelectedListRow(record);
-        this.domain.setAuditIdentificationParams(record);
-        this.domain.setAuditResultsParams("");
+    async setRecord(record) {
+        await this.setHeaderInfo(record);
+        await this.domain.setSelectedListRow(record);
+        await this.domain.setAuditIdentificationParams(record);
+        await this.domain.setAuditResultsParams("");
     }
 
     lockAuditRecord(amsn: number): Promise<RecordLockStatusDTO> {

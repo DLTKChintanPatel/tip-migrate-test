@@ -1154,24 +1154,17 @@ public class AuditDAO extends BaseDAO{
         if(loadOptions.containsKey("sort")){
             String sortOptionsString = loadOptions.get("sort");
             try {
-                // Parse the JSON string into a JsonNode (array node)
                 JsonNode rootNode = objectMapper.readTree(sortOptionsString);
 
-                // Check if the root node is an array and has at least one element
                 if (rootNode.isArray() && rootNode.size() > 0) {
                     JsonNode firstElement = rootNode.get(0);
 
-                    // Extract the "selector" and "desc" values
                     sortSelector = firstElement.get("selector").asText();
                     boolean desc = firstElement.get("desc").asBoolean();
-                   if(desc){
+                    if(desc){
                        sortOrder = "DESC";
-                   }
-                    // Print or use the extracted values
-                    System.out.println("Selector: " + sortSelector);  // Output: "amsn"
-                    System.out.println("Desc: " + desc);          // Output: false
+                    }
                 }
-
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -1549,8 +1542,6 @@ public class AuditDAO extends BaseDAO{
                 "    CountCTE CC WITH (NOLOCK) \n" +
                 "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
 
-
-
         if(sortSelector.isEmpty()){
             sql.append("ORDER BY PR.AMSN");
         }else if(!sortSelector.isEmpty()){
@@ -1580,8 +1571,6 @@ public class AuditDAO extends BaseDAO{
                 sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
             }
         }
-
-        System.out.println("AuditList Query ====>>"+sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -1697,104 +1686,7 @@ public class AuditDAO extends BaseDAO{
 
         return resultMap;
     }
-    
-    
-    
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes) {
-        List<AuditListResultDTO> response = new ArrayList<>();
-        if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && auditTypes != null) {
-            StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
-            sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
-            sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n"); // 6-8
-            sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n"); // 9-11
-            sql.append("    AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, \n"); // 12-14
-            sql.append("    AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, \n"); // 15-17
-            sql.append("    AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, \n"); // 18-20
-            sql.append("    AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, \n"); // 21-23
-            sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"); // 24, 25
-            sql.append("    G_VENDOR.V_NAME,\n"); // 26
-            sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
-            sql.append("    G_PROJECT.CONTRACT,\n"); // 28
-            sql.append("    G_PROJECT.PRIORITY_RATING,\n"); // 29
-            sql.append("    AC_IDS1.FIRSTNAME AS ACIDS1_FIRSTNAME, AC_IDS1.LASTNAME AS ACIDS1_LASTNAME, \n"); // 30, 31
-            sql.append("    AC_IDS2.FIRSTNAME AS ACIDS2_FIRSTNAME, AC_IDS2.LASTNAME AS ACIDS2_LASTNAME, \n"); // 32, 33
-            sql.append("    AC_IDS3.FIRSTNAME AS ACIDS3_FIRSTNAME, AC_IDS3.LASTNAME AS ACIDS3_LASTNAME, \n"); // 34, 35
-            sql.append("    AC_IDS4.FIRSTNAME AS ACIDS4_FIRSTNAME, AC_IDS4.LASTNAME AS ACIDS4_LASTNAME \n");  // 36, 37
-            sql.append("FROM AM_RECORD \n");
-            sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER) \n");
-            sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_CUSTOMER ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
-            sql.append("                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_PROJECT ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT) \n");
-            sql.append("                AND (G_PROJECT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS3 ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS4 ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)  \n");
-            sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C') \n");
-            sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-            sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
-            sql.append("AND AM_RECORD.R_STATUS = 'A' \n");
-            sql.append("AND (AM_RECORD.AUDIT_TYPE IN (:auditTypes)) \n");           
-            sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
-            
-            Session session = sessionFactory.getCurrentSession();
-            System.out.println(sql.toString());
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            if(suppliers.isEmpty()){
-                suppliers.add("");
-            }
-            query.setParameterList("supplier", suppliers);
-            query.setParameter("businessUnit", businessUnit);
-            if(auditTypes.isEmpty()){
-                auditTypes.add("");
-            }
-            query.setParameterList("auditTypes", auditTypes);
-            List<Object[]> queryResponse = query.list();
-            for (Object item[] : queryResponse) {
-                AuditListResultDTO audit = new AuditListResultDTO();
-                audit.setAmsn(((Number) item[0]).longValue());
-                audit.setAuditType((String) item[1]);
-                audit.setScheduledDate((Date) item[2]);
-                audit.setDateStarted((Date) item[3]);
-                audit.setDateCompleted((Date) item[4]);
-                audit.setAuditStatus((String) item[5]);
-                audit.setSupplier((String) item[6]);
-                audit.setProject((String) item[7]);
-                audit.setLocation((String) item[8]);
-                audit.setFactoryCode((String) item[9]);
-                audit.setPassFail((String) item[10]);
-                audit.setInspBy((String) item[11]);
-                audit.setAssignedTo((String) item[12]);
-                audit.setToBeAudited((String) item[13]);
-                audit.setBusinessUnit((String) item[14]);
-                audit.setRevision(((Number) item[15]).longValue());
-                audit.setAuditPerformedBy((String) item[16]);
-                audit.setProgramCode((String) item[17]);
-                audit.setCustomerNumber((String) item[18]);
-                audit.setSiteCode((String) item[19]);
-                audit.setSummary((String) item[20]);
-                audit.setScheduleComments((String) item[21]);
-                audit.setAuditApproved((String) item[22]);
-                audit.setWhoApproved((String) item[23]);
-                audit.setDateApproved((Date) item[24]);
-                audit.setAuditTypeRev(((Number) item[25]).longValue());
-                audit.setSupplierName((String) item[26]);
-                audit.setCustomerName((String) item[27]);
-                audit.setContract((String) item[28]);
-                audit.setPriorityRating((String) item[29]);
-                
-                audit.setAssignedToName(StringHelper.getConcatenatedString((String) item[30], (String) item[31]));
-                audit.setAuditperformedByName(StringHelper.getConcatenatedString((String) item[32], (String) item[33]));
-                audit.setToBeAuditedName(StringHelper.getConcatenatedString((String) item[34], (String) item[35]));
-                audit.setInspByName(StringHelper.getConcatenatedString((String) item[36], (String) item[37]));
-                
-                response.add(audit);
-            }
-        }
-        return response;
-    }
+
 
     public String parseFilterOptionsToSqlString (JsonNode filterOptions){
 

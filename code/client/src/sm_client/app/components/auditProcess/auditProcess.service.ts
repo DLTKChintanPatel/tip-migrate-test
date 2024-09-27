@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { map } from "rxjs/operators";
+import { distinctUntilChanged, map } from "rxjs/operators";
 import { AmCustomDataGetRequestDTO } from "../../common/dataservice/dto/amCustomDataGetRequestDTO.model";
 import { AmCustomDataSaveRequestDTO } from "../../common/dataservice/dto/amCustomDataSaveRequestDTO.model";
 import { AmDeleteScheduledAuditRequestDTO } from "../../common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model";
@@ -20,7 +20,6 @@ import { FactoryCodeListRequestDTO } from "../../common/dataservice/dto/factoryC
 import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
 import { Observable, Subject } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
-import { AuditSaveResponseDTO } from "../../common/dataservice/dto/auditSaveResponseDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -29,15 +28,8 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 export class AuditProcessService {
     constructor(private angularDataService: AngularDataService) {}
 
-    private navigateSubject = new Subject<{ action: string }>();
-
-    private loadDataSubject = new Subject<void>();
-
-    private dataLoadedSubject = new Subject<any>();
-
-    public loadData$ = this.loadDataSubject.asObservable();
-
-    public dataLoaded$ = this.dataLoadedSubject.asObservable();
+    private navigationSubject  = new Subject<NavAction>();
+    navigate$ = this.navigationSubject.asObservable();
 
     deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
         return this.angularDataService.deleteAudit(params).pipe(
@@ -178,32 +170,15 @@ export class AuditProcessService {
         return columns;
     }
 
-    navigate$ = this.navigateSubject.asObservable();
+    navigate(navAction: NavAction, e: MouseEvent) {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log('Navigation triggered: auditProcesService', navAction);
+        this.navigationSubject.next(navAction);
+    }
+ 
+}
 
-  // Method to trigger navigation for each action
-  navigateToFirstRecord() {
-    this.navigateSubject.next({ action: 'first' });
-  }
-
-  navigateToPreviousRecord() {
-    this.navigateSubject.next({ action: 'previous' });
-  }
-
-  navigateToNextRecord() {
-    this.navigateSubject.next({ action: 'next' });
-  }
-
-  navigateToLastRecord() {
-    this.navigateSubject.next({ action: 'last' });
-  }
-
-  triggerDataLoad() {
-    this.loadDataSubject.next();
-  }
-
-  notifyDataLoaded(data: any) {
-    this.dataLoadedSubject.next(data);
-  }
-
-
+export interface NavAction {
+    action: 'first' | 'previous' | 'next' | 'last' ;
 }

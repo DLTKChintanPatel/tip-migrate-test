@@ -908,13 +908,6 @@ public class AuditService {
     public AuditListResponseDTO queryAuditList(QueryRequestDTO req) throws Throwable {
         AuditListResponseDTO response = new AuditListResponseDTO();
 
-//        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-//        int max = (int)setup.getMaxRecordCount();
-//        int maxplus = 0;
-//        if(max > 0) {
-//            maxplus = max + 1;
-//        }
-
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
@@ -938,30 +931,10 @@ public class AuditService {
         Map<Long , List<AuditListResultDTO>> resultMap = auditDAO.getAuditListPagination(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
                 auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(),
                 req.getSupplierSiteCodeMap(), businessUnitList, userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), req.getLoadOptions(), req.getExportingData());
-//        if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-//            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-//        }
+
        List<AuditListResultDTO> resultList = new ArrayList<>();
        Long totalCount = 0L;
 
-//        for(AuditListResultDTO audit: tempList){
-//            boolean isAllowedToView = true;
-//
-//            List<String> partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
-//            if(partNumbers.size()>0){
-//                for(String partNumber: partNumbers){
-//                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
-//                        isAllowedToView = false;
-//                    }
-//                }
-//            }
-//            boolean hasSite = utilService.hasSupplierSiteCodeAccess(audit.getSupplier(), audit.getSiteCode());
-//
-//            if ( isAllowedToView && hasSite) {
-//                resultList.add(audit);
-//            }
-//        }
         if(!resultMap.isEmpty()){
             Map.Entry<Long, List<AuditListResultDTO>> entry = resultMap.entrySet().iterator().next();
 
@@ -987,72 +960,14 @@ public class AuditService {
                 audit.setIsAuditViewOnly(Boolean.FALSE);
             }
         }
-//        while (max > 0 && resultList.size() > max) {
-//            resultList.remove(max);
-//        }
+
         response.setAuditResponseDTO(resultList);
         if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
-            // add total count here
             response.setTotalCount(totalCount);
         }
 
         return response;
     }
-
-    // TODO Remove
-    /*public AuditListResponseDTO getAuditList() throws Exception {
-        AuditListResponseDTO response = new AuditListResponseDTO();
-        QueryOptionsDTO qOptions = new QueryOptionsDTO();
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
-        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, null, userInfo.getRestrictCustomer(), maxplus);
-        List<AuditListResultDTO> resultList = new ArrayList<>();
-        for(AuditListResultDTO audit: tempList){
-            boolean isAllowedToView = true;
-
-            List<String> partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
-            if(partNumbers.size()>0){
-                for(String partNumber: partNumbers){
-                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
-                        isAllowedToView = false;
-                    }
-                }
-            }
-            boolean hasSite = utilService.hasSupplierSiteCodeAccess(audit.getSupplier(), audit.getSiteCode());
-            if ( isAllowedToView && hasSite ) {
-                resultList.add(audit);
-            }
-        }
-
-        // get amPwadmin
-        AmPwadmin amPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
-        boolean assignedToEditOnly = "T".equals(amPwadmin.getAlwAssignedToEditOnly());
-
-        // Get set of those which are ONLY view
-        Set<String> auditTypesAvailableToViewOnly = new HashSet<>();
-        auditTypesAvailableToViewOnly.addAll(auditTypesToView);
-        auditTypesAvailableToViewOnly.removeAll(auditTypesToEdit);
-
-        for(AuditListResultDTO audit : resultList){
-            if (auditTypesAvailableToViewOnly.contains(audit.getAuditType())) {
-                audit.setIsAuditViewOnly(Boolean.TRUE);
-            }else{
-                if ( assignedToEditOnly ) {
-                    if ( userInfo.getLoginId().equals(audit.getAssignedTo()) ) {
-                        audit.setIsAuditViewOnly(Boolean.FALSE);
-                    } else {
-                        audit.setIsAuditViewOnly(Boolean.TRUE);
-                    }
-                } else {
-                    audit.setIsAuditViewOnly(Boolean.FALSE);
-                }
-            }
-        }
-        response.setAuditResponseDTO(resultList);
-        return response;
-    }*/
 
     public AmTypeListResponseDTO getAvailableAmTypeForView(ViewableAuditTypeListRequestDTO req) {
 

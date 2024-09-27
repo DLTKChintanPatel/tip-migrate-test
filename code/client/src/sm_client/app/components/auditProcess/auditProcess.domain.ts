@@ -97,6 +97,9 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     selectedRowKeys: any[] = [];
     lastSelectedRowData: any;
     auditListForDownload: any;
+    pageCount: number;
+    totalCount: number;
+    
     
     constructor() {
         super();
