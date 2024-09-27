@@ -1525,12 +1525,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             }
             if(!isValid) {
-                let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
-                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
                 ok = false;
             }
         }
-        
         return ok;
     }
 
