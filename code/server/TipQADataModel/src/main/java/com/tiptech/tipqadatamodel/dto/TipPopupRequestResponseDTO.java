@@ -144,6 +144,8 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcGenericPop5List(List<NcGenericPop5> ncGenericPop5List) {
         this.ncGenericPop5List = ncGenericPop5List;
+    }
+    
     public List<NcGenericPop1> getNcGenericPopup1List() {
         return ncGenericPopup1List;
     }
