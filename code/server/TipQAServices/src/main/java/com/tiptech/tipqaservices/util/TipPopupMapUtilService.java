@@ -13,6 +13,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+import static java.util.Objects.isNull;
+
 @Service(value = "TipPopupMapUtilService")
 @Scope("singleton")
 public class TipPopupMapUtilService {
@@ -71,9 +73,11 @@ public class TipPopupMapUtilService {
         commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
         commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
         if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
-            if(request.getPopupId() != EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            if(request.getPopupId() != EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue() || request.isFromReport()) {
                 commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
             }
+        } else if(request.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue() && request.isFromReport()) {
+            commonNcPopupDataFetchMap.put("lineNumber", 0L);
         }
         // Add more NC popup data fetch map entries as needed.
         return commonNcPopupDataFetchMap;
