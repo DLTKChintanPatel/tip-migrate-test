@@ -61,6 +61,7 @@ export class TipPopupService {
         this.popupViewList.push(ncPurchasingPopup1);
         this.popupViewList.push(ncGenPopup1);
         this.popupViewList.push(caConclusionPopup);
+        this.popupViewList.push(ncPurchasingPopup1);
         this.popupViewList.push(ncPredispPopup9);
     }
 
