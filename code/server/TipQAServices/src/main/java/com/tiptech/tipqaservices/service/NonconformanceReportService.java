@@ -89,6 +89,7 @@ import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
@@ -1966,6 +1967,8 @@ public class NonconformanceReportService {
             letter.setNcGenericPop6List(popupData.getNcGenericPop6List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue()) {
             letter.setNcGenPopup1List(getNcGenPop1DataForReport(popupData));
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue()) {
+            letter.setNcClsPopup1List(getNcClsPop1DataForReport(popupData));
         }
     }
     
@@ -3361,5 +3364,20 @@ public class NonconformanceReportService {
             ncGenPop1PrintReportList.add(ncGenPop1PrintReport);
         }
         return ncGenPop1PrintReportList;
+    }
+
+    private List<NcClsPopup1ReportDTO> getNcClsPop1DataForReport(TipPopupRequestResponseDTO popupData) {
+        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
+        List<NcClsPopup> ncClsPopup1List = popupData.getNcClsPopup1List();
+        List<NcClsPopup1ReportDTO> ncClsPopup1ListForReport = new ArrayList<>();
+        for (NcClsPopup ncClsPopup : ncClsPopup1List) {
+            NcClsPopup1ReportDTO ncClsPop1PrintReport = new NcClsPopup1ReportDTO();
+            BeanUtils.copyProperties(ncClsPopup, ncClsPop1PrintReport);
+            ncClsPop1PrintReport.setInspDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getInspDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setMfgDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getMfgDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setLicDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getLicDate(), buTimeZoneId)));
+            ncClsPopup1ListForReport.add(ncClsPop1PrintReport);
+        }
+        return ncClsPopup1ListForReport;
     }
 }

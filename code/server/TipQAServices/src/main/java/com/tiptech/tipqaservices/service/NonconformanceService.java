@@ -10446,5 +10446,29 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
+    public TipPopupRequestResponseDTO getNcClsPopup1Data(TipPopupRequestDTO request) {
+        List<NcClsPopup> ncClsPopup1List = codeMaintenanceUtilDAO.getTipPopupData(NcClsPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncClsPopup1List) && !request.isFromReport()) {
+            NcClsPopup ncClsPopup1 = new NcClsPopup();
+            ncClsPopup1.setNcLetter(request.getLetter());
+            ncClsPopup1.setBusinessUnit(request.getBusinessUnit());
+            ncClsPopup1.setNcsn(request.getModuleSn());
+            ncClsPopup1List.add(ncClsPopup1);
+        } else if (ListUtils.isListNullOrEmpty(ncClsPopup1List)) {
+            NcClsPopup ncClsPopup1 = new NcClsPopup();
+            ncClsPopup1List.add(ncClsPopup1);
+            response.setNcClsPopup1List(ncClsPopup1List);
+            return response;
+        }
+        response.setNcClsPopup1List(ncClsPopup1List);
+        return response;
+    }
 
+    public BaseDTO saveNcClsPopup1Data(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcClsPopup1List());
+        return new BaseDTO();
+    }
 }
