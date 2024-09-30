@@ -4,12 +4,12 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
                 <button id='caFollowUpButton1' 
-                    class="btn btn-primary btn-sm has-feedback" type="button" 
+                    class="btn btn-primary btn-sm has-feedback" type="button"
                     name="button" 
                     (click)="showFlwPopUp()" 
                     [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}" 
-                    [disabled]="shouldDisablePopUpDetailsButton()" 
-                >{{vari[0].POP_UP}}</button>
+                    [disabled]="shouldDisablePopUpDetailsButton()"
+                    *ngIf="!shouldHidePopUpDetailsButton()">{{vari[0].POP_UP}}</button>
                 <button id='caFollowUpButton2' 
                     class="btn btn-primary btn-sm"
                     type="button" name="button" 

@@ -434,4 +434,4 @@
     [parentScope]="thisContext"></tip-reassignee-find-form>
 
 <tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>
-<tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="caTipPopupClickOk($event)"></tip-popup>
+<tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="tipPopupOkClicked($event)"></tip-popup>

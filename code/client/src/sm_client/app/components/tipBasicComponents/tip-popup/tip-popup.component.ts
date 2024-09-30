@@ -8,7 +8,7 @@ import { TipQaUiElement, TipQaUiElementId } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
+import { convertDateBeforeSavingToDb, getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -108,18 +108,66 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if (this.isPreview || !this.dataEdited) {
             hideModal('#tipPopupModal');
         } else {
-            let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
-            this.tipPopupService.saveTipPopupData(params).subscribe(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    hideModal('#tipPopupModal');
+            if(this.validatePopupDataBeforeSaving()) {
+                let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
+                this.tipPopupService.saveTipPopupData(params).subscribe(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        hideModal('#tipPopupModal');
+                    }
+                });
+                if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
+                    this.onOkClicked.emit({record: this.record, letter: this.letter});
                 }
+            }
+        }
+    }
+
+    validatePopupDataBeforeSaving(): boolean {
+        if(this.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            return this.validateCaConclusionPopupDataBeforeSaving();
+        } else {
+            return true;
+        }
+    }
+
+    validateCaConclusionPopupDataBeforeSaving(): boolean {
+        if(!this.isRequired) {
+            return true;
+        }
+
+        let emptyCodeList = [];
+        if (isNullOrUndefined(this.currentPopupData["validationRequired"])) {
+            emptyCodeList.push(this.getVariMessage("VALIDATION_REQUIRED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["verified"])) {
+            emptyCodeList.push(this.getVariMessage("VERIFIED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["caEffectivityRequired"])) {
+            emptyCodeList.push(this.getVariMessage("CA_EFFECTIVITY_REQUIRED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["adverseEffectOnDevice"])) {
+            emptyCodeList.push(this.getVariMessage("ADVERSE_EFFECT_ON_DEVICE"));
+        }
+
+        if(emptyCodeList.length == 0) {
+            return true;
+        } else {
+            let errorMessage = this.getVariMessage("NO_CODE_POPULATED_FOR_POPUP").replace('%1%', emptyCodeList.join(", "));
+            this.tipSharedService.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("COULD_NOT_POST_POPUP_CHANGE"), MESSAGE_DIALOG_BOX.OK);
             });
+            return false;
         }
-        if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
-            this.onOkClicked.emit({record: this.record, letter: this.letter});
+    }
+
+    getVariMessage(key: string): string {
+        let translatedValue = key.trim();
+        if (this.lang[translatedValue]) {
+            translatedValue = this.lang[translatedValue];
         }
+        return translatedValue;
     }
 
     allRequiredFieldsPopulatedForPopup() : boolean {
