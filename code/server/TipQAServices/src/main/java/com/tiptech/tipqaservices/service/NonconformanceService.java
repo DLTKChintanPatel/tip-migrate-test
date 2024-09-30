@@ -10159,20 +10159,22 @@ public class NonconformanceService {
                 gDllCode.getCodetypeSn() == 10).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
         String observationCode = gDllCodesForNcPredisp7.stream().filter(gDllCode ->
                 gDllCode.getCodetypeSn() == 15).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+        boolean containsDefault = false;
         for (NcGenericPop8 ncPredispPop7: ncPredispPopup7List) {
             if (isNullorEmpty(ncPredispPop7.getInspectionType())) {
                 ncPredispPop7.setInspectionType(inspectionType);
-                response.setContainsDefault(true);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncPredispPop7.getEscapeType())) {
                 ncPredispPop7.setEscapeType(escapeType);
-                response.setContainsDefault(true);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncPredispPop7.getObservationCode())) {
                 ncPredispPop7.setObservationCode(observationCode);
-                response.setContainsDefault(true);
+                containsDefault = true;
             }
          }
+        response.setContainsDefault(containsDefault);
     }
 
     private String validatePopupBeforeProcess(NonconformanceStatus currentStatus, NcTypeHistDTO ncTypeHist, long ncSn, String businessUnit) {
@@ -10411,17 +10413,18 @@ public class NonconformanceService {
                 gDllCode.getCodetypeSn() == 1).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
         String symptom = gDllCodesForNcGenericPopup1.stream().filter(gDllCode ->
                 gDllCode.getCodetypeSn() == 2).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
-
+        boolean containsDefault = false;
         for (NcGenericPop1 ncGenericPop1: ncGenericPopup1List) {
             if (isNullorEmpty(ncGenericPop1.getEnvCode())) {
                 ncGenericPop1.setEnvCode(environment);
-                response.setContainsDefault(true);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncGenericPop1.getSymptomCode())) {
                 ncGenericPop1.setSymptomCode(symptom);
-                response.setContainsDefault(true);
+                containsDefault = true;
             }
         }
+        response.setContainsDefault(containsDefault);
     }
 
     public TipPopupRequestResponseDTO getNcGenPopup1Data(TipPopupRequestDTO request) {
