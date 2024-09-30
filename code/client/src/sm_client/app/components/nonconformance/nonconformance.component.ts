@@ -61,7 +61,7 @@ import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../t
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
@@ -70,6 +70,7 @@ import { ncIdentificationState } from './ncIdentification/ncIdentification.state
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -202,6 +203,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     failedOpCodeList: any[];
     @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
     incompleteOpCodeGridId: string;
+    
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -345,6 +347,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
+        this.loadPopupCodeSetupData();
+        this.loadManufacturerList();
     }
 
     ngOnDestroy(): void {
@@ -743,7 +747,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit': this.userData.businessUnit,
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
@@ -1407,7 +1411,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncType = this.domain.getNcType();
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
             this.getDefaultContacts().then(() => {
-                if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+                if (this.userData.restrictSupplier && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_CONTACT_FOR_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.lockNc(this.domain.ncData.ncsn).then(data => {
@@ -3302,12 +3306,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        if (isNullOrEmpty(this.defaultContacts)) {
-                            this.defaultContacts = [];
+                        if (isNullOrEmpty(this.domain.defaultContacts)) {
+                            this.domain.defaultContacts = [];
                         }
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -3410,5 +3414,34 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncPopuDataClickOk(data: popupOkClickType) : void {
         this.domain.popupOkClickedData = data;
         this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
+    }
+
+    loadPopupCodeSetupData(): void {
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.nonconformanceService.getPopupCodeSetupData(params)
+            .subscribe(data => {
+                $log.info('popupCodeSetupData: ', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.popupCodeSetupData = data;
+                }
+            });
+    }
+
+    loadManufacturerList(): void {
+        let params = {
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.angularDataService.findManufacturerList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.manufactuerList = data.gManufacturerList;
+                }
+            });
     }
 }

@@ -32,16 +32,20 @@ public class TipSqlServerDialect extends SQLServerDialect {
                                              JdbcTypeRegistry jdbcTypeRegistry) {
 
 
-        CustomNVarCharJdbcType customNVarcharJdbctype = new CustomNVarCharJdbcType();
-
         switch ( jdbcTypeCode ) {
-
             case Types.CHAR:
+                jdbcTypeRegistry.addDescriptor(new CustomCharJdbcType());
+                break;
             case Types.NCHAR:
-            case Types.NVARCHAR:
+                jdbcTypeRegistry.addDescriptor(new CustomNCharJdbcType());
+                break;
             case Types.VARCHAR:
-                jdbcTypeRegistry.addDescriptor(customNVarcharJdbctype);   // converting character to string
-                break;                                                    // https://discourse.hibernate.org/t/how-to-get-value-as-string-object-instead-of-character-object/8512/3
+                jdbcTypeRegistry.addDescriptor(new CustomVarcharJdbcType());
+                break;
+            case Types.NVARCHAR:
+                jdbcTypeRegistry.addDescriptor(new CustomNVarCharJdbcType());   // converting character to string
+                break;
+                // https://discourse.hibernate.org/t/how-to-get-value-as-string-object-instead-of-character-object/8512/3
         }
 
         return super.resolveSqlTypeDescriptor(

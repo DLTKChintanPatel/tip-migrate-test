@@ -9,4 +9,8 @@ export interface GPlanningApprovalType {
     whoModified?: string;
     dateModified?: string;
     requireCompleteCm?: TipBooleanType;
+    sendEmailAtStatusWaiting?: TipBooleanType;
+    activateParallelEmail?: TipBooleanType;
+    mfgPlanNotiTemplt?: string;
+    workOrderNotiTemplt?: string;
 }

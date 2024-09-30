@@ -192,6 +192,14 @@ public class GtMasterResponseDTO extends BaseDTO {
     private String useAssetStockLocRel;
     private String warehouse;
 
+    // preventive maintenance
+    private String pmType;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date escPmDate;
+    private String escPmLoginid;
+
+
     /**
      * @return the toolNum
      */
@@ -1870,5 +1878,29 @@ public class GtMasterResponseDTO extends BaseDTO {
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
+    }
+
+    public String getPmType() {
+        return pmType;
+    }
+
+    public void setPmType(String pmType) {
+        this.pmType = pmType;
+    }
+
+    public Date getEscPmDate() {
+        return escPmDate;
+    }
+
+    public void setEscPmDate(Date escPmDate) {
+        this.escPmDate = escPmDate;
+    }
+
+    public String getEscPmLoginid() {
+        return escPmLoginid;
+    }
+
+    public void setEscPmLoginid(String escPmLoginid) {
+        this.escPmLoginid = escPmLoginid;
     }
 }
