@@ -743,12 +743,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
+    populateLineNumReqParams (params: NcReportRequestDTO) {
+        params.lineNumReqInCaco = this.isLineNumberReqForPopup(this.domain.ncType.typeCaPopup);
+        params.lineNumReqInDisc = this.isLineNumberReqForPopup(this.domain.ncType.typePrePopup);
+        params.lineNumReqInDisp = this.isLineNumberReqForPopup(this.domain.ncType.typeDisPopup);
+        params.lineNumReqInIdent = this.isLineNumberReqForPopup(this.domain.ncType.typeIdnPopup);
+        params.lineNumReqInCls = this.isLineNumberReqForPopup(this.domain.ncType.typeClsPopup);
+    }
+
     prepParamsForReport(): NcReportRequestDTO {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
+        this.ncType
         let params: NcReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
+            'businessUnit': this.userData.businessUnit
         };
+        this.populateLineNumReqParams(params);
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
             if (this.domain.headerInfo.ncsn) {
