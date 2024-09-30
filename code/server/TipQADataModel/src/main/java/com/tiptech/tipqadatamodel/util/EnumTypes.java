@@ -1374,14 +1374,16 @@ public final class EnumTypes {
         NC_DIS_POPUP_2 (20),
         NC_DISP_POPUP_3(21),
         NC_DIS_POPUP_4 (22),
-	NC_PREDISP_POPUP_7(36),
+	    NC_PREDISP_POPUP_7(36),
         NC_CONCLUSION_POPUP(46),
         NC_PREDISP_POPUP_3(14),
         NC_GENERIC_POPUP_2(32),
         NC_MARINE_LOCATION_POPUP_64(64),
         NC_CONC_PROD_PERMIT_POPUP(19),
         NC_PURCHASING_POPUP_1(23),
-	NC_GENERIC_POPUP_1(24);
+	    NC_GENERIC_POPUP_1(24),
+
+        NC_CLOSURE_POPUP_1(17);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {
