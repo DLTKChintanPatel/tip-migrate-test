@@ -30,6 +30,11 @@
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
             </div>
+
+            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NONCONFORMING}}">{{vari[0].NONCONFORMING}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncQtyNc}}">{{domain.headerInfo.ncQtyNc}}</div>
+            
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
             </div>

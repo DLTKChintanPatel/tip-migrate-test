@@ -3086,6 +3086,11 @@ export  const INVENTORY_STATUS_TYPES = {
   'INV': 'INV'
 };
 
+export enum LINE_NUM_REQ_FOR_TIP_POPUP {
+  NC_MARINE_LOCATION_POPUP_64 = 64,
+  NC_GENERIC_POPUP_1 = 24
+}
+
 export enum TIP_POPUP_IDS {
   NC_CA_POPUP = 11,
   NC_5_WHY_POPUP = 84,
