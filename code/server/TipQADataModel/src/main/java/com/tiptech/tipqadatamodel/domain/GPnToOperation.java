@@ -5,8 +5,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -25,8 +23,8 @@ public class GPnToOperation  extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private Long groupSize;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date lastCalcDate;
     private String emailTo;
     private Long cpv;
