@@ -4847,11 +4847,7 @@ public class CorrectiveActionService extends BaseDAO {
             caConclusionPopup.setDateModified(dateUtils.getCurrentUTCDate());
             caConclusionPopup.setWhoModified(userInfo.getLoginId());
             if(!isNullorEmpty(caConclusionPopup.getIsCommentsRevised()) && caConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
-                caConclusionPopup.setCommentsMtsn(memoService.saveMemo(
-                        request.getModuleType(),
-                        caConclusionPopup.getBusinessUnit(),
-                        caConclusionPopup.getCommentsText(),
-                        0L));
+                caConclusionPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), caConclusionPopup.getBusinessUnit(), caConclusionPopup.getCommentsText(), 0L));
             }
             codeMaintenanceUtilDAO.saveOrUpdate(caConclusionPopup);
             copyProperties(caConclusionPopup, caConclusionPopupHist);

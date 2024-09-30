@@ -1710,17 +1710,17 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     openCaPopup(popupId: number, isScreenViewOnly: boolean, caRecord: ExtendedCaRecord, isRequired: boolean, letter?: string): Promise<void> {
         return new Promise((resolve) => {
             this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(popupId)).then(() => {
+                let params = {
+                    popupId:            popupId,
+                    screenIsViewOnly:   isScreenViewOnly,
+                    isPreview:          false,
+                    moduleSn:           caRecord.casn,
+                    letter:             letter,
+                    record:             caRecord,
+                    isRequired:         isRequired,
+                    additionalParams:   this.prepareAdditionalParamsforTipPopup(popupId)
+                };
                 this.domain.tipPopupComponent.loadComponent().then((element) => {
-                    let params = {
-                        popupId:            popupId,
-                        screenIsViewOnly:   isScreenViewOnly,
-                        isPreview:          false,
-                        moduleSn:           caRecord.casn,
-                        letter:             letter,
-                        record:             caRecord,
-                        isRequired:         isRequired,
-                        additionalParams:   this.prepareAdditionalParamsforTipPopup(popupId)
-                    };
                     element.openTipPopup(params);
                     resolve();
                 });

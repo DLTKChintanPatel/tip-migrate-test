@@ -1637,7 +1637,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
-    caTipPopupClickOk(data: popupOkClickType) : void {
+    tipPopupOkClicked(data: popupOkClickType) : void {
         this.domain.popupOkClickedData = data;
         this.domain.dispatchEvent("TIP_POPUP_OK_CLICKED");
     }

@@ -12117,3 +12117,5 @@ CA_CONCLUSION_POPUP_HISTORY=CA Conclusion Popup History
 VALIDATION_REQUIRED=Validation Required
 CA_EFFECTIVITY_REQUIRED=CA Effectivity Required
 ADVERSE_EFFECT_ON_DEVICE=Adverse Effect on Device
+COULD_NOT_POST_POPUP_CHANGE=Could not post changes to Pop up information
+NO_CODE_POPULATED_FOR_POPUP=No %1% Codes have been populated for this Pop Up. Please enter a value before continuing to process.

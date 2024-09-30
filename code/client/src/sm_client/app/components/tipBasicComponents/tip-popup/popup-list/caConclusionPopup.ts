@@ -15,6 +15,7 @@ export const caConclusionPopup: TipPopupUiElement = {
     prepareElements(self: TipPopupComponent, fromAuditTrail: boolean = false) {
         let dataSource = fromAuditTrail ? self.currentPopupHistData : self.currentPopupData;
         let dataSourceName = fromAuditTrail ? "currentPopupHistData" : "currentPopupData";
+        let drawRedBorder = self.isRequired && !self.screenIsViewOnly && !fromAuditTrail;
 
         let elementList: TipQaUiElement[] = [{
             "id":                   "revision",
@@ -58,6 +59,7 @@ export const caConclusionPopup: TipPopupUiElement = {
             "displayLabelID":       "VALIDATION_REQUIRED",
             "isVisible":            true,
             "isReadOnly":           self.screenIsViewOnly || fromAuditTrail,
+            "drawRedBorder":        drawRedBorder,
             "dataSource":           dataSource,
             "dataSourceName":       dataSourceName,
             "dropdownselection":    "validationRequiredList",
@@ -72,6 +74,7 @@ export const caConclusionPopup: TipPopupUiElement = {
             "displayLabelID":       "VERIFIED",
             "isVisible":            true,
             "isReadOnly":           self.screenIsViewOnly || fromAuditTrail,
+            "drawRedBorder":        drawRedBorder,
             "dataSource":           dataSource,
             "dataSourceName":       dataSourceName,
             "dropdownselection":    "verifiedList",
@@ -86,6 +89,7 @@ export const caConclusionPopup: TipPopupUiElement = {
             "displayLabelID":       "CA_EFFECTIVITY_REQUIRED",
             "isVisible":            true,
             "isReadOnly":           self.screenIsViewOnly || fromAuditTrail,
+            "drawRedBorder":        drawRedBorder,
             "dataSource":           dataSource,
             "dataSourceName":       dataSourceName,
             "dropdownselection":    "caEffectivityRequiredList",
@@ -100,6 +104,7 @@ export const caConclusionPopup: TipPopupUiElement = {
             "displayLabelID":       "ADVERSE_EFFECT_ON_DEVICE",
             "isVisible":            true,
             "isReadOnly":           self.screenIsViewOnly || fromAuditTrail,
+            "drawRedBorder":        drawRedBorder,
             "dataSource":           dataSource,
             "dataSourceName":       dataSourceName,
             "dropdownselection":    "adverseEffectOnDeviceList",
