@@ -10142,7 +10142,7 @@ public class NonconformanceService {
             ncPredispPopup7.setNcsn(request.getModuleSn());
             ncPredispPopup7List.add(ncPredispPopup7);
         }
-        populateDfltValsForNcPredispPopup7(ncPredispPopup7List);
+        populateDfltValsForNcPredispPopup7(ncPredispPopup7List, response);
         response.setNcPredispPopup7List(ncPredispPopup7List);
         return response;
     }
@@ -10152,7 +10152,7 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
-    private void populateDfltValsForNcPredispPopup7(List<NcGenericPop8> ncPredispPopup7List) {
+    private void populateDfltValsForNcPredispPopup7(List<NcGenericPop8> ncPredispPopup7List, TipPopupRequestResponseDTO response) {
         List<GDllCodes> gDllCodesForNcPredisp7 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(Arrays.asList(EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_OBSER_CODE.getValue(),
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_ESCAPE_TYPE.getValue(), EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_INSP_TYPE.getValue()), userInfo.getBusinessUnit());
         String inspectionType = gDllCodesForNcPredisp7.stream().filter(gDllCode ->
@@ -10161,17 +10161,22 @@ public class NonconformanceService {
                 gDllCode.getCodetypeSn() == 10).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
         String observationCode = gDllCodesForNcPredisp7.stream().filter(gDllCode ->
                 gDllCode.getCodetypeSn() == 15).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+        boolean containsDefault = false;
         for (NcGenericPop8 ncPredispPop7: ncPredispPopup7List) {
             if (isNullorEmpty(ncPredispPop7.getInspectionType())) {
                 ncPredispPop7.setInspectionType(inspectionType);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncPredispPop7.getEscapeType())) {
                 ncPredispPop7.setEscapeType(escapeType);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncPredispPop7.getObservationCode())) {
                 ncPredispPop7.setObservationCode(observationCode);
+                containsDefault = true;
             }
          }
+        response.setContainsDefault(containsDefault);
     }
 
     private String validatePopupBeforeProcess(NonconformanceStatus currentStatus, NcTypeHistDTO ncTypeHist, long ncSn, String businessUnit) {
@@ -10403,22 +10408,25 @@ public class NonconformanceService {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcPdPopupList());
         return new BaseDTO();
     }
-    private void populateDfltValsForNcGenericPopup1(List<NcGenericPop1> ncGenericPopup1List) {
+    private void populateDfltValsForNcGenericPopup1(List<NcGenericPop1> ncGenericPopup1List, TipPopupRequestResponseDTO response) {
         List<GDllCodes> gDllCodesForNcGenericPopup1 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(Arrays.asList(EnumTypes.G_DLL_CODE_TYPE_SN.NC_GEN_POP_1_ENV.getValue(),
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_GEN_POP_1_SYMPTOM.getValue()), userInfo.getBusinessUnit());
         String environment = gDllCodesForNcGenericPopup1.stream().filter(gDllCode ->
                 gDllCode.getCodetypeSn() == 1).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
         String symptom = gDllCodesForNcGenericPopup1.stream().filter(gDllCode ->
                 gDllCode.getCodetypeSn() == 2).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
-
+        boolean containsDefault = false;
         for (NcGenericPop1 ncGenericPop1: ncGenericPopup1List) {
             if (isNullorEmpty(ncGenericPop1.getEnvCode())) {
                 ncGenericPop1.setEnvCode(environment);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncGenericPop1.getSymptomCode())) {
                 ncGenericPop1.setSymptomCode(symptom);
+                containsDefault = true;
             }
         }
+        response.setContainsDefault(containsDefault);
     }
 
     public TipPopupRequestResponseDTO getNcGenPopup1Data(TipPopupRequestDTO request) {
@@ -10438,7 +10446,7 @@ public class NonconformanceService {
             response.setNcGenericPopup1List(ncGenericPopup1List);
             return response;
         }
-        populateDfltValsForNcGenericPopup1(ncGenericPopup1List);
+        populateDfltValsForNcGenericPopup1(ncGenericPopup1List, response);
         response.setNcGenericPopup1List(ncGenericPopup1List);
         return response;
     }
@@ -10447,6 +10455,4 @@ public class NonconformanceService {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPopup1List());
         return new BaseDTO();
     }
-
-
 }
