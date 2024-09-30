@@ -1019,7 +1019,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
 
         if(isNullOrUndefinedOrOnlySpaces(this.warningMessage) && this.caData.caTypes.frcCmpltFlwPop == 'T' && this.caRecord.popupCompleteFlw != 'T') {
-            this.warningMessage = this.getVariMessage("MUST_COMPLETE"); // TODO: update to proper message
+            this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
         }
 
         if ( this.warningMessage ) {
