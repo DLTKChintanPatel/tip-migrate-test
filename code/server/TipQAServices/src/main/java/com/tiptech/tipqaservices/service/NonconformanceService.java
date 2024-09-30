@@ -10468,6 +10468,15 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcClsPopup1Data(TipPopupRequestResponseDTO request) {
+        for (NcClsPopup ncClsPopup: request.getNcClsPopup1List()) {
+            ncClsPopup.setrStatus("A");
+            if (isNullorEmpty(ncClsPopup.getSerialized())) {
+                ncClsPopup.setSerialized("F");
+            }
+            if (isNullorEmpty(ncClsPopup.getReloadTables())) {
+                ncClsPopup.setReloadTables("F");
+            }
+        }
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcClsPopup1List());
         return new BaseDTO();
     }

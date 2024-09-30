@@ -82,6 +82,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "closeComments",
                 "ngChangeEvent":        self.dataModified.bind(self),
+                "maxlength":            255,
                 "height":               "150px",
                 "cssClass":             "col-sm-10",
                 "cssClassLabel":        "col-sm-2",
@@ -239,7 +240,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
                 "cssStyle":                {"width": "120px"},
-                "cssStyleParent":           {'margin-top': '15px'}
+                "cssStyleParent":           {'margin-top': '10px'}
             },
         ];
     }
