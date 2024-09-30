@@ -12,9 +12,8 @@ import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
-import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
+import { PopupAdditionalParamsType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
-import { PopupAdditionalParamsType } from 'src/sm_client/app/components/nonconformance/nonconformanceCommon.controller';
 
 @Component({
 	selector: 'nc-type-setup-popup',
@@ -28,6 +27,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popupListforWPD: GDllForms[];
     popupListforCLS: GDllForms[];
     popupListforCA: GDllForms[];
+    popupListforPur : GDllForms[];
     fiveWhyPopUpTitle: string;
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
@@ -105,8 +105,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populatePopupLists(data: GDllFormsResponseDTO) {
         this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
         this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
-        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T');
-        this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0);
+        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T' || rec.appliesToPur == 'T');
+        this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0 || rec.appliesToPur == 'T');
+        this.popupListforPur = data.gDllFormsList.filter((rec) => rec.dllFormSn == 0 || rec.appliesToPur == 'T');
     }
 
     popupModified() {
@@ -130,6 +131,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             this.domain.ncType.frcCmpltClsPop = "F";
             this.domain.ncType.frcDsplyClsPop = "F";
             this.domain.ncType.printClsPop = "F";
+        }
+        if (this.domain.ncType && this.domain.ncType.typePurchPopup == 0) {
+            this.domain.ncType.printPurPop = "F";
         }
         this.dataModified();
     }
@@ -186,8 +190,13 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 } else if(typePopup == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                     this.populateDropdownDataForNcConclusionPop(additionalParams);
                     additionalParams.modalWidth = "1150px";
+                } else if (typePopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                    additionalParams.modalWidth = "1500px";
+                } else if (typePopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                    additionalParams.modalWidth = "1200px";
+                    this.populateDropDownDataForNcGenericPopup1(additionalParams);
                 }
-                params.additionalParams = additionalParams;
+                params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
              });
         }
@@ -201,6 +210,15 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
             "inspectionTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
+    }
+
+    populateDropDownDataForNcGenericPopup1(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "environmentList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_ENVIRONMENT && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
         };
     }

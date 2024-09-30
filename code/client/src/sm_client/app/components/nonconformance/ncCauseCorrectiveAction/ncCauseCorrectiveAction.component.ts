@@ -15,7 +15,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
-import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController, PopupAdditionalParamsType } from "../nonconformanceCommon.controller";
+import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcCauseCorrectiveActionService } from "./ncCauseCorrectiveAction.service";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -40,6 +40,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { StateParams } from "@uirouter/core";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -895,7 +896,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.saveData().then(() => {
             let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo);
             Promise.all([ promise1 ]).then(() => {
-                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo) && this.validateNcLinesCaCo()) {
+                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo, null, this.ncType.typeCaPopup) && this.validateNcLinesCaCo()) {
                     this.processToNextNcStatus();
                 }
             });
@@ -1115,7 +1116,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    if(data.message && data.message.includes(this.getVariMessage("NC_LETTER"))) {
+                        this.warningMessage = data.message;
+                    } else {
+                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    }
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                     this.warningMessage = data.message;
@@ -1660,13 +1665,19 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
                 additionalParams.modalWidth = "1150px";
+            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                additionalParams.modalWidth = "1200px";
+                this.populateDropDownDataForNcGenericPopup1(additionalParams);
+            }
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams.modalWidth = "1500px";
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, additionalParams);
         }
     }
 
     isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA');
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA') || !this.screenPerm;
     }
 
 	getAllAttachments() {
@@ -1699,5 +1710,17 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             updatedNcLine.popupComplete = 'T';
             this.saveData();
         }
+    }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeDisPopup 
+                || this.isFromNcUIConfig 
+                || !this.domain.relatedNcTypeAllowsEdit 
+                || !this.ncLineItem 
+                || !this.ncLineItem?.ncLetter;
+    }
+
+    isPopupRequired(): boolean {
+        return this.ncType?.frcCmpltCaPop == 'T' && this.ncRecord?.ncStatus == 'WCA';
     }
 }

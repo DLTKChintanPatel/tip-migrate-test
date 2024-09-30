@@ -15,6 +15,8 @@
 	<field name="hours" class="java.math.BigDecimal"/>
 	<field name="code" class="java.lang.String"/>
 	<field name="cost" class="java.math.BigDecimal"/>
+	<field name="majorMinor" class="java.lang.String"/>
+	<field name="WONumber" class="java.lang.String"/>
 	<detail>
 		<band height="171" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -272,7 +274,7 @@
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{WOReq}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{majorMinor}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="379" y="64" width="150" height="20" uuid="11176d3a-93af-484e-bc46-1608514dcde3">
@@ -282,7 +284,7 @@
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{WOReq}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{WONumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="248" y="146" width="130" height="20" uuid="14dd3a10-96c6-4482-bca0-89f876cd8a0c">
