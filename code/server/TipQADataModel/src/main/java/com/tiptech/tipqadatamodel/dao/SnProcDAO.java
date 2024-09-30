@@ -1157,6 +1157,8 @@ public class SnProcDAO extends BaseDAO {
 
             for ( GSerialAssign gSerialAssign : request ) {
                 if ( !isNull( gSerialAssign ) ) {
+                    String partNumberAssociatedToSerial = gSerialAssign.getPartNumber();
+                    gSerialAssign.setPartNumber(partNumber);
                     gSerialAssign.setFromHost(busUnit.getActivateOutSnAssignments());
                     saveGSerialAssign( gSerialAssign, false );
 
@@ -1194,24 +1196,18 @@ public class SnProcDAO extends BaseDAO {
                     }
 
                     //get SN_UPPER_LEVEL TRANSACTION
-                    SnUpperLevel originalSnUpper = itemDAO.getPnBySnUpperLevel( businessUnit, gSerialAssign.getSerialnum() );
+                    SnUpperLevel originalSnUpper = itemDAO.getSnUpperLevel( businessUnit, partNumberAssociatedToSerial, gSerialAssign.getSerialnum(), false);
                     SnUpperLevel newSnUpperLevel = new SnUpperLevel();
                     if ( originalSnUpper != null ) {
                         BeanUtils.copyProperties( originalSnUpper, newSnUpperLevel );
-                        if ( !originalSnUpper.getUlPartNumber().equals( partNumber ) ) {
-                            originalSnUpper.setRStatus( "I" );
-
-                            newSnUpperLevel.setUlPartNumber( partNumber );
-                            newSnUpperLevel.setSnUpperLevelPk( 0 );
-                            newSnUpperLevel.setWorkOrder( workOrder );
-                            BigDecimal newRev = new BigDecimal( ( newSnUpperLevel.getUlRev().intValue() ) ).add( new BigDecimal( "1.001" ) );
-                            newSnUpperLevel.setUlRev( newRev );
-                            newSnUpperLevel.setDeviceApproved( "F" );
-                            newSnUpperLevel.setIsConfigComplete( "F" );
-
-                            snUpperLevelDAO.saveOrUpdateSnUpperLevel( originalSnUpper );
-                            snUpperLevelDAO.saveOrUpdateSnUpperLevel( newSnUpperLevel );
-                        }
+                        originalSnUpper.setRStatus( "I" );
+                        newSnUpperLevel.setUlPartNumber( partNumber );
+                        newSnUpperLevel.setSnUpperLevelPk( 0 );
+                        newSnUpperLevel.setWorkOrder( workOrder );
+                        BigDecimal newRev = new BigDecimal( ( newSnUpperLevel.getUlRev().intValue() ) ).add( new BigDecimal( "1.001" ) );
+                        newSnUpperLevel.setUlRev( newRev );
+                        snUpperLevelDAO.saveOrUpdateSnUpperLevel( originalSnUpper );
+                        snUpperLevelDAO.saveOrUpdateSnUpperLevel( newSnUpperLevel );
                     }
                 }
             }
