@@ -15,10 +15,17 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../..
 import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
+import { PopupAdditionalParamsType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
+import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
+import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
+import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -36,19 +43,24 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
 	caSupplierRecoveryGridConfig: TipGridConfig<any>;
     ca6mPopUpGridConfig: TipTreeListConfig<any>
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
-    identPopUps: popUpType[];
-    dispPopUps: popUpType[];
-    caCoPopUps: popUpType[];
-    flwPopUps: popUpType[];
+    identPopUps: GDllForms[];
+    dispPopUps: GDllForms[];
+    caCoPopUps: GDllForms[];
+    flwPopUps: GDllForms[];
     vari: any;
     remarksAttachmentSettings: TipAttachmentSettings;
     fiveWhyPopUpTitle: string;
+    popupCodeSetupData: PopupSetupResponseDTO;
 
     @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("standardTextHtmlEditor") summaryRemarksMemo: DxHtmlEditorComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.popup5WhyComponent.componentSetter(element);
+    }
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.tipPopupComponent.componentSetter(element);
     }
 
     constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
@@ -57,60 +69,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         this.caTypeCaPopUpService = caTypeCaPopUpService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;
-        this.initAttachmentBars();
-        this.identPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            }
-        ];
-        this.dispPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            },
-            {
-                "value": 81,
-                "label": this.vari[0].CA_6M_POPUP
-            },
-            {
-                "value": 78,
-                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            },
-            {
-                "value": 82,
-                "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
-        this.caCoPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            },
-            {
-                "value": 81,
-                "label": this.vari[0].CA_6M_POPUP
-            },
-            {
-                "value": 78,
-                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            },
-            {
-                "value": 82,
-                "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
-        this.flwPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            },
-            {
-                "value": 81,
-                "label": this.vari[0].CA_6M_POPUP
-            }
-        ];
-        
+        this.initAttachmentBars();        
     }
     
     ngOnInit(): void {
@@ -119,6 +78,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         this.caSupplierRecoveryContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
         this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
+        this.getPopupListForCa();
     }
 
     ngOnDestroy(): void {
@@ -155,7 +115,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         };
 	}
 
-    clickPreviewPopUp(typePopup, isRequired?) {
+    clickPreviewPopUp(typePopup: number, isRequired?) {
         if (typePopup != null && typePopup > 0) {
             if (typePopup == 81) {
                 setTimeout(() => {
@@ -176,8 +136,28 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                     this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
                     element.openPopup5Why(params);
                  });
+            } else {
+                this.loadPopupCodeSetupData().then(() => {
+                    this.openTipPopup(typePopup);
+                });
             }
         }
+    }
+
+    openTipPopup(popupId: number): void {
+        this.tipPopupComponent.loadComponent().then((element) => {
+            let params : any = {
+                popupId:            popupId,
+                screenIsViewOnly:   true,
+                isPreview:          true,
+            }
+            let additionalParams: PopupAdditionalParamsType = {};
+            if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+                this.populateadditionalParamsForCaConclusionPopup(additionalParams);
+            }
+            params.additionalParams = additionalParams;
+            element.openTipPopup(params);
+         });
     }
 
     clickCa6mPopUpOkFunction () {
@@ -362,6 +342,69 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             this.domain.currentSelectedRecord.frcDsplyFlwPop = "F";
         }
         this.dataModified();
+    }
+
+    getPopupListForCa() {
+        let params: GDllFormsRequestDTO = {
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "module":       "CA",
+            "dllFormSnList": this.caTypeCaPopUpService.getCaPopupIds()
+        };
+        this.caTypeCaPopUpService.getPopupListData(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.gDllFormsList) {
+                    data.gDllFormsList.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                    this.populatePopupLists(data);
+                }
+            }
+        });
+    }
+
+    populatePopupLists(data: GDllFormsResponseDTO) {
+        this.identPopUps = data.gDllFormsList.filter((rec) => rec.appliesToIdn === 'T' || rec.dllFormSn == 0);
+        this.dispPopUps = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0);
+        this.caCoPopUps = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
+        this.flwPopUps = data.gDllFormsList.filter((rec) => rec.appliesToFlw === 'T' || rec.dllFormSn == 0);
+    }
+
+    loadPopupCodeSetupData(): Promise<void> {
+        if(!isNullOrUndefined(this.popupCodeSetupData)) {
+            return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+            let params: BaseRequestDTO = {
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.caTypeCaPopUpService.getPopupCodeSetupData(params).subscribe(data => {
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.popupCodeSetupData = data;
+                }
+                resolve();
+            });
+        });
+    }
+
+    populateadditionalParamsForCaConclusionPopup(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.modalWidth = "1200px";
+        additionalParams.dropDownData = {
+            "validationRequiredList": this.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VALIDATION_REQUIRED && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "verifiedList": this.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VERIFIED && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "caEffectivityRequiredList": this.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "adverseEffectOnDeviceList": this.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
     }
 
 }
