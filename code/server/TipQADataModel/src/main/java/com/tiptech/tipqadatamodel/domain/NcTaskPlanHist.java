@@ -67,6 +67,10 @@ public class NcTaskPlanHist  extends DomainBase {
      private String skillLevel;
      private Long escsn;
      private Long ncTaskPlanPk;
+    private String reasonDateExtended;
+
+    //Non db field
+    private Boolean isExpanded;
 
     public NcTaskPlanHist() {
     }
@@ -388,9 +392,21 @@ public class NcTaskPlanHist  extends DomainBase {
         this.ncTaskPlanPk = ncTaskPlanPk;
     }
 
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
 
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 
+    public Boolean getExpanded() {
+        return isExpanded;
+    }
 
+    public void setExpanded(Boolean expanded) {
+        isExpanded = expanded;
+    }
 }
 
 

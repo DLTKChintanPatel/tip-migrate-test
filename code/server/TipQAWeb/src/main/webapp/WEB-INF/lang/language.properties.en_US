@@ -12117,3 +12117,7 @@ CA_CONCLUSION_POPUP_HISTORY=CA Conclusion Popup History
 VALIDATION_REQUIRED=Validation Required
 CA_EFFECTIVITY_REQUIRED=CA Effectivity Required
 ADVERSE_EFFECT_ON_DEVICE=Adverse Effect on Device
+
+REQUIRE_COMMENT_ON_DATE_EXTENDED=Require comment on Date Extended
+REASON_DATE_EXTENDED=Reason Date Extended
+REASON_DATE_EXTENDED_REQUIRED_MESSAGE=Reason Date Extended Comment is required for modifying Date Extended.
