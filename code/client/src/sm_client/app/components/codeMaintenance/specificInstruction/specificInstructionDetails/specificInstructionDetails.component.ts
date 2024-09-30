@@ -937,6 +937,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     loadSpecificInstrucion(instruction?: any): Promise<void> {
+        let promise = Promise.resolve();
         this.specificInstructionRecord.specificInstruction = "";
         instruction = instruction ? instruction : this.specificInstructionRecord; 
         if (instruction) {
@@ -947,7 +948,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "businessUnit": instruction.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
-                return firstValueFrom(this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto ))
+                promise = firstValueFrom(this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto ))
                     .then( data => {
                         this.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
@@ -979,7 +980,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                
             }
             this.domain.isDataModified = false;
-        
+            return promise;
         }
     }
 

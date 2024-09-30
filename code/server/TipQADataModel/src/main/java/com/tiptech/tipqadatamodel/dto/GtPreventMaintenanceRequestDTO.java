@@ -68,6 +68,15 @@ public class GtPreventMaintenanceRequestDTO extends BaseDTO{
     private boolean isNew;
     private boolean isDeleted;
 
+
+    public GtPreventMaintenanceRequestDTO() {
+    }
+
+    public GtPreventMaintenanceRequestDTO(String toolNum, String businessUnit) {
+        this.toolNum = toolNum;
+        this.businessUnit = businessUnit;
+    }
+
     /**
      * @return the toolNum
      */
