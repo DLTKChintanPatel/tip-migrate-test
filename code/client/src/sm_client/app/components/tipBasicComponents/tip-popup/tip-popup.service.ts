@@ -58,6 +58,7 @@ export class TipPopupService {
         this.popupViewList.push(ncGenericPopup2);
         this.popupViewList.push(ncGenPopup1);
         this.popupViewList.push(caConclusionPopup);
+        this.popupViewList.push(ncPurchasingPopup1);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
