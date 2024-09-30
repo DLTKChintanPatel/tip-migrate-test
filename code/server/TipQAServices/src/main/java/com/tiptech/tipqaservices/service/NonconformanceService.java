@@ -10453,18 +10453,7 @@ public class NonconformanceService {
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
                 "ncsn", requestDTO.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if(requestDTO.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
-            if (ncGenericPop10List.size() > 1) {
-                for (Iterator<NcGenericPop10> iterator = ncGenericPop10List.iterator(); iterator.hasNext(); ) {
-                    NcGenericPop10 ncGenericPop10 = iterator.next();
-                    if (!isNull(requestDTO.getLineNumber()) && ncGenericPop10.getLineNumber() != requestDTO.getLineNumber()) {
-                        iterator.remove();
-                    }
-                }
-            } else if(ncGenericPop10List.size() == 1 && (ncGenericPop10List.get(0).getLineNumber() != 0 || requestDTO.isFromReport()) && !isNull(requestDTO.getLineNumber()) && ncGenericPop10List.get(0).getLineNumber() != requestDTO.getLineNumber()) {
-                ncGenericPop10List.clear();
-            }
-        }
+        filterNcGenericPop10Data(requestDTO,ncGenericPop10List);
 
         if (ListUtils.isListNullOrEmpty(ncGenericPop10List)) {
             if(!requestDTO.isFromReport()) {
@@ -10493,5 +10482,23 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
+    void filterNcGenericPop10Data(TipPopupRequestDTO requestDTO, List<NcGenericPop10> ncGenericPop10List) {
+        if(requestDTO.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterForNcPredispositionPop9Data(requestDTO, ncGenericPop10List);
+        }
+    }
+
+    void filterForNcPredispositionPop9Data(TipPopupRequestDTO requestDTO, List<NcGenericPop10> ncGenericPop10List) {
+       if (ncGenericPop10List.size() > 1) {
+           for (Iterator<NcGenericPop10> iterator = ncGenericPop10List.iterator(); iterator.hasNext(); ) {
+               NcGenericPop10 ncGenericPop10 = iterator.next();
+               if (!isNull(requestDTO.getLineNumber()) && ncGenericPop10.getLineNumber() != requestDTO.getLineNumber()) {
+                   iterator.remove();
+               }
+           }
+       } else if(ncGenericPop10List.size() == 1 && (ncGenericPop10List.get(0).getLineNumber() != 0 || requestDTO.isFromReport()) && !isNull(requestDTO.getLineNumber()) && ncGenericPop10List.get(0).getLineNumber() != requestDTO.getLineNumber()) {
+           ncGenericPop10List.clear();
+       }
+    }
 
 }
