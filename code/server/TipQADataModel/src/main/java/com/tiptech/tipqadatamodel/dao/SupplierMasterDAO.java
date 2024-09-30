@@ -289,7 +289,9 @@ public class SupplierMasterDAO extends BaseDAO{
         if(StringHelper.stringListHasSubstring(qOptions.getCriteria(),"SR_COMMODITY_STATUS")) {
             sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n"); //72
         }
-        
+        sql.append(", G_VENDOR.CALIBRATION_SUPPLIER \n"); //73
+        sql.append(", G_VENDOR.SUPPRESS_ESCALATION_EMAIL \n"); //74
+
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -490,6 +492,12 @@ public class SupplierMasterDAO extends BaseDAO{
                 supplier.setCommodityCode((String) item[startIndexForAdditionalFields]);
                 startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
             }
+
+            supplier.setCalibrationSupplier((String) item[startIndexForAdditionalFields]);
+            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
+
+            supplier.setSuppressEscalationEmail((String) item[startIndexForAdditionalFields]);
+            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();

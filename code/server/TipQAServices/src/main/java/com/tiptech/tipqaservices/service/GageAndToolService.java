@@ -2546,15 +2546,15 @@ public class GageAndToolService {
                 }
             }
         }
-
+        gtMaster.setEscCalibLoginid(null);
         Boolean setEscalationDate = shouldSetEscalationDate(request.getSupplierScreenInfo().getSupplier(), request.getBusinessUnit(), trasnactionType);
-        if (isNull(newDueDate) && setEscalationDate) {
+        if (setEscalationDate) {
             Date escCalibDate = assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
             if (!isNull(escCalibDate)) {
                 gtMaster.setEscCalibDate(escCalibDate);
             }
         }
-        gtMaster.setEscCalibLoginid(null);
+
         if(setEscalationDate) {
             gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
         }

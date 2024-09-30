@@ -432,9 +432,16 @@ public class GtMasterDAO extends BaseDAO {
         }
     
     }
-    
+
     public void gtMasterSelect(StringBuilder sql) {
-        sql.append("SELECT DISTINCT ");
+        gtMasterSelect(sql, 0);
+    }
+
+    public void gtMasterSelect(StringBuilder sql, int limit) {
+        sql.append("SELECT DISTINCT  ");
+        if (limit > 0) {
+            sql.append("TOP(").append(limit).append(") ");
+        }
         sql.append("GT_MASTER.ACCURACY, \n");                                   // 0
         sql.append("GT_MASTER.ASSOCIATED_TO, \n");
         sql.append("GT_MASTER.ATTACHMENT_GRP, \n");
@@ -860,7 +867,7 @@ public class GtMasterDAO extends BaseDAO {
         
         List<GtMasterDTO> records = new ArrayList<>();
 
-        gtMasterSelect( sql );
+        gtMasterSelect( sql, limit);
         sql.append(", \n");
         sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
         sql.append(", G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
@@ -928,9 +935,6 @@ public class GtMasterDAO extends BaseDAO {
         logger.debug("queryGtMaster: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if(limit > 0L) {
-            query.setMaxResults(limit);
-        }
         query.setParameter("busUnit", buList.get(0));
         query.setParameter("active", active);
         query.setParameterList("securityGroups", securityGroups);
