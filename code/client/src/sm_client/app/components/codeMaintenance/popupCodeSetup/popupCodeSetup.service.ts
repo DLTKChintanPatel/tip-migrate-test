@@ -81,6 +81,7 @@ export class PopupCodeSetupService {
             TIP_POPUP_IDS.NC_CONCLUSION_POPUP,
             TIP_POPUP_IDS.NC_GENERIC_POPUP_1,
             TIP_POPUP_IDS.CA_CONCLUSION_POPUP,
+            TIP_POPUP_IDS.NC_PREDISP_POPUP_9,
         ]
     }
 }

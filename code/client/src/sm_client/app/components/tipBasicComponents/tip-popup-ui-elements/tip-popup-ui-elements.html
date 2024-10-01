@@ -20,7 +20,7 @@
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
 				[readonly]="element.isReadOnly" [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				autocomplete="off" name="{{element.id}}"/>
+				autocomplete="off" name="{{element.id}}" capitalize="{{element.isCapitalized ? element.isCapitalized : false}}"/>
 		</div>
 </div>
 
