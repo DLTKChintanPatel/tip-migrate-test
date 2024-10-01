@@ -49,6 +49,7 @@
 	<field name="popupId" class="java.lang.Long"/>
 	<field name="ncPdPopups" class="java.util.ArrayList"/>
 	<field name="ncGenPopup1List" class="java.util.ArrayList"/>
+	<field name="ncClsPopup1List" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -252,6 +253,13 @@
 				<reportElement x="0" y="0" width="555" height="20" uuid="e7dbbe63-d9ab-45b2-8f21-fb80c4a6e4a9"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenPopup1List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncGenPopup1.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="44">
+			<subreport>
+				<reportElement x="2" y="10" width="568" height="20" uuid="5113b941-285a-4ead-85d2-a2fdd1489bb6"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncClsPopup1List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncClsPopup1.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

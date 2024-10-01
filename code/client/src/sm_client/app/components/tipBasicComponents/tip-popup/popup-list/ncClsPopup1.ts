@@ -19,7 +19,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "isReadOnly":              true,
                 "dataSource":              self.currentPopupData,
                 "dataSourceName":          "currentPopupData",
-                "bindValue":               "ncLetter",
+                "bindValue":               "ncLetterAndLineNumber",
                 "maxlength":               2,
                 "cssClass":                "col-sm-5 tip-pop-up-box-1 form-control",
                 "cssClassLabel":           "col-sm-5",

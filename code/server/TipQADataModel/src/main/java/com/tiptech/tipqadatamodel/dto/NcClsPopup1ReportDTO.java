@@ -26,6 +26,7 @@ public class NcClsPopup1ReportDTO {
     private String reloadTables;
     private String resubRevReq;
     private String serialized;
+    private String ncLetterAndLineNumber;
 
     public long getNcsn() {
         return ncsn;
@@ -201,5 +202,13 @@ public class NcClsPopup1ReportDTO {
 
     public void setSerialized(String serialized) {
         this.serialized = serialized;
+    }
+
+    public String getNcLetterAndLineNumber() {
+        return ncLetterAndLineNumber;
+    }
+
+    public void setNcLetterAndLineNumber(String ncLetterAndLineNumber) {
+        this.ncLetterAndLineNumber = ncLetterAndLineNumber;
     }
 }
