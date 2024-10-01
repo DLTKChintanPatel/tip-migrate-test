@@ -3504,14 +3504,12 @@ public class ShopFloorService {
                             gSerialAssign.setRawUid(resDto.getRawUid());
                             gSerialAssign.setConcatenatedUid(resDto.getConcatenatedUid());
                         }
-                        gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
                         gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
                     } else {
                         gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
                         gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
-                        gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
                         gSerialAssign.setRevision(1);
