@@ -2924,6 +2924,9 @@ import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequ
 import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
 import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
 import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
+import { CombineAttachmentRequestDTO } from './dto/combineAttachmentRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from './dto/allCombineAttachmentRequestDTO.model';
+import { CombineAttachmentResponseDTO } from './dto/combineAttachmentResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13564,5 +13567,9 @@ saveOrUpdateAccessControlModule(params) {
 
     getTipPopupData(params: TipPopupRequestDTO) {
         return this.doPut<TipPopupRequestResponseDTO>('getTipPopupData', params);
+    }
+
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+        return this.doPut<CombineAttachmentResponseDTO>('getCombinedAttachmentGrp', params);
     }
 }
