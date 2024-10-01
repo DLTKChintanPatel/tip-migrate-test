@@ -1,4 +1,3 @@
-// LINT_TAG 6963E040D67BE591BF767CFDDF0B87C25D4A8F642ADD94FF684A7335AFFB42E7
 'use strict';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import $log from 'hlog';
@@ -25,7 +24,6 @@ import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppl
 import { RIInitiationService } from './RIInitiation.service';
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
-import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
 import { connectableObservableDescriptor } from 'rxjs/internal/observable/ConnectableObservable';
 import { map } from 'rxjs/operators';
 
@@ -84,12 +82,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @ViewChild(RISerialNumber) set riSerialModalInit(e: RISerialNumber) {
         this.riSerialNumberModal.componentSetter(e);
     }
-    
-    riTraceabilityModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
-    @ViewChild(RiTraceableElementSelect) set riTraceabilityModalInit(e: RiTraceableElementSelect) {
-        this.riTraceabilityModal.componentSetter(e);
-    }
-    
     constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
         super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService);
         
@@ -798,7 +790,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             if (uniqueTraceableElementList.length > 0) {
                 this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
                     if (confirm) {
-                        this.riTraceabilityModal.loadComponent().then(element =>{
+                        this.domain.traceableElementSelectModal.loadComponent().then(element =>{
                             element.openTraceableElementSelectModal(this, uniqueTraceableElementList);
                         });
                     }
