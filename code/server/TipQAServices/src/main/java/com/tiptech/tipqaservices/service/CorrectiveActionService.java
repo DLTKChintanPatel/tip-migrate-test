@@ -4842,8 +4842,8 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaConclusionPopup> caConclusionPopupList = request.getCaConclusionPopupList();
         for(CaConclusionPopup caConclusionPopup: caConclusionPopupList) {
             CaConclusionPopupHist caConclusionPopupHist = new CaConclusionPopupHist();
-            long revision = caConclusionPopup.getRevision() + 1;
-            caConclusionPopup.setRevision(revision);
+            long currentRevision = isNull(caConclusionPopup.getRevision()) ? 0 : caConclusionPopup.getRevision();
+            caConclusionPopup.setRevision(currentRevision+1);
             caConclusionPopup.setDateModified(dateUtils.getCurrentUTCDate());
             caConclusionPopup.setWhoModified(userInfo.getLoginId());
             if(!isNullorEmpty(caConclusionPopup.getIsCommentsRevised()) && caConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){

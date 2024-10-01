@@ -308,6 +308,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
             this.currentPopupData.lineNumber = this.lineNumber;
             Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
         } else {
             return Promise.resolve();
         }
@@ -493,6 +495,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.currentPopupHistData = record;
         this.copyCommonDataFromOrigToHist();
         if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
+            return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
+        } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
         } else {
             return Promise.resolve();
