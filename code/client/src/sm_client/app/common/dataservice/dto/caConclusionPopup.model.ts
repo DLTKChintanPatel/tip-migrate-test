@@ -13,4 +13,6 @@ export interface CaConclusionPopup extends DomainBase {
     verified?: string;
     caEffectivityRequired?: string;
     adverseEffectOnDevice?: string;
+    commentsText?: string;
+    isCommentsRevised?: string;
 }
