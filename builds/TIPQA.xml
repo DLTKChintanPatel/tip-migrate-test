@@ -298,7 +298,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/DB-Updater.bat</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
                 <shortcut>
@@ -326,7 +326,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/SQLViewUtility.bat</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
                 <shortcut>
@@ -354,7 +354,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/CleanDB-Tool.bat</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
                 <shortcut>
@@ -390,7 +390,7 @@
                             <runInTerminal>0</runInTerminal>
                             <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
                             <windowsExecArgs></windowsExecArgs>
-                            <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                            <windowsIcon>${installdir}/icon/DeltekTip.ico</windowsIcon>
                             <windowsPath>${installdir}</windowsPath>
                         </shortcut>
                     </shortcutList>
@@ -432,7 +432,7 @@
                             <origin>build_root/DB-Updater.bat</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>build_root/icon/TIPQA.ico</origin>
+                            <origin>build_root/icon/DeltekTip.ico</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>build_root/SQLViewUtility.jar</origin>
@@ -506,7 +506,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/icon/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}/</windowsPath>
                 </startMenuShortcut>
             </startMenuShortcutList>
@@ -3256,14 +3256,14 @@ The installer found Java at = ${javaw_executable}</text>
     <enableRollback>1</enableRollback>
     <enableTimestamp>1</enableTimestamp>
     <height>450</height>
-    <productDisplayIcon>build_root/icon/TIPQA.ico</productDisplayIcon>
+    <productDisplayIcon>build_root/icon/DeltekTip.ico</productDisplayIcon>
     <requireInstallationByRootUser>1</requireInstallationByRootUser>
     <saveRelativePaths>1</saveRelativePaths>
     <vendor>TIP Technologies, Inc.</vendor>
     <width>550</width>
     <windows64bitMode>1</windows64bitMode>
-    <windowsExecutableIcon>build_root/icon/TIPQA.ico</windowsExecutableIcon>
-    <windowsUninstallerExecutableIcon>build_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
+    <windowsExecutableIcon>build_root/icon/DeltekTip.ico</windowsExecutableIcon>
+    <windowsUninstallerExecutableIcon>build_root/icon/DeltekTip.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
             <progressText>How to Launch TIP</progressText>
