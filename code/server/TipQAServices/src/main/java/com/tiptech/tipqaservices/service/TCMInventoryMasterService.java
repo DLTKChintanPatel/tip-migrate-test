@@ -2656,6 +2656,7 @@ public class TCMInventoryMasterService {
         }
         if(!isNull(req.getNewHandlingLifeExpirationDate())) {
             transactionRecord.setHandlingLifeExpirationDate(req.getNewHandlingLifeExpirationDate());
+            isUpdated = true;
         }
         if(isUpdated) {
             transactionRecord.setRevisedBy(userInfo.getLoginId());
