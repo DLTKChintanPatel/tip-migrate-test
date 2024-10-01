@@ -10476,6 +10476,9 @@ public class NonconformanceService {
             if (isNullorEmpty(ncClsPopup.getReloadTables())) {
                 ncClsPopup.setReloadTables("F");
             }
+            if (isNullorEmpty(ncClsPopup.getCloseOut())) {
+                ncClsPopup.setCloseOut("F");
+            }
         }
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcClsPopup1List());
         return new BaseDTO();
