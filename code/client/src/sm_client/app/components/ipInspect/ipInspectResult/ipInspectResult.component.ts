@@ -44,7 +44,7 @@ import { Enums, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
@@ -1516,6 +1516,19 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         }
 
+        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
+            let isValid = true;
+            for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
+                if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
+                    isValid = false;
+                    break;
+                }
+            }
+            if(!isValid) {
+                this.warningMessage = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                ok = false;
+            }
+        }
         return ok;
     }
 
@@ -2748,7 +2761,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             this.hasSelected = e.selectedRowsData.length > 0;
@@ -3175,7 +3188,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "drawingRev":          this.inspectionData.ipRec.drawingRev,
             "transactionList":     this.getSelectedMrbSerials(),
             "ncQty":               0,
-            "inspectionQty":       0
+            "inspectionQty":       this.inspectionData.ipRec.lotQty
         };
         if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen

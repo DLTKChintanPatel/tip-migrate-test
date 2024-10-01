@@ -139,6 +139,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         parentType?: any;
     } = {}
 
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
+    }
+
 	constructor(public uiRouter: UIRouter,
 		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
@@ -1638,8 +1642,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
-    caPopuDataClickOk(data: popupOkClickType) : void {
+    tipPopupOkClicked(data: popupOkClickType) : void {
         this.domain.popupOkClickedData = data;
-        this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
+        this.domain.dispatchEvent("TIP_POPUP_OK_CLICKED");
     }
 }

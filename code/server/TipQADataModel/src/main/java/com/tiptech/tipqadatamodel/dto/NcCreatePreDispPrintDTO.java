@@ -1,7 +1,11 @@
 // LINT_TAG B7FA0970C18855A172D42252294E4F252AAD1671F0049ACBA26FCFC849CF312
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 
 import java.util.List;
@@ -38,8 +42,14 @@ public class NcCreatePreDispPrintDTO {
     private List<NcPopup> ncPredispPopup1List;
     private List<NcGenericPop8> ncPredispPopup7List;
     private List<NcPopup> ncPredispPopup3List;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+    private Long popupId;
     private boolean showCauseCode;
     private boolean showPreDisp;
+    private List<NcGenericPop6> ncGenericPop6List;
+
+    private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
+    private List<NcGenericPop10> ncPredispPop9List;
 
     public String getLetter() {
         return letter;
@@ -297,11 +307,49 @@ public class NcCreatePreDispPrintDTO {
         this.ncPredispPopup7List = ncPredispPopup7List;
     }
 
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
+    }
+
     public List<NcPopup> getNcPredispPopup3List() {
         return ncPredispPopup3List;
     }
 
     public void setNcPredispPopup3List(List<NcPopup> ncPredispPopup3List) {
         this.ncPredispPopup3List = ncPredispPopup3List;
+    }
+    public List<NcGenericPop6> getNcGenericPop6List() {
+        return ncGenericPop6List;
+    }
+    public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
+        this.ncGenericPop6List = ncGenericPop6List;
+    }
+
+    public List<NcGenPop1PrintReportDTO> getNcGenPopup1List() {
+        return ncGenPopup1List;
+    }
+
+    public void setNcGenPopup1List(List<NcGenPop1PrintReportDTO> ncGenPopup1List) {
+        this.ncGenPopup1List = ncGenPopup1List;
+    }
+
+    public List<NcGenericPop10> getNcPredispPop9List() {
+        return ncPredispPop9List;
+    }
+
+    public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
+        this.ncPredispPop9List = ncPredispPop9List;
     }
 }
