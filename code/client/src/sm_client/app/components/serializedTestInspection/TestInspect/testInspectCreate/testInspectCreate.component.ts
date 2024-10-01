@@ -551,7 +551,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
-        this.getSelectedSerials();
+        if(value) {
+            this.disableRetestCheckbox = false;
+        } else {
+            this.disableRetestCheckbox = true;
+        }
     }
 
     clickSelectSite(): void {
@@ -1024,16 +1028,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.warningMessage = data.message;
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 } else {
-                    if (data.gSerialSelectedList || !this.dataObject.isSerialOnly) {
-
-                        if(!this.dataObject.isSerialOnly){
-                            let temp = [];
-                            data.gSerialAssignList.filter(item => temp.push(item.serialnum));
-                            this.dataObject.selectedSerials = temp;
-                        } else {
-                            this.dataObject.selectedSerials = data.gSerialSelectedList;
-                        }
-                        
+                    if (data.gSerialSelectedList) {
+                        this.dataObject.selectedSerials = data.gSerialSelectedList;
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
                         if (!data.gSerialUnassigned) {
@@ -1059,8 +1055,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
         } else {
             this.getWorkOrder();
-            this.disableRetestCheckbox = false;
-            this.isRetest = false;
         }
     }
 
@@ -2678,7 +2672,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
                         this.getWoOpStep(false);
-                        this.getSelectedSerials();
                     }
                 });
         }
