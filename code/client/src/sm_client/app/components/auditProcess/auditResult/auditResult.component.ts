@@ -61,6 +61,9 @@ import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/datas
 import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -2474,7 +2477,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     generateLinkedCA() {
         this.loadCustomElementsforCA().then(() => {
             this.loadCustomElementsDataforCA().then(() => {
-                this.saveCustomElementsAttachment().then(() => {
+                this.saveCustomElementsAttachment().then(async () => {
                     let dataGridCaType = this.caTypeListGridComponent.getGridInstance();
                     let selectedRowCaType = dataGridCaType.getSelectedRowsData();
                     if (selectedRowCaType && selectedRowCaType.length > 0) {
@@ -2553,7 +2556,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
                         let params: CreateLinkedCAFromAMRequestDTO = {
                             "caRecordDataInfo": caRecordDataInfo,
-                            "calineList":       this.generateCalineDList(),
+                            "calineList":       await this.generateCalineDList(),
                             "amResultList":     amResultList,
                             "customElementsData": null
                         };
@@ -2595,7 +2598,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         return firstLetter + secondLetter;
     }
 
-    generateCalineDList() {
+    async generateCalineDList() {
         let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
 
@@ -2655,6 +2658,44 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "descriptionText":            descriptionText
             };
             caLineDList.push(caLineObject);
+        }
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+
+        for (let i = 0;i < selectedCriterias.length;i++) {
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
+                let attachment = {
+                    attachmentGrp:  selectedCriterias[i].amResult ? selectedCriterias[i].amResult.instAttachmentGrp : 0,
+                    businessUnit:   selectedCriterias[i].amResult ? selectedCriterias[i].amResult.origBusinessUnit : "",
+                    moduleType:     "AM"
+                };
+                attachListToCombine.push(attachment);
+
+                attachment = {
+                    attachmentGrp:  selectedCriterias[i].amResult ? selectedCriterias[i].amResult.resultAttachmentGrp : 0,
+                    businessUnit:   selectedCriterias[i].amResult ? selectedCriterias[i].amResult.businessUnit : "",
+                    moduleType:     "AM"
+                }
+                attachListToCombine.push(attachment);
+                let list: CombineAttachmentRequestDTO = {
+                    attachListToCombine: attachListToCombine,
+                    destBusinessUnit:    selectedCriterias[i].amResult? selectedCriterias[i].amResult.businessUnit : "",
+                    destModuleType:      "CA"
+                }
+                allAttachListToCombine.push(list);
+            }
+
+        }
+
+        if(allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.auditResultService.getCombinedAttachmentGrp(params));
+            let combinedAttachGrpList = data.combinedAttachmentGrpList;
+            for ( let i = 0; i < selectedCriterias.length; i++) {
+                caLineDList[i].attachmentGrp = combinedAttachGrpList[i];
+            }
         }
 
         return caLineDList;
