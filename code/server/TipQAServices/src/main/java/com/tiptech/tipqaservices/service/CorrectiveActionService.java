@@ -4847,9 +4847,7 @@ public class CorrectiveActionService extends BaseDAO {
             if(!isNullorEmpty(caConclusionPopup.getIsCommentsRevised()) && caConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
                 caConclusionPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), caConclusionPopup.getBusinessUnit(), caConclusionPopup.getCommentsText(), 0L));
             }
-            codeMaintenanceUtilDAO.saveOrUpdate(caConclusionPopup);
-            copyProperties(caConclusionPopup, caConclusionPopupHist);
-            codeMaintenanceUtilDAO.saveOrUpdate(caConclusionPopupHist);
+            codeMaintenanceUtilDAO.saveOrUpdateWithHist(caConclusionPopup, caConclusionPopupHist);
         }
         return new BaseDTO();
     }
