@@ -222,7 +222,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
-                this.domain.currentFmeRecordIndex = this.domain.currentGridResults.indexOf( source );
+                this.domain.currentFmeRecordIndex = this.domain.currentGridResults.findIndex(item => item.fmesn == source.fmesn);
                 this.domain.selectedFmeListRow = this.domain.currentGridResults[this.domain.currentFmeRecordIndex];
                 this.setFmeDataInScreen(data);
                 this.navigateToIdentification();

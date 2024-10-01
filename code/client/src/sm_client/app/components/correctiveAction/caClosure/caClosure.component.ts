@@ -1519,7 +1519,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }

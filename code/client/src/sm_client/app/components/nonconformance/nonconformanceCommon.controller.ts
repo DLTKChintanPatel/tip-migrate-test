@@ -558,6 +558,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(ncsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -589,6 +590,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                     }
                 } else {
                     this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                 }
                 return data;
             }
@@ -2212,5 +2216,34 @@ export class NonconformanceCommonController extends BaseComponentController {
             "manufactuerList": this.domain.manufactuerList.map(code => {
                     return {"name": code.manufacturer, "description": code.manufacturerDesc}})
         };
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let request: NonconformanceGetRequestDTO = {
+            "loginId":        self.userData.loginId,
+            "businessUnit":   self.userData.businessUnit,
+            "ncsn":           this.domain.ncResults[this.domain.currentNcRecordIndex].ncsn,
+            "ncnumber":       this.domain.ncResults[this.domain.currentNcRecordIndex].ncNumber,
+            "securityGroups": this.userData.securityGroups,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "supplierNumber": this.userData.restrictSupplier,
+            "isNcViewOnly":   true,
+        };
+
+        this.nonconformanceService.getNcRecord(request)
+            .subscribe(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.clearSelectedLetterAndLine();
+                    this.setHeaderInfo(data.ncRecord);
+                    this.domain.dispatchEvent('RECORD_REFRESHED');
+                }
+            });
+
     }
 }

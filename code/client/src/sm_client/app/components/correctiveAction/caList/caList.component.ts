@@ -34,6 +34,7 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
+import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -141,6 +142,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
         });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
 
         if (this.passedQuery) {
             this.loadCAList(this.passedQuery);
@@ -161,6 +168,26 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }, 100);
         } else {
             this.refreshData();
+        }
+
+        if (this.domain.gridList[this.domain.currentCaRecordIndex] && this.domain.gridList[this.domain.currentCaRecordIndex].casn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.domain.gridList[this.domain.currentCaRecordIndex].casn).then(data => {
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.isLocked && this.domain.lockedByOther) {
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    } else {
+                        if (this.notificationService) {
+                            this.manageSubscription("CA" + this.domain.gridList[this.domain.currentCaRecordIndex].casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                        }
+                    }
+                }
+            });
         }
     }
 
@@ -512,7 +539,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     this.domain.setSelectedListRow(this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
                     super.updateDomainData(data);
                     // this.domain.setDomainData( data );
-                    this.navigateToIdentificationTab(data.caResults);
+                    if(!this.domain.isRecordRefreshing) {
+                        this.navigateToIdentificationTab(data.caResults);
+                    }
+                    this.domain.isRecordRefreshing = false;
                 }
             }
         });
