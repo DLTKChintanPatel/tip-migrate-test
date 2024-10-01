@@ -120,7 +120,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 });
             }
         } else {
-            let warningMessage = this.lang['COULD_NOT_CHNG_POP_INFO'];
+            let warningMessage = this.getVariMessage('COULD_NOT_CHNG_POP_INFO');
             this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
 
@@ -152,7 +152,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxService.show(this.lang[msg] ? this.lang[msg] : msg, MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData(fromAuditTrail: boolean): Promise<string> {
@@ -531,6 +531,17 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         } else {
             return true;
         }
+    }
+
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
+        if (this.lang[translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.lang[translatedi18nPropertyValue];
+        }
+        return translatedi18nPropertyValue;
     }
 }
 
