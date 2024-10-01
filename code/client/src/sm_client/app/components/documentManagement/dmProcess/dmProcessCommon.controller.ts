@@ -692,6 +692,7 @@ export class DmProcessCommonController extends BaseComponentController {
     refreshSelectedRecord(): void {
         
         let self = this;
+        this.domain.isRecordRefreshing = true;
 
         let request: DmRecordGetRequestDTO = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
@@ -711,8 +712,8 @@ export class DmProcessCommonController extends BaseComponentController {
                         this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
                     }
                     self.domain.setDmData(data);
-
                     this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
 
                     if(this.isDifferentBusinessUnit()) {
                         this.domain.setScreenViewOnly(true);

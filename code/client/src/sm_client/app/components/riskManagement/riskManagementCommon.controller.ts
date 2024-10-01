@@ -929,6 +929,9 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     saveDataCompleted(rskData: RskData, rskListRow: RskListResultDTO, insertNewRecord: boolean, unlock: boolean = true): void {
         this.resetEditFlags();
+        if (unlock) {
+            this.unlockRsk(this.domain.getRskRecord().rsksn, true);
+        }
         if (!objectIsEmpty(rskData)) {
             this.setRskDataInScreen(rskData);
         }
@@ -937,9 +940,6 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.insertRecordIntoGrid(rskListRow);
             }
             this.updateSelectedListRow(rskListRow);
-        }
-        if (unlock) {
-            this.unlockRsk(this.domain.getRskRecord().rsksn, true);
         }
     }
 

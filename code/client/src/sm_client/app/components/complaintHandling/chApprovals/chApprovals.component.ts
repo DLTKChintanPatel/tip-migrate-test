@@ -1061,7 +1061,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     super.unlockCh( this.chRecord.chsn );
                     doLogout = false;
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 break;
             case "tip:download":
                 if ( this.commentsAttachSettings.viewingDoc || this.updatecommentsAttachSettings.viewingDoc ) {

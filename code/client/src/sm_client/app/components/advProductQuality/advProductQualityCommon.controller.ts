@@ -867,6 +867,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -877,12 +878,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params))
             .then(result => result.body)
             .then(data => {
-                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
             });
     }
 
-    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: any) {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -892,6 +893,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
             this.resetRecordLockInformation();
+            if(previouslock) {
+                this.refreshSelectedRecord();
+            }
         }
     }
 
@@ -1156,5 +1160,35 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 break;
         }
         return true;
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let params: AdvProductQualityRequestDTO = {
+            "apqsn":        this.domain.apqData.apqRecord.apqsn,
+            "businessUnit": self.userData.businessUnit,
+        };
+        this.advProductQualityService.getApqData(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    if (data) {
+                        this.domain.setApqData(data);
+                        this.domain.setApqRecord({ ...this.domain.getApqRecord(), ...this.domain.getApqRecordAdditionalInfo() });
+                        this.formatStringToDate(this.domain.getApqRecord());
+                        this.resetApqRecordTextAttachmentEditFlags(this.domain.getApqRecord());
+                        this.domain.setHeaderInfo(this.domain.getApqRecord());
+                        if (data.isApqViewOnly) {
+                            this.makeScreenViewOnly();
+                        }
+                    }
+                }
+                this.domain.dispatchEvent("RECORD_REFRESHED");
+            });
     }
 }
