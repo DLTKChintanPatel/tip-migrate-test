@@ -2160,7 +2160,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 additionalParams = {"modalWidth": "1200px"};
                 lineNumber = null;
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
-            } 
+            }  else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+                this.populateDropDownDataForNcPredisp9(additionalParams);
+            }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
