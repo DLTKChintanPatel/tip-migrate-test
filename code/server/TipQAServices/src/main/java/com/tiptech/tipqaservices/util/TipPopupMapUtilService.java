@@ -4,7 +4,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.service.NonconformanceService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -19,6 +21,9 @@ public class TipPopupMapUtilService {
 
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> getTipPopupDataFetchFunctionMap() {
         Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> tipPopupDataFetchFunctionMap = new HashMap<>();
@@ -71,7 +76,13 @@ public class TipPopupMapUtilService {
     public Map<String, Object> getCommonNcPopupDataFetchMap(TipPopupRequestDTO request) {
         Map<String, Object> commonNcPopupDataFetchMap = new HashMap<>();
         commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
-        commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+
+        if(!StringHelper.isNullorEmpty(request.getBusinessUnit())) {
+            commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+        } else {
+            commonNcPopupDataFetchMap.put("businessUnit", userInfo.getBusinessUnit());
+        }
+
         if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
             commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
         }

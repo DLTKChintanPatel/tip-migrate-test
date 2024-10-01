@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -9911,6 +9912,40 @@ public class NonconformanceService {
         return response;
     }
 
+    private NcGenericPop5ReportDTO createNcGenericPop5ReportDTO(NcGenericPop5 ncGenericPop5) {
+        NcGenericPop5ReportDTO ncGenericPop5ReportDTO = new NcGenericPop5ReportDTO();
+        String[] dllProperties = {"faultCorrected", "activity", "temperature", "testType"};
+        String[] ignoreProperties = (String[])ArrayUtils.addAll(getNullPropertyNames(ncGenericPop5), dllProperties);
+        BeanUtils.copyProperties(ncGenericPop5, ncGenericPop5ReportDTO);
+
+        GDllCodes activityCode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                    EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_ACTIVITY_CODE.getValue(), ncGenericPop5ReportDTO.getActivity());
+        GDllCodes faultCorrectedCode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE.getValue(), ncGenericPop5ReportDTO.getFaultCorrected());
+        GDllCodes temperatureCode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE.getValue(), ncGenericPop5ReportDTO.getTemperature());
+        GDllCodes testTypecode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE.getValue(), ncGenericPop5ReportDTO.getTestType());
+
+        ncGenericPop5ReportDTO.setActivity(StringUtils.concatenate(activityCode.getCodeId(), " ", activityCode.getCodeDesc()));
+        ncGenericPop5ReportDTO.setFaultCorrected(StringUtils.concatenate(faultCorrectedCode.getCodeId(), " ", faultCorrectedCode.getCodeDesc()));
+        ncGenericPop5ReportDTO.setTemperature(StringUtils.concatenate(temperatureCode.getCodeId(), " ", temperatureCode.getCodeDesc()));
+        ncGenericPop5ReportDTO.setTestType(StringUtils.concatenate(testTypecode.getCodeId(), " ", testTypecode.getCodeDesc()));
+
+        return ncGenericPop5ReportDTO;
+    }
+
+    public List<NcGenericPop5ReportDTO> getNcGenericPopup5DataForReport(TipPopupRequestDTO request) {
+        List<NcGenericPop5> popupList = this.getNcGenericPopup5Data((request)).getNcGenericPop5List();
+        List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList = new ArrayList<>();
+
+        popupList.forEach(popup -> {
+            ncGenericPop5ReportDTOList.add(createNcGenericPop5ReportDTO(popup));
+        });
+
+        return ncGenericPop5ReportDTOList;
+    }
+
     public TipPopupRequestResponseDTO getNcGenericPopup5Data(TipPopupRequestDTO request) {
         List<NcGenericPop5> popupList = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop5.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
@@ -9918,7 +9953,7 @@ public class NonconformanceService {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
 
         if (ListUtils.isListNullOrEmpty(popupList)) {
-            NcGenericPop5 popup = setNcGenericPop5DefaultValues(request.isFromReport(), request.getLetter(), request.getBusinessUnit(), request.getModuleSn());
+            NcGenericPop5 popup = setNcGenericPop5DefaultValues(request.isFromReport(), request.getLetter(), request.getLineNumber(), request.getBusinessUnit(), request.getModuleSn());
 
             if (!request.isFromReport()) {
                 response.setContainsDefault(true);
@@ -9930,11 +9965,14 @@ public class NonconformanceService {
         return response;
     }
 
-    private NcGenericPop5 setNcGenericPop5DefaultValues(boolean isFromReport, String ncLetter, String businessUnit, long moduleSn) {
+    private NcGenericPop5 setNcGenericPop5DefaultValues(boolean isFromReport, String ncLetter, Long ncLine, String businessUnit, long moduleSn) {
         NcGenericPop5 popup = new NcGenericPop5();
         popup.setNcLetter(ncLetter);
         popup.setBusinessUnit(businessUnit);
         popup.setNcsn(moduleSn);
+        if (ncLine != null) {
+            popup.setLineNumber(ncLine);
+        }
 
         if (!isFromReport) {
             popup.setMtlReqFlag("F");

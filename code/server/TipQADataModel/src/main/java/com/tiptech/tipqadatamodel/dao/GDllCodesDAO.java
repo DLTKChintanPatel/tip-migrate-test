@@ -204,4 +204,21 @@ public class GDllCodesDAO extends BaseDAO {
         List<GDllCodes> snPwadminList = queryList(GDllCodes.class, conditions, session);
         return snPwadminList;
     }
+
+    public GDllCodes getGDllCodesByCodeId (String businessUnit, long codeTypeSn, String codeId) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
+        Root<GDllCodes> root = criteria.from(GDllCodes.class);
+
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("codetypeSn"), codeTypeSn));
+        predicates.add(builder.equal(root.get("codeId"), codeId));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GDllCodes response = session.createQuery(criteria).getSingleResult();
+
+        return response;
+    }
 }
