@@ -2650,6 +2650,13 @@ public class TCMInventoryMasterService {
             transactionRecord.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
             isUpdated = true;
         }
+        if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            transactionRecord.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+            isUpdated = true;
+        }
+        if(!isNull(req.getNewHandlingLifeExpirationDate())) {
+            transactionRecord.setHandlingLifeExpirationDate(req.getNewHandlingLifeExpirationDate());
+        }
         if(isUpdated) {
             transactionRecord.setRevisedBy(userInfo.getLoginId());
             transactionRecord.setDateRevised(dateUtils.getCurrentUTCDate());
