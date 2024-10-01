@@ -18,7 +18,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
-    | "AM_COMPLETE";
+    | "AM_COMPLETE" | "RECORD_REFRESHED";
 
 
 type modifiedType = "amRecord";
@@ -90,6 +90,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     addCol: {[key: string]: QueryBuilderField;};
     allSelectedListRows: AuditListResultDTO[];
     auditListGridData: AuditListResultDTO[];
+    isRecordRefreshing: boolean = false;
     
     constructor() {
         super();

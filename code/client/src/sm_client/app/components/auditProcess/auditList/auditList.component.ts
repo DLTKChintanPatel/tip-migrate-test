@@ -97,6 +97,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'AM_RELOAD', () => {
             this.reloadGridData();
         });
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
 
     }
 
@@ -319,7 +325,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                             this.domain.currentAuditRecordIndex = 0;
                             let record = this.domain.auditListGridData[0];
                             this.domain.setSelectedListRow(record);
-                            this.navigateBasedOnStatus(record);
+                            if(!this.domain.isRecordRefreshing) {
+                                this.navigateBasedOnStatus(record);
+                            }
+                            this.domain.isRecordRefreshing = true;
                         }
                     }
                     setTimeout(() => {

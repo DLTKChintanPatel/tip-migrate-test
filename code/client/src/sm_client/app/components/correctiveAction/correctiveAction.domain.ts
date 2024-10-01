@@ -28,7 +28,7 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 
-export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED";
+export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "RECORD_REFRESHED";
 
 export type CaProcessHeaderInfo = {
     canumber?: string,
@@ -134,6 +134,8 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
+    previousLock: boolean = false;
    
     
     constructor () {

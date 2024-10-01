@@ -649,6 +649,8 @@ export class AuditProcessCommonController extends BaseComponentController {
                     }
                 } else {
                     this.updateLockStatus(0, false);
+                    this.domain.isRecordRefreshing = true;
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
 
                 return data;

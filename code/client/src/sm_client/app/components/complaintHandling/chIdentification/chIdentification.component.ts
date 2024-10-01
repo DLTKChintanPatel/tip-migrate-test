@@ -2594,7 +2594,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.domain.isChCreating = false;
                         super.emptyHeaderInfo();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.chRecord && this.chRecord.chsn) {
                         this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }

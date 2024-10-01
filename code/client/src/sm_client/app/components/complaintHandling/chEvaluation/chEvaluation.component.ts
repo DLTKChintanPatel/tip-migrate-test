@@ -2158,7 +2158,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     } else {
                         // this.updateMemosTextForLetter();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;

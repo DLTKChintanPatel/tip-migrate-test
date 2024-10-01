@@ -1284,7 +1284,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     } else {
                         this.updateMemosTextForLetter();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     break;
                 case "tip:download":

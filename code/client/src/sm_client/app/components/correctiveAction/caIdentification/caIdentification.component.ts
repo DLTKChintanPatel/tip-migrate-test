@@ -5224,7 +5224,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 // this.saveData();
                 if ((!transitionInfo.goingToState.includes("app.correctiveaction") || transitionInfo.goingToState.includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
-                    super.unlockCa(this.caRecord.casn);
+                    this.domain.previousLock = this.domain.lockedByOther;
+					super.unlockCa(this.caRecord.casn);
                 }
 
                 if ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) ) {
@@ -5232,7 +5233,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     this.domain.clearPreviousStateData();
                 }
 
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }

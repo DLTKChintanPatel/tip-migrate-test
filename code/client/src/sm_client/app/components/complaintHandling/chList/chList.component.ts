@@ -163,6 +163,12 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                 this.loadChListGrid(this.domain.query);
             }
         });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -542,9 +548,10 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                         super.setHeaderInfo(data.chRecord);
                         this.domain.setChType(data.chRecord.chType);
                         this.domain.setChTypeObject(data.chTypeObject);
-                        if (navigateToPage) {
+                        if (navigateToPage && !this.domain.isRecordRefreshing) {
                             this.navigateToIdentificationTab(rowData);
                         }
+                        this.domain.isRecordRefreshing = true;
                     }
                 });
         }

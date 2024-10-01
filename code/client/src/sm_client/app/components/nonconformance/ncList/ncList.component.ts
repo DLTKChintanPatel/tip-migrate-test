@@ -194,6 +194,22 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         });
 
+        this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+            this.domain.setSelectedListRow(null);
+            this.emptyHeaderInfo();
+            if (this.domain.lastQuery) {
+                this.loadNcListGrid(this.domain.lastQuery);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
+
     }
 
     ngOnDestroy(): void {
@@ -253,6 +269,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.getNcTypeKeyList();
         }
         this.conditionFormatComponent.setupConditionFormat();
+        this.lockStatusCheck(this.ncListGridData[this.domain.currentNcRecordIndex].ncsn);
     }
 
     getCurrentModule(current: string): string {
@@ -616,7 +633,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
                             this.clearSelectedLetterAndLine();
                             if (data.ncRecord) {
-                                this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, rowData);
+                                this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, rowData);                      
                             }
                         }
                     });
@@ -638,9 +655,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 } else {
                     this.domain.setNcType(data.ncType);
                     this.domain.ncTypeObject = data.ncType;
-                    if (navigateToPage && rowData) {
+                    if (navigateToPage && rowData && !this.domain.isRecordRefreshing) {
                         this.navigateToIdentificationTab(rowData);
                     }
+                    
+                    setTimeout(() => {
+                        this.domain.isRecordRefreshing = false;
+                    },1000)                    
                 }
             });
     }
