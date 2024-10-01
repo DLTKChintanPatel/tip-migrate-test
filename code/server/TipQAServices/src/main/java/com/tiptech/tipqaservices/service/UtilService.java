@@ -22,6 +22,9 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
 import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import net.sf.jasperreports.engine.JasperReport;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -45,6 +48,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -85,6 +89,9 @@ public class UtilService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private DynamicReportService dynamicReportService;
 
     static Set<String> selfClosingHtmlElements = new HashSet<>(Arrays.asList("area", "base", "br", "col", "embed", "hr",
             "img", "input", "link", "meta", "param", "source", "track", "wbr"));
@@ -290,6 +297,9 @@ public class UtilService {
                 tableText = tableText.replace("class=\"table table-bordered\"", "border=\"1\" style=\"border-collapse:collapse\"");
                 MemoTextForReportDTO rptDto = new MemoTextForReportDTO();
                 rptDto.setHtmlTable(tableText);
+                Pair<JasperReport, Collection> dynamicReport = dynamicReportService.createSubReportForHTMLTable(tableText);
+                rptDto.setDynamicReport(dynamicReport.getLeft());
+                rptDto.setDynamicReportData(dynamicReport.getRight());
                 memoTextForReportDTOList.add(rptDto);
                 n = closingTag+7;
             } else {

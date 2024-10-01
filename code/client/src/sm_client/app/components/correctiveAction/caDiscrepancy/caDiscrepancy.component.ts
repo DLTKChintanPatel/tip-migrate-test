@@ -2726,7 +2726,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			if (this.caData.caTypes.typeDisPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
 			} else {
-				this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter, null);
+				this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
 			}
         }
     }

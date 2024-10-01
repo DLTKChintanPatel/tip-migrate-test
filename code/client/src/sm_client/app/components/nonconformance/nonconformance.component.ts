@@ -348,6 +348,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
         this.loadPopupCodeSetupData();
+        this.loadManufacturerList();
     }
 
     ngOnDestroy(): void {
@@ -746,7 +747,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit': this.userData.businessUnit,
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
@@ -3426,6 +3427,20 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.popupCodeSetupData = data;
+                }
+            });
+    }
+
+    loadManufacturerList(): void {
+        let params = {
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.angularDataService.findManufacturerList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.manufactuerList = data.gManufacturerList;
                 }
             });
     }

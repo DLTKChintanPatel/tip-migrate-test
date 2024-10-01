@@ -32,7 +32,6 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -734,7 +733,6 @@ public class CorrectiveActionReportService {
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
             parameters.put("caApprovalsDataSource", caApprovalRows);
-            parameters.put("caApprovalText", approvalData.getCaApprovalText());
             parameters.put("caApprovalAttachments", approvalData.getCaApprovalAttachments());
         }
         //
@@ -2448,7 +2446,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         return memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(mtsn) ? 0 : mtsn), businessUnit);
     }
 
-    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) {
+    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) throws Exception {
         JRBeanCollectionDataSource response = null;
         String memoHtml = StringHelper.filterMemoTextForPdf(memo.getMemoHtml());
         memo.setMemoHtml(memoHtml);
