@@ -10094,6 +10094,34 @@ public class NonconformanceService {
         }
     }
 
+    public TipPopupRequestResponseDTO getNcPredispPopup13Data(TipPopupRequestDTO requestDTO){
+        TipPopupRequestResponseDTO responseDTO = new TipPopupRequestResponseDTO();
+        if(!isNull(requestDTO.getFromAuditTrail()) && requestDTO.getFromAuditTrail()) {
+            Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
+            orderList.put("revision", BaseDAO.OrderType.ORDER_BY_ASC);
+            orderList.put("ncLetter", BaseDAO.OrderType.ORDER_BY_ASC);
+            List<NcGenericPop13Hist> ncGenericPop13HistList = codeMaintenanceUtilDAO.getTipPopupData(
+                    NcGenericPop13Hist.class,
+                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                    "ncsn",
+                    requestDTO.getModuleSn(),
+                    orderList
+            );
+            if(!ListUtils.isListNullOrEmpty(ncGenericPop13HistList)){
+                List<NcGenericPop13> ncGenericPop13List = new ArrayList<>();
+                for(NcGenericPop13Hist ncGenericPop13Hist: ncGenericPop13HistList){
+                    NcGenericPop13 ncGenericPop13 = new NcGenericPop13();
+                    copyProperties(ncGenericPop13Hist, ncGenericPop13);
+                    ncGenericPop13List.add(ncGenericPop13);
+                }
+                responseDTO.setNcGenericPop13List(ncGenericPop13List);
+            }
+        }else{
+
+        }
+        return responseDTO;
+    }
+
     public BaseDTO saveNcConclusionPopupData(TipPopupRequestResponseDTO request) {
         List<NcConclusionPopup> ncConclusionPopupList = request.getNcConclusionPopupList();
         for(NcConclusionPopup ncConclusionPopup: ncConclusionPopupList) {
