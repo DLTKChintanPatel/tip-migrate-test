@@ -81,7 +81,7 @@ public class TipPopupMapUtilService {
         commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
         commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
         if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
-            if(checkIfLineNumberWillBeAddedOrNot(request.getPopupId()) || request.isFromReport()) {
+            if(checkIfParamsWillBeAddedOrNot(request.getPopupId()) || request.isFromReport()) {
                 commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
             }
         } else if(request.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue() && request.isFromReport()) {
@@ -93,7 +93,9 @@ public class TipPopupMapUtilService {
 
     public Map<String, Object> getCommonCaPopupDataFetchMap(TipPopupRequestDTO request) {
         Map<String, Object> commonCaPopupDataFetchMap = new HashMap<>();
-        commonCaPopupDataFetchMap.put("caLetter", request.getLetter());
+        if(checkIfParamsWillBeAddedOrNot(request.getPopupId())) {
+            commonCaPopupDataFetchMap.put("caLetter", request.getLetter());
+        }
         commonCaPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
         return commonCaPopupDataFetchMap;
     }
@@ -135,10 +137,12 @@ public class TipPopupMapUtilService {
         // Add more NC popup menu Access keys as needed.
     }
 
-    boolean checkIfLineNumberWillBeAddedOrNot(long popupId) {
+    boolean checkIfParamsWillBeAddedOrNot(long popupId) {
         if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
             return false;
-        } else {
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
+            return false;
+        }else {
             return true;
         }
     }

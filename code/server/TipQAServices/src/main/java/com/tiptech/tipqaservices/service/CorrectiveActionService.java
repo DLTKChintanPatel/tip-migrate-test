@@ -4889,6 +4889,7 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     public BaseDTO saveCaGeneric2PopupData(TipPopupRequestResponseDTO request) {
+        request.getCaGenericPop2List().get(0).setCaLetter(" ");
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaGenericPop2List());
         return new BaseDTO();
     }
