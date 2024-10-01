@@ -94,6 +94,7 @@ body
 	font-size: 12px;
 	font-weight: normal;
 	font-style: normal;
+	background:  url('Images/DeltekBackGround.png');
 }
 
 #header
@@ -112,13 +113,13 @@ body
 	position: absolute;
 	top: 50%;
 	margin-left: 20px;
-	background:  url('Images/TipTechLogo.png') no-repeat center center;
-	-pie-background:  url('Skins/Default/Stylesheets/Images/TipTechLogo.png') no-repeat center center;
+	/*background:  url('Images/TipTechLogo.png') no-repeat center center;*/
+	/*-pie-background:  url('Skins/Default/Stylesheets/Images/TipTechLogo.png') no-repeat center center;*/
 	background-repeat: no-repeat;
 	background-position: center center;
 	display: block;
 	alt-text: Logo;
-	width: 149px;
+	/*width: 100px;*/
 	height: 43px;
 	margin-top: -21px;
 }
@@ -126,6 +127,7 @@ body
 #header .logo > img
 {
 	border: none;
+	width: 400px;
 }
 
 #body
@@ -1664,12 +1666,6 @@ a.activityText
 #contentBody
 {
 	width: auto;
-}
-
-#header .logo > img
-{
-	width: 149px;
-	height: 43px;
 }
 
 .tab-icon #TocTab.tabs-nav-active .tabs-nav-icon
