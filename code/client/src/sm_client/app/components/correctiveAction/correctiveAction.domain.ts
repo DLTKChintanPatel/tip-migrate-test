@@ -201,6 +201,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     clearPreviousStateData() {
         this.amIdentificationParams = {};
         this.allowPreviousModule = false;
+        this.popupCodeSetupData = null;
     }
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
