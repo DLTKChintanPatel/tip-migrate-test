@@ -1,5 +1,4 @@
 import { NgModule } from "@angular/core";
-
 import { BrowserModule } from '@angular/platform-browser';
 import { ClauseToCommonCritModule } from "./clauseToCommonCrit/clauseToCommonCrit.module";
 import { CommodityToCommonCritModule } from "./commodityToCommonCrit/commodityToCommonCrit.module";
@@ -7,7 +6,7 @@ import { RiProcessModule } from "./riProcess/riProcess.module";
 import { RiFaiReportModule } from "./riReports/riFaiReport/riFaiReport.module";
 import { RiLotCertificationLetterModule } from "./riReports/riLotCertificationLetter/riLotCertificationLetter.module";
 import { RiWarningModule } from "./riReports/riWarning/riWarning.module";
-import {PartGroupToCommonRelationModule} from "./partGroupToCommonCrit/riPartGroupToCommonRelation.module";
+import { PartGroupToCommonRelationModule } from "./partGroupToCommonCrit/riPartGroupToCommonRelation.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
@@ -31,7 +30,6 @@ import { NonTraceableResultModule } from "./receivingInspectionResult/nonTraceab
 import { TraceableResultModule } from "./receivingInspectionResult/traceableResult/traceableResult.module";
 import { RIInitiationModule } from "./receivingInspectionModals/RIInitiation/RIInitiation.module";
 import { RiSelectSIModule } from "./receivingInspectionModals/riSelectSI/riSelectSI.module";
-import { RISerialNumber } from "./receivingInspectionModals/RISerialNumber/RISerialNumber.component";
 import { RISerialNumberModule } from "./receivingInspectionModals/RISerialNumber/RISerialNumber.module";
 import { RITraceabilityModule } from "./receivingInspectionModals/RITraceability/RITraceability.module";
 import { RiNcHistoryModule } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.module";
@@ -41,6 +39,7 @@ import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreat
 import { InspectionLevelToLotQtyModule } from "./inspectionLevelToLotQty/inspectionLevelToLotQty.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
 
 @NgModule({
   imports: [
@@ -74,19 +73,20 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
       states: [
         ReceivingInspectionState
       ]
-  }),
-  ReceivingInspectionListModule,
-  ReceivingInspectionIdentificationModule,
-  NonTraceableResultModule,
-  RIInitiationModule,
-  RiSelectSIModule,
-  RISerialNumberModule,
-  RITraceabilityModule,
-  RISkipLotModule,
-  RiNcHistoryModule,
-  RIInventoryMasterModule,
-  SourceCreateModule,
-  InspectionLevelToLotQtyModule,
+    }),
+    ReceivingInspectionListModule,
+    ReceivingInspectionIdentificationModule,
+    NonTraceableResultModule,
+    RIInitiationModule,
+    RiSelectSIModule,
+    RISerialNumberModule,
+    RITraceabilityModule,
+    RISkipLotModule,
+    RiNcHistoryModule,
+    RIInventoryMasterModule,
+    SourceCreateModule,
+    InspectionLevelToLotQtyModule,
+    RiTraceableElementSelectModule
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]

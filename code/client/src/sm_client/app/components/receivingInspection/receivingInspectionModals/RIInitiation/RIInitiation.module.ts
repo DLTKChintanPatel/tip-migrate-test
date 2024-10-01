@@ -10,8 +10,6 @@ import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable
 import { RIAssociatedSubTierSuppliersListingModule } from "../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RIInitiation } from "./RIInitiation.component";
 import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
-import { RiTraceableElementSelectModule } from "../riTraceableElementSelect/riTraceableElementSelect.module";
-import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -26,7 +24,6 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
     FactoryFindFormModule,
     RIAssociatedSubTierSuppliersListingModule,
     RISerialNumberModule,
-    RiTraceableElementSelectModule,
     TipAttributeDirectivesModule,
 
 ],
