@@ -5,7 +5,12 @@ import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AllCombineAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.dto.CombineAttachmentRequestDTO;
+import com.tiptech.tipqaservices.dto.CombineAttachmentResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -375,6 +380,23 @@ public class AttachmentController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getCombinedAttachmentGrp", method = RequestMethod.PUT)
+    public @ResponseBody
+    CombineAttachmentResponseDTO getCombinedAttachmentGrp(@RequestBody AllCombineAttachmentRequestDTO req) {
+        CombineAttachmentResponseDTO response = null;
+        try {
+            if (req != null) {
+                response =  attachmentsService.getCombinedAttachmentGrp(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CombineAttachmentResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
