@@ -753,7 +753,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     prepParamsForReport(): NcReportRequestDTO {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
-        this.ncType
         let params: NcReportRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
