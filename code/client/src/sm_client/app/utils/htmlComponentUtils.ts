@@ -142,7 +142,7 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
         renderer.setAttribute(dsSpanElement, "class", "customElement");
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
 
-        let htmlCode = '<p>' + dsSpanElement.outerHTML + '</p><br>';
+        let htmlCode = '<p></p><br><p>' + dsSpanElement.outerHTML + '</p><br>';
         tinyMceEditorElem.execCommand('mceInsertContent', false, htmlCode);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
@@ -167,9 +167,8 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
         parentScope.deleteElement(event?.detail);
     });
 
-    setTimeout(() => {
-        createNewLineAndMoveCursor();
-    }, 300);
+    const breakLine = renderer.createElement("br");
+    tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), breakLine);
 }
 
 export function addElementsToEditor(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
@@ -386,21 +385,4 @@ function hasClassInTag(html: string, startIdx: number, className: string): boole
     return false;
 }
 
-function createNewLineAndMoveCursor() {
-    // Create a new <br> element
-    let br = document.createElement('br');
-
-    // Get the current selection
-    let selection = window.getSelection();
-    let range = selection.getRangeAt(0);
-
-    // Insert the <br> element at the caret position
-    range.insertNode(br);
-
-    // Move the caret after the <br> element
-    range.setStartAfter(br);
-    range.setEndAfter(br);
-    selection.removeAllRanges();
-    selection.addRange(range);
-}
 
