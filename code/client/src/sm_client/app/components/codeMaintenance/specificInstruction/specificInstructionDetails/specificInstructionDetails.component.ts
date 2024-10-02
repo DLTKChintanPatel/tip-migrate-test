@@ -741,7 +741,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             });
                             for (var i = 0; i < data.elements.length; i++) {
                                 if (data.elements[i].elementType === 'timeLapseEvent') {
-                                    this.prepareTimeLapseEvent(data.elements[i], false, i);
+                                    this.prepareTimeLapseEvent(data.elements[i], false);
                                 }
                                 if (data.elements[i].elementType == "recordAsset") {
                                     this.processRecordAssetGroupInfo(data.elements[i]);
@@ -1285,9 +1285,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                                     };
                                 }
                             }
-                            // if (element.elementType === 'timeLapseEvent') {
-                            //     this.prepareTimeLapseEvent(element, false, index);
-                            // }
+                            
                             //Convert String to JSON object
                             if (element.attributes && element.elementType != 'timeLapseEvent') {
                                 let lData = JSON.parse(element.attributes);
@@ -1302,7 +1300,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         });
                         for (var i = 0; i < data.elements.length; i++) {
                             if (data.elements[i].elementType === 'timeLapseEvent') {
-                                await this.prepareTimeLapseEvent(data.elements[i], false, i);
+                                await this.prepareTimeLapseEvent(data.elements[i], false);
                             }
                             if (data.elements[i].elementType == "recordAsset") {
                                 this.processRecordAssetGroupInfo(data.elements[i]);
@@ -1581,7 +1579,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             return;
         }
         let self = this;
-        //this.setFocusAtCursorPosition();
         let newElementToAdd = lodash.cloneDeep( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
@@ -1801,7 +1798,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                //e.component.selectRowsByIndexes([ e.row.rowIndex ]);
                 if (e.row.data.finalChekbox == "F") {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
@@ -1991,7 +1987,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
     }
 
-    async prepareTimeLapseEvent (timeLapseEvent, isNew, index?) {
+    async prepareTimeLapseEvent (timeLapseEvent, isNew) {
         timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
         let dataSegments:any[] = [];
         this.timeLapseEventListData = [];
@@ -2002,92 +1998,89 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             gUiElementsPkList = timeLapseEvent.attributes.map(element => element.elementsPk);
         }
 
-        const data = await this.getDataSegments(gUiElementsPkList);//.then( data => {
-            //find segments by matching element Id
-            for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
-                let element = timeLapseEvent.attributes[i];
-                let segment = data.find(x => x.guiElementsPk === element.elementsPk);
-                if ( segment ) {
-                    segment = lodash.cloneDeep(segment);
-                    if ( element.warnMinutes )
-                        segment.warnMinutes = element.warnMinutes;
-                    if ( element.warnPriorToFailure )
-                        segment.warnPriorToFailure = element.warnPriorToFailure;
-                    if ( element.minDuration )
-                        segment.minDuration = element.minDuration;
-                    if ( element.maxDuration )
-                        segment.maxDuration = element.maxDuration;
+        const data = await this.getDataSegments(gUiElementsPkList);
+        //find segments by matching element Id
+        for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+            let element = timeLapseEvent.attributes[i];
+            let segment = data.find(x => x.guiElementsPk === element.elementsPk);
+            if ( segment ) {
+                segment = lodash.cloneDeep(segment);
+                if ( element.warnMinutes )
+                    segment.warnMinutes = element.warnMinutes;
+                if ( element.warnPriorToFailure )
+                    segment.warnPriorToFailure = element.warnPriorToFailure;
+                if ( element.minDuration )
+                    segment.minDuration = element.minDuration;
+                if ( element.maxDuration )
+                    segment.maxDuration = element.maxDuration;
 
-                    segment.stepOrder = null;
-                    segment.subStepOrder = null;
-                    segment.operationCodeEvaluated = null;
-                    segment.operationCodeCollectionPk = i > 0 ? this.specificInstructionRecord.goperationPk : null;
-                    segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
-                    dataSegments.push(segment);
+                segment.stepOrder = null;
+                segment.subStepOrder = null;
+                segment.operationCodeEvaluated = null;
+                segment.operationCodeCollectionPk = i > 0 ? this.specificInstructionRecord.goperationPk : null;
+                segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
+                dataSegments.push(segment);
+            }
+        }
+
+        if (dataSegments.length) {
+            const data = await this.getOperationCodes();
+            this.operationCodeCollections = data;
+
+            if (this.currentInstOperation) {
+                this.specificInstructionRecord.goperationPk = this.currentInstOperation.goperationPk;
+            }
+
+            if (dataSegments.length > 1) {
+                //TWJ-3121: Last time lapse row should have the current operation code
+                dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.specificInstructionRecord.goperationPk;
+            }
+
+            timeLapseEvent.attributes = dataSegments;
+            timeLapseEvent.id = timeLapseEvent.elementId;
+
+            if ( isNew ) {
+                //clear custom data capture view if there is any junk data for same element id
+                let existingSameTimeLapseElment = this.customDataCaptureView && this.customDataCaptureView.length > 0
+                    ? this.customDataCaptureView.find(elem => elem.id == timeLapseEvent.id) : null;
+                if (existingSameTimeLapseElment) {
+                    let idx = this.customDataCaptureView.indexOf(existingSameTimeLapseElment);
+                    this.customDataCaptureView.splice(idx, 1, timeLapseEvent);
                 }
-            }
+                this.prepareTimeLapseGridConfig(timeLapseEvent);
+                this.prepareElementToDisplay( timeLapseEvent );
+                this.createHtml(timeLapseEvent);
+                this.isDataModified = true;
+                //this.customDataCaptureView.push( timeLapseEvent );
+                
+            } else {
+                const data = await this.getOperationTimeLapseData(this.specificInstructionRecord.goperationPk, timeLapseEvent.guiElementsPk, this.specificInstructionRecord.snSpecInstructionsPk);
+                let attributes = timeLapseEvent.attributes;
 
-            if (dataSegments.length) {
-                const data = await this.getOperationCodes();//.then( data => {
-                    this.operationCodeCollections = data;
+                data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
-                    if (this.currentInstOperation) {
-                        this.specificInstructionRecord.goperationPk = this.currentInstOperation.goperationPk;
-                    }
+                for (let i = 0; i < attributes.length; i++) {
+                    let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (isNullOrEmpty(x.modulePk) || x.modulePk == this.specificInstructionRecord.snSpecInstructionsPk));
+                    if (segment) {
+                        attributes[i].stepOrder = segment.stepOrder;
+                        attributes[i].subStepOrder = segment.subStepOrder;
+                        attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
 
-                    if (dataSegments.length > 1) {
-                        //TWJ-3121: Last time lapse row should have the current operation code
-                        dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.specificInstructionRecord.goperationPk;
-                    }
-
-                    timeLapseEvent.attributes = dataSegments;
-                    timeLapseEvent.id = timeLapseEvent.elementId;
-
-                    if ( isNew ) {
-                        //clear custom data capture view if there is any junk data for same element id
-                        let existingSameTimeLapseElment = this.customDataCaptureView && this.customDataCaptureView.length > 0
-                            ? this.customDataCaptureView.find(elem => elem.id == timeLapseEvent.id) : null;
-                        if (existingSameTimeLapseElment) {
-                            let idx = this.customDataCaptureView.indexOf(existingSameTimeLapseElment);
-                            this.customDataCaptureView.splice(idx, 1, timeLapseEvent);
+                        if ( i > 0 ) {
+                            attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
                         }
-                        this.prepareTimeLapseGridConfig(timeLapseEvent);
-                        this.prepareElementToDisplay( timeLapseEvent );
-                        this.createHtml(timeLapseEvent);
-                        this.isDataModified = true;
-                        //this.customDataCaptureView.push( timeLapseEvent );
-                        
-                    } else {
-                        const data = await this.getOperationTimeLapseData(this.specificInstructionRecord.goperationPk, timeLapseEvent.guiElementsPk, this.specificInstructionRecord.snSpecInstructionsPk);//.then(data=>{
-                            let attributes = timeLapseEvent.attributes;
-
-                            data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
-
-                            for (let i = 0; i < attributes.length; i++) {
-                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (isNullOrEmpty(x.modulePk) || x.modulePk == this.specificInstructionRecord.snSpecInstructionsPk));
-                                if (segment) {
-                                    attributes[i].stepOrder = segment.stepOrder;
-                                    attributes[i].subStepOrder = segment.subStepOrder;
-                                    attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
-
-                                    if ( i > 0 ) {
-                                        attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
-                                    }
-                                }
-                            }
-
-                            for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
-                                if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
-                                    this.customDataCaptureView[i] = timeLapseEvent;
-                                    break;
-                                }
-                            }
-                            this.prepareTimeLapseGridConfig(timeLapseEvent);
-                        //});
                     }
-                //});
+                }
+
+                for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
+                    if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
+                        this.customDataCaptureView[i] = timeLapseEvent;
+                        break;
+                    }
+                }
+                this.prepareTimeLapseGridConfig(timeLapseEvent);
             }
-        //});
+        }
     }
     //marker
     getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
@@ -2490,16 +2483,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         }
         return false;
-    }
-
-    setTinymceContentEditable () {
-        if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
-            this.tinyMceEditor.editor.nodeChanged();
-        } else {
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-            this.tinyMceEditor.editor.nodeChanged();
-        }
     }
 
 }   

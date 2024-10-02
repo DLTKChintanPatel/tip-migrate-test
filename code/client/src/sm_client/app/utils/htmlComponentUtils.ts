@@ -121,13 +121,10 @@ export function openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
 }
 
 export function removeDataSegmentElementFromEditor(id: string | number, renderer: Renderer2, tinyMceEditorElem?: any) {
-    //let htmlElem = document.getElementById(id as string);
     let htmlElem = tinyMceEditorElem.getDoc().getElementById(id as string);
     while(htmlElem) {
-        // let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elem.id);
         renderer.removeChild(htmlElem.parentNode, htmlElem);
         htmlElem.remove();
-        //htmlElem = document.getElementById(id as string);
         htmlElem = tinyMceEditorElem.getDoc().getElementById(id as string);
     }
 }
@@ -153,11 +150,7 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
     // renderer.setProperty(child, 'innerHTML', htmlCode);
     // const appendedChild = parent.appendChild(child);
 
-    // let dsSpanElementInstance = parentScope.elementRef.nativeElement.querySelector("#"+spanId);
-    //let dsSpanElementInstance = document.getElementById(spanId);
     let dsSpanElementInstance = tinyMceEditorElem.getDoc().getElementById(spanId);
-    // renderer.setAttribute(childElement, 'input', JSON.stringify(parentScope.inputObj));
-    // dsSpanElementInstance.appendChild(childElement);
     const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
     renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
     renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));

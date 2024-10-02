@@ -6,9 +6,6 @@ import $log from 'hlog';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
@@ -42,7 +39,6 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
     }
 
     ngOnInit() {
-        //$log.info("spec inst with data segments, customElementList: " + this.customElementList);
         this.changeDetectorRef.detectChanges();
     }
 
