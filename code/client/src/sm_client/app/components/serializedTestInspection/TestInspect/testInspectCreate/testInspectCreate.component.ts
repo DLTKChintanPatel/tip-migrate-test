@@ -551,11 +551,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
-        if(value) {
-            this.disableRetestCheckbox = false;
-        } else {
-            this.disableRetestCheckbox = true;
-        }
+        this.disableRetestCheckbox = !value;
     }
 
     clickSelectSite(): void {
@@ -1011,7 +1007,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getSelectedSerials(): void {
-        if (((this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "") || this.dataObject?.isSerialOnly == false) && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
+        if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
             let params: GetGSerialAssignRecordsRequestDTO = {
                 "workOrder":      this.dataObject.workOrder,
                 "businessUnit":   this.userData.businessUnit,
