@@ -3,7 +3,6 @@ package com.tiptech.tipqadatamodel.dto;
 
 
 import java.util.List;
-import java.util.Map;
 
 public class NcReportRequestDTO {
     private String businessUnit;
