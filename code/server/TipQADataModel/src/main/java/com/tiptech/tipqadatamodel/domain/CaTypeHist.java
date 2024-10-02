@@ -245,6 +245,7 @@ public class CaTypeHist  extends DomainBase {
     private String validateAssignedToDueDateWca;
 
     private String validateAssignedToDueDateWfl;
+    private String requireCommentOnDateExtended;
 
      private CaTypeExtHist caTypeExt;
 
@@ -2255,6 +2256,14 @@ public class CaTypeHist  extends DomainBase {
 
     public void setValidateAssignedToDueDateWfl(String validateAssignedToDueDateWfl) {
         this.validateAssignedToDueDateWfl = validateAssignedToDueDateWfl;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 
     @Override
