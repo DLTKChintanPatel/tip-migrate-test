@@ -12,7 +12,7 @@ import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import angular from 'angular';
-import { getSummernoteEditorHtmlElement, removeSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
+import { getFirstTinyMCEEditorHtmlElement, removeSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 import lodash from 'lodash';
@@ -456,7 +456,10 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     updateHtml5ToSave() {
         let saveHtml: any = "";
-        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);        
+        let editorElement = getFirstTinyMCEEditorHtmlElement();//getSummernoteEditorHtmlElement(this.elementRef); 
+        
+
+        
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);

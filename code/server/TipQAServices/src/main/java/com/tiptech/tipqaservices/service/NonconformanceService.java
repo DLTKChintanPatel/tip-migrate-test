@@ -2216,6 +2216,7 @@ public class NonconformanceService {
             if(!isNullorEmpty(forceProcessPre)) {
                 ncline.setProcessCode(forceProcessPre);
             }
+            ncline.setAttachmentGrp(defect.getAttachmentGrp());
 
             nclines.add(ncline);
         }
