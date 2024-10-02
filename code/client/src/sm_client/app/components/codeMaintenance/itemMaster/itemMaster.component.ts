@@ -321,6 +321,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
                 let gItemMaster = lodash.cloneDeep(this.domain.modifiedItemMasterRecord);
                 gItemMaster.dateModified = dateToFrmtDate(gItemMaster.dateModified);
+                if (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)) {
+                    gItemMaster.partNumber = gItemMaster.partNumber?.trim();
+                }
                 let params: SaveItemMasterRequestDTO = {
                     "gItemMaster": gItemMaster,
                     "isCreating": (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)),
