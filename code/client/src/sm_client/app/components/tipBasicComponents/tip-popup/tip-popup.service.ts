@@ -94,6 +94,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcGenericPopup1Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
                 emptyCodeListName = this.validateCaConclusionPopupData(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                emptyCodeListName = this.validateNcClosurePopup4Data(self);
             } else {
                 resolve('');
             }
@@ -171,4 +173,21 @@ export class TipPopupService {
         return emptyCodeList.join(", ");
     }
 
+    validateNcClosurePopup4Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.testTypeCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['TEST_TYPE_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.faultCorrectedCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['FAULT_CORRECTED_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.activityCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['ACTIVITY_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.temperatureCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['TEMPERATURE_CODE'];
+        }
+
+        return emptyCodeListName;
+    }
 }
