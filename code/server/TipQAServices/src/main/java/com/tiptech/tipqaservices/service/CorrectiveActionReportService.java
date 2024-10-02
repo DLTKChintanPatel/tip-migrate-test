@@ -2503,6 +2503,9 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     }
 
     private PopupReportDTO prepareCaConclusionPopupForReport(List<CaConclusionPopup> caConclusionPopupList) {
+        if(ListUtils.isListNullOrEmpty(caConclusionPopupList)) {
+            return null;
+        }
         PopupReportDTO popupReportDTO = null;
         List<Object> popupReportDTOList = new ArrayList<>();
 
