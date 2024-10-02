@@ -1715,7 +1715,7 @@ public class NonconformanceReportService {
                  letter.setIncludePopUpInformation(true);
              }
 
-             if(includePopup  && ncType.getTypeDisPopup() != null) {
+             if(includePopup  && ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() > 0) {
                  TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()
                          , addLineNumberToTipPopupRequestDTO(ncType.getTypeDisPopup()) ? ncLineD.getLineNumber() : 0L));
