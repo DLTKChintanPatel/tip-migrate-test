@@ -8,9 +8,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AllCombineAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
-import com.tiptech.tipqaservices.dto.CombineAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.CombineAttachmentResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,18 +37,13 @@ import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VAL
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.service.UserInfo;
 
-import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
-import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
-import java.util.HashMap;
-import java.util.Map;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import jakarta.servlet.http.HttpSession;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import com.tiptech.tipqaservices.service.ApprovalGroupService;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
 /**
