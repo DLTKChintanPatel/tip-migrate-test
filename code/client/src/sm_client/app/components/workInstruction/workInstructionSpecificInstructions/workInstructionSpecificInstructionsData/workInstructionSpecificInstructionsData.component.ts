@@ -493,80 +493,79 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));//.pipe(map(response => response.body)).subscribe(data => {
+            const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
             const data = result.body;    
             $log.info("getAllCustomElements: ", data);
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    showModal('#generalWorkInstructionDataWarningModal');
-                } else {
-                    if (data.customRecordDetail) {
-                        this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                        this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                        this.dateModified = data.customRecordDetail.dateModified;
-                        this.whoModified = data.customRecordDetail.whoModified;
-                        this.customRecordRev = data.customRecordDetail.revision;
-                    }
-                    if (data.elements && data.elements.length > 0) {
-                        data.elements.forEach(element => {
-                            element.embeddedHtml = true;
-                            element.isVisible = true;
-                            element.isReadOnly = true;
-                            element.updateElement = true;
-                            element.isRequired = element.isRequired == 'T' ? true : false;
-                            element.id = element.elementId;
-                            element.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
-                            element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
-                            if (element.elementType === 'attachmentbarWithTextarea') {
-                                if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
-                                    element.attachmentSettings.isViewOnly = !this.checkEditOrDeleteSpecificInstruction(this);
-                                } else {
-                                    element.attachmentSettings = {
-                                        "isViewOnly": !this.checkEditOrDeleteSpecificInstruction(this)
-                                    };
-                                }
-                            }
-                            //Convert String to JSON object
-                            if (element.attributes && element.elementType != 'timeLapseEvent') {
-                                let lData = JSON.parse(element.attributes);
-                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
-                                lData.numMaxValue = null;
-                                lData.numMinValue = null;
-                                for (let key in lData) {
-                                    element[key] = lData[key];
-                                }
-                            }
-                        });
-                        for (var i = 0; i < data.elements.length; i++) {
-                            if (data.elements[i].elementType === 'timeLapseEvent') {
-                                await this.prepareTimeLapseEvent(data.elements[i], false);
-                            }
-                            if (data.elements[i].elementType == "recordAsset") {
-                                this.processRecordAssetGroupInfo(data.elements[i]);
-                                this.prepareSubElementsForRecordAsset(data.elements[i]);
-                            }
-                            if (data.elements[i].elementType === 'customDataCalculation') {
-                                if (data.elements[i].customGrid) {
-                                    this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
-                                } else {
-                                    this.customDataCalcGridData[data.elements[i].elementId] = [];
-                                }
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                showModal('#generalWorkInstructionDataWarningModal');
+            } else {
+                if (data.customRecordDetail) {
+                    this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                    this.dateModified = data.customRecordDetail.dateModified;
+                    this.whoModified = data.customRecordDetail.whoModified;
+                    this.customRecordRev = data.customRecordDetail.revision;
+                }
+                if (data.elements && data.elements.length > 0) {
+                    data.elements.forEach(element => {
+                        element.embeddedHtml = true;
+                        element.isVisible = true;
+                        element.isReadOnly = true;
+                        element.updateElement = true;
+                        element.isRequired = element.isRequired == 'T' ? true : false;
+                        element.id = element.elementId;
+                        element.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
+                        element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
+                        if (element.elementType === 'attachmentbarWithTextarea') {
+                            if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
+                                element.attachmentSettings.isViewOnly = !this.checkEditOrDeleteSpecificInstruction(this);
+                            } else {
+                                element.attachmentSettings = {
+                                    "isViewOnly": !this.checkEditOrDeleteSpecificInstruction(this)
+                                };
                             }
                         }
-                        data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
-                        this.customDataCaptureView = data.elements;
-                        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
+                        //Convert String to JSON object
+                        if (element.attributes && element.elementType != 'timeLapseEvent') {
+                            let lData = JSON.parse(element.attributes);
+                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                            lData.numMaxValue = null;
+                            lData.numMinValue = null;
+                            for (let key in lData) {
+                                element[key] = lData[key];
+                            }
+                        }
+                    });
+                    for (var i = 0; i < data.elements.length; i++) {
+                        if (data.elements[i].elementType === 'timeLapseEvent') {
+                            await this.prepareTimeLapseEvent(data.elements[i], false);
+                        }
+                        if (data.elements[i].elementType == "recordAsset") {
+                            this.processRecordAssetGroupInfo(data.elements[i]);
+                            this.prepareSubElementsForRecordAsset(data.elements[i]);
+                        }
+                        if (data.elements[i].elementType === 'customDataCalculation') {
+                            if (data.elements[i].customGrid) {
+                                this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                            } else {
+                                this.customDataCalcGridData[data.elements[i].elementId] = [];
+                            }
+                        }
                     }
-                    this.buildCustomDataElements(false);
-                    setTimeout(() => {
-                        this.tinymceFirstLoad = true;
-                        this.tinyMceEditor.editor.save();
-                        this.tinyMceEditor.editor.setDirty(false);
-                    }, 100);
+                    data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
+                    this.customDataCaptureView = data.elements;
+                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
                 }
-            //});
+                this.buildCustomDataElements(false);
+                setTimeout(() => {
+                    this.tinymceFirstLoad = true;
+                    this.tinyMceEditor.editor.save();
+                    this.tinyMceEditor.editor.setDirty(false);
+                }, 100);
+            }
         }
     }
 
@@ -768,7 +767,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             dataSegmentListGridData = data.customElements;
         }
         return dataSegmentListGridData;
-        //});
     }
 
     getOperationCodes() {
@@ -805,85 +803,81 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
         let dataSegments: any = [];
         this.timeLapseEventListData = [];
-        //this.operationCodes = [];
 
-        const data = await this.getDataSegments();//.then( data => {
-            //find segments by matching element Id
-            for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
-                let element = timeLapseEvent.attributes[i];
-                let segment = data.find(x => x.guiElementsPk === element.elementsPk);
-                if ( segment ) {
-                    segment = angular.copy(segment);
-                    if ( element.warnMinutes )
-                        segment.warnMinutes = element.warnMinutes;
-                    if ( element.warnPriorToFailure )
-                        segment.warnPriorToFailure = element.warnPriorToFailure;
-                    if ( element.minDuration )
-                        segment.minDuration = element.minDuration;
-                    if ( element.maxDuration )
-                        segment.maxDuration = element.maxDuration;
+        const data = await this.getDataSegments();
+        //find segments by matching element Id
+        for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+            let element = timeLapseEvent.attributes[i];
+            let segment = data.find(x => x.guiElementsPk === element.elementsPk);
+            if ( segment ) {
+                segment = angular.copy(segment);
+                if ( element.warnMinutes )
+                    segment.warnMinutes = element.warnMinutes;
+                if ( element.warnPriorToFailure )
+                    segment.warnPriorToFailure = element.warnPriorToFailure;
+                if ( element.minDuration )
+                    segment.minDuration = element.minDuration;
+                if ( element.maxDuration )
+                    segment.maxDuration = element.maxDuration;
 
-                    segment.stepOrder = null;
-                    segment.subStepOrder = null;
-                    segment.operationCodeEvaluated = null;
-                    segment.operationCodeCollectionPk = i > 0 ? this.domain.workInstructions.selectedOperationStep.goperationPk : null;
-                    segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
-                    dataSegments.push(segment);
+                segment.stepOrder = null;
+                segment.subStepOrder = null;
+                segment.operationCodeEvaluated = null;
+                segment.operationCodeCollectionPk = i > 0 ? this.domain.workInstructions.selectedOperationStep.goperationPk : null;
+                segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
+                dataSegments.push(segment);
+            }
+        }
+
+        if (dataSegments.length) {
+            const data = await this.getOperationCodes();
+            this.operationCodeCollections = data;
+            if (this.currentInstOperation) {
+                this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation.goperationPk;
+            }
+
+            if (dataSegments.length > 1) {
+                //TWJ-5248: Last time lapse row should have the current operation code
+                dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.domain.workInstructions.selectedOperationStep.goperationPk;
+            }
+
+            timeLapseEvent.attributes = dataSegments;
+            timeLapseEvent.id = timeLapseEvent.elementId;
+            if ( isNew ) {
+                this.prepareTimeLapseGridConfig(timeLapseEvent);
+                this.prepareElementToDisplay( timeLapseEvent );
+                this.createHtml(timeLapseEvent);
+                this.isDataModified = true;
+                //this.customDataCaptureView.push( timeLapseEvent );
+            } else {
+                const data = await this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
+                this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk);//.then(data=>{
+                let attributes = timeLapseEvent.attributes;
+
+                data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
+
+                for (let i = 0; i < attributes.length; i++) {
+                    let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
+                    if (segment) {
+                        attributes[i].stepOrder = segment.stepOrder;
+                        attributes[i].subStepOrder = segment.subStepOrder;
+                        attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
+
+                        if ( i > 0 ) {
+                            attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
+                        }
+                    }
                 }
+
+                for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
+                    if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
+                        this.customDataCaptureView[i] = timeLapseEvent;
+                        break;
+                    }
+                }
+                this.prepareTimeLapseGridConfig(timeLapseEvent);
             }
-
-            if (dataSegments.length) {
-                const data = await this.getOperationCodes();//.then( data => {
-                    this.operationCodeCollections = data;
-                    if (this.currentInstOperation) {
-                        this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation.goperationPk;
-                    }
-
-                    if (dataSegments.length > 1) {
-                        //TWJ-5248: Last time lapse row should have the current operation code
-                        dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.domain.workInstructions.selectedOperationStep.goperationPk;
-                    }
-
-                    timeLapseEvent.attributes = dataSegments;
-                    timeLapseEvent.id = timeLapseEvent.elementId;
-                    if ( isNew ) {
-                        this.prepareTimeLapseGridConfig(timeLapseEvent);
-                        this.prepareElementToDisplay( timeLapseEvent );
-                        this.createHtml(timeLapseEvent);
-                        this.isDataModified = true;
-                        //this.customDataCaptureView.push( timeLapseEvent );
-                    } else {
-                        const data = await this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
-                            this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk);//.then(data=>{
-                            let attributes = timeLapseEvent.attributes;
-
-                            data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
-
-                            for (let i = 0; i < attributes.length; i++) {
-                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
-                                if (segment) {
-                                    attributes[i].stepOrder = segment.stepOrder;
-                                    attributes[i].subStepOrder = segment.subStepOrder;
-                                    attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
-
-                                    if ( i > 0 ) {
-                                        attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
-                                    }
-                                }
-                            }
-
-                            for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
-                                if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
-                                    this.customDataCaptureView[i] = timeLapseEvent;
-                                    break;
-                                }
-                            }
-                            this.prepareTimeLapseGridConfig(timeLapseEvent);
-                        //});
-                    }
-                //});
-            }
-        //});
+        }
     }
 
     getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
@@ -1061,7 +1055,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             return;
         }
         let self = this;
-        //this.setFocusAtCursorPosition();
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
