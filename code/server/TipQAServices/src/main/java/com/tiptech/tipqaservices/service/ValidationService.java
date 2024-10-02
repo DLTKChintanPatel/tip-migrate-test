@@ -500,7 +500,7 @@ public class ValidationService {
             GItemMaster aRecord = session == null
                     ? itemDAO.getItemMaster(aPartNumber, businessUnits)
                     : itemDAO.getItemMaster(aPartNumber, businessUnits, session);
-            resultPair.isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
+            resultPair.isSuccessful = (!isNull(aRecord) && aPartNumber.trim().equals(aRecord.getPartNumber().trim()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part number", aPartNumber);
             }
