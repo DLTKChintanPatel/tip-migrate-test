@@ -7,6 +7,9 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import java.util.List;
+
 public class ProcessReportDTO {
 
     private String letter;
@@ -14,6 +17,7 @@ public class ProcessReportDTO {
     private ProcessRepSectDTO sectContent2;
     private ProcessRepSectDTO sectContent3;
     private ProcessRepSectDTO sectContent4;
+    private List<PopupReportDTO> popupList;
 
 
     public ProcessReportDTO() {
@@ -59,5 +63,11 @@ public class ProcessReportDTO {
         this.sectContent4 = sectContent4;
     }
 
+    public List<PopupReportDTO> getPopupList() {
+        return popupList;
+    }
 
+    public void setPopupList(List<PopupReportDTO> popupList) {
+        this.popupList = popupList;
+    }
 }
