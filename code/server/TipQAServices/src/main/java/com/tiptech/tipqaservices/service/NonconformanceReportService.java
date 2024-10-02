@@ -1996,6 +1996,8 @@ public class NonconformanceReportService {
     boolean addLineNumberToTipPopupRequestDTO(long popupId) {
         if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
             return true;
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue()) {
+            return true;
         } else {
             return false;
         }
