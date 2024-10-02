@@ -41,7 +41,7 @@
 				<textFieldExpression><![CDATA[$F{ncLetter}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="224" y="-8" width="50" height="18" uuid="9a15391d-deac-4a05-ad1b-875549da9a68">
+				<reportElement x="208" y="-8" width="50" height="18" uuid="9a15391d-deac-4a05-ad1b-875549da9a68">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -52,15 +52,15 @@
 				</textElement>
 				<text><![CDATA[Test Type]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="286" y="-8" width="50" height="18" uuid="31cf33e7-560d-459c-8e20-2c07d2d063d3">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="270" y="-8" width="50" height="18" uuid="31cf33e7-560d-459c-8e20-2c07d2d063d3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{testType}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="420" y="-7" width="71" height="18" uuid="836a690f-5a78-470a-bb74-96040e941bba">
+				<reportElement x="404" y="-7" width="71" height="18" uuid="836a690f-5a78-470a-bb74-96040e941bba">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -71,8 +71,8 @@
 				</textElement>
 				<text><![CDATA[Temperature]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="503" y="-7" width="50" height="18" uuid="927c6d34-c115-45c2-b294-c39198856c02">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="487" y="-7" width="50" height="18" uuid="927c6d34-c115-45c2-b294-c39198856c02">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -90,7 +90,7 @@
 				</textElement>
 				<text><![CDATA[Activity]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="109" y="15" width="50" height="18" uuid="afdbc562-afa2-4401-9549-0d6bdd5a8638">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -218,7 +218,7 @@
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{qtyRequired}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="414" y="35" width="66" height="18" uuid="ac1c6564-f055-4185-a0ff-6a6a69475033">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
