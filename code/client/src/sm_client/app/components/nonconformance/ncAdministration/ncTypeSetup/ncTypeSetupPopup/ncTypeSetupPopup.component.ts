@@ -195,7 +195,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 } else if (typePopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                     additionalParams.modalWidth = "1200px";
                     this.populateDropDownDataForNcGenericPopup1(additionalParams);
+                } else if(typePopup == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                    this.populateDropdownDataForNcClosurePop4(additionalParams);
                 }
+
+
                 params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
              });
@@ -237,6 +241,23 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
+
+    populateDropdownDataForNcClosurePop4(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "testTypeCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "activityCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_ACTIVITY_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "temperatureCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "faultCorrectedCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc}  }),
         };
     }
 }
