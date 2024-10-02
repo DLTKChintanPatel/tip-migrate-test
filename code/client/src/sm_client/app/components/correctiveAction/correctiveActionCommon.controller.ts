@@ -85,6 +85,8 @@ export interface CaTaskPlanExtended extends CaTaskPlanDTO {
     inspectCompleteIsEditable?: boolean;
     isTaskCompleting?: boolean;
     isTaskReopening?: boolean;
+    isExpanded?: boolean;
+    isDateExtendedUpdated?: boolean;
 }
 
 

@@ -7,6 +7,7 @@ import { MemoResponseDTO } from "../../../common/dataservice/dto/memoResponseDTO
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { CaData } from "../correctiveAction.domain";
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 
 @Injectable({
     providedIn: "root"
@@ -176,6 +177,15 @@ export class CaTaskPlanService {
                 "caption":      lang["IS_TEXT_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'left',
+                "dataField":    'reasonDateExtended',
+                "caption":      lang['REASON_DATE_EXTENDED'],
+                "allowEditing": false,
+                cellTemplate: (container, options) => {
+                    viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                }
             },
         ];
         return columns;
