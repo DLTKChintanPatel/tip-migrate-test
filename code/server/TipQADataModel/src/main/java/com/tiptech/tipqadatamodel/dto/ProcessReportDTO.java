@@ -7,7 +7,6 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import java.util.List;
 
 public class ProcessReportDTO {

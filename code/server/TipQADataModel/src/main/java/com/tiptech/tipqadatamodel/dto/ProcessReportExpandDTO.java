@@ -1,7 +1,6 @@
 // LINT_TAG EE17EC69FCD24CBE270398A3DD296A8E18E143102DC6E0065458EBC984EBB245
 package com.tiptech.tipqadatamodel.dto;
 
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import java.util.List;
 
 public class ProcessReportExpandDTO {
