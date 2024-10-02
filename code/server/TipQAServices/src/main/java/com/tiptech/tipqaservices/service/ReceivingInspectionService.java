@@ -3417,7 +3417,7 @@ public class ReceivingInspectionService {
         BigDecimal lotQty = !isNull(riRecord.getLotQty()) ? riRecord.getLotQty() : BigDecimal.ZERO;
         Long numberRowsPerPiece = !isNull(critList.get(0).getNumberRowsPerPiece()) ? critList.get(0).getNumberRowsPerPiece() : 1;
 
-        if(!isNull(riRecord.getLotQty()) && BigDecimal.valueOf(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
+        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
             validationType = ValidationType.Validation;
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
