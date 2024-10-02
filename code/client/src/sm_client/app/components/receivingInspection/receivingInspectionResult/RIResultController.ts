@@ -34,7 +34,6 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
-import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
@@ -1716,37 +1715,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             return '';
         }
     }
-
-    // async createInstResultCombinedAttachmentGrp(): Promise<number> {
-    //     let attachListToCombine: AttachmentRequestDTO[] = [];
-    //     if(this.domain.riSetup.critInstToNc == 'T') {
-    //         let attachment = {
-    //             attachmentGrp:  this.domain.selectedCriteria ? this.domain.selectedCriteria.instAttachmentGrp : 0,
-    //             businessUnit:   this.domain.selectedCriteria ? this.domain.selectedCriteria.originatingBusinessUnit : "",
-    //             moduleType:     "RI"
-    //         };
-    //         attachListToCombine.push(attachment);
-    //     }
-    //     if(this.domain.riSetup.critRmrkToNc == 'T') {
-    //         let attachment = {
-    //             attachmentGrp:  this.domain.selectedCriteria ? this.domain.selectedCriteria.resultAttachmentGrp : 0,
-    //             businessUnit:   this.domain.selectedCriteria ? this.domain.selectedCriteria.businessUnit : "",
-    //             moduleType:     "RI"
-    //         }
-    //         attachListToCombine.push(attachment);
-    //     }
-    //     if(attachListToCombine.length > 0) {
-    //         let params: CombineAttachmentRequestDTO = {
-    //             attachListToCombine: attachListToCombine,
-    //             destBusinessUnit:    this.domain.selectedCriteria.businessUnit,
-    //             destModuleType:      "NC"
-    //         }
-    //         const data = await firstValueFrom(this.receivingInspectionService.getCombinedAttachmentGrp(params));
-    //         return Promise.resolve(data);
-    //     } else {
-    //         return Promise.resolve(0);
-    //     }
-    // }
 
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
         let allAttachListToCombine: CombineAttachmentRequestDTO[] = []

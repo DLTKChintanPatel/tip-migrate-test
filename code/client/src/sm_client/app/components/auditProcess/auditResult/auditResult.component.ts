@@ -2598,6 +2598,47 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         return firstLetter + secondLetter;
     }
 
+    async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+
+        for (let i = 0;i < criteriaList.length;i++) {
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
+                let attachment = {
+                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0,
+                    businessUnit:   criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
+                    moduleType:     "AM"
+                };
+                attachListToCombine.push(attachment);
+
+                attachment = {
+                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.resultAttachmentGrp : 0,
+                    businessUnit:   criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
+                    moduleType:     "AM"
+                }
+                attachListToCombine.push(attachment);
+                let list: CombineAttachmentRequestDTO = {
+                    attachListToCombine: attachListToCombine,
+                    destBusinessUnit:    criteriaList[i].amResult? criteriaList[i].amResult.businessUnit : "",
+                    destModuleType:      "CA"
+                }
+                allAttachListToCombine.push(list);
+            }
+
+        }
+
+        if (allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.auditResultService.getCombinedAttachmentGrp(params));
+            let combinedAttachGrpList = data.combinedAttachmentGrpList;
+            for ( let i = 0; i < criteriaList.length; i++) {
+                listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+            }
+        }
+    }
+
     async generateCalineDList() {
         let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
@@ -2659,44 +2700,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             };
             caLineDList.push(caLineObject);
         }
-        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
 
-        for (let i = 0;i < selectedCriterias.length;i++) {
-            let attachListToCombine: AttachmentRequestDTO[] = [];
-            if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
-                let attachment = {
-                    attachmentGrp:  selectedCriterias[i].amResult ? selectedCriterias[i].amResult.instAttachmentGrp : 0,
-                    businessUnit:   selectedCriterias[i].amResult ? selectedCriterias[i].amResult.origBusinessUnit : "",
-                    moduleType:     "AM"
-                };
-                attachListToCombine.push(attachment);
-
-                attachment = {
-                    attachmentGrp:  selectedCriterias[i].amResult ? selectedCriterias[i].amResult.resultAttachmentGrp : 0,
-                    businessUnit:   selectedCriterias[i].amResult ? selectedCriterias[i].amResult.businessUnit : "",
-                    moduleType:     "AM"
-                }
-                attachListToCombine.push(attachment);
-                let list: CombineAttachmentRequestDTO = {
-                    attachListToCombine: attachListToCombine,
-                    destBusinessUnit:    selectedCriterias[i].amResult? selectedCriterias[i].amResult.businessUnit : "",
-                    destModuleType:      "CA"
-                }
-                allAttachListToCombine.push(list);
-            }
-
-        }
-
-        if(allAttachListToCombine.length > 0) {
-            let params: AllCombineAttachmentRequestDTO = {
-                allAttachListToCombine: allAttachListToCombine,
-            }
-            const data = await firstValueFrom(this.auditResultService.getCombinedAttachmentGrp(params));
-            let combinedAttachGrpList = data.combinedAttachmentGrpList;
-            for ( let i = 0; i < selectedCriterias.length; i++) {
-                caLineDList[i].attachmentGrp = combinedAttachGrpList[i];
-            }
-        }
+        await this.createInstResultCombinedAttachmentGrp(caLineDList, selectedCriterias);
 
         return caLineDList;
     }

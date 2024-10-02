@@ -36,7 +36,6 @@ import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSav
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 import { GetTotalNcQtyForLinkedNCRequestDTO } from "../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
-import { CombineAttachmentRequestDTO } from "../../common/dataservice/dto/combineAttachmentRequestDTO.model";
 import { AllCombineAttachmentRequestDTO } from "../../common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 
 @Injectable({
