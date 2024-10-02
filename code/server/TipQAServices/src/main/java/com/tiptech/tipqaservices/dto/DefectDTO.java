@@ -30,6 +30,7 @@ public class DefectDTO {
     private String componentPart;
     private String componentSerial;
     private String refDesignator;
+    private long attachmentGrp;
     public String getCritCode() {
         return critCode;
     }
@@ -152,6 +153,12 @@ public class DefectDTO {
     public void setRefDesignator(String refDesignator){
         this.refDesignator = refDesignator;
     }
-    
-    
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
 }
