@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
@@ -179,6 +180,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -1384,6 +1386,9 @@ public class NonconformanceReportService {
             updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
             letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
             letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), true);
+            letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
         }
     }
     
@@ -1814,6 +1819,9 @@ public class NonconformanceReportService {
             updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
             letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
             letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), false);
+            letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
         }
     }
 
@@ -1997,6 +2005,26 @@ public class NonconformanceReportService {
             updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
             letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
             letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), false);
+            letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
+        }
+    }
+
+    void filterNcPredispPop9ListForSpecificScreen(List<NcGenericPop10> ncGenericPop10List, boolean isFromDiscrepancy) {
+        for (Iterator<NcGenericPop10> iterator = ncGenericPop10List.iterator(); iterator.hasNext(); ) {
+            NcGenericPop10 ncGenericPop10 = iterator.next();
+            if ((isFromDiscrepancy && ncGenericPop10.getLineNumber() > 0) || (!isFromDiscrepancy && ncGenericPop10.getLineNumber() == 0)) {
+                iterator.remove();
+            }
+        }
+    }
+
+    boolean addLineNumberToTipPopupRequestDTO(long popupId) {
+        if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            return true;
+        } else {
+            return false;
         }
     }
     
