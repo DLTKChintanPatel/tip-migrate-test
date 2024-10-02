@@ -2220,4 +2220,11 @@ export class NonconformanceCommonController extends BaseComponentController {
                     return {"name": code.manufacturer, "description": code.manufacturerDesc}})
         };
     }
+
+    populateDropDownDataForNcPredisp9(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "postMortemAnalysisCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE && code.rstatus == 'A').map((code) => {
+                return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
 }

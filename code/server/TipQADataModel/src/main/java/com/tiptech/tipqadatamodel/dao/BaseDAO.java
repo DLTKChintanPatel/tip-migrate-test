@@ -36,6 +36,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+
 public class BaseDAO {
     
     @Autowired
@@ -708,5 +710,25 @@ public class BaseDAO {
     private boolean isComparisonSymbol(String symbol) {
         final List<String> compSymbols = Arrays.asList(">", ">=", "=>", "<", "<=", "=<", "=");
         return compSymbols.contains(symbol);
+    }
+
+    public boolean saveOrUpdateWithHist(Object currentObject, Object histObject){
+        Transaction tx = null;
+        boolean isSuccess = false;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(currentObject);
+            copyProperties(currentObject, histObject);
+            session.save(histObject);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }
+        return isSuccess;
     }
 }
