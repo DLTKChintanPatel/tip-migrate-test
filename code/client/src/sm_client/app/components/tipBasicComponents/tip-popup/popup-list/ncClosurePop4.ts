@@ -199,9 +199,20 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "dataSourceName":       "currentPopupData",
             "bindValue":            "mtlIssueInd",
             "ngChangeEvent":        self.dataModified.bind(self),
-            "cssClass":             "col-sm-1",
-            "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+            "cssClass":             "col-sm-9",
+            "cssClassLabel":        "col-sm-9",
+            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+            "cssStyleParent":       { 'padding-right': '0'}
+        },
+        {
+            "id":                   "applicationForConProdPermitlabel",
+            "elementType":          "tippopuplabel",
+            "displayLabelID":       "READ_ONLY_FIELD",
+            "isVisible":            true,
+            "cssClassLabel":        "col-sm-12",
+            "cssStyle":             {'text-align': 'left'},
+            "cssClassParent":       "col-sm-2 tip-pop-up-parent-div",
+            "cssStyleParent":       {'height': '44px', 'padding-left': '0'}
         },
     ];
 
