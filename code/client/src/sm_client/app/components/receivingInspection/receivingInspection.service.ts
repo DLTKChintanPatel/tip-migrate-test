@@ -36,6 +36,7 @@ import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSav
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 import { GetTotalNcQtyForLinkedNCRequestDTO } from "../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
+import { AllCombineAttachmentRequestDTO } from "../../common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -227,6 +228,10 @@ export class ReceivingInspectionService {
         );
     }
 
+    
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+    }
 
 
     getPurchasingDetailsColumns(lang: Map<string, string> ) {
