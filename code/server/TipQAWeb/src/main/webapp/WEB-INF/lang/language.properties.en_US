@@ -12132,3 +12132,4 @@ ACTIVITY_CODE=Activity Code
 FAULT_CORRECTED_CODE=Fault Corrected Code
 TEST_TYPE_CODE=Test Type Code
 TEMPERATURE_CODE=Temperature Code
+READ_ONLY_FIELD=(Read Only)
