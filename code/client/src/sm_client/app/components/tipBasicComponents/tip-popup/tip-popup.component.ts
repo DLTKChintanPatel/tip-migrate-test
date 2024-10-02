@@ -106,27 +106,28 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     clickPopupOkFunction() {
-        if(this.isDataSaveEnabled) {
-            if (this.isPreview || !this.dataEdited) {
-                hideModal('#tipPopupModal');
-            } else {
-                let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
-                this.tipPopupService.saveTipPopupData(params).subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        hideModal('#tipPopupModal');
+        this.validatePopupDataBeforeSaving().then((isPopupValid) => {
+            if(this.isDataSaveEnabled && isPopupValid) {
+                if (this.isPreview || !this.dataEdited) {
+                    hideModal('#tipPopupModal');
+                } else {
+                    let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
+                    this.tipPopupService.saveTipPopupData(params).subscribe(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else {
+                            hideModal('#tipPopupModal');
+                        }
+                    });
+                    if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
+                        this.onOkClicked.emit({record: this.record, letter: this.letter});
                     }
-                });
+                }
+            } else {
+                let warningMessage = this.getVariMessage('COULD_NOT_CHNG_POP_INFO');
+                this.showWarningMessage(warningMessage);
             }
-        } else {
-            let warningMessage = this.getVariMessage('COULD_NOT_CHNG_POP_INFO');
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-        }
-
-        if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
-            this.onOkClicked.emit({record: this.record, letter: this.letter});
-        }
+        });
     }
 
     allRequiredFieldsPopulatedForPopup() : boolean {
@@ -274,6 +275,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData.lineNumber = this.lineNumber;
             this.currentPopupData.ncLetter = this.letter;
             Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
         } else {
             return Promise.resolve();
         }
@@ -462,6 +465,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.copyCommonDataFromOrigToHist();
         if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
+        } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
+            return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
         } else {
             return Promise.resolve();
         }
@@ -534,7 +539,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
     }
 
-    getVariMessage(keyFori18nTranslation) {
+    getVariMessage(keyFori18nTranslation: string) {
         /** Trim the key first and then
          * if it exists in property file return value  else return key
          **/
@@ -543,6 +548,43 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             translatedi18nPropertyValue = this.lang[translatedi18nPropertyValue];
         }
         return translatedi18nPropertyValue;
+    }
+
+    validatePopupDataBeforeSaving(): Promise<boolean> {
+        if(this.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            return this.validateCaConclusionPopupDataBeforeSaving();
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    validateCaConclusionPopupDataBeforeSaving(): Promise<boolean> {
+        if(!this.isRequired) {
+            return Promise.resolve(true);
+        }
+
+        let emptyCodeList = [];
+        if (isNullOrUndefined(this.currentPopupData["validationRequired"])) {
+            emptyCodeList.push(this.getVariMessage("VALIDATION_REQUIRED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["verified"])) {
+            emptyCodeList.push(this.getVariMessage("VERIFIED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["caEffectivityRequired"])) {
+            emptyCodeList.push(this.getVariMessage("CA_EFFECTIVITY_REQUIRED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["adverseEffectOnDevice"])) {
+            emptyCodeList.push(this.getVariMessage("ADVERSE_EFFECT_ON_DEVICE"));
+        }
+
+        if(emptyCodeList.length == 0) {
+            return Promise.resolve(true);
+        } else {
+            let errorMessage = this.getVariMessage("NO_CODE_POPULATED_FOR_POPUP").replace('%1%', emptyCodeList.join(", "));
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
     }
 
     modifyDataToBeSaved(popupParams: TipPopupRequestResponseDTO): void {

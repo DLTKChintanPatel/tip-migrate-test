@@ -2296,7 +2296,7 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
-            if (!isNull(inventory.getPartNumber())) {
+            if (!isNullorEmpty(inventory.getPartNumber())) {
                 TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
                 calculateExpirationDates(inventory, partData);
             }

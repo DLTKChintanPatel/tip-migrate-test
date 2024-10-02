@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -21,6 +22,9 @@ public class TipPopupMapUtilService {
 
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
 
     public Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> getTipPopupDataFetchFunctionMap() {
         Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> tipPopupDataFetchFunctionMap = new HashMap<>();
@@ -41,6 +45,7 @@ public class TipPopupMapUtilService {
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue(), nonconformanceService::getNcPurchasingPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), nonconformanceService::getNcGenericPop10Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue(), nonconformanceService::getNcGenPopup1Data);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), correctiveActionService::getCaConclusionPopupData);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
     }
@@ -63,6 +68,7 @@ public class TipPopupMapUtilService {
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), nonconformanceService::saveNcConcProdPermitPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue(), nonconformanceService::saveNcPurchasingPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue(), nonconformanceService::saveNcGenPopup1Data);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), correctiveActionService::saveCaConclusionPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), nonconformanceService::saveNcGenericPop10Data);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
@@ -93,6 +99,7 @@ public class TipPopupMapUtilService {
         String[] menuAccessKeyListForNcClsPopup = {"NCfrmNcProcess65", "NCtsClosure349"};
         String[] menuAccessKeyListForNcGenPopup1 = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsDisposition349",
                 "NCtsClosure349", "NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
+        String[] menuAccessKeyListForCaConclusionPopup = {"CAfrmCaProcess1", "CAtsFollowup336"};
         String[] menuAccessKeyListForNcPredispositionPopup9 = {"NCfrmNcProcess65", "NCtsCreatePrePredis349", "NCtsDisposition349", "NCtsClosure349"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
@@ -110,6 +117,7 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), menuAccessKeyListForNcClsPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue(), menuAccessKeyListForNcPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue(), menuAccessKeyListForNcGenPopup1);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), menuAccessKeyListForCaConclusionPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), menuAccessKeyListForNcPredispositionPopup9);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.

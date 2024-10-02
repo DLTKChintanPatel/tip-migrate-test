@@ -12136,4 +12136,4 @@ FIELD_D=D
 FIELD_E=E
 COULD_NOT_CHNG_POP_INFO=Could not post changes to Pop Up information
 NC_PREDISP_POPUP_9=Nc Predisposition Popup(9)
-
+NO_CODE_POPULATED_FOR_POPUP=No %1% Codes have been populated for this Pop Up. Please enter a value before continuing to process.
