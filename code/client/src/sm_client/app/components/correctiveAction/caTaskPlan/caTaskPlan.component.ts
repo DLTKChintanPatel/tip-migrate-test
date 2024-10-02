@@ -106,6 +106,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	followUpTextChanged: boolean = false;
 	canEditTextBox: boolean;
     taskPlanGridDataCopy: CaTaskPlanDTO[];
+	reasonDateExtended: string;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -562,6 +563,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 	}
 
+	reasonDateExtendedModalOkClicked () {
+
+	}
+
+	reasonDateExtendedCancel () {
+
+	}
+
 	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, fromInsertTask: boolean = false, isButtonClicked: boolean = false): Promise<void> {
 		// let deferred = this.$q.defer();
 		// deferred.resolve([]);
@@ -843,7 +852,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 "escsn":                 1,
                 "taskSequence":          taskSequence,
                 "followupText":          null,
-                "taskPlanText":          selectedRows[i].caTaskCodeText
+                "taskPlanText":          selectedRows[i].caTaskCodeText,
+				"reasonDateExtended":      ''
             };
 			this.caTaskPlanGridData.push(taskObject);
         }
