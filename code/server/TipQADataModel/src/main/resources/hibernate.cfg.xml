@@ -841,12 +841,12 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgPersonnelBumJob.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalResult.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalStdUsed.hbm.xml"/>
-   	<mapping resource="com/tiptech/tipqadatamodel/domain/StgGtTstStation.hbm.xml"/>
-   	<mapping resource="com/tiptech/tipqadatamodel/domain/SnSpecInstReviewHist.hbm.xml"/>
+   	    <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtTstStation.hbm.xml"/>
+   	    <mapping resource="com/tiptech/tipqadatamodel/domain/SnSpecInstReviewHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrAttachments.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroups.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroupsHist.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardConfig.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardConfig.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgAltItem.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GUiAssetSpecData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnAssetCustomData.hbm.xml"/>
@@ -971,7 +971,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventPartNumberRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventSegmentRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormatEmailHistory.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlan.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlan.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlanHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmApprovals.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlanTmplt.hbm.xml"/>
@@ -991,7 +991,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtInventoryTrans.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumableUse.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialAssign.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQueryAcIdRel.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQueryAcIdRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtAssetToStockRoomRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ExternalClockData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmPgrpToCritHist.hbm.xml"/>
@@ -1022,9 +1022,12 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop8.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop5.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop1.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcPdPopup.hbm.xml" />
-    </session-factory>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopupHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop10.hbm.xml" />
+	</session-factory>
 </hibernate-configuration>

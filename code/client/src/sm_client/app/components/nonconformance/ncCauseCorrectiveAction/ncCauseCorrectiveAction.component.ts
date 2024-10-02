@@ -1718,7 +1718,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeDisPopup 
+        return !this.ncType?.typeCaPopup 
                 || this.isFromNcUIConfig 
                 || !this.domain.relatedNcTypeAllowsEdit 
                 || !this.ncLineItem 

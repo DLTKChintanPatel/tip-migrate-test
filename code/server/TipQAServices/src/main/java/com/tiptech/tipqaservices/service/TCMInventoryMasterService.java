@@ -2296,7 +2296,7 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
-            if (!isNull(inventory.getPartNumber())) {
+            if (!isNullorEmpty(inventory.getPartNumber())) {
                 TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
                 calculateExpirationDates(inventory, partData);
             }
@@ -2648,6 +2648,14 @@ public class TCMInventoryMasterService {
         }
         if( !isNull(req.getNewShelfLifeWipExpirationDate())) {
             transactionRecord.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
+            isUpdated = true;
+        }
+        if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            transactionRecord.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+            isUpdated = true;
+        }
+        if(!isNull(req.getNewHandlingLifeExpirationDate())) {
+            transactionRecord.setHandlingLifeExpirationDate(req.getNewHandlingLifeExpirationDate());
             isUpdated = true;
         }
         if(isUpdated) {
