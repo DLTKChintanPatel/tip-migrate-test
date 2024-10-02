@@ -161,16 +161,16 @@ export class TipPopupService {
     validateCaConclusionPopupData(self: TipPopupComponent): string {
         let emptyCodeList = [];
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.validationRequiredList", [])) == 0) {
-            emptyCodeList.push(self.lang['VALIDATION_REQUIRED']);
+            emptyCodeList.push(self.getVariMessage('VALIDATION_REQUIRED'));
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.verifiedList", [])) == 0) {
-            emptyCodeList.push(self.lang['VERIFIED']);
+            emptyCodeList.push(self.getVariMessage('VERIFIED'));
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.caEffectivityRequiredList", [])) == 0) {
-            emptyCodeList.push(self.lang['CA_EFFECTIVITY_REQUIRED']);
+            emptyCodeList.push(self.getVariMessage('CA_EFFECTIVITY_REQUIRED'));
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.adverseEffectOnDeviceList", [])) == 0) {
-            emptyCodeList.push(self.lang['ADVERSE_EFFECT_ON_DEVICE']);
+            emptyCodeList.push(self.getVariMessage('ADVERSE_EFFECT_ON_DEVICE'));
         }
         return emptyCodeList.join(", ");
     }

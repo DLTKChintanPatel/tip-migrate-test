@@ -10106,9 +10106,7 @@ public class NonconformanceService {
             if(!isNullorEmpty(ncConclusionPopup.getIsCommentsRevised()) && ncConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
                 ncConclusionPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), ncConclusionPopup.getBusinessUnit(), ncConclusionPopup.getCommentsText(), 0L));
             }
-            codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopup);
-            copyProperties(ncConclusionPopup, ncConclusionPopupHist);
-            codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopupHist);
+            codeMaintenanceUtilDAO.saveOrUpdateWithHist(ncConclusionPopup, ncConclusionPopupHist);
         }
         return new BaseDTO();
     }
