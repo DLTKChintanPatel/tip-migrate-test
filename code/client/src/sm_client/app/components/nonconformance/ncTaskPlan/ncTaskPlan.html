@@ -226,9 +226,10 @@
             <div class="modal-body">
                 <div class="col-sm-12 col-md-12">
                     <label> {{vari[0].COMMENTS}} </label>
+                    <span class="required">*</span>
                     <div style="text-align: center;">
-                        <textarea id='reasonDateExtendedHTMLEditor' [(ngModel)]="reasonDateExtended" 
-                        rows="8"
+                        <textarea class="required-field" id='reasonDateExtendedHTMLEditor' [(ngModel)]="reasonDateExtended" 
+                        rows="8" maxlength="255"
                         style="width: 100%; max-width: 100%; height: auto; min-height: 150px;"
                         ></textarea>
                     </div> 

@@ -228,12 +228,14 @@ export function viewMoreViewLessFeature (container: any, options: any, columnNam
         if (content.length > maxLength) {
             const toggleLink = document.createElement('a');
             toggleLink.style.marginLeft = '5px';
+            toggleLink.style.setProperty("color", "#173415", "important");
+            toggleLink.style.textDecoration = 'underline';
             toggleLink.innerText = isExpanded ? 'View Less' : 'View More';
             toggleLink.href = '#';
             toggleLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            rowData.isExpanded = !rowData.isExpanded;
-            updateContent();
+                e.preventDefault();
+                rowData.isExpanded = !rowData.isExpanded;
+                updateContent();
             });
             container.append(toggleLink);
         }

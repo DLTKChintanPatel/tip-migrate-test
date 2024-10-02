@@ -917,7 +917,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
                 let updatedDateExtendedValue = this.ncTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
                 if (dateExtendedValue != updatedDateExtendedValue) {
-                    this.reasonDateExtended = this.ncTaskPlanGridData[i].reasonDateExtended;
                     isDateExtendedUpdated = true;
                     break;
                 }
@@ -925,6 +924,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         if (isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
+            this.reasonDateExtended = '';
             showModal('#reasonDateExtendedModal');
             return false;
         }
@@ -932,10 +932,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     reasonDateExtendedModalOkClicked() {
-        this.ncTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
-        this.ncTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-        hideModal('#reasonDateExtendedModal');
-        this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, false, false, false, true, this.isSaveButtonClicked);
+        if (this.reasonDateExtended.trim() == '') {
+            this.reasonDateExtendedCancel();
+        } else {
+            this.ncTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+            this.ncTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            hideModal('#reasonDateExtendedModal');
+            this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, false, false, false, true, this.isSaveButtonClicked);
+        }
     }
 
     reasonDateExtendedCancel() {
