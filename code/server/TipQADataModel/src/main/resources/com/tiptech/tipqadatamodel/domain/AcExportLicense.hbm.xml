@@ -148,4 +148,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_AC_EXPORT_LICENSE_BUSINESS_UNIT_ELSN_R_STATUS" ON "AC_EXPORT_LICENSE" ("BUSINESS_UNIT", "ELSN", "R_STATUS", "IS_LICENSE_DELETED", "EXPORT_DATE_VALID")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>
