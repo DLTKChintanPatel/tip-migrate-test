@@ -81,6 +81,7 @@ import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
+import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -2487,7 +2488,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     private List<PopupReportDTO> preparePopupDataSourceForCaProcessReportByIdList(List<Long> popupIdList, long caSn, String letter, String businessUnit) {
         List<PopupReportDTO> tabPopupDataList = new ArrayList<>();
         for(Long popupId: popupIdList) {
-            List<Object> popupReportDTOList = new ArrayList<>();
+            List<PopupReportData> popupReportDTOList = new ArrayList<>();
             TipPopupRequestDTO popupRequestDTO = new TipPopupRequestDTO(popupId, caSn, letter, true, businessUnit);
             TipPopupRequestResponseDTO popupResponseDTO = commonCodeMaintService.getTipPopupData(popupRequestDTO);
 
@@ -2502,8 +2503,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         return tabPopupDataList;
     }
 
-    private List<Object> prepareCaConclusionPopupForReport(List<CaConclusionPopup> caConclusionPopupList) {
-        List<Object> popupReportDTOList = new ArrayList<>();
+    private List<PopupReportData> prepareCaConclusionPopupForReport(List<CaConclusionPopup> caConclusionPopupList) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
         if(!ListUtils.isListNullOrEmpty(caConclusionPopupList)) {
             for (CaConclusionPopup caConclusionPopup : caConclusionPopupList) {
                 CaConclusionPopupReportDTO reportDTO = new CaConclusionPopupReportDTO();
