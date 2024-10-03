@@ -3,8 +3,6 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
-import static java.util.Objects.isNull;
-
 public class ProcessReportExpandDTO {
 
     private String letter;
