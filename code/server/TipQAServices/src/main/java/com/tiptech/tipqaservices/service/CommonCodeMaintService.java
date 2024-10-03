@@ -5432,10 +5432,11 @@ public class CommonCodeMaintService {
 
     public BaseDTO deleteGtTypeRecord(GtTypeRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GtMaster> gtMaster = gtMasterDAO.getGtMasterByGType(request.getGtype(), request.getBusinessUnit());
         if (gtMaster.isEmpty()){
-            gtTypeDAO.deleteGtTypeRecord(request.getGtype(), request.getBusinessUnit());
+            GtType gtType = gtTypeDAO.getGtType(request.getGtype(), request.getBusinessUnit(), businessUnits);
+            gtTypeDAO.deleteObjects(Arrays.asList(gtType.getGtTypeExt(), gtType));
             deleteGtTypeRelations(request.getGtype(), request.getBusinessUnit());
         } else {
             response.setMessage("CANNOT_DELETE_GT_TYPE");
