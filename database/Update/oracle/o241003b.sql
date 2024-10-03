@@ -2,13 +2,12 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 10/02/2024
+       date: 10/03/2024
    versions: 10.19
       issue: 2226795
-       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in CA_TYPE amd CA_TYPE_HIST tables.
+       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in CA_TYPE, CA_TYPE_HIST tables and REASON_DATE_EXTENDED field in CA_TASK_PLAN and CA_TASK_PLAN_HIST tables.
 */
 
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
@@ -16,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o241002z';
+  filename := 'o241003b';
   res := update_begin_step(filename, '10.19');
 	
 	IF res = 1 THEN

@@ -1208,6 +1208,15 @@ public class CorrectiveActionService extends BaseDAO {
 
     private void updateTaskPlan(CaTaskPlanDTO caTaskPlanDTO, CaTaskPlan caTaskPlanOrig, CaTaskPlanUpdateDTO request, CaTaskPlanListDTO response, Correct caRecord, CaTypeHistDTO caTypeHistObj) throws SQLException, Exception {
         Date dateToday = dateUtils.getCurrentUTCDate();
+
+        //Change in date extended
+        if((!isNull(caTaskPlanDTO.getDateExtended()) && isNull(caTaskPlanOrig.getDateExtended())) || (( !isNull(caTaskPlanDTO.getDateExtended()) && !caTaskPlanDTO.getDateExtended().equals(caTaskPlanOrig.getDateExtended())))){
+            caTaskPlanDTO.setExtendedBy(request.getLoginId());
+        }else if(isNull(caTaskPlanDTO.getDateExtended())){
+            caTaskPlanDTO.setExtendedBy(null);
+            caTaskPlanDTO.setReasonDateExtended("");
+        }
+
         //Clear last escalation id on assignedTo field change
         if ((caTaskPlanDTO.getAssignTo() != null && caTaskPlanOrig.getAssignTo() != null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) {
             caTaskPlanDTO.setLastEscLoginid(null);

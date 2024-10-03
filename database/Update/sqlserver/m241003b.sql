@@ -2,17 +2,17 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 10/02/2024
+       date: 10/03/2024
    versions: 10.19
       issue: 2226795
-       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in NC_TYPE amd NC_TYPE_HIST tables.
+       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in CA_TYPE, CA_TYPE_HIST tables and REASON_DATE_EXTENDED field in CA_TASK_PLAN and CA_TASK_PLAN_HIST tables.
 */
 
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm241002a'
+select @filename = 'm241003b'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
@@ -41,13 +41,13 @@ BEGIN
 	end;
 	
 	set @ex = dbo.columnExists('CA_TASK_PLAN', 'REASON_DATE_EXTENDED');
-	if @ex > 0
+	if @ex < 1
 	begin
 		ALTER TABLE CA_TASK_PLAN ADD REASON_DATE_EXTENDED NVARCHAR(255) NULL;
 	end;
 	
-	set @ex = dbo.columnExists('CA_TASK_PLAN_HIST', 'DESCRIPTION');
-	if @ex > 0
+	set @ex = dbo.columnExists('CA_TASK_PLAN_HIST', 'REASON_DATE_EXTENDED');
+	if @ex < 1
 	begin
 		ALTER TABLE CA_TASK_PLAN_HIST ADD REASON_DATE_EXTENDED NVARCHAR(255) NULL;
 	end;
