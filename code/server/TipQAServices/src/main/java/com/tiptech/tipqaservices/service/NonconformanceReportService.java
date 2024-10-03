@@ -90,6 +90,7 @@ import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
@@ -2008,6 +2009,8 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
             filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), false);
             letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue()) {
+            letter.setNcClsPopup1List(getNcClsPop1DataForReport(popupData));
         }
     }
 
@@ -2022,6 +2025,8 @@ public class NonconformanceReportService {
 
     boolean addLineNumberToTipPopupRequestDTO(long popupId) {
         if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            return true;
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue()) {
             return true;
         } else {
             return false;
@@ -3420,5 +3425,21 @@ public class NonconformanceReportService {
             ncGenPop1PrintReportList.add(ncGenPop1PrintReport);
         }
         return ncGenPop1PrintReportList;
+    }
+
+    private List<NcClsPopup1ReportDTO> getNcClsPop1DataForReport(TipPopupRequestResponseDTO popupData) {
+        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
+        List<NcClsPopup> ncClsPopup1List = popupData.getNcClsPopup1List();
+        List<NcClsPopup1ReportDTO> ncClsPopup1ListForReport = new ArrayList<>();
+        for (NcClsPopup ncClsPopup : ncClsPopup1List) {
+            NcClsPopup1ReportDTO ncClsPop1PrintReport = new NcClsPopup1ReportDTO();
+            BeanUtils.copyProperties(ncClsPopup, ncClsPop1PrintReport);
+            ncClsPop1PrintReport.setInspDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getInspDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setMfgDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getMfgDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setLicDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getLicDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setNcLetterAndLineNumber(ncClsPopup.getNcLetter() + ncClsPopup.getLineNumber());
+            ncClsPopup1ListForReport.add(ncClsPop1PrintReport);
+        }
+        return ncClsPopup1ListForReport;
     }
 }
