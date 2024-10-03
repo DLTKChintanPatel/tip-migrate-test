@@ -14,9 +14,9 @@ import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/asset
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
-import { NgxSummernoteModule } from 'ngx-summernote';
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { SpecInstWithDataSegmentsModule } from "../../../tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.module";
+import { EditorModule } from '@tinymce/tinymce-angular'
 
 @NgModule({
     imports: [
@@ -32,8 +32,8 @@ import { SpecInstWithDataSegmentsModule } from "../../../tipCommonComponents/spe
       TipOperationUpdateFormModule,
       DxTextBoxModule,
       TipQaUiModule,
-      NgxSummernoteModule,
       SpecInstWithDataSegmentsModule,
+      EditorModule,
       UIRouterModule.forChild({
         states: [
             specificInstructionDetailsState
