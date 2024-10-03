@@ -1721,13 +1721,6 @@ public class NonconformanceReportService {
                  }
              }
 
-             if (shouldPopupInfoIncludeInReport(reportShouldPrint, ncType.getTypeDisPopup())) {
-                    letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
-                            ncRecord.getNcsn(), ncLineD.getLineNumber(), ncLineD.getNcLetter()));
-                    letter.setPopupId(ncType.getTypeDisPopup());
-             }
-
-
              if(includePopup && ((ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 67) || (ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 67))) {
                  NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncLineD.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncLineD.getBusinessUnit());
                  if (ncCostPopupData != null) {

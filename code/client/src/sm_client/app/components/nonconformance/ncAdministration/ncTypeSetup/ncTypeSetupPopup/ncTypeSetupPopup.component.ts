@@ -184,6 +184,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     isRequired: (isRequired === 'T') ? true : false,
                 }
                 let additionalParams: PopupAdditionalParamsType = {};
+
                 if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                     additionalParams.modalWidth = "1300px";
                     this.populateDropDownDataForNcPredisp7(additionalParams);
@@ -200,7 +201,6 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 } else if(typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                     this.populateDropdownDataForNcPredispPop9(additionalParams);
                 }
-
 
                 params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
