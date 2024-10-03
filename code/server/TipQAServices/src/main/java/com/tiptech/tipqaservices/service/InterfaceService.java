@@ -3049,29 +3049,37 @@ public class InterfaceService {
     }
 
     public List<String> getMissingColumnsInERPForReceiver(String mrpType) {
-        String[] missingColumns = {};
+        List<String> missingColumns;
+        List<String> commonMissingColumns = Arrays.asList(
+                "HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER", "INSP_ORIGIN", "STEP_ORDER",
+                "IS_SERIALIZED", "IS_TRACEABLE_CONTROLLED"
+        );
         switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
-            case DELTEK:
-                missingColumns = new String[]{"PURCH_PRICE", "HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
-                        "CUSTOMER_NUMBER", "ATTACHMENT_GRP", "PARENT_TRANSACTION_ID", "LOT_NUMBER", "WORK_ORDER",
-                        "STEP_ORDER_DESC", "INSP_ORIGIN", "TRANSACTION_TYPE", "PROJECT_ID", "TASK_ID", "STEP_ORDER",
-                        "ATTACHMENT_GRP", "ATTACHMENT_ONLY_UPDATE" };
-                break;
-            case ORACLE:
-                missingColumns = new String[]{"HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
+            case DELTEK -> {
+                missingColumns = new ArrayList<>(Arrays.asList(
+                        "PURCH_PRICE", "CUSTOMER_NUMBER", "ATTACHMENT_GRP", "PARENT_TRANSACTION_ID", "LOT_NUMBER",
+                        "WORK_ORDER", "STEP_ORDER_DESC", "TRANSACTION_TYPE", "PROJECT_ID", "TASK_ID", "ATTACHMENT_ONLY_UPDATE"
+                ));
+                missingColumns.addAll(commonMissingColumns);
+            }
+            case ORACLE -> {
+                missingColumns = new ArrayList<>(Arrays.asList(
                         "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE",
-                        "INSP_ORIGIN", "STEP_ORDER", "ATTACHMENT_GRP" , "ATTACHMENT_ONLY_UPDATE"};
-                break;
-            case SAP:
-                missingColumns = new String[] {"MANUFACTURER", "DATE_COMPLETED", "DUE_DATE", "LOT_NUMBER", "WORK_ORDER",
-                        "WAREHOUSE", "PROJECT", "INSP_PRIORITY", "FACTORY_CODE", "HOST_ORDER_NUMBER", "INSP_ORIGIN", "RELEASE_NUM",
-                        "PART_BUYER", "SITE_CODE", "HOST_PO_KEY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER", "STEP_ORDER", "STEP_ORDER_DESC",
-                        "CUSTOMER_NUMBER", "RECEIPT_LINE"};
-                break;
-            default:
-                break;
+                        "ATTACHMENT_GRP", "ATTACHMENT_ONLY_UPDATE"
+                ));
+                missingColumns.addAll(commonMissingColumns);
+            }
+            case SAP -> {
+                missingColumns = new ArrayList<>(Arrays.asList(
+                        "MANUFACTURER", "DATE_COMPLETED", "DUE_DATE", "LOT_NUMBER", "WORK_ORDER", "WAREHOUSE", "PROJECT",
+                        "FACTORY_CODE", "HOST_ORDER_NUMBER", "RELEASE_NUM", "PART_BUYER", "SITE_CODE", "STEP_ORDER_DESC",
+                        "CUSTOMER_NUMBER", "RECEIPT_LINE"
+                ));
+                missingColumns.addAll(commonMissingColumns);
+            }
+            default -> missingColumns = new ArrayList<>();
         }
-        return Arrays.asList(missingColumns);
+        return missingColumns;
     }
 
     public List<String> getMissingColumnsInERPForRouting(String mrpType)  {
