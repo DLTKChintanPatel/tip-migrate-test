@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
+import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
@@ -36,6 +37,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<CaConclusionPopup> caConclusionPopupList;
 
     private List<NcClsPopup> ncClsPopup1List;
+    private List<CaMarineLocationPopup> caMarineLocationPopupList;
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -168,5 +170,13 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcClsPopup1List(List<NcClsPopup> ncClsPopup1List) {
         this.ncClsPopup1List = ncClsPopup1List;
+    }
+
+    public List<CaMarineLocationPopup> getCaMarineLocationPopupList() {
+        return caMarineLocationPopupList;
+    }
+
+    public void setCaMarineLocationPopupList(List<CaMarineLocationPopup> caMarineLocationPopupList) {
+        this.caMarineLocationPopupList = caMarineLocationPopupList;
     }
 }
