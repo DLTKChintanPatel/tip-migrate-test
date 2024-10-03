@@ -8,7 +8,6 @@
        desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in NC_TYPE, NC_TYPE_HIST tables and REASON_DATE_EXTENDED field in NC_TASK_PLAN and NC_TASK_PLAN_HIST tables.
 */
 
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
