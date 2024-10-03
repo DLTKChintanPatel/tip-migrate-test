@@ -2,17 +2,17 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 09/24/2024
+       date: 10/03/2024
    versions: 10.19
       issue: 2066542
-       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in NC_TYPE amd NC_TYPE_HIST tables.
+       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in NC_TYPE, NC_TYPE_HIST tables and REASON_DATE_EXTENDED field in NC_TASK_PLAN and NC_TASK_PLAN_HIST tables.
 */
 
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm240924a'
+select @filename = 'm241003a'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
@@ -31,23 +31,23 @@ BEGIN
 	set @ex = dbo.columnExists('NC_TYPE', 'REQUIRE_COMMENT_ON_DATE_EXTENDED');
 	if @ex < 1
 	begin
-		ALTER TABLE NC_TYPE ADD REQUIRE_COMMENT_ON_DATE_EXTENDED NVARCHAR(1) NOT NULL DEFAULT 'F';
+		ALTER TABLE NC_TYPE ADD REQUIRE_COMMENT_ON_DATE_EXTENDED NVARCHAR(1) DEFAULT 'F' NOT NULL;
 	end;
 	
 	set @ex = dbo.columnExists('NC_TYPE_HIST', 'REQUIRE_COMMENT_ON_DATE_EXTENDED');
 	if @ex < 1
 	begin
-		ALTER TABLE NC_TYPE_HIST ADD REQUIRE_COMMENT_ON_DATE_EXTENDED NVARCHAR(1) NOT NULL DEFAULT 'F';
+		ALTER TABLE NC_TYPE_HIST ADD REQUIRE_COMMENT_ON_DATE_EXTENDED NVARCHAR(1) DEFAULT 'F' NOT NULL;
 	end;
 	
 	set @ex = dbo.columnExists('NC_TASK_PLAN', 'REASON_DATE_EXTENDED');
-	if @ex > 0
+	if @ex < 1
 	begin
 		ALTER TABLE NC_TASK_PLAN ADD REASON_DATE_EXTENDED NVARCHAR(255) NULL;
 	end;
 	
-	set @ex = dbo.columnExists('NC_TASK_PLAN_HIST', 'DESCRIPTION');
-	if @ex > 0
+	set @ex = dbo.columnExists('NC_TASK_PLAN_HIST', 'REASON_DATE_EXTENDED');
+	if @ex < 1
 	begin
 		ALTER TABLE NC_TASK_PLAN_HIST ADD REASON_DATE_EXTENDED NVARCHAR(255) NULL;
 	end;
