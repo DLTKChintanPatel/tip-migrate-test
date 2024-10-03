@@ -533,7 +533,7 @@ public class CorrectiveActionReportService {
                 discrepancyCustRec.add(copy);
             }
             fillCaDiscrepancyData(session, caDiscrepancyData, caRecord, reportLabels, attachMgr, request, discrepancyCustRec,
-                    custData, caType.getPrintDisPopup(), caType.getTypeDisPopup());
+                    custData);
             List<ProcessReportExpandDTO> caDiscData = new ArrayList<>();
             for (ProcessReportDTO item : caDiscrepancyData) {
                 ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
@@ -848,7 +848,7 @@ public class CorrectiveActionReportService {
     private void fillCaDiscrepancyData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                        Map<String, String> reportLabels, AttachmentManager attachMgr,
                                        CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                       List<CaCustomData> custData, String shouldPrintDisPopup, long dispositionPopupId) throws Exception {
+                                       List<CaCustomData> custData) throws Exception {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caDiscrepancy", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
@@ -988,20 +988,7 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
-
-            if(request.isIncludePopUpInformation() && "T".equals(shouldPrintDisPopup)) {
-                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(dispositionPopupId
-                        ,caRecord.getCasn(), caLetter.getCaLetter(), true));
-                letter.setCaGenericPop2List(popupData.getCaGenericPop2List());
-                addPopupDataToCaLetter(letter, popupData, dispositionPopupId);
-            }
             response.add(letter);
-        }
-    }
-
-    private void addPopupDataToCaLetter(ProcessReportDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
-        if (popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
-            letter.setCaGenericPop2List(popupData.getCaGenericPop2List());
         }
     }
 
@@ -1150,13 +1137,6 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
-
-            /*if(request.isIncludePopUpInformation() && "T".equals(shouldPrintDisPopup)) {
-                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(dispositionPopupId
-                        ,caRecord.getCasn(), caLetter.getCaLetter(), true));
-                letter.setCaGenericPop2List(popupData.getCaGenericPop2List());
-                addPopupDataToCaLetter(letter, popupData, dispositionPopupId);
-            }*/
 
             response.add(letter);
         }
