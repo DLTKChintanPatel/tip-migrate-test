@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 09/24/2024
+       date: 10/03/2024
    versions: 10.19
       issue: 2066542
-       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in NC_TYPE amd NC_TYPE_HIST tables.
+       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in NC_TYPE, NC_TYPE_HIST tables and REASON_DATE_EXTENDED field in NC_TASK_PLAN and NC_TASK_PLAN_HIST tables.
 */
 
 set serveroutput on;
@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o240924a';
+  filename := 'o241003a';
   res := update_begin_step(filename, '10.19');
 	
 	IF res = 1 THEN
