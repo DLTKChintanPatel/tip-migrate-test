@@ -1730,14 +1730,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
 	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
-		    || (this.caRecord?.caStatus === 'CLS' && editPopupWoReverseProperty === 'T' 
+		    || (!['CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T' 
 			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
 		    || (this.caRecord?.caStatus !== popupModalStatus && this.caRecord?.caStatus !== 'CLS' && 
 			    editPopupWoReverseProperty === 'T' && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
     }
 
-    caStatusPermitsAutoDisplay(ncStatus: string) {
-        return ncStatus == 'NEW' || ncStatus == "WCA" || ncStatus == 'FLW';
+    caStatusPermitsAutoDisplay(caStatus: string) {
+        return caStatus == 'NEW' || caStatus == "WCA" || caStatus == 'FLW';
     }
 
     isPopupComplete(frcCmplt: string, caLines: CalineD[] | CalineCaCo[], warningMessage?: string): boolean {
