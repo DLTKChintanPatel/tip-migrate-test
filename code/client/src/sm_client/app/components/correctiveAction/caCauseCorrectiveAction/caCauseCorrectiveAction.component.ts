@@ -1629,8 +1629,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	process (reassignTo?: string): Promise<void> {
         this.saveData().then( () => {
             let promise1 = this.loadCustomElementsDataForValidation(this.caData.calineCaCo);
-            let promise2 = this.checkPopupDataCompleted();
-            Promise.all( [ promise1, promise2 ] ).then( () => {
+            let checkPopupCompletePromise = this.checkPopupDataCompleted(this.caData.calineCaCo);
+            // Added checkPopupCompletePromise before all other promises because this is the promise with least complexity
+            Promise.all( [ checkPopupCompletePromise, promise1 ] ).then( () => {
                 if (this.validateRequiredFields()) {
                     this.processToWA(reassignTo);
                 }
@@ -2814,24 +2815,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         }
     }
 
-    isPopupRequired(): boolean {
-        return (this.caType?.frcCmpltCaPop == 'T' && this.caRecord?.caStatus == 'WCA');
-    }
-
     checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.caType && this.caType.frcDsplyCaPop == 'T' && (this.caStatusPermitsAutoDisplay(this.caRecord.caStatus))) ? true : false;
+        let isAutoDisplayPopup = (this.caType && this.caType.frcDsplyCaPop == 'T' && (this.isAllowedAutoDisplay(this.caRecord.caStatus)));
         if (isAutoDisplayPopup) {
            this.showCAPopUp();
         }
-    }
-
-    checkPopupDataCompleted(): Promise<void> {
-        return new Promise((resolve,reject) => {
-            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.caData.calineCaCo, null)) {
-                resolve();
-            } else {
-                reject();
-            }
-        });
     }
 }

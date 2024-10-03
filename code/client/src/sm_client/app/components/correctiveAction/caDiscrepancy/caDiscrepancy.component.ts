@@ -1482,8 +1482,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 // self.origIdx = self.scope.currentNumber;
                 let promise1 = this.preloadAllMemos();
                 let promise2 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
-				let promise3 = this.checkPopupDataCompleted();
-                Promise.all( [ promise1, promise2, promise3 ] ).then( () => {
+				let checkPopupCompletePromise = this.checkPopupDataCompleted(this.caDiscrepancyData.calineD);
+				// Added checkPopupCompletePromise before all other promises because this is the promise with least complexity
+                Promise.all( [ checkPopupCompletePromise, promise1, promise2 ] ).then( () => {
                     if ( this.validateCaLines() ) {
                         this.acceptedDescFailLetterList = [];
                         this.processToWCA(reassignTo);
@@ -2700,8 +2701,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.ca6mPopUpFindForm.loadComponent().then((element) => {
                     element.openCa6mPopUp(params);
                  });
-            }
-            if (this.caData.caTypes.typeDisPopup == 78) {
+            } else if (this.caData.caTypes.typeDisPopup == 78) {
                 let params = {
                     "casn":         this.caLineItem.casn,
                     "caLetter":     this.caLineItem.caLetter,
@@ -2917,24 +2917,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         }
     }
 
-    isPopupRequired(): boolean {
-        return (this.caType?.frcCmpltDisPop == 'T' && this.caRecord?.caStatus == 'NEW');
-    }
-
     checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.caType && this.caType.frcDsplyDisPop == 'T' && (this.caStatusPermitsAutoDisplay(this.caRecord.caStatus))) ? true : false;
+        let isAutoDisplayPopup = (this.caType && this.caType.frcDsplyDisPop == 'T' && (this.isAllowedAutoDisplay(this.caRecord.caStatus)));
         if (isAutoDisplayPopup) {
            this.showDispPopUp();
         }
-    }
-
-    checkPopupDataCompleted(): Promise<void> {
-        return new Promise((resolve,reject) => {
-            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.caDiscrepancyData.calineD, null)) {
-                resolve();
-            } else {
-                reject();
-            }
-        });
     }
 }

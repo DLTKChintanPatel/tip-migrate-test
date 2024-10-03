@@ -93,7 +93,7 @@ public class TipPopupMapUtilService {
 
     public Map<String, Object> getCommonCaPopupDataFetchMap(TipPopupRequestDTO request) {
         Map<String, Object> commonCaPopupDataFetchMap = new HashMap<>();
-        if(checkIfParamsWillBeAddedOrNot(request.getPopupId())) {
+        if(checkIfLineNumberWillBeAddedOrNot(request.getPopupId())) {
             commonCaPopupDataFetchMap.put("caLetter", request.getLetter());
         }
         commonCaPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());

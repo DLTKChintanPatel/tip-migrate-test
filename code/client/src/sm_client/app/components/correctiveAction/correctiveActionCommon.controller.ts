@@ -1736,7 +1736,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 			    editPopupWoReverseProperty === 'T' && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
     }
 
-    caStatusPermitsAutoDisplay(caStatus: string) {
+    isAllowedAutoDisplay(caStatus: string): boolean {
         return caStatus == 'NEW' || caStatus == "WCA" || caStatus == 'FLW';
     }
 
@@ -1811,5 +1811,26 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A')
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
+    }
+
+    isPopupRequired(): boolean {
+        switch(this.caRecord?.caStatus) {
+            case 'WCA':
+                return this.caType?.frcCmpltCaPop == 'T';
+            case 'NEW':
+                return this.caType?.frcCmpltDisPop == 'T'
+            case 'WFL':
+                return this.caType?.frcCmpltFlwPop == 'T'
+        }
+    }
+
+    checkPopupDataCompleted(caLines: CalineD[] | CalineCaCo[]): Promise<void> {
+        return new Promise((resolve,reject) => {
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', caLines, null)) {
+                resolve();
+            } else {
+                reject();
+            }
+        });
     }
 }
