@@ -4559,7 +4559,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
-                    GWorkOrderType baseWorkOrderType = workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList);
+                    GWorkOrderType baseWorkOrderType = !isNull(baseWorkOrder) ? workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList) : null;
                     partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
 
                     if(!isNullorEmpty(transTmp.getLotCode())
