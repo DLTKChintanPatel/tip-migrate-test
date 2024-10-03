@@ -106,7 +106,6 @@ public class TipPopupMapUtilService {
         String[] menuAccessKeyListForNcPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcDisPopup = {"NCtsDisposition349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcConclusionPopup = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsDisposition349", "NCtsClosure349"};
-
         String[] menuAccessKeyListForNcGenericPopup2 = {"NCfrmNcProcess65", "NCtsCreatePreNew349",  "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsCauseCorrect349", "NCtsDisposition349", "NCtsClosure349"};
         String[] menuAccessKeyListForNcClsPopup = {"NCfrmNcProcess65", "NCtsClosure349"};
         String[] menuAccessKeyListForNcGenPopup1 = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsDisposition349",
