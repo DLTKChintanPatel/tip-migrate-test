@@ -222,13 +222,14 @@ export function viewMoreViewLessFeature (container: any, options: any, columnNam
         const isExpanded = rowData.isExpanded;
         const displayText = isExpanded ? content : content.slice(0, maxLength);
         const textElement = document.createElement('span');
-        textElement.innerText = displayText;
+        textElement.style.whiteSpace = 'pre-wrap';
+        textElement.textContent = displayText;
         container.append(textElement);
 
         if (content.length > maxLength) {
             const toggleLink = document.createElement('a');
             toggleLink.style.marginLeft = '5px';
-            toggleLink.style.setProperty("color", "#173415", "important");
+            toggleLink.style.setProperty("color", "#000000", "important");
             toggleLink.style.textDecoration = 'underline';
             toggleLink.innerText = isExpanded ? 'View Less' : 'View More';
             toggleLink.href = '#';
