@@ -1970,7 +1970,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.TOOL_NUM, ")
                 .add("TCM_INVENTORY.REQUALIFICATION_LIMIT, ")
                 .add("TCM_INVENTORY.REQUALIFICATION_PERFORMED, ")
-                .add("TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES, ")
+                .add("TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES, ")
                 .add("TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, ")
                 .add("TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ")
                 .add("TCM_INVENTORY.HANDLING_LIFE_MINUTES, ")
