@@ -24,12 +24,12 @@
             </column>
         </property>
         <property name="businessUnit" type="string">
-            <column name="BUSINESS_UNIT" length="3">
+            <column name="BUSINESS_UNIT" length="3" not-null="true">
                 <comment>An alphanumeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the system.</comment>
             </column>
         </property>
-        <property name="compLvlAttachmentGrp" type="long">
-            <column name="COMP_LVL_ATTACHMENT_GRP" precision="10" scale="0">
+        <property name="compLvlAttachmentGrp" type="long" >
+            <column name="COMP_LVL_ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
                 <comment>Attacments for component level</comment>
             </column>
         </property>
@@ -54,7 +54,7 @@
             </column>
         </property>
         <property name="compLvlFaultCorrected" type="string">
-            <column name="COMP_LVL_FAULT_CORRECTED" length="1">
+            <column name="COMP_LVL_FAULT_CORRECTED" length="1" not-null="true">
                 <comment>boolean flag to check if component level fault has been corrected</comment>
             </column>
         </property>
@@ -74,17 +74,17 @@
             </column>
         </property>
         <property name="lineNumber" type="long">
-            <column name="LINE_NUMBER" precision="10" scale="0">
+            <column name="LINE_NUMBER" precision="10" scale="0" not-null="true">
                 <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
             </column>
         </property>
         <property name="ncFailureLevelPopupPk" type="long">
-            <column name="NC_FAILURE_LEVEL_POPUP_PK" precision="10" scale="0">
+            <column name="NC_FAILURE_LEVEL_POPUP_PK" precision="10" scale="0" not-null="true">
                 <comment>Primary Key</comment>
             </column>
         </property>
         <property name="ncLetter" type="string">
-            <column name="NC_LETTER" length="2">
+            <column name="NC_LETTER" length="2" not-null="true">
                 <comment>Letter: Each line letter denotes a single issue being described.</comment>
             </column>
         </property>
@@ -101,17 +101,17 @@
             </column>
         </property>
         <property name="ncsn" type="long">
-            <column name="NCSN" precision="10" scale="0">
+            <column name="NCSN" precision="10" scale="0" not-null="true">
                 <comment>Nonconformance Number.</comment>
             </column>
         </property>
         <property name="revision" type="long">
-            <column name="REVISION" precision="10" scale="0">
+            <column name="REVISION" precision="10" scale="0" not-null="true">
                 <comment>A numerical value denoting the number of times the document, code, type, etc. has been revised from one or more statuses and reprocessed in the system.</comment>
             </column>
         </property>
         <property name="subLvlAttachmentGrp" type="long">
-            <column name="SUB_LVL_ATTACHMENT_GRP" precision="10" scale="0">
+            <column name="SUB_LVL_ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
                 <comment>sub-assemply level attachment group</comment>
             </column>
         </property>
