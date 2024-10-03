@@ -202,20 +202,6 @@
     </div>
 </ng-template>
 
-<ng-template #reasonDateExtendedTemplate let-options="options">
-    <div>
-        <span *ngIf="!ncTaskPlanGridData[options.rowIndex]?.isExpanded">
-            {{ options.value | slice: 0:20 }}
-        </span>
-        <span *ngIf="ncTaskPlanGridData[options.rowIndex]?.isExpanded">
-            {{ options.value }}
-        </span>
-        <a href="javascript:void(0)" *ngIf="options.value && options.value.length > 20" (click)="toggleViewMore(options.rowIndex)">
-            {{ ncTaskPlanGridData[options.rowIndex]?.isExpanded ? 'View Less' : 'View More' }}
-        </a>
-    </div>
-</ng-template>
-
 <!-- Reason Date Extended model -->
 <div class="modal" id="reasonDateExtendedModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -230,7 +216,7 @@
                     <div style="text-align: center;">
                         <textarea class="required-field" id='reasonDateExtendedHTMLEditor' [(ngModel)]="reasonDateExtended" 
                         rows="8" maxlength="255"
-                        style="width: 100%; max-width: 100%; height: auto; min-height: 150px;"
+                        style="width: 100%; max-width: 100%; height: auto; min-height: 150px; outline: none"
                         ></textarea>
                     </div> 
                 </div>
