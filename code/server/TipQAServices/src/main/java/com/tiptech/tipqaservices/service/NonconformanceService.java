@@ -10525,4 +10525,53 @@ public class NonconformanceService {
        }
     }
 
+    public TipPopupRequestResponseDTO getNcClsPopup1Data(TipPopupRequestDTO request) {
+        List<NcClsPopup> ncClsPopup1List = codeMaintenanceUtilDAO.getTipPopupData(NcClsPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        String lineLetterNum = request.getLetter() + request.getLineNumber();
+        if (ListUtils.isListNullOrEmpty(ncClsPopup1List) && !request.isFromReport()) {
+            NcClsPopup ncClsPopup1 = new NcClsPopup();
+            ncClsPopup1.setNcLetter(request.getLetter());
+            ncClsPopup1.setLineNumber(request.getLineNumber());
+            ncClsPopup1.setNcLetterAndLineNumber(lineLetterNum);
+            ncClsPopup1.setBusinessUnit(request.getBusinessUnit());
+            ncClsPopup1.setNcsn(request.getModuleSn());
+            ncClsPopup1List.add(ncClsPopup1);
+        } else if (ListUtils.isListNullOrEmpty(ncClsPopup1List)) {
+            NcClsPopup ncClsPopup1 = new NcClsPopup();
+            ncClsPopup1.setNcLetter(request.getLetter());
+            ncClsPopup1.setLineNumber(request.getLineNumber());
+            ncClsPopup1.setNcLetterAndLineNumber(lineLetterNum);
+            ncClsPopup1List.add(ncClsPopup1);
+            response.setNcClsPopup1List(ncClsPopup1List);
+            return response;
+        } else {
+            for (NcClsPopup ncClsPopup: ncClsPopup1List) {
+                ncClsPopup.setNcLetterAndLineNumber(lineLetterNum);
+            }
+        }
+        response.setNcClsPopup1List(ncClsPopup1List);
+        return response;
+    }
+
+    public BaseDTO saveNcClsPopup1Data(TipPopupRequestResponseDTO request) {
+        for (NcClsPopup ncClsPopup: request.getNcClsPopup1List()) {
+            ncClsPopup.setrStatus("A");
+            if (isNullorEmpty(ncClsPopup.getSerialized())) {
+                ncClsPopup.setSerialized("F");
+            }
+            if (isNullorEmpty(ncClsPopup.getReloadTables())) {
+                ncClsPopup.setReloadTables("F");
+            }
+            if (isNullorEmpty(ncClsPopup.getCloseOut())) {
+                ncClsPopup.setCloseOut("F");
+            }
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcClsPopup1List());
+        return new BaseDTO();
+    }
+
+
 }
