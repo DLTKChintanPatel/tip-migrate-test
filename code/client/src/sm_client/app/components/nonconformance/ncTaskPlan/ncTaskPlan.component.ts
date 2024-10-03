@@ -486,13 +486,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             };
 
-            // if (e.dataField == "reasonDateExtended") {
-            //     e.editorOptions.onValueChanged =  (args) => {
-            //         e.row.data.reasonDateExtended = args.value;
-            //         e.row.data.isDateExtendedUpdated = true;
-            //     };
-            // }
-
         };
 
         gridConfig.onEditingStart = (e) =>{
