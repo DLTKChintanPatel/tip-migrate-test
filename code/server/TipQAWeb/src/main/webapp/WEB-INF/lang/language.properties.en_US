@@ -12148,3 +12148,4 @@ SEE_COMMENTS_ABOVE=(See Comments above)
 REQUIRE_COMMENT_ON_DATE_EXTENDED=Require comment on Date Extended
 REASON_DATE_EXTENDED=Reason Date Extended
 REASON_DATE_EXTENDED_REQUIRED_MESSAGE=Reason Date Extended Comment is required for modifying Date Extended.
+NONCONFORMANCE_QTY=Nonconformance Qty
