@@ -153,11 +153,12 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                 }  else {
                     if (data.gtType) {
                         this.useHistory = null;
+                        const isNewGtType = this.domain.gtType.isNew;
                         this.domain.gtType = lodash.cloneDeep(data.gtType);
                         this.domain.gtType.commentsTextEdited = false;
                         this.domain.gtType.certReportTextEdited = false;
                         this.domain.gtTypeOriginal = lodash.cloneDeep(this.domain.gtType);
-                        if (!this.domain.gtType.isNew) {
+                        if (!isNewGtType) {
                             this.domain.gtTypeListGridData[this.domain.currentRecordIndex] = data.gtType;
                             let index = this.domain.originalGridData.findIndex(x => x.gtTypePk === this.domain.gtTypeOriginal.gtTypePk);
                             this.domain.originalGridData[index] = data.gtType;
