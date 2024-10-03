@@ -145,9 +145,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
-			if (assignTo && typeof assignTo === 'string') {
+			if (assignTo?.payload?.assignTo && typeof assignTo.payload.assignTo === 'string') {
 				console.log("child", assignTo);
-				this.process(assignTo);
+				this.process(assignTo.payload.assignTo);
 			} else {
 				this.process();
 			}

@@ -43,6 +43,7 @@ public class NcMarineLocationPopup extends DomainBase {
     private String aboveBelowDeckLevelValForReport;
     private String portCentStarbFrameValForReport;
     private String aftForwardFrameValForReport;
+    private String dateModifiedForReport;
 
     public long getNcLocationPopupPk() {
         return ncLocationPopupPk;
@@ -282,5 +283,13 @@ public class NcMarineLocationPopup extends DomainBase {
 
     public void setAftForwardFrameValForReport(String aftForwardFrameValForReport) {
         this.aftForwardFrameValForReport = aftForwardFrameValForReport;
+    }
+
+    public String getDateModifiedForReport() {
+        return dateModifiedForReport;
+    }
+
+    public void setDateModifiedForReport(String dateModifiedForReport) {
+        this.dateModifiedForReport = dateModifiedForReport;
     }
 }
