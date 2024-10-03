@@ -109,7 +109,11 @@ export class CaTaskPlanService {
                 "dataField": 'dateExtended',
                 "caption":   lang["DATE_EXTENDED"],
                 "dataType":  "date",
-                "allowEditing": ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? true : false
+                "allowEditing": ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? true : false,
+                "setCellValue": function (rowData, value, currentRowData) {
+                    rowData.isDateExtendedUpdated = true;
+                    this.defaultSetCellValue(rowData, value, currentRowData);
+                }
             },
             {
                 "alignment":    'center',
