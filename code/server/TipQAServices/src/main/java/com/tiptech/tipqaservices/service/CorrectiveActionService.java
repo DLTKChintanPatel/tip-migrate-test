@@ -265,7 +265,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -472,9 +471,6 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private TipPopupMapUtilService tipPopupMapUtilService;
-
-    @Autowired
-    private CommonCodeMaintService commonCodeMaintService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -4730,33 +4726,21 @@ public class CorrectiveActionService extends BaseDAO {
     public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit,
                                         int caLetterCnt) {
         boolean popUpDataNeededToCheck = false;
-        long popupId = 0L;
         switch (originalStatus) {
             case "NEW":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltDisPop()) ? true : false;
-                popupId = caTypeObj.getTypeDisPopup();
                 break;
             case "WCA":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
-                popupId = caTypeObj.getTypeCaPopup();
                 break;
             case "WFL":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
-                popupId = caTypeObj.getTypeFlwPopup();
                 break;
         }
         if (popUpDataNeededToCheck) {
-            return !checkIfPopupDataIsPopulated(moduleSn, popupId, businessUnit, caLetterCnt);
+            return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
         } else {
             return false;
-        }
-    }
-
-    public boolean checkIfPopupDataIsPopulated(long moduleSn, long popupId, String businessUnit, int caLetterCnt) {
-        if(popupId == EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) {
-            return checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
-        } else {
-            return true;
         }
     }
 
@@ -4877,7 +4861,7 @@ public class CorrectiveActionService extends BaseDAO {
                 tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
                 "casn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if (caGeneric2PopupList.isEmpty() && !request.isFromReport() && !request.isCheckingMustComplete()) {
+        if (caGeneric2PopupList.isEmpty() && !request.isFromReport()) {
             CaGenericPop2 caGenericPop2 = new CaGenericPop2();
             caGenericPop2.setCasn(request.getModuleSn());
             caGenericPop2.setCaLetter(request.getLetter());
