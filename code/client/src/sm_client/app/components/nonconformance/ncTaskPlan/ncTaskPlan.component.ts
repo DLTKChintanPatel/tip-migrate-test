@@ -486,13 +486,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             };
 
-            // if (e.dataField == "reasonDateExtended") {
-            //     e.editorOptions.onValueChanged =  (args) => {
-            //         e.row.data.reasonDateExtended = args.value;
-            //         e.row.data.isDateExtendedUpdated = true;
-            //     };
-            // }
-
         };
 
         gridConfig.onEditingStart = (e) =>{
@@ -916,7 +909,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
                 let updatedDateExtendedValue = this.ncTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
-                if (dateExtendedValue != updatedDateExtendedValue) {
+                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
                     isDateExtendedUpdated = true;
                     break;
                 }
