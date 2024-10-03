@@ -1028,5 +1028,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopupHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop10.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcFailureLevelPopup.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcFailureLevelPopupHist.hbm.xml" />
 	</session-factory>
 </hibernate-configuration>
