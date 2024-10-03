@@ -6449,7 +6449,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             });
         }else{
-            this.openPopupView(popupVal);
+            if(this.ncType.typePurchPopup){
+                this.openPopupView(this.ncType.typePurchPopup);
+            }else{
+                this.openPopupView(popupVal);
+            }
         }
     }
 
@@ -6601,10 +6605,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeDisPopup 
-                || this.isFromNcUIConfig 
-                || !this.domain.relatedNcTypeAllowsEdit 
-                || !this.ncLineItem 
-                || !this.ncLineItem?.ncLetter;
+        return !(this.ncType?.typeDisPopup ||
+            (!this.ncType?.typeDisPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'C'))
+            || this.isFromNcUIConfig
+            || !this.domain.relatedNcTypeAllowsEdit
+            || !this.ncLineItem
+            || !this.ncLineItem?.ncLetter;
     }
 }
