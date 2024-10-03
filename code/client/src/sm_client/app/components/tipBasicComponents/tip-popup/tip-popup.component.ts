@@ -585,6 +585,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             });
         }
     }
+
+    showSupplierPartGrid(): void {
+
+    }
 }
 
 export type TipPopupUiElement = {
