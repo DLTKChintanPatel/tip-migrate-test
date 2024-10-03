@@ -122,6 +122,7 @@ export type TipGridConfig<TRowData> = {
     pager?: DxDataGridComponent["pager"];
     remoteOperations?: DxDataGridComponent["remoteOperations"];
     columnMinWidth?: DxDataGridComponent["columnMinWidth"];
+   // summary?: DxDataGridComponent['summary'];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
