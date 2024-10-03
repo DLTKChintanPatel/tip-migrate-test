@@ -42,6 +42,7 @@
 	<field name="custom2" class="java.util.List"/>
 	<field name="custom3" class="java.util.List"/>
 	<field name="custom4" class="java.util.List"/>
+	<field name="popupList" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -329,6 +330,15 @@
 				<reportElement x="7" y="4" width="543" height="19" uuid="4025596e-83c2-4fbe-9e69-492cd81f9d27"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{custom4})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["customDataSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="26" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{popupList} != null && $F{popupList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="7" y="4" width="543" height="19" uuid="4025596e-83c2-4fbe-9e69-492cd81f9d27"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caProcessPopupSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
