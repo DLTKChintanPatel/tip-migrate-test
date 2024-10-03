@@ -7,8 +7,6 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
-
 import java.util.List;
 
 public class ProcessReportDTO {
@@ -18,6 +16,7 @@ public class ProcessReportDTO {
     private ProcessRepSectDTO sectContent2;
     private ProcessRepSectDTO sectContent3;
     private ProcessRepSectDTO sectContent4;
+    private List<PopupReportDTO> popupList;
 
     private List<CaGenericPop2> caGenericPop2List;
 
@@ -65,12 +64,11 @@ public class ProcessReportDTO {
         this.sectContent4 = sectContent4;
     }
 
-
-    public List<CaGenericPop2> getCaGenericPop2List() {
-        return caGenericPop2List;
+    public List<PopupReportDTO> getPopupList() {
+        return popupList;
     }
 
-    public void setCaGenericPop2List(List<CaGenericPop2> caGenericPop2List) {
-        this.caGenericPop2List = caGenericPop2List;
+    public void setPopupList(List<PopupReportDTO> popupList) {
+        this.popupList = popupList;
     }
 }

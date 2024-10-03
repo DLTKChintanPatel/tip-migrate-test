@@ -195,6 +195,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control tip-pop-up-box-4",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssStyle":             {"text-transform": "uppercase"},
                 "cssStyleLabel":        {"margin-top": "10px"},
                 "cssStyleParent":       {"float": "right", "margin-top": "10px"}
             },
@@ -214,6 +215,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control tip-pop-up-box-4",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssStyle":             {"text-transform": "uppercase"},
                 "cssStyleLabel":        {"margin-top": "10px"},
                 "cssStyleParent":       {"margin-left": "485px"}
             },
@@ -251,7 +253,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control tip-pop-up-box-4",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyle":             {"margin-left": "15px"},
+                "cssStyle":             {"margin-left": "15px", "text-transform": "uppercase"},
                 "cssStyleLabel":        {"margin-top": "10px", "padding-right": "0px"},
                 "cssStyleParent":       {"padding-left": "0px"}
             },
@@ -307,6 +309,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control tip-pop-up-box-4",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssStyle":             {"text-transform": "uppercase"},
                 "cssStyleLabel":        {"margin-top": "10px"},
                 "cssStyleParent":       {"margin-left": "0px"}
             },
@@ -326,6 +329,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control tip-pop-up-box-4",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-6 form-inline",
+                "cssStyle":             {"text-transform": "uppercase"},
                 "cssStyleLabel":        {"margin-top": "10px", "padding-right": "0px"},
             },
         ]

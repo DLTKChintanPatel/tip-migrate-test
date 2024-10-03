@@ -1384,7 +1384,7 @@ public final class EnumTypes {
         NC_GENERIC_POPUP_1(24),
         CA_CONCLUSION_POPUP(59),
         NC_PREDISP_POPUP_9(40),
-        CA_GENERIC_POPUP_2(35),
+	NC_CLOSURE_POPUP_1(17),
         FIVE_WHY_POPUP(82);
 
         private final long value;

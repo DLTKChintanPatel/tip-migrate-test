@@ -85,21 +85,10 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <!-- <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote>  -->
-            <div #ngxSummerNote id="summernote"
-                [ngxSummernote]="summernoteOptions"
-                [ngxSummernoteDisabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit"
-                [ngxSummernoteView]="specificInstructionRecord.specificInstruction"
-                [(summernoteModel)]="specificInstructionRecord.specificInstruction"
-            ></div>
-            <!-- [(summernoteModel)]="specificInstructionRecord.specificInstruction" -->
-            <!-- <div id="summernote" #summernoteElementRef 
-                    [innerHTML] = "htmlElementTemp"
-                    [(ngModel)]="specificInstructionRecord.specificInstruction"
-                    [ngxSummernote]="summerNoteConfig"
-                    [ngxSummernoteDisabled]="summernoteDisabled"
-            >
-            </div> -->
+            <editor #tinyMceEditor 
+            [init]="tinyMceConfig"
+            [(ngModel)]="specificInstructionRecord.specificInstruction"
+            />
             <tip-attachment-bar #specificInstructionAttachment
                     [vari]="vari"
                     [(settings)]="specificInstructionAttachmentSettings"
@@ -107,9 +96,6 @@
                     >
             </tip-attachment-bar>
         </div>
-    <!-- <div class="row">
-        <div class="col-sm-12" style="height:24px;">
-            <attachmentbar class="dropdown" settings="specificInstructionAttachmentSettings" save-parent="saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar> -->
     </div>
 </div>
 

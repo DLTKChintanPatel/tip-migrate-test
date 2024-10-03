@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { map } from "rxjs/operators";
+import { distinctUntilChanged, map } from "rxjs/operators";
 import { AmCustomDataGetRequestDTO } from "../../common/dataservice/dto/amCustomDataGetRequestDTO.model";
 import { AmCustomDataSaveRequestDTO } from "../../common/dataservice/dto/amCustomDataSaveRequestDTO.model";
 import { AmDeleteScheduledAuditRequestDTO } from "../../common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model";
@@ -18,9 +18,8 @@ import { SaveAuditRequestDTO } from "../../common/dataservice/dto/saveAuditReque
 import { LocationCodeRequestDTO } from "../../common/dataservice/dto/locationCodeRequestDTO.model";
 import { FactoryCodeListRequestDTO } from "../../common/dataservice/dto/factoryCodeListRequestDTO.model";
 import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
-import { Observable } from "rxjs";
+import { Observable, Subject } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
-import { AuditSaveResponseDTO } from "../../common/dataservice/dto/auditSaveResponseDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -28,6 +27,9 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 })
 export class AuditProcessService {
     constructor(private angularDataService: AngularDataService) {}
+
+    private navigationSubject  = new Subject<NavAction>();
+    navigate$ = this.navigationSubject.asObservable();
 
     deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
         return this.angularDataService.deleteAudit(params).pipe(
@@ -168,4 +170,15 @@ export class AuditProcessService {
         return columns;
     }
 
+    navigate(navAction: NavAction, e: MouseEvent) {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log('Navigation triggered: auditProcesService', navAction);
+        this.navigationSubject.next(navAction);
+    }
+ 
+}
+
+export interface NavAction {
+    action: 'first' | 'previous' | 'next' | 'last' ;
 }

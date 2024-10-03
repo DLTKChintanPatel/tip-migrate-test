@@ -5,4 +5,5 @@ export interface AmDeleteScheduledAuditRequestDTO extends BaseDTO {
     queryType?: string;
     conditions?: string;
     loginID?: string;
+    loadOptions? : Map<string, string> | { [key: string]: string };
 }

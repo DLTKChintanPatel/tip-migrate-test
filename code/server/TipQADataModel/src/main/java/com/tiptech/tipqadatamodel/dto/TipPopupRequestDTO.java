@@ -34,7 +34,6 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
         this.moduleSn = moduleSn;
         this.letter = letter;
         this.fromReport = fromReport;
-        this.lineNumber = lineNumber;
         super.setBusinessUnit(businessUnit);
     }
 

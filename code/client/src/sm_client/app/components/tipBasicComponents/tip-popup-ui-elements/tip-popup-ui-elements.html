@@ -20,7 +20,7 @@
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
 				[readonly]="element.isReadOnly" [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				autocomplete="off" name="{{element.id}}" capitalize="{{element.isCapitalized ? element.isCapitalized : false}}"/>
+				autocomplete="off" name="{{element.id}}"/>
 		</div>
 </div>
 
@@ -98,6 +98,7 @@
 				min="{{element.min ||'1753-01-01'}}"
 				[(value)]="element.dataSource[element.bindValue]"
 				[ngStyle]="element.cssStyle"
+				[cssStyle]="element.cssStyle"
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
 				(onValueChanged)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
