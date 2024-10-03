@@ -28,7 +28,7 @@ public class NcGenericPop13Hist  extends DomainBase  {
     private String gfeDd1149;
     private String gfeDd250;
     private String machineNumber;
-    private long ncGenericPop13Pk;
+    private long ncGenericPop13HistPk;
     private String ncLetter;
     private long ncLetterOrd;
     private long ncsn;
@@ -38,7 +38,7 @@ public class NcGenericPop13Hist  extends DomainBase  {
     private String partNumberOut;
     private String respForDefect1;
     private String respForDefect2;
-    private String revision;
+    private long revision;
     private String revisionOut;
     private String salesOrder;
     private String serialNumberOut;
@@ -149,14 +149,6 @@ public class NcGenericPop13Hist  extends DomainBase  {
         this.machineNumber = machineNumber;
     }
 
-    public long getNcGenericPop13Pk() {
-        return ncGenericPop13Pk;
-    }
-
-    public void setNcGenericPop13Pk(long ncGenericPop13Pk) {
-        this.ncGenericPop13Pk = ncGenericPop13Pk;
-    }
-
     public String getNcLetter() {
         return ncLetter;
     }
@@ -229,11 +221,11 @@ public class NcGenericPop13Hist  extends DomainBase  {
         this.respForDefect2 = respForDefect2;
     }
 
-    public String getRevision() {
+    public long getRevision() {
         return revision;
     }
 
-    public void setRevision(String revision) {
+    public void setRevision(long revision) {
         this.revision = revision;
     }
 
@@ -275,5 +267,13 @@ public class NcGenericPop13Hist  extends DomainBase  {
 
     public void setWorkCenterResp(String workCenterResp) {
         this.workCenterResp = workCenterResp;
+    }
+
+    public long getNcGenericPop13HistPk() {
+        return ncGenericPop13HistPk;
+    }
+
+    public void setNcGenericPop13HistPk(long ncGenericPop13HistPk) {
+        this.ncGenericPop13HistPk = ncGenericPop13HistPk;
     }
 }

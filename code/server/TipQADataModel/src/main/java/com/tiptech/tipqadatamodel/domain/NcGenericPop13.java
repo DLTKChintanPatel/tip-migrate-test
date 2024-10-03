@@ -38,7 +38,7 @@ public class NcGenericPop13 extends DomainBase  {
     private String partNumberOut;
     private String respForDefect1;
     private String respForDefect2;
-    private String revision;
+    private long revision;
     private String revisionOut;
     private String salesOrder;
     private String serialNumberOut;
@@ -229,11 +229,11 @@ public class NcGenericPop13 extends DomainBase  {
         this.respForDefect2 = respForDefect2;
     }
 
-    public String getRevision() {
+    public long getRevision() {
         return revision;
     }
 
-    public void setRevision(String revision) {
+    public void setRevision(long revision) {
         this.revision = revision;
     }
 

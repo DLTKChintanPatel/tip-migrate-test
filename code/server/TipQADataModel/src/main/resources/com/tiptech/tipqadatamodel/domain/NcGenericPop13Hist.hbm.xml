@@ -5,8 +5,8 @@
     <class name="com.tiptech.tipqadatamodel.domain.NcGenericPop13Hist" optimistic-lock="version" table="NC_GENERIC_POP13_HIST">
         <comment></comment>
 
-        <id name="ncGenericPop13Pk" type="long">
-            <column name="NC_GENERIC_POP13_PK" precision="10" scale="0"/>
+        <id name="ncGenericPop13HistPk" type="long">
+            <column name="NC_GENERIC_POP13_HIST_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">NC_GENERIC_POP13_HIST_SEQ</param>
             </generator>
@@ -143,8 +143,8 @@
             </column>
         </property>
 
-        <property name="revision" type="string">
-            <column name="REVISION" length="9" not-null="true">
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true">
                 <comment>Revision</comment>
             </column>
         </property>
@@ -208,7 +208,7 @@
             CREATE OR REPLACE TRIGGER "NC_GENERIC_POP13_HIST_TRG"
             BEFORE INSERT ON NC_GENERIC_POP13_HIST
             FOR EACH ROW
-            WHEN ((NEW.NC_GENERIC_POP13_HIST_PK IS NULL) OR (NEW.NC_GENERIC_POP13_HIST_PK < 1)) BEGIN
+            WHEN ((NEW.NC_GENERIC_POP13_HIST_PK IS NULL) OR (NEW.NC_GENERIC_POP13_HIST_PK &lt; 1)) BEGIN
              :NEW.NC_GENERIC_POP13_HIST_PK := NC_GENERIC_POP13_HIST_SEQ.NEXTVAL;
             END;
         </create>

@@ -143,8 +143,8 @@
             </column>
         </property>
 
-        <property name="revision" type="string">
-            <column name="REVISION" length="9" not-null="true">
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true">
                 <comment>Revision</comment>
             </column>
         </property>

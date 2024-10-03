@@ -4,7 +4,8 @@ import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const ncPredispPopup13: TipPopupUiElement = {
     "popupId": TIP_POPUP_IDS.NC_PREDISP_POPUP_13,
-    "popupTitle": "NC_PREDISP_POPUP_7",
+    "popupTitle": "NC_PREDISP_POPUP_13",
+    "popupAuditTitle":  "NC_PREDISP_POPUP_13_HISTORY",
     "model": "ncPdPopup13List",
     "moduleType": "NC",
     "auditTrail": true,
