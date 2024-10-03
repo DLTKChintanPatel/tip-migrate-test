@@ -8,6 +8,8 @@ import { NcMarineLocationPopup } from '../domain/ncMarineLocationPopup.model';
 import { NcClsPopup } from '../domain/ncClsPopup.model';
 import { NcPdPopup } from '../domain/ncPdPopup.model';
 import { NcGenericPop1 } from '../domain/ncGenericPop1.model';
+import { CaConclusionPopup } from './caConclusionPopup.model';
+import { NcGenericPop10 } from '../domain/ncGenericPop10.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
@@ -22,4 +24,6 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncGenericPop6List?: NcGenericPop6[];
     ncConcProdPemitPopupList?: NcClsPopup[];
     ncGenericPopup1List?: NcGenericPop1[];
+    caConclusionPopupList?: CaConclusionPopup[];
+    ncGenericPop10List?: NcGenericPop10[];
 }
