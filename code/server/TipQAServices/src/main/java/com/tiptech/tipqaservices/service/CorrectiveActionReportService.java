@@ -2487,46 +2487,38 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     private List<PopupReportDTO> preparePopupDataSourceForCaProcessReportByIdList(List<Long> popupIdList, long caSn, String letter, String businessUnit) {
         List<PopupReportDTO> tabPopupDataList = new ArrayList<>();
         for(Long popupId: popupIdList) {
-            PopupReportDTO popupReportDTO = null;
+            List<Object> popupReportDTOList = new ArrayList<>();
             TipPopupRequestDTO popupRequestDTO = new TipPopupRequestDTO(popupId, caSn, letter, true, businessUnit);
             TipPopupRequestResponseDTO popupResponseDTO = commonCodeMaintService.getTipPopupData(popupRequestDTO);
 
             if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue())) {
-                popupReportDTO = this.prepareCaConclusionPopupForReport(popupResponseDTO.getCaConclusionPopupList());
+                popupReportDTOList = this.prepareCaConclusionPopupForReport(popupResponseDTO.getCaConclusionPopupList());
             }
 
-            if(!isNull(popupReportDTO)) {
-                tabPopupDataList.add(popupReportDTO);
+            if(!ListUtils.isListNullOrEmpty(popupReportDTOList)) {
+                tabPopupDataList.add(new PopupReportDTO(popupId, popupReportDTOList));
             }
         }
         return tabPopupDataList;
     }
 
-    private PopupReportDTO prepareCaConclusionPopupForReport(List<CaConclusionPopup> caConclusionPopupList) {
-        if(ListUtils.isListNullOrEmpty(caConclusionPopupList)) {
-            return null;
-        }
-        PopupReportDTO popupReportDTO = null;
+    private List<Object> prepareCaConclusionPopupForReport(List<CaConclusionPopup> caConclusionPopupList) {
         List<Object> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caConclusionPopupList)) {
+            for (CaConclusionPopup caConclusionPopup : caConclusionPopupList) {
+                CaConclusionPopupReportDTO reportDTO = new CaConclusionPopupReportDTO();
+                PropertyHelper.copyProperties(caConclusionPopup, reportDTO);
 
-        for(CaConclusionPopup caConclusionPopup: caConclusionPopupList) {
-            CaConclusionPopupReportDTO reportDTO = new CaConclusionPopupReportDTO();
-            PropertyHelper.copyProperties(caConclusionPopup, reportDTO);
+                MemoRequestDTO memoDto = new MemoRequestDTO("CA", "A", caConclusionPopup.getCommentsMtsn());
+                String commentsText = StringHelper.filterMemoTextForPdf(memoService.getMemoText(memoDto, caConclusionPopup.getBusinessUnit()).getText());
+                reportDTO.setCommentsText(utilService.removeImageTagFromHtml(commentsText));
 
-            MemoRequestDTO memoDto = new MemoRequestDTO("CA", "A", caConclusionPopup.getCommentsMtsn());
-            String commentsText = StringHelper.filterMemoTextForPdf(memoService.getMemoText(memoDto, caConclusionPopup.getBusinessUnit()).getText());
-            reportDTO.setCommentsText(utilService.removeImageTagFromHtml(commentsText));
+                Date dateModified = dateUtils.convertToBuTimeZone(caConclusionPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                reportDTO.setDateModified(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
 
-            Date dateModified = dateUtils.convertToBuTimeZone(caConclusionPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
-            reportDTO.setDateModified(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
-
-            popupReportDTOList.add(reportDTO);
+                popupReportDTOList.add(reportDTO);
+            }
         }
-
-        if(!ListUtils.isListNullOrEmpty(popupReportDTOList)) {
-            popupReportDTO = new PopupReportDTO(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), popupReportDTOList);
-        }
-
-        return popupReportDTO;
+        return popupReportDTOList;
     }
 }
