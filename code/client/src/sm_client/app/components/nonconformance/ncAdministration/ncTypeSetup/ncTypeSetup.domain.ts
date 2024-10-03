@@ -8,17 +8,17 @@ import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExt
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model'; 
+import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 
-export type NcTypeDomainEventTypes = 
+export type NcTypeDomainEventTypes =
     'RECORD_CHANGED' |
     'CANCEL_DATA' |
-    'NC_SHOW_HISTORY_CHANGED' | 
+    'NC_SHOW_HISTORY_CHANGED' |
     'UI_CONFIG_LANGUAGE_CHANGED' |
     'SAVE_CONFIGURATION';
 
@@ -27,7 +27,7 @@ export type NcTypeDomainEventTypes =
   })
 export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
     dataToConvert: string[];
-    
+
     recordEdited: boolean;
     newRecord: boolean;
     relationDataEdited: boolean;
@@ -40,7 +40,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     ncTypeGridResults: NcTypeExtDTO[];
     showHistory: boolean;
     timeOfDayWarn: boolean;
-    
+
     businessUnit: string;
     gridSettings: any;
     dataGrid: any;
@@ -66,7 +66,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     disCodeList: GDispCodes[];
     allAttachmentBars: TipAttachmentBarComponent[];
     accessType: string;
-    
+
     constructor() {
         super();
         this.clear();
@@ -102,7 +102,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.allAttachmentBars = [];
         this.saveDataWarningModalActive = false;
     }
- 
+
     /**Call on new NC Type creation */
     setDefaults(userData) {
         this.ncType = {
@@ -513,6 +513,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             "forceSalesOrderNum": "F",
             "forceSalesOrderLineNum": "F",
             "forceEndItemSn": "F",
+            "requireCommentOnDateExtended": "F"
         };
         this.originalNcType = {};
     }
