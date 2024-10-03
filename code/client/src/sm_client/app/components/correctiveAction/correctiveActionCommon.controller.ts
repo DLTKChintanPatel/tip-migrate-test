@@ -1737,7 +1737,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     isAllowedAutoDisplay(caStatus: string): boolean {
-        return caStatus == 'NEW' || caStatus == "WCA" || caStatus == 'FLW';
+        return caStatus == 'NEW' || caStatus == "WCA" || caStatus == 'WFL';
     }
 
     isPopupComplete(frcCmplt: string, caLines: CalineD[] | CalineCaCo[], warningMessage?: string): boolean {
