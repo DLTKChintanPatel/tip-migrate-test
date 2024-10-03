@@ -351,7 +351,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.displayIPInspectList = true;
         this.displayNCList = true;
         this.previousOpCode = null;
-        this.previousPartNumber = null;
         this.getIpPwAdmin();
 
         // this.activate();
@@ -676,7 +675,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.assigned = [];
         this.domain.unassigned = [];
         this.previousOpCode = null;
-        this.previousPartNumber = null;
         this.preventIpTypeValiadtion = false;
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
@@ -933,6 +931,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.newRec.enumTypes.sort();
         this.traceBySerialGridData = [];
         this.workOrderModified = false;
+        this.partNumberModified = false;
         this.iptypeChange();
         this.newRec.eventScope = "ipCreateModal";
         if (this.newRec.partNumber) {
@@ -1946,8 +1945,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.newRec.stepOrder = selectedRow[0].stepOrder;
             this.newRec.operationCode = selectedRow[0].operationCode;
             this.newRec.stepOrderSub = selectedRow[0].stepOrderSub;
-            this.domain.stepQty = selectedRow[0].stepQty;
-            this.newRec.lotQty = selectedRow[0].stepQty;
+            if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
+                this.newRec.lotQty = selectedRow[0].stepQty;
+            } else if (this.newRec && this.newRec.lotQty && selectedRow[0].stepQty && (this.newRec.lotQty > selectedRow[0].stepQty)) {
+                this.newRec.lotQty = selectedRow[0].stepQty;
+            }
+            if (this.newRec && this.newRec.lotQty) {
+                this.setStepQty(this.newRec.lotQty);
+            }
             this.operationStepChanged();
         }
     }
