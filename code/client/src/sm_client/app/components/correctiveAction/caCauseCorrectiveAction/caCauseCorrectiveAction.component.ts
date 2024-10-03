@@ -2018,7 +2018,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							// this.formatDate();
 							// this.domain.setCAList(this.caListGridData);
                             if(shouldCheckAutoDisplay) {
-                                this.checkAutoDisplayPopup();
+                                this.checkAutoDisplayPopup(this, 'WCA', this.caType.frcDsplyCaPop);
                             }
 						}
 					});
@@ -2812,13 +2812,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				}
 			});
             this.saveData();
-        }
-    }
-
-    checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.caType && this.caType.frcDsplyCaPop == 'T' && (this.isAllowedAutoDisplay(this.caRecord.caStatus)));
-        if (isAutoDisplayPopup) {
-           this.showCAPopUp();
         }
     }
 }

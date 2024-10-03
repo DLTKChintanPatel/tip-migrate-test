@@ -1833,4 +1833,16 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             }
         });
     }
+
+    checkAutoDisplayPopup(self: any, module: string, isAutoDisplayEnabled: string): void {
+        let isAutoDisplayPopup = (this.caType && isAutoDisplayEnabled == 'T' && (this.isAllowedAutoDisplay(this.caRecord.caStatus)));
+        if (isAutoDisplayPopup) {
+            switch(module) {
+                case 'NEW':
+                    self.showDispPopup();
+                case 'WCA':
+                    self.showCaPopup();
+            }
+        }
+    }
 }

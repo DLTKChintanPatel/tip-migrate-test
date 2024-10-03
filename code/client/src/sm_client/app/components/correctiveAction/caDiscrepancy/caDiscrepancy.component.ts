@@ -1814,7 +1814,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										resolve(true);
 									}
 									if(shouldCheckAutoDisplay && !isautoDisplayPopup82) {
-										this.checkAutoDisplayPopup();
+										this.checkAutoDisplayPopup(self, 'NEW', this.caType.frcDsplyDisPop);
 									}
 								}
 							});
@@ -2914,13 +2914,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				}
 			});
             this.saveData();
-        }
-    }
-
-    checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.caType && this.caType.frcDsplyDisPop == 'T' && (this.isAllowedAutoDisplay(this.caRecord.caStatus)));
-        if (isAutoDisplayPopup) {
-           this.showDispPopUp();
         }
     }
 }
