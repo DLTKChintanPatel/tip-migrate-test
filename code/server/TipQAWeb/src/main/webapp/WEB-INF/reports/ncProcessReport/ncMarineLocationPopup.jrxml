@@ -6,7 +6,7 @@
 		<![CDATA[]]>
 	</queryString>
 	<field name="ncLetter" class="java.lang.String"/>
-	<field name="dateModified" class="java.util.Date"/>
+	<field name="dateModifiedForReport" class="java.lang.String"/>
 	<field name="whoModified" class="java.lang.String"/>
 	<field name="frameDimension" class="java.lang.String"/>
 	<field name="aftForwardFrame" class="java.lang.String"/>
@@ -34,11 +34,11 @@
 		<band height="490" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="130" y="42" width="80" height="20" uuid="9c56b66e-dbb6-4e5d-be22-6c0afa438a8b">
+				<reportElement stretchType="ElementGroupHeight" x="130" y="37" width="80" height="20" uuid="9c56b66e-dbb6-4e5d-be22-6c0afa438a8b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{dateModifiedForReport}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="37" width="30" height="20" uuid="19aff142-4498-4c92-85ea-f97faeacccae">
