@@ -18,6 +18,7 @@ public class ProcessReportDTO {
     private ProcessRepSectDTO sectContent4;
     private List<PopupReportDTO> popupList;
 
+
     public ProcessReportDTO() {
     }
 
