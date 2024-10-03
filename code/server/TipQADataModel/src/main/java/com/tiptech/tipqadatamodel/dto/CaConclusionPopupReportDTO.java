@@ -1,9 +1,11 @@
 package com.tiptech.tipqadatamodel.dto;
 
-public class CaConclusionPopupReportDTO {
+import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
+
+public class CaConclusionPopupReportDTO implements PopupReportData {
     private String whoModified;
     private String dateModified;
-    private Long revision;
+    private long revision;
     private String validationRequired;
     private String verified;
     private String caEffectivityRequired;
@@ -28,11 +30,11 @@ public class CaConclusionPopupReportDTO {
         this.dateModified = dateModified;
     }
 
-    public Long getRevision() {
+    public long getRevision() {
         return revision;
     }
 
-    public void setRevision(Long revision) {
+    public void setRevision(long revision) {
         this.revision = revision;
     }
 
