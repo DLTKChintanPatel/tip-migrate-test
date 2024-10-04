@@ -9984,6 +9984,48 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
+    public TipPopupRequestResponseDTO getNcCustInterfacePopupData(TipPopupRequestDTO request){
+        List<NcCustInterfacePopup> ncCustInterfacePopupList = codeMaintenanceUtilDAO.getTipPopupData(NcCustInterfacePopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncCustInterfacePopupList)) {
+            NcCustInterfacePopup ncCustInterfacePopup = new NcCustInterfacePopup();
+            setDefaultValForNcCustInterfacePopup(ncCustInterfacePopup, request);
+            ncCustInterfacePopupList.add(ncCustInterfacePopup);
+        }
+        response.setNcCustInterfacePopupList(ncCustInterfacePopupList);
+        return response;
+    }
+
+    private void setDefaultValForNcCustInterfacePopup(NcCustInterfacePopup ncCustInterfacePopup,TipPopupRequestDTO request) {
+        ncCustInterfacePopup.setNcLetter(request.getLetter());
+        ncCustInterfacePopup.setBusinessUnit(request.getBusinessUnit());
+        if (!request.isFromReport()) {
+            ncCustInterfacePopup.setNcsn(request.getModuleSn());
+            ncCustInterfacePopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
+            ncCustInterfacePopup.setCustIntReqAffected("N/A");
+            ncCustInterfacePopup.setFieldObservable("N/A");
+            ncCustInterfacePopup.setContractMaterial("N/A");
+            ncCustInterfacePopup.setFractureCritical("N/A");
+            ncCustInterfacePopup.setWindSweftSurfaceMaterial("N/A");
+            ncCustInterfacePopup.setCoordination("N/A");
+            ncCustInterfacePopup.setAfunction("N/A");
+            ncCustInterfacePopup.setLife("N/A");
+            ncCustInterfacePopup.setSafety("N/A");
+            ncCustInterfacePopup.setInterfac("N/A");
+        }
+    }
+
+    public BaseDTO saveNcCustInterfacePopupData(TipPopupRequestResponseDTO request) {
+        for(NcCustInterfacePopup ncCustInterfacePopup: request.getNcCustInterfacePopupList()) {
+            ncCustInterfacePopup.setWhoModified(userInfo.getLoginId());
+            ncCustInterfacePopup.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcCustInterfacePopupList());
+        return new BaseDTO();
+    }
+
     public TipPopupRequestResponseDTO getNcMarineLocationPopupData(TipPopupRequestDTO request){
         List<NcMarineLocationPopup> ncMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcMarineLocationPopup.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
