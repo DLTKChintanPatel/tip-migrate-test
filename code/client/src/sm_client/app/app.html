@@ -3,6 +3,8 @@
 
 <script src="assets/global/scripts/app.min.js"></script>
 <script src="assets/layouts/layout/scripts/layout.min.js"></script>
+<link href='https://fonts.googleapis.com/css?family=Roboto Slab' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
 <!--<script src="./assets/layouts/layout/scripts/demo.min.js"></script> -->
 <!--<script src="./scripts/sortable.js"></script>-->
 <div>
@@ -25,24 +27,68 @@
         <div class="page-header-inner ng-scope" *ngIf="userData">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
-                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler" (click)="sideBarToggle()">
+                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler header-icon" (click)="sideBarToggle()">
                     <span class="glyphicon glyphicon-menu-hamburger" title="{{vari?.[0]?.MAIN_MENU}}" ></span>
                 </a>
+                <span >
+                    <img  src="images/workflow.png" title="WorkFlow"/>
+                </span>
+                <!-- <select id='moduleId' class="module-dropdown"
+                        [(ngModel)]="tabWorkFlow" (ngModelChange)="switchApplication($event)">
+                        <option [hidden]="tabWorkFlow === 'TIPQA'" class="drop"  value="TIPQA">TIPQA</option>
+                        <option [hidden]="tabWorkFlow === 'SFE'" class="drop" value="SFE">TIPSFE</option>
+                 </select> -->
 
-                <a uiSref="app.documentviewer.documentviewerquery">
+                 <!-- <span style="width: 50px; height: 35px; display: inline-block;">
+                    <ul>
+                        <li class="dropdown dropdown-user">  
+                            <span  class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
+                                id="dropdownAnchor">  
+                                <h5>{{tabWorkFlow}}</h5>                             
+                                <i class="glyphicon glyphicon-chevron-down arrow-down"></i>
+                           </span>
+                            
+                            <ul class="dropdown-menu dropdown-menu-default multi-level">
+    
+                                <li [hidden]="tabWorkFlow === 'TIPQA'">
+                                    <a (click)="switchApplication('TIPQA')">TIPQA</a>
+                                </li>
+                                <li [hidden]="tabWorkFlow === 'SFE'">
+                                    <a (click)="switchApplication('SFE')">TIPSFE</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                 </span> -->
+
+                 <span class="dropdown module-dropdown">
+                    <span  class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
+                        id="dropdownAnchor">
+                        <a>{{tabWorkFlow == 'TIPQA' ? 'TIPQA' : 'TIPSFE' }}<span><i class="glyphicon glyphicon-chevron-down arrow-down"></i></span></a>
+                  </span>
+                <ul class="dropdown-menu">
+                    <li [hidden]="tabWorkFlow === 'TIPQA'">
+                        <a (click)="switchApplication('TIPQA')">TIPQA</a>
+                    </li>
+                    <li [hidden]="tabWorkFlow === 'SFE'">
+                        <a (click)="switchApplication('SFE')">TIPSFE</a>
+                    </li>
+                 </ul>
+                </span>
+                <a uiSref="app.documentviewer.documentviewerquery" class="header-icon">
                     <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari?.[0]?.DOCUMENT_VIEWER}}" ></span>
                 </a>
-                <a   data-toggle="modal" (click)="showBusinessUnitInfo()">
+                <a   data-toggle="modal" (click)="showBusinessUnitInfo()" class="header-icon">
                     <span class="glyphicon glyphicon-info-sign" title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}" style="color: white;" ></span>
                 </a>
-                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" >
+                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" class="header-icon" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vari?.[0]?.DASHBOARD}}"> </span>
                 </a>
                 <!-- <a uiSref="app.transfer({'workFlow': tabWorkFlow})" target="_blank"> -->
-                <a (click)="launchNewTab()">
+                <a (click)="launchNewTab()" class="header-icon">
                     <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
-                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'">
+                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'" class="header-icon">
                     <span class="glyphicon glyphicon-time" title="{{vari?.[0]?.CLOCK_ON_OFF}}"></span>
                 </a>
             </div>
@@ -61,7 +107,7 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
+            <!-- <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
                 <span class="logo-title"><b>{{vari?.[0]?.WORKFLOW_SELECT}}</b></span>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <a (click)="switchApplication('TIPQA')" >
@@ -79,7 +125,7 @@
                 <a class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
                     <span></span>
                 </a>
-            </span>
+            </span> -->
             <!-- END RESPONSIVE MENU TOGGLER -->
             <!-- BEGIN TOP NAVIGATION MENU -->
             <div class="top-menu" id="topNavMenu">
@@ -87,15 +133,16 @@
                     <!-- BEGIN NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <div class="header-user-info">{{userData.firstName}} {{userData.lastName}} | {{userData.vendorName}} - {{userData.restrictSupplier}}
-                            | {{userData.businessUnit}}</div>
+                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> | {{userData.firstName}} {{userData.lastName}} | {{userData.vendorName}} - {{userData.restrictSupplier}}
+                            </div>
                     </li>
                     <!-- END NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-user">
+                       
                         <a  class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
                             id="dropdownAnchor">
-                            <i class="icon-settings icon-dark"></i>
+                            <i class="glyphicon glyphicon-chevron-down arrow-down"></i>
                             <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
                             <span class="username username-hide-on-mobile"> Nick </span>
                             <i class="fa fa-angle-down"></i-->
@@ -107,9 +154,6 @@
                             </li>
                             <li>
                                 <a   (click)="openApplicationHelp()">{{vari?.[0]?.APPLICATION_HELP}}</a>
-                            </li>
-                            <li>
-                                <a data-toggle="modal" (click)="initiateChangeBU()">{{vari?.[0]?.CHANGE_BUSINESS_UNIT}}</a>
                             </li>
 
                             <li>
@@ -149,7 +193,7 @@
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
-        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar" *ngIf="userData">
+        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed;" id="stickySidebar" *ngIf="userData">
             <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" >
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
@@ -496,12 +540,6 @@
         </div>
     </div>
 
-    <div class="page-footer navbar-fixed-bottom ng-scope">
-        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. &copy; 2023 TIP Technologies, Inc. </div>
-        <div class="scroll-to-top">
-            <i class="icon-arrow-up"></i>
-        </div>
-    </div>
 </div>
 
 <!-- Manage Favorites model -->
@@ -602,7 +640,7 @@
             </div>
             <div class="modal-footer">
                 <button id='appButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}" (click)="switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}</div></button>
-                <button id='appButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.NO : ''}}"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.NO : '' }}</div></button>
+                <button id='appButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.NO : ''}}" (click)="doNotSwitchApplication()"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.NO : '' }}</div></button>
             </div>
         </div>
     </div>
