@@ -1814,7 +1814,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										resolve(true);
 									}
 									if(shouldCheckAutoDisplay && !isautoDisplayPopup82) {
-										this.checkAutoDisplayPopup(self, 'NEW', this.caType.frcDsplyDisPop);
+										this.checkAutoDisplayPopup(this, 'NEW', this.caType.frcDsplyDisPop);
 									}
 								}
 							});

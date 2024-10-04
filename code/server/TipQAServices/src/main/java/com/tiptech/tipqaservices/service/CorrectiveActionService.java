@@ -4726,18 +4726,30 @@ public class CorrectiveActionService extends BaseDAO {
     public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit,
                                         int caLetterCnt) {
         boolean popUpDataNeededToCheck = false;
+        long popupId = 0L;
         switch (originalStatus) {
             case "NEW":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltDisPop()) ? true : false;
+                popupId = caTypeObj.getTypeDisPopup();
                 break;
             case "WCA":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
+                popupId = caTypeObj.getTypeCaPopup();
                 break;
             case "WFL":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
+                popupId = caTypeObj.getTypeFlwPopup();
                 break;
         }
         if (popUpDataNeededToCheck) {
+            return shouldCheckForPopupData(moduleSn, businessUnit, caLetterCnt, popupId);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean shouldCheckForPopupData(long moduleSn, String businessUnit, int caLetterCnt, long popupId) {
+        if(popupId == EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) {
             return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
         } else {
             return false;

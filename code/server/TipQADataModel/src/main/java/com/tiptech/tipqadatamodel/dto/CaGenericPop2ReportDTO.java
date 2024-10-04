@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
 
 import java.text.SimpleDateFormat;
 
+import static java.util.Objects.isNull;
+
 public class CaGenericPop2ReportDTO implements PopupReportData {
 
     private long caGenericPop2Pk;
@@ -50,37 +52,37 @@ public class CaGenericPop2ReportDTO implements PopupReportData {
     }
 
     public CaGenericPop2ReportDTO(CaGenericPop2 caGenericPop2) {
-        this.caGenericPop2Pk = caGenericPop2.getCaGenericPop2Pk();
-        this.casn = caGenericPop2.getCasn();
-        this.caLetter = caGenericPop2.getCaLetter();
-        this.refDocNbr = caGenericPop2.getRefDocNbr();
-        this.dateFound = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateFound());
-        this.dateRespCmplt = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateRespCmplt());
-        this.dateFlwupCmplt = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateFlwupCmplt());
-        this.pointOfContact = caGenericPop2.getPointOfContact();
-        this.flwupAuditor = caGenericPop2.getFlwupAuditor();
-        this.custContact = caGenericPop2.getCustContact();
-        this.chngDocNbr = caGenericPop2.getChngDocNbr();
-        this.chrgNbr = caGenericPop2.getChrgNbr();
-        this.dateReqRelease = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateReqRelease());
-        this.dateMfgRelease = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateMfgRelease());
-        this.startEffectivity = caGenericPop2.getStartEffectivity();
-        this.dateEngApproval = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateEngApproval());
-        this.dateCustSubmit = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateCustSubmit());
-        this.dateCustDisp = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateCustDisp());
-        this.dateDraftSubmit = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateDraftSubmit());
-        this.dateAdvRelease = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateAdvRelease());
-        this.dateAttachment = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateAttachment());
-        this.refDoc1 = caGenericPop2.getRefDoc1();
-        this.chngDocStatus = caGenericPop2.getChngDocStatus();
-        this.newRevision = caGenericPop2.getNewRevision();
-        this.affectsIls = caGenericPop2.getAffectsIls();
-        this.dateChngDocCmplt = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateChngDocCmplt());
-        this.refDoc2 = caGenericPop2.getRefDoc2();
-        this.businessUnit = caGenericPop2.getBusinessUnit();
-        this.changeDocStartDate = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getChangeDocStartDate());
-        this.plannedDateEngApproval = new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getPlannedDateEngApproval());
-        this.caLetterOrd = caGenericPop2.getCaLetterOrd();
+        this.caGenericPop2Pk = !isNull(caGenericPop2.getCaGenericPop2Pk()) ? caGenericPop2.getCaGenericPop2Pk() : 0L;
+        this.casn = !isNull(caGenericPop2.getCasn()) ? caGenericPop2.getCasn() : 0L;
+        this.caLetter = !isNull(caGenericPop2.getCaLetter()) ? caGenericPop2.getCaLetter() : "";
+        this.refDocNbr = !isNull(caGenericPop2.getRefDocNbr()) ? caGenericPop2.getRefDocNbr() : "";
+        this.dateFound = !isNull(caGenericPop2.getDateFound()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateFound()) : "";
+        this.dateRespCmplt = !isNull(caGenericPop2.getDateRespCmplt()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateRespCmplt()) : "";
+        this.dateFlwupCmplt = !isNull(caGenericPop2.getDateFlwupCmplt()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateFlwupCmplt()) : "";
+        this.pointOfContact = !isNull(caGenericPop2.getPointOfContact()) ? caGenericPop2.getPointOfContact() : "";
+        this.flwupAuditor = !isNull(caGenericPop2.getFlwupAuditor()) ? caGenericPop2.getFlwupAuditor() : "";
+        this.custContact = !isNull(caGenericPop2.getCustContact()) ? caGenericPop2.getCustContact() : "";
+        this.chngDocNbr = !isNull(caGenericPop2.getChngDocNbr()) ? caGenericPop2.getChngDocNbr() : "";
+        this.chrgNbr = !isNull(caGenericPop2.getChrgNbr()) ? caGenericPop2.getChrgNbr() : "";
+        this.dateReqRelease = !isNull(caGenericPop2.getDateReqRelease()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateReqRelease()) : "";
+        this.dateMfgRelease = !isNull(caGenericPop2.getDateMfgRelease()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateMfgRelease()) : "";
+        this.startEffectivity = !isNull(caGenericPop2.getStartEffectivity()) ? caGenericPop2.getStartEffectivity() : "";
+        this.dateEngApproval = !isNull(caGenericPop2.getDateEngApproval()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateEngApproval()) : "";
+        this.dateCustSubmit = !isNull(caGenericPop2.getDateCustSubmit()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateCustSubmit()) : "";
+        this.dateCustDisp =!isNull(caGenericPop2.getDateCustDisp()) ?  new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateCustDisp()) : "";
+        this.dateDraftSubmit = !isNull(caGenericPop2.getDateDraftSubmit()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateDraftSubmit()) : "";
+        this.dateAdvRelease = !isNull(caGenericPop2.getDateAdvRelease()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateAdvRelease()) : "";
+        this.dateAttachment = !isNull(caGenericPop2.getDateAttachment()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateAttachment()) : "";
+        this.refDoc1 = !isNull(caGenericPop2.getRefDoc1()) ? caGenericPop2.getRefDoc1() : "";
+        this.chngDocStatus = !isNull(caGenericPop2.getChngDocStatus()) ? caGenericPop2.getChngDocStatus() : "";
+        this.newRevision = !isNull(caGenericPop2.getNewRevision()) ? caGenericPop2.getNewRevision() : "";
+        this.affectsIls = !isNull(caGenericPop2.getAffectsIls()) ? caGenericPop2.getAffectsIls() : "";
+        this.dateChngDocCmplt = !isNull(caGenericPop2.getDateChngDocCmplt()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getDateChngDocCmplt()) : "";
+        this.refDoc2 = !isNull(caGenericPop2.getRefDoc2()) ? caGenericPop2.getRefDoc2() : "";
+        this.businessUnit = !isNull(caGenericPop2.getBusinessUnit()) ? caGenericPop2.getBusinessUnit() : "";
+        this.changeDocStartDate = !isNull(caGenericPop2.getChangeDocStartDate()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getChangeDocStartDate()) : "";
+        this.plannedDateEngApproval = !isNull(caGenericPop2.getPlannedDateEngApproval()) ? new SimpleDateFormat("MM/dd/yyyy").format(caGenericPop2.getPlannedDateEngApproval()) : "";
+        this.caLetterOrd = !isNull(caGenericPop2.getCaLetterOrd()) ? caGenericPop2.getCaLetterOrd() : 0L;
     }
 
     public long getCaGenericPop2Pk() {
