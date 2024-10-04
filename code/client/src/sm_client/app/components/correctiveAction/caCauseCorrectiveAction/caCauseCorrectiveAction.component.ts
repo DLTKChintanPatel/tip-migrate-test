@@ -2727,10 +2727,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         || this.caLineItem?.caLetter == null || !this.caRecord || this.caRecord?.caStatus !== 'WCA';
     }
 
-    shouldHidePopUpDetailsButton() {
-        return this.isStatusViewOnly;
-    }
-
     shouldHideAddDataSegmentButton() {
         return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
     }
