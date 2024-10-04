@@ -545,7 +545,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
         this.isSaveButtonClicked = isSaveButtonClicked;
 
-        if(!this.dateExtendedValidation()) {
+        if(this.dmType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
             return Promise.resolve();
         }
         $log.info('saveTaskPlans');
@@ -594,14 +594,14 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     isDateExtendedUpdated = true;
                 }
             } else {
-                let tpsn = this.dmTaskPlanGridData[i].tpsn;
+                let tpsn = this.dmTaskPlanGridData[i].tpsn; 
                 index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == tpsn);
                 if (index == -1 || !this.dmTaskPlanGridData[index].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
                 let updatedDateExtendedValue = this.dmTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.dmTaskPlanGridData[i].dateExtended)) : null;
-                if (dateExtendedValue != updatedDateExtendedValue) {
+                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
                     isDateExtendedUpdated = true;
                     break;
                 }
