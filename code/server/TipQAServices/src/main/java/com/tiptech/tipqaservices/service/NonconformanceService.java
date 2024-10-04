@@ -10143,12 +10143,43 @@ public class NonconformanceService {
                 ncGenericPop13.setGfeDd1149("F");
                 ncGenericPop13.setRevision(0);
                 isDefaultSet = true;
-                responseDTO.setNcGenericPop13List(Collections.singletonList(ncGenericPop13));
+                ncGenericPop13List = List.of(ncGenericPop13);
             }
             responseDTO.setContainsDefault(isDefaultSet);
             responseDTO.setNcGenericPop13List(ncGenericPop13List);
         }
         return responseDTO;
+    }
+
+    public BaseDTO saveNcPreDisp13PopupData(TipPopupRequestResponseDTO request){
+        List<NcGenericPop13> ncGenericPop13List = request.getNcGenericPop13List();
+        for(NcGenericPop13 ncGenericPop13: ncGenericPop13List) {
+            NcGenericPop13Hist ncGenericPop13Hist = new NcGenericPop13Hist();
+            ncGenericPop13.setRevision(this.getNextRevisionForNcGenericPop13(ncGenericPop13));
+            ncGenericPop13.setDateModified(dateUtils.getCurrentUTCDate());
+            ncGenericPop13.setWhoModified(userInfo.getLoginId());
+            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop13);
+            copyProperties(ncGenericPop13, ncGenericPop13Hist);
+            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop13Hist);
+        }
+        return new BaseDTO();
+    }
+
+    private long getNextRevisionForNcGenericPop13(NcGenericPop13 ncGenericPop13){
+        if(!isNull(ncGenericPop13.getRevision())) {
+            return ncGenericPop13.getRevision()+1; // when we have saved some data for the letter and line
+        }
+        TipPopupRequestResponseDTO otherLines = this.getNcPredispPopup13Data(new TipPopupRequestDTO(
+                EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue(),
+                ncGenericPop13.getNcsn(),
+                ncGenericPop13.getNcLetter(),
+                true
+        ));
+        if(!ListUtils.isListNullOrEmpty(otherLines.getNcGenericPop13List())) {
+            NcGenericPop13 lastLine = otherLines.getNcGenericPop13List().get(otherLines.getNcGenericPop13List().size() - 1);
+            return lastLine.getRevision() + 1; // when we have saved some data for the same letter
+        }
+        return 1; // when we are creating a new line
     }
 
     public BaseDTO saveNcConclusionPopupData(TipPopupRequestResponseDTO request) {

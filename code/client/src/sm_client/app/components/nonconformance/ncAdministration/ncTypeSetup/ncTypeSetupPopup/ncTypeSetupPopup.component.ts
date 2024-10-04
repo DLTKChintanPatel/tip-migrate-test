@@ -193,11 +193,22 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     additionalParams.modalWidth = "1150px";
                 } else if (typePopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                     additionalParams.modalWidth = "1500px";
+                } else if(typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+                    this.populateDropDownDataForNcPredisp13(additionalParams);
                 }
                 params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
              });
         }
+    }
+
+    populateDropDownDataForNcPredisp13(additionalParams: PopupAdditionalParamsType){
+        additionalParams.dropDownData = {
+            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
     }
 
     populateDropDownDataForNcPredisp7(additionalParams: PopupAdditionalParamsType) {
