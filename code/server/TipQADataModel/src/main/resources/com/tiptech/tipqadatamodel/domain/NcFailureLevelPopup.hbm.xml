@@ -78,11 +78,6 @@
                 <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
             </column>
         </property>
-        <property name="ncFailureLevelPopupPk" type="long">
-            <column name="NC_FAILURE_LEVEL_POPUP_PK" precision="10" scale="0" not-null="true">
-                <comment>Primary Key</comment>
-            </column>
-        </property>
         <property name="ncLetter" type="string">
             <column name="NC_LETTER" length="2" not-null="true">
                 <comment>Letter: Each line letter denotes a single issue being described.</comment>
