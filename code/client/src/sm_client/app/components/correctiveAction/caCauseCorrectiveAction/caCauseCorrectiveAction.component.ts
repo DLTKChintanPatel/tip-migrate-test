@@ -206,7 +206,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.setLanguageFromUiConfiguration();
 		});
 
-        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+        this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
             this.popupDataOkclicked();
         });
 
