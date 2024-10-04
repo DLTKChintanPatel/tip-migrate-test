@@ -1732,8 +1732,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
 		    || (!['CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T' 
 			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
-		    || (this.caRecord?.caStatus !== popupModalStatus && this.caRecord?.caStatus !== 'CLS' && 
-			    editPopupWoReverseProperty === 'T' && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
+		    || (this.caRecord?.caStatus !== 'CLS' && editPopupWoReverseProperty === 'T'
+			    && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
     }
 
     isAllowedAutoDisplay(caStatus: string): boolean {
@@ -1770,9 +1770,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let additionalParams: PopupAdditionalParamsType = {
             popupCodeSetupData: this.domain.popupCodeSetupData
         };
+
         if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             this.populateadditionalParamsForCaConclusionPopup(additionalParams);
+        } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
+            additionalParams.modalWidth = "1100px";
         }
+
         return additionalParams;
     }
 
