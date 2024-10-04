@@ -1874,8 +1874,4 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    toggleViewMore (index) {
-        this.ncTaskPlanGridData[index].isExpanded = !this.ncTaskPlanGridData[index].isExpanded;
-    }
-
 }
