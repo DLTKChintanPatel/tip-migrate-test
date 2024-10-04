@@ -1839,9 +1839,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (isAutoDisplayPopup) {
             switch(status) {
                 case 'NEW':
-                    self.showDispPopup();
+                    self.showDispPopUp();
                 case 'WCA':
-                    self.showCaPopup();
+                    self.showCAPopUp();
             }
         }
     }
