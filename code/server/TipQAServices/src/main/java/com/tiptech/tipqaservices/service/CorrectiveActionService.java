@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopupHist;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
@@ -4849,6 +4850,17 @@ public class CorrectiveActionService extends BaseDAO {
             }
             codeMaintenanceUtilDAO.saveOrUpdateWithHist(caConclusionPopup, caConclusionPopupHist);
         }
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getCaDescrepancyPopup1Data(TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        response.setCaDescrepancyPopup1List(new ArrayList<>());
+        return response;
+    }
+
+    public BaseDTO saveCaDescrepancyPopup1Data(TipPopupRequestResponseDTO request) {
+        List<CaGenericPop1> caConclusionPopupList = request.getCaDescrepancyPopup1List();
         return new BaseDTO();
     }
 }
