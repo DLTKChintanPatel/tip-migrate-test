@@ -29,6 +29,7 @@ export class CaTypeCaPopUpService {
             TIP_POPUP_IDS.SUPPLIER_RECOVERY_POPUP,
             TIP_POPUP_IDS.FIVE_WHY_POPUP,
             TIP_POPUP_IDS.CA_CONCLUSION_POPUP,
+            TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1,
         ];
     }
 

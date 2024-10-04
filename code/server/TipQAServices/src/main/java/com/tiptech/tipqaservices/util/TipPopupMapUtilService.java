@@ -14,8 +14,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
-import static java.util.Objects.isNull;
-
 @Service(value = "TipPopupMapUtilService")
 @Scope("singleton")
 public class TipPopupMapUtilService {
@@ -46,6 +44,9 @@ public class TipPopupMapUtilService {
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), nonconformanceService::getNcGenericPop10Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue(), nonconformanceService::getNcGenPopup1Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), correctiveActionService::getCaConclusionPopupData);
+tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), nonconformanceService::getNcClsPopup1Data);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), correctiveActionService::getCaDiscrepancyPopup1Data);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), correctiveActionService::getCaGeneric2PopupData);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
     }
@@ -70,6 +71,9 @@ public class TipPopupMapUtilService {
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue(), nonconformanceService::saveNcGenPopup1Data);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), correctiveActionService::saveCaConclusionPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), nonconformanceService::saveNcGenericPop10Data);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), nonconformanceService::saveNcClsPopup1Data);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), correctiveActionService::saveCaDiscrepancyPopup1Data);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), correctiveActionService::saveCaGeneric2PopupData);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
     }
@@ -89,6 +93,15 @@ public class TipPopupMapUtilService {
         return commonNcPopupDataFetchMap;
     }
 
+    public Map<String, Object> getCommonCaPopupDataFetchMap(TipPopupRequestDTO request) {
+        Map<String, Object> commonCaPopupDataFetchMap = new HashMap<>();
+        if(checkIfLineNumberWillBeAddedOrNot(request.getPopupId())) {
+            commonCaPopupDataFetchMap.put("caLetter", request.getLetter());
+        }
+        commonCaPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+        return commonCaPopupDataFetchMap;
+    }
+
     public Map<Long, String[]> getTipPopupMenuAccessKeyList() {
         Map<Long, String[]> tipPopupMenuAccessKeyListMap = new HashMap<>();
         String[] menuAccessKeyListForNcCaPopup = {"NCtsCauseCorrect349", "NCfrmNcProcess65"};
@@ -101,6 +114,7 @@ public class TipPopupMapUtilService {
                 "NCtsClosure349", "NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
         String[] menuAccessKeyListForCaConclusionPopup = {"CAfrmCaProcess1", "CAtsFollowup336"};
         String[] menuAccessKeyListForNcPredispositionPopup9 = {"NCfrmNcProcess65", "NCtsCreatePrePredis349", "NCtsDisposition349", "NCtsClosure349"};
+        String[] menuAccessKeyListForCaGenericPopup2 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), menuAccessKeyListForNcPopup);
@@ -119,12 +133,18 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue(), menuAccessKeyListForNcGenPopup1);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), menuAccessKeyListForCaConclusionPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), menuAccessKeyListForNcPredispositionPopup9);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), menuAccessKeyListForNcClsPopup);
+        String[] menuAccessKeyListForCaDiscrepancyPop1 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), menuAccessKeyListForCaDiscrepancyPop1);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), menuAccessKeyListForCaGenericPopup2);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
     }
 
     boolean checkIfLineNumberWillBeAddedOrNot(long popupId) {
         if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            return false;
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
             return false;
         } else {
             return true;

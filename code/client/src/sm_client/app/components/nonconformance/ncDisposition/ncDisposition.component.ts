@@ -6449,7 +6449,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             });
         }else{
-            this.openPopupView(popupVal);
+            if(this.ncType.typePurchPopup){
+                this.openPopupView(this.ncType.typePurchPopup);
+            }else{
+                this.openPopupView(popupVal);
+            }
         }
     }
 
@@ -6459,7 +6463,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            let lineNumber = this.ncLineItem.lineNumber;
+            let lineNumber =  this.ncLineItem.lineNumber;
             let additionalParams: PopupAdditionalParamsType = {};
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
@@ -6601,10 +6605,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeDisPopup 
-                || this.isFromNcUIConfig 
-                || !this.domain.relatedNcTypeAllowsEdit 
-                || !this.ncLineItem 
-                || !this.ncLineItem?.ncLetter;
+        return !(this.ncType?.typeDisPopup ||
+            (!this.ncType?.typeDisPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'C'))
+            || this.isFromNcUIConfig
+            || !this.domain.relatedNcTypeAllowsEdit
+            || !this.ncLineItem
+            || !this.ncLineItem?.ncLetter;
     }
 }

@@ -149,6 +149,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
         let excludeDateConversionElementId: TipQaUiElementId[] = ['ncConcProdPermitPopupReviewDate']
         popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
+        this.modifyDataToBeSaved(popupParams);
         return popupParams;
     }
 
@@ -276,6 +277,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
+        } else if(this.popupId === TIP_POPUP_IDS.CA_GENERIC_POPUP_2) {
+            this.currentPopupData.caLetter = this.letter;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }
@@ -383,7 +387,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData.workCenter = selectedRow[0].workCenter;
         } else if ('wcCode' in this.currentPopupData) {
             this.currentPopupData.wcCode = selectedRow[0].workCenter;
-        } else if('workCenterResp' in this.currentPopupData) {
+        } else if('workCenterResp' in this.currentPopupData || this.popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             this.currentPopupData.workCenterResp = selectedRow[0].workCenter;
         }
         this.dataModified();
@@ -583,6 +587,17 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.showWarningMessage(errorMessage).then(() => {
                 return false;
             });
+        }
+    }
+
+    modifyDataToBeSaved(popupParams: TipPopupRequestResponseDTO): void {
+        if(this.popupId === TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+            let fieldList: string[] = ["fieldA", "fieldB", "fieldC", "fieldD", "fieldE"];
+            fieldList.forEach((field) => {
+                if(!isNullOrEmpty(popupParams.ncGenericPop10List[0][field])) {
+                    popupParams.ncGenericPop10List[0][field] = popupParams.ncGenericPop10List[0][field].toUpperCase();
+                }
+            })
         }
     }
 

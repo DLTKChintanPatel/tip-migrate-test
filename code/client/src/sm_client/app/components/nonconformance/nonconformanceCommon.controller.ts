@@ -71,7 +71,7 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../c
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
+import { LINE_NUM_REQ_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
@@ -137,6 +137,8 @@ export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     isTaskReopening?: boolean;
     isInspectionCompleteViewOnly?: boolean;
     isTaskCompleteViewOnly?: boolean;
+    isExpanded?: boolean;
+    isDateExtendedUpdated?: boolean;
 }
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
@@ -2175,6 +2177,13 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         } 
         return true;
+    }
+
+    isLineNumberReqForPopup(popupID) {
+        if (Object.values(LINE_NUM_REQ_FOR_TIP_POPUP).includes(popupID)) {
+            return true;
+        }
+        return false;
     }
 
     populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
