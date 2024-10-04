@@ -194,12 +194,12 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "displayLabelID":       "MATL_ISSUE_IND",
             "isVisible":            true,
             "drawRedBorder":        false,
-            "isReadOnly":           self.screenIsViewOnly,
+            "isReadOnly":           true,
             "dataSource":           self.currentPopupData,
             "dataSourceName":       "currentPopupData",
             "bindValue":            "mtlIssueInd",
             "ngChangeEvent":        self.dataModified.bind(self),
-            "cssClass":             "col-sm-9",
+            "cssClass":             "col-sm-1",
             "cssClassLabel":        "col-sm-9",
             "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
             "cssStyleParent":       { 'padding-right': '0'}
@@ -211,7 +211,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "isVisible":            true,
             "cssClassLabel":        "col-sm-12",
             "cssStyle":             {'text-align': 'left'},
-            "cssClassParent":       "col-sm-2 tip-pop-up-parent-div",
+            "cssClassParent":       "col-sm-2",
             "cssStyleParent":       {'height': '44px', 'padding-left': '0'}
         },
     ];
