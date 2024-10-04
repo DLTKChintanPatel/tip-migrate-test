@@ -2679,46 +2679,60 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.closureAttachmentSettings.attachmentGrp = attach;
     }
 
-    showDispPopUp() {
+    showDisPopUp() {
         if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
             if (this.caData.caTypes.typeDisPopup == 81) {
-				let params = {
-                    "isStatusViewOnly": this.isStatusViewOnly,
-                    "caRecord": this.caRecord,
-                    "caLineItem": this.caLineItem
-                };
-
-                this.ca6mPopUpFindForm.loadComponent().then((element) => {
-                    element.openCa6mPopUp(params);
-                 });
-            }
-            if (this.caData.caTypes.typeDisPopup == 78) {
-                let params = {
-                    "casn":         this.caLineItem.casn,
-                    "caLetter":     this.caLineItem.caLetter,
-                    "businessUnit": this.caLineItem.businessUnit
-                };
-                this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        this.caSupplierRecoveryPopupCodes = data.documentTypeList;
-                        this.caSupplierRecoveryPopUpLoaded = true;
-						let popUpParam: CaSupRecPopUpInitParamType = {
-							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
-							caLineItem: this.caLineItem,
-							caRecord: this.caRecord,
-							isStatusViewOnly: this.isStatusViewOnly,
-						}
-						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
-                    }
-                });
-            }
-			if (this.caData.caTypes.typeDisPopup == 82) {
+				this.openCa6mPopUp();
+            } else if (this.caData.caTypes.typeDisPopup == 78) {
+                this.openCaSupplierRecoveryPopUp();
+            } else if (this.caData.caTypes.typeDisPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
-			}
+			} else {
+                this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.allowEditTipPopup(), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
+            }
         }
     }
+
+	allowEditTipPopup(): boolean {
+        return !this.getIsStatusViewOnly()
+            && (this.caRecord.caStatus == 'NEW'
+                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseDisc == 'T' && this.caPwadmin.alwEditWoRev == 'T')
+                || (this.caRecord.caStatus == 'CLS' && this.caData.caTypes.editPopupWoReverseDisc == 'T' && this.caPwadmin.alwEditWoRevCls == 'T'));
+    }
+
+	openCa6mPopUp() {
+		let params = {
+			"isStatusViewOnly": this.isStatusViewOnly,
+			"caRecord": this.caRecord,
+			"caLineItem": this.caLineItem
+		};
+		this.ca6mPopUpFindForm.loadComponent().then((element) => {
+			element.openCa6mPopUp(params);
+		});
+	}
+
+	openCaSupplierRecoveryPopUp() {
+		let params = {
+			"casn":         this.caLineItem.casn,
+			"caLetter":     this.caLineItem.caLetter,
+			"businessUnit": this.caLineItem.businessUnit
+		};
+		this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
+			if (data.message) {
+				this.showWarningMessage(data.message);
+			} else {
+				this.caSupplierRecoveryPopupCodes = data.documentTypeList;
+				this.caSupplierRecoveryPopUpLoaded = true;
+				let popUpParam: CaSupRecPopUpInitParamType = {
+					caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
+					caLineItem: this.caLineItem,
+					caRecord: this.caRecord,
+					isStatusViewOnly: this.isStatusViewOnly,
+				}
+				this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
+			}
+		});
+	}
 
 	getDefaultContacts(): void {
 		if (this.caRecord && this.caRecord.caSupplier) {
