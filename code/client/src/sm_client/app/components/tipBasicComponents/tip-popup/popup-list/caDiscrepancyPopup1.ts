@@ -2,10 +2,10 @@ import { TIP_POPUP_IDS } from "../../../common/enums-angular"
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
-export const caDescrepancyPopup1: TipPopupUiElement = {
-    "popupId":          TIP_POPUP_IDS.CA_DESCREPANCY_POPUP_1,
-    "popupTitle":       "CA_DESCREPANCY_POPUP_1",
-    "model":            "CaGenericPop1List",
+export const caDiscrepancyPopup1: TipPopupUiElement = {
+    "popupId":          TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1,
+    "popupTitle":       "CA_DISCREPANCY_POPUP_1",
+    "model":            "caDiscrepancyPopup1List",
     "moduleType":       "CA",
     "auditTrail":       false,
     "elements":         [],

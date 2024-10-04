@@ -262,6 +262,7 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -4853,14 +4854,15 @@ public class CorrectiveActionService extends BaseDAO {
         return new BaseDTO();
     }
 
-    public TipPopupRequestResponseDTO getCaDescrepancyPopup1Data(TipPopupRequestDTO request) {
+    public TipPopupRequestResponseDTO getCaDiscrepancyPopup1Data(TipPopupRequestDTO request) {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        response.setCaDescrepancyPopup1List(new ArrayList<>());
+        CaGenericPop1 object = new CaGenericPop1();
+        response.setCaDiscrepancyPopup1List(List.of(object));
         return response;
     }
 
-    public BaseDTO saveCaDescrepancyPopup1Data(TipPopupRequestResponseDTO request) {
-        List<CaGenericPop1> caConclusionPopupList = request.getCaDescrepancyPopup1List();
+    public BaseDTO saveCaDiscrepancyPopup1Data(TipPopupRequestResponseDTO request) {
+        List<CaGenericPop1> caConclusionPopupList = request.getCaDiscrepancyPopup1List();
         return new BaseDTO();
     }
 }

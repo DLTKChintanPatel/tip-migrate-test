@@ -1738,9 +1738,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let additionalParams: PopupAdditionalParamsType = {
             popupCodeSetupData: this.domain.popupCodeSetupData
         };
+
         if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             this.populateadditionalParamsForCaConclusionPopup(additionalParams);
+        } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
+            additionalParams.modalWidth = "1100px";
         }
+
         return additionalParams;
     }
 
