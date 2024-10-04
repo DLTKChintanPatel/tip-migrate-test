@@ -20,6 +20,7 @@ import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 @Component({
     selector: 'tip-popup',
@@ -55,6 +56,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     additionalParams: any;
     moduleSn: any;
     dropDownStaticValues: any[];
@@ -66,6 +68,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
         this.factoryFindForm.componentSetter(element);
+    }
+    @ViewChild(LoginIdFindFormComponent)  set loginIdFindFormInit(element:   LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
     }
 
     auditGridContainer: string;
@@ -357,6 +362,17 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             };
             element.showFindForm(findFormParams);
         });
+    }
+
+    openLoginIdFindForm(): void{
+        this.loginIdFindForm.loadComponent().then( component => {
+                component.showFindForm()
+            })
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) : void {
+        this.currentPopupData.optional1 = selectedRowsData[0].loginId;
+        this.dataModified();
     }
 
     locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {

@@ -21,5 +21,5 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncConclusionPopupList?: NcConclusionPopup[];
     ncGenericPop6List?: NcGenericPop6[];
     ncConcProdPemitPopupList?: NcClsPopup[];
-    ncPdPopup13List?: NcGenericPop13[];
+    ncGenericPop13List?: NcGenericPop13[];
 }
