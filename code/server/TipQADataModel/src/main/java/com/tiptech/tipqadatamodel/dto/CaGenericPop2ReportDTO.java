@@ -48,6 +48,7 @@ public class CaGenericPop2ReportDTO implements PopupReportData {
         this.caLetter = caLetter;
         this.businessUnit = businessUnit;
     }
+
     public CaGenericPop2ReportDTO(CaGenericPop2 caGenericPop2) {
         this.caGenericPop2Pk = caGenericPop2.getCaGenericPop2Pk();
         this.casn = caGenericPop2.getCasn();
@@ -83,217 +84,247 @@ public class CaGenericPop2ReportDTO implements PopupReportData {
     }
 
     public long getCaGenericPop2Pk() {
-        return this.caGenericPop2Pk;
+        return caGenericPop2Pk;
     }
 
     public void setCaGenericPop2Pk(long caGenericPop2Pk) {
         this.caGenericPop2Pk = caGenericPop2Pk;
     }
+
     public long getCasn() {
-        return this.casn;
+        return casn;
     }
 
     public void setCasn(long casn) {
         this.casn = casn;
     }
+
     public String getCaLetter() {
-        return this.caLetter;
+        return caLetter;
     }
 
     public void setCaLetter(String caLetter) {
         this.caLetter = caLetter;
     }
+
     public String getRefDocNbr() {
-        return this.refDocNbr;
+        return refDocNbr;
     }
 
     public void setRefDocNbr(String refDocNbr) {
         this.refDocNbr = refDocNbr;
     }
+
     public String getDateFound() {
-        return this.dateFound;
+        return dateFound;
     }
 
     public void setDateFound(String dateFound) {
         this.dateFound = dateFound;
     }
+
     public String getDateRespCmplt() {
-        return this.dateRespCmplt;
+        return dateRespCmplt;
     }
 
     public void setDateRespCmplt(String dateRespCmplt) {
         this.dateRespCmplt = dateRespCmplt;
     }
+
     public String getDateFlwupCmplt() {
-        return this.dateFlwupCmplt;
+        return dateFlwupCmplt;
     }
 
     public void setDateFlwupCmplt(String dateFlwupCmplt) {
         this.dateFlwupCmplt = dateFlwupCmplt;
     }
+
     public String getPointOfContact() {
-        return this.pointOfContact;
+        return pointOfContact;
     }
 
     public void setPointOfContact(String pointOfContact) {
         this.pointOfContact = pointOfContact;
     }
+
     public String getFlwupAuditor() {
-        return this.flwupAuditor;
+        return flwupAuditor;
     }
 
     public void setFlwupAuditor(String flwupAuditor) {
         this.flwupAuditor = flwupAuditor;
     }
+
     public String getCustContact() {
-        return this.custContact;
+        return custContact;
     }
 
     public void setCustContact(String custContact) {
         this.custContact = custContact;
     }
+
     public String getChngDocNbr() {
-        return this.chngDocNbr;
+        return chngDocNbr;
     }
 
     public void setChngDocNbr(String chngDocNbr) {
         this.chngDocNbr = chngDocNbr;
     }
+
     public String getChrgNbr() {
-        return this.chrgNbr;
+        return chrgNbr;
     }
 
     public void setChrgNbr(String chrgNbr) {
         this.chrgNbr = chrgNbr;
     }
+
     public String getDateReqRelease() {
-        return this.dateReqRelease;
+        return dateReqRelease;
     }
 
     public void setDateReqRelease(String dateReqRelease) {
         this.dateReqRelease = dateReqRelease;
     }
+
     public String getDateMfgRelease() {
-        return this.dateMfgRelease;
+        return dateMfgRelease;
     }
 
     public void setDateMfgRelease(String dateMfgRelease) {
         this.dateMfgRelease = dateMfgRelease;
     }
+
     public String getStartEffectivity() {
-        return this.startEffectivity;
+        return startEffectivity;
     }
 
     public void setStartEffectivity(String startEffectivity) {
         this.startEffectivity = startEffectivity;
     }
+
     public String getDateEngApproval() {
-        return this.dateEngApproval;
+        return dateEngApproval;
     }
 
     public void setDateEngApproval(String dateEngApproval) {
         this.dateEngApproval = dateEngApproval;
     }
+
     public String getDateCustSubmit() {
-        return this.dateCustSubmit;
+        return dateCustSubmit;
     }
 
     public void setDateCustSubmit(String dateCustSubmit) {
         this.dateCustSubmit = dateCustSubmit;
     }
+
     public String getDateCustDisp() {
-        return this.dateCustDisp;
+        return dateCustDisp;
     }
 
     public void setDateCustDisp(String dateCustDisp) {
         this.dateCustDisp = dateCustDisp;
     }
+
     public String getDateDraftSubmit() {
-        return this.dateDraftSubmit;
+        return dateDraftSubmit;
     }
 
     public void setDateDraftSubmit(String dateDraftSubmit) {
         this.dateDraftSubmit = dateDraftSubmit;
     }
+
     public String getDateAdvRelease() {
-        return this.dateAdvRelease;
+        return dateAdvRelease;
     }
 
     public void setDateAdvRelease(String dateAdvRelease) {
         this.dateAdvRelease = dateAdvRelease;
     }
+
     public String getDateAttachment() {
-        return this.dateAttachment;
+        return dateAttachment;
     }
 
     public void setDateAttachment(String dateAttachment) {
         this.dateAttachment = dateAttachment;
     }
+
     public String getRefDoc1() {
-        return this.refDoc1;
+        return refDoc1;
     }
 
     public void setRefDoc1(String refDoc1) {
         this.refDoc1 = refDoc1;
     }
+
     public String getChngDocStatus() {
-        return this.chngDocStatus;
+        return chngDocStatus;
     }
 
     public void setChngDocStatus(String chngDocStatus) {
         this.chngDocStatus = chngDocStatus;
     }
+
     public String getNewRevision() {
-        return this.newRevision;
+        return newRevision;
     }
 
     public void setNewRevision(String newRevision) {
         this.newRevision = newRevision;
     }
+
     public String getAffectsIls() {
-        return this.affectsIls;
+        return affectsIls;
     }
 
     public void setAffectsIls(String affectsIls) {
         this.affectsIls = affectsIls;
     }
+
     public String getDateChngDocCmplt() {
-        return this.dateChngDocCmplt;
+        return dateChngDocCmplt;
     }
 
     public void setDateChngDocCmplt(String dateChngDocCmplt) {
         this.dateChngDocCmplt = dateChngDocCmplt;
     }
+
     public String getRefDoc2() {
-        return this.refDoc2;
+        return refDoc2;
     }
 
     public void setRefDoc2(String refDoc2) {
         this.refDoc2 = refDoc2;
     }
+
     public String getBusinessUnit() {
-        return this.businessUnit;
+        return businessUnit;
     }
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
     public String getChangeDocStartDate() {
-        return this.changeDocStartDate;
+        return changeDocStartDate;
     }
 
     public void setChangeDocStartDate(String changeDocStartDate) {
         this.changeDocStartDate = changeDocStartDate;
     }
+
     public String getPlannedDateEngApproval() {
-        return this.plannedDateEngApproval;
+        return plannedDateEngApproval;
     }
 
     public void setPlannedDateEngApproval(String plannedDateEngApproval) {
         this.plannedDateEngApproval = plannedDateEngApproval;
     }
+
     public Long getCaLetterOrd() {
-        return this.caLetterOrd;
+        return caLetterOrd;
     }
 
     public void setCaLetterOrd(Long caLetterOrd) {
