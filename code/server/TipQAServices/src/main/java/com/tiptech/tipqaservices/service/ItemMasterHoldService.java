@@ -161,7 +161,7 @@ public class ItemMasterHoldService {
                     req.getgItemMaster().setWhoModified(userInfo.getLoginId());
                     this.updateHoldMemoText(itemMasterHoldRecord);
                     itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, true);
-                    itemDAO.saveOrUpdateItemMaster(req.getgItemMaster(), false);
+                    itemDAO.saveOrUpdateItemMasterWithAudit(req.getgItemMaster(), null);
                     response.setgItemMaster(req.getgItemMaster());
                 }
                 else if(req.isIsUpdating() || req.getOperationType().equals("RELEASE")){
@@ -180,7 +180,7 @@ public class ItemMasterHoldService {
                         req.getgItemMaster().setPartIsOnHold("F");
                         req.getgItemMaster().setDateModified(dateUtils.getCurrentUTCDate());
                         req.getgItemMaster().setWhoModified(userInfo.getLoginId());
-                        itemDAO.saveOrUpdateItemMaster(req.getgItemMaster(), false);
+                        itemDAO.saveOrUpdateItemMasterWithAudit(req.getgItemMaster(), null);
                         response.setgItemMaster(req.getgItemMaster());
                         return response;
                     }
