@@ -7,7 +7,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.http.params.HttpParams;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -57,6 +59,36 @@ public class QueryRequestDTO extends RequestDTO {
     private boolean isActionItemQueryForApprovalGroup;
     private Map<String, Set<String>> supplierSiteCodeMap;
     private boolean allowViewRecordsInpectedByOthers;
+    private Long skipRows;
+    private Long takeRows;
+    private Boolean requireTotalCount;
+    private Map<String, String> loadOptions;
+    private Boolean exportingData;
+
+
+    public Long getSkipRows() {
+        return skipRows;
+    }
+
+    public void setSkipRows(Long skipRows) {
+        this.skipRows = skipRows;
+    }
+
+    public Long getTakeRows() {
+        return takeRows;
+    }
+
+    public void setTakeRows(Long takeRows) {
+        this.takeRows = takeRows;
+    }
+
+    public Boolean getRequireTotalCount() {
+        return requireTotalCount;
+    }
+
+    public void setRequireTotalCount(Boolean requireTotalCount) {
+        this.requireTotalCount = requireTotalCount;
+    }
 
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -377,6 +409,22 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setAllowViewRecordsInpectedByOthers(boolean allowViewRecordsInpectedByOthers) {
         this.allowViewRecordsInpectedByOthers = allowViewRecordsInpectedByOthers;
+    }
+
+    public Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
+    public Boolean getExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(Boolean exportingData) {
+        this.exportingData = exportingData;
     }
 
     @Override

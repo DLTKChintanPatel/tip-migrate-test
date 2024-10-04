@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
@@ -50,6 +51,8 @@ public class NcClosureReportDTO {
 
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
+
+    private List<NcClsPopup1ReportDTO> ncClsPopup1List;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -208,5 +211,13 @@ public class NcClosureReportDTO {
 
     public void setNcGenericPop5ReportDTOList(List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList) {
         this.ncGenericPop5ReportDTOList = ncGenericPop5ReportDTOList;
+    }
+
+    public List<NcClsPopup1ReportDTO> getNcClsPopup1List() {
+        return ncClsPopup1List;
+    }
+
+    public void setNcClsPopup1List(List<NcClsPopup1ReportDTO> ncClsPopup1List) {
+        this.ncClsPopup1List = ncClsPopup1List;
     }
 }
