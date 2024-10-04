@@ -33,40 +33,42 @@ public class CaGenericPop1  extends DomainBase {
      private String locationResp;
      private String workCenterResp;
 
-    public CaGenericPop1() {
-    }
+     // non-DB properties
+     private String charasticText;
+    private String isCharasticTextRevised;
+    private String extentText;
+    private String isExtentTextRevised;
 
-	
-    public CaGenericPop1(long caGenericPop1Pk, long casn, String caLetter, String businessUnit) {
+    public CaGenericPop1() {}
+
+    public CaGenericPop1(long caGenericPop1Pk, long casn, String caLetter, String discoveryOp, Date dateDiscovered, String departmentResp, String partNumber, String drawingNumber, String drawingRev, String drawingSheet, String drawingZone, Long charasticMtsn, Long extentMtsn, String drawAttach1, String drawAttach2, String drawAttach3, String drawAttach4, String businessUnit, Long caLetterOrd, String locationResp, String workCenterResp, String charasticText, String isCharasticTextRevised, String extentText, String isExtentTextRevised) {
         this.caGenericPop1Pk = caGenericPop1Pk;
         this.casn = casn;
         this.caLetter = caLetter;
+        this.discoveryOp = discoveryOp;
+        this.dateDiscovered = dateDiscovered;
+        this.departmentResp = departmentResp;
+        this.partNumber = partNumber;
+        this.drawingNumber = drawingNumber;
+        this.drawingRev = drawingRev;
+        this.drawingSheet = drawingSheet;
+        this.drawingZone = drawingZone;
+        this.charasticMtsn = charasticMtsn;
+        this.extentMtsn = extentMtsn;
+        this.drawAttach1 = drawAttach1;
+        this.drawAttach2 = drawAttach2;
+        this.drawAttach3 = drawAttach3;
+        this.drawAttach4 = drawAttach4;
         this.businessUnit = businessUnit;
+        this.caLetterOrd = caLetterOrd;
+        this.locationResp = locationResp;
+        this.workCenterResp = workCenterResp;
+        this.charasticText = charasticText;
+        this.isCharasticTextRevised = isCharasticTextRevised;
+        this.extentText = extentText;
+        this.isExtentTextRevised = isExtentTextRevised;
     }
-    public CaGenericPop1(long caGenericPop1Pk, long casn, String caLetter, String discoveryOp, Date dateDiscovered, String departmentResp, String partNumber, String drawingNumber, String drawingRev, String drawingSheet, String drawingZone, Long charasticMtsn, Long extentMtsn, String drawAttach1, String drawAttach2, String drawAttach3, String drawAttach4, String businessUnit, Long caLetterOrd, String locationResp, String workCenterResp) {
-       this.caGenericPop1Pk = caGenericPop1Pk;
-       this.casn = casn;
-       this.caLetter = caLetter;
-       this.discoveryOp = discoveryOp;
-       this.dateDiscovered = dateDiscovered;
-       this.departmentResp = departmentResp;
-       this.partNumber = partNumber;
-       this.drawingNumber = drawingNumber;
-       this.drawingRev = drawingRev;
-       this.drawingSheet = drawingSheet;
-       this.drawingZone = drawingZone;
-       this.charasticMtsn = charasticMtsn;
-       this.extentMtsn = extentMtsn;
-       this.drawAttach1 = drawAttach1;
-       this.drawAttach2 = drawAttach2;
-       this.drawAttach3 = drawAttach3;
-       this.drawAttach4 = drawAttach4;
-       this.businessUnit = businessUnit;
-       this.caLetterOrd = caLetterOrd;
-       this.locationResp = locationResp;
-       this.workCenterResp = workCenterResp;
-    }
-   
+
     public long getCaGenericPop1Pk() {
         return this.caGenericPop1Pk;
     }
@@ -215,9 +217,37 @@ public class CaGenericPop1  extends DomainBase {
         this.workCenterResp = workCenterResp;
     }
 
+    public String getCharasticText() {
+        return charasticText;
+    }
 
+    public void setCharasticText(String charasticText) {
+        this.charasticText = charasticText;
+    }
 
+    public String getIsCharasticTextRevised() {
+        return isCharasticTextRevised;
+    }
 
+    public void setIsCharasticTextRevised(String isCharasticTextRevised) {
+        this.isCharasticTextRevised = isCharasticTextRevised;
+    }
+
+    public String getExtentText() {
+        return extentText;
+    }
+
+    public void setExtentText(String extentText) {
+        this.extentText = extentText;
+    }
+
+    public String getIsExtentTextRevised() {
+        return isExtentTextRevised;
+    }
+
+    public void setIsExtentTextRevised(String isExtentTextRevised) {
+        this.isExtentTextRevised = isExtentTextRevised;
+    }
 }
 
 

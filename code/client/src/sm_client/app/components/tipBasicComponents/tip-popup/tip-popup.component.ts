@@ -384,7 +384,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData.workCenter = selectedRow[0].workCenter;
         } else if ('wcCode' in this.currentPopupData) {
             this.currentPopupData.wcCode = selectedRow[0].workCenter;
-        } else if('workCenterResp' in this.currentPopupData) {
+        } else if('workCenterResp' in this.currentPopupData || this.popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             this.currentPopupData.workCenterResp = selectedRow[0].workCenter;
         }
         this.dataModified();
