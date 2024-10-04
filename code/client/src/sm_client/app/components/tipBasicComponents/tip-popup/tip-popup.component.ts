@@ -277,6 +277,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
+        } else if(this.popupId === TIP_POPUP_IDS.CA_GENERIC_POPUP_2) {
+            this.currentPopupData.caLetter = this.letter;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }

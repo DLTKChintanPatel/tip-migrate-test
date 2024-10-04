@@ -178,7 +178,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
-			this.saveData();
+			this.saveData(null, null, true);
 		});
 
 		this.subscribeToEventQueueService(this.caTypeDomain, "SAVE_CONFIGURATION", () => {
@@ -205,6 +205,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
 			this.setLanguageFromUiConfiguration();
 		});
+
+        this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
+            this.popupDataOkclicked();
+        });
 
 		if (this.stateParams.caTaskPlanSaved) {
 			this.saveData();
@@ -1625,7 +1629,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	process (reassignTo?: string): Promise<void> {
         this.saveData().then( () => {
             let promise1 = this.loadCustomElementsDataForValidation(this.caData.calineCaCo);
-            Promise.all( [ promise1 ] ).then( () => {
+            let checkPopupCompletePromise = this.checkPopupDataCompleted(this.caData.calineCaCo);
+            // Added checkPopupCompletePromise before all other promises because this is the promise with least complexity
+            Promise.all( [ checkPopupCompletePromise, promise1 ] ).then( () => {
                 if (this.validateRequiredFields()) {
                     this.processToWA(reassignTo);
                 }
@@ -1668,7 +1674,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.warningMessage = message;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.getVariMessage(message);
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
@@ -1959,7 +1965,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		}
 	}
 
-	saveData ( cleanup: boolean = false, stopViewUpdate?: boolean ): Promise<void> {
+	saveData ( cleanup: boolean = false, stopViewUpdate?: boolean, shouldCheckAutoDisplay?: boolean ): Promise<void> {
 		// if (this.validateRequiredFields()) {
 		return this.saveCustomElementsData(this.caLineItem.caLetter).then(() => {
 			let caLineList = lodash.cloneDeep(this.caData.calineCaCo);
@@ -2011,6 +2017,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                             this.caDataCopy = lodash.cloneDeep(this.caData);
 							// this.formatDate();
 							// this.domain.setCAList(this.caListGridData);
+                            if(shouldCheckAutoDisplay) {
+                                this.checkAutoDisplayPopup(this, 'WCA', this.caType.frcDsplyCaPop);
+                            }
 						}
 					});
 			}
@@ -2561,16 +2570,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             } else if (this.caData.caTypes.typeCaPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltCaPop === 'T') ? true : false, this.caLineItem.caLetter);
 			} else {
-                this.openCaPopup(this.caData.caTypes.typeCaPopup, !this.allowEditTipPopup(), this.caRecord, this.caData.caTypes.frcCmpltCaPop == 'T', this.caLineItem.caLetter);
+                this.openCaPopup(this.caData.caTypes.typeCaPopup, !this.isPopupEditable("WCA", this.caData.caTypes.editPopupWoReverseWca), this.caRecord, this.caData.caTypes.frcCmpltCaPop == 'T', this.caLineItem.caLetter);
             }
         }
-    }
-
-    allowEditTipPopup(): boolean {
-        return !this.getIsStatusViewOnly()
-            && (this.caRecord.caStatus == 'WCA'
-                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseWca == 'T' && this.caPwadmin.alwEditWoRev == 'T')
-                || (this.caRecord.caStatus == 'CLS' && this.caData.caTypes.editPopupWoReverseWca == 'T' && this.caPwadmin.alwEditWoRevCls == 'T'));
     }
 
     openCa6mPopUp() {
@@ -2726,7 +2728,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldHidePopUpDetailsButton() {
-        return this.isFromCaUIConfig;
+        return this.isStatusViewOnly;
     }
 
     shouldHideAddDataSegmentButton() {
@@ -2811,5 +2813,16 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             }
         };
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+	popupDataOkclicked(): void {
+        if (this.isPopupRequired()) {
+			this.caData.calineCaCo.forEach(caLine => {
+				if(caLine.caLetter === this.caLineItem.caLetter) {
+					caLine.popupComplete = "T";
+				}
+			});
+            this.saveData();
+        }
     }
 }

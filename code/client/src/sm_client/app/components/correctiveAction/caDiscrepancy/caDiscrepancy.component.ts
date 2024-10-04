@@ -43,6 +43,7 @@ import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dat
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 
 @Component({
@@ -180,7 +181,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
-			this.saveData();
+			this.saveData(null, null, true);
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
@@ -198,6 +199,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
 			this.setLanguageFromUiConfiguration();
 		});
+
+        this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
+            this.popupDataOkclicked();
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1477,7 +1482,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 // self.origIdx = self.scope.currentNumber;
                 let promise1 = this.preloadAllMemos();
                 let promise2 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
-                Promise.all( [ promise1, promise2 ] ).then( () => {
+				let checkPopupCompletePromise = this.checkPopupDataCompleted(this.caDiscrepancyData.calineD);
+				// Added checkPopupCompletePromise before all other promises because this is the promise with least complexity
+                Promise.all( [ checkPopupCompletePromise, promise1, promise2 ] ).then( () => {
                     if ( this.validateCaLines() ) {
                         this.acceptedDescFailLetterList = [];
                         this.processToWCA(reassignTo);
@@ -1707,7 +1714,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
 		}
 	}
-	saveData(cleanup?: boolean, riskAssesment?: boolean): Promise<boolean> {
+	saveData(cleanup?: boolean, riskAssesment?: boolean, shouldCheckAutoDisplay?: boolean): Promise<boolean> {
 		let resolveFunc;
 		let finalPromise = new Promise<void>(resolve => resolveFunc = resolve);
 		if (!this.caRecord) {
@@ -1795,7 +1802,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										}
 									}
 									this.caDataCopy = lodash.cloneDeep(this.caData);
-									let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
+									let isautoDisplayPopup82 = shouldCheckAutoDisplay && this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
 									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
 										this.domain.firstLetterAdded = false;
 										this.domain.addedNewLine = false;
@@ -1805,6 +1812,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										});
 									} else {
 										resolve(true);
+									}
+									if(shouldCheckAutoDisplay && !isautoDisplayPopup82) {
+										this.checkAutoDisplayPopup(this, 'NEW', this.caType.frcDsplyDisPop);
 									}
 								}
 							});
@@ -2687,20 +2697,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.openCaSupplierRecoveryPopUp();
             } else if (this.caData.caTypes.typeDisPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
-			} else {
-                this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.allowEditTipPopup(), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
+	    } else {
+                this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
             }
         }
     }
 
-	allowEditTipPopup(): boolean {
-        return !this.getIsStatusViewOnly()
-            && (this.caRecord.caStatus == 'NEW'
-                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseDisc == 'T' && this.caPwadmin.alwEditWoRev == 'T')
-                || (this.caRecord.caStatus == 'CLS' && this.caData.caTypes.editPopupWoReverseDisc == 'T' && this.caPwadmin.alwEditWoRevCls == 'T'));
-    }
-
-	openCa6mPopUp() {
+    openCa6mPopUp() {
 		let params = {
 			"isStatusViewOnly": this.isStatusViewOnly,
 			"caRecord": this.caRecord,
@@ -2909,4 +2912,14 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return true;
 	}
 
+	popupDataOkclicked(): void {
+        if (this.isPopupRequired()) {
+			this.caDiscrepancyData.calineD.forEach(caLine => {
+				if(caLine.caLetter === this.caLineItem.caLetter) {
+					caLine.popupComplete = "T";
+				}
+			});
+            this.saveData();
+        }
+    }
 }
