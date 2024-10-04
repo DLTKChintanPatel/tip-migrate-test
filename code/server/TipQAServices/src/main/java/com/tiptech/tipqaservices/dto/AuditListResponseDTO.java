@@ -17,6 +17,15 @@ import java.util.List;
 public class AuditListResponseDTO extends BaseDTO{
     
     List<AuditListResultDTO> auditResponseDTO;
+    private Long totalCount;
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 
     public List<AuditListResultDTO> getAuditResponseDTO() {
         return auditResponseDTO;

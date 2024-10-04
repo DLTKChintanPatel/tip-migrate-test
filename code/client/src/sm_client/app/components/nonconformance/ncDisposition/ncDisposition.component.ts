@@ -6449,7 +6449,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             });
         }else{
-            this.openPopupView(popupVal);
+            if(this.ncType.typePurchPopup){
+                this.openPopupView(this.ncType.typePurchPopup);
+            }else{
+                this.openPopupView(popupVal);
+            }
         }
     }
 
@@ -6459,7 +6463,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            let lineNumber = this.isLineNumberReqForPopup(popupVal) ? this.ncLineItem.lineNumber : null;
+            let lineNumber =  this.ncLineItem.lineNumber;
             let additionalParams: PopupAdditionalParamsType = {};
             
             if (popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
@@ -6470,6 +6474,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 additionalParams.modalWidth ="1500px";
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                 additionalParams.modalWidth = "1200px";
+                lineNumber = null;
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
@@ -6604,10 +6609,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeDisPopup 
-                || this.isFromNcUIConfig 
-                || !this.domain.relatedNcTypeAllowsEdit 
-                || !this.ncLineItem 
-                || !this.ncLineItem?.ncLetter;
+        return !(this.ncType?.typeDisPopup ||
+            (!this.ncType?.typeDisPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'C'))
+            || this.isFromNcUIConfig
+            || !this.domain.relatedNcTypeAllowsEdit
+            || !this.ncLineItem
+            || !this.ncLineItem?.ncLetter;
     }
 }
