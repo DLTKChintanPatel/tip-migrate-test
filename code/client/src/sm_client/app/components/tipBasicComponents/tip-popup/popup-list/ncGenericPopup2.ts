@@ -181,7 +181,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
                 "cssStyleTipQaUiLabel": {'display': 'block', 'width': '125px', 'margin-left': '-8px'},
-                "abcd":                 2,
                 "maxlength":            4,
             },
             {
