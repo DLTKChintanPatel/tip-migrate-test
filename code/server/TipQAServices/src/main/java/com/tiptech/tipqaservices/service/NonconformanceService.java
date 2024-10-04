@@ -10573,5 +10573,33 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
+    public TipPopupRequestResponseDTO getNcFailureLevelPopupData(TipPopupRequestDTO requestDTO) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        List<NcFailureLevelPopup> ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn());
+        for (NcFailureLevelPopup ncFailureLevelPopup: ncFailureLevelPopupList) {
+            ncFailureLevelPopup.setLetterAndLine(ncFailureLevelPopup.getNcLetter() + ncFailureLevelPopup.getLineNumber());
+        }
+        if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupList) && !requestDTO.isFromReport()) {
+            NcFailureLevelPopup ncFailureLevelPopup = new NcFailureLevelPopup();
+            ncFailureLevelPopup.setNcLetter(requestDTO.getLetter());
+            ncFailureLevelPopup.setBusinessUnit(requestDTO.getBusinessUnit());
+            ncFailureLevelPopup.setNcsn(requestDTO.getModuleSn());
+            ncFailureLevelPopupList.add(ncFailureLevelPopup);
+        }
 
+        response.setNcFailureLevelPopupList(ncFailureLevelPopupList);
+        return response;
+    }
+
+    public BaseDTO saveNcFailureLevelPopupData(TipPopupRequestResponseDTO request) {
+        for (NcFailureLevelPopup ncFailureLevelPopup: request.getNcFailureLevelPopupList()) {
+            ncFailureLevelPopup.setRevision(ncFailureLevelPopup.getRevision() + 1);
+            ncFailureLevelPopup.setWhoModified(userInfo.getLoginId());
+            ncFailureLevelPopup.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcFailureLevelPopupList());
+        return new BaseDTO();
+    }
 }
