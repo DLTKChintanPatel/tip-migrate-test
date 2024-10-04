@@ -67,6 +67,8 @@ public class NcTaskPlan  extends DomainBase {
     private String skillLevel;
     private Long escsn;
 
+    private String reasonDateExtended;
+
     public NcTaskPlan() {
     }
 
@@ -379,9 +381,13 @@ public class NcTaskPlan  extends DomainBase {
         this.escsn = escsn;
     }
 
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
 
-
-
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 }
 
 
