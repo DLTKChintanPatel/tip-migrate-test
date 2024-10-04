@@ -2555,43 +2555,56 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     showCAPopUp() {
         if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
             if (this.caData.caTypes.typeCaPopup == 81) {
-                let params = {
-                    "isStatusViewOnly": this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
-                    "caRecord": this.caRecord,
-                    "caLineItem": this.caLineItem
-                };
-
-                this.ca6mPopUpFindForm.loadComponent().then((element) => {
-                    element.openCa6mPopUp(params);
-                 });
-            }
-            if (this.caData.caTypes.typeCaPopup == 78) {
-                let params = {
-                    "casn":         this.caLineItem.casn,
-                    "caLetter":     this.caLineItem.caLetter,
-                    "businessUnit": this.caLineItem.businessUnit
-                };
-                this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        this.caSupplierRecoveryPopupCodes = data.documentTypeList;
-                        this.caSupplierRecoveryPopUpLoaded = true;
-						let popUpParam: CaSupRecPopUpInitParamType = {
-							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
-							caLineItem: this.caLineItem,
-							caRecord: this.caRecord,
-							isStatusViewOnly: this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
-						}
-						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
-                    }
-                });
-            }
-
-            if (this.caData.caTypes.typeDisPopup == 82) {
+                this.openCa6mPopUp();
+            } else if (this.caData.caTypes.typeCaPopup == 78) {
+                this.openCaSupplierRecoveryPopUp();
+            } else if (this.caData.caTypes.typeCaPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltCaPop === 'T') ? true : false, this.caLineItem.caLetter);
-			}
+			} else {
+                this.openCaPopup(this.caData.caTypes.typeCaPopup, !this.allowEditTipPopup(), this.caRecord, this.caData.caTypes.frcCmpltCaPop == 'T', this.caLineItem.caLetter);
+            }
         }
+    }
+
+    allowEditTipPopup(): boolean {
+        return !this.getIsStatusViewOnly()
+            && (this.caRecord.caStatus == 'WCA'
+                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseWca == 'T' && this.caPwadmin.alwEditWoRev == 'T')
+                || (this.caRecord.caStatus == 'CLS' && this.caData.caTypes.editPopupWoReverseWca == 'T' && this.caPwadmin.alwEditWoRevCls == 'T'));
+    }
+
+    openCa6mPopUp() {
+        let params = {
+            "isStatusViewOnly": this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
+            "caRecord": this.caRecord,
+            "caLineItem": this.caLineItem
+        };
+        this.ca6mPopUpFindForm.loadComponent().then((element) => {
+            element.openCa6mPopUp(params);
+        });
+    }
+
+    openCaSupplierRecoveryPopUp() {
+        let params = {
+            "casn":         this.caLineItem.casn,
+            "caLetter":     this.caLineItem.caLetter,
+            "businessUnit": this.caLineItem.businessUnit
+        };
+        this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.caSupplierRecoveryPopupCodes = data.documentTypeList;
+                this.caSupplierRecoveryPopUpLoaded = true;
+                let popUpParam: CaSupRecPopUpInitParamType = {
+                    caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
+                    caLineItem: this.caLineItem,
+                    caRecord: this.caRecord,
+                    isStatusViewOnly: this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
+                }
+                this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
+            }
+        });
     }
 
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {
@@ -2713,7 +2726,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldHidePopUpDetailsButton() {
-        return this.isStatusViewOnly;
+        return this.isFromCaUIConfig;
     }
 
     shouldHideAddDataSegmentButton() {

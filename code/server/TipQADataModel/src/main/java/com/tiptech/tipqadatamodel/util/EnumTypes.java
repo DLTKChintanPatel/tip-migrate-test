@@ -1385,7 +1385,7 @@ public final class EnumTypes {
         CA_CONCLUSION_POPUP(59),
         NC_PREDISP_POPUP_9(40),
         NC_CLOSURE_POPUP_1(17),
-        CA_DESCREPANCY_POPUP_1(34);
+        CA_DISCREPANCY_POPUP_1(34);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {

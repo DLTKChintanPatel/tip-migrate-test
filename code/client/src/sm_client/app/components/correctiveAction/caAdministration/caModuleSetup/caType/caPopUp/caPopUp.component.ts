@@ -167,8 +167,8 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
 
         if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             this.populateadditionalParamsForCaConclusionPopup(additionalParams);
-        } else if(popupId == TIP_POPUP_IDS.CA_DESCREPANCY_POPUP_1) {
-            additionalParams.modalWidth = "1200px";
+        } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
+            additionalParams.modalWidth = "1100px";
         }
 
         return additionalParams;
