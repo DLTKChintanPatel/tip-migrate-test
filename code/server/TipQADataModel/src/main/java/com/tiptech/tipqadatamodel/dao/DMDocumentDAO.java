@@ -155,7 +155,8 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "  DM_DOCUMENT.RELEASE_NUM, \n" );
             sql.append( "  DM_DOCUMENT.DMRSN_SECONDARY, \n" );
             sql.append( "  DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY \n" );
+            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+            sql.append( "  DM_DOCUMENT.BUSINESS_UNIT \n" );
         }
 
         if(!StringHelper.isNullorEmpty(extraSelects)) {
@@ -201,7 +202,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.RELEASE_NUM, \n" );
         sql.append( "       DM_DOCUMENT.DMRSN_SECONDARY, \n" );
         sql.append( "       DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY \n" );
+        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+        sql.append( "       DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -266,6 +268,7 @@ public class DMDocumentDAO extends BaseDAO {
             document.setPoLine(item[16] != null ? ((BigDecimal)item[16]).longValueExact() : null);
             document.setPoNumber(StringHelper.getStringValueFromQueryResult(item[17]));
             document.setReleaseNum(item[18] != null ? ((BigDecimal)item[18]).longValueExact() : null);
+            document.setBusinessUnit((String) item[22]);
             response.add( document );
         }
 
