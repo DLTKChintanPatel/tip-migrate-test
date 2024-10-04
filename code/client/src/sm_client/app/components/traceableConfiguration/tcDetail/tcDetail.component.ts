@@ -1798,6 +1798,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( !this.massDataEntry ) {
             this.isApplyClicked = false;
             if ( this.stateParams && this.stateParams.serialNum && this.stateParams.partNumber ) {
+                this.domain.partList = [];
                 let params = {
                     "serialNumber": this.stateParams.serialNum,
                     "partNumber":   this.stateParams.partNumber,
@@ -1815,6 +1816,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     
                 } );
             } else if ( this.stateParams.ulsn ) {
+                this.domain.partList = [];
                 let params = {
                     "ulsn":         this.stateParams.ulsn,
                     "businessUnit": this.userData.businessUnit
@@ -1831,6 +1833,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     
                 } );
             } else if ( this.stateParams && (this.stateParams.receiverNumber || this.stateParams.ipsn)) {
+                this.domain.partList = [];
                 let params = {
                     "serialNumber":   this.stateParams.serialNum,
                     "lotCode":        this.stateParams.lotCode,
@@ -1854,6 +1857,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     
                 } );
             } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
+                this.domain.partList = [];
                 let params = {
                     "workOrder":    this.stateParams.workOrder,
                     "partNumber":   this.stateParams.partNumber,
