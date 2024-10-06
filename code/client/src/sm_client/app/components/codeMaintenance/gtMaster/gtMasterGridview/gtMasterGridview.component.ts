@@ -360,9 +360,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                         item.pmDueDate = frmtDateToDate(item.pmDueDate);
                     }
                     this.updatePivotDataSource();
-                   // this.domain.currentRecordIndex = null;
-                   // this.domain.currentSelectedRecord = null;
-                   // this.domain.headerToolNum = "";
                     this.routingListGridData = this.domain.originalGridData;
                     this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,
