@@ -62,6 +62,11 @@ public class CaTaskPlanHist  extends DomainBase {
      private Long taskSequence;
      private Long caTaskPlanPk;
 
+     private String reasonDateExtended;
+
+    //Non db field
+    private Boolean isExpanded;
+
     public CaTaskPlanHist() {
     }
 
@@ -347,8 +352,21 @@ public class CaTaskPlanHist  extends DomainBase {
     }
 
 
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
 
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 
+    public Boolean getExpanded() {
+        return isExpanded;
+    }
+
+    public void setExpanded(Boolean expanded) {
+        isExpanded = expanded;
+    }
 }
 
 
