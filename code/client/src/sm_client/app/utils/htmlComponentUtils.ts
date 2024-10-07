@@ -166,7 +166,7 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
 }
 
 export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
-    screenName: string) {
+    screenName: string): void {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
     for (let i=0; i < customElements.length; i++) {
