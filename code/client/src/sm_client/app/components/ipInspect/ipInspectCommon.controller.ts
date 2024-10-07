@@ -3946,9 +3946,15 @@ export class IpInspectCommonController extends BaseComponentController {
         };
         return firstValueFrom(this.ipInspectService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
             if (data) {
-                this.newRec.operationCode = data.operationCode;
-                this.newRec.stepOrder = data.stepOrder;
-                this.newRec.stepOrderSub = data.stepOrderSub;
+                if ( data.operationCode != null && data.operationCode !== "") {
+                    this.newRec.operationCode = data.operationCode;
+                }
+                if ( data.stepOrder != 0 ) {
+                    this.newRec.stepOrder = data.stepOrder;
+                }
+                if ( data.stepOrderSub != 0 ) {
+                    this.newRec.stepOrderSub = data.stepOrderSub;
+                }
                 if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
                     this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
                 } else if (this.newRec && this.newRec.lotQty && data.stepQty && (this.newRec.lotQty > data.stepQty)) {
