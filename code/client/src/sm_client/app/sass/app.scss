@@ -5408,7 +5408,6 @@ ngx-dropzone-label {
   vertical-align: middle;
   display: inline-block;
   height: 100%;
-  width: 150px;
 }
 
 .module-dropdown .dropdown-menu {
@@ -5437,21 +5436,6 @@ ngx-dropzone-label {
 .module-dropdown a {
   text-decoration: none;
   color: white;
-}
-
-
-.module-dropdown option {
-  font-size: 20px;
-  font-weight: 400;
-  font-family: 'Robota';
-  text-align: center;
-  height: 35px !important;
-  background-color: white !important;
-  color: #03294B;
-}
-
-.drop :hover {
-  background-color: red !important;
 }
 
 .arrow-down {
