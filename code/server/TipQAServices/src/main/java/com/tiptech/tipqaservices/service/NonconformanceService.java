@@ -10573,5 +10573,79 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
+    public TipPopupRequestResponseDTO getNcGenericPopup7Data(TipPopupRequestDTO request) {
+        List<NcGenericPop7> ncGenericPopup7List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop7.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
 
+
+        if(!isNull(request.getFromAuditTrail()) && request.getFromAuditTrail()) {
+            Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
+            orderList.put("revision", BaseDAO.OrderType.ORDER_BY_ASC);
+            List<Object> ncDispPopupPoLineItem = new ArrayList<>();
+            if(!ListUtils.isListNullOrEmpty(ncDispPopupPoLineItem)){
+                List<Object> objectList = new ArrayList<>();
+                for(Object obj: ncDispPopupPoLineItem){
+                    Object tempObj = new Object();
+                    copyProperties(obj, tempObj);
+                    objectList.add(tempObj);
+                }
+//                response.setNcConclusionPopupList(tempObj);
+            }
+        } else if (ListUtils.isListNullOrEmpty(ncGenericPopup7List) && !request.isFromReport()) {
+            NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
+            ncGenericPopup7.setNcLetter(request.getLetter());
+            ncGenericPopup7.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPopup7.setNcsn(request.getModuleSn());
+            ncGenericPopup7List.add(ncGenericPopup7);
+        } else if (ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
+            NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
+            ncGenericPopup7List.add(ncGenericPopup7);
+        }
+
+        ncGenericPopup7List.get(0).setSupplierPoList(addDummyObjectToList());
+
+        response.setNcGenericPop7List(ncGenericPopup7List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPopup7Data(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPopup1List());
+        return new BaseDTO();
+    }
+
+    private List<Object> addDummyObjectToList() {
+        class DummyObject {
+            public String supplier;
+            public String supplierName;
+            public long poNumber;
+            public long poLineNumber;
+            public long lot;
+            public String project;
+            public String dateTime;
+        }
+        List<Object> objectList = new ArrayList<>();
+        List<String> suppliers = List.of("1000", "1001", "1002", "1003", "1004", "1005");
+        List<String> supplierNames = List.of("GE Plastics", "GE Ceramics", "GE Agro", "Raihan Fisharies", "Adv. Network Devices", "Halum Glycerine");
+        List<Long> poNumbers = List.of(0L, 100L, 2L, 4L, 6556L, 13L);
+        List<Long> poLineNumbers = List.of(13L, 15L, 10L, 20L, 100L, 9L);
+        List<Long> lots = List.of(10L, 3L, 200L, 3L, 30L, 45L);
+        List<String> projects = List.of("Tip", "Tap", "Home", "Office", "Niche", "Badboy");
+        List<String> dateTimes = List.of("12/32/2024", "4/13/2020 6:36:13 PM", "4/13/2020 1:05:12 PM", "12/32/2024", "4/13/2020 6:36:13 PM", "4/13/2020 1:05:12 PM");
+        int iterator = 0;
+        while(iterator < suppliers.size()) {
+            DummyObject tempObj = new DummyObject();
+            tempObj.supplier = suppliers.get(iterator);
+            tempObj.supplierName = supplierNames.get(iterator);
+            tempObj.poNumber = poNumbers.get(iterator);
+            tempObj.poLineNumber = poLineNumbers.get(iterator);
+            tempObj.lot = lots.get(iterator);
+            tempObj.project = projects.get(iterator);
+            tempObj.dateTime = dateTimes.get(iterator);
+            objectList.add(tempObj);
+            iterator++;
+        }
+        return objectList;
+    }
 }

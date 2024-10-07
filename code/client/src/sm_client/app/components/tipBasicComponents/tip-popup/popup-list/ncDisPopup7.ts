@@ -1,4 +1,5 @@
 import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TipGridColumn } from "../../grid/grid.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const ncDisPopup7: TipPopupUiElement = {
@@ -14,12 +15,12 @@ export const ncDisPopup7: TipPopupUiElement = {
             {
                 "id":                   "ncDisPop9Line",
                 "elementType":          "tippopupinput",
-                "displayLabelID":       "LINE",
+                "displayLabelID":       "PART_NUMBER",
                 "isVisible":            true,
                 "isReadOnly":           true,
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
-                "bindValue":            "ncLetterAndLineNumber",
+                "bindValue":            "ncPn",
                 "maxlength":            2,
                 "ngChangeEvent":        self.dataModified.bind(self),
                 // "helpdoc_key":       "",
@@ -112,6 +113,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "displayLabelID":       "SUPPLIER_RESP",
                 "isVisible":            true,
                 "isReadOnly":           self.screenIsViewOnly,
+                "isRequired":           self.isRequired,
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "supplierResp",
@@ -296,5 +298,62 @@ export const ncDisPopup7: TipPopupUiElement = {
 
             },
         ]
+    },
+
+    getAuditGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
+        let columns: Array<TipGridColumn> = [
+            {
+                "id":           "supplierNumber2",
+                "alignment":    "center",
+                "dataField":    "supplierNumber",
+                "caption":      lang['SUPPLIER_NUMBER'],
+                "allowEditing": false
+            },
+            {
+                "id":           "supplierName",
+                "alignment":    "center",
+                "dataField":    "supplierName",
+                "caption":      lang['SUPPLIER_NAME'],
+                "allowEditing": false
+            },
+            {
+                "id":           "poNumber",
+                "alignment":    "center",
+                "dataField":    "poNumber",
+                "caption":      lang['PO_NUMBER'],
+                "allowEditing": false
+            },
+            {
+                "id":           "poIneNumber",
+                "alignment":    "center",
+                "dataField":    "poLineNumber",
+                "caption":      lang['PO_LINE_NUMBER'],
+                "allowEditing": false
+            },
+            {
+                "id":           "lotQuantity",
+                "alignment":    "center",
+                "dataField":    "lotQuantity",
+                "caption":      lang['LOT_QUANTITY'],
+                "allowEditing": false
+            },
+            {
+                "id":           "project",
+                "alignment":    "center",
+                "dataField":    "project",
+                "caption":      lang['PROJECT'],
+                "allowEditing": false
+            },
+            {
+                "id":           "dateReceived",
+                "alignment":    "center",
+                "dataField":    "dateReceived",
+                // "dataType":     "date",
+                // "format":       "MM/dd/yyyy hh:mm:ss a",
+                "caption":      lang['DATE_RECEIVED'],
+                "allowEditing": false
+            },
+        ];
+        return columns;
     }
 }
