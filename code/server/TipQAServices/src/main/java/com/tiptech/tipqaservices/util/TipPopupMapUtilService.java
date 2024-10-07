@@ -150,6 +150,8 @@ public class TipPopupMapUtilService {
             return false;
         } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
             return false;
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue()) {
+            return false;
         } else {
             return true;
         }

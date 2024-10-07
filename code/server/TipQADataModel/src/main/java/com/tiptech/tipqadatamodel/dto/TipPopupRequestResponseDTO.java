@@ -38,7 +38,6 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<CaConclusionPopup> caConclusionPopupList;
     private List<NcClsPopup> ncClsPopup1List;
     private List<CaGenericPop1> caGenericPopup1List;
-    private List<NcClsPopup> ncClsPopup1List;
     private List<CaGenericPop1> caDiscrepancyPopup1List;
     private List<CaMarineLocationPopup> caMarineLocationPopupList;
 
@@ -188,5 +187,21 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setCaMarineLocationPopupList(List<CaMarineLocationPopup> caMarineLocationPopupList) {
         this.caMarineLocationPopupList = caMarineLocationPopupList;
+    }
+
+    public List<CaGenericPop1> getCaGenericPopup1List() {
+        return caGenericPopup1List;
+    }
+
+    public void setCaGenericPopup1List(List<CaGenericPop1> caGenericPopup1List) {
+        this.caGenericPopup1List = caGenericPopup1List;
+    }
+
+    public List<CaGenericPop1> getCaDiscrepancyPopup1List() {
+        return caDiscrepancyPopup1List;
+    }
+
+    public void setCaDiscrepancyPopup1List(List<CaGenericPop1> caDiscrepancyPopup1List) {
+        this.caDiscrepancyPopup1List = caDiscrepancyPopup1List;
     }
 }
