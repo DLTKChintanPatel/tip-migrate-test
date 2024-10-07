@@ -36,5 +36,13 @@
 				<subreportExpression><![CDATA["caGenericPopup2.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
+		<band height="250">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 65]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="545" height="60" uuid="4556c738-9fed-471e-b8e5-fc9fac076a0e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caMarineLocationPopup.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
 	</detail>
 </jasperReport>
