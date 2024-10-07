@@ -19,7 +19,7 @@ public class ViewConfigurationDAO extends BaseDAO {
     public List<ViewConfigurationDTO> getViewConfig(String businessUnit, String partNumber, String serialNumber, String workOrder, String substWorkOrder, String snUniqueOrSnPn, Boolean showAllNC, Boolean includeNC, String ulLotCode, Boolean isSerialised) throws Exception {
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT * \n");
+        sql.append("SELECT SN_UPPER_LEVEL.* \n");
         sql.append("FROM SN_UPPER_LEVEL \n");
         sql.append("WHERE UL_PART_NUMBER = :partNumber \n");
         sql.append("AND BUSINESS_UNIT = :businessUnit \n");

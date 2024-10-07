@@ -43,6 +43,10 @@ import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { map } from "rxjs/operators";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
+import { copyLinkToClipboard } from "../../utils/clipboardUtils";
+import { caIdentificationState } from "./caIdentification/caIdentification.state";
+import { ClipboardLinkParamsType } from "../../utils/utilTypes";
+import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -98,6 +102,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     reassignmentSupplier: string;
     isCreateApprovalGroup: boolean;
     caTaskPlanGridData: CaTaskPlanDTO[];
+    moduleName: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -122,6 +127,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.domain.popup5WhyComponent.componentSetter(element);
     }
+    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
+    }
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -131,6 +139,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         parentType?: any;
     } = {}
 
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
+    }
+
 	constructor(public uiRouter: UIRouter,
 		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
@@ -139,7 +151,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.thisContext = this;
 		this.domain.setUserData(this.userData);
 		this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
-        this.reportTypeList = null;
+        this.domain.caProcessTypeList = [];
+        this.reportTypeList = [];
         this.processReport = {
             useEmail: false,
             headerImage: true,
@@ -162,6 +175,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
+        this.moduleName = "CA";
     }
 
     ngOnDestroy(): void {
@@ -173,6 +187,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caTypeListGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
         this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
 	getPwadmin (): Promise<any> {
@@ -623,22 +638,15 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
-    copyToClipboard() {
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        //let clipboardLink = split[0] + "//" + split[2];
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.correctiveaction.caidentification&casn=%casn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord()?.casn.toString());
-        clipboardLink = clipboardLink.replace("%bu%", this.domain.getCaRecord()?.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+    copyToClipboard(): void {
+        const caRecord: ExtendedCaRecord = this.domain.getCaRecord();
+        const params: ClipboardLinkParamsType = {
+            "state"        : caIdentificationState.name,
+            "snKey"        : "casn",
+            "snValue"      : caRecord.casn.toString(),
+            "businessUnit" : caRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 
     downloadProcessReport() {
@@ -738,6 +746,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.filterReportSetup();
                             }
                         });
+                    } else {
+                        this.filterReportSetup();
                     }
                 }
             });
@@ -1630,5 +1640,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 this.domain.dispatchEvent("CA_RECORD_PROCESS")
             });
         }
+    }
+
+    tipPopupOkClicked(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("TIP_POPUP_OK_CLICKED");
     }
 }

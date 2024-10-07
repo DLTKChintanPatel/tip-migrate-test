@@ -127,4 +127,5 @@ export interface GetItemMasterQueryResponseObject extends BaseInterface {
     handlingLifeMinutes?: number;
     storageLifeDays?: number;
     handlingLifeWarningMinutes?: number;
+    partType?: string;
 }

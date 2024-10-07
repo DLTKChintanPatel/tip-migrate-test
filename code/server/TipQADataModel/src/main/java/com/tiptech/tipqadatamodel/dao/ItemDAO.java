@@ -42,7 +42,7 @@ import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -52,9 +52,9 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.NoResultException;
-import javax.persistence.TypedQuery;
-import javax.persistence.criteria.*;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -92,17 +92,22 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber) throws Exception {
-        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber);
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber, includeInactive);
     }
 
-    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber) throws Exception {
+    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        List<String> status = new ArrayList<>();
+        status.add("A");
+        if(includeInactive) {
+            status.add( "D");
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
         List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
         if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
@@ -491,7 +496,7 @@ public class ItemDAO extends BaseDAO {
 
     public List<as9102form1DTO> getSnLowerLevelAs9102(Session session, String busUnit, Long ulsn, BigDecimal ulRev, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT LL_PART_NUMBER, PART_DESC, LL_SERIAL_NUMBER, LL_PART_REVISION \n");
+        sb.append("SELECT LL_PART_NUMBER, PART_DESC, G_ITEM_MASTER.PART_TYPE, LL_PART_REVISION \n");
         sb.append("FROM SN_LOWER_LEVEL \n");
         sb.append("LEFT JOIN G_ITEM_MASTER ON SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
 
@@ -563,7 +568,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(256);
-        sb.append("select * ");
+        sb.append("select gim.* ");
         sb.append("from G_ITEM_MASTER gim ");
         sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS ");
         sb.append("and gim.PART_NUMBER = (select PART_NUMBER  ");
@@ -1084,7 +1089,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public List<SnUpperLevel> getLevels(String businessUnit, String serialNumber, Long ulsn, String partNumber) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append(" SELECT * ");
+        sb.append(" SELECT U.* ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L ");
         sb.append(" WHERE (L.LL_SERIAL_NUMBER = :llSerialNumber) ");
         sb.append("   AND (U.ULSN = L.LL_ULSN) ");
@@ -1406,7 +1411,7 @@ public class ItemDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
             sql.append("SELECT TOP (:numberOfRows) * \n");
         } else {
-            sql.append("SELECT * \n");
+            sql.append("SELECT G_ITEM_MASTER.* \n");
         }
         sql.append("FROM G_ITEM_MASTER \n");
         sql.append("WHERE \n");
@@ -2554,7 +2559,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT");
+        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_TYPE");
         cnt++;
         return cnt;
     }
@@ -3235,6 +3242,10 @@ public class ItemDAO extends BaseDAO {
             sql.append(" AND (G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS = :storageLifeDays)\n");
         }
 
+        if(!isNullorEmpty(request.getPartType())){
+            sql.append(" AND (PART_TYPE = :partType) ");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3557,6 +3568,10 @@ public class ItemDAO extends BaseDAO {
             query.setParameter( "storageLifeDays",  request.getStorageLifeDays());
         }
 
+        if(!isNullorEmpty(request.getPartType())) {
+            query.setParameter("partType", request.getPartType());
+        }
+
 //        query.setParameter("rStatus", request.getrStatus());
 
         List<Object[]> resultList = query.list();
@@ -3851,7 +3866,7 @@ public class ItemDAO extends BaseDAO {
            if(req.getCureStepOrder() != null) {
                sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
            }
-           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT \n ");
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT AND lw.UL_REV = up.UL_REV  \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }

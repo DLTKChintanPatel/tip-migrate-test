@@ -43,7 +43,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -133,7 +133,7 @@ public class AuditProcessReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
 
-        if (request.getReportOption().equals("selectedCurAm") || ((request.getReportOption().equals(
+        if (((request.getReportOption().equals(
                "allAmInCq") && request.getAmsnList().size() == 1) || (request.getReportOption().equals(
                "selectedAm") && request.getAmsnList().size() == 1))) {
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
@@ -183,7 +183,7 @@ public class AuditProcessReportService {
                     }
                 }
             }
-        } else if (request.getReportOption().equals("allAmInCq") || request.getReportOption().equals("selectedAm")) {
+        } else if (request.getReportOption().equals("allAmInCq") || request.getReportOption().equals("selectedAm") || request.getReportOption().equals("currentPageAm")) {
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
                     "AmProcReport";

@@ -34,7 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -97,7 +97,8 @@ public class AuditReportService {
         String dateRange = dateFrom + " TO " + dateTo;
         request.setDateFrom(dateFrom);
         request.setDateTo(dateTo);
-        
+
+        request.setToDate(dateUtils.addDay(request.getToDate(), 1));
         
         List<AmToCaRelationDTO> relationData = new ArrayList<>();
         relationData = fillAmToCaRelationData(request);
@@ -154,7 +155,8 @@ public class AuditReportService {
         String dateRange = dateFrom + " TO " + dateTo;
         request.setDateFrom(dateFrom);
         request.setDateTo(dateTo);
-        
+
+        request.setToDate(dateUtils.addDay(request.getToDate(), 1));
         
         List<AuditCompletionDetailGroupsDTO> completionData = new ArrayList<>();
         completionData = fillCompletionDetailData(request);
@@ -351,7 +353,9 @@ public class AuditReportService {
         String dateRange = dateFrom + " TO " + dateTo;
         request.setDateFrom(dateFrom);
         request.setDateTo(dateTo);
-        
+
+        request.setToDate(dateUtils.addDay(request.getToDate(), 1));
+
         List<String> auditStatusList = new ArrayList<>();
         String reportOption = new String();
         if(request.isWaitingAudit()){
@@ -438,7 +442,9 @@ public class AuditReportService {
         String dateRange = dateFrom + " TO " + dateTo;
         request.setDateFrom(dateFrom);
         request.setDateTo(dateTo);
-        
+
+        request.setToDate(dateUtils.addDay(request.getToDate(), 1));
+
         List<String> auditStatusList = new ArrayList<>();
         String reportOption = new String();
         if(request.isWaitingAudit()){

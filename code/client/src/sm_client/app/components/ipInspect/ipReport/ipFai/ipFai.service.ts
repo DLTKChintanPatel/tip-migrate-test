@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { IpFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,5 +17,9 @@ export class IpFaiService {
 
   addMRUEntry(fieldName: string, fieldValue: string) {
     return this.angularDataService.addMRUEntry(fieldName, fieldValue);
+  }
+
+  evaluateFAIRecords(params: IpFaiReportRequestDTO) {
+    return this.angularDataService.evaluateFAIRecords(params);
   }
 }

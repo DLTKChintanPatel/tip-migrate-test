@@ -1,4 +1,3 @@
-// LINT_TAG 6B3ADEAEAE1FF7A4634DDFF1A0189F055918BFDD5B4E624291B99A4F2757FF86
 'use strict';
 import $log from 'hlog';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -46,6 +45,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
+import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -150,6 +150,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     @ViewChild(RiSelectSI) set RiSelectSIModalModalInit(element: RiSelectSI) {
         this.domain.riSelectSIModal.componentSetter(element);
+    }
+
+    @ViewChild(RiTraceableElementSelect) set traceableElementSelectModalInit(element: RiTraceableElementSelect) {
+        this.domain.traceableElementSelectModal.componentSetter(element);
     }
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -387,7 +391,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 
                 this.domain.riAssociatedSubTierSuppliersGridData = [];
                 this.riSelectSIModalHasClosed = false;
-                this.findFormLoaded.riinitiationmodal = true;
                 this.domain.initiationRecordsSavedLocally = true;
                 this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
                 
@@ -440,7 +443,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     integrateInventory() {
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory == 'F' || this.domain.integrationPromptShown) {
+            if (this.domain.riSetup.promptToAssociateInventory != 'T' || this.domain.integrationPromptShown) {
                 resolve("");
             } else {
                 //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
@@ -1581,7 +1584,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     hideRiInitiationModal() {
         this.domain.initiationRecordsSavedLocally = false;
-        //angular.element('#riinitiationmodal').modal('hide');
+        this.domain.riInitiationModal.loadComponent().then((element)=> {
+            element.hideModal();
+        });
     }
     openReportModal() {
         this.processReport = {

@@ -12,10 +12,10 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -200,7 +200,7 @@ public class GWorkDaysDAO extends BaseDAO{
     public List<GWorkDays> getWorkDaysList(Session session, String busUnit, Date from, Date to) {
         StringBuilder sql = new StringBuilder(512);
 
-        sql.append("SELECT * FROM G_WORK_DAYS \n");
+        sql.append("SELECT G_WORK_DAYS.* FROM G_WORK_DAYS \n");
         sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
 
         if(from != null) {
@@ -209,6 +209,7 @@ public class GWorkDaysDAO extends BaseDAO{
         if(to != null) {
             sql.append("AND CALENDAR_DATE < :to \n");
         }
+        sql.append(" ORDER BY CALENDAR_DATE ASC \n");
 
         logger.debug(sql.toString());
 

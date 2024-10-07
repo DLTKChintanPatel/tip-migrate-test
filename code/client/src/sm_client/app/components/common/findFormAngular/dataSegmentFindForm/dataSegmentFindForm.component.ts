@@ -19,6 +19,7 @@ export class DataSegmentFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DataSegmentFindFormEvent>();
     multiSelect: boolean = false;
+    firstLoad: boolean = true;
     findFormData: DataSegmentFindFormType;
     userData: any;
     gridInfo: FindFormGridInfo<CustomElementDTO> = {};
@@ -374,6 +375,12 @@ export class DataSegmentFindFormComponent implements OnInit {
     }
 
     showFindForm(params: {appliesTo?: string, disableAppliesToOperation?: boolean, forEventType?: string, forEventBusinessUnit?: string, fromEngr?: boolean },fromOperationCode?: boolean, fromSpecificInstruction?: boolean, embedded?: boolean, multiSelect?: boolean) {
+        // Reload grid configuration on first load to detect multiSelect value.
+        if(this.firstLoad && multiSelect) {
+            this.firstLoad = false;
+            this.multiSelect = multiSelect;
+            this.prepareGridInfo();
+        }
         this.findFormComponent.showFindForm();
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;

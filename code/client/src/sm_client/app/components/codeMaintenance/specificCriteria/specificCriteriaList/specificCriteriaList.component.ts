@@ -37,6 +37,12 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
         this.domain = specificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.languageObject;
+        if(this.domain.fromWorkInstruction){
+            this.domain.menuAccessKey = 'SFEfrmSfeWorkInstructions822';
+        }else{
+            this.domain.menuAccessKey = 'IPfrmIpCriteria121';
+        }
+
     }
     
     ngOnInit(): void {

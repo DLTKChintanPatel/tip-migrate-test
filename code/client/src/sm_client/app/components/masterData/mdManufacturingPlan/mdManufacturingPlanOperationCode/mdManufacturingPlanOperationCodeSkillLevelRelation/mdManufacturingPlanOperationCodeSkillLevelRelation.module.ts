@@ -17,7 +17,7 @@ import { mdManufacturingPlanOperationCodeSkillLevelRelationState } from "./mdMan
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class MdManufacturingPlanOperationCodeSkillLevelRelationModule { }
 

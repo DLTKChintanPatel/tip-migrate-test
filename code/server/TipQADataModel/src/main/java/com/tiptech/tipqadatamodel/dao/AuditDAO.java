@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+//import com.fasterxml.jackson.databind.JsonArray;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
@@ -62,21 +65,19 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Property;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -95,6 +96,71 @@ import static java.util.Objects.isNull;
 @Repository(value = "AuditDAO")
 @Transactional
 public class AuditDAO extends BaseDAO{
+
+    private static enum AuditListCoulmns {
+        supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER")),
+        siteCode(Map.of("dbName", "AM_RECORD", "columnName1", "SITE_CODE")),
+        auditType(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE")),
+        amsn(Map.of("dbName", "AM_RECORD", "columnName1", "AMSN")),
+        scheduledDate(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULED_DATE")),
+        dateStarted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_STARTED")),
+        dateCompleted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_COMPLETED")),
+        auditStatus(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_STATUS")),
+        supplierName(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME")),
+        project(Map.of("dbName", "AM_RECORD", "columnName1", "PROJECT")),
+        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC")),
+        location(Map.of("dbName", "AM_RECORD", "columnName1", "LOCATION")),
+        factoryCode(Map.of("dbName", "AM_RECORD", "columnName1", "FACTORY_CODE")),
+        passFail(Map.of("dbName", "AM_RECORD", "columnName1", "PASS_FAIL")),
+        inspBy(Map.of("dbName", "AM_RECORD", "columnName1", "INSP_BY")),
+        inspByName(Map.of("dbName", "AC_IDS4", "columnName1", "FIRSTNAME","aliasName1" ,"F4", "columnName2", "LASTNAME", "aliasName2","L4")), // F4 & L4
+        assignedTo(Map.of("dbName", "AM_RECORD", "columnName1" , "ASSIGNED_TO")),
+        assignedToName(Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "aliasName1", "F1", "columnName2", "LASTNAME", "aliasName2", "L1")), // F1 & L1
+        auditTypeRev(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE_REV")),
+        toBeAudited(Map.of("dbName", "AM_RECORD", "columnName1", "TO_BE_AUDITED")),
+        toBeAuditedName(Map.of("dbName", "AC_IDS3", "columnName1", "FIRSTNAME" , "aliasName1", "F3", "columnName2", "LASTNAME", "aliasName2", "L3")), // F3 & L3
+        customerNumber(Map.of("dbName", "AM_RECORD", "columnName1", "CUSTOMER_NUMBER")),
+        customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
+        auditPerformedBy(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_PERFORMED_BY")),
+        auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")), //F2 &
+        summary(Map.of("dbName", "AM_RECORD", "columnName1", "SUMMARY")),
+        scheduleComments(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULE_COMMENTS")),
+        auditApproved(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_APPROVED")),
+        whoApproved(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_APPROVED")),
+        dateApproved(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_APPROVED")),
+        businessUnit(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT")),
+        revision(Map.of("dbName", "AM_RECORD", "columnName1", "REVISION")),
+        programCode(Map.of("dbName", "AM_RECORD", "columnName1", "PROGRAM_CODE")),
+        pcntPassed(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_PASSED")),
+        totalPassed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_PASSED")),
+        totalFailed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_FAILED")),
+        pcntMaxWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_MAX_WEIGHTED")),
+        totalScore(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_SCORE")),
+        totalPossible(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POSSIBLE")),
+        totalWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_WEIGHTED")),
+        totalPosWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POS_WEIGHTED")),
+        whoModified(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_MODIFIED")),
+        dateModified(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_MODIFIED"));
+
+        private  Map<String, String> auditlistColumnIndicator;
+
+        private AuditListCoulmns( Map<String, String> auditlistColumnIndicator) {
+            this.auditlistColumnIndicator = auditlistColumnIndicator;
+        }
+
+        public  Map<String, String> getAuditlistColumnIndicator() {
+            return auditlistColumnIndicator;
+        }
+
+        public static  Map<String, String> getMappedColumn(String key){
+            for (AuditListCoulmns mapper : AuditListCoulmns.values()) {
+                if (mapper.name().equalsIgnoreCase(key)) {
+                    return mapper.getAuditlistColumnIndicator();
+                }
+            }
+            return null;
+        }
+    }
     
     final static Logger logger = LogManager.getLogger(AuditDAO.class);
 
@@ -841,9 +907,9 @@ public class AuditDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if(limit > 0L) {
-            query.setMaxResults(limit);
-        }
+//        if(limit > 0L) {
+//            query.setMaxResults(limit);
+//        }
         
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
@@ -872,6 +938,7 @@ public class AuditDAO extends BaseDAO{
         }
         
         List<Object[]> queryResponse = query.list();
+
         for (Object item[] : queryResponse) {
             AuditListResultDTO audit = new AuditListResultDTO();
             audit.setAmsn(((Number) item[0]).longValue());
@@ -942,103 +1009,761 @@ public class AuditDAO extends BaseDAO{
 
         return response;
     }
-    
-    
-    
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes) {
+
+    public Long getAuditListTotalCount(List<String> suppliers, String businessUnit, List<String> auditTypes,
+                                                 QueryOptionsDTO qOptions, String rStatus, String customer, int limit,
+                                                 Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
+
         List<AuditListResultDTO> response = new ArrayList<>();
-        if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && auditTypes != null) {
-            StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
-            sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
-            sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n"); // 6-8
-            sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n"); // 9-11
-            sql.append("    AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, \n"); // 12-14
-            sql.append("    AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, \n"); // 15-17
-            sql.append("    AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, \n"); // 18-20
-            sql.append("    AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, \n"); // 21-23
-            sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"); // 24, 25
-            sql.append("    G_VENDOR.V_NAME,\n"); // 26
-            sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
-            sql.append("    G_PROJECT.CONTRACT,\n"); // 28
-            sql.append("    G_PROJECT.PRIORITY_RATING,\n"); // 29
-            sql.append("    AC_IDS1.FIRSTNAME AS ACIDS1_FIRSTNAME, AC_IDS1.LASTNAME AS ACIDS1_LASTNAME, \n"); // 30, 31
-            sql.append("    AC_IDS2.FIRSTNAME AS ACIDS2_FIRSTNAME, AC_IDS2.LASTNAME AS ACIDS2_LASTNAME, \n"); // 32, 33
-            sql.append("    AC_IDS3.FIRSTNAME AS ACIDS3_FIRSTNAME, AC_IDS3.LASTNAME AS ACIDS3_LASTNAME, \n"); // 34, 35
-            sql.append("    AC_IDS4.FIRSTNAME AS ACIDS4_FIRSTNAME, AC_IDS4.LASTNAME AS ACIDS4_LASTNAME \n");  // 36, 37
-            sql.append("FROM AM_RECORD \n");
-            sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER) \n");
-            sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_CUSTOMER ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
-            sql.append("                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_PROJECT ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT) \n");
-            sql.append("                AND (G_PROJECT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS3 ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS4 ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)  \n");
-            sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C') \n");
-            sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-            sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
-            sql.append("AND AM_RECORD.R_STATUS = 'A' \n");
-            sql.append("AND (AM_RECORD.AUDIT_TYPE IN (:auditTypes)) \n");           
-            sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
-            
-            Session session = sessionFactory.getCurrentSession();
-            System.out.println(sql.toString());
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            if(suppliers.isEmpty()){
-                suppliers.add("");
-            }
+        List<SelectDTO> selects = qOptions.getSelects();
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
+        sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
+        sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n"); // 6-8
+        sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n"); // 9-11
+        sql.append("    AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, \n"); // 12-14
+        sql.append("    AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, \n"); // 15-17
+        sql.append("    AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, \n"); // 18-20
+        sql.append("    AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, \n"); // 21-23
+        sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"); // 24, 25
+        sql.append("    G_VENDOR.V_NAME,\n"); // 26
+        sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
+        sql.append("    G_PROJECT.CONTRACT,\n"); // 28
+        sql.append("    G_PROJECT.PRIORITY_RATING,\n"); // 29
+        sql.append("    AC_IDS1.FIRSTNAME F1, AC_IDS1.LASTNAME L1, \n"); // 30, 31
+        sql.append("    AC_IDS2.FIRSTNAME F2, AC_IDS2.LASTNAME L2, \n"); // 32, 33
+        sql.append("    AC_IDS3.FIRSTNAME F3, AC_IDS3.LASTNAME L3, \n"); // 34, 35
+        sql.append("    AC_IDS4.FIRSTNAME F4, AC_IDS4.LASTNAME L4, \n");  // 36, 37
+        sql.append("    AM_RECORD.DATE_MODIFIED, AM_RECORD.WHO_MODIFIED, \n"); //38, 39
+        sql.append("    AM_RECORD.PCNT_PASSED, AM_RECORD.TOTAL_PASSED, \n"); //40,41
+        sql.append("    AM_RECORD.TOTAL_FAILED, AM_RECORD.PCNT_MAX_WEIGHTED, \n"); //42,43
+        sql.append("    AM_RECORD.TOTAL_SCORE, AM_RECORD.TOTAL_POSSIBLE, \n"); //44,45
+        sql.append("    AM_RECORD.TOTAL_WEIGHTED, TOTAL_POS_WEIGHTED, \n"); //46,47
+        sql.append("    G_PROJECT.PROJECT_DESC\n"); //48
+        sql.append("    ");
+
+
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append("FROM AM_RECORD\n");
+        sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");
+        sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
+        sql.append("LEFT JOIN G_CUSTOMER ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n");
+        sql.append("                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
+        sql.append("LEFT JOIN G_PROJECT ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n");
+        sql.append("                AND (G_PROJECT.BUSINESS_UNIT IN (:buList))\n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS3 ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS4 ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n");
+        for ( String join : qOptions.getJoins() ) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
+        sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit  \n");
+        if ((suppliers != null) && !suppliers.isEmpty()){
+            sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND AM_RECORD.CUSTOMER_NUMBER = :customer \n");
+        }
+        sql.append("AND AUDIT_TYPE IN (:auditTypes)\n");
+
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            sql.append("AND AM_RECORD.R_STATUS = :rStatus \n");
+        }else{
+            sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
+        }
+
+        if(isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("AM_RECORD", "ASSIGNED_TO",  siteCodeActivated, loginid, businessUnit));
+            sql.append(" )\n");
+        }
+
+        for ( String crit : qOptions.getCriteria() ) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+      //  sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+//        if(limit > 0L) {
+//            query.setMaxResults(limit);
+//        }
+
+        if ((suppliers != null) && !suppliers.isEmpty()){
             query.setParameterList("supplier", suppliers);
-            query.setParameter("businessUnit", businessUnit);
-            if(auditTypes.isEmpty()){
-                auditTypes.add("");
-            }
-            query.setParameterList("auditTypes", auditTypes);
-            List<Object[]> queryResponse = query.list();
-            for (Object item[] : queryResponse) {
-                AuditListResultDTO audit = new AuditListResultDTO();
-                audit.setAmsn(((Number) item[0]).longValue());
-                audit.setAuditType((String) item[1]);
-                audit.setScheduledDate((Date) item[2]);
-                audit.setDateStarted((Date) item[3]);
-                audit.setDateCompleted((Date) item[4]);
-                audit.setAuditStatus((String) item[5]);
-                audit.setSupplier((String) item[6]);
-                audit.setProject((String) item[7]);
-                audit.setLocation((String) item[8]);
-                audit.setFactoryCode((String) item[9]);
-                audit.setPassFail((String) item[10]);
-                audit.setInspBy((String) item[11]);
-                audit.setAssignedTo((String) item[12]);
-                audit.setToBeAudited((String) item[13]);
-                audit.setBusinessUnit((String) item[14]);
-                audit.setRevision(((Number) item[15]).longValue());
-                audit.setAuditPerformedBy((String) item[16]);
-                audit.setProgramCode((String) item[17]);
-                audit.setCustomerNumber((String) item[18]);
-                audit.setSiteCode((String) item[19]);
-                audit.setSummary((String) item[20]);
-                audit.setScheduleComments((String) item[21]);
-                audit.setAuditApproved((String) item[22]);
-                audit.setWhoApproved((String) item[23]);
-                audit.setDateApproved((Date) item[24]);
-                audit.setAuditTypeRev(((Number) item[25]).longValue());
-                audit.setSupplierName((String) item[26]);
-                audit.setCustomerName((String) item[27]);
-                audit.setContract((String) item[28]);
-                audit.setPriorityRating((String) item[29]);
-                
-                audit.setAssignedToName(StringHelper.getConcatenatedString((String) item[30], (String) item[31]));
-                audit.setAuditperformedByName(StringHelper.getConcatenatedString((String) item[32], (String) item[33]));
-                audit.setToBeAuditedName(StringHelper.getConcatenatedString((String) item[34], (String) item[35]));
-                audit.setInspByName(StringHelper.getConcatenatedString((String) item[36], (String) item[37]));
-                
-                response.add(audit);
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("buList", businessUnitList);
+        if(auditTypes.isEmpty()){
+            auditTypes.add("");
+        }
+        query.setParameterList("auditTypes", auditTypes);
+
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
+        }
+
+        Map<String, List> vars = qOptions.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        Long queryResponse = query.getResultCount();
+
+        return queryResponse;
+    }
+
+    public Map<Long, List<AuditListResultDTO>> getAuditListPagination(List<String> suppliers, String businessUnit, List<String> auditTypes,
+                                                 QueryOptionsDTO qOptions, String rStatus, String customer,
+                                                 Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData) {
+
+        Map<Long, List<AuditListResultDTO>> resultMap = new HashMap<>();
+        List<AuditListResultDTO> response = new ArrayList<>();
+        List<SelectDTO> selects = qOptions.getSelects();
+        ObjectMapper objectMapper = new ObjectMapper();
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        String sortSelector = "";
+        String sortOrder = "";
+        Long totalCount = 0L;
+        String filterString = "";
+
+        if(loadOptions.containsKey("sort")){
+            String sortOptionsString = loadOptions.get("sort");
+            try {
+                JsonNode rootNode = objectMapper.readTree(sortOptionsString);
+
+                if (rootNode.isArray() && rootNode.size() > 0) {
+                    JsonNode firstElement = rootNode.get(0);
+
+                    sortSelector = firstElement.get("selector").asText();
+                    boolean desc = firstElement.get("desc").asBoolean();
+                    if(desc){
+                       sortOrder = "DESC";
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
-        return response;
+
+        if(loadOptions.containsKey("filter")){
+            try{
+                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
+                filterString = parseFilterOptionsToSqlString(rootNode);
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }
+
+        StringBuilder sql = new StringBuilder(2048);
+        //-- Retrieve audit records and apply export control and proprietary rules
+        //-- It uses Common Table Expressions (CTEs) to organize complex logic and improve query readability
+
+        //-- Get country codes associated with the logged-in user
+        sql.append("WITH LoginCountryCodes AS (\n" +
+                "    SELECT COUNTRY_CODE \n" +
+                "    FROM AC_ID_COUNTRY_CODE_REL WITH (NOLOCK)\n" +
+                "    WHERE LOGINID = :loginId -- Replace with parameter :loginId CP8\n" +
+                "),");
+
+        //-- Define the relevant business units
+        sql.append("BusinessUnits AS (\n" +
+                "    SELECT DISTINCT BUSINESS_UNIT \n" +
+                "    FROM G_BUSINESS_UNIT WITH (NOLOCK)\n" +
+                "    WHERE BUSINESS_UNIT IN (:buList) -- Replace with parameter :sessionBusinessUnits \n" +
+                "),");
+
+        //-- Retrieve item master information and categorize items based on country code and proprietary status
+        sql.append("ItemMasterInfo AS (\n" +
+                "    SELECT \n" +
+                "        PART_NUMBER,\n" +
+                "        COUNTRY_CODE,\n" +
+                "        PROPRIETARY,\n" +
+                "        CASE \n" +
+                "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0\n" +
+                "            ELSE 1\n" +
+                "        END AS HAS_COUNTRY_CODE\n" +
+                "    FROM G_ITEM_MASTER WITH (NOLOCK)\n" +
+                "    WHERE PART_NUMBER IN (SELECT PART_NUMBER FROM AM_AUDIT_TO_PN WITH (NOLOCK) WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK)))\n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "),");
+
+        //-- Retrieve relevant export license information
+        sql.append("ExportLicenses AS (\n" +
+                "    SELECT DISTINCT\n" +
+                "        EL.EXPORT_LICENSE,\n" +
+                "        ELD.PART_NUMBER,\n" +
+                "        ELD.COUNTRY_CODE,\n" +
+                "        EL.EXPORT_DATE_VALID,\n" +
+                "        ELD.PERMISSION,\n" +
+                "        ELD.RECORD_TYPE,\n" +
+                "        ELD.LOGINID,\n" +
+                "        CASE \n" +
+                "            WHEN ELD.PART_NUMBER IS NULL OR ELD.PART_NUMBER = '' THEN 1 -- Global license\n" +
+                "            ELSE 0 -- Specific license\n" +
+                "        END AS IS_GLOBAL_LICENSE\n" +
+                "    FROM AC_EXPORT_LICENSE EL WITH (NOLOCK)\n" +
+                "    LEFT JOIN AC_EXPORT_LICENSE_DETAIL ELD WITH (NOLOCK) ON (ELD.BUSINESS_UNIT = EL.BUSINESS_UNIT AND ELD.ELSN = EL.ELSN)\n" +
+                "    WHERE EL.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "    AND EL.R_STATUS = 'A'\n" +
+                "    AND EL.IS_LICENSE_DELETED = 'F'\n" +
+                "    AND EL.EXPORT_DATE_VALID >= GETDATE()\n" +
+                "),");
+
+        //-- Check if export control is active
+        //--This needs to be coming from User Session
+        sql.append("ExportControlActive AS (\n" +
+                "    SELECT TOP 1 CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+                "    FROM G_SETUP WITH (NOLOCK)\n" +
+                "    ORDER BY GSETUP_SN DESC\n" +
+                "\n" +
+                "),");
+
+        //-- Retrieve security group information for the logged-in user
+        sql.append("SecurityGroupInfo AS (\n" +
+                "    SELECT \n" +
+                "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS\n" +
+                "    FROM AC_SECURITY_GROUP WITH (NOLOCK)\n" +
+                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL WITH (NOLOCK) WHERE LOGINID = :loginId) -- Replace with parameter :userSecurityGroups\n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "),");
+
+        //-- Common Table Expression to check if any part number associated with an AMSN is proprietary ('T')
+        sql.append("ProprietaryPartCheck AS (\n" +
+                "    SELECT DISTINCT AMSN\n" +
+                "    FROM AM_AUDIT_TO_PN AATP WITH (NOLOCK)\n" +
+                "    INNER JOIN ItemMasterInfo IMI WITH (NOLOCK) ON AATP.PART_NUMBER = IMI.PART_NUMBER\n" +
+                "    WHERE IMI.PROPRIETARY = 'T'\n" +
+                "),");
+
+        //-- Determine if access is managed by site code
+        sql.append("ManageBySiteCode AS (\n" +
+                "    SELECT TOP 1 ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                "    FROM G_BUSINESS_UNIT WITH (NOLOCK) \n" +
+                "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                "),");
+
+        //-- Check if the supplier is restricted
+        sql.append("RestrictSupplier AS (\n" +
+                "    SELECT RESTRICT_SUPPLIER AS restrictSupplier\n" +
+                "    FROM AC_IDS_BUM WITH (NOLOCK)\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "),");
+
+        //-- Retrieve supplier site codes for the logged-in user
+        sql.append("SupplierSiteCodes AS (\n" +
+                "    SELECT SUPPLIER_NUMBER, SITE_CODE\n" +
+                "    FROM AC_ID_SUPPLIER_REL WITH (NOLOCK)\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "),");
+
+        sql.append("FinalResults AS (\n" +
+                "-- Main query to retrieve audit records\n" +
+                "SELECT DISTINCT \n" +
+                "    AM_RECORD.AMSN, \n" +
+                "    AM_RECORD.AUDIT_TYPE, \n" +
+                "    AM_RECORD.SCHEDULED_DATE,\n" +
+                "    AM_RECORD.DATE_STARTED, \n" +
+                "    AM_RECORD.DATE_COMPLETED, \n" +
+                "    AM_RECORD.AUDIT_STATUS,\n" +
+                "    AM_RECORD.SUPPLIER, \n" +
+                "    AM_RECORD.PROJECT, \n" +
+                "    AM_RECORD.LOCATION,\n" +
+                "    AM_RECORD.FACTORY_CODE, \n" +
+                "    AM_RECORD.PASS_FAIL, \n" +
+                "    AM_RECORD.INSP_BY,\n" +
+                "    AM_RECORD.ASSIGNED_TO, \n" +
+                "    AM_RECORD.TO_BE_AUDITED, \n" +
+                "    AM_RECORD.BUSINESS_UNIT,\n" +
+                "    AM_RECORD.REVISION, \n" +
+                "    AM_RECORD.AUDIT_PERFORMED_BY, \n" +
+                "    AM_RECORD.PROGRAM_CODE,\n" +
+                "    AM_RECORD.CUSTOMER_NUMBER, \n" +
+                "    AM_RECORD.SITE_CODE, \n" +
+                "    AM_RECORD.SUMMARY,\n" +
+                "    AM_RECORD.SCHEDULE_COMMENTS, \n" +
+                "    AM_RECORD.AUDIT_APPROVED, \n" +
+                "    AM_RECORD.WHO_APPROVED,\n" +
+                "    AM_RECORD.DATE_APPROVED, \n" +
+                "    AM_RECORD.AUDIT_TYPE_REV,\n" +
+                "    G_VENDOR.V_NAME,\n" +
+                "    G_CUSTOMER.CUSTOMER_NAME,\n" +
+                "    G_PROJECT.CONTRACT,\n" +
+                "    G_PROJECT.PRIORITY_RATING,\n" +
+                "    AC_IDS1.FIRSTNAME AS F1, \n" +
+                "    AC_IDS1.LASTNAME AS L1,\n" +
+                "    AC_IDS2.FIRSTNAME AS F2, \n" +
+                "    AC_IDS2.LASTNAME AS L2,\n" +
+                "    AC_IDS3.FIRSTNAME AS F3, \n" +
+                "    AC_IDS3.LASTNAME AS L3,\n" +
+                "    AC_IDS4.FIRSTNAME AS F4, \n" +
+                "    AC_IDS4.LASTNAME AS L4,\n" +
+                "    AM_RECORD.DATE_MODIFIED, \n" +
+                "    AM_RECORD.WHO_MODIFIED,\n" +
+                "    AM_RECORD.PCNT_PASSED, \n" +
+                "    AM_RECORD.TOTAL_PASSED,\n" +
+                "    AM_RECORD.TOTAL_FAILED, \n" +
+                "    AM_RECORD.PCNT_MAX_WEIGHTED,\n" +
+                "    AM_RECORD.TOTAL_SCORE, \n" +
+                "    AM_RECORD.TOTAL_POSSIBLE,\n" +
+                "    AM_RECORD.TOTAL_WEIGHTED, \n" +
+                "    AM_RECORD.TOTAL_POS_WEIGHTED,\n" +
+                "    G_PROJECT.PROJECT_DESC");
+
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append("FROM \n" +
+                "    AM_RECORD WITH (NOLOCK)\n" +
+                "LEFT JOIN G_VENDOR WITH (NOLOCK) ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
+                "    AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
+                "LEFT JOIN G_CUSTOMER WITH (NOLOCK) ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n" +
+                "    AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
+                "LEFT JOIN G_PROJECT WITH (NOLOCK) ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n" +
+                "    AND (G_PROJECT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits))\n" +
+                "LEFT JOIN AC_IDS AC_IDS1 WITH (NOLOCK) ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS2 WITH (NOLOCK) ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS3 WITH (NOLOCK) ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS4 WITH (NOLOCK) ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n" +
+                "LEFT JOIN AM_AUDIT_TO_PN AM_AUDIT_TO_PN1 WITH (NOLOCK) ON (AM_RECORD.AMSN = AM_AUDIT_TO_PN1.AMSN)\n" +
+                "    AND (AM_AUDIT_TO_PN1.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT)\n" +
+                "LEFT JOIN ItemMasterInfo IMI WITH (NOLOCK) ON (AM_AUDIT_TO_PN1.PART_NUMBER = IMI.PART_NUMBER)");
+        for ( String join : qOptions.getJoins() ) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        sql.append("CROSS APPLY ExportControlActive ECA WITH (NOLOCK)");
+        sql.append("WHERE (\n" +
+                "    -- Case 1: If manageBySiteCode is false and restrictSupplier is NULL, allow access\n" +
+                "    NOT EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM ManageBySiteCode WITH (NOLOCK)\n" +
+                "        WHERE manageBySiteCode = 'T'\n" +
+                "    )\n" +
+                "    OR NOT EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM RestrictSupplier WITH (NOLOCK)\n" +
+                "        WHERE (restrictSupplier IS NOT NULL AND restrictSupplier <> '')\n" +
+                "    )\n" +
+                "\n" +
+                "    -- Case 2: If manageBySiteCode is true and supplier/sitecode is null, restrict access\n" +
+                "    OR NOT EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM ManageBySiteCode WITH (NOLOCK)\n" +
+                "        WHERE manageBySiteCode = 'T'\n" +
+                "        AND (AM_RECORD.SUPPLIER IS NULL OR AM_RECORD.SUPPLIER = '' OR AM_RECORD.SITE_CODE IS NULL OR AM_RECORD.SITE_CODE = '')\n" +
+                "    )\n" +
+                "\n" +
+                "    -- Case 3: If manageBySiteCode is true, check user supplier/sitecode list\n" +
+                "    OR EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM SupplierSiteCodes WITH (NOLOCK)\n" +
+                "        WHERE SUPPLIER_NUMBER = AM_RECORD.SUPPLIER\n" +
+                "        AND SITE_CODE = AM_RECORD.SITE_CODE\n" +
+                "    )\n" +
+                ")\n" +
+                "    AND AM_RECORD.AUDIT_STATUS IN ('W', 'S', 'C')\n" +
+                "    AND AM_RECORD.BUSINESS_UNIT = :businessUnit\n" +
+                "    AND AM_RECORD.R_STATUS = :rStatus\n");
+        if ((suppliers != null) && !suppliers.isEmpty()){
+            sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND AM_RECORD.CUSTOMER_NUMBER = :customer \n");
+        }
+        sql.append("AND AUDIT_TYPE IN (:auditTypes)\n");
+        if(isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("AM_RECORD", "ASSIGNED_TO",  siteCodeActivated, loginid, businessUnit));
+            sql.append(" )\n");
+        }
+        for ( String crit : qOptions.getCriteria() ) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        sql.append("    -- Apply export control and proprietary logic\n" +
+                "AND (\n" +
+                "    -- If export control is inactive or null, check proprietary status\n" +
+                "    CASE \n" +
+                "        WHEN NOT EXISTS (SELECT 1 FROM ExportControlActive) THEN \n" +
+                "            CASE \n" +
+                "                -- Check proprietary status\n" +
+                "                WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                    -- Check if user is allowed to view proprietary attachments\n" +
+                "                    CASE \n" +
+                "                        WHEN EXISTS (\n" +
+                "                            SELECT 1 \n" +
+                "                            FROM SecurityGroupInfo WITH (NOLOCK) \n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                        ) THEN 0 -- Not restricted if allowed\n" +
+                "                        ELSE 1 -- Restricted if not allowed\n" +
+                "                    END\n" +
+                "                ELSE 0 -- Not restricted if not proprietary\n" +
+                "            END\n" +
+                "        ELSE 0 -- If export control is active, no restriction applied in this part\n" +
+                "    END = 0 -- Only allow if part is not restricted\n" +
+                ")\n" +
+                "    AND (\n" +
+                "        CASE\n" +
+                "            -- Check if export control is active\n" +
+                "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
+                "                CASE\n" +
+                "                    -- Item Master has Country Code\n" +
+                "                    WHEN IMI.HAS_COUNTRY_CODE = 1 THEN\n" +
+                "                        CASE\n" +
+                "\t                        \n" +
+                "                            -- Login ID / Country Match\n" +
+                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)) THEN\n" +
+                "\t\t                                CASE\n" +
+                "\t\t\t                                \n" +
+                "\t\t\t                             --Item Master is Proprietary    \n" +
+                "\t\t                                 WHEN IMI.PROPRIETARY ='T' THEN\n" +
+                "                        \t\t\t\t\tCASE\n" +
+                "\t\t                                    -- Export License Relation exists\n" +
+                "\t\t\t\t                                    WHEN EXISTS (\n" +
+                "\t\t\t\t                                        SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL WITH (NOLOCK)\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                                    ELSE 0 -- Do Not Show Part\n" +
+                "\t\t\t\t                                \tEND\n" +
+                "\t\t\t\t                             ELSE 1 -- Show Part\n" +
+                "\t\t\t\t                             END\n" +
+                "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
+                "\t\t                             ELSE \n" +
+                "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN EXISTS (\n" +
+                "\t\t\t\t                                         SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL WITH (NOLOCK)\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                              ELSE 0 -- Do Not Show Part\n" +
+                "\t\t                             \tEND\t\n" +
+                "\t\t                          END\n" +
+                "                    -- Item Master does not have Country Code\n" +
+                "                    ELSE\n" +
+                "                        CASE\n" +
+                "                            -- Item Master Proprietary / Restricted = On\n" +
+                "                            WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                                CASE\n" +
+                "                                    -- Security Group Proprietary On\n" +
+                "                                    WHEN EXISTS (  SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL WITH (NOLOCK)\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
+                "                                    ELSE 0 -- Do Not Show Part\n" +
+                "                                END\n" +
+                "                            ELSE 1 -- Show Part\n" +
+                "                        END\n" +
+                "                END\n" +
+                "            -- Export control is not active\n" +
+                "            ELSE\n" +
+                "                CASE\n" +
+                "                    -- Item Master Proprietary / Restricted = On\n" +
+                "                    WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                        CASE\n" +
+                "                            -- Security Group Proprietary On\n" +
+                "                            WHEN EXISTS (SELECT 1 FROM SecurityGroupInfo WITH (NOLOCK) WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
+                "                            ELSE 0 -- Do Not Show Part\n" +
+                "                        END\n" +
+                "                    ELSE 1 -- Show Part\n" +
+                "                END\n" +
+                "        END\n" +
+                "    ) = 1 -- Only show rows where the part is not restricted\n" +
+                "),");
+
+        //-- CountCTE: This CTE calculates the total number of rows in FinalResults
+        //-- It's used to get the total count of records that match the criteria
+        sql.append("CountCTE AS (\n" +
+                "    SELECT COUNT(*) AS TotalCount\n" +
+                "    FROM FinalResults WITH (NOLOCK)\n" +
+                "),\n");
+
+        //-- PaginatedResults: This CTE selects all columns from FinalResults
+        //-- It's used as the base for our paginated output
+        sql.append("PaginatedResults AS (\n" +
+                "    SELECT *\n" +
+                "    FROM FinalResults WITH (NOLOCK)\n" +
+                ")");
+
+        //-- Main SELECT statement: This combines the paginated results with the total count
+        sql.append("SELECT \n" +
+                "    PR.*,  -- Select all columns from PaginatedResults\n" +
+                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+                "FROM \n" +
+                "    PaginatedResults PR WITH (NOLOCK)\n" +
+                "CROSS JOIN \n" +
+                "    CountCTE CC WITH (NOLOCK) \n" +
+                "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
+
+        if(sortSelector.isEmpty()){
+            sql.append("ORDER BY PR.AMSN");
+        }else if(!sortSelector.isEmpty()){
+            Map<String, String> columnInfo = AuditListCoulmns.getMappedColumn(sortSelector);
+
+            if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
+            {
+                sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
+            }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
+                    (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
+                if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
+                {
+                    sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
+                }else{
+                    sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+                }
+            }
+        }
+
+        if(exportingData != null && !exportingData) {
+            if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+                skipRows = Long.parseLong(loadOptions.get("skip"));
+            }
+            sql.append(" OFFSET :skipRows ROWS ");
+            if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+                takeRows = Long.parseLong(loadOptions.get("take"));
+                sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+            }
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        if ((suppliers != null) && !suppliers.isEmpty()){
+            query.setParameterList("supplier", suppliers);
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("buList", businessUnitList);
+        query.setParameter("loginId", loginid);
+        if(auditTypes.isEmpty()){
+            auditTypes.add("");
+        }
+        query.setParameterList("auditTypes", auditTypes);
+
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
+        }else{
+            query.setParameter("rStatus", "A");
+        }
+
+        Map<String, List> vars = qOptions.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            AuditListResultDTO audit = new AuditListResultDTO();
+            audit.setAmsn(((Number) item[0]).longValue());
+            audit.setAuditType((String) item[1]);
+            audit.setScheduledDate((Date) item[2]);
+            audit.setDateStarted((Date) item[3]);
+            audit.setDateCompleted((Date) item[4]);
+            audit.setAuditStatus((String) item[5]);
+            audit.setSupplier((String) item[6]);
+            audit.setProject((String) item[7]);
+            audit.setLocation((String) item[8]);
+            audit.setFactoryCode((String) item[9]);
+            audit.setPassFail((String) item[10]);
+            audit.setInspBy((String) item[11]);
+            audit.setAssignedTo((String) item[12]);
+            audit.setToBeAudited((String) item[13]);
+            audit.setBusinessUnit((String) item[14]);
+            audit.setRevision(((Number) item[15]).longValue());
+            audit.setAuditPerformedBy((String) item[16]);
+            audit.setProgramCode((String) item[17]);
+            audit.setCustomerNumber((String) item[18]);
+            audit.setSiteCode((String) item[19]);
+            audit.setSummary((String) item[20]);
+            audit.setScheduleComments((String) item[21]);
+            audit.setAuditApproved((String) item[22]);
+            audit.setWhoApproved((String) item[23]);
+            audit.setDateApproved((Date) item[24]);
+            audit.setAuditTypeRev(((Number) item[25]).longValue());
+            audit.setSupplierName((String) item[26]);
+            audit.setCustomerName((String) item[27]);
+            audit.setContract((String) item[28]);
+            audit.setPriorityRating((String) item[29]);
+
+            audit.setAssignedToName(StringHelper.getConcatenatedString((String)item[30], (String)item[31]));
+            audit.setAuditperformedByName(StringHelper.getConcatenatedString((String)item[32], (String)item[33]));
+            audit.setToBeAuditedName(StringHelper.getConcatenatedString((String)item[34], (String)item[35]));
+            audit.setInspByName(StringHelper.getConcatenatedString((String)item[36], (String)item[37]));
+
+            audit.setDateModified((Date)item[38]);
+            audit.setWhoModified((String)item[39]);
+            audit.setPcntPassed((BigDecimal) item[40]);
+            audit.setTotalPassed(item[41]==null ? null : ((Number)item[41]).longValue());
+            audit.setTotalFailed(item[42]==null ? null : ((Number)item[42]).longValue());
+            audit.setPcntMaxWeighted((BigDecimal) item[43]);
+            audit.setTotalScore((BigDecimal) item[44]);
+            audit.setTotalPossible((BigDecimal) item[45]);
+            audit.setTotalWeighted((BigDecimal) item[46]);
+            audit.setTotalPosWeighted((BigDecimal) item[47]);
+            audit.setProjectDesc((String) item[48]);
+            int i = 48;
+            // additional fields?
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            audit.setAdditionalFields(addFields);
+
+            totalCount = ((Number) item[++i]).longValue();
+            response.add(audit);
+        }
+
+        resultMap.put(totalCount, response);
+
+        return resultMap;
+    }
+
+
+    public String parseFilterOptionsToSqlString (JsonNode filterOptions){
+
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
+            StringBuilder dbColumnInfo = new StringBuilder();
+            StringBuilder dbColumnInfo1 = new StringBuilder();
+            StringBuilder baseResultInfo = new StringBuilder();
+            String column = filterOptions.get(0).asText();
+            String operator = filterOptions.get(1).asText();
+            String value = "";
+            String[] splitValue = null;
+
+            Map<String, String> mappedColumn = AuditListCoulmns.getMappedColumn(column);
+
+
+            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
+
+                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
+                dbColumnInfo.append(mappedColumn.get("dbName"));
+                dbColumnInfo.append(".");
+                dbColumnInfo.append(mappedColumn.get("columnName1"));
+            }
+
+//            if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName2")){
+//                dbColumnInfo1.append(mappedColumn.get("dbName"));
+//                dbColumnInfo1.append(".");
+//                dbColumnInfo1.append(mappedColumn.get("columnName2"));
+//            }
+
+
+            // Handle numbers and strings
+            if (filterOptions.get(2).isNumber()) {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = filterOptions.get(2).asText();
+                }
+            } else {
+                    if("contains".equals(operator)){
+                        value = "'%" + filterOptions.get(2).asText() + "%'";
+                    }else{
+                        value = "'" + filterOptions.get(2).asText() + "'";
+                    }
+            }
+
+            if ("contains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
+            }else{
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
+            }
+
+            return baseResultInfo.toString();
+        }
+        StringBuilder filterString = new StringBuilder();
+
+        for (int i = 0; i < filterOptions.size(); i++) {
+            JsonNode element = filterOptions.get(i);
+
+            if (element.isTextual() && isLogicalOperator(element.asText())) {
+                // Logical operator (and/or)
+                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
+            } else if (element.isArray()) {
+                // Recursively handle nested arrays
+                filterString.append("(").append(parseFilterOptionsToSqlString(element)).append(")");
+            }
+        }
+
+        return filterString.toString();
+    }
+
+    private static boolean isComparisonOperator(String operator) {
+        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+    }
+
+    private static boolean isLogicalOperator(String operator) {
+        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
     }
     
     public List<AmResult> getSavedCriteriaList(long amSn, String businessUnit){

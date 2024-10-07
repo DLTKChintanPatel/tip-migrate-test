@@ -196,7 +196,7 @@
                                 <label>{{vari[0].FAI_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id='traceableResult3' type="checkbox" class="form-control" [(ngModel)]="riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" name="faiComplete"
+                                <input id='faiComplete' type="checkbox" class="form-control" [(ngModel)]="riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" name="faiComplete"
                                     (focus)="helpModalListener(vari[0].FAI_COMPLETE, 'FAI_COMPLETE', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:2')"/>
                             </div>
                         </div>
@@ -269,12 +269,12 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].FAI_PARTIAL_REASON}}</label>
+                                <label>{{vari[0].FAI_FULL_PARTIAL_REASON}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input id="faiPartialReason" type="text" class="form-control" [(ngModel)]="riFirstArticle.reason"
+                                <input id="faiPartialReason" type="text" class="required-field form-control" [(ngModel)]="riFirstArticle.reason"
                                     maxlength="30" name="faiPartialReason" autocomplete="off" name="reason"
-                                    (focus)="helpModalListener(vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:9')" >
+                                    (focus)="helpModalListener(vari[0].FAI_FULL_PARTIAL_REASON, 'Reason_for_Full_Partial_FAI', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:9')" >
                             </div>
                         </div>
                         <br/>
@@ -321,7 +321,7 @@
                 <br />
             </div>
             <div class="modal-footer">
-                <button id='traceableResultButton27' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='traceableResultButton27' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="resetTraceableRiQuantitiesAndActionCode()">{{vari[0].CANCEL}}</button>
                 <button id='traceableResultButton28' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(true)">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -424,7 +424,7 @@
     </div>
 </div>
 
-<div class="modal" id="failedInventory" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" #failedInventory id="failedInventory" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:50%;">
         <div class="modal-content">

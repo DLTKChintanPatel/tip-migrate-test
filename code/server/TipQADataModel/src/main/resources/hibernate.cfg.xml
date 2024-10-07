@@ -8,6 +8,7 @@
         <property name="hibernate.globally_quoted_identifiers">true</property>
         <property name="hibernate.enable_lazy_load_no_trans">true</property>
         <property name="hibernate.connection.isolation">1</property>
+        <property name="hibernate.id.db_structure_naming_strategy">legacy</property>
         <!--<property name="hibernate.current_session_context_class">org.hibernate.context.internal.ThreadLocalSessionContext</property>-->
         <!--<property name="hibernate.default_schema"></property> -->
         <!-- enable second level cache and query cache -->
@@ -1014,5 +1015,18 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CA5WhyPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CA5WhyPopupAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmWhereUsed.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcCaPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcConclusionPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcConclusionPopupHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop8.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop1.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcPdPopup.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopupHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop10.hbm.xml" />
 	</session-factory>
 </hibernate-configuration>

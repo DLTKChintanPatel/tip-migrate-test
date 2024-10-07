@@ -140,8 +140,8 @@ s
         return this.angularDataService.getNextStatusAssignToCm(request).pipe(map(response => response.body));
     }
 
-    getApprovalData(request: ApprovalGroupRequestDTO) {
-        return this.angularDataService.getApprovalData(request).pipe(map(response => response.body));
+    checkApprForceLoginId(request: ApprovalGroupRequestDTO) {
+        return this.angularDataService.checkApprForceLoginId(request).pipe(map(response => response.body));
     }
 
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {

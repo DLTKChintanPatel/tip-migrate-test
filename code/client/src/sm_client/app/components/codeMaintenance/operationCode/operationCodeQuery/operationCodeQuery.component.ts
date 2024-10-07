@@ -153,9 +153,9 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
       
         this.operationMethodList = [
             { "value": '', "name": this.vari[0].BLANK },
-            { "value": 'I', "name": "I - " + this.vari[0].IN_PROCESS_INSPECTION },
-            { "value": 'S', "name": "S - " +  this.vari[0].SIMPLE_TEST_INSPECTION },
-            { "value": 'N', "name": "N - " + this.vari[0].NORMAL_MANUFACTURING }
+            { "value": 'I', "name": this.vari[0].OPERATION_METHOD_IN_PROCESS_INSPECTION },
+            { "value": 'S', "name": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION },
+            { "value": 'N', "name": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING }
         ]
         this.reqSfeWitnessList = [
             { "value": '', "name": '' },
@@ -252,7 +252,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
                     if (this.domain.operationCodeGridData.length == 1) {
                         this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                         this.domain.currentRecordIndex = 0;
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails', {}, { "reload": true });
+                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails');
                     } else {
                         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist');
                     }

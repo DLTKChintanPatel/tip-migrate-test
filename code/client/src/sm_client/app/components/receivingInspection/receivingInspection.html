@@ -938,26 +938,12 @@
 </ng-template>
 
 
-
-
-<!-- Initiation Modal -->
-<!-- <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" *ngIf="findFormLoaded.riinitiationmodal"></riinitiationmodal>
-    ri-initiation-modal
-<ritraceableelementselectmodal pagescope="vm"></ritraceableelementselectmodal>
-<riskiplotmodal parentscope="vm" lang="vari[0]"></riskiplotmodal>
-<rinchistorymodal pagescope='vm' *ngIf="findFormLoaded.rinchistorymodal"></rinchistorymodal>
-<riserialnumbermodal></riserialnumbermodal>
-
-<riinventorymaster lang="vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
-                   cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>
-<riselectsimodal lang="vari[0]" parentscope="vm" okfunction="riSelectSIClickOk"
-                 cancelfunction="riSelectSIClickCancel"></riselectsimodal>
-<tipemailreport lang='vari[0]' pagescope='vm'></tipemailreport> -->
-
-<!-- <ritraceabilitymodal></ritraceabilitymodal>  -->
-
-<!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
-<ri-initiation-modal [lang]="vari[0]" *ngIf="domain.riInitiationModal.componentLoaded" (okfunction)="RIInitiationClickOK($event)"></ri-initiation-modal>
+<ri-traceable-element-select-modal *ngIf="domain.traceableElementSelectModal.componentLoaded"></ri-traceable-element-select-modal>
+<ri-initiation-modal *ngIf="domain.riInitiationModal.componentLoaded" 
+    [lang]="vari[0]" 
+    (okfunction)="RIInitiationClickOK($event)"
+    (RIInitiationClickCancel)="RIInitiationClickCancel($event)">
+</ri-initiation-modal>
 <ri-select-si-modal [lang]="vari[0]" *ngIf="domain.riSelectSIModal.componentLoaded" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel()"></ri-select-si-modal>
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
@@ -984,6 +970,10 @@
 ></ri-traceability-modal>
 
 <ri-skip-lot-modal [lang]="vari[0]" *ngIf="domain.riSkipLotModal.componentLoaded" [parentScope]="thisContext"></ri-skip-lot-modal>
+
+<ri-nc-history-modal
+    *ngIf="domain.riNcHistoryModal.componentLoaded"
+></ri-nc-history-modal>
 
 
 <source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>

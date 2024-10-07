@@ -27,7 +27,7 @@ import { ApprovalGroupSupplierAccessModule } from "./approvalGroupSupplierAccess
           }),
     ],
     declarations: [ ApprovalGroupComponent ],
-    entryComponents: []
+    
 })
 class ApprovalGroupModule {};
 

@@ -22,6 +22,8 @@
 	<field name="followUpText" class="java.lang.String"/>
 	<field name="taskPlanAttachmentNames" class="java.util.List"/>
 	<field name="followUpAttachmentsNames" class="java.util.List"/>
+	<field name="taskPlanMemoText" class="java.util.List"/>
+	<field name="followUpMemoText" class="java.util.List"/>
 	<columnHeader>
 		<band height="29" splitType="Prevent">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
@@ -157,15 +159,6 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Corrective/Preventive Action Description"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="35" width="555" height="15" isRemoveLineWhenBlank="true" uuid="7dd8fc34-402e-409b-9887-e100eb5e4e40">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{taskPlanText}]]></textFieldExpression>
-			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="50" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -189,15 +182,6 @@
 					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Follow Up Comments"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="95" width="555" height="15" isRemoveLineWhenBlank="true" uuid="7dd8fc34-402e-409b-9887-e100eb5e4e40">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{followUpText}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="110" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
@@ -334,6 +318,16 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{verifiedBy}]]></textFieldExpression>
 			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="35" width="530" height="15" isRemoveLineWhenBlank="true" uuid="0f5e0b69-21bc-4772-a3b4-fd9d34097520"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{taskPlanMemoText})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["descriptionSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="95" width="530" height="15" isRemoveLineWhenBlank="true" uuid="fc45298a-542a-45d8-8e73-4094ea882c11"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{followUpMemoText})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["descriptionSubreport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>
