@@ -130,6 +130,8 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
@@ -1901,6 +1903,14 @@ public class ManufacturingPlanService {
             manufacturinPlanList.subList(max, manufacturinPlanList.size()).clear();
         }
         response.setManufacturingPlanList(manufacturinPlanList);
+        return response;
+    }
+
+    public ManufacturingPlanResponseDTO getManufacturingPlan(ManufacturingPlanRequestDTO request) throws Throwable {
+        ManufacturingPlanResponseDTO response = new ManufacturingPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        response.setgManufacturingPlan(gManufacturingPlan);
         return response;
     }
     

@@ -95,18 +95,60 @@
     </div>
 
     <div class="header-menu detail-wrapper collapse">
-        <p *ngIf="sfePwadmin?.allowViewWorkOrderNotes == 'T'">
-            <label >{{vari[0].WO_NOTES}}:</label>
-            <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
-            <!--TODO: Test :  focus-->
-            <tip-attachment-bar #workOrderAttachment
-                class="dropdown"
-                [vari]="vari"
-                [(settings)]="workOrderAttachSettings"
-                (saveAttachmentGrp)="saveAttachments($event)"
-                (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:5')"
-            ></tip-attachment-bar>
-        </p>
+        <div class="row mt-1">
+            <div class="col-sm-6" *ngIf="sfePwadmin?.allowViewWorkOrderNotes == 'T'">
+                <label >{{vari[0].WO_NOTES}}:</label>
+                <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
+                <tip-attachment-bar #workOrderAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="workOrderAttachSettings"
+                    (saveAttachmentGrp)="saveAttachments($event)"
+                    (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:5')"
+                ></tip-attachment-bar>
+            </div>
+            <div class="col-sm-6">
+                <label >{{vari[0].MANUFACTURING_PLAN_COMMENTS}}:</label>
+                <dx-html-editor id='mfgPlanCommentsId' #mfgPlanCommentsContainer
+                    class="sfe-comments-editor"
+                    [(value)]="mfgPlanComments"
+                    [readOnly]="true"
+                ></dx-html-editor>
+                <tip-attachment-bar #mfgPlanCommentsAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="mfgPlanCommentsAttachSettings"
+                ></tip-attachment-bar>
+            </div>
+        </div>
+        <div class="row mt-1">
+            <div class="col-sm-6">
+                <label >{{vari[0].MANUFACTURING_PLAN_REVISION_CHANGE_COMMENTS}}:</label>
+                <dx-html-editor id='mfgChangeCommentsId' #mfgChangeCommentsContainer
+                    class="sfe-comments-editor"
+                    [(value)]="mfgChangeComments"
+                    [readOnly]="true"
+                ></dx-html-editor>
+                <tip-attachment-bar #mfgChangeCommentsAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="mfgChangeCommentsAttachSettings"
+                ></tip-attachment-bar>
+            </div>
+            <div class="col-sm-6">
+                <label >{{vari[0].WORK_ORDER_CHANGE_EVENT_COMMENTS}}:</label>
+                <dx-html-editor id='woChangeCommentsId' #woChangeCommentsContainer
+                    class="sfe-comments-editor"
+                    [(value)]="woChangeComments"
+                    [readOnly]="true"
+                ></dx-html-editor>
+                <tip-attachment-bar #woChangeCommentsAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="woChangeCommentsAttachSettings"
+                ></tip-attachment-bar>
+            </div>
+        </div>
         <div class="row">
             <div class="col-sm-9">
                 <div class="row">
@@ -166,7 +208,7 @@
                 <div class="row">
                     <p class="col-sm-12">
                         <button id='shopFloorExecutionButton9' 
-                            class="btn btn-default btn-md pull-right" 
+                            class="btn btn-primary btn-md pull-right" 
                             [hidden]="isOrderCloseVerificationButtonHidden()" 
                             [disabled]="checkWorkOrderStatusNotOpen(domain.selectedWorkOrderData.workOrderStatus)" 
                             (click)="orderCloseValidation()" 
