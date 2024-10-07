@@ -9350,39 +9350,39 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
-    initSfeComments() {
+    initSfeComments(): void {
         this.initWoComments()
         this.initMfgComments();
     }
 
-    initWoComments() {
+    initWoComments(): void {
         let scope = this.domain.parentScope;
         scope.woChangeComments = '';
     }
 
-    initMfgComments() {
+    initMfgComments(): void {
         let scope = this.domain.parentScope;
         scope.mfgChangeComments = '';
         scope.mfgPlanComments = '';
     }
 
-    clearSfeCommentsAttachGrp() {
+    clearSfeCommentsAttachGrp(): void  {
         this.clearWoCommentsAttachGrp();
         this.clearMfgCommentsAttachGrp()
     }
 
-    clearWoCommentsAttachGrp() {
+    clearWoCommentsAttachGrp(): void {
         let scope = this.domain.parentScope;
         this.clearAttachGrp(scope.woChangeCommentsAttachSettings);
     }
 
-    clearMfgCommentsAttachGrp() {
+    clearMfgCommentsAttachGrp(): void {
         let scope = this.domain.parentScope;
         this.clearAttachGrp(scope.mfgChangeCommentsAttachSettings);
         this.clearAttachGrp(scope.mfgPlanCommentsAttachSettings);
     }
 
-    clearAttachGrp(attachmentSettings: TipAttachmentSettings) {
+    clearAttachGrp(attachmentSettings: TipAttachmentSettings): void {
         if(attachmentSettings) {
             attachmentSettings.attachmentGrp = 0;
         }
