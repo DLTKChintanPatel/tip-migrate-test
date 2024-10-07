@@ -4874,20 +4874,34 @@ public class CorrectiveActionService extends BaseDAO {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         Map<String, Object> filterProperty = new HashMap<>();
         filterProperty.put("businessUnit", request.getBusinessUnit());
-        filterProperty.put("caLetter", request.getLetter());
-        List<CaGenericPop1> caDiscrepancyPopup1Data = codeMaintenanceUtilDAO.getTipPopupData(CaGenericPop1.class, filterProperty, "casn", request.getModuleSn());
+        if(!StringHelper.isNullorEmpty(request.getLetter())) {
+            filterProperty.put("caLetter", request.getLetter());
+        }
+        List<CaGenericPop1> caDiscrepancyPopup1Data = codeMaintenanceUtilDAO.getTipPopupData(
+                CaGenericPop1.class,
+                filterProperty,
+                "casn",
+                request.getModuleSn(),
+                Map.of("caLetter", BaseDAO.OrderType.ORDER_BY_ASC)
+        );
         if(!ListUtils.isListNullOrEmpty(caDiscrepancyPopup1Data)) {
-            response.setCaDiscrepancyPopup1List(caDiscrepancyPopup1Data);
-        } else if(!request.isFromReport()) {
+            response.setCaGenericPop1List(caDiscrepancyPopup1Data);
+        } else {
             CaGenericPop1 emptyData = new CaGenericPop1();
-            emptyData.setCaLetter(request.getLetter());
-            response.setCaDiscrepancyPopup1List(List.of(emptyData));
+            if(!request.isFromReport()) {
+                if(!StringHelper.isNullorEmpty(request.getLetter())) {
+                    emptyData.setCaLetter(request.getLetter());
+                }
+                emptyData.setBusinessUnit(request.getBusinessUnit());
+                emptyData.setCasn(request.getModuleSn());
+            }
+            response.setCaGenericPop1List(List.of(emptyData));
         }
         return response;
     }
 
     public BaseDTO saveCaDiscrepancyPopup1Data(TipPopupRequestResponseDTO request) {
-        List<CaGenericPop1> caDiscrepancyPopup1List = request.getCaDiscrepancyPopup1List();
+        List<CaGenericPop1> caDiscrepancyPopup1List = request.getCaGenericPop1List();
         for(CaGenericPop1 caDiscrepancyPopup1: caDiscrepancyPopup1List) {
             if(!isNullorEmpty(caDiscrepancyPopup1.getIsCharasticTextRevised()) && caDiscrepancyPopup1.getIsCharasticTextRevised().equalsIgnoreCase("T")){
                 caDiscrepancyPopup1.setCharasticMtsn(memoService.saveMemo(request.getModuleType(), caDiscrepancyPopup1.getBusinessUnit(), caDiscrepancyPopup1.getCharasticText(), 0L));

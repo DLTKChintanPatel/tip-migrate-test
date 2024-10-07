@@ -1844,8 +1844,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             switch(status) {
                 case 'NEW':
                     self.showDisPopUp();
+                    break;
                 case 'WCA':
                     self.showCAPopUp();
+                    break;
+                case 'WFL':
+                    self.showFlwPopUp();
+                    break;
             }
         }
     }
