@@ -281,6 +281,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":       this.newRec,
                 "bindValue":        "partNumber",
                 "ngClickEvent":     this.openPartFind.bind(this),
+                "ngChangeEvent":    this.partNumberChanged.bind(this),
                 "ngBlurEvent":      this.partSubLoad.bind(this),
                 "maxlength":        50,
                 "helpdoc_key":      "PART_NUMBER"

@@ -1,11 +1,15 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcClsPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
@@ -28,8 +32,12 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcGenericPop6> ncGenericPop6List;
     private List<CaGenericPop2> caGenericPop2List;
     private List<NcClsPopup> ncConcProdPemitPopupList;
-
     private List<NcPdPopup> ncPdPopupList;
+    private List<NcGenericPop10> ncGenericPop10List;
+    private List<NcGenericPop1> ncGenericPopup1List;
+    private List<CaConclusionPopup> caConclusionPopupList;
+    private List<NcClsPopup> ncClsPopup1List;
+    private List<CaGenericPop1> caDiscrepancyPopup1List;
     private List<NcGenericPop13> ncGenericPop13List;
 
 
@@ -120,7 +128,6 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     public void setCaGenericPop2List(List<CaGenericPop2> caGenericPop2List) {
         this.caGenericPop2List = caGenericPop2List;
     }
-
     public List<NcGenericPop6> getNcGenericPop6List() {
         return ncGenericPop6List;
     }
@@ -135,6 +142,44 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcConcProdPemitPopupList(List<NcClsPopup> ncConcProdPemitPopupList) {
         this.ncConcProdPemitPopupList = ncConcProdPemitPopupList;
+    }
+
+    public List<NcGenericPop10> getNcGenericPop10List() {
+        return ncGenericPop10List;
+    }
+
+    public void setNcGenericPop10List(List<NcGenericPop10> ncGenericPop10List) {
+        this.ncGenericPop10List = ncGenericPop10List;
+    }
+    public List<NcGenericPop1> getNcGenericPopup1List() {
+        return ncGenericPopup1List;
+    }
+
+    public void setNcGenericPopup1List(List<NcGenericPop1> ncGenericPopup1List) {
+        this.ncGenericPopup1List = ncGenericPopup1List;
+    }
+
+    public List<CaConclusionPopup> getCaConclusionPopupList() {
+        return  this.caConclusionPopupList;
+    }
+
+    public void setCaConclusionPopupList(List<CaConclusionPopup> caConclusionPopupList) {
+        this.caConclusionPopupList = caConclusionPopupList;
+    }
+    public List<NcClsPopup> getNcClsPopup1List() {
+        return ncClsPopup1List;
+    }
+
+    public void setNcClsPopup1List(List<NcClsPopup> ncClsPopup1List) {
+        this.ncClsPopup1List = ncClsPopup1List;
+    }
+
+    public List<CaGenericPop1> getCaDiscrepancyPopup1List() {
+        return caDiscrepancyPopup1List;
+    }
+
+    public void setCaDiscrepancyPopup1List(List<CaGenericPop1> caDiscrepancyPopup1List) {
+        this.caDiscrepancyPopup1List = caDiscrepancyPopup1List;
     }
 
     public List<NcGenericPop13> getNcGenericPop13List() {

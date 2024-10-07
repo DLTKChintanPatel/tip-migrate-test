@@ -424,6 +424,7 @@ public class NonconformanceTaskService {
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit());
         }else if(isNull(ncTaskPlanDTO.getDateExtended())){
             ncTaskPlanDTO.setExtendedBy(null);
+            ncTaskPlanDTO.setReasonDateExtended("");
         }
         
         //Chnage in date Action
@@ -495,6 +496,7 @@ public class NonconformanceTaskService {
             ncTaskPlanDTO.setDateActionDue(null);
             ncTaskPlanDTO.setDateExtended(null);
             ncTaskPlanDTO.setExtendedBy("");
+            ncTaskPlanDTO.setReasonDateExtended("");
 //            ncTaskPlanDTO.setLastEscLoginid("");
 //            ncTaskPlanDTO.setNextEscDate(null); 
         }

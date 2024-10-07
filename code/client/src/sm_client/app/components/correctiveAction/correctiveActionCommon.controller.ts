@@ -1,10 +1,8 @@
-import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog'
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -54,6 +52,9 @@ import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
+import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
+import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
@@ -1704,5 +1705,148 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 resolve('');
              });
         });
+    }
+
+    openCaPopup(popupId: number, isScreenViewOnly: boolean, caRecord: ExtendedCaRecord, isRequired: boolean, letter?: string): Promise<void> {
+        return new Promise((resolve) => {
+            this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(popupId)).then(() => {
+                let params = {
+                    popupId:            popupId,
+                    screenIsViewOnly:   isScreenViewOnly,
+                    isPreview:          false,
+                    moduleSn:           caRecord.casn,
+                    letter:             letter,
+                    record:             caRecord,
+                    isRequired:         isRequired,
+                    additionalParams:   this.prepareAdditionalParamsforTipPopup(popupId)
+                };
+                this.domain.tipPopupComponent.loadComponent().then((element) => {
+                    element.openTipPopup(params);
+                    resolve();
+                });
+            });
+        });
+    }
+
+    isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
+	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
+		    || (!['CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T' 
+			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
+		    || (this.caRecord?.caStatus !== 'CLS' && editPopupWoReverseProperty === 'T'
+			    && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
+    }
+
+    isAllowedAutoDisplay(caStatus: string): boolean {
+        return caStatus == 'NEW' || caStatus == "WCA" || caStatus == 'WFL';
+    }
+
+    isPopupComplete(frcCmplt: string, caLines: CalineD[] | CalineCaCo[], warningMessage?: string): boolean {
+        if (frcCmplt == 'T') {
+            let incompleteLetterAndLineList = caLines.filter(caLine => caLine.popupComplete == 'F')
+                .map((caLine) => {
+                    return caLine.caLetter;
+                });
+            if (incompleteLetterAndLineList && incompleteLetterAndLineList.length > 0) {
+                if (!isNullOrEmpty(warningMessage)) {
+                    this.warningMessage = warningMessage;
+                } else {
+                    this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS_CA");
+                }
+                this.warningMessage = this.warningMessage.replace("%s%", incompleteLetterAndLineList.toString());
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        } 
+        return true;
+    }
+
+    isPopupSetupDataNeeded(popupId: number) {
+        return [
+            TIP_POPUP_IDS.CA_CONCLUSION_POPUP
+        ].includes(popupId);
+    }
+
+    prepareAdditionalParamsforTipPopup(popupId: number){
+        let additionalParams: PopupAdditionalParamsType = {
+            popupCodeSetupData: this.domain.popupCodeSetupData
+        };
+
+        if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            this.populateadditionalParamsForCaConclusionPopup(additionalParams);
+        } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
+            additionalParams.modalWidth = "1100px";
+        }
+
+        return additionalParams;
+    }
+
+    loadPopupCodeSetupData(isPopupSetupDataNeeded: boolean): Promise<void> {
+        if(!isNullOrUndefined(this.domain.popupCodeSetupData) || !isPopupSetupDataNeeded) {
+            return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+            let params: BaseRequestDTO = {
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.correctiveActionService.getPopupCodeSetupData(params).subscribe(data => {
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.popupCodeSetupData = data;
+                }
+                resolve();
+            });
+        });
+    }
+
+    populateadditionalParamsForCaConclusionPopup(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.modalWidth = "1200px";
+        additionalParams.dropDownData = {
+            "validationRequiredList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VALIDATION_REQUIRED && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "verifiedList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VERIFIED && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "caEffectivityRequiredList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "adverseEffectOnDeviceList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
+
+    isPopupRequired(): boolean {
+        switch(this.caRecord?.caStatus) {
+            case 'WCA':
+                return this.caType?.frcCmpltCaPop == 'T';
+            case 'NEW':
+                return this.caType?.frcCmpltDisPop == 'T'
+            case 'WFL':
+                return this.caType?.frcCmpltFlwPop == 'T'
+        }
+    }
+
+    checkPopupDataCompleted(caLines: CalineD[] | CalineCaCo[]): Promise<void> {
+        return new Promise((resolve,reject) => {
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', caLines, null)) {
+                resolve();
+            } else {
+                reject();
+            }
+        });
+    }
+
+    checkAutoDisplayPopup(self: any, status: string, isAutoDisplayEnabled: string): void {
+        let isAutoDisplayPopup = (this.caType && isAutoDisplayEnabled == 'T' && (this.isAllowedAutoDisplay(this.caRecord.caStatus)));
+        if (isAutoDisplayPopup) {
+            switch(status) {
+                case 'NEW':
+                    self.showDisPopUp();
+                case 'WCA':
+                    self.showCAPopUp();
+            }
+        }
     }
 }
