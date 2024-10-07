@@ -280,6 +280,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         } else if(this.popupId === TIP_POPUP_IDS.CA_GENERIC_POPUP_2) {
             this.currentPopupData.caLetter = this.letter;
             Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+            this.currentPopupData.ncPn = this.additionalParams.recordProperties["ncPn"];
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }
@@ -342,18 +345,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }).then(() => {
             this.currentPopupHistInfo = this.tipPopupService.getPopupView(this, true);
             this.updateViews(true);
-            this.auditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_CONTAINER;
-		    this.auditGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME;
-            this.auditGridConfig = this.prepareAuditTrailGridConfig();
-
-            setTimeout(() => {
-                showModal('#tipPopupAuditModal');
-                if (this.additionalParams && this.additionalParams.modalWidth) {
-                    document.getElementById("tipPopupAuditModalDialog").style.width = this.additionalParams.modalWidth;
-                } else {
-                    document.getElementById("tipPopupAuditModalDialog").style.width = "1000px";
-                }
-            }, 0);
+            this.setAuditTrailModalSettingsAndOpenAuditTrail();
         });
     }
 
@@ -601,8 +593,27 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
     }
 
-    showSupplierPartGrid(): void {
+    setAuditTrailModalSettingsAndOpenAuditTrail(): void {
+        this.auditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_CONTAINER;
+        this.auditGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME;
+        this.auditGridConfig = this.prepareAuditTrailGridConfig();
 
+        setTimeout(() => {
+            showModal('#tipPopupAuditModal');
+            if (this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+                document.getElementById("tipPopupAuditModalDialog").style.width = "1200px";
+            } else if (this.additionalParams && this.additionalParams.modalWidth) {
+                document.getElementById("tipPopupAuditModalDialog").style.width = this.additionalParams.modalWidth;
+            } else {
+                document.getElementById("tipPopupAuditModalDialog").style.width = "1000px";
+            }
+        }, 0);
+    }
+
+    showSupplierPartGrid(): void {
+        this.currentPopupHistDataList = this.currentPopupData.supplierPoList;
+        this.additionalParams.showFieldsAboveAuditGrid = true;
+        this.setAuditTrailModalSettingsAndOpenAuditTrail();
     }
 }
 
@@ -629,4 +640,6 @@ export type PopupAdditionalParamsType = {
     popupCodeSetupData?: PopupSetupResponseDTO;
     modalWidth?: string;
     dropDownData?: any;
+    showFieldsAboveAuditGrid?: boolean;
+    recordProperties?: Map<string, any>;
 }

@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class NcGenericPop7 extends DomainBase {
     private long ncGenericPop7Pk;
@@ -23,6 +24,9 @@ public class NcGenericPop7 extends DomainBase {
     private String inspectionCode;
     private long ncLetterOrd;
     private String businessUnit;
+
+    //non-db fields
+    private List<Object> supplierPoList;
 
     public long getNcGenericPop7Pk() {
         return ncGenericPop7Pk;
@@ -182,5 +186,13 @@ public class NcGenericPop7 extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public List<Object> getSupplierPoList() {
+        return supplierPoList;
+    }
+
+    public void setSupplierPoList(List<Object> supplierPoList) {
+        this.supplierPoList = supplierPoList;
     }
 }

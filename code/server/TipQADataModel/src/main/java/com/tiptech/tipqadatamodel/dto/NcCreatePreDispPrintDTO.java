@@ -1,12 +1,7 @@
 // LINT_TAG B7FA0970C18855A172D42252294E4F252AAD1671F0049ACBA26FCFC849CF312
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
-import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
-import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
-import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
-import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
-import com.tiptech.tipqadatamodel.domain.NcPopup;
+import com.tiptech.tipqadatamodel.domain.*;
 
 import java.util.List;
 
@@ -47,6 +42,7 @@ public class NcCreatePreDispPrintDTO {
     private boolean showCauseCode;
     private boolean showPreDisp;
     private List<NcGenericPop6> ncGenericPop6List;
+    private List<NcGenericPop7> ncGenericPop7List;
 
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
@@ -351,5 +347,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
         this.ncPredispPop9List = ncPredispPop9List;
+    }
+
+    public List<NcGenericPop7> getNcGenericPop7List() {
+        return ncGenericPop7List;
+    }
+
+    public void setNcGenericPop7List(List<NcGenericPop7> ncGenericPop7List) {
+        this.ncGenericPop7List = ncGenericPop7List;
     }
 }
