@@ -138,7 +138,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" >{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <div contenteditable="false" style="height: 200px; overflow: auto" id="auditTrialDataSegment" class="form-control" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction" (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:6')"></div>
+                            <div contenteditable="false" style="height: 200px; overflow: auto" id="auditTrialDataSegment" class="form-control" [innerHTML]="specificInstructionAuditTrailSelectedRecord.specificInstruction" (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:6')"></div>
                             <tip-attachment-bar 
                                 [vari]="vari"
                                 [(settings)]="specificInstructionAuditTrailAttachmentSettings"
@@ -150,7 +150,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='workInstructionSpecificInstructionsDataButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='workInstructionSpecificInstructionsDataButton6' type="button" class="btn btn-primary" (click)="closeAuditModal()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
