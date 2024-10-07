@@ -154,14 +154,4 @@ public class TipPopupMapUtilService {
             return true;
         }
     }
-    public Map<String, Object> getCommonCaPopupDataFetchMap(TipPopupRequestDTO request) {
-        Map<String, Object> commonCaPopupDataFetchMap = new HashMap<>();
-        commonCaPopupDataFetchMap.put("caLetter", request.getLetter());
-        commonCaPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
-        if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
-            commonCaPopupDataFetchMap.put("lineNumber", request.getLineNumber());
-        }
-        // Add more NC popup data fetch map entries as needed.
-        return commonCaPopupDataFetchMap;
-    }
 }
