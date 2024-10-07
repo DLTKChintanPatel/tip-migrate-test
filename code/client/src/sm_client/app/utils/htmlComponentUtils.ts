@@ -4,7 +4,6 @@ import { AngularDataService } from "../common/dataservice/angularDataService.ser
 import lodash from 'lodash';
 import { isNullOrEmpty, objectIsEmpty } from "./objectUtils";
 import tinymce from 'tinymce';
-import { CustomElementDTO } from "../common/dataservice/dto/customElementDTO.model";
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
     ($(selector as any).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
