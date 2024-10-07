@@ -12158,3 +12158,7 @@ EMAIL_SENT=Email Sent
 DATE_EMAIL_SENT=Date Email Sent
 NC_PREDISP_POPUP_13=NC Pop Up ID 61 - NC Predisposition Popup(13)
 NC_PREDISP_POPUP_13_HISTORY=NC Pop Up ID 61 - NC Predisposition Popup (13) History
+VALIDATETE_DEPARTMENT_BELIEVED_RESPONSIBLE=Department Believed Responsible has not been populated for this Pop Up. Please enter a value before continuing to process for NC Letter: %s%
+EMAIL_SENT_READ_ONLY_SEE_AUDIT_TRAIL=Email Sent (read only - see Audit Trail)
+EMAIL_SENT_READ_ONLY=(read only)
+INVALID_LOGIN_ID_FOR_OPTION=Invalid Login Id for Option%s%

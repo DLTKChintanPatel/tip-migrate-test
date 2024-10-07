@@ -507,11 +507,8 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenPopup1List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncGenPopup1.jasper"]]></subreportExpression>
 			</subreport>
-		</band>
-		<band height="31">
-			<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPop9List} != null)]]></printWhenExpression>
 			<subreport>
-				<reportElement x="1" y="4" width="542" height="22" uuid="fa96fa2d-fc90-48f8-882e-be80bb885355">
+				<reportElement x="1" y="35" width="542" height="22" uuid="fa96fa2d-fc90-48f8-882e-be80bb885355">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -522,10 +519,13 @@
 				<subreportExpression><![CDATA["ncPredispPopup9Disc.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="57">
+		<band height="32">
+			<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPop9List} != null)]]></printWhenExpression>
+		</band>
+		<band height="31" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean ($F{ncGenericPop13List} != null)]]></printWhenExpression>
-			<subreport>
-				<reportElement x="0" y="8" width="542" height="22" uuid="7864a877-e6c9-441d-9ada-fe966846db62">
+			<subreport isUsingCache="true" runToBottom="true">
+				<reportElement x="3" y="4" width="542" height="22" uuid="7864a877-e6c9-441d-9ada-fe966846db62">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

@@ -107,7 +107,6 @@ export class TipPopupService {
             } else if(self.popupId = TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 emptyCodeListName = this.validateNcPredispPopup13Data(self);
             }
-            
             else {
                 resolve('');
             }
@@ -125,8 +124,8 @@ export class TipPopupService {
 
     validateNcPredispPopup13Data(self: TipPopupComponent) : string {
         let emptyCodeListName = "";
-        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.escapeTypeList", [])) == 0) {
-            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['ESCAPE_TYPE'];
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.departmentResponsibleList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['DEPARTMENT_BELIEVED_RESPONSIBLE'];
         }
         return emptyCodeListName;
     }
