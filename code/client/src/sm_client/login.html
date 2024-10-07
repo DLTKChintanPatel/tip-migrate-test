@@ -50,6 +50,8 @@ License: You must have a valid license purchased only from themeforest(the above
 		<link href="./assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
 		<link href="./assets/global/css/components.min.css" id="style_components" rel="stylesheet" type="text/css" />
 		<link href="./assets/login/css/style.css" rel="stylesheet" type="text/css" />
+		<link href='https://fonts.googleapis.com/css?family=Roboto Slab' rel='stylesheet'>
+		<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
         <!-- END LOGIN STYLES -->
 
 		<link rel="shortcut icon" href="./images/icons/TIPQA.ico" />
@@ -77,43 +79,72 @@ License: You must have a valid license purchased only from themeforest(the above
         <!-- END PAGE SPINNER -->
         <!--div class="clearfix"> </div-->
         <!-- BEGIN CONTAINER -->
-		<div id="loginForm" class="login-container">
-			<div class="login-wrapper text-center">
-				<img src="./assets/login/images/login-logo.png" alt="logo">
-				<h1>Welcome to TIPQA</h1>
-				<h3>Please sign in to your account</h3>
-				<div id="name-container" class="input-wrapper">
-					<div class="input-icon right">
-						<i class="fa fa-warning tooltips"></i>
-					</div>
-					<input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-					<label class="validate-lbl">Please enter a valid login id</label>
-				</div>
-				<div id="password-container" class="input-wrapper">
-					<div class="input-icon right">
-						<i class="fa fa-warning tooltips"></i>
-					</div>
-					<input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-					<label class="validate-lbl">Please enter your password</label>
-				</div>
-				<!-- <div class="mt-checkbox-list text-left">
-					<label class="mt-checkbox mt-checkbox-outline">
-						<input type="checkbox"> Remember Me
-						<span></span>
-					</label>
-				</div> -->
-				<div class="text-left text-danger">
-					<label style="color: #E13B2B">
-						<div id ="login_error" class="error"></div>
-					</label>
-				</div>
-				
-				<a class="signin-btn" href="#"  id="login" name="login">Sign In</a>
-				<a href="#" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DMViewer</a> 
-				<!-- <a class="forgot-link" href="#">Forgot your password? Click here to reset</a>-->
+		<div class="container-fluid login-style" style="height: 100%">
+
+			<div>
+				<img src="assets/login/images/background-1.png">
 			</div>
-		</div>
+
+			<div class="row" style="margin-top: 20px;">
+				<div class="col pull-right">
+					<button class="btn">Deltek.com</button>
+					<button class="btn"> Blog</button>
+					<button class="btn">Contact Us</button>
+					<button class="btn">Customer Care</button>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col" style="padding-left: 80px;">
+					<p style="color: white; font-size: 40px;" >Deltek</p>
+					<p style="color: white; font-size: 80px;" >TIPQA <i class="arrow right"></i></p>
+					<div style="border-bottom: 7.69px solid #2C90BA; width: 30%;"></div>
+				</div>
+			</div>
 		
+			<div class="row" style="position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);">
+				<div class="col-sm-12">
+					<div class="container">
+						<div class="row">
+							<div class="col-sm-3">
+								<p class="bg-danger">Please enter correct passoword</p>
+							</div>
+							<div class="col-sm-5" style="float: none; margin: 0 auto;">
+								<label style="color: white;">USER ID</label>
+								<input type="text" class="form-control" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-5" style="float: none; margin: 0 auto;">
+								<label style="color: white;">PASSWORD</label>
+								<input type="password" class="form-control" />
+							</div>
+						</div>
+
+						
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-sm-5" style="float: none; margin: 0 auto;">
+						<button class="btn" style="width: 25%; float: right; margin-top: 10px;">Login</button>
+					</div>
+				</div>
+
+				<div class="row"></div>
+					<div class="col-sm-5" style="float: none; margin: 0 auto;">
+						<a style="float: right; margin-top: 10px; width: 25%; text-align: center;">DM Viewer</a>
+					</div>
+				</div>
+
+				<footer class="footer">
+					<p >&copy; Deltek. All rights reserved.</p>
+				</footer>
+				
+			</div>
+
+			
+		</div>
         <!-- END CONTAINER -->
 
         <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
