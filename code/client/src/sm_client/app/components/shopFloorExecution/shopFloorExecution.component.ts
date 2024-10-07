@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { CommentsType, ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
+import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
 import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.service';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -160,8 +160,6 @@ import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
-import { ManufacturingPlanDTO } from '../../common/dataservice/dto/manufacturingPlanDTO.model';
-import { ManufacturingPlanRequestDTO } from '../../common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
 
 
