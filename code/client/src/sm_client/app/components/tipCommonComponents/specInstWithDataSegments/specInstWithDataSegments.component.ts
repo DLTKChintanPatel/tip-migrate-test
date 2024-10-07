@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
@@ -6,6 +6,7 @@ import $log from 'hlog';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
     selector: "spec-inst-with-data-segments",
@@ -22,17 +23,22 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
 
     angularDataService: AngularDataService;
 
+    customDataCalcGridContainer: string;
+    timeLapseEventListGridConainer: string;
+    
     @ViewChildren("customDataCalcInstGrid") customDataCalInstDataGrids: QueryList<GridComponent>;
     @ViewChildren("sfeTimeLapseInstGrid") sfeTimeLapseInstDataGrids: QueryList<GridComponent>;
-
+    @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
+    @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
 
     constructor(public tipSharedService: TipSharedService, private changeDetectorRef: ChangeDetectorRef) {
         super("specInstWithDataSegments", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
         this.angularDataService = this.tipSharedService.angularDataService;
+        this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_CONTAINER;
+        this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
     }
 
     ngOnInit() {
-        $log.info("spec inst with data segments, customElementList: " + this.customElementList);
         this.changeDetectorRef.detectChanges();
     }
 

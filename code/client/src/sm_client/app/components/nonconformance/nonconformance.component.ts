@@ -348,6 +348,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
         this.loadPopupCodeSetupData();
+        this.loadManufacturerList();
     }
 
     ngOnDestroy(): void {
@@ -742,12 +743,21 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
+    populateLineNumReqParams (params: NcReportRequestDTO) {
+        params.lineNumReqInCaco = this.isLineNumberReqForPopup(this.domain.ncType.typeCaPopup);
+        params.lineNumReqInDisc = this.isLineNumberReqForPopup(this.domain.ncType.typePrePopup);
+        params.lineNumReqInDisp = this.isLineNumberReqForPopup(this.domain.ncType.typeDisPopup);
+        params.lineNumReqInIdent = this.isLineNumberReqForPopup(this.domain.ncType.typeIdnPopup);
+        params.lineNumReqInCls = this.isLineNumberReqForPopup(this.domain.ncType.typeClsPopup);
+    }
+
     prepParamsForReport(): NcReportRequestDTO {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
+            'businessUnit': this.userData.businessUnit
         };
+        this.populateLineNumReqParams(params);
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
             if (this.domain.headerInfo.ncsn) {
@@ -3426,6 +3436,20 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.popupCodeSetupData = data;
+                }
+            });
+    }
+
+    loadManufacturerList(): void {
+        let params = {
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.angularDataService.findManufacturerList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.manufactuerList = data.gManufacturerList;
                 }
             });
     }

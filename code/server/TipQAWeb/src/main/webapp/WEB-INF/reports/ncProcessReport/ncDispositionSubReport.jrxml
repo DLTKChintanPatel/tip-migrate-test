@@ -76,6 +76,8 @@
 	<field name="ncGenericPop6List" class="java.util.List"/>
 	<field name="ncMarineLocationPopupList" class="java.util.ArrayList"/>
 	<field name="ncPdPopupList" class="java.util.ArrayList"/>
+	<field name="ncGenPopup1List" class="java.util.ArrayList"/>
+	<field name="ncPredispPop9List" class="java.util.List"/>
 	<detail>
 		<band height="62" splitType="Stretch">
 			<staticText>
@@ -737,6 +739,26 @@
 				<reportElement x="5" y="15" width="541" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncConclusionPopupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncConclusionPopupSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement x="0" y="0" width="572" height="20" uuid="39c39e17-7ffe-4de0-9c20-69f4e8fedacb"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenPopup1List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncGenPopup1.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="32">
+			<subreport>
+				<reportElement x="4" y="5" width="542" height="22" uuid="fa96fa2d-fc90-48f8-882e-be80bb885355">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPop9List} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncPredispPop9List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncPredispPopup9DispClosure.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
