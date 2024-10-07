@@ -229,4 +229,5 @@ export interface CaTypeHist extends DomainBase, BaseInterface {
     caTypeExt?: CaTypeExtHist;
     validateAssignedToDueDateWca? : string;
     validateAssignedToDueDateWfl?: string;
+    requireCommentOnDateExtended?: string;
 }
