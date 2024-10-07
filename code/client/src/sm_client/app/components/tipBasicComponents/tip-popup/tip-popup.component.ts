@@ -119,9 +119,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                             hideModal('#tipPopupModal');
                         }
                     });
-                    if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
-                        this.onOkClicked.emit({record: this.record, letter: this.letter});
-                    }
+                }
+                if(!(this.screenIsViewOnly || this.isPreview) && this.allRequiredFieldsPopulatedForPopup()) {
+                    this.onOkClicked.emit({record: this.record, letter: this.letter});
                 }
             } else {
                 let warningMessage = this.getVariMessage('COULD_NOT_CHNG_POP_INFO');
@@ -280,6 +280,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         } else if(this.popupId === TIP_POPUP_IDS.CA_GENERIC_POPUP_2) {
             this.currentPopupData.caLetter = this.letter;
             Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
+            return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
+                return this.fetchTextFromMtsn(this.moduleType, "extentText", "extentMtsn", false);
+            });
         } else {
             return Promise.resolve();
         }
