@@ -109,3 +109,32 @@ body {
 .login-wrapper .forgot-link {
     text-decoration: underline;
 }
+
+
+.login-style {
+    background: linear-gradient(107.56deg, #001930 58.85%, #04325B 100%) !important;
+    box-shadow: 10px 10px 25px 0px #00000040;
+    font-family: 'Roboto Slab';
+    /* background-image: url("../images/background-1.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat; */
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    color: white;
+}
+
+.arrow {
+    border: solid white;
+    border-width: 0 10px 10px 0;
+    display: inline-block;
+    padding: 20px;
+  }
+  
+  .right {
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+  }
