@@ -10193,7 +10193,8 @@ public class NonconformanceService {
                 EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue(),
                 ncGenericPop13.getNcsn(),
                 ncGenericPop13.getNcLetter(),
-                true
+                true,
+                ncGenericPop13.getBusinessUnit()
         ));
         if(!ListUtils.isListNullOrEmpty(otherLines.getNcGenericPop13List())) {
             NcGenericPop13 lastLine = otherLines.getNcGenericPop13List().get(otherLines.getNcGenericPop13List().size() - 1);
