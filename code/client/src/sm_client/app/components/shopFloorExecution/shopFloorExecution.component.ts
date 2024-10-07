@@ -959,6 +959,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         this.planNumber = 0;
         this.planRevision = 0;
+        this.initSfeComments();
+        this.clearSfeCommentsAttachGrp();     
         this.manufacturingPlan = {};
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
@@ -1342,6 +1344,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.initViewOverrideAttach();
     }
 
+    getReadonlyAttachSettingsG() {
+        return {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
 
     setQEValue(item: string) {
         this.QEValue = item;
@@ -13126,19 +13141,5 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isOrderCloseVerificationButtonHidden(): boolean {
         return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
-    }
-
-    getReadonlyAttachSettingsG() {
-        return {
-            "isViewOnly":          true,
-            "moduleType":          "G",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
     }
 }

@@ -9304,6 +9304,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     scope.mfgChangeCommentsAttachSettings.attachmentGrp = scope.manufacturingPlan.planCommentsAttachmentGrp;
                 } else {
                     scope.manufacturingPlan = {};
+                    this.initMfgComments();
+                    this.clearMfgCommentsAttachGrp();
                 }
             }
         })
@@ -9346,5 +9348,43 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     resolve(""); 
                 });
         });
+    }
+
+    initSfeComments() {
+        this.initWoComments()
+        this.initMfgComments();
+    }
+
+    initWoComments() {
+        let scope = this.domain.parentScope;
+        scope.woChangeComments = '';
+    }
+
+    initMfgComments() {
+        let scope = this.domain.parentScope;
+        scope.mfgChangeComments = '';
+        scope.mfgPlanComments = '';
+    }
+
+    clearSfeCommentsAttachGrp() {
+        this.clearWoCommentsAttachGrp();
+        this.clearMfgCommentsAttachGrp()
+    }
+
+    clearWoCommentsAttachGrp() {
+        let scope = this.domain.parentScope;
+        this.clearAttachGrp(scope.woChangeCommentsAttachSettings);
+    }
+
+    clearMfgCommentsAttachGrp() {
+        let scope = this.domain.parentScope;
+        this.clearAttachGrp(scope.mfgChangeCommentsAttachSettings);
+        this.clearAttachGrp(scope.mfgPlanCommentsAttachSettings);
+    }
+
+    clearAttachGrp(attachmentSettings: TipAttachmentSettings) {
+        if(attachmentSettings) {
+            attachmentSettings.attachmentGrp = 0;
+        }
     }
 }
