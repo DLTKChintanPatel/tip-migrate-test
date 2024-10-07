@@ -32,6 +32,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { EditorComponent } from '@tinymce/tinymce-angular';
 import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DomSanitizer } from '@angular/platform-browser';
+import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -78,7 +79,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     auditTrailVisibleAttachmentSettings: any;
     specificInstructionAuditTrailAttachmentSettings: any;
     customDataCalcGridData: any;
-    auditTrailCustomDataCaptureView: any[];
+    auditTrailCustomDataCaptureView: SfeTipQaUiElement[];
     segmentRecord: any;
     currentInstOpPk: any;
     isDataModified: boolean;
