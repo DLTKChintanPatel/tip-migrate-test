@@ -5,7 +5,7 @@ import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 export const caDiscrepancyPopup1: TipPopupUiElement = {
     "popupId":          TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1,
     "popupTitle":       "CA_DISCREPANCY_POPUP_1",
-    "model":            "caDiscrepancyPopup1List",
+    "model":            "caGenericPop1List",
     "moduleType":       "CA",
     "auditTrail":       false,
     "elements":         [],
