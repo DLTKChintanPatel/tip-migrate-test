@@ -22,6 +22,10 @@ import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/fin
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { InternalCustSerialNumRelListModule } from '../../serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRelList/internalCustSerialNumRelList.module';
+import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { allTrueR } from '@uirouter/core';
+import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
 
 @Component({
     selector: 'tip-popup',
@@ -517,6 +521,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             if (element.elementType.toLowerCase().includes('dropdown')) {
                 this.currentPopupHistData[element.dropdownselection + ""] = lodash.cloneDeep(this.currentPopupData[element.dropdownselection + ""]);
             }
+            if (element.subElements) {
+                element.subElements.forEach(subElement => {
+                    if(subElement.elementType.toLowerCase().includes('dropdown')){
+                        this.currentPopupHistData[subElement.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+subElement.dropdownselection,[]);
+                    }                     
+                })
+            }
         });
     }
 
@@ -588,10 +599,83 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     validatePopupDataBeforeSaving(): Promise<boolean> {
         if(this.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.validateCaConclusionPopupDataBeforeSaving();
-        } else {
+        } else if(this.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            return this.validatePredisp13PopupDataBeforeSaving();
+        } 
+        else {
             return Promise.resolve(true);
         }
     }
+
+    validatePredisp13PopupDataBeforeSaving() :  Promise<boolean> {
+        if(isNullOrUndefined(this.currentPopupData["departmentResp"])){
+            let errorMessage = this.getVariMessage("VALIDATETE_DEPARTMENT_BELIEVED_RESPONSIBLE").replace('%s%',this.currentPopupData["ncLetter"] );
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
+
+        return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional1"], 1).then(validateOption1 => {
+            if (validateOption1) {
+                return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional2"], 2).then(validateOption2 => {
+                    if (validateOption2) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                });
+            } else {
+                return false;
+            }
+        });
+
+        /*
+        return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional1"], 1).then(validateOption1 =>{
+            if(validateOption1){
+                this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional2"], 2).then(validateOption2 =>{
+                    if(validateOption2){
+                        return Promise.resolve(true);
+                    }else{
+                        return Promise.resolve(false);
+                    }
+                });
+            }else{
+                return Promise.resolve(false);
+            }
+        });
+        */
+    }
+
+    validateLoginIdforPredisPopup13Option(optionLoginId: string, optionId: number): Promise<boolean> {
+        if (isNullOrEmptyString(optionLoginId)) {
+            return Promise.resolve(true);
+        } else {
+            let params: FindFormLoginIdRequestDTO = {
+                "loginId":      optionLoginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
+                data = data.body;
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    return this.showWarningMessage(warningMessage).then(() => {
+                        return false; 
+                    });
+                } else {
+                    if (!data.loginIdList || data.loginIdList.length == 0) {
+                        let warningMessage = this.lang['INVALID_LOGIN_ID_FOR_OPTION'].replace('%s%', ''+optionId);
+                        return this.showWarningMessage(warningMessage).then(() => {
+                            return false; 
+                        });
+                    } else {
+                        return Promise.resolve(true);
+                    }
+                }
+            });
+        }
+    }
+    
+
 
     validateCaConclusionPopupDataBeforeSaving(): Promise<boolean> {
         if(!this.isRequired) {
