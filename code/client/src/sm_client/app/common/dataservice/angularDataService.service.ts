@@ -2924,6 +2924,8 @@ import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequ
 import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
 import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
 import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
+import { ManufacturingPlanResponseDTO } from './dto/manufacturingPlanResponseDTO.model';
+import { ManufacturingPlanRequestDTO } from './dto/manufacturingPlanRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -9915,6 +9917,10 @@ export class AngularDataService {
 
     getManufacturingPlanQueryList(params: QueryRequestDTO) {
         return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanQueryList", params);
+    }
+
+    getManufacturingPlan(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<ManufacturingPlanResponseDTO>("gd/getManufacturingPlan", params);
     }
 
     getManufacturingPlanForDashboard(params: BaseRequestDTO) {
