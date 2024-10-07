@@ -4,6 +4,7 @@ import { AngularDataService } from "../common/dataservice/angularDataService.ser
 import lodash from 'lodash';
 import { isNullOrEmpty, objectIsEmpty } from "./objectUtils";
 import tinymce from 'tinymce';
+import { CustomElementDTO } from "../common/dataservice/dto/customElementDTO.model";
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
     ($(selector as any).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
@@ -162,6 +163,27 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
 
     const breakLine = renderer.createElement("br");
     tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), breakLine);
+}
+
+export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
+    screenName: string) {
+    angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
+    let j=0;
+    for (let i=0; i < customElements.length; i++) {
+        let element = customElements[i];
+        if (!objectIsEmpty(element)) {
+            let spanId: string = element.elementId.toString();
+            let dsSpanElementInstance = document.getElementById(spanId);
+
+            const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
+            renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+            let cusArray = [];
+            cusArray.push(element);
+            renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
+            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+            dsSpanElementInstance.appendChild(instWithDsElement);
+        }
+    }
 }
 
 export function addElementsToEditor(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
