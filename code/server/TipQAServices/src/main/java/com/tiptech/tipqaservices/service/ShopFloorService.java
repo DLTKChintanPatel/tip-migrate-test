@@ -315,7 +315,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -1644,6 +1644,8 @@ public class ShopFloorService {
                 }
                 workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                 workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+                workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+                workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
             }
@@ -1655,6 +1657,9 @@ public class ShopFloorService {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(specificInstructionToSave, mfgPlanBusinessUnit);
             }
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
+            if (request.isIsFromManufacturingPlan()) {
+                specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(specificInstructionToSave, mfgPlanBusinessUnit.equals(specificInstructionToSave.getBusinessUnit()));
+            }
             if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
                 GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(),
                         specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
@@ -3490,7 +3495,7 @@ public class ShopFloorService {
                     GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit());
                     if (!isNull(gSerialAssign)) {
                         if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
-                                && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
+                                && org.apache.commons.lang3.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
                             UidDTO uDto = new UidDTO();
                             uDto.setStoredUid(gSerialAssign.getStoredUid());
                             uDto.setRawUid(gSerialAssign.getRawUid());
@@ -3501,14 +3506,12 @@ public class ShopFloorService {
                             gSerialAssign.setRawUid(resDto.getRawUid());
                             gSerialAssign.setConcatenatedUid(resDto.getConcatenatedUid());
                         }
-                        gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
                         gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
                     } else {
                         gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
                         gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
-                        gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
                         gSerialAssign.setRevision(1);
@@ -8398,7 +8401,8 @@ public class ShopFloorService {
         List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
         if(testInspectList != null && testInspectList.size() > 0) {
             //Filtering out 0 qty transactions as they were not inserted by any inspection
-            testInspectList = testInspectList.stream().filter(record -> !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+            testInspectList = testInspectList.stream().filter(record ->
+                    record.getDateCodeQuantity() != null && !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
             if(testInspectList.size() > 0) {
                 return false;
             }

@@ -653,7 +653,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ");
         sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
         sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
-        sql.append(" 	TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES,  ");
+        sql.append(" 	TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES,  ");
         sql.append(" 	TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, ");
         sql.append(" 	TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE ");
         sql.append(" FROM TCM_TRANSACTION  ");
@@ -920,7 +920,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     public List<ImSetup> getLatestImSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM TCM_SETUP A" );
         sb.append( " WHERE A.REVISION = " );
         sb.append( " (SELECT MAX(B.REVISION) " );

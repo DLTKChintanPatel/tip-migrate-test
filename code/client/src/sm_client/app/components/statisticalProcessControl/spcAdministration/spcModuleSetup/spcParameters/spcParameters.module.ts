@@ -30,7 +30,7 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
         DownloadModuleTypeSettingsModule,
     ],
     declarations: [SpcParameters],
-    entryComponents: []
+    
 })
 class SpcParametersModule {
 }

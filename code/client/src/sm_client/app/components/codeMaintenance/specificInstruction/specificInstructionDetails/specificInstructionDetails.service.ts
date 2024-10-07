@@ -68,7 +68,7 @@ export class SpecificInstructionDetailsService {
             {
 				"id":	'specificInstructionDetailsGrid7',
                 "alignment": 'center',
-                "dataField": 'subStepOrder',
+                "dataField": 'stepOrderSub',
                 "caption":   lang["SUB_STEP_ORDER"]
             },
             {

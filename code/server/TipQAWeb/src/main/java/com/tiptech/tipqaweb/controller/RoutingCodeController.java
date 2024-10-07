@@ -20,7 +20,7 @@ import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import com.tiptech.tipqaservices.service.RoutingCodeService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -55,7 +55,7 @@ public class RoutingCodeController {
     public RoutingListResponseDTO getRoutingList(@RequestBody RoutingListRequestDTO req){
         RoutingListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmRouting953"};
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmSfeWorkInstructions822", "SFEfrmGRouting829"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -78,7 +78,7 @@ public class RoutingCodeController {
     public RoutingDataResponseDTO getRoutingData(@RequestBody RoutingDataRequestDTO req){
         RoutingDataResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmRouting953","SFEfrmManufacturingPlan822"};
+        String[] menuAccessMapValues = {"MDfrmRouting953","SFEfrmManufacturingPlan822", "SFEfrmGRouting829"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -100,7 +100,7 @@ public class RoutingCodeController {
     public RoutingUpdateResponseDTO createSaveRoutingData(@RequestBody RoutingUpdateRequestDTO req){
         RoutingUpdateResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822","MDfrmRouting953"};
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822","MDfrmRouting953", "SFEfrmGRouting829"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -122,7 +122,7 @@ public class RoutingCodeController {
     public BaseDTO deleteRoutingData(@RequestBody RoutingDataRequestDTO req){
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmRouting953"};
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmGRouting829", "SFEfrmManufacturingPlan822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -144,7 +144,7 @@ public class RoutingCodeController {
     public RoutingOpResponseDTO getRoutingOpCodes(@RequestBody RoutingOpRequestDTO req){
         RoutingOpResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SFEfrmGOperation828","MDfrmOperation953"};
+        String[] menuAccessMapValues = {"SFEfrmGOperation828","MDfrmOperation953", "SFEfrmGRouting829"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -166,7 +166,7 @@ public class RoutingCodeController {
     public RoutingOpResponseDTO getAllRoutingOpCodes(@RequestBody BaseRequestDTO req){
         RoutingOpResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953","SFEfrmGWorkOrders822"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953","SFEfrmGWorkOrders822", "SFEfrmGRouting829"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -188,7 +188,7 @@ public class RoutingCodeController {
     public RoutingUpdateResponseDTO reactivateRouting(@RequestBody RoutingUpdateRequestDTO req){
         RoutingUpdateResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmGRouting829"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -227,7 +227,7 @@ public class RoutingCodeController {
     public RoutingAuditListResponseDTO getRoutingAuditList(@RequestBody RoutingListRequestDTO req){
         RoutingAuditListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "MDfrmRouting953"};
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "MDfrmRouting953", "SFEfrmGRouting829"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

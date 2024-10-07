@@ -7,7 +7,7 @@ import { ChVoidComplaintModule } from "./chVoidComplaint/chVoidComplaint.module"
     BrowserModule,
     ChVoidComplaintModule,
   ],
-  entryComponents: []
+  
 })
 class ChGeneralModule { }
 

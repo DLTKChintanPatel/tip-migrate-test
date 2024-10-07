@@ -95,7 +95,7 @@ public final class HostConnectionUtils {
         return response;
     }
 
-    public static SessionFactory getSessionFactoryForConfiguration(String dbType, String connectionUrl, String userName, String password) {
+    public static SessionFactory getSessionFactoryForConfiguration(String dbType, String connectionUrl, String userName, String password) throws Exception {
         Properties prop = new Properties();
         String dialect = null;
         String driverClass = null;
@@ -116,6 +116,7 @@ public final class HostConnectionUtils {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
+            connectionUrl = connectionUrl + ";encrypt=false";
         }
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);

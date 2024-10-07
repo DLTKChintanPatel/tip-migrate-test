@@ -301,7 +301,7 @@
 
     </Appenders>
     <Loggers>
-        <Logger name="org.springframework.security.saml" level="DEBUG" additivity="false">
+        <Logger name="org.springframework.security.saml2" level="DEBUG" additivity="false">
             <AppenderRef ref="Console" />
             <AppenderRef ref="RollingFile" />
         </Logger>

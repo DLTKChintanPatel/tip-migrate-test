@@ -955,6 +955,11 @@ class BaseComponentController {
         }
     }
 
+    doFocusAndHighlight(elementId: string): void {
+        $('#' + elementId).trigger('focus');
+        $('#' + elementId).trigger('select');
+    }
+
     /**
      *
      * @deprecated Use GridHelper.getAdditionalGridColumns() instead.

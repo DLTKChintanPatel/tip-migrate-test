@@ -7,6 +7,7 @@ import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/au
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -16,6 +17,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -29,7 +31,6 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
   @Input() vari: any[];
   @Output() loadAuditDataSegment = new EventEmitter<any>()
-
   @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
   @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
   auditTrailWarningMessage: string = null;
@@ -42,7 +43,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   auditTrailMemoAttach: AuditMemoAttach[][];
   auditTrailModule: string;
   currentResultRemarkMemoText: string;
-  auditCustomElementListByAuditIndex: any[];
+  auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
   userData: any;
   moduleAuditTablesMapper: any = {
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
@@ -51,6 +52,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   auditTrailGridHelpers: GridHelper[];
   allAuditTrailsLoaded: boolean;
   editReversalCommentMemoText: string;
+  expandedRows: Map<object, boolean>;
   @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
 
   constructor(private angularDataService: AngularDataService) {
@@ -93,7 +95,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     this.subscriptions.forEach(r => r.unsubscribe());
   }
 
-  showAuditTrail(moduleName, moduleParam, businessUnit) {
+  showAuditTrail(moduleName: string, moduleParam: string | number, businessUnit: string) {
     $log.info('showAuditTrail clicked');
     if (!moduleName || !moduleParam) {
       $log.error('Select record to view audit trail.');
@@ -102,11 +104,20 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     if (typeof moduleParam === 'number') {
       moduleParam.toString();
     }
-    this.moduleAuditTablesMapper = {};
     this.allAuditTrails = [];
+    this.expandedRows = new Map();
     this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
       this.allAuditTrailsLoaded = true;
-      this.auditTrailModule = (moduleName == "GT_CAL_RESULT") ? "GT" : moduleName;
+      switch(moduleName) {
+        case "GT_CAL_RESULT":
+          this.auditTrailModule = "GT";
+          break;
+        case "WO_OP":
+          this.auditTrailModule = "G";
+          break;
+        default:
+          this.auditTrailModule = moduleName;
+      }
       this.initAuditTrailGridHeader();
       this.initAuditTrailGridContainers();
       this.initAuditTrailGridHelpersWithNullValues();
@@ -115,10 +126,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.initAuditTrailMemoAttach();
       this.currentResultRemarkMemoText = "";
       this.editReversalCommentMemoText = "";
-      this.auditCustomElementListByAuditIndex = [];
-      this.auditCustomElementListByAuditIndex = this.allAuditTrails.map(() => []);
-      setTimeout(() => {
-      }, 0);
+      this.auditCustomElementListByAuditIndex.clear();
     });
   }
   closeAuditTrail() {
@@ -127,7 +135,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     }
   }
 
-  private getAllAuditTrails(moduleName, moduleParam, businessUnit) {
+  private getAllAuditTrails(moduleName: string, moduleParam: any, businessUnit: string) {
     if (!businessUnit) {
       businessUnit = this.userData.businessUnit;
     }
@@ -245,18 +253,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     gridConfig.wordWrapEnabled = true;
     gridConfig.stateStoring = this.auditTrailGridHelpers[index].initGridStateStoring();
     gridConfig.toolbar = this.auditTrailGridHelpers[index].getToolBarConfig(gridConfig.columns);
-
-    let superOnContentReady = gridConfig.onContentReady;
-    gridConfig.onContentReady = (e) => {
-        $log.info( 'onContentReady' );
-        superOnContentReady(e);
-        let keys = e.component.getSelectedRowKeys();
-        if ( keys.length == 0) {
-            if (lodash.size(this.allAuditTrails[index].rowData) > 0) {
-              e.component.selectRowsByIndexes([0]);
-            }
-        }
-    };
     gridConfig.onSelectionChanged = (e) => {
       $log.info('onSelectionChanged', e);
       this.loadAuditGridMemoAttach(e, tableName);
@@ -315,7 +311,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   private loadMemoText(data, attachment, businessUnit) {
-    let value = (data.hasOwnProperty(attachment.memoMtsn)) ? data[attachment.memoMtsn] : 0;
+    let value = (data?.hasOwnProperty(attachment.memoMtsn)) ? data[attachment.memoMtsn] : 0;
     if (value == 0) {
       attachment.memoText = "";
     } else {
@@ -361,6 +357,12 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   private getAuditTrailCaptions(columnNames) {
     columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
       "dataField": nameObj.dataField, "caption": "R Status", "alignment": 'center'
+    } : nameObj.dataField == 'reasonDateExtended' ? {
+      "dataField": nameObj.dataField, 
+      "alignment": 'left',
+      cellTemplate: (container, options) => {
+        viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+      }
     } : nameObj.dataField.toLowerCase().includes('date') ? {
       "dataField": nameObj.dataField, "alignment": 'center', "dataType" : 'datetime', 
       "format":    "MM/dd/yyyy hh:mm:ss a"
@@ -377,7 +379,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     } : {
       "dataField": nameObj.dataField, "alignment": 'center'
     });
-    return columnNames;
+    const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded");
+    return filteredColumns;
   }
 
   private getAuditTrailGridData(index) {
@@ -409,5 +412,13 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       .pipe(map(response => response.body)).subscribe( data => {
         this.editReversalCommentMemoText = data.text;
       } );
+  }
+
+  showAuditDataSegment (auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]>) {
+    this.auditCustomElementListByAuditIndex = auditCustomElementListByAuditIndex;
+  }
+  
+  getCustomElementList(index: number) {
+    return this.auditCustomElementListByAuditIndex.get(index);
   }
 }

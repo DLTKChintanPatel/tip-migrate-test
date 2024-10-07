@@ -11,6 +11,8 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 
 export class GridHelper extends TipDxListHelper{
+   
+    
     constructor(angularDataService: AngularDataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(angularDataService, gridContainer, genericConfigName, gridInstance)
     }
@@ -220,7 +222,7 @@ export class GridHelper extends TipDxListHelper{
         // expanding the date/datetime columns temporarily so that excel do not show them as ### after exporting
         const columns = e.component.getVisibleColumns();
         columns.forEach((column)=>{
-            if(column.dataType.includes("date")){
+            if(column?.dataType?.includes("date")){
                 column.width = 200;
             }
         });
@@ -262,4 +264,10 @@ export class GridHelper extends TipDxListHelper{
             }
         }
     }
+
+    // static saveGridConfigOkClick(confirm) {
+    //     super.saveGridConfigOkClick(confirm);
+    // }
+
+    
 }

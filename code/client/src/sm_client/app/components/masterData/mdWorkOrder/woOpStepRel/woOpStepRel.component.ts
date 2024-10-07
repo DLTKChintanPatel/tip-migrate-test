@@ -20,13 +20,26 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { TipAuditTrailComponent } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 
+export type StepOrderStepOrderSubPair = {
+    stepOrder?: number,
+    stepOrderSub?: number
+}
+
+export type WoOpStepRelAuditParam = {
+    workOrder?: string,
+    businessUnit?: string,
+    stepOrderParam?: StepOrderStepOrderSubPair[]
+}
 
 @Component({
     selector: 'work-order-operation-step',
@@ -62,6 +75,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     index: number;
     lookUpParams: any = {};
     isApplied: boolean;
+    // We use a negative placeholderGroupId to uniquely track the order of newly added steps, ensuring they don't conflict with the group ids of already saved steps.
+    placeholderGroupId: number = -1;
 
     @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
 
@@ -97,6 +112,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.operationFindForm.componentSetter(element);
     }
 
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
+    
     constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
                 public nonconformanceService: NonconformanceService) {
         super("woOpStepRel", domain, tipSharedService);
@@ -205,7 +225,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             this.allowEditRouteFromHost = true;
         }
         this.opStepListGridData = [];
-        this.getRouteCodeData();
+        this.getRouteCodeData(false);
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
@@ -236,7 +256,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "textEdited":             false,
             "planApprovalStatus":     "APPROVED",
             "mfgPercentageCmplt":     0,
-            "stepQty":                this.domain.selectedListRow.orderQty
+            "stepQty":                this.domain.selectedListRow.orderQty,
+            "groupId":                this.placeholderGroupId--
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -308,24 +329,37 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
     }
 
-    updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {
-        if(selectedStep.RStatus == "A"){
-            for( let i = 0; i < this.updatedOpSteps.length; i++) { 
-                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
-                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode && this.updatedOpSteps[i].RStatus == "I") { 
-                    this.updatedOpSteps.splice(i, 1);
-                }
-            }
-        }
-        
+    updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {      
         if (this.opNewRecord) {
-            this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
+            let isAlreadyInStashes: boolean = false;
+            for (let i = 0; i < this.updatedOpSteps.length; i++) {
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub) { 
+                        // If an user deletes an existing step order relation and before hitting Apply adds another row with same unique combination (same step order and step order sub)
+                        // then we can just merge these two operations to a single row like an update works. - ticket-2135279
+                        let mergedStep: WoOpStepResultTextDTO = {
+                            ...selectedStep,
+                            gworkOrderOperStepsPk:  this.updatedOpSteps[i].gworkOrderOperStepsPk,
+                            stepSn:                 this.updatedOpSteps[i].stepSn,
+                            groupId:                this.updatedOpSteps[i].groupId,
+                        }
+
+                        this.updatedOpSteps[i] = mergedStep;
+                        isAlreadyInStashes = true;
+                        break;
+                    }
+            }
+            if (isAlreadyInStashes == false) {
+                this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
+            }            
         } else {
             let recordAdded = false;
             for (let i = 0; i < this.updatedOpSteps.length; i++) {
-                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
-                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode) {
-                    this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
+                if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
+                    if (selectedStep.groupId < 0 && selectedStep.RStatus == "I") {
+                        this.updatedOpSteps.splice(i, 1);
+                    } else {
+                        this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
+                    }
                     recordAdded = true;
                     break;
                 }
@@ -431,6 +465,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
         
         if (allowSave == true) {
+            this.updatedOpSteps.forEach(step => {
+                if (step.groupId < 0) {
+                    step.groupId = 0;
+                }
+            });
             let params: SaveWorkOrderDataRequestDTO = {
                 "businessUnit":         this.userData.businessUnit,
                 "isNew":                false,
@@ -482,6 +521,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.updatedOpSteps = [];
                         this.opRecordedEdited = false;
                         this.isApplied = true;
+                        this.placeholderGroupId = -1;
                     }
                 });
         }
@@ -506,12 +546,13 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
+        this.placeholderGroupId = -1;
         this.loadData();
     }
 
     getListGridConfigs(): TipGridConfig<WoOpStepResultTextDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.workOrderStepGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber);
+        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.routeRev));
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling.mode = "standard";
@@ -834,7 +875,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
 
-    getRouteCodeData(): void {
+    getRouteCodeData(isFromNavigation: boolean): void {
         if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
             let params: WoOpStepRelRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,
@@ -851,6 +892,14 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     } else {
                         this.opStepListGridData = data.woOpStepList;
                         this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
+                        if(listNullOrEmpty(this.opStepListGridData)) {
+                            this.stepOrderAttachSettings.attachmentGrp = 0;
+                            this.operationNotes = '';
+                        }
+                        if(isFromNavigation) {
+                            let dataGrid: dxDataGrid = this.woOpStepGridComponent.getGridInstance();
+                            dataGrid.refresh();
+                        }
                     }
                 });
         }
@@ -869,7 +918,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
 
     showFindFormEllipses(options: any): boolean {
-        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly
+        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly && this.auditTrailRouteRev == this.domain.selectedListRow.routeRev;
     }
 
     getOperationCodes(): Promise<void> {
@@ -893,7 +942,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         $log.info("getOperationNotesData: ", data);
 
         if (data) {
-            this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || (data.fromHost == 'T' && !this.allowEditRouteFromHost) || !this.canEditSteps() || this.viewOnly;
+            this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly
+                || (data.fromHost == 'T' && !this.allowEditRouteFromHost)
+                || !this.canEditSteps()
+                || this.viewOnly
+                || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
             this.operationNotes = data.text;
         }
@@ -998,7 +1051,12 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     isStepOrderNotesDisable(): boolean {
-        return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !this.canEditSteps() || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
+        return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true
+            || (this.domain.workInstructions.selectedOperationStep 
+                && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' ))
+            || !this.canEditSteps()
+            || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
+            || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
      }
 
     updateDmWhereUsedList(): void {
@@ -1039,5 +1097,70 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         return true;
     }
 
-    
+    allowFirstAndPrev(): boolean {
+        return this.auditTrailRouteRev > 1;
+    }
+
+    allowNextAndLast(): boolean {
+        return this.auditTrailRouteRev < this.domain.selectedListRow.routeRev;
+    }
+
+    getWoOpRelDataForSpecificRouteRevision(nav: string): void {
+        switch (nav) {
+            case 'first':
+                this.auditTrailRouteRev = 1;
+                break;
+            case 'prev':
+                this.auditTrailRouteRev--;
+                break;
+            case 'next':
+                this.auditTrailRouteRev++;
+                break;
+            case 'last':
+                this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+                break;
+        }
+        this.getRouteCodeData(true);
+        this.gridListConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.routeRev));
+        this.isAttachmentBarViewOnly();
+    }
+
+    isAttachmentBarViewOnly(): void {
+        this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || this.viewOnly || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
+        this.setupAttachBars(this.stepOrderAttachSettings);
+    }
+
+    showWoOpStepRelAuditTrailWarningModal(): void {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].SHOW_HISTORY_FOR_SELECTED_ROW, MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
+            if(response == MESSAGE_DIALOG_BOX.YES) {
+                this.loadWoOpStepRelAuditTrailData(true);
+            } else if(response == MESSAGE_DIALOG_BOX.NO) {
+                this.loadWoOpStepRelAuditTrailData(false);
+            } else {
+                return;
+            }
+        });
+    }
+
+    loadWoOpStepRelAuditTrailData(onlySelectedRecord: boolean): void {
+        let stepParams: StepOrderStepOrderSubPair[] = [];
+        this.opStepListGridData.forEach(step => {
+            if(!onlySelectedRecord || (onlySelectedRecord && this.selectedStep.stepOrder == step.stepOrder && this.selectedStep.stepOrderSub == step.stepOrderSub)) {
+                let tempStepParams: StepOrderStepOrderSubPair = {};
+                tempStepParams.stepOrder = step.stepOrder;
+                tempStepParams.stepOrderSub = step.stepOrderSub;
+                stepParams.push(tempStepParams);
+            }
+        });
+        let params: WoOpStepRelAuditParam = {
+            "workOrder":    this.domain.selectedListRow.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "stepOrderParam":   stepParams
+        }
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail("WO_OP", JSON.stringify(params), this.domain.selectedListRow.businessUnit);
+        });
+    }
+
+
 }

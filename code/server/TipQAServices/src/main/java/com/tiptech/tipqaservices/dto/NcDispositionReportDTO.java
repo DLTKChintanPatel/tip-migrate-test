@@ -8,7 +8,15 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcDisPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
+import com.tiptech.tipqadatamodel.domain.NcPdPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -38,8 +46,16 @@ public class NcDispositionReportDTO {
     private String traceableItemsAlloc;
     private String dispositionDesc;
     private String causeCodeDesc;
+    private Long popupId;
     private List<SubassyComponentPartInfoDTO> ncSubAssayList;
     private List<DataSegmentForReportDTO> dataSegmentList;
+    private List<NcDisPopupPrintReportDTO> ncDisPopupDataList;
+    private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
+    private List<NcGenericPop6> ncGenericPop6List;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+
+    private List<NcPdPopup> ncPdPopupList;
+    private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
 
     //Nc Cost Popup
     private BigDecimal shopTime;
@@ -61,6 +77,7 @@ public class NcDispositionReportDTO {
     private boolean includePopUpInformation;
     private boolean showCauseCode;
     private boolean showDisp;
+    private List<NcGenericPop10> ncPredispPop9List;
 
     public List<SubassyComponentPartInfoDTO> getNcSubAssayList() {
         return ncSubAssayList;
@@ -371,5 +388,68 @@ public class NcDispositionReportDTO {
 
     public void setShowDisp(boolean showDisp) {
         this.showDisp = showDisp;
+    }
+
+    public List<NcDisPopupPrintReportDTO> getNcDisPopupDataList() {
+        return ncDisPopupDataList;
+    }
+
+    public void setNcDisPopupDataList(List<NcDisPopupPrintReportDTO> ncDisPopupDataList) {
+        this.ncDisPopupDataList = ncDisPopupDataList;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
+    }
+
+    public List<NcConclusionPopupReportDTO> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopupReportDTO> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
+    }
+
+    public List<NcGenericPop6> getNcGenericPop6List() {
+        return ncGenericPop6List;
+    }
+
+    public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
+        this.ncGenericPop6List = ncGenericPop6List;
+    }
+
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
+    public List<NcPdPopup> getNcPdPopupList() {
+        return ncPdPopupList;
+    }
+
+    public void setNcPdPopupList(List<NcPdPopup> ncPdPopupList) {
+        this.ncPdPopupList = ncPdPopupList;
+    }
+    public List<NcGenPop1PrintReportDTO> getNcGenPopup1List() {
+        return ncGenPopup1List;
+    }
+
+    public void setNcGenPopup1List(List<NcGenPop1PrintReportDTO> ncGenPopup1List) {
+        this.ncGenPopup1List = ncGenPopup1List;
+    }
+
+    public List<NcGenericPop10> getNcPredispPop9List() {
+        return ncPredispPop9List;
+    }
+
+    public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
+        this.ncPredispPop9List = ncPredispPop9List;
     }
 }

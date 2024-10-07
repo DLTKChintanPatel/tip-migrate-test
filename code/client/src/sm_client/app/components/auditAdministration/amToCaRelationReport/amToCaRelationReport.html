@@ -36,8 +36,10 @@
                                             [(value)]="record.dateCreatedFrom"
                                             [cssClassMap]="{'form-control': true}"
                                             (focus)="helpModalListener(vari[0].FROM, 'Date_Created', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:1')"
-                                            showMessageInModal="true">
-                                        </tip-date-field>
+                                            showMessageInModal="true"
+                                            [elementId]="'amToCaRelationReportDateCreatedFromElementId'"
+                                            [inputId]="'amToCaRelationReportDateCreatedFromInputId'"
+                                        ></tip-date-field>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" [attr.title]="vari[0].TO">{{vari[0].TO}}</label>
@@ -48,8 +50,10 @@
                                             [(value)]="record.dateCreatedTo"
                                             [cssClassMap]="{'form-control': true}"
                                             (focus)="helpModalListener(vari[0].TO, 'Date_Created', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:2')"
-                                            showMessageInModal="true">
-                                        </tip-date-field>
+                                            showMessageInModal="true"
+                                            [elementId]="'amToCaRelationReportDateCreatedToElementId'"
+                                            [inputId]="'amToCaRelationReportDateCreatedToInputId'"
+                                        ></tip-date-field>
                                     </div>
                                 </div>
                             </fieldset>

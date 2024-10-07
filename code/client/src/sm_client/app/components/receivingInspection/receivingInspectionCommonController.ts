@@ -1,4 +1,3 @@
-// LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
 'use strict';
 import $log from 'hlog';
 import { NotificationService } from '../../common/notification/notification.service';
@@ -6,7 +5,7 @@ import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -14,7 +13,7 @@ import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
+import { ExtendedRiTransctDTO, RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusResponseDTO.model';
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
@@ -22,13 +21,10 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
-import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
-import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -80,28 +76,28 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
-    
-    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
+
+    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
         super(name,  tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-       
+
         if (!this.domain.startMs) {
             this.domain.startMs = this.angularDataService.getStartMs();
         }
-     
+
         this.userData = this.angularDataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
-      
+
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-     
-       
+
+
         this.domain.allAttachmentBarSettings = [];
         this.domain.allAttachmentBarComponents = [];
-      
-       
+
+
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
-        
+
         let self = this;
         // $scope.$on('UPDATE_LANG', function (event, arg) {
         //     this.vari = this.angularDataService.returnLanguage();
@@ -110,8 +106,8 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) 
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection') 
+        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
@@ -141,7 +137,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-    
+
 
     // checkAssignTraceCodesActive() {
     //     return this.$q((resolve, reject) => {
@@ -755,10 +751,10 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         return false;
     }
 
-    checkGoingToStateToSaveModifiedData (goingToState: string) {
+    checkLeavingStateToSaveModifiedData (leavingState: string) {
         let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
         for( let i = 0 ; i < tabs.length; i++ ) {
-            if(goingToState.includes(tabs[i])) {
+            if(leavingState.includes(tabs[i])) {
                 return this.domain.recordIsEdited;;
             }
         }
@@ -922,7 +918,8 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.checkGoingToStateToSaveModifiedData(transitionInfo.goingToState)) {
+                $log.info("leavingState=", transitionInfo.leavingState);
+                if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
                     doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -954,10 +951,10 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     doFocus(focusId?: string) {
         this.domain.focusId = focusId? focusId: this.domain.focusId;
         if (this.domain.focusId) { //set focus for validation.
-            let self = this;
             setTimeout(() => {
-                $('#' + this.domain.focusId ).focus();
+                $('#' + this.domain.focusId + this.domain.suffixFocusId).trigger('focus');
                 this.domain.focusId = "";
+                this.domain.suffixFocusId = "";
             }, 300);
         }
     }
@@ -998,7 +995,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         let hostNumberByQty = {};
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
             this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
-            !isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost)) {
+            this.isHostNumberPopulationRequired()) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
                     hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
@@ -1015,6 +1012,17 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                 });
             }
         }
+    }
+
+    isHostNumberPopulationRequired() {
+        let isTraceFromHostNotEmpty = !isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost);
+        let isOracleMrpType = this.domain.modifiedRiIdentRec.riRecord.hostMrpType === 'ORACLE';
+        let sendLotOrSerialToOracle = (this.userData?.businessUnitObj?.oraMaterialLotTransaction == 'T' || 
+            this.userData?.businessUnitObj?.oraRiSerialTrans == 'T');
+        if (isTraceFromHostNotEmpty || (isOracleMrpType && sendLotOrSerialToOracle)) {
+            return true;
+        }
+        return false;
     }
 
     getNextAvailableHostOrderNumber(hostNumberByQty, qtySn) {
@@ -1197,7 +1205,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         return isTracebleRI;
     }
 
-   
+
 
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {
@@ -1208,7 +1216,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         }
     }
 
-  
+
 
     validateRequestData() {
         let isValid = true;
@@ -1478,23 +1486,23 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     }
 
     getUniqueTraceableElementList() {
-        let list: RiTransactDTO[] = this.domain.modifiedRiIdentRec.transactList ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList) : [];
+        let list: ExtendedRiTransctDTO[] = this.domain.modifiedRiIdentRec.transactList ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList) : [];
         let traceableElementMap = new Map();
-        let serialsAdded: string[] = [];
         list.forEach(item => {
             if (item.lotCode || item.heatCode || item.dateCode) {
                 let key = this.getUniqueKeyOfTraceableElement(item);
                 if (!traceableElementMap.has(key)) {
+                    item.serialsAdded = [];
                     if (item.beginningSn) {
-                        serialsAdded.push(item.beginningSn);
+                        item.serialsAdded.push(item.beginningSn);
                     }
                     traceableElementMap.set(key, item);
                 } else {
                     let mapItem = traceableElementMap.get(key);
                     item.qtySn += mapItem.qtySn;
-                    serialsAdded = mapItem.serialsAdded;
+                    item.serialsAdded = mapItem.serialsAdded;
                     if (item.beginningSn) {
-                        serialsAdded.push(item.beginningSn);
+                        item.serialsAdded.push(item.beginningSn);
                     }
                     traceableElementMap.set(key, item);
                 }
@@ -1524,7 +1532,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
     }
-    
+
     showEditClosedCommentModalAndSaveChanges() {
         if(this.getInspStatus() == 'C') {
             this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
@@ -1532,7 +1540,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             this.saveChanges();
         }
     }
-    
+
     saveChanges() {
         let promise = new Promise<any>((resolve)=>{
              resolve([]);
@@ -1668,7 +1676,6 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                         this.warningClickOk();
                         //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                     }
-                    this.unlockRecord(this.domain.currentSelectedRI.risn);
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -1704,7 +1711,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                     let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
                         return element[0] == self.domain.focusId;
                     });
-            
+
                     if (index > -1) {
                         this.domain.savedDataConfirmMsgs.splice(index, 1);
                         if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
@@ -1714,6 +1721,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                     this.showNextWarningMessage();
                 } else {
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                    this.doFocus();
                 }
             });
         } else {
@@ -1735,7 +1743,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                 resolve([]);
             });
         }
-    
+
         return this.validateAssociatedSubTierSuppliers().then(response => {
             if (response) {
                 for (let i = 0; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
@@ -1784,14 +1792,14 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             } else {
                 resolve(true);
             }
-            
+
         });
     }
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
-        if (this.domain.modifiedRiIdentRec.riRecord 
-            && this.domain.modifiedRiIdentRec.riRecord.risn 
+        if (this.domain.modifiedRiIdentRec.riRecord
+            && this.domain.modifiedRiIdentRec.riRecord.risn
             && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
             this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
         }
@@ -1801,9 +1809,34 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     isEditAllowedBasedOnInspectionOrigin(): boolean {
         if(this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspOrigin === 'S') {
             return this.domain.riPwadmin.allowUserToEditSrcInsp === 'T';
-        }        
+        }
 
         return true;
+    }
+
+    isMeasurementPass(measure: number, specMin: number, specMax: number, target: number, toleranceType: string) {
+        let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M": // Strict
+                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
+                break;
+            case "N": //Min only
+                measurementPass = (measure >= specMin); // || (measure == target);
+                break;
+            case "X": //Max only
+                measurementPass = (measure <= specMax); // || (measure == target);
+                break;
+            case "T":
+            case "D":
+                measurementPass = true;
+                break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+        }
+        return measurementPass;
     }
 }
 

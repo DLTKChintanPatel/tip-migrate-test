@@ -28,6 +28,7 @@ import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import lodash from 'lodash';
 import { NcListingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncListingReportRequestDTO.model';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'nc-reports-listing',
@@ -195,10 +196,6 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         return true;
     }
 
-    downloadReport () {
-        this.domain.tipDownloadFileComponent
-        .downloadFileFromServer(this.domain.downloadParams);
-    }
 
     prepParamsForReport () {
         let status = [];
@@ -279,7 +276,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
             return;
         }
         this.domain.downloadParams = {method: "PUT", name: 'nc/report/listing', fields: this.prepParamsForReport()};
-        this.downloadReport();
+        showModal('#downloadCommentsModel');
     }
 
     resetFields() {

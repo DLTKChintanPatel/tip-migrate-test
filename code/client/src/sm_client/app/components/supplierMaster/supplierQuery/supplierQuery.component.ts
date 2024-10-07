@@ -434,6 +434,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     changeSelectedRow(): void {
         let dataGrid = this.smListGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSupplier], false);
+        dataGrid.refresh();
         this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
     }
 

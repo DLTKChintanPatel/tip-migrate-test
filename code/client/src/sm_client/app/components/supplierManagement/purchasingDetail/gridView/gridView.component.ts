@@ -29,7 +29,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     fromName: string;
-    selectMode : string;
+    selectMode : 'single' | 'multiple' | 'none';
     routeCode: string;
     inspectionRequired: any;
     gridContainer: string;
@@ -130,7 +130,6 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.selection.mode = this.selectMode;
         gridConfig.selection.showCheckBoxesMode = "none";
         gridConfig.selection.allowSelectAll = false;

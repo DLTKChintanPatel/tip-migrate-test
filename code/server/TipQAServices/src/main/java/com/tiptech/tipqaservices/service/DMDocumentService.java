@@ -185,7 +185,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -199,7 +199,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
@@ -389,11 +389,6 @@ public class DMDocumentService {
         List<String> dmTypes = new ArrayList<>();
         List<DmDocumentResultDTO> responseList = new ArrayList<>();
         if(req.isAuthenticated()) {
-            allowDenyMap = userInfo.getAllowDenyMap();
-            if (isNull(allowDenyMap)) {
-                throw new IllegalArgumentException(DebugUtility.objToString(allowDenyMap, Map.class));
-            }
-            dmTypes = allowDenyMap.get("DMTypesView");
             dmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(),
                     DmPwadmin.class);
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), req.getBusinessUnit());
@@ -402,6 +397,11 @@ public class DMDocumentService {
                 limitedTypes = true;
             }
             businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+            if (isNull(allowDenyMap)) {
+                throw new IllegalArgumentException(DebugUtility.objToString(allowDenyMap, Map.class));
+            }
+            dmTypes = allowDenyMap.get("DMTypesView");
         } else {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
@@ -622,12 +622,13 @@ public class DMDocumentService {
         List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
 
         //Get ChildUseGroup number 
-        DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
+        DmChildDocs dmChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
-        if ( dMChildDocs != null ) {
+
+        if ( dmChildDocs != null) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dmChildDocs.getChildUseGroup(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -746,12 +747,13 @@ public class DMDocumentService {
         List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
 
         //Get ChildUseGroup number 
-        DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
+        DmChildDocs dmChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
-        if ( dMChildDocs != null ) {
+
+        if ( dmChildDocs != null ) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dmChildDocs.getChildUseGroup(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -1371,9 +1373,11 @@ public class DMDocumentService {
             getProjectDescForDm(saveDocument);
             
             response.setDmDocument(saveDocument);
-//            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
-//                                saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
-//                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            if("OBS".equals(req.getDmStatus())) {
+                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), dmDocument.getDmStatus(), saveDocument.getDmStatus(),
+                               saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(),
+                               req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            }
             
             //drop autolink
             if(req.isDropAutoLink()){
@@ -4032,9 +4036,9 @@ public class DMDocumentService {
     public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req, Session session) throws SQLException {
         BaseDTO response = new BaseDTO();
         for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
-
-            String moduleType = isNullorEmpty(dto.getWhereUsedModule()) ? dto.getModuleType() : dto.getWhereUsedModule();
-            String businessUnit = dto.getBusinessUnit().equals("???") ? userInfo.getBusinessUnit() : dto.getBusinessUnit();
+            if (isNullorEmpty(dto.getWhereUsedModule())) {
+                dto.setWhereUsedModule(dto.getModuleType());
+            }
             List<AttachmentResponseDTO> currentDmAttachList;
             if (dto.getAttachmentGrp() > 0) {
                 AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",
@@ -4048,7 +4052,7 @@ public class DMDocumentService {
 //            To identify all removed attachments, we need to use the previous attachmentGrp.
             if (dto.getPrevAttachGrp() > 0) {
                 List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
-                        moduleType, businessUnit, session);
+                        dto.getModuleType(), dto.getBusinessUnit(), session);
                 List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream().filter(prevDmWhereUsed ->
                                 currentDmAttachList.stream().noneMatch(att -> att.getAtSn() == prevDmWhereUsed.getAtSn())).toList();
                 for (DmWhereUsed dmWhereUsed: removedDmAttachList) {
@@ -4058,25 +4062,17 @@ public class DMDocumentService {
 
             for (AttachmentResponseDTO att: currentDmAttachList) {
                 List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
-                        moduleType, businessUnit, session);
+                        dto.getModuleType(), dto.getBusinessUnit(), session);
                 DmWhereUsed dmWhereUsed = new DmWhereUsed();
                 if (!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
                     dmWhereUsed = dmWhereUsedList.get(0);
                 }
                 PropertyHelper.copyProperties(dto, dmWhereUsed, new String[]{"dmWhereUsedPk"});
                 PropertyHelper.copyProperties(att, dmWhereUsed);
-                dmWhereUsed.setModuleType(moduleType);
                 dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
                 dmWhereUsed.setRevisedBy(userInfo.getLoginId());
                 dmWhereUsed.setLinked(att.getStoreDoc());
-                dmWhereUsed.setParamTypeCode(dto.getParamTypeCode());
-                dmWhereUsed.setAttachBarName(dto.getAttachBarName());
-                dmWhereUsed.setCritTaskSerial(dto.getCritTaskSerial());
-                dmWhereUsed.setPartAssetNum(dto.getPartAssetNum());
-                dmWhereUsed.setSeqSuppNum(dto.getSeqSuppNum());
-                if(dmWhereUsed.getBusinessUnit().equals("???")) {
-                    dmWhereUsed.setBusinessUnit(businessUnit);
-                }
+                dmWhereUsed.setOriginatingBusinessUnit(att.getDmsnBusinessUnit());
                 attachmentsDAO.saveOrUpdate(session, dmWhereUsed);
             }
         }

@@ -56,9 +56,6 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRICommonDTO;
-import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRISpecificDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
@@ -158,7 +155,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.image.BufferedImage;
@@ -342,7 +339,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations("RI", businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "RI"));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI"));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "RI","T", businessUnitList));
         return response;
     }
@@ -493,6 +490,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
             }
 
+            riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
+
             if(request.isIsCreating() || request.isIsReactivating()){
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true, request.getRequiredToolsList(), instMtsnHist);
             } else if(request.isIsUpdating() || request.isIsReactivating()){
@@ -632,7 +631,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         } else if(request.isIsUpdating()) {
             if (requestData.getRiCriteriaPk() > 0) {
                 riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
-        } else {
+            } else {
                 riCriteria = riCriteriaDAO.getRiSpecCriteriaByRequest(requestData);
             }
             if(!isNull(riCriteria)){
@@ -768,6 +767,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             } else {
                 riCriteria.setWhoModified(userInfo.getLoginId());
             }
+
+            riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
+
             if(request.isIsCreating()){
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, true, request.getRequiredToolsList());
             }
@@ -984,6 +986,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         riCriteria.setCritRev(riCriteria.getCritRev() + 1L);
         riCriteria.setRiCriteriaPk(0);
 
+        RiSetup riSetup = riSetupDao.getSiConfig(req.getBusinessUnit());
+        riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
+
         //riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         riCriteriaDAO.saveOrUpdate(riCriteria);
         riCriteria.setIsInstTextRevised("F");
@@ -1128,12 +1133,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                 && "T".equals(req.getFaiComplete())
                 && req.getDateCompleted() == null) {
             req.setDateCompleted(utilDAO.getCurrentUTCDate());
-            req.setCompletedBy(userInfo.getLoginId());
-        }
-
-        if(!isNullorEmpty(req.getFaiComplete()) && "F".equals(req.getFaiComplete())) {
-            req.setDateCompleted(null);
-            req.setCompletedBy(null);
         }
 
         copyProperties( req, rec );
