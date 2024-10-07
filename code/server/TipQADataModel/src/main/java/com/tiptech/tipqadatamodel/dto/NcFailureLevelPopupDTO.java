@@ -1,0 +1,70 @@
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.NcFailureLevelPopup;
+
+public class NcFailureLevelPopupDTO extends NcFailureLevelPopup {
+
+    private String letterAndLine;
+    private String compLvlDefectCodeDesc;
+    private String subLvlCauseCodeDesc;
+    private String subLvlDefectCodeDesc;
+    private String subLvlFailureDesc;
+    private String compLvlFailureDesc;
+    private String addComments;
+
+    public String getLetterAndLine() {
+        return letterAndLine;
+    }
+
+    public void setLetterAndLine(String letterAndLine) {
+        this.letterAndLine = letterAndLine;
+    }
+
+    public String getCompLvlDefectCodeDesc() {
+        return compLvlDefectCodeDesc;
+    }
+
+    public void setCompLvlDefectCodeDesc(String compLvlDefectCodeDesc) {
+        this.compLvlDefectCodeDesc = compLvlDefectCodeDesc;
+    }
+
+    public String getSubLvlCauseCodeDesc() {
+        return subLvlCauseCodeDesc;
+    }
+
+    public void setSubLvlCauseCodeDesc(String subLvlCauseCodeDesc) {
+        this.subLvlCauseCodeDesc = subLvlCauseCodeDesc;
+    }
+
+    public String getSubLvlDefectCodeDesc() {
+        return subLvlDefectCodeDesc;
+    }
+
+    public void setSubLvlDefectCodeDesc(String subLvlDefectCodeDesc) {
+        this.subLvlDefectCodeDesc = subLvlDefectCodeDesc;
+    }
+
+    public String getSubLvlFailureDesc() {
+        return subLvlFailureDesc;
+    }
+
+    public void setSubLvlFailureDesc(String subLvlFailureDesc) {
+        this.subLvlFailureDesc = subLvlFailureDesc;
+    }
+
+    public String getCompLvlFailureDesc() {
+        return compLvlFailureDesc;
+    }
+
+    public void setCompLvlFailureDesc(String compLvlFailureDesc) {
+        this.compLvlFailureDesc = compLvlFailureDesc;
+    }
+
+    public String getAddComments() {
+        return addComments;
+    }
+
+    public void setAddComments(String addComments) {
+        this.addComments = addComments;
+    }
+}
