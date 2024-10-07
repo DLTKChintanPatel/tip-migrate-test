@@ -24,7 +24,9 @@
                     <button id='caCauseCorrectiveActionButton6' class="btn btn-primary btn-md has-feedback" type="button" name="button" 
                         (click)="showCAPopUp()" 
                         [ngClass]="{'required-field': caData?.caTypes?.typeCaPopup != null && caData?.caTypes?.typeCaPopup > 0 && caData?.caTypes?.frcCmpltCaPop == 'T' && caRecord?.caStatus == 'WCA'}" 
-                        [disabled]="shouldDisablePopUpDetailsButton()" >{{vari[0].POP_UP}}</button>
+                        [disabled]="shouldDisablePopUpDetailsButton()"
+                        *ngIf="!isFromCaUIConfig"
+                    >{{vari[0].POP_UP}}</button>
                     <button id='caCauseCorrectiveActionButton7' class="btn btn-primary btn-md" type="button" name="button" 
                         (click)="showStandardText()" 
                         *ngIf="!shouldHideRootCauseTextButton()" 
