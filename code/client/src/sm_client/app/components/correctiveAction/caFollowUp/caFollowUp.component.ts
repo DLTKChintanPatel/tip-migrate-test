@@ -1144,9 +1144,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.validateRequiredFields().then((result: boolean) => {
             if(result) {
                 return this.saveDatatoDB(cleanup).then(() => {
-                    if(this.caData.caTypes.frcDsplyFlwPop == 'T') {
-                        this.showFlwPopUp();
-                    }
+                    this.checkAutoDisplayPopup(this, 'WFL', this.caType.frcDsplyFlwPop);
                 });
             } else {
                 return Promise.resolve();
@@ -1754,7 +1752,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     element.openCa6mPopUp(params);
                  });
             } else {
-                this.openCaPopup(this.caData.caTypes.typeFlwPopup, !this.allowEditPopup(), this.caRecord, this.caData.caTypes.frcCmpltFlwPop == 'T');
+                this.openCaPopup(
+                    this.caData.caTypes.typeFlwPopup,
+                    !this.isPopupEditable("WFL", this.caData.caTypes.editPopupWoReverseFlw),
+                    this.caRecord,
+                    this.caData.caTypes.frcCmpltFlwPop == 'T'
+                );
             }
         }
     }

@@ -86,6 +86,8 @@ export interface CaTaskPlanExtended extends CaTaskPlanDTO {
     inspectCompleteIsEditable?: boolean;
     isTaskCompleting?: boolean;
     isTaskReopening?: boolean;
+    isExpanded?: boolean;
+    isDateExtendedUpdated?: boolean;
 }
 
 
@@ -1844,8 +1846,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             switch(status) {
                 case 'NEW':
                     self.showDisPopUp();
+                    break;
                 case 'WCA':
                     self.showCAPopUp();
+                    break;
+                case 'WFL':
+                    self.showFlwPopUp();
+                    break;
             }
         }
     }
