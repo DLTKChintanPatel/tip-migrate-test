@@ -35,7 +35,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcGenericPop10> ncGenericPop10List;
     private List<NcGenericPop1> ncGenericPopup1List;
     private List<CaConclusionPopup> caConclusionPopupList;
-    private List<NcFailureLevelPopup> ncFailureLevelPopupList;
+    private List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
 
     private List<NcClsPopup> ncClsPopup1List;
 
@@ -172,11 +172,11 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
         this.ncClsPopup1List = ncClsPopup1List;
     }
 
-    public List<NcFailureLevelPopup> getNcFailureLevelPopupList() {
-        return ncFailureLevelPopupList;
+    public List<NcFailureLevelPopupDTO> getNcFailureLevelPopupDTOList() {
+        return ncFailureLevelPopupDTOList;
     }
 
-    public void setNcFailureLevelPopupList(List<NcFailureLevelPopup> ncFailureLevelPopupList) {
-        this.ncFailureLevelPopupList = ncFailureLevelPopupList;
+    public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
+        this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
     }
 }

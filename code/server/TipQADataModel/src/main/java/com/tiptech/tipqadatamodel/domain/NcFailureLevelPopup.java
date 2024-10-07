@@ -38,8 +38,6 @@ public class NcFailureLevelPopup extends DomainBase {
     private String subLvlSerialNum;
     private String whoModified;
 
-    // Non Db fields
-    private String letterAndLine;
 
     public long getAddAttachmentGrp() {
         return addAttachmentGrp;
@@ -257,11 +255,4 @@ public class NcFailureLevelPopup extends DomainBase {
         this.whoModified = whoModified;
     }
 
-    public String getLetterAndLine() {
-        return letterAndLine;
-    }
-
-    public void setLetterAndLine(String letterAndLine) {
-        this.letterAndLine = letterAndLine;
-    }
 }
