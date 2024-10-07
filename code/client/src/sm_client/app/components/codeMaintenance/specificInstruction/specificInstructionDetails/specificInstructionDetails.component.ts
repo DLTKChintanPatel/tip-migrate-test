@@ -617,7 +617,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
-    closeAuditModal () {
+    closeAuditModal (): void {
         this.isAuditTrailScreen = false;
         hideModal("#specificInstructionAuditTrailWarningModal");
     }

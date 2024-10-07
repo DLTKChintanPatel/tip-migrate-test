@@ -2114,7 +2114,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         });
     }
 
-    closeAuditModal () {
+    closeAuditModal (): void {
         this.isAuditTrailScreen = false;
         hideModal("#specificInstructionAuditTrailWarningModal");
     }
