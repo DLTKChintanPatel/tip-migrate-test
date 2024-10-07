@@ -62,6 +62,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     moduleSn: any;
     dropDownStaticValues: any[];
     isDataSaveEnabled: boolean;
+    logInIdForOption: number;
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -223,6 +224,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupInfo.elements.forEach(element => {
                 if (element.elementType.toLowerCase().includes('dropdown')) {
                     this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
+                }
+                if (element.subElements) {
+                    element.subElements.forEach(subElement => {
+                        if(subElement.elementType.toLowerCase().includes('dropdown')){
+                            this.currentPopupData[subElement.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+subElement.dropdownselection,[]);
+                        }                     
+                    })
                 }
             });
         }
@@ -407,14 +415,22 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
     }
 
-    openLoginIdFindForm(): void{
-        this.loginIdFindForm.loadComponent().then( component => {
-                component.showFindForm()
-            })
+    openLoginIdFindForm(loginIdFromOption : number): void{
+        this.loginIdFindForm.loadComponent().then(element => {
+            this.logInIdForOption = loginIdFromOption;
+            element.showFindForm();
+        })
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData) : void {
-        this.currentPopupData.optional1 = selectedRowsData[0].loginId;
+    
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
+        if(this.logInIdForOption == 1){
+            this.currentPopupData.optional1 = rows[0].loginId;
+        }else{
+            this.currentPopupData.optional2 = rows[0].loginId;
+        }
+        
         this.dataModified();
     }
 
