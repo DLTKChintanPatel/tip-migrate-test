@@ -545,7 +545,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
         this.isSaveButtonClicked = isSaveButtonClicked;
 
-        if(this.dmType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
+        if(this.dmData.dmType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
             return Promise.resolve();
         }
         $log.info('saveTaskPlans');
