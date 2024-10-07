@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
@@ -43,6 +44,8 @@ public class NcCreatePreDispPrintDTO {
     private List<NcGenericPop8> ncPredispPopup7List;
     private List<NcPopup> ncPredispPopup3List;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+
+    private List<NcGenericPop13> ncGenericPop13List;
     private Long popupId;
     private boolean showCauseCode;
     private boolean showPreDisp;
@@ -351,5 +354,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
         this.ncPredispPop9List = ncPredispPop9List;
+    }
+
+    public List<NcGenericPop13> getNcGenericPop13List() {
+        return ncGenericPop13List;
+    }
+
+    public void setNcGenericPop13List(List<NcGenericPop13> ncGenericPop13List) {
+        this.ncGenericPop13List = ncGenericPop13List;
     }
 }
