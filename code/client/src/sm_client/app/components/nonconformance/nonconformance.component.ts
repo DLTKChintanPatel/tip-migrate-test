@@ -744,11 +744,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     populateLineNumReqParams (params: NcReportRequestDTO) {
-        params.lineNumReqInCaco = this.isLineNumberReqForPopup(this.domain.ncType.typeCaPopup);
-        params.lineNumReqInDisc = this.isLineNumberReqForPopup(this.domain.ncType.typePrePopup);
-        params.lineNumReqInDisp = this.isLineNumberReqForPopup(this.domain.ncType.typeDisPopup);
-        params.lineNumReqInIdent = this.isLineNumberReqForPopup(this.domain.ncType.typeIdnPopup);
-        params.lineNumReqInCls = this.isLineNumberReqForPopup(this.domain.ncType.typeClsPopup);
+        params.ReqiuredLineInCaCo = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeCaPopup);
+        params.ReqiuredLineInPre = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typePrePopup);
+        params.ReqiuredLineInDisp = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeDisPopup);
+        params.ReqiuredLineInCls = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeClsPopup);
     }
 
     prepParamsForReport(): NcReportRequestDTO {
