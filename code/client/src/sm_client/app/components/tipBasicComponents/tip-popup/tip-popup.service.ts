@@ -29,6 +29,7 @@ import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
 import { ncGenericPopup2 } from './popup-list/ncGenericPopup2';
 import { ncConcProdPermitPopup } from './popup-list/ncConcessionProdPopup';
+import { ncClosurePopup4 } from './popup-list/ncClosurePop4';
 import { caConclusionPopup } from './popup-list/caConclusionPopup';
 import { ncPredispPopup9 } from './popup-list/ncPredispPopup9';
 import { ncClsPopup1 } from './popup-list/ncClsPopup1';
@@ -64,6 +65,7 @@ export class TipPopupService {
         this.popupViewList.push(ncGenPopup1);
         this.popupViewList.push(caConclusionPopup);
         this.popupViewList.push(ncPurchasingPopup1);
+        this.popupViewList.push(ncClosurePopup4);
         this.popupViewList.push(ncPredispPopup9);
         this.popupViewList.push(ncClsPopup1);
         this.popupViewList.push(caDiscrepancyPopup1);
@@ -100,6 +102,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcGenericPopup1Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
                 emptyCodeListName = this.validateCaConclusionPopupData(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                emptyCodeListName = this.validateNcClosurePopup4Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
             } else {
@@ -188,5 +192,22 @@ export class TipPopupService {
         return emptyCodeListName;
     }
 
+    validateNcClosurePopup4Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.testTypeCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['TEST_TYPE_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.faultCorrectedCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['FAULT_CORRECTED_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.activityCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['ACTIVITY_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.temperatureCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['TEMPERATURE_CODE'];
+        }
+
+        return emptyCodeListName;
+    }
 }
 
