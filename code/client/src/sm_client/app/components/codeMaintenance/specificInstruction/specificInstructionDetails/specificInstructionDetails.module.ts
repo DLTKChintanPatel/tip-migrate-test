@@ -16,7 +16,7 @@ import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdate
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { SpecInstWithDataSegmentsModule } from "../../../tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.module";
-import { EditorModule } from '@tinymce/tinymce-angular'
+import { EditorModule } from '@tinymce/tinymce-angular';
 
 @NgModule({
     imports: [
@@ -40,7 +40,9 @@ import { EditorModule } from '@tinymce/tinymce-angular'
         ]
       }),
     ],
-    declarations: [SpecificInstructionDetailsComponent],
+    declarations: [
+      SpecificInstructionDetailsComponent
+    ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
   })
 
