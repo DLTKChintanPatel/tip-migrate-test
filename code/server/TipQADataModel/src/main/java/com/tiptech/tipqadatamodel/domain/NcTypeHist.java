@@ -388,6 +388,8 @@ public class NcTypeHist extends DomainBase {
 
     private String validateAssignedToDueDateWd;
     private String validateAssignedToDueDateWcl;
+
+    private String requireCommentOnDateExtended;
     // one-to-one
     private NcTypeExtHist ncTypeExtHist;
 
@@ -3344,6 +3346,14 @@ public class NcTypeHist extends DomainBase {
 
     public void setValidateAssignedToDueDateWcl(String validateAssignedToDueDateWcl) {
         this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 
     public NcTypeExtHist getNcTypeExtHist() {

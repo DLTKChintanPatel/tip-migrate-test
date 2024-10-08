@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -81,6 +82,7 @@ import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
+import com.tiptech.tipqadatamodel.dto.CaGenericPop2ReportDTO;
 import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -988,6 +990,13 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
+
+            letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord
+                    , request.getCaBusinessUnit()
+                    , "Discrepancy"
+                    , request.isIncludePopUpInformation())
+            );
+
             response.add(letter);
         }
     }
@@ -1137,6 +1146,12 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
+
+            letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord
+                    , request.getCaBusinessUnit()
+                    , "CauseCorrectiveAction"
+                    , request.isIncludePopUpInformation())
+            );
 
             response.add(letter);
         }
@@ -2473,11 +2488,14 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             if("Identification".equalsIgnoreCase(tabName)) {
                 //
             } else if("Discrepancy".equalsIgnoreCase(tabName)) {
-                //
+                List<Long> popupIdList = List.of(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
             } else if("CauseCorrectiveAction".equalsIgnoreCase(tabName)) {
-                //
+                List<Long> popupIdList = List.of(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
             } else if("FollowUp".equalsIgnoreCase(tabName) && !isNull(caType.getTypeFlwPopup()) && "T".equalsIgnoreCase(caType.getPrintFlwPopup())) {
-                List<Long> popupIdList = List.of(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue());
+                List<Long> popupIdList = List.of(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue()
+                                               , EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue());
                 tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
             }
         }
@@ -2494,6 +2512,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
 
             if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue())) {
                 popupReportDTOList = this.prepareCaConclusionPopupForReport(popupResponseDTO.getCaConclusionPopupList());
+            } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue())) {
+                popupReportDTOList = this.prepareCaGenericPop2ForReport(popupResponseDTO.getCaGenericPop2List());
             }
 
             if(!ListUtils.isListNullOrEmpty(popupReportDTOList)) {
@@ -2518,6 +2538,17 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
                 reportDTO.setDateModified(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
 
                 popupReportDTOList.add(reportDTO);
+            }
+        }
+        return popupReportDTOList;
+    }
+
+    private List<PopupReportData> prepareCaGenericPop2ForReport(List<CaGenericPop2> caGenericPop2List) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caGenericPop2List)) {
+            for(CaGenericPop2 caGenericPop2 : caGenericPop2List) {
+                CaGenericPop2ReportDTO caGenericPop2ReportDTO = new CaGenericPop2ReportDTO(caGenericPop2);
+                popupReportDTOList.add(caGenericPop2ReportDTO);
             }
         }
         return popupReportDTOList;

@@ -51,6 +51,8 @@ public class TipPopupMapUtilService {
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue(), nonconformanceService::getNcGenPopup1Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), correctiveActionService::getCaConclusionPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), nonconformanceService::getNcClsPopup1Data);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), correctiveActionService::getCaDiscrepancyPopup1Data);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), correctiveActionService::getCaGeneric2PopupData);
 
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
@@ -78,7 +80,9 @@ public class TipPopupMapUtilService {
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), correctiveActionService::saveCaConclusionPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), nonconformanceService::saveNcGenericPop10Data);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), nonconformanceService::saveNcClsPopup1Data);
-
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), correctiveActionService::saveCaDiscrepancyPopup1Data);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), correctiveActionService::saveCaGeneric2PopupData);
+        
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
     }
@@ -94,10 +98,23 @@ public class TipPopupMapUtilService {
         }
 
         if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
-            commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
+            if(checkIfLineNumberWillBeAddedOrNot(request.getPopupId()) || request.isFromReport()) {
+                commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
+            }
+        } else if(request.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue() && request.isFromReport()) {
+            commonNcPopupDataFetchMap.put("lineNumber", 0L);
         }
         // Add more NC popup data fetch map entries as needed.
         return commonNcPopupDataFetchMap;
+    }
+
+    public Map<String, Object> getCommonCaPopupDataFetchMap(TipPopupRequestDTO request) {
+        Map<String, Object> commonCaPopupDataFetchMap = new HashMap<>();
+        if(checkIfLineNumberWillBeAddedOrNot(request.getPopupId())) {
+            commonCaPopupDataFetchMap.put("caLetter", request.getLetter());
+        }
+        commonCaPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+        return commonCaPopupDataFetchMap;
     }
 
     public Map<Long, String[]> getTipPopupMenuAccessKeyList() {
@@ -112,7 +129,11 @@ public class TipPopupMapUtilService {
                 "NCtsClosure349", "NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
         String[] menuAccessKeyListForCaConclusionPopup = {"CAfrmCaProcess1", "CAtsFollowup336"};
         String[] menuAccessKeyListForNcPredispositionPopup9 = {"NCfrmNcProcess65", "NCtsCreatePrePredis349", "NCtsDisposition349", "NCtsClosure349"};
+<<<<<<< HEAD
 
+=======
+        String[] menuAccessKeyListForCaGenericPopup2 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
+>>>>>>> development/enosis/2069615-recreating-legacy-popups
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), menuAccessKeyListForNcPopup);
@@ -133,7 +154,13 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), menuAccessKeyListForCaConclusionPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), menuAccessKeyListForNcPredispositionPopup9);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), menuAccessKeyListForNcClsPopup);
+<<<<<<< HEAD
 
+=======
+        String[] menuAccessKeyListForCaDiscrepancyPop1 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), menuAccessKeyListForCaDiscrepancyPop1);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), menuAccessKeyListForCaGenericPopup2);
+>>>>>>> development/enosis/2069615-recreating-legacy-popups
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
     }
@@ -141,8 +168,16 @@ public class TipPopupMapUtilService {
     boolean checkIfLineNumberWillBeAddedOrNot(long popupId) {
         if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
             return false;
+<<<<<<< HEAD
         }
 
         return true;
+=======
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
+            return false;
+        } else {
+            return true;
+        }
+>>>>>>> development/enosis/2069615-recreating-legacy-popups
     }
 }

@@ -10242,7 +10242,8 @@ public class NonconformanceService {
                 EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(),
                 popupObj.getNcsn(),
                 popupObj.getNcLetter(),
-                true
+                true,
+                popupObj.getBusinessUnit()
         ));
         if(ListUtils.isListNullOrEmpty(otherLines.getNcConclusionPopupList())) {
             return 1; // when we are creating a new revision for a letter and no lines exist yet
@@ -10343,7 +10344,7 @@ public class NonconformanceService {
 
         for(Ncline line: lines) {
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                Set<String> emptyFieldSet = this.validateNcClosurePopup4Data(ncSn, line.getNcLetter(), 0);
+                Set<String> emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), 0);
                 if(!emptyFieldSet.isEmpty()) {
                     popupCodeFieldSet.addAll(emptyFieldSet); // 0 means no line
                     letterSet.add(line.getNcLetter());
@@ -10363,10 +10364,10 @@ public class NonconformanceService {
             Set<String> emptyFieldSet = new HashSet<>();
 
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                emptyFieldSet = this.validateNcConclusionPopup(ncSn, line.getNcLetter(), 0);
+                emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), 0);
             }
             else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                emptyFieldSet = this.validateNcClosurePopup4Data(ncSn, line.getNcLetter(), 0);
+                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), 0);
             }
 
             if(!emptyFieldSet.isEmpty()) {
@@ -10387,10 +10388,10 @@ public class NonconformanceService {
             Set<String> emptyFieldSet = new HashSet<>();
 
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                emptyFieldSet = this.validateNcConclusionPopup(ncSn, line.getNcLetter(), line.getLineNumber());
+                emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
             }
             else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                emptyFieldSet = this.validateNcClosurePopup4Data(ncSn, line.getNcLetter(), line.getLineNumber());
+                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
             }
 
             if(!emptyFieldSet.isEmpty()) {
@@ -10411,10 +10412,10 @@ public class NonconformanceService {
             Set<String> emptyFieldSet = new HashSet<>();
 
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                emptyFieldSet = this.validateNcConclusionPopup(ncSn, line.getNcLetter(), line.getLineNumber());
+                emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
             }
             else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                emptyFieldSet = this.validateNcClosurePopup4Data(ncSn, line.getNcLetter(), line.getLineNumber());
+                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
             }
 
             if(!emptyFieldSet.isEmpty()) {
@@ -10436,10 +10437,10 @@ public class NonconformanceService {
         return validationMessage;
     }
 
-    private Set<String> validateNcConclusionPopup(long ncSn, String letter, long line) {
+    private Set<String> validateNcConclusionPopup(String businessUnit, long ncSn, String letter, long line) {
         Set<String> popupCodeFieldSet = new HashSet<>();
         TipPopupRequestResponseDTO responseDTO = this.getNcConclusionPopupData(
-                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), ncSn, letter, true, line)
+                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), ncSn, letter, true, line, businessUnit)
         );
         if(!ListUtils.isListNullOrEmpty(responseDTO.getNcConclusionPopupList())) {
             List<NcConclusionPopup> ncConclusionPopupList = responseDTO.getNcConclusionPopupList();
@@ -10464,10 +10465,10 @@ public class NonconformanceService {
         return popupCodeFieldSet;
     }
 
-    private Set<String> validateNcClosurePopup4Data(long ncSn, String letter, long line) {
+    private Set<String> validateNcClosurePopup4Data(String businessUnit, long ncSn, String letter, long line) {
         Set<String> popupCodeFieldSet = new HashSet<>();
         TipPopupRequestResponseDTO responseDTO = this.getNcGenericPopup5Data(
-                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue(), ncSn, letter, true, line)
+                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue(), ncSn, letter, true, line, businessUnit)
         );
         if (!ListUtils.isListNullOrEmpty(responseDTO.getNcGenericPop5List())) {
             List<NcGenericPop5> popupList = responseDTO.getNcGenericPop5List();
