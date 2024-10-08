@@ -3903,7 +3903,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (lineNumber == -1) {
                 lineNumber = null;
             }
-            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+            
+            if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                this.populateDropdownDataForNcClosurePop4(additionalParams);
+                lineNumber = 0;
+            } else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                 additionalParams = {"modalWidth": "1350px"};
                 this.populateDropDownDataForNcPredisp7(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
