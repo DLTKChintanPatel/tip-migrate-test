@@ -7,21 +7,26 @@
 </div>
 
 <div *ngIf="element.elementType == 'tippopupinput'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
-	
-		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID || element.label">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
-		</div>
-			
-		<div>
-			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
-				[(ngModel)]="element.dataSource[element.bindValue]" class="{{element.cssClass}}"
-				[ngStyle]="element.cssStyle"
-				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" 
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
-				[readonly]="element.isReadOnly" [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
-				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				autocomplete="off" name="{{element.id}}"/>
-		</div>
+	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID || element.label">
+		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+	</div>
+	<div>
+		<input type="text" autocomplete="off"
+			id="{{element.id}}" name="{{element.id}}"
+			maxlength="{{element.maxlength}}"
+			[capitalize]="element.isCapitalized ?? false"
+			class="{{element.cssClass}}"
+			[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}"
+			[ngStyle]="element.cssStyle"
+			[readonly]="element.isReadOnly"
+			[(ngModel)]="element.dataSource[element.bindValue]" 
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
+			(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
+		/>
+	</div>
 </div>
 
 <div *ngIf="element.elementType == 'tippopupsearchableinput' && element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
@@ -98,6 +103,7 @@
 				min="{{element.min ||'1753-01-01'}}"
 				[(value)]="element.dataSource[element.bindValue]"
 				[ngStyle]="element.cssStyle"
+				[cssStyle]="element.cssStyle"
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
 				(onValueChanged)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
