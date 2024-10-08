@@ -1662,6 +1662,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
+            let lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal);
+            if (lineNumber == -1) {
+                lineNumber = null;
+            }
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
                 additionalParams.modalWidth = "1150px";
@@ -1672,7 +1676,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth = "1500px";
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 

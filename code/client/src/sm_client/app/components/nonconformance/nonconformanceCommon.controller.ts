@@ -71,7 +71,7 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../c
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { LINE_NUM_REQ_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
+import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
@@ -2179,12 +2179,14 @@ export class NonconformanceCommonController extends BaseComponentController {
         return true;
     }
 
-    isLineNumberReqForPopup(popupID) {
-        if (Object.values(LINE_NUM_REQ_FOR_TIP_POPUP).includes(popupID)) {
-            return true;
-        }
-        return false;
+    getLineIfPopupDisplaysMultiTabs(popupID: number) {
+        let key: string = this.getPopupNameByValue(TIP_POPUP_IDS, popupID);
+        return Object.keys(REQUIRED_LINE_NUM_FOR_TIP_POPUP).includes(key) ? REQUIRED_LINE_NUM_FOR_TIP_POPUP[key] : null;
     }
+
+    getPopupNameByValue = (myEnum: any, enumValue: number): string => {
+        return Object.keys(myEnum).find(key => myEnum[key] === enumValue) as string;
+    };
 
     populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.modalWidth = "1150px";

@@ -3899,6 +3899,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
+            lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal);
+            if (lineNumber == -1) {
+                lineNumber = null;
+            }
             if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                 additionalParams = {"modalWidth": "1350px"};
                 this.populateDropDownDataForNcPredisp7(additionalParams);
@@ -3909,7 +3913,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 additionalParams.modalWidth = "1500px";
             } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
-                lineNumber = 0;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
