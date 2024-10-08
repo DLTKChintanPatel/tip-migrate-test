@@ -83,6 +83,7 @@ export class IpInspectCommonController extends BaseComponentController {
     allCreateAttachmentBars: TipAttachmentBarComponent[];
     ipType: any;
     workOrderModified: boolean;
+    partNumberModified: boolean;
     clockStatePromise: any;
     //traceable modal
     traceabilityTitle: string;
@@ -123,7 +124,6 @@ export class IpInspectCommonController extends BaseComponentController {
     attachmentGrp: number;
     stepChanged: boolean;
     previousOpCode: string;
-    previousPartNumber: string;
     previousTypeCode: string;
     preventIpTypeValiadtion: boolean;
     showLimitedRecord: boolean;
@@ -2104,18 +2104,19 @@ export class IpInspectCommonController extends BaseComponentController {
                 "ngBlurEvent":   this.getWorkOrderData.bind(this)
             },
             {
-                "id":               "partNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    this.preventIpCreationForHoldItemMaster,
-                "dataSource":   this.newRec,
-                "bindValue":        "partNumber",
-                "ngClickEvent": this.openPartFind.bind(this),
-                "ngBlurEvent":  this.partSubLoad.bind(this),
-                "maxlength":        50
+                "id":             "partNumber",
+                "elementType":    "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  this.preventIpCreationForHoldItemMaster,
+                "dataSource":     this.newRec,
+                "bindValue":      "partNumber",
+                "ngClickEvent":   this.openPartFind.bind(this),
+                "ngChangeEvent":  this.partNumberChanged.bind(this),
+                "ngBlurEvent":    this.partSubLoad.bind(this),
+                "maxlength":      50
             },
             {
                 "id":             "partDesc",
@@ -2859,6 +2860,7 @@ export class IpInspectCommonController extends BaseComponentController {
             this.isPreventCreatingIpForHeldPart().then(preventCreatingIP => {
                 this.setFlagOfIpCreationValidation(!preventCreatingIP);
             });
+            this.partNumberModified = true;
             this.getPartNumberData().then( () => {
                 this.newRec.partRevision = this.domain.part.partRevision;
             });
@@ -2888,7 +2890,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
 
     async getPartNumberData() {
-        if (this.newRec.partNumber && this.domain.locus != "SFE") {
+        if (this.newRec.partNumber && this.domain.locus != "SFE" && this.partNumberModified) {
             let params = {
                 "partNumber":   this.newRec.partNumber,
                 "businessUnit": this.userData.businessUnit
@@ -2899,6 +2901,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.domain.part = null;
             } else {
+                this.partNumberModified = false;
                 this.domain.part = data.itemMaster;
                 if (this.newRec) {
                     this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
@@ -3135,7 +3138,6 @@ export class IpInspectCommonController extends BaseComponentController {
             }
         }
         this.previousOpCode = null;
-        this.previousPartNumber = null;
     }
 
     twoPaneDone () {
@@ -3242,7 +3244,11 @@ export class IpInspectCommonController extends BaseComponentController {
     async setWorkOrderRelatedData(woRec) {
         this.newRec.partNumber = woRec.partNumber;
         this.newRec.partRevision = woRec.partRevision;
-        this.newRec.lotQty = woRec.orderQty;
+        if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
+            this.newRec.lotQty = woRec.orderQty;
+        } else if (this.newRec && this.newRec.lotQty && woRec.orderQty && this.newRec.lotQty > woRec.orderQty) {
+            this.newRec.lotQty = woRec.orderQty;
+        }
         this.newRec.project = woRec.project;
         this.newRec.lotCode = woRec.lotCode;
         this.newRec.warehouse = woRec.warehouse;
@@ -3250,6 +3256,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.populateStepSubStep();
         let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
         this.setFlagOfIpCreationValidation(!preventCreatingIP);
+        this.partNumberModified = true;
         this.getPartNumberData().then( () => {
             this.newRec.partDesc = this.domain.part.partDesc;
             if (!this.newRec.partRevision) {
@@ -3350,7 +3357,6 @@ export class IpInspectCommonController extends BaseComponentController {
             this.workOrderModified = true;
         }
     }
-
 
     populateStepSubStep() {
         if (this.newRec && !isNullOrEmpty(this.newRec.workOrder) && !isNullOrEmpty(this.newRec.operationCode)) {
@@ -3474,10 +3480,8 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     async partSubLoad() {
-        if(!lodash.isNil(this.previousPartNumber) && this.previousPartNumber === this.newRec.partNumber) {
+        if(!this.partNumberModified) {
             return;
-        } else {
-            this.previousPartNumber = this.newRec.partNumber;
         }
         let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
         if (!preventCreatingIP) {
@@ -3672,20 +3676,14 @@ export class IpInspectCommonController extends BaseComponentController {
                     let ncQtyNc = 0;
                     let ncLotQty = 0;
                     let ncInspQty = 0;
-                    if ( inspectionData.ipRec.isSerialized == "T" ) {
-                        for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
-                            ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
-                        }
-                        ncInspQty = ncQtyNc;
-                    } else if (nonconformanceListDto.traceableElements && nonconformanceListDto.traceableElements.length > 0) {
+                    if (nonconformanceListDto.traceableElements && nonconformanceListDto.traceableElements.length > 0) {
                         for (let element of nonconformanceListDto.traceableElements) {
                             ncQtyNc = ncQtyNc + element.quantity;
                         }
-                        ncInspQty = ncQtyNc;
                     } else {
                         ncQtyNc = nonconformanceListDto.ncQty;
-                        ncInspQty = nonconformanceListDto.inspectionQty;
                     }
+                    ncInspQty = nonconformanceListDto.inspectionQty;
                     ncLotQty = nonconformanceListDto.lotQty;
                     let ncRecordParams = {
                         "loginId":                 this.userData.loginId,
@@ -3951,8 +3949,14 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.newRec.operationCode = data.operationCode;
                 this.newRec.stepOrder = data.stepOrder;
                 this.newRec.stepOrderSub = data.stepOrderSub;
-                this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
-                this.setStepQty(data.stepQty);
+                if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
+                    this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
+                } else if (this.newRec && this.newRec.lotQty && data.stepQty && (this.newRec.lotQty > data.stepQty)) {
+                    this.newRec.lotQty = data.stepQty;
+                }
+                if (this.newRec && this.newRec.lotQty) {
+                    this.setStepQty(this.newRec.lotQty);
+                }
                 this.operationStepChanged();
                 this.stepChanged = false;
             }
@@ -4261,5 +4265,9 @@ export class IpInspectCommonController extends BaseComponentController {
     ipTypeFindFormGridClickCancel(): void {
         this.preventIpTypeValiadtion = false;
         $('#typeCode').trigger('focus');
+    }
+
+    partNumberChanged() {
+        this.partNumberModified = true;
     }
 }

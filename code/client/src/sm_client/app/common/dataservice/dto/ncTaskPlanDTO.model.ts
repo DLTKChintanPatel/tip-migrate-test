@@ -42,4 +42,5 @@ export interface NcTaskPlanDTO {
     skillLevel?: string;
     escsn?: number;
     preventPriorTaskEditSeq?: string;
+    reasonDateExtended?: string;
 }

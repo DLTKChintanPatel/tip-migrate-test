@@ -36,4 +36,5 @@ export interface NcTaskPlan extends DomainBase {
     isResultTextRevised?: string;
     skillLevel?: string;
     escsn?: number;
+    reasonDateExtended?: string;
 }

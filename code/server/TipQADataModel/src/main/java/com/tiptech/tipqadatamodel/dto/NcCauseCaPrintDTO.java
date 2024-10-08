@@ -21,13 +21,15 @@ public class NcCauseCaPrintDTO {
     private String caCode;
     private String caCodeDesc;
     private String revision;
-    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
-    private Long popupId;
     private List<DataSegmentForReportDTO> dataSegmentList;
-
+    private Long popupId;
+    private boolean includePopUpInformation;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
     private List<NcCaPopupPrintReportDTO> ncCaPopupDataList;
-
+    private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
     private List<NcGenericPop6> ncGenericPop6List;
+
+    private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
 
     public String getLetter() {
         return letter;
@@ -141,12 +143,28 @@ public class NcCauseCaPrintDTO {
         this.dataSegmentList = dataSegmentList;
     }
 
+    public boolean isIncludePopUpInformation() {
+        return includePopUpInformation;
+    }
+
+    public void setIncludePopUpInformation(boolean includePopUpInformation) {
+        this.includePopUpInformation = includePopUpInformation;
+    }
+
     public List<NcCaPopupPrintReportDTO> getNcCaPopupDataList() {
         return ncCaPopupDataList;
     }
 
     public void setNcCaPopupDataList(List<NcCaPopupPrintReportDTO> ncCaPopupDataList) {
         this.ncCaPopupDataList = ncCaPopupDataList;
+    }
+
+    public List<NcConclusionPopupReportDTO> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopupReportDTO> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
     }
 
     public List<NcGenericPop6> getNcGenericPop6List() {
@@ -171,5 +189,13 @@ public class NcCauseCaPrintDTO {
 
     public void setPopupId(Long popupId) {
         this.popupId = popupId;
+    }
+
+    public List<NcGenPop1PrintReportDTO> getNcGenPopup1List() {
+        return ncGenPopup1List;
+    }
+
+    public void setNcGenPopup1List(List<NcGenPop1PrintReportDTO> ncGenPopup1List) {
+        this.ncGenPopup1List = ncGenPopup1List;
     }
 }
