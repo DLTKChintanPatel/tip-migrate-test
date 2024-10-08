@@ -5,7 +5,7 @@
        date: 10/03/2024
    versions: 10.19
       issue: 2066542
-       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in DM_TYPE, DM_TYPE_HIST tables and REASON_DATE_EXTENDED field in G_TASK_PLAN, G_TASK_PLAN_HIST tables.
+       desc: Adding REQUIRE_COMMENT_ON_DATE_EXTENDED field in DM_TYPE, DM_TYPE_HIST tables and REASON_DATE_EXTENDED field in G_TASK_PLAN table.
 */
 
 
@@ -47,13 +47,6 @@ BEGIN
 	  
 	  BEGIN
 		Execute Immediate 'ALTER TABLE G_TASK_PLAN ADD REASON_DATE_EXTENDED VARCHAR2(255 CHAR) NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-
-	  BEGIN
-		Execute Immediate 'ALTER TABLE G_TASK_PLAN_HIST ADD REASON_DATE_EXTENDED VARCHAR2(255 CHAR) NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
