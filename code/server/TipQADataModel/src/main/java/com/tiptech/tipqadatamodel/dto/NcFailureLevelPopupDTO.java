@@ -10,7 +10,7 @@ public class NcFailureLevelPopupDTO extends NcFailureLevelPopup {
     private String subLvlDefectCodeDesc;
     private String subLvlFailureDesc;
     private String compLvlFailureDesc;
-    private String addComments;
+    private String additionalCommentText;
 
     public String getLetterAndLine() {
         return letterAndLine;
@@ -60,11 +60,11 @@ public class NcFailureLevelPopupDTO extends NcFailureLevelPopup {
         this.compLvlFailureDesc = compLvlFailureDesc;
     }
 
-    public String getAddComments() {
-        return addComments;
+    public String getAdditionalCommentText() {
+        return additionalCommentText;
     }
 
-    public void setAddComments(String addComments) {
-        this.addComments = addComments;
+    public void setAdditionalCommentText(String additionalCommentText) {
+        this.additionalCommentText = additionalCommentText;
     }
 }
