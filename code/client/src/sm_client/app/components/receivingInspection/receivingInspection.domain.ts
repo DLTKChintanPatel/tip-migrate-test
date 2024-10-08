@@ -50,7 +50,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "UI_CONFIG_LANGUAGE_CHANGED"
 | "EDIT_RECEIVING_INSPECTION_IDENTIFICATION"
 | "SHOW_EDIT_CLOSED_COMMENT_MODAL"
-| "RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS";
+| "RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS"
+| "RECORD_REFRESHED";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -174,6 +175,8 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     setIdentificationToEditMode: boolean;
     integrationPromptShown: boolean;
     topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
+    lastQuery: QueryBuilderQueryType = {};
 
     constructor() {
         super();
