@@ -491,6 +491,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params = {
@@ -521,6 +522,10 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
                     this.updateLockStatus(0, false);
                 }
                 return data;
@@ -1018,7 +1023,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 $log.info( "goingtostate=", goingTo );
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
                     this.unlockIP( false );
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 break;

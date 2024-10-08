@@ -694,7 +694,9 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: any): Promise<any> {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
         this.domain.lockedByOther = false;
+        this.domain.wasRecordLockbyOther = false;
         this.domain.recordLockStatusMessage = "";
         let params : RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -726,6 +728,9 @@ export class GtProcessCommonController extends BaseComponentController {
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                     this.updateLockStatus(0, false);
                 }
                 return result;
@@ -962,4 +967,36 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         });
     }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+        this.domain.gtSelectRow = this.domain.currentGtGridResults[this.domain.currentGtRecordIndex];
+
+        let request : GtProcessRequestDTO = {
+            "businessUnit": self.userData.businessUnit,
+            "gtsn":         this.domain.gtSelectRow.gtsn,
+        };
+
+        this.gtProcessService.getgtProcessData(request)
+        .subscribe(data => {
+            $log.info("changeRecord getgtProcessData: ", data);
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.selectedGtProcessData = data;
+                self.domain.gtCalRecord = data.gtCalRecord;
+                self.domain.gtToolUsageData = data.gtToolUsage == null ? [] : data.gtToolUsage;
+                self.domain.gtCritRequiredTools = data.requiredTools == null ? [] : data.requiredTools;
+                //self.domain.toolCriteria = data.toolCriteria;
+                self.domain.setToolCriteria(data.toolCriteria);
+                self.domain.setOperationStatusList(data.operationStatusList);
+                // super.setHeaderInfo(data.ncRecord, this.parentScope);
+                self.domain.dispatchEvent('GT_PROCESS_CHANGED');
+                self.domain.dispatchEvent('RECORD_REFRESHED');
+            }
+        });
+}
 }
