@@ -27,8 +27,10 @@ import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFa
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
+import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
+import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
-export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED";
+export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "TIP_POPUP_OK_CLICKED";
 
 export type CaProcessHeaderInfo = {
     canumber?: string,
@@ -134,7 +136,9 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     topicSubscribers: any[] = [];
-   
+    popupCodeSetupData: PopupSetupResponseDTO;
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+    popupOkClickedData: popupOkClickType;
     
     constructor () {
         super();
@@ -178,6 +182,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.currentCaRecordIndex = 0;
         this.clearMemoText();
         this.showDetailed = false;
+        this.popupCodeSetupData = null;
     }
 
     clearMemoText () {
@@ -196,6 +201,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     clearPreviousStateData() {
         this.amIdentificationParams = {};
         this.allowPreviousModule = false;
+        this.popupCodeSetupData = null;
     }
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars

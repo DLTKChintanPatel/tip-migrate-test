@@ -118,7 +118,11 @@ public class SrReceiverDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.NULL, "shipmentNum", null));
         }
 
-        return querySingle(session, SrReceiver.class, conditions);
+        List<SrReceiver> srReceiverList = queryList(SrReceiver.class, conditions, session);
+        if (srReceiverList.isEmpty()) {
+            return null;
+        }
+        return srReceiverList.get(0);
     }
 
     public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
@@ -131,7 +135,11 @@ public class SrReceiverDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
         }
 
-        return querySingle(session, SrReceiver.class, conditions);
+        List<SrReceiver> srReceiverList = queryList(SrReceiver.class, conditions, session);
+        if (srReceiverList.isEmpty()) {
+            return null;
+        }
+        return srReceiverList.get(0);
     }
 
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {

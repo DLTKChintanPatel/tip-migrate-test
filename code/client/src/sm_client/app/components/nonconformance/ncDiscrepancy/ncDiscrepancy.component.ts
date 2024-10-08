@@ -83,7 +83,7 @@ import { map } from "rxjs/operators";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
-import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -3891,18 +3891,27 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openPopup(popupVal): void {
+        let lineNumber: number = null;
         if (popupVal === 75) {
             this.initializePopup75AndLoadData();
             showModal("#popUp75Modal");
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            let additionalParams: PopupAdditionalParamsType = null;
+            let additionalParams: PopupAdditionalParamsType = {};
             if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                 additionalParams = {"modalWidth": "1350px"};
                 this.populateDropDownDataForNcPredisp7(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                additionalParams = {"modalWidth": "1200px"};
+                this.populateDropDownDataForNcGenericPopup1(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams.modalWidth = "1500px";
+            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+                this.populateDropDownDataForNcPredisp9(additionalParams);
+                lineNumber = 0;
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
@@ -5865,6 +5874,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isPopupDetailsDisabled(): boolean {
         return !this.ncType?.typePrePopup || this.isFromNcUIConfig 
             || (this.isPopup75ModalReadOnly && this.ncType?.typePrePopup === 75) 
-            || this.ncRecord?.ncStatus == 'VD' || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter
+            || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter;
     }
 }

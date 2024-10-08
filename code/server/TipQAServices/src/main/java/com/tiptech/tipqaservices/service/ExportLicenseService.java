@@ -132,23 +132,24 @@ public class ExportLicenseService {
                 result = (Boolean) valueInMap;
             }
         } else {
-            List<String> countryCodesAssociatedWithLoginID = exportLicenseDAO.getLoginCountryCodes(loginId);
+            List<String> countryCodesAssociatedWithLoginID = exportLicenseDAO.getLoginCountryCodes(loginId); //BOL for admin ORA
 
-            List<String> businessUnits = businessUnitMap.get(businessUnit);
+            List<String> businessUnits = businessUnitMap.get(businessUnit); //PRD
                 if (businessUnits == null) {
                     businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
                     businessUnitMap.put(businessUnit, businessUnits);
                 }
-                GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits);
-                boolean isItemMasterProprietaryOrRestricted = "T".equals(gItemMaster.getProprietary());
+                GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits); //Proprietary T Country Code BOL for PN.4.9.2024
+                boolean isItemMasterProprietaryOrRestricted = "T".equals(gItemMaster.getProprietary()); //it would be true
                 
             // Activate AC > Global > Export Control 
-            if (exportLicense.getActivateExportControl()) { 
+            if (exportLicense.getActivateExportControl()) { //yes
                 boolean isExportLicenseRelationValidAndExists = false;
                 List<String> exportLicenseList = exportLicenseDAO.doesExportLicenseRelationExistForLoginId(loginId,
-                        countryCodesAssociatedWithLoginID, businessUnits);
+                        countryCodesAssociatedWithLoginID, businessUnits); //yes EXP
                 if(exportLicenseList != null && exportLicenseList.size() > 0){
                     isExportLicenseRelationValidAndExists = exportLicenseDAO.doesExportLicenseRelationExist(exportLicenseList, businessUnits, partNumber, gItemMaster.getCountryCode());
+                    //this will be false as EXP2 exist for PRD, PN.4.9.2024 , UK and GT ITEM MASTER country code is BOL
                 }
                 
                 //Item Master Has Country Code
@@ -169,13 +170,14 @@ public class ExportLicenseService {
                 } else { 
                     //Login ID / Country Relation 
                     if(countryCodesAssociatedWithLoginID != null && countryCodesAssociatedWithLoginID.contains(gItemMaster.getCountryCode())) {
+                        //so far countryCodesAssociatedWithLoginID is BOL and countryCodesAssociatedWithLoginID contains  BOL that is ITEM MASTER country code
                         //Item Master Proprietary / Restricted
-                        if(isItemMasterProprietaryOrRestricted) { 
+                        if(isItemMasterProprietaryOrRestricted) { //yes it is
                             //Export License Relation Relation
-                            if(isExportLicenseRelationValidAndExists) { 
+                            if(isExportLicenseRelationValidAndExists) { // no this is false
                                 hm.put(partNumber, Boolean.FALSE);
                             } else {  
-                                hm.put(partNumber, Boolean.TRUE);
+                                hm.put(partNumber, Boolean.TRUE); // partnumber should be restircted
                             }
                             } else {  
                                 hm.put(partNumber, Boolean.FALSE);
@@ -198,7 +200,8 @@ public class ExportLicenseService {
                     } else {
                         hm.put(partNumber, Boolean.TRUE);
                     }
-                    } else {
+                    }
+                else {
                         hm.put(partNumber, Boolean.FALSE);
                     }
                 }

@@ -21,6 +21,13 @@ public class NcReportRequestDTO {
     private boolean includeNonSerials;
     private boolean onlySelectedLines;
     private boolean customerReportable;
+    private boolean lineNumReqInDisc;
+    private boolean lineNumReqInDisp;
+    private boolean lineNumReqInCaco;
+    private boolean lineNumReqInCls;
+    private boolean lineNumReqInIdent;
+
+
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
@@ -149,6 +156,47 @@ public class NcReportRequestDTO {
     public void setCustomerReportable(boolean customerReportable) {
         this.customerReportable = customerReportable;
     }
+
+    public boolean isLineNumReqInDisc() {
+        return lineNumReqInDisc;
+    }
+
+    public void setLineNumReqInDisc(boolean lineNumReqInDisc) {
+        this.lineNumReqInDisc = lineNumReqInDisc;
+    }
+
+    public boolean isLineNumReqInDisp() {
+        return lineNumReqInDisp;
+    }
+
+    public void setLineNumReqInDisp(boolean lineNumReqInDisp) {
+        this.lineNumReqInDisp = lineNumReqInDisp;
+    }
+
+    public boolean isLineNumReqInCaco() {
+        return lineNumReqInCaco;
+    }
+
+    public void setLineNumReqInCaco(boolean lineNumReqInCaco) {
+        this.lineNumReqInCaco = lineNumReqInCaco;
+    }
+
+    public boolean isLineNumReqInCls() {
+        return lineNumReqInCls;
+    }
+
+    public boolean isLineNumReqInIdent() {
+        return lineNumReqInIdent;
+    }
+
+    public void setLineNumReqInIdent(boolean lineNumReqInIdent) {
+        this.lineNumReqInIdent = lineNumReqInIdent;
+    }
+
+    public void setLineNumReqInCls(boolean lineNumReqInCls) {
+        this.lineNumReqInCls = lineNumReqInCls;
+    }
+
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

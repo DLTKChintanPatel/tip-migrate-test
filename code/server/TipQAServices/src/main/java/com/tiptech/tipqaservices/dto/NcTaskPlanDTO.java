@@ -78,6 +78,8 @@ public class NcTaskPlanDTO {
     private Long escsn;
     private String preventPriorTaskEditSeq;
 
+    private String reasonDateExtended;
+
     public NcTaskPlanDTO(int index, String taskPlanText, String taskPlanType, long tpsn, long parentTpsn, long ncsn, String ncLetter, long lineNumber, String businessUnit, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised, String taskComplete, String inspectComplete, long revision, String whoModified, Long taskId, Long predecessorId, Long ncLetterOrd, Long taskSequence, Long resultMtsn, long attachGrpResult, String isResultTextRevised, String skillLevel, String assignTo) {
         this.index = index;
         this.taskPlanText = taskPlanText;
@@ -445,6 +447,13 @@ public class NcTaskPlanDTO {
 
     public void setPreventPriorTaskEditSeq(String preventPriorTaskEditSeq) {
         this.preventPriorTaskEditSeq = preventPriorTaskEditSeq;
-    }   
-    
+    }
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 }
