@@ -16,6 +16,7 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
@@ -32,6 +33,7 @@ import java.util.regex.Pattern;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+import static org.springframework.beans.BeanUtils.copyProperties;
 
 
 @Repository(value = "UtilDAO")
@@ -455,5 +457,25 @@ public class UtilDAO extends BaseDAO {
             processedStgRecordCount.addRecordCount( totalNewCount );
         }
         return;
+    }
+
+    public <E, T> void saveOrUpdateWithAudit(E updatedRecord, boolean isNewRecord, Class<T> auditClass)
+            throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
+        saveOrUpdateWithAudit(List.of(updatedRecord), isNewRecord, auditClass);
+    }
+
+    public <E, T> void saveOrUpdateWithAudit(List<E> updatedRecords, boolean isNewRecord, Class<T> auditClass)
+            throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
+        Session session = sessionFactory.getCurrentSession();
+        for (E updatedRecord: updatedRecords) {
+            if (isNewRecord) {
+                session.persist(updatedRecord);
+            } else {
+                session.merge(updatedRecord);
+            }
+            T auditRecord = auditClass.getDeclaredConstructor().newInstance();
+            copyProperties(updatedRecord, auditRecord);
+            session.persist(auditRecord);
+        }
     }
 }
