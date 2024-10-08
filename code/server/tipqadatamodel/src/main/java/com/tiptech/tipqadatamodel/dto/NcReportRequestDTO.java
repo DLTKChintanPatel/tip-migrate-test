@@ -21,11 +21,10 @@ public class NcReportRequestDTO {
     private boolean includeNonSerials;
     private boolean onlySelectedLines;
     private boolean customerReportable;
-    private boolean lineNumReqInDisc;
-    private boolean lineNumReqInDisp;
-    private boolean lineNumReqInCaco;
-    private boolean lineNumReqInCls;
-    private boolean lineNumReqInIdent;
+    private Long ReqiuredLineInPre;
+    private Long ReqiuredLineInDisp;
+    private Long ReqiuredLineInCaCo;
+    private Long ReqiuredLineInCls;
 
 
 
@@ -157,46 +156,37 @@ public class NcReportRequestDTO {
         this.customerReportable = customerReportable;
     }
 
-    public boolean isLineNumReqInDisc() {
-        return lineNumReqInDisc;
+    public Long getReqiuredLineInPre() {
+        return ReqiuredLineInPre;
     }
 
-    public void setLineNumReqInDisc(boolean lineNumReqInDisc) {
-        this.lineNumReqInDisc = lineNumReqInDisc;
+    public void setReqiuredLineInPre(Long reqiuredLineInPre) {
+        ReqiuredLineInPre = reqiuredLineInPre;
     }
 
-    public boolean isLineNumReqInDisp() {
-        return lineNumReqInDisp;
+    public Long getReqiuredLineInDisp() {
+        return ReqiuredLineInDisp;
     }
 
-    public void setLineNumReqInDisp(boolean lineNumReqInDisp) {
-        this.lineNumReqInDisp = lineNumReqInDisp;
+    public void setReqiuredLineInDisp(Long reqiuredLineInDisp) {
+        ReqiuredLineInDisp = reqiuredLineInDisp;
     }
 
-    public boolean isLineNumReqInCaco() {
-        return lineNumReqInCaco;
+    public Long getReqiuredLineInCaCo() {
+        return ReqiuredLineInCaCo;
     }
 
-    public void setLineNumReqInCaco(boolean lineNumReqInCaco) {
-        this.lineNumReqInCaco = lineNumReqInCaco;
+    public void setReqiuredLineInCaCo(Long reqiuredLineInCaCo) {
+        ReqiuredLineInCaCo = reqiuredLineInCaCo;
     }
 
-    public boolean isLineNumReqInCls() {
-        return lineNumReqInCls;
+    public Long getReqiuredLineInCls() {
+        return ReqiuredLineInCls;
     }
 
-    public boolean isLineNumReqInIdent() {
-        return lineNumReqInIdent;
+    public void setReqiuredLineInCls(Long reqiuredLineInCls) {
+        ReqiuredLineInCls = reqiuredLineInCls;
     }
-
-    public void setLineNumReqInIdent(boolean lineNumReqInIdent) {
-        this.lineNumReqInIdent = lineNumReqInIdent;
-    }
-
-    public void setLineNumReqInCls(boolean lineNumReqInCls) {
-        this.lineNumReqInCls = lineNumReqInCls;
-    }
-
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
