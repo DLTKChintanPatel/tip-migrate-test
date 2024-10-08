@@ -1475,7 +1475,6 @@ $screen-md-min: 992px !default;
 	/* Page Header Fixed */
 	#stickySidebar {
       position: fixed;
-      // z-index: 1000 !important; // to do
     }
 }
 
@@ -2241,6 +2240,10 @@ $screen-md-min: 992px !default;
   text-align: center;
   color: #fff;
 	}
+
+  .header-icon:hover {
+    color: white;
+  }
 
 @media (max-width: 991px) {
   /* 991px */
@@ -5400,18 +5403,14 @@ ngx-dropzone-label {
 
 .module-dropdown {
   color: white !important;
-  border: none;
-  outline: none;
   font-weight: bold;
   font-size: 35px;
   font-family: 'Robota Slab'; 
   vertical-align: middle;
   display: inline-block;
-  height: 100%;
 }
 
 .module-dropdown .dropdown-menu {
-  z-index: 9999 !important;
   top: 80%;
   height: 59px;
   font-size: 20px;
@@ -5428,6 +5427,13 @@ ngx-dropzone-label {
    margin-top: 10px;
 }
 
+.module-dropdown .dropdown-menu li a {
+  color: #03294B;
+}
+
+.module-dropdown .dropdown-menu li a:hover {
+  background-color: #1A516F4F;
+}
 .module-dropdown .btn-group>.dropdown-menu:after, .dropdown-toggle>.dropdown-menu:after, .dropdown>.dropdown-menu:after, 
 .btn-group>.dropdown-menu:before, .dropdown-toggle>.dropdown-menu:before, .dropdown>.dropdown-menu:before  {
   content: none !important;
