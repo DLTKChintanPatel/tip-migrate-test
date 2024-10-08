@@ -162,6 +162,33 @@
     </div>
 </div>
 
+<div *ngIf="element.elementType == 'tippopupradiogroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+    <div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+        <label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
+            (mouseout)="element.labelMuseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
+            {{lang[element.displayLabelID] || element.label}}
+        </label>
+        <span [hidden]="!element.isRequired" class="required">*</span>
+    </div>
+    <div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" 
+		[ngClass]="{'required-field2': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}">
+        <validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+        <div *ngFor="let option of element.radioGroupOptions; let i = index"
+			class="{{option.cssClass ? option.cssClass : element.cssOptionsClass}}" 
+			[ngStyle]="option.cssStyle ? option.cssStyle : element.cssOptionsStyle" >
+			<input id='tip-qa-ui3-{{i}}' 
+				type="radio" name="{{element.id}}" 
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
+				[(ngModel)]="element.dataSource[element.bindValue]" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				[value]="option.displayKey || option" 
+				[disabled]="element.isReadOnly" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			{{lang[option.displayValue] || option}}
+		</div>
+    </div>
+</div>
+
 <div *ngIf="element.elementType == 'tippopupdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
 		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
