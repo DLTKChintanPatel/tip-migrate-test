@@ -486,6 +486,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.setLanguageFromUiConfiguration();
         })
         this.moduleName = "CH";
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {

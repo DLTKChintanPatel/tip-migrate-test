@@ -218,6 +218,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.subscribeToEventQueueService(this.domain, "DATA_SEGMENT_ELEMENT_MODIFIED", () => {
             this.dataModified();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.resetMemoTextFlags();
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngAfterViewInit(): void {

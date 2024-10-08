@@ -222,6 +222,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             let standartTextFindFormEvent: StandardTextFindFormOkClickEvent = payload.payload.event;
             this.standardTextFindFormGridClickOK(standartTextFindFormEvent.memoText, standartTextFindFormEvent.attachmentGrp, standartTextFindFormEvent.attachmentGrpUpdated);
         })
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
