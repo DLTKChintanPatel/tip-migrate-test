@@ -114,17 +114,14 @@ body {
 .login-style {
     background: linear-gradient(107.56deg, #001930 58.85%, #04325B 100%) !important;
     box-shadow: 10px 10px 25px 0px #00000040;
-    font-family: 'Roboto Slab';
-    /* background-image: url("../images/background-1.png");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat; */
+    font-family: 'Roboto';
 }
 
 .footer {
     position: absolute;
     bottom: 0;
     color: white;
+    margin-left: 50px;
 }
 
 .arrow {
@@ -132,9 +129,66 @@ body {
     border-width: 0 10px 10px 0;
     display: inline-block;
     padding: 20px;
-  }
+}
   
-  .right {
+.right {
     transform: rotate(-45deg);
     -webkit-transform: rotate(-45deg);
-  }
+}
+
+.header-button {
+    border: 1px solid white;
+    font: 'Roboto' !important;
+    border-radius: 50px !important;
+    background-color: transparent !important;
+    color: white;
+    margin-right: 10px;
+}
+
+.header-button:hover, .header-button:focus {
+    color: white;
+}
+
+.login-button {
+    width: 20%;
+    float: right;
+    margin-top: 30px;
+    border-radius: 50px !important;
+    color: #245871;
+    font-weight: 600;
+}
+
+.dmViewer-style {  
+    float: right;
+    margin-top: 10px;
+    margin-right: 8px;
+    color: white;
+}
+
+.dmViewer-style:hover {
+    color: white;
+}
+
+.login-form {
+    float: none;
+    margin: 0 auto;
+}
+
+.login-form  input {
+    border-radius: 5px !important;
+}
+
+.background-one {
+    position: absolute;
+    top: 23%;
+    left: 45%;
+    height: 70%;
+    pointer-events: none;
+}
+
+.background-two {
+    position: absolute;
+    height: 100%;
+    right: 0;
+    pointer-events: none;
+}
