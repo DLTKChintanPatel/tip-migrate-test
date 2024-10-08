@@ -37,6 +37,7 @@ import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/s
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../common/enums-angular";
 import { map } from "rxjs/operators";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 type CmValidationError = {
     [key: string]: string
@@ -1200,16 +1201,16 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     prepareWarningMessage(notFoundFields: string[]): string {
-        let warningMessage = '';
         this.focusId = notFoundFields[0];
-        notFoundFields.forEach(key => {
-            if (key == 'cmPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
-        });
+        let cmpoIndex = notFoundFields.indexOf('cmPo');
+        let myList: string[] = ['PO Number', 'Line Number', 'Release Number'];
+        if (cmpoIndex > -1) {
+            notFoundFields.splice(cmpoIndex, 1);
+            notFoundFields.unshift('PO Number', 'Line Number', 'Release Number');
+        }
+        let multiFieldMessage = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        let singleFieldMessage = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        let warningMessage = prepareSingularMessage(notFoundFields, singleFieldMessage, multiFieldMessage, this);
         return warningMessage;
     }
 
