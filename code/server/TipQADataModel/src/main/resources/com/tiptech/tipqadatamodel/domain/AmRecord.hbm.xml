@@ -323,4 +323,25 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_AM_RECORD_AMSN_BUSINESS_UNIT_AUDIT_STATUS" ON "AM_RECORD" ("AMSN", "BUSINESS_UNIT", "AUDIT_STATUS", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_AM_RECORD_SUPPLIER_SITE_CODE" ON "AM_RECORD" ("SUPPLIER", "SITE_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_AM_RECORD_ASSIGNED_TO" ON "AM_RECORD" ("ASSIGNED_TO", "AUDIT_PERFORMED_BY", "TO_BE_AUDITED", "INSP_BY")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

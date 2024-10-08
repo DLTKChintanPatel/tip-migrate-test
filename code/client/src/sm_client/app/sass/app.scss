@@ -98,18 +98,6 @@ input[type="number"]::-webkit-outer-spin-button {
        url('../../fonts/Open-Sans-300/Open-Sans-300.svg#OpenSans') format('svg');
 }
 
-@font-face {
-  font-family: "summernote";
-  font-style: normal;
-  font-weight: 400;
-  font-display: auto;
-  src: url('/fonts/summernote.eot');
-  src: url('/fonts/summernote.eot?#iefix') format("embedded-opentype"),
-       url('/fonts/summernote.woff2') format("woff2"),
-       url('/fonts/summernote.woff') format("woff"),
-      url('/fonts/summernote.ttf') format("truetype");
-}
-
 body, h1, h2, h3, h4, h5, h6 {
     font-family: "Open Sans",sans-serif !important;
 }
@@ -578,8 +566,29 @@ input[type="button"].btn-block {
   width: 400px !important;
 }
 
+.tip-pop-up-box-width-235px {
+  width: 235px !important;
+}
+
+.tip-pop-up-box-width-620px {
+  width: 620px !important;
+}
+
+.tip-pop-up-box-width-484px {
+  width: 484px !important;
+}
+
+.tip-pop-up-box-width-180px {
+  width: 180px !important;
+}
+
 .tip-pop-up-box-md {
   width: 240px !important;
+}
+
+.tip-pop-up-box-5 {
+  width: 200px !important;
+  margin-left: 15px;
 }
 
 .modal.fade .modal-dialog {

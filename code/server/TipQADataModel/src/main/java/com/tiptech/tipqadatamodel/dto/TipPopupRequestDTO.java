@@ -10,22 +10,23 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
     private boolean fromReport;
     private Long lineNumber;
 
-    public TipPopupRequestDTO() {
-    }
+    public TipPopupRequestDTO() {}
 
-    public TipPopupRequestDTO(long popupId, long moduleSn, String letter, Boolean fromReport) {
+    public TipPopupRequestDTO(long popupId, long moduleSn, String letter, Boolean fromReport, String businessUnit) {
         this.popupId = popupId;
         this.moduleSn = moduleSn;
         this.letter = letter;
         this.fromReport = fromReport;
+        super.setBusinessUnit(businessUnit);
     }
 
-    public TipPopupRequestDTO(long popupId, long moduleSn, String letter, Boolean fromReport, Long lineNumber) {
+    public TipPopupRequestDTO(long popupId, long moduleSn, String letter, Boolean fromReport, long lineNumber, String businessUnit) {
         this.popupId = popupId;
         this.moduleSn = moduleSn;
         this.letter = letter;
         this.fromReport = fromReport;
         this.lineNumber = lineNumber;
+        super.setBusinessUnit(businessUnit);
     }
 
     public String getLetter() {

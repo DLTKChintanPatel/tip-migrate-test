@@ -938,6 +938,7 @@
 </ng-template>
 
 
+<ri-traceable-element-select-modal *ngIf="domain.traceableElementSelectModal.componentLoaded"></ri-traceable-element-select-modal>
 <ri-initiation-modal *ngIf="domain.riInitiationModal.componentLoaded" 
     [lang]="vari[0]" 
     (okfunction)="RIInitiationClickOK($event)"

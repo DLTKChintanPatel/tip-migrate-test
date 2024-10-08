@@ -44,7 +44,7 @@ import { Enums, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
@@ -54,6 +54,9 @@ import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -1516,6 +1519,19 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         }
 
+        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
+            let isValid = true;
+            for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
+                if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
+                    isValid = false;
+                    break;
+                }
+            }
+            if(!isValid) {
+                this.warningMessage = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                ok = false;
+            }
+        }
         return ok;
     }
 
@@ -2748,7 +2764,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             this.hasSelected = e.selectedRowsData.length > 0;
@@ -3038,7 +3054,49 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
     }
 
-    createNC ( uniqueCriteriaList, instructionsList?, isSerialNumValidated? ) {
+    async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        criteriaList.forEach(criterion => {           
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if(this.inspectionData.ipTypeObj.critInstToNc === 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.attachmentGrp ? criterion.attachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "IP"
+                };
+                attachListToCombine.push(attachment);
+            }
+            if(this.inspectionData.ipTypeObj.critRmrkToNc === 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "IP"
+                }
+                attachListToCombine.push(attachment);
+            }
+            let list: CombineAttachmentRequestDTO = {
+                attachListToCombine: attachListToCombine,
+                destBusinessUnit:    criterion.businessUnit,
+                destModuleType:      "NC"
+            }
+            allAttachListToCombine.push(list);
+        });
+        if(allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.ipInspectResultService.getCombinedAttachmentGrp(params));
+            let combinedAttachGrpList = data.combinedAttachmentGrpList;
+            for ( let i = 0; i < criteriaList.length; i++) {
+                listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+            }
+            return Promise.resolve();
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    async createNC ( uniqueCriteriaList, instructionsList?, isSerialNumValidated? ) {
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
         //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
         // if (this.traceableRecord && this.allCriteriaUsed && this.allCriteriaProcessed) {
@@ -3153,6 +3211,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 "serials":         serials_
             } );
         } );
+
+        await this.createInstResultCombinedAttachmentGrp(defects, uniqueCriteriaList);
+
         const nonconformanceListDto: NonconformanceListDto = {
             "ncsn":                this.ncsn ? this.ncsn : 0,
             "modLinkSn":           this.inspectionData.ipRec.ipsn,
@@ -3175,7 +3236,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "drawingRev":          this.inspectionData.ipRec.drawingRev,
             "transactionList":     this.getSelectedMrbSerials(),
             "ncQty":               0,
-            "inspectionQty":       0
+            "inspectionQty":       this.inspectionData.ipRec.lotQty
         };
         if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen

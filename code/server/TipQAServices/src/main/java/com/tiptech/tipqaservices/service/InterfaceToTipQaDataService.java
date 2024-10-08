@@ -4565,7 +4565,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
-                    GWorkOrderType baseWorkOrderType = workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList);
+                    GWorkOrderType baseWorkOrderType = !isNull(baseWorkOrder) ? workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList) : null;
                     partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
 
                     if(!isNullorEmpty(transTmp.getLotCode())
@@ -9211,6 +9211,7 @@ public class InterfaceToTipQaDataService {
                 ipCriteria.setValidateAlphanumVal("F");
                 ipCriteria.setConfigurationReportable("F");
                 riCriteria.setPreloadQtyType("1");
+                updateSpecificCriteriaPercentQty(stgSpecificCriteria);
 
                 if (stgSpecificCriteria.getAppliesToIp().equals("T")) {
                     List<IpCriteria> ipCriteriaList = inspectionDAO.getIpCriteriaForGenericIntf(
@@ -9317,6 +9318,12 @@ stgSpecificCriteria.getSiteCode() : null,
             completeAgentLogForAgent("Specific Criteria", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private void updateSpecificCriteriaPercentQty(StgSpecificCriteria stgSpecificCriteria) {
+        if( isNull(stgSpecificCriteria.getPercentQty()) && ("%".equals(stgSpecificCriteria.getPlanCode()) || "F".equals(stgSpecificCriteria.getPlanCode()))) {
+            stgSpecificCriteria.setPercentQty(100L);
+        }
     }
 
     private SaveIpCriteriaRequestDTO prepareSaveIpCriteriaRequestDTO(boolean isNew, IpCriteria ipCriteria) {

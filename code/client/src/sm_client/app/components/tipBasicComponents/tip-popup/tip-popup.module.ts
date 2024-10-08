@@ -5,6 +5,10 @@ import { TipPopupComponent } from "./tip-popup.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipPopupUiElementsModule } from "../tip-popup-ui-elements/tip-popup-ui-elements.module";
 import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { GridModule } from "../grid/grid.module";
+import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
+import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 
@@ -15,6 +19,10 @@ import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCente
         DxHtmlEditorModule,
         TipPopupUiElementsModule,
         WorkCenterFindFormModule,
+        GridModule,
+        LocationFindFormModule,
+        FactoryFindFormModule,
+        TipAttributeDirectivesModule,
     ],
     declarations: [ TipPopupComponent ],
     exports: [

@@ -371,4 +371,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_G_VENDOR_V_NUMBER" ON "G_VENDOR" ("V_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

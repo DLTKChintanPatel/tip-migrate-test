@@ -185,6 +185,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     isDateCodeEntryVisible: boolean;
     defectCode: string;
     defectCodeList: string[];
+    orginalDefectCodeList: GDefectCodes[];
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindFormComponent.componentSetter(element);
@@ -229,6 +230,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     operationFindFormParams: any = {};
     lookUpParams: any = {};
     inspectionQuantity: number;
+    serialWorkOrderSelectionLock: boolean;
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
         public notificationService: NotificationService) {
         super('testInspectCreate', domain, tipSharedService, notificationService);
@@ -274,6 +276,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.loadSnSetup();
         this.addNewDefCode = false;
         this.copyNewDefCode = false;
+        this.serialWorkOrderSelectionLock = false;
       
     }
 
@@ -418,6 +421,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         };
         this.testInspectCreateService.getTestInspectionSetup(params).subscribe(results => {
             let data = results;
+            this.orginalDefectCodeList = data.defectCodeList;
             this.dataObject.defectCodeList = data.defectCodeList;
             this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
             this.dataObject.standardRemarksList = data.standardRemarksList;
@@ -549,7 +553,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
-        this.getSelectedSerials();
+        this.disableRetestCheckbox = !value;
     }
 
     clickSelectSite(): void {
@@ -1005,7 +1009,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getSelectedSerials(): void {
-        if (((this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "") || this.dataObject?.isSerialOnly == false) && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
+        if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
             let params: GetGSerialAssignRecordsRequestDTO = {
                 "workOrder":      this.dataObject.workOrder,
                 "businessUnit":   this.userData.businessUnit,
@@ -1022,17 +1026,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.warningMessage = data.message;
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 } else {
-                    if (data.gSerialSelectedList || !this.dataObject.isSerialOnly) {
-
-                        if(!this.dataObject.isSerialOnly){
-                            let temp = [];
-                            data.gSerialAssignList.filter(item => temp.push(item.serialnum));
-                            this.dataObject.selectedSerials = temp;
-                        } else {
-                            this.dataObject.selectedSerials = data.gSerialSelectedList;
-                        }
-                        
+                    if (data.gSerialSelectedList) {
+                        this.dataObject.selectedSerials = data.gSerialSelectedList;
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
+                        if(data.gSerialSelectedList.length > 0) {
+                            this.turnSerialNumberModeOn();
+                        }
                         let reinspect = false;
                         if (!data.gSerialUnassigned) {
                             data.gSerialUnassigned = [];
@@ -1057,8 +1056,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
         } else {
             this.getWorkOrder();
-            this.disableRetestCheckbox = false;
-            this.isRetest = false;
         }
     }
 
@@ -1171,6 +1168,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.component = [];
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
+        this.serialWorkOrderSelectionLock = false;
     }
 
     clearAll(): void {
@@ -1184,6 +1182,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.parentSerialNumber = null;
         this.dataObject.parentPartNumber = null;
         this.clearComponents();
+        this.resetDefectCodeAndOperationCode();
     }
 
     clearComponents(): void {
@@ -2618,6 +2617,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
         } else {
             this.isOperationFail = false;
+            this.resetDefectCodeAndOperationCode();
         }
     }
 
@@ -2674,7 +2674,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
                         this.getWoOpStep(false);
-                        this.getSelectedSerials();
                     }
                 });
         }
@@ -2695,7 +2694,15 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.dataObject.itemMasterPartRev = workOrderRecord.partRevision;
             this.lastPartNumber = this.dataObject.partNumber;
             // this.openWorkOrderOperationStepFindForm();
+            if(workOrderRecord.traceBySerialNumber == "T") {
+                this.turnSerialNumberModeOn();
+            }
         }
+    }
+
+    turnSerialNumberModeOn(): void {
+        this.toggleSerialWorkOrder(true);
+        this.serialWorkOrderSelectionLock = true;
     }
 
     validateInspQty(): void {
@@ -2891,6 +2898,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     defectConfirmNo() {
         if(!this.isMultiple) {
             this.dataObject.selectedDefectCode = this.preDefCode;
+            this.defectCode = this.preDefCode.defectCode;
         } else {
             this.addNewDefCode = false;
             this.copyNewDefCode = false;
@@ -2985,4 +2993,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
         return true;
     }
+
+    resetDefectCodeAndOperationCode() {
+        this.dataObject.defectCodeList = this.orginalDefectCodeList;
+        this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
+        this.lastOperationCode = "";
+    }
 }
+
