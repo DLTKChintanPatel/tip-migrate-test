@@ -1722,7 +1722,7 @@ public class NonconformanceReportService {
                  letter.setIncludePopUpInformation(true);
                  letter.setPopupId(ncType.getTypeDisPopup());
                  List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypeDisPopup()
-                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber()));
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber(), ncRecord.getBusinessUnit()));
                  if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
                      letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
                  }
