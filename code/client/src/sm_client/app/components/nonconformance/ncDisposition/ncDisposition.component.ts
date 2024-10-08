@@ -6468,7 +6468,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else {
             let lineNumber =  this.ncLineItem.lineNumber;
             let additionalParams: PopupAdditionalParamsType = {};
-            if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+            
+            if (popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                this.populateDropdownDataForNcClosurePop4(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth ="1500px";
@@ -6482,6 +6485,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 lineNumber = null;
                 this.populateDropDownDataForNcPredisp13(additionalParams);
             }
+            
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }

@@ -7,6 +7,7 @@ import { NcGenericPop6 } from '../domain/ncGenericPop6.model';
 import { NcMarineLocationPopup } from '../domain/ncMarineLocationPopup.model';
 import { NcClsPopup } from '../domain/ncClsPopup.model';
 import { NcPdPopup } from '../domain/ncPdPopup.model';
+import { NcGenericPop5 } from '../domain/ncGenericPop5.model';
 import { NcGenericPop1 } from '../domain/ncGenericPop1.model';
 import { CaConclusionPopup } from './caConclusionPopup.model';
 import { NcGenericPop10 } from '../domain/ncGenericPop10.model';
@@ -26,6 +27,7 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncConclusionPopupList?: NcConclusionPopup[];
     ncGenericPop6List?: NcGenericPop6[];
     ncConcProdPemitPopupList?: NcClsPopup[];
+    ncGenericPop5List?: NcGenericPop5[];
     ncGenericPopup1List?: NcGenericPop1[];
     caConclusionPopupList?: CaConclusionPopup[];
     ncGenericPop10List?: NcGenericPop10[];

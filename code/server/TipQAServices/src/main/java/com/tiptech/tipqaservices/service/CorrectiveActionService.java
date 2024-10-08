@@ -4895,15 +4895,13 @@ public class CorrectiveActionService extends BaseDAO {
         );
         if(!ListUtils.isListNullOrEmpty(caDiscrepancyPopup1Data)) {
             response.setCaGenericPop1List(caDiscrepancyPopup1Data);
-        } else {
+        } else if(!request.isFromReport()) {
             CaGenericPop1 emptyData = new CaGenericPop1();
-            if(!request.isFromReport()) {
-                if(!StringHelper.isNullorEmpty(request.getLetter())) {
-                    emptyData.setCaLetter(request.getLetter());
-                }
-                emptyData.setBusinessUnit(request.getBusinessUnit());
-                emptyData.setCasn(request.getModuleSn());
+            if(!StringHelper.isNullorEmpty(request.getLetter())) {
+                emptyData.setCaLetter(request.getLetter());
             }
+            emptyData.setBusinessUnit(request.getBusinessUnit());
+            emptyData.setCasn(request.getModuleSn());
             response.setCaGenericPop1List(List.of(emptyData));
         }
         return response;
