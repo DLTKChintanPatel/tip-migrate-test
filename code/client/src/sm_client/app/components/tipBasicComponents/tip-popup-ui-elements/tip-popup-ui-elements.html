@@ -338,6 +338,6 @@
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 	</div>
 	<div class="{{element.cssClassLabelRight}}" [ngStyle]="element.cssStyleLabelRight">
-		<label [ngStyle]="element.cssStyleLabelRight" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang[element.displayLabelIDRight] || element.labelRight || '&nbsp;'}}</label>
+		<label [ngStyle]="" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang[element.displayLabelIDRight] || element.labelRight || '&nbsp;'}}</label>
 	</div>
 </div>
