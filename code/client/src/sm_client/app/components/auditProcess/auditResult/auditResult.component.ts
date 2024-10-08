@@ -2190,7 +2190,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
                 if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
                     this.auditCriteriaGridData[i].amResult.caRequired = "T";
-                    if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
+                    if (this.auditCriteriaGridData[i].amResult.caNumber == null || this.auditCriteriaGridData[i].amResult.caNumber === "") {
                         isCaRequired = true;
                         break;
                     }
