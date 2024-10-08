@@ -2151,7 +2151,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    openPopupView(popupVal: number): void{
+    openPopupView(popupVal: number): void {
         if (popupVal === 67) {
             this.openPopup67();
         } else if (popupVal === 84) {
@@ -2163,6 +2163,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth = "1500px";
+            } else if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                this.populateDropdownDataForNcClosurePop4(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                 additionalParams = {"modalWidth": "1200px"};
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);

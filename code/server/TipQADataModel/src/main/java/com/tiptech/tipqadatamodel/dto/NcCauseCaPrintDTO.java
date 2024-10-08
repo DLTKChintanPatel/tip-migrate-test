@@ -28,7 +28,7 @@ public class NcCauseCaPrintDTO {
     private List<NcCaPopupPrintReportDTO> ncCaPopupDataList;
     private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
     private List<NcGenericPop6> ncGenericPop6List;
-
+    private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
 
     public String getLetter() {
@@ -197,5 +197,13 @@ public class NcCauseCaPrintDTO {
 
     public void setNcGenPopup1List(List<NcGenPop1PrintReportDTO> ncGenPopup1List) {
         this.ncGenPopup1List = ncGenPopup1List;
+    }
+
+    public List<NcGenericPop5ReportDTO> getNcGenericPop5ReportDTOList() {
+        return ncGenericPop5ReportDTOList;
+    }
+
+    public void setNcGenericPop5ReportDTOList(List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList) {
+        this.ncGenericPop5ReportDTOList = ncGenericPop5ReportDTOList;
     }
 }
