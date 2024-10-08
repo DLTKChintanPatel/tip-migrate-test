@@ -2490,26 +2490,19 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
 
         if(includePopUpInformation && "T".equalsIgnoreCase(caType.getAllowPopupPrinting())) {
-            if("Identification".equalsIgnoreCase(tabName)) {
-                //
-            } else if("Discrepancy".equalsIgnoreCase(tabName)) {
-                List<Long> popupIdList = List.of(
-                        EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(),
-                        EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue()
-                );
+            // if a popup needs to be printed even if it is not selected in CA Type>Popup Details,
+            // add the popup id in popupIdList
+            if("Identification".equalsIgnoreCase(tabName) && caType.getTypeIdnPopup() != 0 && "T".equalsIgnoreCase(caType.getPrintIdnPopup())) {
+                List<Long> popupIdList = List.of(caType.getTypeIdnPopup());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
+            } else if("Discrepancy".equalsIgnoreCase(tabName) && !isNull(caType.getTypeDisPopup()) && "T".equalsIgnoreCase(caType.getPrintDisPopup())) {
+                List<Long> popupIdList = List.of(caType.getTypeDisPopup());
                 tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), letter, caRecord.getBusinessUnit());
-            } else if("CauseCorrectiveAction".equalsIgnoreCase(tabName)) {
-                List<Long> popupIdList = List.of(
-                        EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(),
-                        EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue()
-                );
+            } else if("CauseCorrectiveAction".equalsIgnoreCase(tabName) && !isNull(caType.getTypeCaPopup()) && "T".equalsIgnoreCase(caType.getPrintCaPopup())) {
+                List<Long> popupIdList = List.of(caType.getTypeCaPopup());
                 tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), letter, caRecord.getBusinessUnit());
             } else if("FollowUp".equalsIgnoreCase(tabName) && !isNull(caType.getTypeFlwPopup()) && "T".equalsIgnoreCase(caType.getPrintFlwPopup())) {
-                List<Long> popupIdList = List.of(
-                        EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(),
-                        EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(),
-                        EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue()
-                );
+                List<Long> popupIdList = List.of(caType.getTypeFlwPopup());
                 tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
             }
         }
