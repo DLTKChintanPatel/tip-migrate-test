@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 09/17/2024
+       date: 10/08/2024
    versions: 10.19
       issue: 2158014
        desc: Insert NC Closure Popup(4) data in G_DLL_FORMCODE_REL and G_DLL_CODETYPES tables
@@ -12,7 +12,7 @@ DECLARE
 	filename varchar(10);
 	res NUMBER;
 BEGIN
-	filename := 'o240917a-wip';
+	filename := 'o241008b';
 	res := update_begin_step(filename, '10.19');
 	IF res = 1 THEN
         BEGIN
