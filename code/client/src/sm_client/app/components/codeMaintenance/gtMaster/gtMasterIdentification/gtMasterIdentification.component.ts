@@ -2485,6 +2485,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
+                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

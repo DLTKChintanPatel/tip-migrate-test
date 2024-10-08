@@ -29,6 +29,9 @@ import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryPara
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import DataSource from 'devextreme/data/data_source';
 import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'gt-process-list',
@@ -120,6 +123,13 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.initialization();
 
         this.getStockRoomLocation();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+         });
+         if(this.domain.isRecordRefreshing) {
+             this.refreshData();
+         }
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -128,6 +138,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.domain.gtProcessDataGrid = this.gtProcessDataGrid;
         this.gtProcessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
         this.gtProcessGridConfig = this.getGridConfig(this);
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex].gtsn);
     }
 
     initialization(): void {
@@ -422,6 +433,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params.toolType = this.domain.gtData.gtype;
         }
         params.scheduledAssetsOnly = lodash.get(this.addCol.scheduledAssetsOnly, 'val', true);
+        if(this.domain.isRecordRefreshing) {
+            params.scheduledAssetsOnly = this.domain.previousQueryScheduleAssetOnly;
+        }
+        this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly ;
         this.gtProcessListService.queryGtProcessList(params).subscribe( data => {
             $log.info("queryGtProcess", data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -481,9 +496,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                         this.domain.setOperationStatusList(data.operationStatusList);
                         this.domain.gtToolUsageData = lodash.isEmpty(data.gtToolUsage) ? [] : data.gtToolUsage;
                         this.domain.gtCritRequiredTools = lodash.isEmpty(data.requiredTools) ? [] : data.requiredTools;
-                        if (navigateToPage) {
+                        if (navigateToPage && !this.domain.isRecordRefreshing) {
                             this.navigateToState('app.gtprocess.gtprocessident');
                         }
+                        this.domain.isRecordRefreshing = false;
                     }
                 });
         }
@@ -531,5 +547,33 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.domain.pmTypeChoices = [];
         this.domain.pmStatusChoices = [];
         this.domain.calStatusChoices = [];
+    }
+
+    refreshData() {
+        if (this.domain.lastQuery) {
+            this.loadGTProcessGrid(this.domain.lastQuery, 'QF');
+        }
+    }
+
+    checkRecordLockStatusForRefreshingList(lockSn: any): Promise<any> {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
+        let params : RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "GT"
+        };
+        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params).pipe(
+            map(response => response.body)
+            )).then( result => {
+            if (result && result) {
+                if (!(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId) && previouslock) {
+                    this.refreshSelectedRecord();
+                } 
+                return result;
+            }
+
+            return null;
+        });
     }
 }

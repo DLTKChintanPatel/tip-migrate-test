@@ -19,6 +19,8 @@ import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/aud
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 @Component({
     selector: 'audit-list',
     templateUrl: './auditList.html'
@@ -134,6 +136,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         } else {
             this.refreshData();
         }
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentAuditRecordIndex].amsn);
     }
 
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
@@ -315,11 +318,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                         } else {
                             this.clearHeaderInfo();
                         }
-                        if (this.domain.auditListGridData.length == 1 && params.previewQuery != true) {
+                        if (this.domain.auditListGridData.length == 1 && params.previewQuery != true && !this.domain.isRecordRefreshing) {
                             this.domain.currentAuditRecordIndex = 0;
                             let record = this.domain.auditListGridData[0];
                             this.domain.setSelectedListRow(record);
                             this.navigateBasedOnStatus(record);
+                        }
+                        this.domain.isRecordRefreshing = false;
                         }
                     }
                     setTimeout(() => {
@@ -368,5 +373,26 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     updatePivotDataSource() {
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.auditListGridData, this.buildAdditionalGridColumns());
+    }
+
+    checkRecordLockStatusForRefreshingList(lockSn: number) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "AM"
+        };
+        return firstValueFrom(this.auditProcessService.recordLockStatus(params)).then(data => {
+            if (data) {
+                if (!(data.isLocked && data.lockedBy != this.userData.loginId) && !( data.isLocked && data.lockedBy == this.userData.loginId) && previouslock) {
+                    this.domain.isRecordRefreshing = true;
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                } 
+                return data;
+            }
+
+            return null;
+        });
     }
 }

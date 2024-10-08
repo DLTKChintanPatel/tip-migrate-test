@@ -1178,4 +1178,26 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
         return doLogout;
     }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let params: FailureModeEffectsRequestDTO = {
+            "businessUnit": self.userData.businessUnit,
+            "fmesn":        this.domain.fmeData.fmeRecord.fmesn,
+        };
+        this.failureModeEffectsService.getFmeData( params )
+            .subscribe(data => {
+                if ( data.message ) {
+                    this.showWarningMessage(data.message);
+                } else if ( data.fmeRecord ) {
+                    this.setFmeDataInScreen(data);
+                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+            });
+    }
 }
