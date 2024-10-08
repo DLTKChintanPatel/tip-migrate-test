@@ -47,7 +47,7 @@ public class NcCreatePreDispPrintDTO {
     private boolean showCauseCode;
     private boolean showPreDisp;
     private List<NcGenericPop6> ncGenericPop6List;
-
+    private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
 
@@ -351,5 +351,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
         this.ncPredispPop9List = ncPredispPop9List;
+    }
+
+    public List<NcGenericPop5ReportDTO> getNcGenericPop5ReportDTOList() {
+        return ncGenericPop5ReportDTOList;
+    }
+
+    public void setNcGenericPop5ReportDTOList(List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList) {
+        this.ncGenericPop5ReportDTOList = ncGenericPop5ReportDTOList;
     }
 }
