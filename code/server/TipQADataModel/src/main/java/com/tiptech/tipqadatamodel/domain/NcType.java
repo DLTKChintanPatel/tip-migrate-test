@@ -430,6 +430,8 @@ public class NcType  extends DomainBase {
     private String validateAssignedToDueDateWd;
 
     private String validateAssignedToDueDateWcl;
+
+    private String requireCommentOnDateExtended;
      
     public NcType() {
     }
@@ -3317,6 +3319,14 @@ public class NcType  extends DomainBase {
 
     public String getRecordBusinessUnitKey() {
         return typeCode + '-' + businessUnit;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 
     @Override

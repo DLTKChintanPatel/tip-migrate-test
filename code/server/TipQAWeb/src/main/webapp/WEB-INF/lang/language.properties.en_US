@@ -12145,7 +12145,6 @@ RESUBMIT_OR_REVISION_REQ = Resubmit or Revision Req
 LINE_ITEM_COMPLETE = Line Item Complete
 E_R_#=E.R.#
 SEE_COMMENTS_ABOVE=(See Comments above)
-
 NC_CLOSURE_POPUP4_TITLE=NC Popup ID 31 - Component Failure Information
 TEST_TYPE=Test Type
 ACTIVITY=Activity
@@ -12162,3 +12161,9 @@ FAULT_CORRECTED_CODE=Fault Corrected Code
 TEST_TYPE_CODE=Test Type Code
 TEMPERATURE_CODE=Temperature Code
 READ_ONLY_FIELD=(Read Only)
+CA_DISCREPANCY_POPUP_1=CA Popup ID 34 - CA Discrepancy Popup (1)
+REQUIRE_COMMENT_ON_DATE_EXTENDED=Require comment on Date Extended
+REASON_DATE_EXTENDED=Reason Date Extended
+REASON_DATE_EXTENDED_REQUIRED_MESSAGE=Reason Date Extended Comment is required for modifying Date Extended.
+NONCONFORMANCE_QTY=Nonconformance Qty
+POP_UP_INCOMPLETE_PRIOR_PROCESS_CA=The Associated Pop Up must be completed before processing can occur for CA Letter: %s%

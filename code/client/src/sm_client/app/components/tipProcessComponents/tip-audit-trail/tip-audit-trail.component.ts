@@ -7,6 +7,7 @@ import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/au
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -51,6 +52,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   auditTrailGridHelpers: GridHelper[];
   allAuditTrailsLoaded: boolean;
   editReversalCommentMemoText: string;
+  expandedRows: Map<object, boolean>;
   @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
 
   constructor(private angularDataService: AngularDataService) {
@@ -103,6 +105,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       moduleParam.toString();
     }
     this.allAuditTrails = [];
+    this.expandedRows = new Map();
     this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
       this.allAuditTrailsLoaded = true;
       switch(moduleName) {
@@ -354,6 +357,12 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   private getAuditTrailCaptions(columnNames) {
     columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
       "dataField": nameObj.dataField, "caption": "R Status", "alignment": 'center'
+    } : nameObj.dataField == 'reasonDateExtended' ? {
+      "dataField": nameObj.dataField, 
+      "alignment": 'left',
+      cellTemplate: (container, options) => {
+        viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+      }
     } : nameObj.dataField.toLowerCase().includes('date') ? {
       "dataField": nameObj.dataField, "alignment": 'center', "dataType" : 'datetime', 
       "format":    "MM/dd/yyyy hh:mm:ss a"
@@ -370,7 +379,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     } : {
       "dataField": nameObj.dataField, "alignment": 'center'
     });
-    return columnNames;
+    const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded");
+    return filteredColumns;
   }
 
   private getAuditTrailGridData(index) {
