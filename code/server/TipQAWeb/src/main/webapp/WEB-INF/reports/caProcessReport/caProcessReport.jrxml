@@ -217,7 +217,7 @@
 		</band>
 		<band height="49" splitType="Stretch">
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="19" width="555" height="20" uuid="47b82070-a44f-4d98-b283-71858c3ce78a">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="5" y="19" width="555" height="20" uuid="47b82070-a44f-4d98-b283-71858c3ce78a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -293,7 +293,7 @@
 		</band>
 		<band height="52" splitType="Stretch">
 			<subreport>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="20" width="555" height="20" uuid="f242e204-4231-4aaa-95b8-153f323accff">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="5" y="20" width="555" height="20" uuid="f242e204-4231-4aaa-95b8-153f323accff">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -404,7 +404,7 @@
 				<textFieldExpression><![CDATA["Follow Up"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="21" width="555" height="20" uuid="8ab5db00-0e12-45fd-b765-4ccc9a499cff">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="5" y="21" width="555" height="20" uuid="8ab5db00-0e12-45fd-b765-4ccc9a499cff">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<subreportParameter name="printEffectiveness">
