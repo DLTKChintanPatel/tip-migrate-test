@@ -12,7 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -103,7 +105,7 @@ public class TipPopupMapUtilService {
             if(checkIfLineNumberWillBeAddedOrNot(request.getPopupId()) || request.isFromReport()) {
                 commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
             }
-        } else if(request.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue() && request.isFromReport()) {
+        } else if(shouldFilterWithDefaultLineNumber(request.getPopupId())) {
             commonNcPopupDataFetchMap.put("lineNumber", 0L);
         }
         // Add more NC popup data fetch map entries as needed.
@@ -169,5 +171,14 @@ public class TipPopupMapUtilService {
         } else {
             return true;
         }
+    }
+
+    boolean shouldFilterWithDefaultLineNumber(long popupId) {
+        long[] popList = {
+                EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue(),
+        };
+
+        return Arrays.stream(popList).anyMatch(x -> x == popupId);
     }
 }

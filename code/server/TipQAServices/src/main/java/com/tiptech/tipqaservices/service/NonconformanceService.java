@@ -10765,6 +10765,7 @@ public class NonconformanceService {
         for (NcFailureLevelPopup ncFailureLevelPopup: ncFailureLevelPopupList) {
             NcFailureLevelPopupDTO ncFailureLevelPopupDTO = new NcFailureLevelPopupDTO();
             BeanUtils.copyProperties(ncFailureLevelPopup, ncFailureLevelPopupDTO);
+
             ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + requestDTO.getLineNumber().toString());
             this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
             ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);

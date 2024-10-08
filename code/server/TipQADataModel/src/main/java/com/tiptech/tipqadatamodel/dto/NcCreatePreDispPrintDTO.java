@@ -50,6 +50,7 @@ public class NcCreatePreDispPrintDTO {
     private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
+    private List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
 
     public String getLetter() {
         return letter;
@@ -359,5 +360,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcGenericPop5ReportDTOList(List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList) {
         this.ncGenericPop5ReportDTOList = ncGenericPop5ReportDTOList;
+    }
+
+    public List<NcFailureLevelPopupDTO> getNcFailureLevelPopupDTOList() {
+        return ncFailureLevelPopupDTOList;
+    }
+
+    public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
+        this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
     }
 }

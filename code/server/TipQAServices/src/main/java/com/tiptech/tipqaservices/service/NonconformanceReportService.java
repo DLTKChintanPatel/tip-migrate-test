@@ -96,6 +96,7 @@ import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
@@ -1360,6 +1361,12 @@ public class NonconformanceReportService {
                     if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
                         letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
                     }
+                } else if (ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue())) {
+                    List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
+                            ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, 0, ncRecord.getBusinessUnit())).getNcFailureLevelPopupDTOList();
+                    if(!ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList)) {
+                        letter.setNcFailureLevelPopupDTOList(ncFailureLevelPopupDTOList);
+                    }
                 } else {
                     TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypePrePopup()
                             ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit());
@@ -1725,6 +1732,16 @@ public class NonconformanceReportService {
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber(), ncRecord.getBusinessUnit()));
                  if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
                      letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
+                 }
+             }
+
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue())) {
+                 letter.setIncludePopUpInformation(true);
+                 letter.setPopupId(ncType.getTypeDisPopup());
+                 List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber(), ncRecord.getBusinessUnit())).getNcFailureLevelPopupDTOList();
+                 if(!ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList)) {
+                     letter.setNcGenericPop5ReportDTOList(ncFailureLevelPopupDTOList);
                  }
              }
 
