@@ -129,11 +129,9 @@ public class TipPopupMapUtilService {
                 "NCtsClosure349", "NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
         String[] menuAccessKeyListForCaConclusionPopup = {"CAfrmCaProcess1", "CAtsFollowup336"};
         String[] menuAccessKeyListForNcPredispositionPopup9 = {"NCfrmNcProcess65", "NCtsCreatePrePredis349", "NCtsDisposition349", "NCtsClosure349"};
-<<<<<<< HEAD
-
-=======
         String[] menuAccessKeyListForCaGenericPopup2 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
->>>>>>> development/enosis/2069615-recreating-legacy-popups
+        String[] menuAccessKeyListForCaDiscrepancyPop1 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
+        
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), menuAccessKeyListForNcPopup);
@@ -154,13 +152,9 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), menuAccessKeyListForCaConclusionPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), menuAccessKeyListForNcPredispositionPopup9);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), menuAccessKeyListForNcClsPopup);
-<<<<<<< HEAD
-
-=======
-        String[] menuAccessKeyListForCaDiscrepancyPop1 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), menuAccessKeyListForCaDiscrepancyPop1);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), menuAccessKeyListForCaGenericPopup2);
->>>>>>> development/enosis/2069615-recreating-legacy-popups
+
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
     }
@@ -168,16 +162,10 @@ public class TipPopupMapUtilService {
     boolean checkIfLineNumberWillBeAddedOrNot(long popupId) {
         if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
             return false;
-<<<<<<< HEAD
-        }
-
-        return true;
-=======
         } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
             return false;
         } else {
             return true;
         }
->>>>>>> development/enosis/2069615-recreating-legacy-popups
     }
 }
