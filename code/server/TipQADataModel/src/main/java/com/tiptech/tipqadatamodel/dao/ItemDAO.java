@@ -5,7 +5,9 @@ import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExtAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
@@ -48,7 +50,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -66,6 +67,7 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+import static org.springframework.beans.BeanUtils.copyProperties;
 
 @Repository(value = "ItemDAO")
 public class ItemDAO extends BaseDAO {
@@ -587,26 +589,37 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public void saveOrUpdateItemMaster(GItemMaster gItemMaster, boolean isRecordNew) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
+    public void saveOrUpdateItemMasterWithAudit(GItemMaster gItemMaster, GItemMasterExt gItemMasterExt) {
+        Session session = sessionFactory.getCurrentSession();
+        saveOrUpdateItemMasterWithAudit(gItemMaster, gItemMasterExt, session);
+    }
 
-        try {
-            if (isRecordNew) {
-                session.save(gItemMaster);
-            } else {
-                session.update(gItemMaster);
-            }
-            tx.commit();
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
+    public void saveOrUpdateItemMasterWithAudit(GItemMaster gItemMaster, GItemMasterExt gItemMasterExt, Session session) {
+        if (session == null || gItemMaster == null) {
+            throw new IllegalArgumentException("Required object is null");
+        } else if (gItemMasterExt == null) {
+            gItemMasterExt = getItemMasterExt(gItemMaster.getPartNumber(), gItemMaster.getBusinessUnit(), session);
         }
+
+        if (gItemMaster.getGItemMasterPk() == 0) {
+            gItemMaster.setRevision(1);
+            session.persist(gItemMaster);
+            gItemMasterExt.setgItemMasterPk(gItemMaster.getGItemMasterPk());
+            session.persist(gItemMasterExt);
+        } else {
+            gItemMaster.setRevision(gItemMaster.getRevision() + 1);
+            session.merge(gItemMaster);
+            session.merge(gItemMasterExt);
+        }
+
+        GItemMasterAudit gItemMasterAudit = new GItemMasterAudit();
+        copyProperties(gItemMaster, gItemMasterAudit);
+        session.persist(gItemMasterAudit);
+
+        GItemMasterExtAudit gItemMasterExtAudit = new GItemMasterExtAudit();
+        copyProperties(gItemMasterExt, gItemMasterExtAudit);
+        gItemMasterExtAudit.setGItemMasterAuditPk(gItemMasterAudit.getGItemMasterAuditPk());
+        session.persist(gItemMasterExtAudit);
     }
 
     @Transactional
@@ -700,23 +713,6 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = querySingle(GItemMaster.class, conditions);
         return gItemMaster;
-    }
-
-    @Transactional
-    public void updateItemMaster(GItemMaster itemMaster) throws Exception  {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-
-        try {
-            session.update(itemMaster);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }
     }
 
     @Transactional
@@ -1605,7 +1601,7 @@ public class ItemDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             RiSkipLotHist riSkipLotHist = new RiSkipLotHist();
-            BeanUtils.copyProperties(riMaster, riSkipLotHist);
+            copyProperties(riMaster, riSkipLotHist);
             riSkipLotHist.setWhoModified(riMaster.getSkipWhoMod());
             riSkipLotHist.setDateModified(riMaster.getSkipDateMod());
             riSkipLotHist.setRevision(riMaster.getSkipRev());
@@ -2561,7 +2557,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER.PART_TYPE");
+        sql.append("G_ITEM_MASTER.PART_TYPE, ");
+        cnt++;
+        sql.append("G_ITEM_MASTER.REVISION");
         cnt++;
         return cnt;
     }
@@ -3646,27 +3644,6 @@ public class ItemDAO extends BaseDAO {
         return querySingle(GPnToOperation.class, conditions);
     }
 
-    @Transactional
-    public void createOrUpdateGPnToOperationRecord(GPnToOperation gPnToOperation, boolean isNew) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-
-        try {
-            if (isNew) {
-                session.save(gPnToOperation);
-            } else {
-                session.update(gPnToOperation);
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }
-    }
-
     public void deleteGPnToOperationRecord(GPnToOperation gPnToOperation) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -3691,7 +3668,7 @@ public class ItemDAO extends BaseDAO {
             tx.setTimeout(10000);
 
             for(GItemMaster gItemMaster: itemMasterList){
-                session.update(gItemMaster);
+                saveOrUpdateItemMasterWithAudit(gItemMaster, null, session);
             }
 
             tx.commit();
@@ -4903,6 +4880,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("RS.LIFE_USE, \n");
         sql.append("RS.WHO_MODIFIED, \n");
         sql.append("RS.DATE_MODIFIED, \n");
+        sql.append("RS.REVISION, \n");
         sql.append("UE.LABEL, \n");
         sql.append("UE.ELEMENT_TYPE, \n");
         sql.append("UE.SEGMENT_STYLE, \n");
