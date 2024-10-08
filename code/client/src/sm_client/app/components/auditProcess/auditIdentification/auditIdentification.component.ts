@@ -1811,7 +1811,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.lookUpUIElementById.get("supplier").isReadOnly = true;
                 this.lookUpUIElementById.get("vname").isReadOnly = true;
                 this.lookUpUIElementById.get("location").isReadOnly = true;
-                this.lookUpUIElementById.get("project").isReadOnly = true;
             }
         }
     }
