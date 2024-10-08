@@ -6,7 +6,7 @@ import { TipGridColumn } from "../../grid/grid.types";
 export const ncFailureLevelPopup: TipPopupUiElement = {
     "popupId":      62,
     "popupTitle":   "NC_FAILURE_LEVEL_POPUP_TITLE",
-    "model":        "ncFailureLevelPopupList",
+    "model":        "ncFailureLevelPopupDTOList",
     "moduleType":   "NC",
     "auditTrail":   true,
     "elements":     [] as TipQaUiElement[],
