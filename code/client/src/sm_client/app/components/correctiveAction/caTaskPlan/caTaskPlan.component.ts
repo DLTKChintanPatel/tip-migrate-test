@@ -14,7 +14,7 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { isNullOrEmpty, objectIsEmpty } from "../../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { CaTaskPlanTemplateResponseDTO } from "../../../common/dataservice/dto/CaTaskPlanTemplateResponseDTO.model";
@@ -106,6 +106,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	followUpTextChanged: boolean = false;
 	canEditTextBox: boolean;
     taskPlanGridDataCopy: CaTaskPlanDTO[];
+	reasonDateExtended: string;
+	dateExtendedRecordIndex: number;
+    hideLoadPanel: boolean;
+    cleanUp: boolean;
+    isSaveButtonClicked: boolean;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -562,36 +567,94 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 	}
 
-	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, fromInsertTask: boolean = false, isButtonClicked: boolean = false): Promise<void> {
+
+	validateTaskPlans () {
+		for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
+			if (!isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && this.caData?.caTypes?.caTypeExt?.reqTaskActionDueDate == "T"
+				&& isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)) {
+				let message = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE");
+				message = message.replace("%1%", this.caTaskPlanGridData[i].correctCode);
+				this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+				this.validFail = true;
+				return;
+			}
+			if (this.caTaskPlanGridData[i].dateExtended && this.caTaskPlanGridData[i].dateActionDue) {
+				let dateExtended = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateExtended));
+				let dateActionDue = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateActionDue));
+				if (dateExtended < dateActionDue) {
+					let message = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.caTaskPlanGridData[i].correctCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.caTaskPlanGridData[i].taskSequence;
+					this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+					this.validFail = true;
+					return;
+				}
+			}
+		}
+	}
+
+	dateExtendedValidation () {
+        let isDateExtendedUpdated = false;
+        let index = -1;
+        for (let i = 0;i < this.caTaskPlanGridData.length;i++) {
+            if (isNullOrUndefined(this.caTaskPlanGridData[i].tpsn)) {
+                if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[index].isDateExtendedUpdated) {
+                    isDateExtendedUpdated = true;
+                }
+            } else {
+                let ncTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
+                index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == ncTaskPlanPk);
+                if (index == -1 || !this.caTaskPlanGridData[index].isDateExtendedUpdated) {
+                    continue;
+                }
+                let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
+                let updatedDateExtendedValue = this.caTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.caTaskPlanGridData[i].dateExtended)) : null;
+                if (updatedDateExtendedValue && dateExtendedValue != updatedDateExtendedValue) {
+                    isDateExtendedUpdated = true;
+                    break;
+                }
+            }
+        }
+        if (isDateExtendedUpdated) {
+            this.dateExtendedRecordIndex = index;
+            this.reasonDateExtended = '';
+            showModal('#reasonDateExtendedModal');
+            return false;
+        }
+         return true;
+    }
+
+	reasonDateExtendedModalOkClicked() {
+        if (this.reasonDateExtended.trim() == '') {
+            this.reasonDateExtendedCancel();
+        } else {
+            this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+            this.caTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            hideModal('#reasonDateExtendedModal');
+            this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, this.isSaveButtonClicked, true);
+        }
+    }
+
+    reasonDateExtendedCancel() {
+        this.warningMessage = this.vari[0].REASON_DATE_EXTENDED_REQUIRED_MESSAGE;
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, isButtonClicked: boolean = false, isFromDateExtension: boolean = false): Promise<void> {
 		// let deferred = this.$q.defer();
 		// deferred.resolve([]);
 		this.validFail = false;
 		$log.info('saveTaskPlans');
 		if (this.isModified) {
-			for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
-				if (!isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && this.caData?.caTypes?.caTypeExt?.reqTaskActionDueDate == "T"
-					&& isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)) {
-					let message = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE");
-					message = message.replace("%1%", this.caTaskPlanGridData[i].correctCode);
-					this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-					this.validFail = true;
-					return Promise.resolve();
-				}
-				if (this.caTaskPlanGridData[i].dateExtended && this.caTaskPlanGridData[i].dateActionDue) {
-					let dateExtended = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateExtended));
-					let dateActionDue = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateActionDue));
-					if (dateExtended < dateActionDue) {
-						let message = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.caTaskPlanGridData[i].correctCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.caTaskPlanGridData[i].taskSequence;
-						this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-						this.validFail = true;
-						return Promise.resolve();
-					}
-				}
+			this.hideLoadPanel = hideLoadPanel;
+			this.cleanUp = cleanup;
+			this.isSaveButtonClicked = isButtonClicked;
+			if (!isFromDateExtension) {
+				this.validateTaskPlans();
 			}
-			
-			// if (!doNotSaveAttachmentBars) {
-			//     promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings);
-			// }
+			if (this.validFail) {
+				return Promise.resolve();
+			} else if (this.caType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
+			 	return Promise.resolve();
+			}
 			return TipAttachmentBarComponent.saveAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
 				this.dateToString();
 				this.fillMemoText();
@@ -709,7 +772,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (this.validateRequiredFields()) {
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
 			dataGrid.saveEditData().then(() => {
-				this.saveTaskPlans(false, false, false, true);
+				this.saveTaskPlans(false, false, true);
 			});
 		}
 	}
@@ -843,12 +906,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 "escsn":                 1,
                 "taskSequence":          taskSequence,
                 "followupText":          null,
-                "taskPlanText":          selectedRows[i].caTaskCodeText
+                "taskPlanText":          selectedRows[i].caTaskCodeText,
+				"reasonDateExtended":      ''
             };
 			this.caTaskPlanGridData.push(taskObject);
         }
         this.isModified = true;
-        this.saveTaskPlans( true, false, true);
+        this.saveTaskPlans( true, false);
         this.isModified = false;
     }
 
