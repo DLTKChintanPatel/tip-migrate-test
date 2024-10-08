@@ -573,7 +573,7 @@ public class NonconformanceReportService {
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
         fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), ncType,
-                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintPrePop()), request.isLineNumReqInDisc());
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintPrePop()), request.getReqiuredLineInPre());
          // OT - 39335 - Commented code 
 //        if(ncPredispData.isEmpty()) {
 //            ncProcessReport.setShowCreatePre("F");
@@ -606,7 +606,7 @@ public class NonconformanceReportService {
                 ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()),
                 "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(),
                 reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(),
-                request.isIncludePopUpInformation(), ncType, request.isLineNumReqInDisp()
+                request.isIncludePopUpInformation(), ncType, request.getReqiuredLineInDisp()
         );
         JRBeanCollectionDataSource ncDispositionDataSource = null;
 
@@ -624,7 +624,7 @@ public class NonconformanceReportService {
         ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
         fillNcCauseCaFromUI(session, ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()),
                 attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(),
-                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()), ncType, request.isLineNumReqInCaco()
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()), ncType, request.getReqiuredLineInCaCo()
         );
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowCauseCa()) && "F".equals(ncProcessReport.getShowBlankWca())) || ncCauseCa.isEmpty()) {
@@ -657,7 +657,7 @@ public class NonconformanceReportService {
         fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()),
                 attachmentList, ncType.getNcTypePk(), request.isCustomerReportable(),
                 request.isIncludePopUpInformation() && "T".equals(ncType.getPrintClsPop()),
-                ncType, request.isIncludePopUpInformation(), request.isLineNumReqInCls()
+                ncType, request.isIncludePopUpInformation(), request.getReqiuredLineInCls()
         );
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowClosure()) && "F".equals(ncProcessReport.getShowBlankWcl())) || approvalRows.isEmpty()) {
@@ -1195,7 +1195,7 @@ public class NonconformanceReportService {
     
     private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy,
                                              List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk,
-                                             boolean customerReportable, NcType ncType, boolean shouldIncludePopup, boolean isLineNumReq) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+                                             boolean customerReportable, NcType ncType, boolean shouldIncludePopup, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1352,8 +1352,8 @@ public class NonconformanceReportService {
             if(shouldIncludePopup) {
                 TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypePrePopup()
                         ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit());
-                if (isLineNumReq) {
-                    tipPopupRequestDTO.setLineNumber(1L);
+                if (!isNull(requiredLine) && requiredLine != -1) {
+                    tipPopupRequestDTO.setLineNumber(requiredLine);
                 }
                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
                 addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
@@ -1396,7 +1396,7 @@ public class NonconformanceReportService {
      private void fillNcCauseCaFromUI(Session session, ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord,
                                       List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList,
                                       long ncTypePk, boolean customerReportable, boolean shouldIncludePopUpInfoInReport,
-                                      NcType ncType, boolean isLineNumReq) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+                                      NcType ncType, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(session, ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1437,8 +1437,8 @@ public class NonconformanceReportService {
                  if(!isNull(ncType.getTypeCaPopup()) && checkPopupId(ncType.getTypeCaPopup())) {
                      TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypeCaPopup()
                              ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit());
-                     if (isLineNumReq) {
-                         tipPopupRequestDTO.setLineNumber(1L);
+                     if (!isNull(requiredLine) && requiredLine != -1) {
+                         tipPopupRequestDTO.setLineNumber(requiredLine);
                      }
                      TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
                      addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
@@ -1519,7 +1519,7 @@ public class NonconformanceReportService {
      private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy,
                                             List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy,
                                             List<Long> attachmentList, long ncTypePk, boolean customerReportable,
-                                            boolean includePopup, NcType ncType, boolean isLineNumReq) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+                                            boolean includePopup, NcType ncType, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1727,7 +1727,7 @@ public class NonconformanceReportService {
              if(includePopup && ncType.getTypeDisPopup() != null && checkPopupId(ncType.getTypeDisPopup())) {
                  TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit());
-                 if (isLineNumReq) {
+                 if (requiredLine != -1) {
                      tipPopupRequestDTO.setLineNumber(ncLineD.getLineNumber());
                  }
                  TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
@@ -1845,7 +1845,7 @@ public class NonconformanceReportService {
     
     private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters,
                                          boolean printIfNoData, List<Long> attachmentList, long ncTypePk, boolean customerReportable,
-                                         boolean isIncludePopUpInformation, NcType ncType, boolean printPopUpInformation, boolean isLineNumReq) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+                                         boolean isIncludePopUpInformation, NcType ncType, boolean printPopUpInformation, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1937,7 +1937,7 @@ public class NonconformanceReportService {
                  letter.setPopupId(ncType.getTypeClsPopup());
                  TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO(ncType.getTypeClsPopup()
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, ncRecord.getBusinessUnit());
-                 if (isLineNumReq) {
+                 if (requiredLine != -1) {
                      tipPopupRequestDTO.setLineNumber(nclineCls.getLineNumber());
                  }
                  TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
