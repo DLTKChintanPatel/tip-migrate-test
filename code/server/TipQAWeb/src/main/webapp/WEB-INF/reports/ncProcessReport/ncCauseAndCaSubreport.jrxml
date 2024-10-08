@@ -30,6 +30,7 @@
 	<field name="ncMarineLocationPopupList" class="java.util.ArrayList"/>
 	<field name="popupId" class="java.lang.Long"/>
 	<field name="ncGenPopup1List" class="java.util.ArrayList"/>
+	<field name="ncGenericPop5ReportDTOList" class="java.util.List"/>
 	<group name="ReportContents2"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -277,6 +278,29 @@
 				<reportElement x="14" y="20" width="524" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncConclusionPopupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncConclusionPopupSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="4d59e71a-6ad5-4dd6-a8b9-cd0546b6ada7">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement rotation="None">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Component Failure Information"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="2" y="15" width="542" height="22" uuid="9aacc7e1-c91e-45d1-9c8f-69fb7d556974">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenericPop5ReportDTOList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncClosurePop4.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="50">
