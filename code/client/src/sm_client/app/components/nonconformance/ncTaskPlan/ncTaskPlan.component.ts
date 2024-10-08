@@ -174,6 +174,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         config({
 			forceIsoDateParsing: false,
 		})
+        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.cancelAndNavBack();
+        });
 	}
 
 	ngOnDestroy(): void {

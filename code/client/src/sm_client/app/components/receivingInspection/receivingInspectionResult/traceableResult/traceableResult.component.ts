@@ -256,6 +256,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.subscribeToEventQueueService(this.riParametersDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.loadGridDataLocal();
+            this.loadData();
+            this.setAccess();
+        });
     }
 
     ngOnDestroy(): void {

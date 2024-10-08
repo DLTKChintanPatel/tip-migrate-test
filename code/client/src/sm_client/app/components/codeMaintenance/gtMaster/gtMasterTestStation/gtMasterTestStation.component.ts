@@ -126,6 +126,12 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.getStockRoomLocationsList();
+            this.getMasterTestStation();
+        });
     }
 
     ngOnDestroy(): void {
@@ -642,7 +648,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
-                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
+                    this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

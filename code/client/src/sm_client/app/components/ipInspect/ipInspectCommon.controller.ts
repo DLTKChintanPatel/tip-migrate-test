@@ -491,8 +491,9 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn) {
-        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedByOther) ? true : false;
         this.domain.lockedByOther = false;
+        this.domain.wasRecordLockedByOther = false
         this.domain.recordLockStatusMessage = "";
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -1022,6 +1023,9 @@ export class IpInspectCommonController extends BaseComponentController {
                 let goingTo = transitionInfo.goingToState;
                 $log.info( "goingtostate=", goingTo );
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
+                    if(!this.domain.wasRecordLockedByOther) {
+                        this.domain.wasRecordLockedByOther = this.domain.lockedByOther;
+                    }
                     this.unlockIP( false );
                     //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);

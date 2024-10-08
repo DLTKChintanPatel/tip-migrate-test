@@ -161,6 +161,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			this.setLanguageFromUiConfiguration();
 		});
 
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.domain.clearMemoText();
+			this.activate();
+        });
+
 	}
 
 	ngOnDestroy(): void {

@@ -295,6 +295,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.getData();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.unlockIP( false );
+            this.domain.selectedRowIndex = -1;
+            this.getData();
+        });
+
         this.retrievalMethods = [
             {
                 "Method": "Entry"

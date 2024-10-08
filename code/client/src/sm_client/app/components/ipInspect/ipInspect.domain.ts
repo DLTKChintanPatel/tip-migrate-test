@@ -215,6 +215,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipStatus: Map<string, string> = new Map();
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
+    wasRecordLockedByOther: boolean = false;
 
     constructor () {
         super();

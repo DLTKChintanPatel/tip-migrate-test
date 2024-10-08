@@ -416,6 +416,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.vari) {
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
 	}
 
 	ngOnDestroy(): void {

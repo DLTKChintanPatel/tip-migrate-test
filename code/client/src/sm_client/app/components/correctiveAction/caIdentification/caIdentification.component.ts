@@ -373,6 +373,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             this.domain.setAmIdentificationParams(this.stateParams.amIdentificationParams);
         }
 
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.continueWithoutSaving = true;
+			this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+        });
+
 	}
 
 	ngOnDestroy(): void {

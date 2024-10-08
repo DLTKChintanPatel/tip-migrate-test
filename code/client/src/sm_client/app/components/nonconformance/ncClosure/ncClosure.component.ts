@@ -209,6 +209,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.stateParams.reverse) {
             this.handleReverse();
         }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+        });
     }
 
     ngOnDestroy(): void {

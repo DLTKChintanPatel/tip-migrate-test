@@ -143,6 +143,12 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.process(null, true);
 			}
 		});
+
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.activate();
+        });
+		
 		this.activate();
 		config({
 			forceIsoDateParsing: false,

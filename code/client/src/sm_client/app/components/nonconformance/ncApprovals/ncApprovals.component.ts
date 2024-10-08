@@ -127,6 +127,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		config({
 			forceIsoDateParsing: false,
 		})
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
 	}
 
 	ngOnDestroy(): void {
