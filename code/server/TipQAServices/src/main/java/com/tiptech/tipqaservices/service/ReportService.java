@@ -1766,9 +1766,6 @@ public class ReportService {
         }
         MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
-        if(isNull(memoResponse) || StringHelper.isNullorEmpty(memoResponse.getText())) {
-            return null;
-        }
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.removeImageTagFromHtml(text);
     }
