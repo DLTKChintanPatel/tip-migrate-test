@@ -31,6 +31,7 @@ import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/t
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -248,14 +249,19 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 let filter = e.component.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (keys.length == 0 && this.domain.currentSelectedRecord == null) {
+                let isCurrentValueNotInGrid = (!isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.originalGridData.findIndex((data)=>
+                    data.businessUnit == this.domain.currentSelectedRecord.businessUnit && data.toolNum == this.domain.currentSelectedRecord.toolNum) == -1);
+                if ((keys.length == 0 && isObjectNullOrEmpty(this.domain.currentSelectedRecord)) || isCurrentValueNotInGrid) {
                     e.component.selectRowsByIndexes([0]);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                     this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                     this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-                } else {
-                    e.component.selectRows([this.domain.currentSelectedRecord], false);
+                } else if(!isObjectNullOrEmpty(this.domain.currentSelectedRecord)){
+                    setTimeout(( )=> {
+                        e.component.selectRows([this.domain.currentSelectedRecord], false);
+                    },250);
+                    
                 }
 
                 this.domain.mapSource.filter(filter ? filter : null);
@@ -353,9 +359,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                         item.pmDueDate = frmtDateToDate(item.pmDueDate);
                     }
                     this.updatePivotDataSource();
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
-                    this.domain.headerToolNum = "";
                     this.routingListGridData = this.domain.originalGridData;
                     this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,
