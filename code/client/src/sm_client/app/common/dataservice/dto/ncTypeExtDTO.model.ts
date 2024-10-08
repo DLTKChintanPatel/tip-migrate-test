@@ -414,4 +414,5 @@ export interface NcTypeExtDTO extends BaseDTO {
     validateAssignedToDueDateWd?: string;
     validateAssignedToDueDateWcl?: string;
     dfltCustomerReportableVal?: string;
+    requireCommentOnDateExtended?: string;
 }

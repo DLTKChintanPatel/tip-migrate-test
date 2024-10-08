@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcFailureLevelPopup;
@@ -38,6 +39,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
 
     private List<NcClsPopup> ncClsPopup1List;
+    private List<CaGenericPop1> caGenericPopup1List;
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -178,5 +180,11 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
         this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
+    public List<CaGenericPop1> getCaGenericPop1List() {
+        return caGenericPopup1List;
+    }
+
+    public void setCaGenericPop1List(List<CaGenericPop1> caGenericPopup1List) {
+        this.caGenericPopup1List = caGenericPopup1List;
     }
 }
