@@ -2143,7 +2143,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
             });
         }else{
-            this.openPopupView(popupVal);
+            if(this.ncType.typePurchPopup){
+                this.openPopupView(this.ncType.typePurchPopup);
+            }else{
+                this.openPopupView(popupVal);
+            }
         }
     }
 
@@ -2179,13 +2183,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeClsPopup
-                || !this.ncLineItem
-                || !this.ncLineItem?.ncLetter
-                || ( this.ncRecord?.ncStatus != 'WCL' && !this.domain.userHasEditAccess)
-                || this.isFromNcUIConfig
-                || !this.domain.relatedNcTypeAllowsEdit
-                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);
+        return !(this.ncType?.typeClsPopup ||
+            (!this.ncType?.typeClsPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'D'))
+            || !this.ncLineItem
+            || !this.ncLineItem?.ncLetter
+            || (this.ncRecord?.ncStatus != 'WCL' && !this.domain.userHasEditAccess)
+            || this.isFromNcUIConfig
+            || !this.domain.relatedNcTypeAllowsEdit
+            || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);
     }
 
     popupDataOkclicked(): void {
