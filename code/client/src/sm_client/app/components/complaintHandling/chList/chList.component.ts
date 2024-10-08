@@ -26,6 +26,9 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { ShopFloorWorkOrderItem } from "../../shopFloorExecution/shopFloorExecution.types";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
 
 @Component({
     selector: "ch-list",
@@ -213,6 +216,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             let params = this.domain.query;
             this.loadChListGrid(params);
         } 
+        
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentChRecordIndex].chsn);
     }
 
     updateMapSource(): void {
@@ -551,7 +556,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                         if (navigateToPage && !this.domain.isRecordRefreshing) {
                             this.navigateToIdentificationTab(rowData);
                         }
-                        this.domain.isRecordRefreshing = true;
+                        this.domain.isRecordRefreshing = false;
                     }
                 });
         }
@@ -756,6 +761,28 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             }
         }
         return true;
+    }
+
+    checkRecordLockStatusForRefreshingList(chsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       chsn,
+            "moduleCode":   "CH"
+        };
+        return firstValueFrom(this.complainthandlingservice.recordLockStatus(params)).then( result => {
+            if (result) {
+                if (!(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
+                } 
+
+                return result;
+            }
+            return null;
+        });
     }
 
 }

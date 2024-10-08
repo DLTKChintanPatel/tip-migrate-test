@@ -990,6 +990,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                     }
                     super.cleanup();
                     $log.info("goingtostate=", goingToState);
+                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

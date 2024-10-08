@@ -1187,6 +1187,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     refreshSelectedRecord(): void {
         
         let self = this;
+        this.domain.isRecordRefreshing = true;
 
         let params: FailureModeEffectsRequestDTO = {
             "businessUnit": self.userData.businessUnit,
@@ -1199,6 +1200,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 } else if ( data.fmeRecord ) {
                     this.setFmeDataInScreen(data);
                     this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
             });
     }

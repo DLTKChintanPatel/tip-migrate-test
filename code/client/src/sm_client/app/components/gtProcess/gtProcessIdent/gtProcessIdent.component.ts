@@ -572,9 +572,10 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 // this.saveData();
                 if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
+                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                     super.unlockRecord(this.domain.gtProcessIdent.gtsn);
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("GT" + this.domain.gtProcessIdent.gtsn + this.userData.businessUnit, this);
                 if (!transitionInfo.goingToState.includes("app.gtprocess")) {
                     this.clearStatusList();
