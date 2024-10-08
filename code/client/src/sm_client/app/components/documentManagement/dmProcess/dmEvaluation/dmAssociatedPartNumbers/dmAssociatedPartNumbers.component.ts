@@ -466,6 +466,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
             let index =  this.modifiedList.findIndex(row => this.selectedRelation.GDmItemMasterRelPk == row.GDmItemMasterRelPk);
             if(index==-1) {
                 this.modifiedList.push(this.gridData[this.selectedRelationIndex]);
+            } else {
+                this.modifiedList[index] = lodash.cloneDeep(this.gridData[this.selectedRelationIndex]);
             }
     }
 }
