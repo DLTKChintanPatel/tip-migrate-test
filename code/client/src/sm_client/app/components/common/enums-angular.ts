@@ -3086,9 +3086,12 @@ export  const INVENTORY_STATUS_TYPES = {
   'INV': 'INV'
 };
 
-export enum LINE_NUM_REQ_FOR_TIP_POPUP {
-  NC_MARINE_LOCATION_POPUP_64 = 64,
-  NC_CLS_POPUP_1 = 17,
+/*Add the line number required in Discrepancy or Cause Corrective if the popup is being displayed from multiple tab.
+If line number is not required for the Popup then value should be -1.*/
+export enum REQUIRED_LINE_NUM_FOR_TIP_POPUP {
+  NC_MARINE_LOCATION_POPUP_64 = 1,
+  NC_GENERIC_POPUP_1 = -1,
+  NC_PREDISP_POPUP_9 = 0
 }
 
 export enum TIP_POPUP_IDS {
