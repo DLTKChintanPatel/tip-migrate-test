@@ -11,7 +11,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
     "auditTrail":   true,
     "elements":     [] as TipQaUiElement[],
 
-    prepareElements(self: TipPopupComponent, isFromAuditTrail: boolean = false): void {
+    prepareElements (self: TipPopupComponent, isFromAuditTrail: boolean = false): void {
         const dataSource = isFromAuditTrail ? self.currentPopupHistData : self.currentPopupData;
         const dataSourceName = isFromAuditTrail ? "currentPopupHistData" : "currentPopupData";
         const isReadOnly = self.screenIsViewOnly || isFromAuditTrail;
@@ -40,7 +40,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
         ]         
     },
 
-    getAuditGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
+    getAuditGridColumns (lang: Map<string, string>): Array<TipGridColumn> {
         return [];
     }
 }
