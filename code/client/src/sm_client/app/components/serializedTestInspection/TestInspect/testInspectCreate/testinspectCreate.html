@@ -36,10 +36,10 @@
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly" [value]="true"> {{vari[0].SERIAL_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || serialWorkOrderSelectionLock" [value]="true"> {{vari[0].SERIAL_ONLY}}
                     </label>
                     <label class="radio-inline remove-left-margin">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || isRetest" [value]="false"> {{vari[0].WORK_ORDER_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || isRetest || serialWorkOrderSelectionLock" [value]="false"> {{vari[0].WORK_ORDER_ONLY}}
                     </label>
                 </div>
             </div>
