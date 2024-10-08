@@ -10,6 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -178,5 +179,9 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
             }
         ];
         return columns;
+    }
+    
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params).pipe(map(result => result.body));
     }
 }
