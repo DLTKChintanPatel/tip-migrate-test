@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop5;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
@@ -32,12 +33,14 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcGenericPop6> ncGenericPop6List;
     private List<CaGenericPop2> caGenericPop2List;
     private List<NcClsPopup> ncConcProdPemitPopupList;
+    private List<NcGenericPop5> ncGenericPop5List;
+
     private List<NcPdPopup> ncPdPopupList;
     private List<NcGenericPop10> ncGenericPop10List;
     private List<NcGenericPop1> ncGenericPopup1List;
     private List<CaConclusionPopup> caConclusionPopupList;
     private List<NcClsPopup> ncClsPopup1List;
-    private List<CaGenericPop1> caDiscrepancyPopup1List;
+    private List<CaGenericPop1> caGenericPopup1List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
 
     public List<NcCaPopup> getNcCaPopupList() {
@@ -150,6 +153,15 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     public void setNcGenericPop10List(List<NcGenericPop10> ncGenericPop10List) {
         this.ncGenericPop10List = ncGenericPop10List;
     }
+
+    public List<NcGenericPop5> getNcGenericPop5List() {
+        return ncGenericPop5List;
+    }
+
+    public void setNcGenericPop5List(List<NcGenericPop5> ncGenericPop5List) {
+        this.ncGenericPop5List = ncGenericPop5List;
+    }
+
     public List<NcGenericPop1> getNcGenericPopup1List() {
         return ncGenericPopup1List;
     }
@@ -173,12 +185,12 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
         this.ncClsPopup1List = ncClsPopup1List;
     }
 
-    public List<CaGenericPop1> getCaDiscrepancyPopup1List() {
-        return caDiscrepancyPopup1List;
+    public List<CaGenericPop1> getCaGenericPop1List() {
+        return caGenericPopup1List;
     }
 
-    public void setCaDiscrepancyPopup1List(List<CaGenericPop1> caDiscrepancyPopup1List) {
-        this.caDiscrepancyPopup1List = caDiscrepancyPopup1List;
+    public void setCaGenericPop1List(List<CaGenericPop1> caGenericPopup1List) {
+        this.caGenericPopup1List = caGenericPopup1List;
     }
 
     public List<NcCustInterfacePopup> getNcCustInterfacePopupList() {

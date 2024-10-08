@@ -164,6 +164,27 @@ export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement
     tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), breakLine);
 }
 
+export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
+    screenName: string): void {
+    angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
+    let j=0;
+    for (let i=0; i < customElements.length; i++) {
+        let element = customElements[i];
+        if (!objectIsEmpty(element)) {
+            let spanId: string = element.elementId.toString();
+            let dsSpanElementInstance = document.getElementById(spanId);
+
+            const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
+            renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+            let cusArray = [];
+            cusArray.push(element);
+            renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
+            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+            dsSpanElementInstance.appendChild(instWithDsElement);
+        }
+    }
+}
+
 export function addElementsToEditor(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
     screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[], tinyMceEditorElem?: any) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
