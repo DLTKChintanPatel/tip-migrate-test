@@ -1222,6 +1222,15 @@ public class CorrectiveActionService extends BaseDAO {
 
     private void updateTaskPlan(CaTaskPlanDTO caTaskPlanDTO, CaTaskPlan caTaskPlanOrig, CaTaskPlanUpdateDTO request, CaTaskPlanListDTO response, Correct caRecord, CaTypeHistDTO caTypeHistObj) throws SQLException, Exception {
         Date dateToday = dateUtils.getCurrentUTCDate();
+
+        //Change in date extended
+        if((!isNull(caTaskPlanDTO.getDateExtended()) && isNull(caTaskPlanOrig.getDateExtended())) || (( !isNull(caTaskPlanDTO.getDateExtended()) && !caTaskPlanDTO.getDateExtended().equals(caTaskPlanOrig.getDateExtended())))){
+            caTaskPlanDTO.setExtendedBy(request.getLoginId());
+        }else if(isNull(caTaskPlanDTO.getDateExtended())){
+            caTaskPlanDTO.setExtendedBy(null);
+            caTaskPlanDTO.setReasonDateExtended("");
+        }
+
         //Clear last escalation id on assignedTo field change
         if ((caTaskPlanDTO.getAssignTo() != null && caTaskPlanOrig.getAssignTo() != null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) {
             caTaskPlanDTO.setLastEscLoginid(null);
@@ -4872,13 +4881,43 @@ public class CorrectiveActionService extends BaseDAO {
 
     public TipPopupRequestResponseDTO getCaDiscrepancyPopup1Data(TipPopupRequestDTO request) {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        CaGenericPop1 object = new CaGenericPop1();
-        response.setCaDiscrepancyPopup1List(List.of(object));
+        Map<String, Object> filterProperty = new HashMap<>();
+        filterProperty.put("businessUnit", request.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(request.getLetter())) {
+            filterProperty.put("caLetter", request.getLetter());
+        }
+        List<CaGenericPop1> caDiscrepancyPopup1Data = codeMaintenanceUtilDAO.getTipPopupData(
+                CaGenericPop1.class,
+                filterProperty,
+                "casn",
+                request.getModuleSn(),
+                Map.of("caLetter", BaseDAO.OrderType.ORDER_BY_ASC)
+        );
+        if(!ListUtils.isListNullOrEmpty(caDiscrepancyPopup1Data)) {
+            response.setCaGenericPop1List(caDiscrepancyPopup1Data);
+        } else if(!request.isFromReport()) {
+            CaGenericPop1 emptyData = new CaGenericPop1();
+            if(!StringHelper.isNullorEmpty(request.getLetter())) {
+                emptyData.setCaLetter(request.getLetter());
+            }
+            emptyData.setBusinessUnit(request.getBusinessUnit());
+            emptyData.setCasn(request.getModuleSn());
+            response.setCaGenericPop1List(List.of(emptyData));
+        }
         return response;
     }
 
     public BaseDTO saveCaDiscrepancyPopup1Data(TipPopupRequestResponseDTO request) {
-        List<CaGenericPop1> caConclusionPopupList = request.getCaDiscrepancyPopup1List();
+        List<CaGenericPop1> caDiscrepancyPopup1List = request.getCaGenericPop1List();
+        for(CaGenericPop1 caDiscrepancyPopup1: caDiscrepancyPopup1List) {
+            if(!isNullorEmpty(caDiscrepancyPopup1.getIsCharasticTextRevised()) && caDiscrepancyPopup1.getIsCharasticTextRevised().equalsIgnoreCase("T")){
+                caDiscrepancyPopup1.setCharasticMtsn(memoService.saveMemo(request.getModuleType(), caDiscrepancyPopup1.getBusinessUnit(), caDiscrepancyPopup1.getCharasticText(), 0L));
+            }
+            if(!isNullorEmpty(caDiscrepancyPopup1.getIsExtentTextRevised()) && caDiscrepancyPopup1.getIsExtentTextRevised().equalsIgnoreCase("T")){
+                caDiscrepancyPopup1.setExtentMtsn(memoService.saveMemo(request.getModuleType(), caDiscrepancyPopup1.getBusinessUnit(), caDiscrepancyPopup1.getExtentText(), 0L));
+            }
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(caDiscrepancyPopup1List);
         return new BaseDTO();
     }
 
