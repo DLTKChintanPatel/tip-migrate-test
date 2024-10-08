@@ -1,14 +1,11 @@
-// LINT_TAG EFE9B2335750549DE1F607D9B02A8F6F35395F2E9B97DD5CB6524F157CDE17D1
 'use strict';
 import lodash from 'lodash';
-
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RISerialNumberService } from './RISerialNumber.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -21,7 +18,6 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './RISerialNumber.html'
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
     serialNumberParams: any;
     currentSelectedSNRecord: any;
     itemMaster: any;
@@ -46,7 +42,6 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
 		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -133,6 +128,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     saveTransactListLocally() {
         this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.RISerialData);
         this.domain.modifiedRiIdentRec.transactList.forEach(item => item.qtySn = 1);
+        this.updateHostOrderNumber(this.domain.modifiedRiIdentRec.transactList);
         hideModal(this.riSerialNumber.nativeElement);
     }
 

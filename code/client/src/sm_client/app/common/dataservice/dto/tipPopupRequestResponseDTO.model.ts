@@ -6,15 +6,28 @@ import { NcConclusionPopup } from '../domain/ncConclusionPopup.model';
 import { NcGenericPop6 } from '../domain/ncGenericPop6.model';
 import { NcMarineLocationPopup } from '../domain/ncMarineLocationPopup.model';
 import { NcClsPopup } from '../domain/ncClsPopup.model';
+import { NcPdPopup } from '../domain/ncPdPopup.model';
+import { NcGenericPop1 } from '../domain/ncGenericPop1.model';
+import { CaConclusionPopup } from './caConclusionPopup.model';
+import { NcGenericPop10 } from '../domain/ncGenericPop10.model';
+import { CaGenericPop2 } from '../domain/caGenericPop2.model';
+import { CaGenericPop1 } from '../domain/caGenericPop1.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
+    popupId?: number;
+    containsDefault?: boolean;
     ncCaPopupList?: NcCaPopup[];
     ncDisPopupList?: NcDisPopup[];
     ncPopupList?: NcPopup[];
     ncMarineLocationPopupList?: NcMarineLocationPopup[];
-    popupId?: number;
+    ncPdPopupList?: NcPdPopup[];
     ncConclusionPopupList?: NcConclusionPopup[];
     ncGenericPop6List?: NcGenericPop6[];
     ncConcProdPemitPopupList?: NcClsPopup[];
+    ncGenericPopup1List?: NcGenericPop1[];
+    caConclusionPopupList?: CaConclusionPopup[];
+    ncGenericPop10List?: NcGenericPop10[];
+    caGenericPop2List?: CaGenericPop2[];
+    caGenericPop1List?: CaGenericPop1[];
 }
