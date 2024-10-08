@@ -40,7 +40,7 @@ export const caMarineLocationPopup: TipPopupUiElement = {
                                                 "displayLabelID":       "DATE_REVISED",
                                                 "isVisible":            true,
                                                 "drawRedBorder":        false,
-                                                "isReadOnly":           self.screenIsViewOnly,
+                                                "isReadOnly":           true,
                                                 "dataSource":           self.currentPopupData,
                                                 "dataSourceName":       "currentPopupData",
                                                 "bindValue":            "dateModified",

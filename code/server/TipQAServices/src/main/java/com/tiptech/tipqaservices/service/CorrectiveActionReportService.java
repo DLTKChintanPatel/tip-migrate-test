@@ -996,7 +996,7 @@ public class CorrectiveActionReportService {
             letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord
                     , request.getCaBusinessUnit()
                     , "Discrepancy"
-                    , request.isIncludePopUpInformation())
+                    , request.isIncludePopUpInformation(), caLetter.getCaLetter())
             );
 
             response.add(letter);
@@ -1152,7 +1152,7 @@ public class CorrectiveActionReportService {
             letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord
                     , request.getCaBusinessUnit()
                     , "CauseCorrectiveAction"
-                    , request.isIncludePopUpInformation())
+                    , request.isIncludePopUpInformation(), caLetter.getCaLetter())
             );
 
             response.add(letter);
@@ -1273,7 +1273,8 @@ public class CorrectiveActionReportService {
                 caRecord,
                 request.getCaBusinessUnit(),
                 "FollowUp",
-                request.isIncludePopUpInformation())
+                request.isIncludePopUpInformation(),
+                null)
         );
 
         response.add(followupData);
@@ -2481,7 +2482,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         caTypeDAO.deleteCaTypeRelations(businessUnitList, caRptType, "caRptType", CaTypeRptTypeRel.class);
     }
 
-    private List<PopupReportDTO> preparePopupDataSourceForCaProcessReport(Correct caRecord, String requestBu, String tabName, boolean includePopUpInformation) {
+    private List<PopupReportDTO> preparePopupDataSourceForCaProcessReport(Correct caRecord, String requestBu, String tabName, boolean includePopUpInformation,
+                                                                          String caLetter) {
         List<PopupReportDTO> tabPopupDataList = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestBu);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
@@ -2491,10 +2493,10 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
                 //
             } else if("Discrepancy".equalsIgnoreCase(tabName)) {
                 List<Long> popupIdList = List.of(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue());
-                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), caLetter, caRecord.getBusinessUnit());
             } else if("CauseCorrectiveAction".equalsIgnoreCase(tabName)) {
                 List<Long> popupIdList = List.of(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue());
-                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), caLetter, caRecord.getBusinessUnit());
             } else if("FollowUp".equalsIgnoreCase(tabName) && !isNull(caType.getTypeFlwPopup()) && "T".equalsIgnoreCase(caType.getPrintFlwPopup())) {
                 List<Long> popupIdList = List.of(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue()
                                                , EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue());
