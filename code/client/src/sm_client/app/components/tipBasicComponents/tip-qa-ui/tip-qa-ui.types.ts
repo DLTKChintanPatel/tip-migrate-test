@@ -214,6 +214,7 @@ export type TipQaUiElement = {
     displayGrouBoxTitle?: string;
     tabTitle?: string;
     isTabActive?: boolean;
+    isCapitalized?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {

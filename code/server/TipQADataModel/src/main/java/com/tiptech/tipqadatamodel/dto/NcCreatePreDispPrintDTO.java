@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
@@ -46,8 +47,9 @@ public class NcCreatePreDispPrintDTO {
     private boolean showCauseCode;
     private boolean showPreDisp;
     private List<NcGenericPop6> ncGenericPop6List;
-
+    private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
+    private List<NcGenericPop10> ncPredispPop9List;
 
     public String getLetter() {
         return letter;
@@ -341,5 +343,21 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcGenPopup1List(List<NcGenPop1PrintReportDTO> ncGenPopup1List) {
         this.ncGenPopup1List = ncGenPopup1List;
+    }
+
+    public List<NcGenericPop10> getNcPredispPop9List() {
+        return ncPredispPop9List;
+    }
+
+    public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
+        this.ncPredispPop9List = ncPredispPop9List;
+    }
+
+    public List<NcGenericPop5ReportDTO> getNcGenericPop5ReportDTOList() {
+        return ncGenericPop5ReportDTOList;
+    }
+
+    public void setNcGenericPop5ReportDTOList(List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList) {
+        this.ncGenericPop5ReportDTOList = ncGenericPop5ReportDTOList;
     }
 }

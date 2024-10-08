@@ -196,6 +196,9 @@
         <property name="lockSoftwareType" type="string">
             <column name="L_SOFTWARE_TYPE" length="1" not-null="true"/>
         </property>
+        <property name="lockPartType" type="string">
+            <column name="LOCK_PART_TYPE" length="1" not-null="true" default="'F'"/>
+        </property>
     </class>
     <database-object>
         <create>
