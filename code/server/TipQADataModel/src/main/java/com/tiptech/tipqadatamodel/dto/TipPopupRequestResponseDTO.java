@@ -192,6 +192,8 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
         this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
+    }
+
     public List<CaGenericPop1> getCaGenericPop1List() {
         return caGenericPopup1List;
     }
