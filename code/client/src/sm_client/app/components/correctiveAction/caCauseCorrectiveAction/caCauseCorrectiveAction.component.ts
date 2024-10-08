@@ -209,6 +209,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		if (this.stateParams.caTaskPlanSaved) {
 			this.saveData();
 		}
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.activate();
+			this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        });
 	}
 
 	ngOnDestroy(): void {
