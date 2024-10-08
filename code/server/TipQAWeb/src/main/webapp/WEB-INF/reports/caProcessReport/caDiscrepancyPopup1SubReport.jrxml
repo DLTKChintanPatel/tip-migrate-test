@@ -33,7 +33,7 @@
 				<text><![CDATA[Line Item #]]></text>
 			</staticText>
 			<textField>
-				<reportElement stretchType="ElementGroupHeight" x="130" y="0" width="119" height="30" uuid="3ed7e8bb-c633-4120-8a57-8eec07beb883">
+				<reportElement stretchType="ElementGroupHeight" x="130" y="0" width="130" height="30" uuid="3ed7e8bb-c633-4120-8a57-8eec07beb883">
 					<printWhenExpression><![CDATA[$F{caLetter} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
@@ -49,7 +49,7 @@
 				<text><![CDATA[Date Defect Discovered]]></text>
 			</staticText>
 			<textField>
-				<reportElement stretchType="ElementGroupHeight" x="130" y="30" width="118" height="30" uuid="58dfb629-87a5-4dd3-b177-df9560b6c39f">
+				<reportElement stretchType="ElementGroupHeight" x="130" y="30" width="130" height="30" uuid="58dfb629-87a5-4dd3-b177-df9560b6c39f">
 					<printWhenExpression><![CDATA[$F{dateDiscovered} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
@@ -65,14 +65,14 @@
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
 			<textField>
-				<reportElement stretchType="ElementGroupHeight" x="130" y="60" width="118" height="30" uuid="985a9a78-2707-4fe1-b5cb-1ae32b9b1970">
+				<reportElement stretchType="ElementGroupHeight" x="130" y="60" width="130" height="30" uuid="985a9a78-2707-4fe1-b5cb-1ae32b9b1970">
 					<printWhenExpression><![CDATA[$F{partNumber} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="249" y="30" width="120" height="30" uuid="738423d5-ad30-4441-ba89-f63b217fcf79">
+				<reportElement stretchType="ElementGroupHeight" x="260" y="30" width="108" height="30" uuid="738423d5-ad30-4441-ba89-f63b217fcf79">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -88,7 +88,7 @@
 				<textFieldExpression><![CDATA[$F{discoveryOp}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="249" y="60" width="120" height="30" uuid="c5c5c288-57c2-4902-b1ad-4c2d85a03b53">
+				<reportElement stretchType="ElementGroupHeight" x="260" y="60" width="108" height="30" uuid="c5c5c288-57c2-4902-b1ad-4c2d85a03b53">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -104,7 +104,7 @@
 				<textFieldExpression><![CDATA[$F{drawingRev}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="250" y="90" width="118" height="30" uuid="c5c5c288-57c2-4902-b1ad-4c2d85a03b53">
+				<reportElement stretchType="ElementGroupHeight" x="260" y="90" width="108" height="30" uuid="c5c5c288-57c2-4902-b1ad-4c2d85a03b53">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -129,7 +129,7 @@
 				<text><![CDATA[Dwg Sht Number]]></text>
 			</staticText>
 			<textField>
-				<reportElement stretchType="ElementGroupHeight" x="130" y="120" width="118" height="30" uuid="9f680ea5-afdc-413a-a17b-bdd38a784513">
+				<reportElement stretchType="ElementGroupHeight" x="130" y="120" width="130" height="30" uuid="9f680ea5-afdc-413a-a17b-bdd38a784513">
 					<printWhenExpression><![CDATA[$F{drawingSheet} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
@@ -145,7 +145,7 @@
 				<text><![CDATA[Drawing Number]]></text>
 			</staticText>
 			<textField>
-				<reportElement stretchType="ElementGroupHeight" x="130" y="90" width="118" height="30" uuid="9f680ea5-afdc-413a-a17b-bdd38a784513">
+				<reportElement stretchType="ElementGroupHeight" x="130" y="90" width="130" height="30" uuid="9f680ea5-afdc-413a-a17b-bdd38a784513">
 					<printWhenExpression><![CDATA[$F{drawingNumber} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
