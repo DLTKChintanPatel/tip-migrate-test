@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -439,8 +440,8 @@ public class GtMasterDAO extends BaseDAO {
 
     public void gtMasterSelect(StringBuilder sql, int limit) {
         sql.append("SELECT DISTINCT  ");
-        if (limit > 0) {
-            sql.append("TOP(").append(limit).append(") ");
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("TOP(:maxRecordCount) \n");
         }
         sql.append("GT_MASTER.ACCURACY, \n");                                   // 0
         sql.append("GT_MASTER.ASSOCIATED_TO, \n");
@@ -931,7 +932,9 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
-
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append( "AND ROWNUM <= :maxRecordCount \n" );
+        }
         logger.debug("queryGtMaster: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -954,6 +957,9 @@ public class GtMasterDAO extends BaseDAO {
         Map<String, Date> dates = qOptions.getDates();
         for(String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
+        }
+        if (limit > 0) {
+            query.setParameter("maxRecordCount", limit);
         }
 
         List<Object[]> queryResponse = query.list();
