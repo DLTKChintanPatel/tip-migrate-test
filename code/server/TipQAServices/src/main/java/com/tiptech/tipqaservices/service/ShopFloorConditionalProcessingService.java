@@ -166,7 +166,7 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
             case "workOrderWithOpenNC":
                 criteriaValueItem = criteriaValueNode.get(0);
                 String resultedValue = criteriaValueItem.asText();
-                result = prepareNcCouterQueryForWo("T".equals(resultedValue));
+                result = prepareNcCounterQueryForWo("T".equals(resultedValue));
                 break;
             default:
                 break;
@@ -175,7 +175,7 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
         return result;
     }
 
-    public String prepareNcCouterQueryForWo(boolean openNcRequired) {
+    public String prepareNcCounterQueryForWo(boolean openNcRequired) {
         StringBuilder sb = new StringBuilder();
         sb.append("         (SELECT COUNT (*)\n");
         sb.append("          FROM NONCONFORM\n");

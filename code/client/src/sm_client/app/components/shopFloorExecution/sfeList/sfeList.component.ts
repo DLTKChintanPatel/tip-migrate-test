@@ -33,7 +33,7 @@ import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservic
 import { CustomDataFieldDTO } from "src/sm_client/app/common/dataservice/dto/customDataFieldDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.enums";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: "sfe-list",
@@ -1079,7 +1079,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 }
                 return false;
             case "workOrderWithOpenNC":
-                if (data.openNcCount) {
+                if (!isNullOrEmptyZeroAsNotNull(data.openNcCount) ) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
                         if (val == "T") {
