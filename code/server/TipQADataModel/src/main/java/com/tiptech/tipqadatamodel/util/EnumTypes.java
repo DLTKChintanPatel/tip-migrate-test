@@ -1389,7 +1389,8 @@ public final class EnumTypes {
         CA_DISCREPANCY_POPUP_1(34),
         FIVE_WHY_POPUP(82),
         CA_GENERIC_POPUP_2(35),
-        NC_CUSTOMER_INTERFACE_POPUP_2(79);
+        NC_CUSTOMER_INTERFACE_POPUP_2(79),
+        NC_PREDISP_POPUP_13(61);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {
@@ -1422,7 +1423,10 @@ public final class EnumTypes {
         CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE(28L),
         NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY(58L),
         NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE(59L),
-        NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE(60L);
+        NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE(60L),
+        NC_PREDISP_POPUP_13_ESCAPE_TYPE(32L),
+        NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE(33L);
+
 
         private final long value;
         private G_DLL_CODE_TYPE_SN(long value) {
