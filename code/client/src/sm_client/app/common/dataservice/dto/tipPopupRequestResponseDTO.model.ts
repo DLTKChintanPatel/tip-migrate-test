@@ -33,5 +33,5 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncGenericPop10List?: NcGenericPop10[];
     caGenericPop2List?: CaGenericPop2[];
     caGenericPop1List?: CaGenericPop1[];
-    ncCustInterfacePopup2?: NcCustInterfacePopup2[];
+    ncCustInterfacePopup2List?: NcCustInterfacePopup2[];
 }
