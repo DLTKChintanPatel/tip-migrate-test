@@ -263,7 +263,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
-                this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(item => item.apqsn == source.apqsn);
+                this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(item => item.apqsn == source.apqsn && item.businessUnit == source.businessUnit);
                 this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
                 this.setApqDataInScreen(data);
                 if(!this.domain.isRecordRefreshing) {
