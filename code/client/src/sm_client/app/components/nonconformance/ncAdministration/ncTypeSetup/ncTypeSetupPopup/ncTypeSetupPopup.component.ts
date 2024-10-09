@@ -177,13 +177,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
              });
         } else {
             this.tipPopupComponent.loadComponent().then((element) => {
-                let params : any = {
-                    popupId: typePopup,
-                    screenIsViewOnly: true,
-                    isPreview:  true,
-                    isRequired: (isRequired === 'T') ? true : false,
-                }
-                let additionalParams: PopupAdditionalParamsType = {};
+                let additionalParams: PopupAdditionalParamsType = {
+                    popupCodeSetupData: this.domain.popupCodeSetupData
+                };
 
                 if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                     additionalParams.modalWidth = "1300px";
@@ -204,7 +200,13 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     additionalParams.modalWidth = "1150px";
                 }
 
-                params.additionalParams = additionalParams;   
+                let params: any = {
+                    popupId:            typePopup,
+                    screenIsViewOnly:   true,
+                    isPreview:          true,
+                    isRequired:         (isRequired === 'T') ? true : false,
+                    additionalParams:   additionalParams
+                }  
                 element.openTipPopup(params);
              });
         }
