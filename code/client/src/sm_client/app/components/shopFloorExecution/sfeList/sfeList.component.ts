@@ -1078,6 +1078,18 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
+            case "workOrderWithOpenNC":
+                if (data.openNcCount) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (val == "T") {
+                            return data.openNcCount > 0;
+                        } else if(val == "F") {
+                            return data.openNcCount < 1;
+                        }
+                    }
+                }
+                return false;
             default:
                 return false;
         }
