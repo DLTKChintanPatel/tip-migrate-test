@@ -24,10 +24,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.Locale;
 import java.util.HashSet;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "ShopFloorConditionalProcessingService")
 @Scope("singleton")
@@ -160,11 +163,62 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
                 criteriaValueItem = criteriaValueNode.get(0);
                 result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
+            case "workOrderWithOpenNC":
+                criteriaValueItem = criteriaValueNode.get(0);
+                String resultedValue = criteriaValueItem.asText();
+                result = prepareNcCouterQueryForWo("T".equals(resultedValue));
+                break;
             default:
                 break;
         }
 
         return result;
+    }
+
+    public String prepareNcCouterQueryForWo(boolean openNcRequired) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("         (SELECT COUNT (*)\n");
+        sb.append("          FROM NONCONFORM\n");
+        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n");
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n");
+        sb.append("          AND (NONCONFORM.NCNUMBER IN\n");
+        sb.append("                (SELECT NCNUMBER\n");
+        sb.append("                 FROM SN_TRANS_HIST\n");
+        sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n");
+        sb.append(")\n");
+        sb.append("              OR (NONCONFORM.NCSN IN\n");
+        sb.append("                      (SELECT NCSN\n");
+        sb.append("                       FROM SN_TRANS_HIST\n");
+        sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = '')\n");
+        sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n");
+        sb.append("                   AND Nonconform.MOD_LINK_SN IN \n");
+        sb.append("                            (SELECT IPSN\n");
+        sb.append("                             FROM IP_RECORD\n");
+        sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        if(openNcRequired) {
+            sb.append("  > 0 \n");
+        } else {
+            sb.append("  < 1 \n");
+        }
+        return sb.toString();
     }
 
     private boolean doesHaveOperationRelatedConditions(Set<String> columns) {
