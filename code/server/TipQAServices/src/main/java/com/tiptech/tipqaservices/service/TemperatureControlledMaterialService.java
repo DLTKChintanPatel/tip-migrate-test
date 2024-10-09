@@ -1299,7 +1299,7 @@ public class TemperatureControlledMaterialService {
 
         label.setLotCode(isNullorEmpty(bondingMaterialInfo.getLotCode()) ? "-" : bondingMaterialInfo.getLotCode());
         if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")) {
-            label.setManufacturer(request.getBusinessUnit());
+            label.setManufacturer("");
         }
         else {
             if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())) {
@@ -1426,7 +1426,7 @@ public class TemperatureControlledMaterialService {
         }
         label.setAccumulatedTime(accumulatedTime);
 
-        label.setRoomLifeMinutes(isNull(bondingMaterialInfo.getRoomLifeMinutes()) ? "-" : bondingMaterialInfo.getRoomLifeMinutes().toString());
+        label.setRoomLifeMinutes(isNull(bondingMaterialInfo.getRemainingRoomMinutes()) ? "-" : bondingMaterialInfo.getRemainingRoomMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(bondingMaterialInfo.getMaterialHandlingMinutes()) ? "-" : bondingMaterialInfo.getMaterialHandlingMinutes().toString());
         label.setLocationCode(isNullorEmpty(bondingMaterialInfo.getLocationCode()) ? "-" : bondingMaterialInfo.getLocationCode());
         label.setTransactionSN(isNull(bondingMaterialInfo.getTransactionSN()) ? "-" : bondingMaterialInfo.getTransactionSN().toString());
