@@ -629,22 +629,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 return false;
             }
         });
-
-        /*
-        return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional1"], 1).then(validateOption1 =>{
-            if(validateOption1){
-                this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional2"], 2).then(validateOption2 =>{
-                    if(validateOption2){
-                        return Promise.resolve(true);
-                    }else{
-                        return Promise.resolve(false);
-                    }
-                });
-            }else{
-                return Promise.resolve(false);
-            }
-        });
-        */
     }
 
     validateLoginIdforPredisPopup13Option(optionLoginId: string, optionId: number): Promise<boolean> {
