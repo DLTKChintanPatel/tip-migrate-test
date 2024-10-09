@@ -230,6 +230,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     operationFindFormParams: any = {};
     lookUpParams: any = {};
     inspectionQuantity: number;
+    serialWorkOrderSelectionLock: boolean;
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
         public notificationService: NotificationService) {
         super('testInspectCreate', domain, tipSharedService, notificationService);
@@ -275,6 +276,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.loadSnSetup();
         this.addNewDefCode = false;
         this.copyNewDefCode = false;
+        this.serialWorkOrderSelectionLock = false;
       
     }
 
@@ -1027,6 +1029,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     if (data.gSerialSelectedList) {
                         this.dataObject.selectedSerials = data.gSerialSelectedList;
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
+                        if(data.gSerialSelectedList.length > 0) {
+                            this.turnSerialNumberModeOn();
+                        }
                         let reinspect = false;
                         if (!data.gSerialUnassigned) {
                             data.gSerialUnassigned = [];
@@ -1163,6 +1168,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.component = [];
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
+        this.serialWorkOrderSelectionLock = false;
     }
 
     clearAll(): void {
@@ -2688,7 +2694,15 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.dataObject.itemMasterPartRev = workOrderRecord.partRevision;
             this.lastPartNumber = this.dataObject.partNumber;
             // this.openWorkOrderOperationStepFindForm();
+            if(workOrderRecord.traceBySerialNumber == "T") {
+                this.turnSerialNumberModeOn();
+            }
         }
+    }
+
+    turnSerialNumberModeOn(): void {
+        this.toggleSerialWorkOrder(true);
+        this.serialWorkOrderSelectionLock = true;
     }
 
     validateInspQty(): void {
