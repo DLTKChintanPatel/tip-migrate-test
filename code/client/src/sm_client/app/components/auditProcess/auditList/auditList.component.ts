@@ -111,14 +111,11 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         });  
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-
             this.refreshData();
-
         });
         if(this.domain.isRecordRefreshing) {
-
             this.refreshData();
-
+            this.domain.isRecordRefreshing = false;
         }
     }
     
