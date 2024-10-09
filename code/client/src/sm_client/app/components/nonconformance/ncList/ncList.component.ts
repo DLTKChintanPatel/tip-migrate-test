@@ -662,7 +662,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     
                     setTimeout(() => {
                         this.domain.isRecordRefreshing = false;
-                    },1000)                    
+                    },2000);                    
                 }
             });
     }
