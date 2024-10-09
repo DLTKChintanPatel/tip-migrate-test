@@ -32,8 +32,7 @@ export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'PREP_QUERYBUILDER'
 | 'CANCEL_DATA'
 | 'LANGUAGE_READY'
-| 'SAVE_DATA'
-| 'RECORD_REFRESHED';
+| 'SAVE_DATA';
 
 export type GtCalResultExt = GtCalResult & {
     memoText?: string;
@@ -100,9 +99,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     gtData: any;
     topicSubscribers: any[] = [];
     accessType: string;
-    isRecordRefreshing?: boolean = false;
-    wasRecordLockbyOther?: boolean = false;
-    previousQueryScheduleAssetOnly: boolean = true;
+
 
     constructor () {
         super();

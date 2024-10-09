@@ -203,7 +203,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         );
         this.loadMapSource();
         this.tcListGridConfig = this.getListGridConfig();
-        this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
     }
    
 
@@ -901,31 +900,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
        
        }
-
-       checkRecordLockStatus(lockSn) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "SN"
-        };
-        return firstValueFrom(this.tcListService.recordLockStatus(params)).then( result => {
-            if (result && result) {
-                if ( !(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
-                    this.refreshData();
-                } 
-                return result;
-            }
-
-            return null;
-        });
-    }
-
-    refreshData() {
-        if(this.domain.lastQuery) {
-            this.getTcList(this.domain.lastQuery);
-        }
-    }
 }
 
 

@@ -1394,11 +1394,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     doLogout = false;
                 } else {
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                        this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                         super.unlockRecord(this.domain.gtSelectRow.gtsn);
                         this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     }
-                    //this.domain.lockedByOther = false;
+                    this.domain.lockedByOther = false;
                     if (!transitionInfo.goingToState.includes("app.gtprocess")) {
                         this.clearStatusList();
                     }

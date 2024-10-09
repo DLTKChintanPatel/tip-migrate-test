@@ -921,9 +921,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     checkRecordLockStatus(toolNum: string) {
-        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
         this.domain.lockedByOther = false;
-        this.domain.wasRecordLockbyOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -953,9 +951,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                         this.updateLockStatus(toolNum, false);
                     }
                 } else {
-                    if(previouslock) {
-                        this.refreshSelectedRecord();
-                    }
                     this.updateLockStatus(0, false);
                 }
                 return data;
@@ -1303,28 +1298,5 @@ export class GtMasterCommonController extends BaseComponentController  {
             dmAttachmentBarComponents.push(this.domain.toolLimitationAttachment);
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
-    }
-
-    //update selected row after unlock from another user.
-    refreshSelectedRecord(): void {
-        
-        let self = this;
-        this.domain.isRecordRefreshing = true;
-
-        let request: GtMasterRequestDTO = {
-            "toolNum":      this.domain.gtMaster.toolNum,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.gtMasterService.getGTMasterRecord(request)
-            .subscribe(data => {
-                if (!data.message || data.messageType === 'INFO') {
-                    this.domain.gtMaster = data;
-                    this.domain.currentSelectedRecord = data;
-                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
-                    this.domain.dispatchEvent("RECORD_REFRESHED");
-                }
-            });
-
     }
 }

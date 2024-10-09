@@ -89,14 +89,6 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.changeSelectedRow(false);
         });
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.refreshData();
-        });
-        if(this.domain.isRecordRefreshing) {
-            this.refreshData();
-            this.domain.isRecordRefreshing = false;
-        }
     }
 
     ngOnDestroy(): void {
@@ -123,7 +115,6 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 this.buildAdditionalGridColumns(this);
             }, 0);
         } else {
-            this.domain.allowNavigatingtoIdentification = true;
             this.refreshData();
         }
     }
@@ -279,10 +270,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf( source );
                 this.domain.selectedRskListRow = this.domain.currentGridResults[this.domain.currentRskRecordIndex];
                 this.setRskDataInScreen(data);
-                if(this.domain.allowNavigatingtoIdentification){
-                    this.navigateToIdentification();
-                    this.domain.allowNavigatingtoIdentification = false;
-                }
+                this.navigateToIdentification();
             }
         } );
     }

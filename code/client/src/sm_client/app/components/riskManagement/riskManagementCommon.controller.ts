@@ -327,7 +327,6 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
-        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -338,12 +337,12 @@ export class RiskManagementCommonController extends BaseComponentController {
         return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params))
             .then(result => result.body)
             .then(data => {
-                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
                 return data;
             });
     }
 
-    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -352,9 +351,6 @@ export class RiskManagementCommonController extends BaseComponentController {
         } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
-            if(previouslock) {
-                this.refreshSelectedRecord();
-            }
             this.resetRecordLockInformation();
         }
     }
@@ -1249,30 +1245,5 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(drilldownValue, caption, drilldownType ?? INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
-    }
-
-    //update selected row after unlock from another user.
-    refreshSelectedRecord(): void {
-        
-        let self = this;
-        this.domain.isRecordRefreshing = true;
-
-        let request: RiskManagementRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "rsksn":        this.domain.rskData.rskRecord.rsksn,
-        };
-
-        this.riskManagementService.getRskData(request)
-            .subscribe(data => {
-                if ( data.message ) {
-                    this.showWarningMessage(data.message);
-                } else if ( data.rskRecord ) {
-                    this.setRskDataInScreen(data);
-                    this.getPotentialAreasOfImpactList();
-                    this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
-                    this.domain.dispatchEvent("RECORD_REFRESHED");
-                }
-            });
-
     }
 }

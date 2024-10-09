@@ -581,7 +581,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
-                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

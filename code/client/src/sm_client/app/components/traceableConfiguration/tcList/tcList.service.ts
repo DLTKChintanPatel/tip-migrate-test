@@ -14,7 +14,6 @@ import { TcMassApproveRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TcMassCompleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassCompleteRequestDTO.model";
 import { TraceableConfigurationSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableConfigurationSetupRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 @Injectable({
     providedIn: 'root' 
 })
@@ -337,10 +336,6 @@ export class DocumentViewerQueryService {
 
     getLowerLevelListByUlsnList (params: TcLowerLevelListsForMassCompleteRequestDTO ) {
        return this.angularDataService.getLowerLevelListByUlsnList(params).pipe(map(response => response.body));
-    }
-
-    recordLockStatus(params: RecordLockingRequestDTO){
-        return this.angularDataService.recordLockStatus(params).pipe(map(response => response.body));
     }
 
 }

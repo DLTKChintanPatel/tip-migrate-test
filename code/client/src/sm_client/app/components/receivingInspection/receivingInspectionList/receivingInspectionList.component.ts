@@ -137,13 +137,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         this.domain.firstRILoad = true;
         this.checkRiRecordLockStatus();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.refreshList();
-        });
-        if(this.domain.isRecordRefreshing) {
-            this.refreshList();
-        }
     }
 
     ngAfterViewInit(): void {
@@ -235,8 +228,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     refreshList() {
         if (this.savedQuery) {
             this.loadRIListGrid(this.savedQuery);
-        } else if(this.domain.lastQuery) {
-            this.loadRIListGrid(this.domain.lastQuery);
         }
     }
 
@@ -301,7 +292,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     loadRIListGrid(params) {
         let self = this;
-        this.domain.lastQuery = params;
         $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.receivingInspectionListService.queryRIList(params).subscribe( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
