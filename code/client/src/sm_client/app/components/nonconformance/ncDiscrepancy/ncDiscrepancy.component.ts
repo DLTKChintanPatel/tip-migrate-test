@@ -3922,7 +3922,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 if (selectedDefectCode && isNullOrUndefined(selectedDefectCode.defLongDesc)) {
                     selectedDefectCode.defLongDesc = this.ncData.allNcDefectCodes?.find(x => x.defectCode == this.ncLineItem.defectCode)?.defLongDesc;
                 }
-                this.prepareAdditionalDataForFailureLevel(additionalParams, this.ncSerialMasterListBasedOnLetterForAssign[0], selectedDefectCode);
+                this.prepareAdditionalDataForFailureLevel(additionalParams, this.ncSerialMasterListBasedOnLetterForAssign, selectedDefectCode);
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }

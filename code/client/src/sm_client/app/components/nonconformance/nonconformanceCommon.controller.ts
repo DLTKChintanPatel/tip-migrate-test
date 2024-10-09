@@ -2250,8 +2250,8 @@ export class NonconformanceCommonController extends BaseComponentController {
         };
     }
 
-    prepareAdditionalDataForFailureLevel(additionalParams: PopupAdditionalParamsType, assignedSerialNumber: NcSerialMaster, selectedDefectCode: GDefectCodesExtended) {
-        additionalParams.parentNcSerialNum = assignedSerialNumber ? assignedSerialNumber.sn : "";
+    prepareAdditionalDataForFailureLevel(additionalParams: PopupAdditionalParamsType, assignedSerialNumbers: NcSerialMaster[], selectedDefectCode: GDefectCodesExtended) {
+        additionalParams.parentNcSerialNum = assignedSerialNumbers ? assignedSerialNumbers[0].sn : "";
         additionalParams.parentNcDefectCode = selectedDefectCode.defectCode ? selectedDefectCode.defectCode : "";
         additionalParams.parentNcDefectCodeDesc = selectedDefectCode.defLongDesc? selectedDefectCode.defLongDesc : "";
     }
