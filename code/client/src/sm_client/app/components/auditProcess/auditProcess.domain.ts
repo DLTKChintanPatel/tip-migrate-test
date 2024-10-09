@@ -15,10 +15,11 @@ import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDri
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { SavedCriteriaListResponseDTO } from "../../common/dataservice/dto/savedCriteriaListResponseDTO.model";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { LoadOptions } from "devextreme/data";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
-    | "AM_COMPLETE" | "RECORD_REFRESHED";
+    | "AM_COMPLETE" | "AM_DOWNLOAD_REPORT_ALL_RECORDS_CURR_QUERY" | "RECORD_REFRESHED";
 
 
 type modifiedType = "amRecord";
@@ -90,6 +91,15 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     addCol: {[key: string]: QueryBuilderField;};
     allSelectedListRows: AuditListResultDTO[];
     auditListGridData: AuditListResultDTO[];
+    loadOptions:  Map<string, string> | { [key: string]: string };
+    currentPageIndex: number;
+    pageSize: number;
+    selectedRowKeys: any[] = [];
+    lastSelectedRowData: any;
+    auditListForDownload: any;
+    pageCount: number;
+    totalCount: number;
+    
     isRecordRefreshing: boolean = false;
     
     constructor() {
@@ -106,6 +116,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.caRequired = false;
         this.auditCriteriaAndDetails = null;
         this.recordChanged = false;
+        //this.loadOptions = {};
     }
     
     onBusinessUnitUpdated(userData: any) {
@@ -133,6 +144,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
         this.amRecord = {};
+        // this.loadOptions = {};
         if(clearAddCol) {
             this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
         }

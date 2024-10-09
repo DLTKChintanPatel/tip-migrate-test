@@ -3895,6 +3895,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openPopup(popupVal): void {
+        let lineNumber: number = null;
         if (popupVal === 75) {
             this.initializePopup75AndLoadData();
             showModal("#popUp75Modal");
@@ -3902,17 +3903,26 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
-            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+            lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal);
+            if (lineNumber == -1) {
+                lineNumber = null;
+            }
+            
+            if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                this.populateDropdownDataForNcClosurePop4(additionalParams);
+                lineNumber = 0;
+            } else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                 additionalParams = {"modalWidth": "1350px"};
                 this.populateDropDownDataForNcPredisp7(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                 additionalParams = {"modalWidth": "1200px"};
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
-            }
-            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+            } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth = "1500px";
+            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+                this.populateDropDownDataForNcPredisp9(additionalParams);
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 

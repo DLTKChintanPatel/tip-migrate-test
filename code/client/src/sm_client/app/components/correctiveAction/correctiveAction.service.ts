@@ -25,6 +25,9 @@ import { ReassignCaRequestDTO } from "../../common/dataservice/dto/reassignCaReq
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { VendorContactInfoRequestDTO } from "../../common/dataservice/dto/vendorContactInfoRequestDTO.model";
 import { Correct } from "../../common/dataservice/domain/correct.model";
+import { BaseDTO } from "../../common/dataservice/dto/baseDTO.model";
+import { Observable } from "rxjs";
+import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -283,6 +286,10 @@ export class CorrectiveActionService {
         caRecord.isApprovalAttachmentRevised = 'F';
 
         return caRecord;
+    }
+
+    getPopupCodeSetupData(params: BaseDTO): Observable<PopupSetupResponseDTO> {
+        return this.angularDataService.getPopupCodeSetupData(params).pipe(map(response => response.body));
     }
 
 }

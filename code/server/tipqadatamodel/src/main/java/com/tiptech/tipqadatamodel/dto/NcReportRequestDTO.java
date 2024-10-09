@@ -21,6 +21,12 @@ public class NcReportRequestDTO {
     private boolean includeNonSerials;
     private boolean onlySelectedLines;
     private boolean customerReportable;
+    private Long ReqiuredLineInPre;
+    private Long ReqiuredLineInDisp;
+    private Long ReqiuredLineInCaCo;
+    private Long ReqiuredLineInCls;
+
+
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
@@ -150,6 +156,37 @@ public class NcReportRequestDTO {
         this.customerReportable = customerReportable;
     }
 
+    public Long getReqiuredLineInPre() {
+        return ReqiuredLineInPre;
+    }
+
+    public void setReqiuredLineInPre(Long reqiuredLineInPre) {
+        ReqiuredLineInPre = reqiuredLineInPre;
+    }
+
+    public Long getReqiuredLineInDisp() {
+        return ReqiuredLineInDisp;
+    }
+
+    public void setReqiuredLineInDisp(Long reqiuredLineInDisp) {
+        ReqiuredLineInDisp = reqiuredLineInDisp;
+    }
+
+    public Long getReqiuredLineInCaCo() {
+        return ReqiuredLineInCaCo;
+    }
+
+    public void setReqiuredLineInCaCo(Long reqiuredLineInCaCo) {
+        ReqiuredLineInCaCo = reqiuredLineInCaCo;
+    }
+
+    public Long getReqiuredLineInCls() {
+        return ReqiuredLineInCls;
+    }
+
+    public void setReqiuredLineInCls(Long reqiuredLineInCls) {
+        ReqiuredLineInCls = reqiuredLineInCls;
+    }
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
