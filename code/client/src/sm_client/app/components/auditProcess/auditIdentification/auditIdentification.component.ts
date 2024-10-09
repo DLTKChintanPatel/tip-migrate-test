@@ -462,7 +462,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 this.unlockAudit(false);
                 this.domain.stateToReturn = null;
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 return true;
             case "tip:download":

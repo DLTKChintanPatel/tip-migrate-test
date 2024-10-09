@@ -1824,7 +1824,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     return false;
                 }
                 this.unlockAudit();
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.uiDataSource.amsn + this.userData.businessUnit, this);
                 break;
             case "tip:download":

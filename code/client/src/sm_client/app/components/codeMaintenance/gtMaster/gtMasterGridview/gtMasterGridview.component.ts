@@ -555,6 +555,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     checkRecordLockStatusForRefreshingList(toolNum: string) {
         let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedbyOther) ? true : false;
+        this.domain.wasRecordLockedbyOther = false;
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,

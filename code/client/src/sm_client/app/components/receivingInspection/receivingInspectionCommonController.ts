@@ -869,7 +869,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                 } else {
                     if(previouslock) {
                         this.domain.isRecordRefreshing = true;
-                        this.domain.dispatchEvent("RECORD_REFRESHED")
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
                     }
                     this.updateLockStatus(0, false);
                 }
