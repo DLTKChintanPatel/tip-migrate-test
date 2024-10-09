@@ -181,6 +181,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
             this.tipPopupOkClicked();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.activate();
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1803,7 +1808,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
