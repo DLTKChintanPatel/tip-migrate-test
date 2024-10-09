@@ -135,7 +135,7 @@ public class TipPopupMapUtilService {
         String[] menuAccessKeyListForNcPredispositionPopup9 = {"NCfrmNcProcess65", "NCtsCreatePrePredis349", "NCtsDisposition349", "NCtsClosure349"};
         String[] menuAccessKeyListForCaGenericPopup2 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
         String[] menuAccessKeyListForCaDiscrepancyPop1 = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336", "CAtsFollowup336"};
-        String[] menuAccessKeyListForNcFailureLevelPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65" };
+        String[] menuAccessKeyListForNcFailureLevelPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65", "NCtsDisposition349" };
         
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
