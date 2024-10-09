@@ -21,8 +21,14 @@
         </property>
         <property name="ncLetterOrd" type="java.lang.Long">
             <column name="NC_LETTER_ORD" precision="10" scale="0">
-                <comment>The order of the defect line letter (NC_LETTER). This order is determined by taking the ASCII value of the line letter. For example, if:NC_LETTER=A, then
-                    NC_LETTER_ORD=65NC_LETTER=B, then NC_LETTER_ORD=66NC_LETTER=AA, then NC_LETTER_ORD=6565NC_LETTER=AZ, then NC_LETTER_ORD=6590</comment>
+                <comment>
+                    The order of the defect line letter (NC_LETTER). This order is determined by taking the ASCII value of the line letter.
+                    For example, if:
+                    NC_LETTER=A, then NC_LETTER_ORD=65
+                    NC_LETTER=B, then NC_LETTER_ORD=66
+                    NC_LETTER=AA, then NC_LETTER_ORD=6565
+                    NC_LETTER=AZ, then NC_LETTER_ORD=6590
+                </comment>
             </column>
         </property>
         <property name="workCenterResp" type="string">
