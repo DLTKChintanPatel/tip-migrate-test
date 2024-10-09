@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 04/01/2024
+       date: 10/09/2024
    versions: 10.19
       issue: 1991478
        desc: Add new columns (CALIBRATION_SUPPLIER, SUPPRESS_ESCALATION_EMAIL) to tables (G_VENDOR, G_VENDOR_HIST)
@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-SELECT @filename = 'm240401a'
+SELECT @filename = 'm241009b'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
