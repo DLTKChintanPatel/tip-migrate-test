@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -41,6 +42,7 @@ public class NcClosureReportDTO {
     private List<NcGenericPop6> ncGenericPop6List;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
     private List<NcConProdPopupPrintReportDTO> ncConProdPopupDataList;
+    private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
 
     private List<NcPdPopup> ncPdPopups;
 
@@ -202,6 +204,15 @@ public class NcClosureReportDTO {
     public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
         this.ncPredispPop9List = ncPredispPop9List;
     }
+
+    public List<NcGenericPop5ReportDTO> getNcGenericPop5ReportDTOList() {
+        return ncGenericPop5ReportDTOList;
+    }
+
+    public void setNcGenericPop5ReportDTOList(List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList) {
+        this.ncGenericPop5ReportDTOList = ncGenericPop5ReportDTOList;
+    }
+
     public List<NcClsPopup1ReportDTO> getNcClsPopup1List() {
         return ncClsPopup1List;
     }
