@@ -66,7 +66,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     moduleSn: any;
     dropDownStaticValues: any[];
     isDataSaveEnabled: boolean;
-    logInIdForOption: number;
+    logInIdFoRespForDefect: number;
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -420,9 +420,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
     }
 
-    openLoginIdFindForm(loginIdFromOption : number): void{
+    openLoginIdFindForm(loginIdFromRespForDefect : number): void{
         this.loginIdFindForm.loadComponent().then(element => {
-            this.logInIdForOption = loginIdFromOption;
+            this.logInIdFoRespForDefect = loginIdFromRespForDefect;
             element.showFindForm();
         })
     }
@@ -430,10 +430,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
-        if(this.logInIdForOption == 1){
-            this.currentPopupData.optional1 = rows[0].loginId;
+        if(this.logInIdFoRespForDefect == 1){
+            this.currentPopupData.respForDefect1 = rows[0].loginId;
         }else{
-            this.currentPopupData.optional2 = rows[0].loginId;
+            this.currentPopupData.respForDefect2 = rows[0].loginId;
         }
         
         this.dataModified();
@@ -616,9 +616,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             });
         }
 
-        return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional1"], 1).then(validateOption1 => {
+        return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["respForDefect1"], 1).then(validateOption1 => {
             if (validateOption1) {
-                return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["optional2"], 2).then(validateOption2 => {
+                return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["respForDefect2"], 2).then(validateOption2 => {
                     if (validateOption2) {
                         return true;
                     } else {
@@ -664,7 +664,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     });
                 } else {
                     if (!data.loginIdList || data.loginIdList.length == 0) {
-                        let warningMessage = this.lang['INVALID_LOGIN_ID_FOR_OPTION'].replace('%s%', ''+optionId);
+                        let warningMessage = this.lang['ENTER_VALID_RESPONSIBLE_FOR_DEFECT'].replace('%s%', ''+optionId);
                         return this.showWarningMessage(warningMessage).then(() => {
                             return false; 
                         });
