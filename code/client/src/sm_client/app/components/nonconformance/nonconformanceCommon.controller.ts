@@ -73,6 +73,7 @@ import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { NcSerialMaster } from "../../common/dataservice/domain/ncSerialMaster.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -2247,5 +2248,11 @@ export class NonconformanceCommonController extends BaseComponentController {
             "postMortemAnalysisCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE && code.rstatus == 'A').map((code) => {
                 return {"name": code.codeId, "description": code.codeDesc}}),
         };
+    }
+
+    prepareAdditionalDataForFailureLevel(additionalParams: PopupAdditionalParamsType, assignedSerialNumber: NcSerialMaster, selectedDefectCode: GDefectCodesExtended) {
+        additionalParams.parentNcSerialNum = assignedSerialNumber ? assignedSerialNumber.sn : "";
+        additionalParams.parentNcDefectCode = selectedDefectCode.defectCode ? selectedDefectCode.defectCode : "";
+        additionalParams.parentNcDefectCodeDesc = selectedDefectCode.defLongDesc? selectedDefectCode.defLongDesc : "";
     }
 }

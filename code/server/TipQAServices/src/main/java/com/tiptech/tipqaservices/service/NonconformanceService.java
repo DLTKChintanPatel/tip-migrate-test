@@ -10766,7 +10766,7 @@ public class NonconformanceService {
             NcFailureLevelPopupDTO ncFailureLevelPopupDTO = new NcFailureLevelPopupDTO();
             BeanUtils.copyProperties(ncFailureLevelPopup, ncFailureLevelPopupDTO);
 
-            ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + requestDTO.getLineNumber().toString());
+            ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + (requestDTO.getLineNumber() != null? requestDTO.getLineNumber().toString(): "0") );
             this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
             ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);
         }
@@ -10786,8 +10786,8 @@ public class NonconformanceService {
         NcFailureLevelPopupDTO ncFailureLevelPopupDTO = new NcFailureLevelPopupDTO();
 
         ncFailureLevelPopupDTO.setNcLetter(requestDTO.getLetter());
-        ncFailureLevelPopupDTO.setLineNumber(requestDTO.getLineNumber());
-        ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + requestDTO.getLineNumber().toString());
+        ncFailureLevelPopupDTO.setLineNumber(requestDTO.getLineNumber() != null? requestDTO.getLineNumber(): 0);
+        ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + ncFailureLevelPopupDTO.getLineNumber());
         ncFailureLevelPopupDTO.setBusinessUnit(requestDTO.getBusinessUnit());
         ncFailureLevelPopupDTO.setNcsn(requestDTO.getModuleSn());
         ncFailureLevelPopupDTO.setCompLvlFaultCorrected("O");

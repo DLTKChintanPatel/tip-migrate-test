@@ -22,9 +22,9 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
             isReadOnly,
             isRequired: self.isRequired,
             changeFunc: self.dataModified.bind(self),
-            // openPartNumberFindForm: self.openPartNumberFindForm.bind(self),
-            // openDefectCodeFindForm: self.openDefectCodeFindForm.bind(self),
-            // openCauseCodeFindForm: self.openCauseCodeFindForm.bind(self),
+            openPartNumberFindForm: self.openPartNumberFindForm.bind(self),
+            openDefectCodeFindForm: self.openDefectCodeFindForm.bind(self),
+            openCauseCodeFindForm: self.openCauseCodeFindForm.bind(self),
         };
 
         this.elements = [
@@ -230,7 +230,7 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "dataSourceName":       params.dataSourceName,
                 "bindValue":            "subLvlDefectCode",
                 "ngChangeEvent":        params.changeFunc,
-                // "ngClickEvent":         params.openDefectCodeFindForm,
+                "ngClickEvent":         () => params.openDefectCodeFindForm("subLvlDefectCode", "subLvlDefectCodeDesc"),
                 "maxlength":            8,
                 "iconPosition":         "tip-pop-up-icon-position-3",
                 "cssClass":             "col-sm-7 tip-pop-box-width-55 form-inline form-control",
@@ -264,7 +264,7 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "dataSourceName":       params.dataSourceName,
                 "bindValue":            "subLvlCauseCode",
                 "ngChangeEvent":        params.changeFunc,
-                // "ngClickEvent":         params.openCauseCodeFindForm,
+                "ngClickEvent":         () => params.openCauseCodeFindForm("subLvlCauseCode", "subLvlCauseCodeDesc"),
                 "maxlength":            3,
                 "iconPosition":         "tip-pop-up-icon-position-3",
                 "cssClass":             "col-sm-7 tip-pop-box-width-55 form-inline form-control",
@@ -298,7 +298,7 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "dataSourceName":       params.dataSourceName,
                 "bindValue":            "subLvlPartNumber",
                 "ngChangeEvent":        params.changeFunc,
-                // "ngClickEvent":         params.openPartNumberFindForm,
+                "ngClickEvent":         () => params.openPartNumberFindForm("subLvlPartNumber"),
                 "maxlength":            50,
                 "iconPosition":         "tip-pop-up-icon-position-4",
                 "cssClass":             "col-sm-6 tip-pop-box-width-60 form-control",
@@ -346,7 +346,7 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
                 "dataSourceName":       params.dataSourceName,
                 "bindValue":            "compLvlDefectCode",
                 "ngChangeEvent":        params.changeFunc,
-                // "ngClickEvent":         params.openDefectCodeFindForm,
+                "ngClickEvent":         () => params.openDefectCodeFindForm("compLvlDefectCode", "compLvlDefectCodeDesc"),
                 "maxlength":            8,
                 "iconPosition":         "tip-pop-up-icon-position-3",
                 "cssClass":             "col-sm-7 tip-pop-box-width-55 form-inline form-control",
@@ -412,7 +412,7 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
                 "dataSourceName":       params.dataSourceName,
                 "bindValue":            "compLvlPartNumber",
                 "ngChangeEvent":        params.changeFunc,
-                // "ngClickEvent":         params.openPartNumberFindForm,
+                "ngClickEvent":         () => params.openPartNumberFindForm("compLvlPartNumber"),
                 "maxlength":            50,
                 "iconPosition":         "tip-pop-up-icon-position-4",
                 "cssClass":             "col-sm-6 tip-pop-box-width-60 form-control",
@@ -450,7 +450,7 @@ function getFaultCorrectedGroupBox (params: any): TipQaUiElement {
                         "radioGroupOptions":    [
                                                     {
                                                         "displayValue": 'UNKNOWN',
-                                                        "displayKey":   'U',
+                                                        "displayKey":   'O',
                                                         "cssStyle":     {"width": "40%"}
                                                     },
                                                     {

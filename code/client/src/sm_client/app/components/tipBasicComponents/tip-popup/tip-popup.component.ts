@@ -21,6 +21,9 @@ import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/f
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from '../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 @Component({
     selector: 'tip-popup',
@@ -56,6 +59,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    defectCodeFindForm = new LazyLoadedChildHelper<DefectCodeFindFormComponent>();
+    causeCodeFindForm = new LazyLoadedChildHelper<CauseCodeFindFormComponent>();
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     additionalParams: PopupAdditionalParamsType;
     moduleSn: any;
     dropDownStaticValues: any[];
@@ -69,11 +75,22 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
         this.factoryFindForm.componentSetter(element);
     }
+    @ViewChild(DefectCodeFindFormComponent) set defectCodeFindFormInit(element: DefectCodeFindFormComponent) {
+        this.defectCodeFindForm.componentSetter(element);
+    }
+    @ViewChild(CauseCodeFindFormComponent) set causeCodeFindFormInit(element: CauseCodeFindFormComponent) {
+        this.causeCodeFindForm.componentSetter(element);
+    }
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
+    }
 
     auditGridContainer: string;
 	auditGridGenericName: string;
 	auditGridConfig: TipGridConfig<any>;
 	@ViewChild('popupAuditTrailGrid') auditDataGrid: GridComponent;
+    selectedFieldForFindForm: string;
+    selectedFieldDesc: string;
 
     constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
@@ -286,11 +303,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
     }
 
-    openTipPopup(params: {
-        popupId: number, screenIsViewOnly: boolean, letter?: string, record?: any,
-        isPreview?: boolean, isRequired?: boolean, additionalParams?: PopupAdditionalParamsType,
-        moduleSn?: number, lineNumber?: number
-    }) {
+    openTipPopup(params: TipPopupParamsType) {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
@@ -601,6 +614,43 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             })
         }
     }
+
+    openPartNumberFindForm(selectedFieldForFindForm: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.partNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        })
+    }
+
+    partNumberFindFormClickOK(selectedRow: PartNumberFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].partNumber;
+    }
+
+    openDefectCodeFindForm(selectedFieldForFindForm: string, selectedFieldDesc: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.selectedFieldDesc = selectedFieldDesc;
+        this.defectCodeFindForm.loadComponent().then(element => {
+            element.showFindForm(false, {"moduleType": this.moduleType});
+        })
+    }
+
+    defectCodeFindFormClickOK(selectedRow: DefectCodeFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].defectCode;
+        this.currentPopupData[this.selectedFieldDesc] = selectedRow[0].defLongDesc;
+    }
+
+    openCauseCodeFindForm(selectedFieldForFindForm: string, selectedFieldDesc: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.selectedFieldDesc = selectedFieldDesc;
+        this.causeCodeFindForm.loadComponent().then(element => {
+            element.showFindForm(this.moduleType, )
+        })
+    }
+
+    causeCodeFindFormGridClickOK(selectedRow: CauseCodeFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].causeCode;
+        this.currentPopupData[this.selectedFieldDesc] = selectedRow[0].causeLongDesc;
+    }
 }
 
 export type TipPopupUiElement = {
@@ -626,4 +676,19 @@ export type PopupAdditionalParamsType = {
     popupCodeSetupData?: PopupSetupResponseDTO;
     modalWidth?: string;
     dropDownData?: any;
+    parentNcSerialNum?: string;
+    parentNcDefectCode?: string;
+    parentNcDefectCodeDesc?: string;
+}
+
+export type TipPopupParamsType = {
+    popupId: number;
+    screenIsViewOnly: boolean; 
+    letter?: string; 
+    record?: any;
+    isPreview?: boolean; 
+    isRequired?: boolean; 
+    moduleSn?: number; 
+    lineNumber?: number;
+    additionalParams?: PopupAdditionalParamsType;
 }
