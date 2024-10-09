@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
+import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetail;
@@ -4895,15 +4896,13 @@ public class CorrectiveActionService extends BaseDAO {
         );
         if(!ListUtils.isListNullOrEmpty(caDiscrepancyPopup1Data)) {
             response.setCaGenericPop1List(caDiscrepancyPopup1Data);
-        } else {
+        } else if(!request.isFromReport()) {
             CaGenericPop1 emptyData = new CaGenericPop1();
-            if(!request.isFromReport()) {
-                if(!StringHelper.isNullorEmpty(request.getLetter())) {
-                    emptyData.setCaLetter(request.getLetter());
-                }
-                emptyData.setBusinessUnit(request.getBusinessUnit());
-                emptyData.setCasn(request.getModuleSn());
+            if(!StringHelper.isNullorEmpty(request.getLetter())) {
+                emptyData.setCaLetter(request.getLetter());
             }
+            emptyData.setBusinessUnit(request.getBusinessUnit());
+            emptyData.setCasn(request.getModuleSn());
             response.setCaGenericPop1List(List.of(emptyData));
         }
         return response;
@@ -4942,6 +4941,51 @@ public class CorrectiveActionService extends BaseDAO {
     public BaseDTO saveCaGeneric2PopupData(TipPopupRequestResponseDTO request) {
         request.getCaGenericPop2List().get(0).setCaLetter(" ");
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaGenericPop2List());
+        return new BaseDTO();
+    }
+    public TipPopupRequestResponseDTO getCaMarineLocationPopupData(TipPopupRequestDTO request){
+        List<CaMarineLocationPopup> caMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(CaMarineLocationPopup.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
+                "casn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(caMarineLocationPopupList)) {
+            CaMarineLocationPopup caMarineLocationPopup = new CaMarineLocationPopup();
+            setDefaultValForCaMarineLocationPopup(caMarineLocationPopup,request);
+            caMarineLocationPopupList.add(caMarineLocationPopup);
+        }
+        pupulateCaMarineLocationComment(caMarineLocationPopupList);
+        response.setCaMarineLocationPopupList(caMarineLocationPopupList);
+        return response;
+    }
+    public void setDefaultValForCaMarineLocationPopup(CaMarineLocationPopup caMarineLocationPopup, TipPopupRequestDTO request) {
+        caMarineLocationPopup.setCaLetter(request.getLetter());
+        caMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
+        if (!request.isFromReport()) {
+            caMarineLocationPopup.setCasn(request.getModuleSn());
+            caMarineLocationPopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
+            caMarineLocationPopup.setAftForwardFrame("N");
+            caMarineLocationPopup.setPortCentStarbFrame("N");
+            caMarineLocationPopup.setAboveBelowDeckLevel("N");
+            caMarineLocationPopup.setWhoModified(userInfo.getLoginId());
+            caMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+    }
+
+    public void pupulateCaMarineLocationComment( List<CaMarineLocationPopup> caMarineLocationPopupList) {
+        for (CaMarineLocationPopup caMarineLocationPopup : caMarineLocationPopupList) {
+            if (caMarineLocationPopup.getLocationCommentMtsn() != null && caMarineLocationPopup.getLocationCommentMtsn() > 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", caMarineLocationPopup.getLocationCommentMtsn(), caMarineLocationPopup.getBusinessUnit());
+                caMarineLocationPopup.setCommentsText(memoService.getMemoText(memoRequestDTO, caMarineLocationPopup.getBusinessUnit()).getText());
+            }
+        }
+    }
+
+    public BaseDTO saveCaMarineLocationPopupData(TipPopupRequestResponseDTO request) {
+        List<CaMarineLocationPopup> caMarineLocationPopupList = request.getCaMarineLocationPopupList();
+        for (CaMarineLocationPopup caMarineLocationPopup: caMarineLocationPopupList) {
+            caMarineLocationPopup.setLocationCommentMtsn((memoService.saveMemo(request.getModuleType(), caMarineLocationPopup.getBusinessUnit(), caMarineLocationPopup.getCommentsText(), 0L)));
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaMarineLocationPopupList());
         return new BaseDTO();
     }
 }

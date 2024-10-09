@@ -396,6 +396,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     this.smRecord.previousYearPOTotal = data.prevsYrPoTotalAmt;
                     this.smRecord.paymentYearToDate = data.pymntYrToDateAmt;
                     this.smRecord.supplierLimitedToToolManufacturing = data.toolMfgOnly;
+                    this.smRecord.calibrationSupplier = data.calibrationSupplier;
+                    this.smRecord.suppressEscalationEmail = data.suppressEscalationEmail;
                     this.smRecord.attachmentGrp = data.attachmentGrp;
                     this.smLineItem.vtype = data.vtype;
                     this.smRecord.supplierMtsn = data.supplierMtsn;
