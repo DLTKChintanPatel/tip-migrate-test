@@ -1961,7 +1961,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_INVENTORY.RECEIVER_NUMBER, ")
                 .add("TCM_INVENTORY.MANUFACTURE_DATE, ")
                 .add("RI_RECORD.DATE_REC, ")
-                .add("G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ")
+                .add("TCM_INVENTORY.ROOM_LIFE_MINUTES, ")
                 .add("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, ")
                 .add("TCM_TRANSACTION.STOCK_ROOM_LOCATION, ")
                 .add("TCM_TRANSACTION.TRANSACTION_SN, ")

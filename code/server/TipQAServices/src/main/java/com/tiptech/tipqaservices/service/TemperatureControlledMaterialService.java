@@ -1426,7 +1426,7 @@ public class TemperatureControlledMaterialService {
         }
         label.setAccumulatedTime(accumulatedTime);
 
-        label.setRoomLifeMinutes(isNull(bondingMaterialInfo.getRemainingRoomMinutes()) ? "-" : bondingMaterialInfo.getRemainingRoomMinutes().toString());
+        label.setRoomLifeMinutes(isNull(bondingMaterialInfo.getRoomLifeMinutes()) ? "-" : bondingMaterialInfo.getRoomLifeMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(bondingMaterialInfo.getMaterialHandlingMinutes()) ? "-" : bondingMaterialInfo.getMaterialHandlingMinutes().toString());
         label.setLocationCode(isNullorEmpty(bondingMaterialInfo.getLocationCode()) ? "-" : bondingMaterialInfo.getLocationCode());
         label.setTransactionSN(isNull(bondingMaterialInfo.getTransactionSN()) ? "-" : bondingMaterialInfo.getTransactionSN().toString());
