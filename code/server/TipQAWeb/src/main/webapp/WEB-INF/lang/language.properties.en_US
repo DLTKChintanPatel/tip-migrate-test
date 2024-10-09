@@ -12177,4 +12177,4 @@ NC_PREDISP_POPUP_13_HISTORY=NC Pop Up ID 61 - NC Predisposition Popup (13) Histo
 VALIDATETE_DEPARTMENT_BELIEVED_RESPONSIBLE=Department Believed Responsible has not been populated for this Pop Up. Please enter a value before continuing to process for NC Letter: %s%
 EMAIL_SENT_READ_ONLY_SEE_AUDIT_TRAIL=Email Sent (read only - see Audit Trail)
 EMAIL_SENT_READ_ONLY=(read only)
-INVALID_LOGIN_ID_FOR_OPTION=Invalid Login Id for Option%s%
+ENTER_VALID_RESPONSIBLE_FOR_DEFECT=Please enter a valid %s% responsible for Defect before continuing.
