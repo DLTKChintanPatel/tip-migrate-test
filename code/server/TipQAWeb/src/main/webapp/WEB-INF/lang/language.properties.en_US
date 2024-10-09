@@ -12178,3 +12178,4 @@ VALIDATETE_DEPARTMENT_BELIEVED_RESPONSIBLE=Department Believed Responsible has n
 EMAIL_SENT_READ_ONLY_SEE_AUDIT_TRAIL=Email Sent (read only - see Audit Trail)
 EMAIL_SENT_READ_ONLY=(read only)
 ENTER_VALID_RESPONSIBLE_FOR_DEFECT=Please enter a valid %s% responsible for Defect before continuing.
+CA_MARINE_LOCATION_POPUP_TITLE=Pop Up ID 65: CA Marine Location Popup
