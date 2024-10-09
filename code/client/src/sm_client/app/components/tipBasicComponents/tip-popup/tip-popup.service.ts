@@ -108,7 +108,9 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcClosurePopup4Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
-            } else {
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+                emptyCodeListName = this.validateCaCustInterfacePopupData(self);
+            }else {
                 resolve('');
             }
 
@@ -181,6 +183,20 @@ export class TipPopupService {
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.adverseEffectOnDeviceList", [])) == 0) {
             emptyCodeList.push(self.getVariMessage('ADVERSE_EFFECT_ON_DEVICE'));
+        }
+        return emptyCodeList.join(", ");
+    }
+
+    validateCaCustInterfacePopupData(self: TipPopupComponent): string {
+        let emptyCodeList = [];
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.endCategoryList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('END_CATEGORY'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.classCodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('CLASS_CODE'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.defectClassCodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('DEFECT_CLASSIFICATION_CODE'));
         }
         return emptyCodeList.join(", ");
     }

@@ -215,7 +215,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
             });
         } else {
-            this.currentPopupInfo.elements.forEach(element => {
+            let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+            popupElements.forEach(element => {
                 if (element.elementType.toLowerCase().includes('dropdown')) {
                     this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
                 }
