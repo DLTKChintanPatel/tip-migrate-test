@@ -33,6 +33,7 @@ import { caConclusionPopup } from './popup-list/caConclusionPopup';
 import { ncPredispPopup9 } from './popup-list/ncPredispPopup9';
 import { ncClsPopup1 } from './popup-list/ncClsPopup1';
 import { caDiscrepancyPopup1 } from './popup-list/caDiscrepancyPopup1';
+import { ncWorkCenterPopup } from './popup-list/ncWorkCenterPopup';
 
 @Injectable({
   providedIn: 'root',
@@ -67,6 +68,7 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup9);
         this.popupViewList.push(ncClsPopup1);
         this.popupViewList.push(caDiscrepancyPopup1);
+        this.popupViewList.push(ncWorkCenterPopup);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
