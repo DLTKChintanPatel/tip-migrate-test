@@ -1930,6 +1930,12 @@ export class IpInspectCommonController extends BaseComponentController {
         let dataGrid = this.domain.ipTraceGrid.getGridInstance();
         this.ipTraceGridData.push( {} );
         dataGrid.refresh();
+        setTimeout(() => {
+            const newRowIndex = this.ipTraceGridData.length - 1;
+            dataGrid.selectRowsByIndexes([newRowIndex]);
+            dataGrid.option('focusedRowIndex', newRowIndex);
+            dataGrid.focus(dataGrid.getCellElement(newRowIndex, 0));
+        }, 100);
     }
 
     removeTraceRow () {
