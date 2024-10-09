@@ -1363,7 +1363,7 @@ public class NonconformanceReportService {
                 } else {
                     TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypePrePopup()
                             ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit());
-                    if (!isNull(requiredLine) && validateLineNumber(requiredLine)) {
+                    if (isLineNumValidForDiscAndCaco(requiredLine)) {
                         tipPopupRequestDTO.setLineNumber(requiredLine);
                     }
                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
@@ -1372,6 +1372,10 @@ public class NonconformanceReportService {
             }
             createPreDispData.add(letter);
         }
+    }
+
+    private boolean isLineNumValidForDiscAndCaco(Long lineNum) {
+        return lineNum != -1 && lineNum != -2;
     }
 
     public boolean shouldPopupInfoIncludeInReport(boolean reportShouldPrint, Long PopupID) {
@@ -1478,9 +1482,9 @@ public class NonconformanceReportService {
                  } else if(!isNull(ncType.getTypeCaPopup()) && checkPopupId(ncType.getTypeCaPopup())) {
                      TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypeCaPopup()
                              ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit());
-                    if (!isNull(requiredLine) && validateLineNumber(requiredLine)) {
-                        tipPopupRequestDTO.setLineNumber(requiredLine);
-                    }
+                     if (isLineNumValidForDiscAndCaco(requiredLine)) {
+                         tipPopupRequestDTO.setLineNumber(requiredLine);
+                     }
                      TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
                      addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
                  }else if(ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue())){
