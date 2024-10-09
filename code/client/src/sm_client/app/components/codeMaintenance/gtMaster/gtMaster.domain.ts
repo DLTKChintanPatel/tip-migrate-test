@@ -140,7 +140,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     toolLimitationAttachment: TipAttachmentBarComponent;
     topicSubscribers: any[] = [];
     isRecordRefreshing?: boolean = false;
-    wasRecordLockbyOther?: boolean = false;
+    wasRecordLockedbyOther?: boolean = false;
 
     constructor() {
         super();   

@@ -232,6 +232,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.isConfigurationCreatedForCurrentRecord();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.loadNonTraceableResultGridData();
+            this.loadData();
+        });
     }
 
     ngAfterViewInit(): void {

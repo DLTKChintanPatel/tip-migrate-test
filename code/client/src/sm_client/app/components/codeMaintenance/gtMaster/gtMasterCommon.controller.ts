@@ -916,9 +916,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     checkRecordLockStatus(toolNum: string) {
-        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedbyOther) ? true : false;
         this.domain.lockedByOther = false;
-        this.domain.wasRecordLockbyOther = false;
+        this.domain.wasRecordLockedbyOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
