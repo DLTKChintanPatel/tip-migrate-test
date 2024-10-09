@@ -79,6 +79,7 @@
 	<field name="ncGenPopup1List" class="java.util.ArrayList"/>
 	<field name="ncGenericPop5ReportDTOList" class="java.util.List"/>
 	<field name="ncPredispPop9List" class="java.util.List"/>
+	<field name="ncFailureLevelPopupDTOList" class="java.util.List"/>
 	<detail>
 		<band height="62" splitType="Stretch">
 			<staticText>
@@ -784,6 +785,29 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncPredispPop9List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncPredispPopup9DispClosure.jasper"]]></subreportExpression>
 			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement x="2" y="15" width="542" height="22" uuid="15104955-fabd-4b84-8c30-dd5d48d86345">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncFailureLevelPopupDTOList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncFailureLevelPopup.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="c584ceff-8740-425f-bcde-f4fe16972304">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement rotation="None">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Failure Level Popup"]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>

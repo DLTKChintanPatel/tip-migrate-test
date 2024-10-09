@@ -225,6 +225,7 @@ import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
@@ -247,6 +248,7 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -516,6 +518,9 @@ public class NonconformanceService {
 
     @Autowired
     private GDllCodesDAO gDllCodesDao;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -10768,6 +10773,12 @@ public class NonconformanceService {
 
             ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + (requestDTO.getLineNumber() != null? requestDTO.getLineNumber().toString(): "0") );
             this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
+
+            if(requestDTO.isFromReport()) {
+                Date dateModified = dateUtils.convertToBuTimeZone(ncFailureLevelPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                ncFailureLevelPopupDTO.setDateRevisedStringForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
+            }
+
             ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);
         }
 

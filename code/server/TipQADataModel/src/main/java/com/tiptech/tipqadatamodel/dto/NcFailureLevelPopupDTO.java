@@ -12,6 +12,7 @@ public class NcFailureLevelPopupDTO extends NcFailureLevelPopup {
     private String compLvlFailureDesc;
     private String additionalCommentText;
     private String compLvlfaultCorrectedDesc;
+    private String dateRevisedStringForReport;
 
     public String getLetterAndLine() {
         return letterAndLine;
@@ -75,5 +76,13 @@ public class NcFailureLevelPopupDTO extends NcFailureLevelPopup {
 
     public void setCompLvlfaultCorrectedDesc(String faultCorrectedDesc) {
         this.compLvlfaultCorrectedDesc = faultCorrectedDesc;
+    }
+
+    public String getDateRevisedStringForReport() {
+        return dateRevisedStringForReport;
+    }
+
+    public void setDateRevisedStringForReport(String dateRevisedStringForReport) {
+        this.dateRevisedStringForReport = dateRevisedStringForReport;
     }
 }
