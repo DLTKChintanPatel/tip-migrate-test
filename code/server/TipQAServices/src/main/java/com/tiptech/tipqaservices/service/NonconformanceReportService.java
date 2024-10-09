@@ -1741,7 +1741,7 @@ public class NonconformanceReportService {
                  List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber(), ncRecord.getBusinessUnit())).getNcFailureLevelPopupDTOList();
                  if(!ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList)) {
-                     letter.setNcGenericPop5ReportDTOList(ncFailureLevelPopupDTOList);
+                     letter.setNcFailureLevelPopupDTOList(ncFailureLevelPopupDTOList);
                  }
              }
 
