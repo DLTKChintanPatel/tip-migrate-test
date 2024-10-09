@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 10/08/2024
+       date: 10/09/2024
    versions: 10.19
       issue: 2139877
        desc: Add "workOrderWithOpenNC" in Query builder and Conditional formatting.
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-SELECT @filename = 'm241008d'
+SELECT @filename = 'm241009d'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
