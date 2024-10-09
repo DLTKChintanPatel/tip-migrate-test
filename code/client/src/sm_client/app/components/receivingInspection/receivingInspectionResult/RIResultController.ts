@@ -22,7 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
@@ -34,7 +34,6 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
-import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
@@ -42,6 +41,9 @@ import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtil
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -539,13 +541,24 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     isFailingCriteriaNullOrEmptyChildNcsn(criteria: RICriteriaRecordDTO): boolean {
-        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) && (this.name == "nonTraceableResultRI" || (this.name == "traceableResultRI" && criteria.serialNum)) &&
-            ((criteria.measurementType == 'A' && criteria.attribute == 'FAIL')
-                || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
-            return true;
-        } else {
-            return false;
+        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn)) {
+            if (criteria.measurementType == 'A' && criteria.attribute == 'FAIL') {
+                return true;
+            } else if (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)) {
+                if (this.name == "nonTraceableResultRI") {
+                    return true;
+                } else if (this.name == "traceableResultRI") {
+                    if (isNullOrEmpty(criteria.serialNum) && !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode)) {
+                        return true;
+                    } else if (this.domain.riSetup.requireSerialMeasurements == 'F') {
+                        return true;
+                    } else if (this.domain.riSetup.requireSerialMeasurements == 'T' && !isNullOrEmpty(criteria.serialNum)) {
+                        return true;
+                    }
+                }
+            }
         }
+        return false;
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
@@ -1714,7 +1727,49 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
     }
 
-    actuallyGenerateNc(qtyInsp, qtyMrb, isSerialNumValidated?) {
+    async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        criteriaList.forEach(criterion => {           
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if(this.domain.riSetup.critInstToNc == 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0,
+                    businessUnit:   criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "",
+                    moduleType:     "RI"
+                };
+                attachListToCombine.push(attachment);
+            }
+            if(this.domain.riSetup.critRmrkToNc == 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "RI"
+                }
+                attachListToCombine.push(attachment);
+            }
+            let list: CombineAttachmentRequestDTO = {
+                attachListToCombine: attachListToCombine,
+                destBusinessUnit:    criterion.businessUnit,
+                destModuleType:      "NC"
+            }
+            allAttachListToCombine.push(list);
+        });
+        if(allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.receivingInspectionService.getCombinedAttachmentGrp(params));
+            let combinedAttachGrpList = data.combinedAttachmentGrpList;
+            for ( let i = 0; i < criteriaList.length; i++) {
+                listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+            }
+            return Promise.resolve();
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    async actuallyGenerateNc(qtyInsp, qtyMrb, isSerialNumValidated?) {
         let evaluations = [];
         var uniqueCriterias = getUniqueCriterias(lodash.cloneDeep(this.selectedFailedCriteria));
         let mrbSerials = this.getSelectedMrbSerials();
@@ -1727,9 +1782,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             evaluations.push({
                 "letter":     this.getLetterFromNumber(i),
                 "defectCode": uniqueCriterias[i].defectCode,
-                "ncDesc":     this.getInstructionsText(uniqueCriterias[i]) + this.getResultsText(uniqueCriterias[i]) + this.getCriteriaText(uniqueCriterias[i])
+                "ncDesc":     this.getInstructionsText(uniqueCriterias[i]) + this.getResultsText(uniqueCriterias[i]) + this.getCriteriaText(uniqueCriterias[i]),
             });
         }
+
+        await this.createInstResultCombinedAttachmentGrp(evaluations, uniqueCriterias);
+
         let riRecord = Object.assign({}, this.domain.riIdentRec.riRecord);
         riRecord.qtyInsp = qtyInsp;
         riRecord.qtyMrb = qtyMrb;

@@ -8,6 +8,7 @@ import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCente
 import { GridModule } from "../grid/grid.module";
 import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 
@@ -21,6 +22,7 @@ import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindF
         GridModule,
         LocationFindFormModule,
         FactoryFindFormModule,
+        TipAttributeDirectivesModule,
     ],
     declarations: [ TipPopupComponent ],
     exports: [
