@@ -110,7 +110,7 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcClosurePopup4Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
-            } else if(self.popupId = TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            } else if(self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 emptyCodeListName = this.validateNcPredispPopup13Data(self);
             }
             else {
