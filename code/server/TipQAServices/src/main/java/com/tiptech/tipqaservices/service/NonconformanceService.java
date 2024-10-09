@@ -10765,6 +10765,14 @@ public class NonconformanceService {
         List<NcFailureLevelPopup> ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
                 "ncsn", requestDTO.getModuleSn());
+        if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupList) && requestDTO.getLineNumber() > 0) {
+            Long lineNumber = requestDTO.getLineNumber();
+            requestDTO.setLineNumber(0L);
+            ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
+                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                    "ncsn", requestDTO.getModuleSn());
+            requestDTO.setLineNumber(lineNumber);
+        }
         List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList =  new ArrayList<>();
 
         for (NcFailureLevelPopup ncFailureLevelPopup: ncFailureLevelPopupList) {
