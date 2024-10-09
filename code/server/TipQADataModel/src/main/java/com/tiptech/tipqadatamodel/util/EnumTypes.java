@@ -1388,7 +1388,7 @@ public final class EnumTypes {
         CA_DISCREPANCY_POPUP_1(34),
         FIVE_WHY_POPUP(82),
         CA_GENERIC_POPUP_2(35),
-	CA_MARINE_LOCATION_POPUP(65);
+	    CA_MARINE_LOCATION_POPUP(65);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {
