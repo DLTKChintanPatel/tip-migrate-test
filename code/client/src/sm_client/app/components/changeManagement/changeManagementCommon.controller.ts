@@ -1201,16 +1201,22 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     prepareWarningMessage(notFoundFields: string[]): string {
+        let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
-        let cmpoIndex = notFoundFields.indexOf('cmPo');
-        let myList: string[] = ['PO Number', 'Line Number', 'Release Number'];
-        if (cmpoIndex > -1) {
-            notFoundFields.splice(cmpoIndex, 1);
-            notFoundFields.unshift('PO Number', 'Line Number', 'Release Number');
+        let cmPoIndex = notFoundFields.indexOf('cmPo');
+        if (cmPoIndex > -1) {
+            notFoundFields.splice(cmPoIndex, 1);
+            notFoundFieldLabels.push('PO Number');
+            notFoundFieldLabels.push('Line Number');
+            notFoundFieldLabels.push('Release Number');
         }
+        notFoundFields.forEach(key => {
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
+        });
+        let singleFieldMessahe = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
         let multiFieldMessage = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
-        let singleFieldMessage = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
-        let warningMessage = prepareSingularMessage(notFoundFields, singleFieldMessage, multiFieldMessage, this);
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, singleFieldMessahe, multiFieldMessage);
         return warningMessage;
     }
 

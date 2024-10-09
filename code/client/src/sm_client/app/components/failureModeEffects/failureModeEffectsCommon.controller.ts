@@ -32,6 +32,7 @@ import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
 import { FmeCustomData } from '../../common/dataservice/domain/fmeCustomData.model';
 import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
+import { prepareSingularMessage } from '../../utils/tipUtils';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -683,15 +684,21 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     prepareWarningMessage(notFoundFields: string[]) {
         let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
+        let fmePoIndex = notFoundFields.indexOf('fmePo');
+        if (fmePoIndex > -1) {
+            notFoundFields.splice(fmePoIndex, 1);
+            notFoundFieldLabels.push('PO Number');
+            notFoundFieldLabels.push('Line Number');
+            notFoundFieldLabels.push('Release Number');
+        }
         notFoundFields.forEach(key => {
-            if (key == 'fmePo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        let singleFieldMessahe = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        let multiFieldMessage = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, singleFieldMessahe, multiFieldMessage);
         return warningMessage;
     }
     
