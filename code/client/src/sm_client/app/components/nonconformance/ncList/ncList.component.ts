@@ -447,7 +447,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 if (this.ncListGridData && this.ncListGridData.length == 1 && (!this.domain.lastQuery || this.domain.lastQuery.previewQuery != true) 
                     && this.autoSelectFirst) {
                     this.autoSelectFirst = false;
-                    this.listGridSelect(this.ncListGridData[0], true);
+                    if(!this.domain.isRecordRefreshing) {
+                        this.listGridSelect(this.ncListGridData[0], true);
+                    } else {
+                        this.listGridSelect(this.ncListGridData[0], false);
+                    }
                 }
             } 
             if (!listNullOrEmpty(this.domain.getNcList())) {
@@ -662,7 +666,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     
                     setTimeout(() => {
                         this.domain.isRecordRefreshing = false;
-                    },2000);                    
+                    },1000);                    
                 }
             });
     }
