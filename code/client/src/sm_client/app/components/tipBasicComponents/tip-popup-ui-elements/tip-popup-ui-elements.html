@@ -212,8 +212,8 @@
 </div>
 
 <div *ngIf="element.elementType == 'tippopupgroupbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
-	<fieldset class="scheduler-border">
-		<legend class="scheduler-border" attr.title="{{lang[element.displayGrouBoxTitle]}}">{{lang[element.displayGrouBoxTitle]}}</legend>
+	<fieldset class="scheduler-border" class="{{element.cssStyleFieldset}}">
+		<legend class="scheduler-border" [hidden]="!element.displayGrouBoxTitle" attr.title="{{lang[element.displayGrouBoxTitle]}}">{{lang[element.displayGrouBoxTitle]}}</legend>
 		<div *ngFor="let subElement of element.subElements">
 			<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
 		</div>
