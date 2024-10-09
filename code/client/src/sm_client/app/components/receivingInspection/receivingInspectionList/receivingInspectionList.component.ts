@@ -333,12 +333,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
-                    if (self.domain.receivingInspectionListData.length == 1) {
+                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing) {
                         self.domain.modifiedRiIdentRec = {};
                         self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     } else {
                         self.changeSelectedRow();
                     }
+                    this.domain.isRecordRefreshing = false;
                     self.initializeRiIdentificationFields();
                 }
                 setTimeout(() => {

@@ -104,6 +104,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         });
         if(this.domain.isRecordRefreshing) {
             this.refreshData();
+            this.domain.isRecordRefreshing = false;
         }
 
     }
