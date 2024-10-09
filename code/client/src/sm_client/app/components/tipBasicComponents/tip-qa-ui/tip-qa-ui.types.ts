@@ -128,6 +128,7 @@ export type TipQaUiElement = {
      * radioGroupOptions can be a list of strings containing the options
      */
     radioGroupOptions?: string[] | TipQaRadioGroupOptions[];
+    checkBoxGroupOptions?:  TipQaUiElement[];
     className?: string;
     displayCheckBoxLabelID?: string;
     displayButtonID?: string;
