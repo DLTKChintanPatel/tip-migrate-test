@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
+import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup2;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop5;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
@@ -19,7 +20,6 @@ import com.tiptech.tipqadatamodel.domain.NcConclusionPopup;
 import java.util.List;
 
 public class TipPopupRequestResponseDTO extends BaseDTO {
-
     private String moduleType;
     private long popupId;
     private boolean containsDefault;
@@ -33,13 +33,13 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<CaGenericPop2> caGenericPop2List;
     private List<NcClsPopup> ncConcProdPemitPopupList;
     private List<NcGenericPop5> ncGenericPop5List;
-
     private List<NcPdPopup> ncPdPopupList;
     private List<NcGenericPop10> ncGenericPop10List;
     private List<NcGenericPop1> ncGenericPopup1List;
     private List<CaConclusionPopup> caConclusionPopupList;
     private List<NcClsPopup> ncClsPopup1List;
     private List<CaGenericPop1> caGenericPopup1List;
+    private List<NcCustInterfacePopup2> ncCustInterfacePopup2List;
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -189,5 +189,13 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setCaGenericPop1List(List<CaGenericPop1> caGenericPopup1List) {
         this.caGenericPopup1List = caGenericPopup1List;
+    }
+
+    public List<NcCustInterfacePopup2> getNcCustInterfacePopup2List() {
+        return ncCustInterfacePopup2List;
+    }
+
+    public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2> ncCustInterfacePopup2List) {
+        this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
     }
 }
