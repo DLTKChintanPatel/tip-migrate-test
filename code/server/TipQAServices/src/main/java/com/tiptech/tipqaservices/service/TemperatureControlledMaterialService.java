@@ -1299,7 +1299,7 @@ public class TemperatureControlledMaterialService {
 
         label.setLotCode(isNullorEmpty(bondingMaterialInfo.getLotCode()) ? "-" : bondingMaterialInfo.getLotCode());
         if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")) {
-            label.setManufacturer(request.getBusinessUnit());
+            label.setManufacturer("");
         }
         else {
             if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())) {

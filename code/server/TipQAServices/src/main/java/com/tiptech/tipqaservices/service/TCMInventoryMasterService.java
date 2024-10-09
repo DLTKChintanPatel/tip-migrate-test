@@ -1961,7 +1961,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_INVENTORY.RECEIVER_NUMBER, ")
                 .add("TCM_INVENTORY.MANUFACTURE_DATE, ")
                 .add("RI_RECORD.DATE_REC, ")
-                .add("G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ")
+                .add("TCM_INVENTORY.ROOM_LIFE_MINUTES, ")
                 .add("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, ")
                 .add("TCM_TRANSACTION.STOCK_ROOM_LOCATION, ")
                 .add("TCM_TRANSACTION.TRANSACTION_SN, ")
@@ -2797,7 +2797,7 @@ public class TCMInventoryMasterService {
         label.setLotCode(materialLabelInfo.getLotCode());
 
         if(isNullorEmpty(materialLabelInfo.getSupplier())) {
-            label.setManufacturer(request.getBusinessUnit());
+            label.setManufacturer("");
         }
         else {
             if(isNullorEmpty(materialLabelInfo.getSiteCode()) ||
@@ -2844,8 +2844,8 @@ public class TCMInventoryMasterService {
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         String remainingRoomMinutes = "-";
-        if (materialLabelInfo.getRemainingRoomMinutes() != null){
-            remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString() + " minutes.";
+        if (materialLabelInfo.getRoomLifeMinutes() != null){
+            remainingRoomMinutes = materialLabelInfo.getRoomLifeMinutes().toString() + " minutes.";
         }
         label.setRemainingRoomMinutes(remainingRoomMinutes);
         String qrCodeString = "";
@@ -2885,6 +2885,7 @@ public class TCMInventoryMasterService {
                     (accumulatedTimeInBigDecimal.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " hours)";
         }
         label.setAccumulatedTime(accumulatedTime);
+
 
         label.setRoomLifeMinutes(isNull(materialLabelInfo.getRoomLifeMinutes()) ? "-" : materialLabelInfo.getRoomLifeMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(materialLabelInfo.getMaterialHandlingMinutes()) ? "-" : materialLabelInfo.getMaterialHandlingMinutes().toString());
