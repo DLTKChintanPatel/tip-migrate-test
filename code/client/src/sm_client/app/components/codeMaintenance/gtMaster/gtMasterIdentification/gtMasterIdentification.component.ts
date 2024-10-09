@@ -202,6 +202,10 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.subscribeToEventQueueService(this.domain, 'DATA_MODIFIED', () => {
             this.dataModified();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        });
     }
 
     ngOnDestroy(): void {
@@ -2485,7 +2489,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
-                    this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
+                    this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

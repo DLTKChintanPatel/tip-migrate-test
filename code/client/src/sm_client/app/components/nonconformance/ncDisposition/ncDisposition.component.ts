@@ -456,6 +456,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.handleReverse();
         }
         this.saveParentDispositionData();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
 	}
 
 	ngOnDestroy(): void {

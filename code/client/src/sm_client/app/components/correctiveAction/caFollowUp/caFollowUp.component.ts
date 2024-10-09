@@ -178,6 +178,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
 			this.setLanguageFromUiConfiguration();
 		});
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.activate();
+        });
 	}
 
 	ngOnDestroy(): void {
