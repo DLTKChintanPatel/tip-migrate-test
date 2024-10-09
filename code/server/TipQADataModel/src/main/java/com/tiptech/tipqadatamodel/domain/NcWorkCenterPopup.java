@@ -11,22 +11,6 @@ public class NcWorkCenterPopup extends DomainBase {
     public NcWorkCenterPopup() {
     }
 
-    public NcWorkCenterPopup(long ncWorkCenterRespPopupPk, long ncsn, String ncLetter, String businessUnit) {
-        this.ncWorkCenterRespPopupPk = ncWorkCenterRespPopupPk;
-        this.ncsn = ncsn;
-        this.ncLetter = ncLetter;
-        this.businessUnit = businessUnit;
-    }
-
-    public NcWorkCenterPopup(long ncWorkCenterRespPopupPk, long ncsn, String ncLetter, Long ncLetterOrd, String workCenterResp, String businessUnit) {
-        this.ncWorkCenterRespPopupPk = ncWorkCenterRespPopupPk;
-        this.ncsn = ncsn;
-        this.ncLetter = ncLetter;
-        this.ncLetterOrd = ncLetterOrd;
-        this.workCenterResp = workCenterResp;
-        this.businessUnit = businessUnit;
-    }
-
     public long getNcWorkCenterRespPopupPk() {
         return ncWorkCenterRespPopupPk;
     }
