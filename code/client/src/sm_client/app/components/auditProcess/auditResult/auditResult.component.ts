@@ -1342,6 +1342,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.loadUILayoutResult(data.auditRecord.auditType, data.auditRecord.auditTypeRev);
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.domain.amRecord = this.auditCriteriaAndDetails.auditRecord;
+                    this.domain.selectedListRow = this.domain.amRecord;
+                    this.setHeaderInfo(this.domain.amRecord);
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
                     
