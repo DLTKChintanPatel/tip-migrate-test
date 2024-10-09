@@ -50,4 +50,6 @@ export interface GVendorResultDTO extends BaseDTO {
     subtierType?: string;
     isVendorSubtier?: boolean;
     srSetup?: SrSetup;
+    suppressEscalationEmail?: string;
+    calibrationSupplier?: string;
 }
