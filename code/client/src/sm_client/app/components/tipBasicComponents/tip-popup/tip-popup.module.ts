@@ -9,6 +9,9 @@ import { GridModule } from "../grid/grid.module";
 import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DefectCodeFindFormModule } from "../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
+import { CauseCodeFindFormModule } from "../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 
 
 
@@ -23,6 +26,9 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         LocationFindFormModule,
         FactoryFindFormModule,
         TipAttributeDirectivesModule,
+        DefectCodeFindFormModule,
+        CauseCodeFindFormModule,
+        PartNumberFindFormModule
     ],
     declarations: [ TipPopupComponent ],
     exports: [

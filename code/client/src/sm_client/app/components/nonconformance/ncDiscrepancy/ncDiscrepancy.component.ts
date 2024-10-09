@@ -3917,6 +3917,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 additionalParams.modalWidth = "1500px";
             } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
+                let selectedDefectCode: GDefectCodesExtended = this.ncLineItem.ncDefectCodes.find(x => x.defectCode == this.ncLineItem.defectCode);
+                if (selectedDefectCode && isNullOrUndefined(selectedDefectCode.defLongDesc)) {
+                    selectedDefectCode.defLongDesc = this.ncData.allNcDefectCodes?.find(x => x.defectCode == this.ncLineItem.defectCode)?.defLongDesc;
+                }
+                this.prepareAdditionalDataForFailureLevel(additionalParams, this.ncSerialMasterListBasedOnLetterForAssign[0], selectedDefectCode);
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }

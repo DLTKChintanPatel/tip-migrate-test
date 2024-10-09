@@ -136,7 +136,7 @@
             </column>
         </property>
         <property name="subLvlSerialNum" type="string">
-            <column name="SUB_LVL_SERIAL_NUM" length="50">
+            <column name="SUB_LVL_SERIALNUM" length="50">
                 <comment>Internal Serial Number associated to a part number</comment>
             </column>
         </property>
