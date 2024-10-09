@@ -1363,7 +1363,7 @@ public class NonconformanceReportService {
                 } else {
                     TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypePrePopup()
                             ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit());
-                    if (isLineNumValidForDispAndCaco(requiredLine)) {
+                    if (isLineNumValidForDiscAndCaco(requiredLine)) {
                         tipPopupRequestDTO.setLineNumber(requiredLine);
                     }
                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
@@ -1374,8 +1374,8 @@ public class NonconformanceReportService {
         }
     }
 
-    private boolean isLineNumValidForDispAndCaco(Long lineNum) {
-        return lineNum == -1 && lineNum == -2;
+    private boolean isLineNumValidForDiscAndCaco(Long lineNum) {
+        return lineNum != -1 && lineNum != -2;
     }
 
     public boolean shouldPopupInfoIncludeInReport(boolean reportShouldPrint, Long PopupID) {
@@ -1406,6 +1406,8 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
             filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), true);
             letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue()){
+            letter.setNcGenericPop13List(popupData.getNcGenericPop13List());
         }
     }
     
@@ -1480,10 +1482,14 @@ public class NonconformanceReportService {
                  } else if(!isNull(ncType.getTypeCaPopup()) && checkPopupId(ncType.getTypeCaPopup())) {
                      TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypeCaPopup()
                              ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit());
-                     if (isLineNumValidForDispAndCaco(requiredLine)) {
+                     if (isLineNumValidForDiscAndCaco(requiredLine)) {
                          tipPopupRequestDTO.setLineNumber(requiredLine);
                      }
                      TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+                     addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
+                 }else if(ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue())){
+                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
+                             ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit()));
                      addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
                  }
              }
@@ -1528,6 +1534,8 @@ public class NonconformanceReportService {
             updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
             letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
             letter.setPopupId(popupId);
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue()){
+            letter.setNcGenericPop13List(popupData.getNcGenericPop13List());
         }
     }
      
@@ -1778,6 +1786,12 @@ public class NonconformanceReportService {
                  addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
              }
 
+             if(includePopup && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue())){
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                 addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
+             }
+
 //            letter.setNcSubAssayList(null);
             dispositionData.add(letter);
         }
@@ -1857,6 +1871,8 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
             filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), false);
             letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
+        }else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue()){
+            letter.setNcGenericPop13List(popupData.getNcGenericPop13List());
         }
     }
 

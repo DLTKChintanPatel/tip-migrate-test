@@ -6808,6 +6808,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             $('body').removeClass("page-sidebar-closed");
         }
     }
+
+    doNotSwitchApplication() {
+        this.tabWorkFlow = this.userData.moduleId;
+    }
 }
 
 // Exported to used from transfer module
