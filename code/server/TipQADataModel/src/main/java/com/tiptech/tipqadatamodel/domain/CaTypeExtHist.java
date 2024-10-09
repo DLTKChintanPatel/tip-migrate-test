@@ -37,6 +37,7 @@ public class CaTypeExtHist {
     private String followUpDesc;
     private String followUpDescTable;
     private String tabOptForContainmentAction;
+    private String requireCommentOnDateExtended;
 
     public String getReqApprRejectReason() {
         return reqApprRejectReason;
@@ -279,5 +280,13 @@ public class CaTypeExtHist {
 
     public void setTabOptForContainmentAction(String tabOptForContainmentAction) {
         this.tabOptForContainmentAction = tabOptForContainmentAction;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
