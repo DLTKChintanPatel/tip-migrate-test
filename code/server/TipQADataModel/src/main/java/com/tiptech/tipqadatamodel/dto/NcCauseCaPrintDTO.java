@@ -1,6 +1,7 @@
 // LINT_TAG B147D7FF0552DB17FF3274CA1152943BB454AB2E4CB990ABCA870C56D2233C5
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 
@@ -33,6 +34,7 @@ public class NcCauseCaPrintDTO {
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
 
     private List<NcGenericPop13> ncGenericPop13List;
+    private List<NcCustInterfacePopup> ncCustInterfacePopupList;
 
     public String getLetter() {
         return letter;
@@ -216,5 +218,13 @@ public class NcCauseCaPrintDTO {
 
     public void setNcGenericPop13List(List<NcGenericPop13> ncGenericPop13List) {
         this.ncGenericPop13List = ncGenericPop13List;
+    }
+
+    public List<NcCustInterfacePopup> getNcCustInterfacePopupList() {
+        return ncCustInterfacePopupList;
+    }
+
+    public void setNcCustInterfacePopupList(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
+        this.ncCustInterfacePopupList = ncCustInterfacePopupList;
     }
 }

@@ -1,4 +1,5 @@
 
+import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_IDS } from "../../../common/enums-angular"
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
@@ -16,7 +17,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
         let dataSourceName = "currentPopupData";
         this.elements = [
             {
-                "id":                   "ncLine",
+                "id":                   "ncLetterAndLineNumber",
                 "elementType":          "tippopupinput",
                 "displayLabelID":       "LINE",
                 "isVisible":            true,
@@ -24,7 +25,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "isReadOnly":           true,
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
-                "bindValue":            "ncLetter",
+                "bindValue":            "ncLetterAndLineNumber",
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "maxlength":            2,
                 "cssClass":             "col-sm-6 tip-pop-up-box-1   form-control",
@@ -243,7 +244,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                             },
                                             {
                                                 "elementType":          "tippopuplabel",
-                                                "label":                "APPLIES_TO_FBM_PROGRAM_ONLY",
+                                                "label":                "**" + self.getVariMessage('APPLIES_TO_FBM_PROGRAM_ONLY') + "**",
                                                 "isVisible":            true,
                                                 "cssClassLabel":        "col-sm-12",
                                                 "cssClassParent":        "col-sm-12   form-inline",
@@ -536,7 +537,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
             },
             {
                 "elementType":          "tippopuplabel",
-                "label":                "****Not all Fields Required.Please complete required fields per contract",
+                "label":                "****" + self.getVariMessage('PLEASE_COMPLETE_REQUIRED_FIELDS_PER_CONTRACT'),                
                 "isVisible":            true,
                 "cssClassLabel":        "col-sm-12",
                 "cssClassParent":        "col-sm-12   form-inline",

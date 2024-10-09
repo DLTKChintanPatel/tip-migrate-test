@@ -37,6 +37,9 @@ public class NcCustInterfacePopup {
     private String field1;
     private String field2;
 
+    //Non db field
+    private String lineAndLetter;
+
 
     public long getNcCustInterfacePopupPk() {
         return ncCustInterfacePopupPk;
@@ -244,5 +247,13 @@ public class NcCustInterfacePopup {
 
     public void setField2(String field2) {
         this.field2 = field2;
+    }
+
+    public String getLineAndLetter() {
+        return lineAndLetter;
+    }
+
+    public void setLineAndLetter(String lineAndLetter) {
+        this.lineAndLetter = lineAndLetter;
     }
 }

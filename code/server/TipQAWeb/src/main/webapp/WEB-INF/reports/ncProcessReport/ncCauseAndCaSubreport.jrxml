@@ -32,6 +32,7 @@
 	<field name="ncGenPopup1List" class="java.util.ArrayList"/>
 	<field name="ncGenericPop5ReportDTOList" class="java.util.List"/>
 	<field name="ncGenericPop13List" class="java.util.List"/>
+	<field name="ncCustInterfacePopupList" class="java.util.List"/>
 	<group name="ReportContents2"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -322,6 +323,19 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenericPop13List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncPredispPopup13.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="25" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement x="0" y="0" width="542" height="22" uuid="2d2889ee-71c0-419e-82bf-c3526eaf0c34">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncCustInterfacePopupList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncCustInterfacePopup.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
