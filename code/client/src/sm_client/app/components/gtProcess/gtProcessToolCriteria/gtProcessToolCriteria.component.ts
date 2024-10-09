@@ -1550,6 +1550,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 break;
             case "stateChange": {
                 $log.info( "cleanup event: ", transitionInfo );
+                this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                 if ( transitionInfo) {
                     let goingTo = transitionInfo.goingToState;
                     $log.info( "goingtostate=", goingTo );
@@ -1562,7 +1563,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                                 }
-                                this.domain.lockedByOther = false;
+                                //this.domain.lockedByOther = false;
                                 this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                                 if (!transitionInfo.goingToState.includes("app.gtprocess")) {
                                     this.clearStatusList();
@@ -1581,7 +1582,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                     this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
-                this.domain.lockedByOther = false
+                //this.domain.lockedByOther = false
                 break;
             }
             case "unloadHandler":
