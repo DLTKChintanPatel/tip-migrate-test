@@ -3091,7 +3091,8 @@ If line number is not required for the Popup then value should be -1.*/
 export enum REQUIRED_LINE_NUM_FOR_TIP_POPUP {
   NC_MARINE_LOCATION_POPUP_64 = 1,
   NC_GENERIC_POPUP_1 = -1,
-  NC_PREDISP_POPUP_9 = 0
+  NC_PREDISP_POPUP_9 = 0,
+  DEFAULT_VALUE = -2
 }
 
 export enum TIP_POPUP_IDS {
