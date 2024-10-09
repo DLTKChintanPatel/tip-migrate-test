@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
+import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup2;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop5;
@@ -44,6 +45,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<CaGenericPop1> caDiscrepancyPopup1List;
     private List<NcGenericPop13> ncGenericPop13List;
 
+    private List<CaMarineLocationPopup> caMarineLocationPopupList;
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -209,5 +211,28 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcGenericPop13List(List<NcGenericPop13> ncGenericPop13List) {
         this.ncGenericPop13List = ncGenericPop13List;
+    }
+    public List<CaMarineLocationPopup> getCaMarineLocationPopupList() {
+        return caMarineLocationPopupList;
+    }
+
+    public void setCaMarineLocationPopupList(List<CaMarineLocationPopup> caMarineLocationPopupList) {
+        this.caMarineLocationPopupList = caMarineLocationPopupList;
+    }
+
+    public List<CaGenericPop1> getCaGenericPopup1List() {
+        return caGenericPopup1List;
+    }
+
+    public void setCaGenericPopup1List(List<CaGenericPop1> caGenericPopup1List) {
+        this.caGenericPopup1List = caGenericPopup1List;
+    }
+
+    public List<CaGenericPop1> getCaDiscrepancyPopup1List() {
+        return caDiscrepancyPopup1List;
+    }
+
+    public void setCaDiscrepancyPopup1List(List<CaGenericPop1> caDiscrepancyPopup1List) {
+        this.caDiscrepancyPopup1List = caDiscrepancyPopup1List;
     }
 }
