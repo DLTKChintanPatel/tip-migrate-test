@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
-import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
+import { PopupAdditionalParamsType, TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
 import { Observable } from 'rxjs';
 import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
 import { ncCaPopup } from './popup-list/ncCaPopup';
@@ -20,7 +20,7 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { ncGenPopup1 } from './popup-list/ncGenPopup1';
-import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
 import { ncPurchasingPopup1 } from './popup-list/ncPurchasingPopup1';
@@ -34,6 +34,7 @@ import { caConclusionPopup } from './popup-list/caConclusionPopup';
 import { ncPredispPopup9 } from './popup-list/ncPredispPopup9';
 import { ncClsPopup1 } from './popup-list/ncClsPopup1';
 import { caDiscrepancyPopup1 } from './popup-list/caDiscrepancyPopup1';
+import { ncCustInterfacePopup2 } from './popup-list/ncCustInterfacePopup2';
 
 @Injectable({
   providedIn: 'root',
@@ -69,6 +70,7 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup9);
         this.popupViewList.push(ncClsPopup1);
         this.popupViewList.push(caDiscrepancyPopup1);
+        this.popupViewList.push(ncCustInterfacePopup2);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -106,6 +108,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcClosurePopup4Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
+                emptyCodeListName = this.validateNcCustInterfacePopupData(self)
             } else {
                 resolve('');
             }
@@ -208,6 +212,34 @@ export class TipPopupService {
         }
 
         return emptyCodeListName;
+    }
+
+    populateDropdownDataForNcCustInterfacePopup2(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "endCategoryList": additionalParams.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "classCodeList": additionalParams.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "clifscodeList": additionalParams.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
+        };
+    }
+
+    validateNcCustInterfacePopupData(self: TipPopupComponent): string {
+        let emptyCodeList = [];
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.endCategoryList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('END_CATEGORY'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.classCodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('CLASS_CAT_CODE'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.clifscodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('CLIFS_CODE'));
+        }
+        return emptyCodeList.join(", ");
     }
 }
 

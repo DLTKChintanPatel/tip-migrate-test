@@ -319,3 +319,34 @@
 		</div>
 	</div>
 </div>
+
+<div *ngIf="element.elementType == 'tippopupinputwithicon'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="row has-feedback tipui-has-feedback">
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID || element.label">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+		</div>
+		<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle">
+			<input type="text" autocomplete="off" class="form-control"
+				id="{{element.id}}" name="{{element.id}}"
+				maxlength="{{element.maxlength}}"
+				[capitalize]="element.isCapitalized ?? false"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				[readonly]="element.isReadOnly"
+				[(ngModel)]="element.dataSource[element.bindValue]" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
+			/>
+			<span
+				class="form-control-feedback"
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 25px)"
+				[hidden]="!element.isDrilldown"
+				(click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)"
+			><i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+		</div>
+	</div>
+</div>
