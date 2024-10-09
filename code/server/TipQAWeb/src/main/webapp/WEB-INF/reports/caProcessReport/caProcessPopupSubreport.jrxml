@@ -28,5 +28,30 @@
 				<subreportExpression><![CDATA["caConclusionPopupSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 35]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="15" width="540" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caGenericPopup2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 34]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="540" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Discrepancy Popup (1)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="15" width="540" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caDiscrepancyPopup1SubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
 	</detail>
 </jasperReport>
