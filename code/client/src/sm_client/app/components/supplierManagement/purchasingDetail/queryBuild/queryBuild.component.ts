@@ -110,12 +110,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
             this.purchasingDetailService.routeCodeList = [];
             this.purchasingDetailService.clauseList = [];
         }
-        if (this.purchasingDetailService.routeCodeList == null || this.purchasingDetailService.routeCodeList.length < 1) {
-            this.purchasingDetailService.getRouteCodeList({ "businessUnit": this.userData.businessUnit });
-        }
-        if (this.purchasingDetailService.clauseList == null || this.purchasingDetailService.clauseList.length < 1) {
-            this.purchasingDetailService.getPurchaseLineClauseList();
-        }
+       
     }
 
     ngOnInit(): void {

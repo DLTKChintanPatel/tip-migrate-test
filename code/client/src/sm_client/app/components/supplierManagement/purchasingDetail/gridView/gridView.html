@@ -29,9 +29,11 @@
                     <label for="routeCode" >{{vari[0].ROUTE_CODE}}</label>
                     <!-- TODO: Add autocomplete text box.  The autocomplete results do not display very well in the modal window -->
                     <!-- <input type="text" class="form-control input-sm ui-autocomplete" id="routeCode" [(ngModel)]="routeCode">   -->
-                    <select type="text" class="form-control input-sm" id="routeCode" [(ngModel)]="routeCode" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'a642e00ff28b95c09e35fe1f0fb93e4d872a87ae1732602c35da4d782996abcc:0')">
-                        <option *ngFor="let routeCode of routeCodeList" [value]="routeCode"> {{routeCode }}</option>
-                    </select>
+                    <input id='routeCode' type="text" class="form-control uppercase" maxlength="10" [(ngModel)]="routeCode" name="none" autocomplete="off" 
+                    maxlength="10" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'a642e00ff28b95c09e35fe1f0fb93e4d872a87ae1732602c35da4d782996abcc:0')" >
+                    <span (click)="findRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 22px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
                 <div class="col-sm-12">
                     <label >
@@ -52,4 +54,6 @@
         </div>
     </div>
 </div>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+                          (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
 
