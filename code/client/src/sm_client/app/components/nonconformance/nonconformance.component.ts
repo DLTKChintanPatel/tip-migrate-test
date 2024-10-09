@@ -9,7 +9,7 @@ import NonconformanceService from './nonconformance.service';
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
@@ -744,10 +744,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     populateLineNumReqParams (params: NcReportRequestDTO) {
-        params.ReqiuredLineInCaCo = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeCaPopup);
-        params.ReqiuredLineInPre = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typePrePopup);
-        params.ReqiuredLineInDisp = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeDisPopup);
-        params.ReqiuredLineInCls = this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeClsPopup);
+        params.reqiuredLineInCaCo = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeCaPopup));
+        params.reqiuredLineInPre = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typePrePopup));
+        params.reqiuredLineInDisp = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeDisPopup));
+        params.reqiuredLineInCls = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeClsPopup));
+    }
+
+    handleNullValue(value) {
+        return isNull(value) ? -2 : value;
     }
 
     prepParamsForReport(): NcReportRequestDTO {
