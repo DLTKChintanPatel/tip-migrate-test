@@ -299,6 +299,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
                 return this.fetchTextFromMtsn(this.moduleType, "extentText", "extentMtsn", false);
             });
+        } else if(this.popupId === TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }

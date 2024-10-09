@@ -9,7 +9,7 @@ import NonconformanceService from './nonconformance.service';
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import lodash { isNull } from 'lodash';
+import lodash, { isNull } from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';

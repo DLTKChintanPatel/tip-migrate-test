@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
@@ -59,6 +60,7 @@ public class NcDispositionReportDTO {
     private List<NcPdPopup> ncPdPopupList;
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
+    private List<NcCustInterfacePopup>  ncCustInterfacePopupList;
 
     //Nc Cost Popup
     private BigDecimal shopTime;
@@ -472,5 +474,13 @@ public class NcDispositionReportDTO {
 
     public void setNcGenericPop13List(List<NcGenericPop13> ncGenericPop13List) {
         this.ncGenericPop13List = ncGenericPop13List;
+    }
+
+    public List<NcCustInterfacePopup> getNcCustInterfacePopupList() {
+        return ncCustInterfacePopupList;
+    }
+
+    public void setNcCustInterfacePopupList(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
+        this.ncCustInterfacePopupList = ncCustInterfacePopupList;
     }
 }
