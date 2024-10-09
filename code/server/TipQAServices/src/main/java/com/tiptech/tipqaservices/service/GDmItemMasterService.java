@@ -71,7 +71,7 @@ public class GDmItemMasterService {
                 return response;
             }
             gDmItemMasterRel = gDmItemMasterDAO.getGDmItemMasterRel(req.getDmsn(), gDmItemMasterRelObj.getPartNumber(), gDmItemMasterRelObj.getBusinessUnit());
-            if (gDmItemMasterRel != null && gDmItemMasterRelObj.getGDmItemMasterRelPk() == 0) {
+            if (gDmItemMasterRel != null && gDmItemMasterRelObj.getGDmItemMasterRelPk() != gDmItemMasterRel.getGDmItemMasterRelPk() ) {
                 response.setMessage("DUPLICATE_PART_NUMBER_EXIST");
                 return response;
             } else {

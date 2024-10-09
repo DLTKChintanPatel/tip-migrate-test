@@ -336,7 +336,7 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{popupList} != null && $F{popupList}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement x="7" y="4" width="543" height="19" uuid="4025596e-83c2-4fbe-9e69-492cd81f9d27"/>
+				<reportElement stretchType="ContainerHeight" x="7" y="4" width="543" height="19" uuid="4025596e-83c2-4fbe-9e69-492cd81f9d27"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caProcessPopupSubReport.jasper"]]></subreportExpression>
 			</subreport>
