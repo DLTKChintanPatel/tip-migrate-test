@@ -43,7 +43,7 @@ import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponent
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -254,6 +254,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 this.loadData();
             });
         } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+            this.loadNonTraceableResultGridData();
+            this.loadData();
+        } else if(!objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadNonTraceableResultGridData();
             this.loadData();
         } else {

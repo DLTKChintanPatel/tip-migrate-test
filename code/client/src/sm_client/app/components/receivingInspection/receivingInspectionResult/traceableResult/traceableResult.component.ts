@@ -39,7 +39,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import Query from "devextreme/data/query"
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
@@ -287,6 +287,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 this.setAccess();
             });
         } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+            this.loadGridDataLocal();
+            this.loadData();
+            this.setAccess();
+        } else if(!objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadGridDataLocal();
             this.loadData();
             this.setAccess();
