@@ -5385,6 +5385,10 @@ input:checked + .slider-enabled:before {
   padding-left: 0 !important;
 }
 
+fieldset.scheduler-border.padding-top-1 {
+  padding-top: 15px !important;
+}
+
 ngx-dropzone-label {
   &.custom-dropzone-label {
       display: flex;

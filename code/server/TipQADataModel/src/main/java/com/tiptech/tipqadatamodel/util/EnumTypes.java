@@ -1370,7 +1370,7 @@ public final class EnumTypes {
         NC_PREDISP_POPUP_1(12),
         NC_PREDISP_POPUP_2(13),
         NC_PREDISP_POPUP_4(15),
-	NC_DISP_POPUP_1 (16),
+	    NC_DISP_POPUP_1 (16),
         NC_DIS_POPUP_2 (20),
         NC_DISP_POPUP_3(21),
         NC_DIS_POPUP_4 (22),
@@ -1384,10 +1384,11 @@ public final class EnumTypes {
         NC_GENERIC_POPUP_1(24),
         CA_CONCLUSION_POPUP(59),
         NC_PREDISP_POPUP_9(40),
-	NC_CLOSURE_POPUP_1(17),
+	    NC_CLOSURE_POPUP_1(17),
         CA_DISCREPANCY_POPUP_1(34),
         FIVE_WHY_POPUP(82),
-        CA_GENERIC_POPUP_2(35);
+        CA_GENERIC_POPUP_2(35),
+        NC_WORK_CENTER_POPUP(70);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {
