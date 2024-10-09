@@ -132,7 +132,10 @@ public class NcConclusionPopup extends DomainBase {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public long getRevision() {
+    public Long getRevision() {
+        if(revision == 0) {
+            return null;
+        }
         return revision;
     }
 

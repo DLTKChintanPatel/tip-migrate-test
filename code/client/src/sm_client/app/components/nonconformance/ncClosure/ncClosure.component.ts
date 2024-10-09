@@ -2143,25 +2143,30 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
             });
         }else{
-            this.openPopupView(popupVal);
+            if(this.ncType.typePurchPopup){
+                this.openPopupView(this.ncType.typePurchPopup);
+            }else{
+                this.openPopupView(popupVal);
+            }
         }
     }
 
-    openPopupView(popupVal: number): void{
+    openPopupView(popupVal: number): void {
         if (popupVal === 67) {
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
-            let lineNumber =  this.ncLineItem.lineNumber;
+            let lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal) == -1 ? null : this.ncLineItem.lineNumber;
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth = "1500px";
+            } else if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                this.populateDropdownDataForNcClosurePop4(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
                 additionalParams = {"modalWidth": "1200px"};
-                lineNumber = null;
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             }  else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
@@ -2179,13 +2184,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeClsPopup
-                || !this.ncLineItem
-                || !this.ncLineItem?.ncLetter
-                || ( this.ncRecord?.ncStatus != 'WCL' && !this.domain.userHasEditAccess)
-                || this.isFromNcUIConfig
-                || !this.domain.relatedNcTypeAllowsEdit
-                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);
+        return !(this.ncType?.typeClsPopup ||
+            (!this.ncType?.typeClsPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'D'))
+            || !this.ncLineItem
+            || !this.ncLineItem?.ncLetter
+            || (this.ncRecord?.ncStatus != 'WCL' && !this.domain.userHasEditAccess)
+            || this.isFromNcUIConfig
+            || !this.domain.relatedNcTypeAllowsEdit
+            || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);
     }
 
     popupDataOkclicked(): void {

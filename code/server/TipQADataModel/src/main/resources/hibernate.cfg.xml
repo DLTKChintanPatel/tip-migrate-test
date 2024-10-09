@@ -1020,10 +1020,11 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcConclusionPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcConclusionPopupHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop8.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop5.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop1.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcPdPopup.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopupHist.hbm.xml"/>
