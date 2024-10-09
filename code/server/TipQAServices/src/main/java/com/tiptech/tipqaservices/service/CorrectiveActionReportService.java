@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
+import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaType;
@@ -57,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaMarineLocationPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
@@ -2523,6 +2525,9 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
                 popupReportDTOList = this.prepareCaGenericPop2ForReport(popupResponseDTO.getCaGenericPop2List());
             } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue())) {
                 popupReportDTOList = this.prepareCaGenericPopup1ForReport(popupResponseDTO.getCaGenericPop1List());
+            } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue())) {
+                updateReportDateAndRadioFields(popupResponseDTO.getCaMarineLocationPopupList());
+                popupReportDTOList = this.prepareCaMarineLocationPopupForReport(popupResponseDTO.getCaMarineLocationPopupList());
             }
 
             if(!ListUtils.isListNullOrEmpty(popupReportDTOList)) {
@@ -2586,5 +2591,49 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             popupReportDTOList.add(new CaGenericPop1ReportDTO()); // to print empty popup
         }
         return popupReportDTOList;
+    }
+
+    private List<PopupReportData> prepareCaMarineLocationPopupForReport(List<CaMarineLocationPopup> caMarineLocationPopupList) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caMarineLocationPopupList)) {
+            for(CaMarineLocationPopup caMarineLocationPopup : caMarineLocationPopupList) {
+                CaMarineLocationPopupReportDTO caMarineLocationPopupReportDTO = new CaMarineLocationPopupReportDTO();
+                BeanUtils.copyProperties(caMarineLocationPopup, caMarineLocationPopupReportDTO);
+                popupReportDTOList.add(caMarineLocationPopupReportDTO);
+            }
+        }
+        return popupReportDTOList;
+    }
+
+    public void updateReportDateAndRadioFields(List<CaMarineLocationPopup> caMarineLocationPopupList) {
+        HashMap<String, String> propertyMap = buildPropertyMap();
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        for (CaMarineLocationPopup caMarineLocationPopup: caMarineLocationPopupList) {
+            caMarineLocationPopup.setAftForwardFrameValForReport(propertyMap.get(caMarineLocationPopup.getAftForwardFrame()));
+            caMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(caMarineLocationPopup.getAboveBelowDeckLevel()));
+            caMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(caMarineLocationPopup.getPortCentStarbFrame()));
+            caMarineLocationPopup.setDateModifiedForReport(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(caMarineLocationPopup.getDateModified(), buTimeZoneId)));
+        }
+    }
+
+    public HashMap<String, String> buildPropertyMap() {
+        HashMap<String, String> valueMap = new HashMap<>();
+        valueMap.put("A", "Above");
+        valueMap.put("B", "Below");
+        valueMap.put("P", "Port");
+        valueMap.put("C", "CL");
+        valueMap.put("S", "Stbd");
+        valueMap.put("T", "Aft");
+        valueMap.put("@", "@");
+        valueMap.put("F", "Fwd");
+        valueMap.put("N", "N/A");
+        return valueMap;
+    }
+
+    private String formatDateToStringWithoutTime(Date date) {
+        if(date == null) {
+            return "";
+        }
+        return new SimpleDateFormat("MM/dd/yyyy").format(date);
     }
 }
