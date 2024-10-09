@@ -1020,6 +1020,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcConclusionPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcConclusionPopupHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop8.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop5.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop1.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
@@ -1028,6 +1029,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopupHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop10.hbm.xml" />
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop7.hbm.xml" />
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcCustInterfacePopup2.hbm.xml" />
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop7.hbm.xml" />
 	</session-factory>
 </hibernate-configuration>
