@@ -33,6 +33,7 @@ import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.mo
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -734,11 +735,14 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     prepareWarningMessage(notFoundFields: string[]): string {
         let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
         notFoundFields.forEach(key => {
-            let str = this.getVariMessage("YES_NO_VARIABLE");
-            warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        let singleFieldMessahe = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        let multiFieldMessage = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, singleFieldMessahe, multiFieldMessage);
         return warningMessage;
     }
 

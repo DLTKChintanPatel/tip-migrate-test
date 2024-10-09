@@ -32,6 +32,7 @@ import { ApqCustomData } from "../../common/dataservice/domain/apqCustomData.mod
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
 import { ApqTypeDomain } from "./apqAdministration/moduleSetup/apqType/apqType.domain";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 type ApqValidationError = {
     [key: string]: string
@@ -592,15 +593,21 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     prepareWarningMessage(notFoundFields: string[]) {
         let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
+        let apqPoIndex = notFoundFields.indexOf('apqPo');
+        if (apqPoIndex > -1) {
+            notFoundFields.splice(apqPoIndex, 1);
+            notFoundFieldLabels.push('PO Number');
+            notFoundFieldLabels.push('Line Number');
+            notFoundFieldLabels.push('Release Number');
+        }
         notFoundFields.forEach(key => {
-            if (key == 'apqPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        let singleFieldMessahe = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        let multiFieldMessage = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, singleFieldMessahe, multiFieldMessage);
         return warningMessage;
     }
 

@@ -245,16 +245,16 @@ export function viewMoreViewLessFeature (container: any, options: any, columnNam
     updateContent();
 }
 
-export function prepareSingularMessage(notFoundFields: string[], singleFieldMessage: string, multiFieldMessage: string, parentScope: any): string {
+export function prepareSingularMessage(notFoundFieldLabels: string[], singleFieldMessage: string, multiFieldMessage: string): string {
     let warningMessage = '';
-    let fieldList = '';
-    if (notFoundFields.length > 1) {
-        notFoundFields.forEach(key => {
-            fieldList += '    ' + parentScope.getVariMessage(parentScope.getDisplayLabel(key)) + '\n';
+    if (notFoundFieldLabels.length > 1) {
+        let fieldList = '';
+        notFoundFieldLabels.forEach(fieldLabel => {
+            fieldList += "    " + fieldLabel + '\n';
         });
         warningMessage = multiFieldMessage.replace("%1%", fieldList);
     } else {
-        warningMessage = singleFieldMessage.replace("%1%", parentScope.getVariMessage(parentScope.getDisplayLabel(notFoundFields[0])));
+        warningMessage = singleFieldMessage.replace("%1%", notFoundFieldLabels[0]);
     }
     return warningMessage;
 }
