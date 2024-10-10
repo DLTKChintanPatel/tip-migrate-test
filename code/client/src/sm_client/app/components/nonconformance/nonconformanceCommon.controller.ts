@@ -2115,8 +2115,8 @@ export class NonconformanceCommonController extends BaseComponentController {
         let request: NonconformanceGetRequestDTO = {
             "loginId":        self.userData.loginId,
             "businessUnit":   self.userData.businessUnit,
-            "ncsn":           this.domain.ncResults[this.domain.currentNcRecordIndex].ncsn,
-            "ncnumber":       this.domain.ncResults[this.domain.currentNcRecordIndex].ncNumber,
+            "ncsn":           this.domain.ncData.ncRecord.ncsn,
+            "ncnumber":       this.domain.ncData.ncRecord.ncNumber,
             "securityGroups": this.userData.securityGroups,
             "siteCode":       this.userData.restrictSupplierSite,
             "supplierNumber": this.userData.restrictSupplier,
