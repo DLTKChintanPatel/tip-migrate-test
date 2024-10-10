@@ -12171,6 +12171,7 @@ REASON_DATE_EXTENDED=Reason Date Extended
 REASON_DATE_EXTENDED_REQUIRED_MESSAGE=Reason Date Extended Comment is required for modifying Date Extended.
 NONCONFORMANCE_QTY=Nonconformance Qty
 POP_UP_INCOMPLETE_PRIOR_PROCESS_CA=The Associated Pop Up must be completed before processing can occur for CA Letter: %s%
+WORK_ORDER_WITH_OPEN_NC=Work Order with open NC
 DEPARTMENT_BELIEVED_RESPONSIBLE=Department Believed Responsible
 MACHINE_NUMBER=Machine Number
 OPERATION_NUMBER=Operation Number
