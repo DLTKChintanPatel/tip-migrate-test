@@ -156,6 +156,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (this.tipSharedService.uiRouter.globals.params.reverse) {
             this.handleReverse();
         }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+        });
 	}
 	
 	ngOnDestroy(): void {
@@ -1534,7 +1538,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
@@ -1679,8 +1683,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 additionalParams.modalWidth = "1500px";
             } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
                 this.populateDropDownDataForNcCustInterface(additionalParams);
-            }if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 this.populateDropDownDataForNcPredisp13(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
+                lineNumber = 1;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }

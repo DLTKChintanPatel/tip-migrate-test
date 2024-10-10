@@ -1345,6 +1345,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.loadUILayoutResult(data.auditRecord.auditType, data.auditRecord.auditTypeRev);
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.domain.amRecord = this.auditCriteriaAndDetails.auditRecord;
+                    this.domain.selectedListRow = this.domain.amRecord;
+                    this.setHeaderInfo(this.domain.amRecord);
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
                     
@@ -1822,7 +1824,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     return false;
                 }
                 this.unlockAudit();
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.uiDataSource.amsn + this.userData.businessUnit, this);
                 break;
             case "tip:download":

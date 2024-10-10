@@ -58,7 +58,6 @@ export interface CmType extends DomainBase {
     reqChangeDesc?: string;
     reqChangeEffectivity?: string;
     reqChangePriority?: string;
-    reqDmNumber?: string;
     reqReasonForChange?: string;
     alwVdFromNew?: string;
     alwVdFromWp?: string;
