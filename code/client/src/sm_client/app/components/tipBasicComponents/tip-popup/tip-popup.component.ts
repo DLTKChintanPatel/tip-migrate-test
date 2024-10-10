@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull  } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -574,6 +574,39 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     validatePopupDataBeforeSaving(): Promise<boolean> {
         if(this.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.validateCaConclusionPopupDataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
+            return this.validateNcFailureLevelPopupDataBeforeSaving();
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    validateNcFailureLevelPopupDataBeforeSaving(): Promise<boolean> {
+        //validate Sub-Assembly Level Failure fields
+        let isValidationFailed = false;
+        let dataExistCount: number = 0;
+        let subLvlvalidationFieldList: string[] = ["subLvlDefectCode", "subLvlCauseCode", "subLvlPartNumber", "subLvlSerialNum", "subLvlFailureDesc"];
+        subLvlvalidationFieldList.forEach(subLvlField => {
+            if (!isNullOrEmptyZeroAsNotNull(this.currentPopupData[subLvlField])) {
+                dataExistCount++;
+            }
+        });
+        if (dataExistCount > 0 && subLvlvalidationFieldList.length != dataExistCount) {
+            isValidationFailed = true;
+            let errorMessage = this.getVariMessage("SUB_ASSEMBLY_LEVEL_FAILURE_NO_DATA_MESSAGE");
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        } else if (!isNullOrEmptyZeroAsNotNull(this.currentPopupData['compLvlDefectCode']) && isNullOrEmptyZeroAsNotNull(this.currentPopupData['compLvlPartNumber'])) {
+            //validate Component Level Failure Fields
+            let defectCodeLabel = this.getVariMessage("DEFECT_CODE");
+            let partNumberLabel = this.getVariMessage("PART_NUMBER");
+            let errorMessage = this.getVariMessage("COMPONENT_LEVEL_FAILURE_NO_DATA_MESSAGE");
+            errorMessage = errorMessage.replace("%1%", defectCodeLabel);
+            errorMessage = errorMessage.replace("%2%", partNumberLabel);
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
         } else {
             return Promise.resolve(true);
         }
