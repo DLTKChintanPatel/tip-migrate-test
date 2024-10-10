@@ -12173,3 +12173,7 @@ REASON_DATE_EXTENDED=Reason Date Extended
 REASON_DATE_EXTENDED_REQUIRED_MESSAGE=Reason Date Extended Comment is required for modifying Date Extended.
 NONCONFORMANCE_QTY=Nonconformance Qty
 POP_UP_INCOMPLETE_PRIOR_PROCESS_CA=The Associated Pop Up must be completed before processing can occur for CA Letter: %s%
+SUB_ASSEMBLY_LEVEL_FAILURE_NO_DATA_MESSAGE=If any Sub-Assembly Level Failure fields contain data, then ALL Sub-Assembly Level Failure fields must contain data.
+COMPONENT_LEVEL_FAILURE_NO_DATA_MESSAGE=If the Component Level Failure %1% field contains data, then the Component Level Failure %2% field must also contain data.
+SUB_ASSEMBLY_LEVEL_FAILURE_VALIDATION_MESSAGE=Please enter a valid Sub-Assembly Level Failure %1% before continuing.
+COMPONENT_LEVEL_FAILURE_VALIDATION_MESSAGE=Please enter a valid Component Level Failure %1% before continuing.
