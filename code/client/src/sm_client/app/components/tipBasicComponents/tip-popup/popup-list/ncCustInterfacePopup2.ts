@@ -23,7 +23,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
             "ngChangeEvent":        self.dataModified.bind(self),
             "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-3 form-inline"            
+            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline"            
         }, {
             "id":                   "dateRevised",
             "elementType":          "tippopupdatetime",
@@ -38,7 +38,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
             "ngChangeEvent":        self.dataModified.bind(self),
             "cssClass":             "col-sm-7 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-4 form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
         }, {
             "id":                   "revisedBy",
             "elementType":          "tippopupinputwithicon",
@@ -51,9 +51,9 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
             "bindValue":            "whoModified",
             "ngChangeEvent":        self.dataModified.bind(self),
             "drilldownClickEvent":  self.drilldown.bind(self),
-            "cssClass":             "col-sm-7 tip-pop-up-box-2",
+            "cssClass":             "col-sm-7",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-4 form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
         }, {
             "id":                   "radioGroupFields",
             "elementType":          "tippopupgroup",
