@@ -56,7 +56,7 @@ BEGIN
 		SELECT @cnt = count(1) FROM Q_CHOICE WHERE OP_ID = '457' AND Q_VALUE = 'T';
 		if @cnt < 1
 		BEGIN
-			INSERT INTO Q_CHOICE (op_id, q_order, q_value, display_key) VALUES('457', 2, 'T', 'TRUE');
+			INSERT INTO Q_CHOICE (op_id, q_order, q_value, display_key) VALUES('457', 1, 'T', 'TRUE');
 		END;
 		
 		SELECT @cnt = count(1) FROM Q_CHOICE WHERE OP_ID = '457' AND Q_VALUE = 'F';

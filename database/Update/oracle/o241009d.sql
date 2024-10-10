@@ -60,7 +60,7 @@ BEGIN
 	  END;
 
       BEGIN
-		INSERT INTO Q_CHOICE (op_id, q_order, q_value, display_key) VALUES('457', 2, 'T', 'TRUE');
+		INSERT INTO Q_CHOICE (op_id, q_order, q_value, display_key) VALUES('457', 1, 'T', 'TRUE');
 	  EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
