@@ -15,7 +15,7 @@ export const ncWorkCenterPopup: TipPopupUiElement = {
                 "elementType":          "tippopupgroupbox",
                 "isVisible":            true,
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline mt-1",
-                "cssStyleFieldset":     "padding-top-1",
+                "cssClassFieldset":     "padding-top-1",
                 "subElements":          [ 
                     {
                         "id":                   "ncWorkCenterLetter",
@@ -53,8 +53,8 @@ export const ncWorkCenterPopup: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
                         "cssStyleParent":       {'margin-left': '-35px', 'width': '779px', 'padding-right': '0'},
                         "cssStyleLabel":        {'margin-top': '5px'},
-                        "cssStyle":             {'margin-left': '10px', 'width': '499px'},
-                        "iconPosition":         "tip-pop-up-icon-position-2"
+                        "cssStyle":             {'margin-left': '10px', 'width': '550px'},
+                        "iconPosition":         "icon-position-4"
                     }
                 ]
             },
