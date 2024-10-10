@@ -144,6 +144,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			}
 		});
 
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.activate();
+        });
+
 		this.activate();
 		config({
 			forceIsoDateParsing: false,
@@ -1236,7 +1241,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 // this.saveData();
                 if ( ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) || transitionInfo.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                 }
                 if ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);

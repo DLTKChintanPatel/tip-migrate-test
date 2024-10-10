@@ -1497,13 +1497,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         
         gridConfig.onCellPrepared = (e: CellPreparedEvent) =>{
             if (e.rowType == "data") {
-                if (e.column.dataField === 'dmNum') {
-                    if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqDmNumber == 'T') {
-                        $(e.cellElement).addClass('tip-red-background');
-                    } else {
-                        $(e.cellElement).removeClass('tip-red-background');
-                    }
-                } else if (e.column.dataField === 'changeClassification') {
+                if (e.column.dataField === 'changeClassification') {
                     if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqChangeClassification == 'T') {
                         $(e.cellElement).addClass('tip-red-background');
                     } else {
@@ -1888,7 +1882,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     validateGridRequiredNonCustomFields(record: CmEngChngReqRelDTO): void {
         let fieldsToValidate = [
-            { 'field': 'dmNum', 'typeParam': 'reqDmNumber', 'lang': 'DM_NUMBER' },
             { 'field': 'changeClassification', 'typeParam': 'reqChangeClassification', 'lang': 'CHANGE_CLASSIFICATION' },
             { 'field': 'category', 'typeParam': 'reqCategoryCode', 'lang': 'CATEGORY_CODE' },
             { 'field': 'changeDisposition', 'typeParam': 'forceChangeDisposition', 'lang': 'CHANGE_DISPOSITION' },
