@@ -73,6 +73,8 @@ public class GVendorHist extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
+    private String calibrationSupplier;
+    private String suppressEscalationEmail;
 
     public GVendorHist() {
     }
@@ -507,5 +509,21 @@ public class GVendorHist extends DomainBase {
 
     public void setSupplierRevision(long supplierRevision) {
         this.supplierRevision = supplierRevision;
+    }
+
+    public String getCalibrationSupplier() {
+        return calibrationSupplier;
+    }
+
+    public void setCalibrationSupplier(String calibrationSupplier) {
+        this.calibrationSupplier = calibrationSupplier;
+    }
+
+    public String getSuppressEscalationEmail() {
+        return suppressEscalationEmail;
+    }
+
+    public void setSuppressEscalationEmail(String suppressEscalationEmail) {
+        this.suppressEscalationEmail = suppressEscalationEmail;
     }
 }

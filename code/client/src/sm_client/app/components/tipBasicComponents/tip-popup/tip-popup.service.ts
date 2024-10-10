@@ -35,6 +35,8 @@ import { ncPredispPopup9 } from './popup-list/ncPredispPopup9';
 import { ncClsPopup1 } from './popup-list/ncClsPopup1';
 import { caDiscrepancyPopup1 } from './popup-list/caDiscrepancyPopup1';
 import { ncCustInterfacePopup2 } from './popup-list/ncCustInterfacePopup2';
+import { ncPredispPopup13 } from './popup-list/ncPredispPopup13';
+import { caMarineLocationPopup } from './popup-list/caMarineLocationPopup';
 
 @Injectable({
   providedIn: 'root',
@@ -71,6 +73,8 @@ export class TipPopupService {
         this.popupViewList.push(ncClsPopup1);
         this.popupViewList.push(caDiscrepancyPopup1);
         this.popupViewList.push(ncCustInterfacePopup2);
+        this.popupViewList.push(ncPredispPopup13);
+        this.popupViewList.push(caMarineLocationPopup);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -110,6 +114,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
                 emptyCodeListName = this.validateNcCustInterfacePopupData(self)
+            } else if(self.popupId = TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+                emptyCodeListName = this.validateNcPredispPopup13Data(self);
             } else {
                 resolve('');
             }
@@ -123,6 +129,14 @@ export class TipPopupService {
                 resolve('');
             }
         });
+    }
+
+    validateNcPredispPopup13Data(self: TipPopupComponent) : string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.departmentResponsibleList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['DEPARTMENT_BELIEVED_RESPONSIBLE'];
+        }
+        return emptyCodeListName;
     }
 
     validateNcPredispPopup7Data(self: TipPopupComponent): string {
@@ -157,7 +171,7 @@ export class TipPopupService {
 
         return emptyCodeListName;
     }
-    
+
     validateNcGenericPopup1Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.environmentList", [])) == 0) {
