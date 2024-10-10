@@ -14,13 +14,17 @@
 		<band height="80" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement mode="Opaque" x="10" y="1" width="520" height="20" backcolor="#CCCCCC" uuid="63e1dc16-224e-4c79-ad2f-05fb351d59c8"/>
-				<textElement verticalAlignment="Middle"/>
+				<reportElement mode="Opaque" x="10" y="1" width="490" height="20" backcolor="#CCCCCC" uuid="63e1dc16-224e-4c79-ad2f-05fb351d59c8"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[NC Work Center Popup]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="10" y="30" width="50" height="30" uuid="d60cc8f3-9a12-42e9-a0dd-bf722ddc7630"/>
-				<textElement textAlignment="Right"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Line]]></text>
 			</staticText>
 			<textField>
@@ -32,7 +36,9 @@
 			</textField>
 			<staticText>
 				<reportElement x="110" y="30" width="150" height="30" uuid="36ecbe73-dfb3-4578-bfdd-a38e1327dd2c"/>
-				<textElement textAlignment="Right"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Responsible Work Center ]]></text>
 			</staticText>
 			<textField>
