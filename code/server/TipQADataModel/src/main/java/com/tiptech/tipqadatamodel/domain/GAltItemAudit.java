@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -14,6 +15,7 @@ public class GAltItemAudit extends DomainBase {
     private String partNumber;
     private long altPartSeqNo;
     private String businessUnit;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String preferredPart;
     private String supplier;

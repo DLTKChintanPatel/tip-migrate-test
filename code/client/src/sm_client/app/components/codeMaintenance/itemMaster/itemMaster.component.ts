@@ -44,6 +44,7 @@ import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {map} from "rxjs/operators";
+import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 
 
 @Component({
@@ -79,6 +80,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
     @ViewChild("itemHoldHtmlEditor") itemHoldHtmlEditorComponent: DxHtmlEditorComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
@@ -926,5 +932,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
        return error;
     }
 
-
+    showAuditTrails(): void {
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail("ITEM_MASTER", this.domain.currentSelectedRecord.partNumber, this.domain.currentSelectedRecord.businessUnit);
+        }); 
+    }
 }

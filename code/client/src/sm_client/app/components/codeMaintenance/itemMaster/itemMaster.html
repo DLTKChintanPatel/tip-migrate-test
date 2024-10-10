@@ -63,6 +63,10 @@
                 <button id='itemMasterButton11' [disabled]="domain.accessType != 'E' || !domain.currentSelectedRecord ||  !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit "
                         [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" class="btn btn-primary"
                         (click)="reactivateSelectedRecord()">{{vari[0].REACTIVATE}}</button>
+                <button id='itemMasterButton21' class="btn" title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrails()"
+                    [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" >
+                    <i class="fa fa-history"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -508,3 +512,4 @@
 </div>
 
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-audit-trail *ngIf="auditTrailComponent.componentLoaded "[vari]="vari"></tip-audit-trail>
