@@ -12,7 +12,6 @@ export type TipQaUiElementId = number | string;
 export type TipQaUiElement = {
     cssClassParent?: string,
     cssStyleParent?: any;
-    cssStyleInput?: any;
     cssStyle?: any;
     cssStyleLabel?: any;
     cssStyleTipQaUiLabel?: any;
