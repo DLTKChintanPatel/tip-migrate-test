@@ -560,7 +560,7 @@ public class MainWindowController {
                 DialogPane dialogPane = fileExists.getDialogPane();
 
                 Stage fileExistsStage = (Stage) dialogPane.getScene().getWindow();
-                fileExistsStage.getIcons().add(new Image("/images/TIPQA.png"));
+                fileExistsStage.getIcons().add(new Image("/images/DeltekTip.png"));
 
                 Optional<ButtonType> result = fileExists.showAndWait();
                 if (result.get() == ButtonType.NO) {
@@ -649,7 +649,7 @@ public class MainWindowController {
         DialogPane dialogPane = alert.getDialogPane();
 
         Stage alertStage = (Stage) dialogPane.getScene().getWindow();
-        alertStage.getIcons().add(new Image("/images/TIPQA.png"));
+        alertStage.getIcons().add(new Image("/images/DeltekTip.png"));
 
         String customViewPath = sourcePath + File.separator + "Views" + File.separator + viewType;
         File customViewFolder = new File(customViewPath);
@@ -917,7 +917,7 @@ public class MainWindowController {
         initialize(primaryStage);
         Scene scene = new Scene(mainAnchorPane);
         primaryStage.setScene(scene);
-        Image icon = new Image("/images/TIPQA.png");
+        Image icon = new Image("/images/DeltekTip.png");
         primaryStage.getIcons().add(icon);
         primaryStage.setTitle("TipQA SQL View Utility");
         primaryStage.show();

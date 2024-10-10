@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
        date: 08/07/2024
-   versions: 10.18.4
+   versions: 10.18.6
       issue: 2154142
        desc: 
             - Add WHERE_USED_MODULE column in the DM_WHERE_USED table.
@@ -171,7 +171,7 @@ DECLARE
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
 	filename := 'o240807a';
-	res := update_begin_step(filename, '10.18.4');
+	res := update_begin_step(filename, '10.18.6');
 	IF res = 1 THEN
 	BEGIN
 		DBMS_OUTPUT.PUT_LINE(CONCAT('skipped ', filename));

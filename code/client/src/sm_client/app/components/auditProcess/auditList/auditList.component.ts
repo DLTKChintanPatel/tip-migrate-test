@@ -23,6 +23,7 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 
 @Component({
     selector: 'audit-list',
@@ -108,6 +109,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'AM_RELOAD', () => {
             this.reloadGridData();
         });  
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+            this.domain.isRecordRefreshing = false;
+        }
     }
     
 
@@ -137,6 +146,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         else {
              this.refreshData();  
         }
+
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentAuditRecordIndex].amsn);
     }
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
@@ -501,5 +512,28 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         return this.auditListGridComponent.getGridInstance();
     }
       
-}
 
+    checkRecordLockStatusForRefreshingList(lockSn: number) {
+
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "AM"
+        };
+
+        return firstValueFrom(this.auditProcessService.recordLockStatus(params)).then(data => {
+            if (data) {
+                if (!(data.isLocked && data.lockedBy != this.userData.loginId) && !( data.isLocked && data.lockedBy == this.userData.loginId) && previouslock) {
+                    this.domain.isRecordRefreshing = true;
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                } 
+                return data;
+            }
+
+            return null;
+        });
+    }
+
+}

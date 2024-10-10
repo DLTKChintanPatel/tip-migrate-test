@@ -39,7 +39,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.tipPopupComponent.componentSetter(element);
     }
 
-    constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
         super("ncTypeSetupPopup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
@@ -202,12 +202,23 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     this.populateDropdownDataForNcPredispPop9(additionalParams);
                 } else if (typePopup == TIP_POPUP_IDS.NC_CLS_POPUP_1) {
                     additionalParams.modalWidth = "1150px";
+                } else if(typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+                    this.populateDropDownDataForNcPredisp13(additionalParams);
                 }
 
                 params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
              });
         }
+    }
+
+    populateDropDownDataForNcPredisp13(additionalParams: PopupAdditionalParamsType){
+        additionalParams.dropDownData = {
+            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
     }
 
     populateDropDownDataForNcPredisp7(additionalParams: PopupAdditionalParamsType) {
