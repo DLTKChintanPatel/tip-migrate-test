@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 10/09/2024
+   date: 10/10/2024
    versions: 10.19
    issue: 2249561
    desc: Insert NC Customer Interface Popup (2) data in G_DLL_FORMCODE_REL and G_DLL_CODETYPES tables
@@ -13,7 +13,7 @@ DECLARE
     column_not_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-    filename := 'o241009a';
+    filename := 'o241010a';
     res := update_begin_step(filename, '10.19');
     IF res = 1 THEN
     BEGIN
