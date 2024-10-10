@@ -12154,3 +12154,4 @@ POP_UP_INCOMPLETE_PRIOR_PROCESS_CA=The Associated Pop Up must be completed befor
 NC_WORK_CENTER_POPUP=Popup ID 70 - NC Work Center Popup
 RESPONSIBLE_WORK_CENTER=Responsible Work Center
 SELECT_RESPONSIBLE_WORK_CENTER=Select the Responsible Work Center from the lookup table. The Responsible Work Center is the Work Center where the Nonconformance was introduced.
+ENTER_A_VALID_RESPONSIBLE_WORK_CENTER=Please enter a valid Responsible Work Center before continuing.
