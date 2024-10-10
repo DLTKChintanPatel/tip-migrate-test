@@ -236,18 +236,18 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "subElements":          [
                                             {
                                                 "elementType":          "tippopuplabel",
-                                                "label":                 "CUSTOMER_INTERFACE_REQUIREMENTS",
+                                                "label":                self.getVariMessage('CUSTOMER_INTERFACE_REQUIREMENTS'),
                                                 "isVisible":            true,
                                                 "cssClassLabel":        "col-sm-12",
-                                                "cssClassParent":        "col-sm-12   form-inline",
-                                                "cssStyleParent":        {'text-align':'center'},
+                                                "cssClassParent":       "col-sm-12   form-inline",
+                                                "cssStyleParent":       {'text-align':'center'},
                                             },
                                             {
                                                 "elementType":          "tippopuplabel",
-                                                "label":                "**" + self.getVariMessage('APPLIES_TO_FBM_PROGRAM_ONLY') + "**",
+                                                "label":                self.getVariMessage('APPLIES_TO_FBM_PROGRAM_ONLY'),
                                                 "isVisible":            true,
                                                 "cssClassLabel":        "col-sm-12",
-                                                "cssClassParent":        "col-sm-12   form-inline",
+                                                "cssClassParent":       "col-sm-12   form-inline",
                                                 "cssStyleParent":       {'text-align':'center'}
                                             },
                                             {
@@ -537,10 +537,10 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
             },
             {
                 "elementType":          "tippopuplabel",
-                "label":                "****" + self.getVariMessage('PLEASE_COMPLETE_REQUIRED_FIELDS_PER_CONTRACT'),                
+                "label":                self.getVariMessage('PLEASE_COMPLETE_REQUIRED_FIELDS_PER_CONTRACT'),                
                 "isVisible":            true,
                 "cssClassLabel":        "col-sm-12",
-                "cssClassParent":        "col-sm-12   form-inline",
+                "cssClassParent":       "col-sm-12   form-inline",
                 "cssStyleParent":       {'text-align':'center'},
                 "cssStyle":             {}
             },                        
