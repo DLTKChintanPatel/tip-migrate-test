@@ -1681,8 +1681,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth = "1500px";
-            }if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 this.populateDropDownDataForNcPredisp13(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
+                lineNumber = 1;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
