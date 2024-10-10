@@ -180,6 +180,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         config({
 			forceIsoDateParsing: false,
 		})
+        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.cancelAndNavBack();
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1508,7 +1512,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }

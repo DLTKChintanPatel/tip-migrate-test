@@ -118,6 +118,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             this.initializeUILayout();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.subscribeForRecordLockNotification();
+            this.initializeApqClosureFields();
+        });
+
         this.domain.currentTab = this.name;
     }
 
