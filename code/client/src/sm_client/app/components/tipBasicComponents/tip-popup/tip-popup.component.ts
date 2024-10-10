@@ -21,6 +21,9 @@ import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/f
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { WorkCenterListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model';
+import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
+import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 
 @Component({
     selector: 'tip-popup',
@@ -556,9 +559,42 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     validatePopupDataBeforeSaving(): Promise<boolean> {
         if(this.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.validateCaConclusionPopupDataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_WORK_CENTER_POPUP){
+            return this.validateNcWorkCenterPopupDataBeforeSaving();
         } else {
             return Promise.resolve(true);
         }
+    }
+
+    
+    validateNcWorkCenterPopupDataBeforeSaving() : Promise<boolean>{
+        let workCenterResp = this.currentPopupData["workCenterResp"];
+        if(isNullOrEmpty(workCenterResp)){
+            return Promise.resolve(true);
+        }
+        let params : FindFormWorkCenterRequestDTO = {
+            "workCenter" : workCenterResp, 
+            "rStatus" : 'A', 
+            "businessUnit" : this.userData.businessUnit
+        };
+        return firstValueFrom(this.angularDataService.findWorkCenterList(params)).then(data => {
+            data = data.body;
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                return this.showWarningMessage(warningMessage).then(() => {
+                    return false; 
+                });
+            } else {
+                if (!data.workCenterList || data.workCenterList.length == 0) {
+                    let warningMessage = this.lang['ENTER_A_VALID_RESPONSIBLE_WORK_CENTER'];
+                    return this.showWarningMessage(warningMessage).then(() => {
+                        return false; 
+                    });
+                } else {
+                    return Promise.resolve(true);
+                }
+            }
+        });
     }
 
     validateCaConclusionPopupDataBeforeSaving(): Promise<boolean> {
