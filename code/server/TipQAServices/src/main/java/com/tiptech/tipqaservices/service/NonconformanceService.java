@@ -10867,4 +10867,39 @@ public class NonconformanceService {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcClsPopup1List());
         return new BaseDTO();
     }
+    public TipPopupRequestResponseDTO getNcCustInterfacePopup2Data(TipPopupRequestDTO request) {
+        List<NcCustInterfacePopup2> ncCustInterfacePopup2List = codeMaintenanceUtilDAO.getTipPopupData(NcCustInterfacePopup2.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        String lineLetterNum = request.getLetter() + request.getLineNumber();
+        if (ListUtils.isListNullOrEmpty(ncCustInterfacePopup2List) && !request.isFromReport()) {
+            NcCustInterfacePopup2 ncCustInterfacePopup2 = new NcCustInterfacePopup2();
+            ncCustInterfacePopup2.setNcLetter(request.getLetter());
+            ncCustInterfacePopup2.setLineNumber(request.getLineNumber());
+            ncCustInterfacePopup2.setBusinessUnit(request.getBusinessUnit());
+            ncCustInterfacePopup2.setNcsn(request.getModuleSn());
+            ncCustInterfacePopup2.setRevision(0);
+            ncCustInterfacePopup2List.add(ncCustInterfacePopup2);
+        } else if (ListUtils.isListNullOrEmpty(ncCustInterfacePopup2List)) {
+            NcCustInterfacePopup2 ncCustInterfacePopup2 = new NcCustInterfacePopup2();
+            ncCustInterfacePopup2.setNcLetter(request.getLetter());
+            ncCustInterfacePopup2.setLineNumber(request.getLineNumber());
+            ncCustInterfacePopup2List.add(ncCustInterfacePopup2);
+            response.setNcCustInterfacePopup2List(ncCustInterfacePopup2List);
+            return response;
+        }
+        response.setNcCustInterfacePopup2List(ncCustInterfacePopup2List);
+        return response;
+    }
+
+    public BaseDTO saveNcCustInterfacePopup2Data(TipPopupRequestResponseDTO request) {
+        for (NcCustInterfacePopup2 ncCustInterfacePopup: request.getNcCustInterfacePopup2List()) {
+            ncCustInterfacePopup.setRevision(ncCustInterfacePopup.getRevision() + 1);
+            ncCustInterfacePopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ncCustInterfacePopup.setWhoModified(userInfo.getLoginId());
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcClsPopup1List());
+        return new BaseDTO();
+    }
 }

@@ -3921,9 +3921,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 additionalParams.modalWidth = "1500px";
             } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
-            }
-            if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 this.populateDropDownDataForNcPredisp13(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
+                lineNumber = 1;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
