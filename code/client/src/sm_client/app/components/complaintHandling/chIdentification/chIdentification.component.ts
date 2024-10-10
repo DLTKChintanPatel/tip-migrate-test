@@ -507,6 +507,17 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     showNextWarningMessage(): boolean {
+        let notFoundFieldLabels: string[] = [];
+        this.focusId = this.savedDataWarningMsgs[0];
+        let chRcvrWoPnIndex = this.savedDataWarningMsgs.indexOf('chRcvrWoPn');
+        if (chRcvrWoPnIndex > -1) {
+            this.savedDataWarningMsgs.splice(chRcvrWoPnIndex, 1);
+            notFoundFieldLabels.push('');
+        }
+        this.savedDataWarningMsgs.forEach(key => {
+            //notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
+        });
+
         if (lodash.size(this.savedDataWarningMsgs) > 0) {
             let key = this.savedDataWarningMsgs[0];
             // Have to handle FORCE_MATCHING_PART differently
