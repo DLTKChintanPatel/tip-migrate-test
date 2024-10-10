@@ -49,7 +49,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "CREATE_RI_PARAMETER_REVISION"
 | "UI_CONFIG_LANGUAGE_CHANGED"
 | "EDIT_RECEIVING_INSPECTION_IDENTIFICATION"
-| "SHOW_EDIT_CLOSED_COMMENT_MODAL";
+| "SHOW_EDIT_CLOSED_COMMENT_MODAL"
+| "RECORD_REFRESHED";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -173,6 +174,8 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     setIdentificationToEditMode: boolean;
     integrationPromptShown: boolean;
     topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
+    lastQuery: QueryBuilderQueryType = {};
 
     constructor() {
         super();
