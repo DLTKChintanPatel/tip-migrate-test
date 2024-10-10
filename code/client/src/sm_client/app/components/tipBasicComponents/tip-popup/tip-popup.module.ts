@@ -10,21 +10,23 @@ import { LocationFindFormModule } from "../../common/findFormAngular/locationFin
 import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 
 
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
         DxHtmlEditorModule,
-        TipPopupUiElementsModule,
-        WorkCenterFindFormModule,
+        FactoryFindFormModule,
+        FormsModule,
         GridModule,
         LocationFindFormModule,
-        FactoryFindFormModule,
+        LoginIdFindFormModule,
         TipAttributeDirectivesModule,
-        TipInfoDrilldownModule
+        TipInfoDrilldownModule,
+        TipPopupUiElementsModule,
+        WorkCenterFindFormModule,
     ],
     declarations: [ TipPopupComponent ],
     exports: [

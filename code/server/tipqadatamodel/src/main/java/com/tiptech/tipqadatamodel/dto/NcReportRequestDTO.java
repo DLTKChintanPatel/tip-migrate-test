@@ -21,10 +21,10 @@ public class NcReportRequestDTO {
     private boolean includeNonSerials;
     private boolean onlySelectedLines;
     private boolean customerReportable;
-    private Long ReqiuredLineInPre;
-    private Long ReqiuredLineInDisp;
-    private Long ReqiuredLineInCaCo;
-    private Long ReqiuredLineInCls;
+    private Long reqiuredLineInPre;
+    private Long reqiuredLineInDisp;
+    private Long reqiuredLineInCaCo;
+    private Long reqiuredLineInCls;
 
 
 
@@ -157,35 +157,35 @@ public class NcReportRequestDTO {
     }
 
     public Long getReqiuredLineInPre() {
-        return ReqiuredLineInPre;
+        return reqiuredLineInPre;
     }
 
     public void setReqiuredLineInPre(Long reqiuredLineInPre) {
-        ReqiuredLineInPre = reqiuredLineInPre;
+        this.reqiuredLineInPre = reqiuredLineInPre;
     }
 
     public Long getReqiuredLineInDisp() {
-        return ReqiuredLineInDisp;
+        return reqiuredLineInDisp;
     }
 
     public void setReqiuredLineInDisp(Long reqiuredLineInDisp) {
-        ReqiuredLineInDisp = reqiuredLineInDisp;
+        this.reqiuredLineInDisp = reqiuredLineInDisp;
     }
 
     public Long getReqiuredLineInCaCo() {
-        return ReqiuredLineInCaCo;
+        return reqiuredLineInCaCo;
     }
 
     public void setReqiuredLineInCaCo(Long reqiuredLineInCaCo) {
-        ReqiuredLineInCaCo = reqiuredLineInCaCo;
+        this.reqiuredLineInCaCo = reqiuredLineInCaCo;
     }
 
     public Long getReqiuredLineInCls() {
-        return ReqiuredLineInCls;
+        return reqiuredLineInCls;
     }
 
     public void setReqiuredLineInCls(Long reqiuredLineInCls) {
-        ReqiuredLineInCls = reqiuredLineInCls;
+        this.reqiuredLineInCls = reqiuredLineInCls;
     }
 
     public boolean validate() throws Exception {
