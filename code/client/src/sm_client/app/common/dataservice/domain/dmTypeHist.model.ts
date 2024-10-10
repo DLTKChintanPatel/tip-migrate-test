@@ -89,4 +89,5 @@ export interface DmTypeHist extends DomainBase {
     dmTypeExtHist?: DmTypeExtHist;
     validateAssignedToDueDateWe?: string;
     validateAssignedToDueDateWr?: string;
+    requireCommentOnDateExtended?: string;
 }

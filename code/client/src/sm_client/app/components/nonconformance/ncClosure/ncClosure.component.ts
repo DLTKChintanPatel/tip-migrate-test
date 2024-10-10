@@ -217,6 +217,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.stateParams.reverse) {
             this.handleReverse();
         }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+        });
     }
 
     ngOnDestroy(): void {
@@ -1844,7 +1848,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
