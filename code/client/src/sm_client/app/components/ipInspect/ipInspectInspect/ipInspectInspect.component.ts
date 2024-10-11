@@ -295,6 +295,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.getData();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.unlockIP( false );
+            this.domain.selectedRowIndex = -1;
+            this.getData();
+        });
+
         this.retrievalMethods = [
             {
                 "Method": "Entry"
@@ -438,7 +444,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 $log.info( "goingtostate=", goingTo );
                 if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
                     this.unlockIP(null);
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 doLogout = false; //TODO: check

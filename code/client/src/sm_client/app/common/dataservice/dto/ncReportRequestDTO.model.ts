@@ -15,9 +15,8 @@ export interface NcReportRequestDTO {
     includeNonSerials?: boolean;
     onlySelectedLines?: boolean;
     customerReportable?: boolean;
-    lineNumReqInDisc?: boolean;
-    lineNumReqInDisp?: boolean;
-    lineNumReqInCaco?: boolean;
-    lineNumReqInCls?: boolean;
-    lineNumReqInIdent?: boolean;
+    reqiuredLineInPre?: number;
+    reqiuredLineInDisp?: number;
+    reqiuredLineInCaCo?: number;
+    reqiuredLineInCls?: number;
 }
