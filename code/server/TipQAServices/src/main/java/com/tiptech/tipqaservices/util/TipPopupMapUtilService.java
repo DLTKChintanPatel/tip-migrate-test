@@ -53,7 +53,8 @@ public class TipPopupMapUtilService {
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), nonconformanceService::getNcClsPopup1Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), correctiveActionService::getCaDiscrepancyPopup1Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), correctiveActionService::getCaGeneric2PopupData);
-        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue(), correctiveActionService::getCaMarineLocationPopupData);
+	tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue(), nonconformanceService::getNcCustInterfacePopupData);
+	tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue(), correctiveActionService::getCaMarineLocationPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue(), nonconformanceService::getNcPredispPopup13Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue(), nonconformanceService::getNcCustInterfacePopup2Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(), nonconformanceService::getNcGenericPopup7Data);
@@ -87,6 +88,7 @@ public class TipPopupMapUtilService {
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), correctiveActionService::saveCaGeneric2PopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue(), nonconformanceService::saveNcPreDisp13PopupData);
 	tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue(), correctiveActionService::saveCaMarineLocationPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue(), nonconformanceService::saveNcCustInterfacePopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue(), nonconformanceService::saveNcCustInterfacePopup2Data);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(), nonconformanceService::saveNcGenericPopup7Data);
         // Add more Tip popup data save function map entries as needed.
@@ -159,6 +161,7 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue(), menuAccessKeyListForCaConclusionPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), menuAccessKeyListForNcPredispositionPopup9);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), menuAccessKeyListForNcClsPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue(), menuAccessKeyListForAllNcStatus);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), menuAccessKeyListForCaDiscrepancyPop1);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), menuAccessKeyListForCaGenericPopup2);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue(), menuAccessKeyListForNcPopup);

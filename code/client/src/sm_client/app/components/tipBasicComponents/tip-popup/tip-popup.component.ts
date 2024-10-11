@@ -231,7 +231,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
             });
         } else {
-            this.currentPopupInfo.elements.forEach(element => {
+            let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+            popupElements.forEach(element => {
                 if (element.elementType.toLowerCase().includes('dropdown')) {
                     this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
                 }
@@ -308,6 +309,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
                 return this.fetchTextFromMtsn(this.moduleType, "extentText", "extentMtsn", false);
             });
+        } else if(this.popupId === TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }

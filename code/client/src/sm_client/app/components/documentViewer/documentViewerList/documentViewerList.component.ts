@@ -54,6 +54,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
     dmNodeView: DocumentFamilyNodeView;
     treeViewListGridContainer: string = "treeViewListGridContainer";
+    isUnauthorizedDmViewer: boolean = false;
+    dmViewerGridConfigString: string;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -74,6 +76,9 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         this.angularDataService = tipSharedService.angularDataService;
 
         this.vari = this.angularDataService.languageObject;
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('unauthorizeddocumentviewer')) {
+            this.isUnauthorizedDmViewer = true;
+        }
     }
     
     ngOnInit(): void {
@@ -88,6 +93,9 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 this.vari = this.angularDataService.returnLanguage();
                 this.initiateGrid();
             });
+        }
+        if (this.isUnauthorizedDmViewer) {
+            this.setGridConfigForUnauthorizedUser();
         }
     }
 
@@ -108,11 +116,37 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 }
             };
         
+        if (this.isUnauthorizedDmViewer) {
+            this.gridInfo.gridConfig.toolbar = null;
+            this.gridInfo.gridConfig.stateStoring = null;
+            this.gridInfo.gridConfig.export = {
+                "enabled": false
+            };
+        }
+        
         if (this.domain.originalGridData) {
             this.domain.currentSelectedRecord = this.domain.originalGridData[0];
             this.domain.currentRecordIndex = 0;
         }
 
+    }
+
+    setGridConfigForUnauthorizedUser() {
+        let params = {};
+        this.documentViewerListService.getDmViewerGridConfigFromGSetup(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.dmViewerGridConfigString = data.dmViewerGridConfigString;   
+                if (this.dmViewerGridConfigString) {
+                    let dataGrid = this.domain.getDataGrid().getGridInstance();
+                    setTimeout(() => {
+                        dataGrid.state(JSON.parse(this.dmViewerGridConfigString));
+                    }, 100);
+                }
+            }
+        });
+        
     }
 
     ngOnDestroy(): void {
