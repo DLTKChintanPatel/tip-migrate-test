@@ -3,7 +3,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
 import { TipQaUiElement, TipQaUiElementId } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -21,10 +21,10 @@ import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/f
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { InternalCustSerialNumRelListModule } from '../../serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRelList/internalCustSerialNumRelList.module';
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { allTrueR } from '@uirouter/core';
 import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
 
 @Component({
@@ -85,7 +85,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 	auditGridConfig: TipGridConfig<any>;
 	@ViewChild('popupAuditTrailGrid') auditDataGrid: GridComponent;
 
-    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+
+    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
         this.name = 'tipPopup';
     }
@@ -698,6 +703,26 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if(!isNullOrEmpty(popupParams.ncGenericPop10List[0][field])) {
                     popupParams.ncGenericPop10List[0][field] = popupParams.ncGenericPop10List[0][field].toUpperCase();
                 }
+            })
+        }
+    }
+
+    drilldown() {
+        if(this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
+            this.showInfoDrilldownFrom(this.currentPopupData["whoModified"], this.getVariMessage("REVISED_BY"), INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
+    }
+
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
+        if(!isNullOrUndefinedOrOnlySpaces(fieldData) && type != null) {
+            this.infoDrillDownComponent.loadComponent().then(element => {
+                let params: InfoDrilldownRequestDTO = {
+                    "drilldownValue":  fieldData,
+                    "drilldownValue2": fieldData2,
+                    "businessUnit":    this.userData.businessUnit,
+                    "drilldownType":   type
+                };
+                element.showInfoDrilldown(caption, params);
             })
         }
     }
