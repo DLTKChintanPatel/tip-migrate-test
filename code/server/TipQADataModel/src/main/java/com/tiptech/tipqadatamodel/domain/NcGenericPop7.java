@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.tiptech.tipqadatamodel.dto.SupplierPOLineDTO;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -26,7 +28,10 @@ public class NcGenericPop7 extends DomainBase {
     private String businessUnit;
 
     //non-db fields
-    private List<Object> supplierPoList;
+    private List<SupplierPOLineDTO> supplierPoList;
+    private String lineLetter;
+    private String siteCodeDesc;
+    private String inspectionCodeDesc;
 
     public long getNcGenericPop7Pk() {
         return ncGenericPop7Pk;
@@ -188,11 +193,35 @@ public class NcGenericPop7 extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    public List<Object> getSupplierPoList() {
+    public List<SupplierPOLineDTO> getSupplierPoList() {
         return supplierPoList;
     }
 
-    public void setSupplierPoList(List<Object> supplierPoList) {
+    public void setSupplierPoList(List<SupplierPOLineDTO> supplierPoList) {
         this.supplierPoList = supplierPoList;
+    }
+
+    public String getLineLetter() {
+        return lineLetter;
+    }
+
+    public void setLineLetter(String lineLetter) {
+        this.lineLetter = lineLetter;
+    }
+
+    public String getSiteCodeDesc() {
+        return siteCodeDesc;
+    }
+
+    public void setSiteCodeDesc(String siteCodeDesc) {
+        this.siteCodeDesc = siteCodeDesc;
+    }
+
+    public String getInspectionCodeDesc() {
+        return inspectionCodeDesc;
+    }
+
+    public void setInspectionCodeDesc(String inspectionCodeDesc) {
+        this.inspectionCodeDesc = inspectionCodeDesc;
     }
 }

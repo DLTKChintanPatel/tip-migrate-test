@@ -10909,32 +10909,26 @@ public class NonconformanceService {
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
 
-
-        if(!isNull(request.getFromAuditTrail()) && request.getFromAuditTrail()) {
-            Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
-            orderList.put("revision", BaseDAO.OrderType.ORDER_BY_ASC);
-            List<Object> ncDispPopupPoLineItem = new ArrayList<>();
-            if(!ListUtils.isListNullOrEmpty(ncDispPopupPoLineItem)){
-                List<Object> objectList = new ArrayList<>();
-                for(Object obj: ncDispPopupPoLineItem){
-                    Object tempObj = new Object();
-                    copyProperties(obj, tempObj);
-                    objectList.add(tempObj);
-                }
-//                response.setNcConclusionPopupList(tempObj);
-            }
-        } else if (ListUtils.isListNullOrEmpty(ncGenericPopup7List) && !request.isFromReport()) {
+        if (ListUtils.isListNullOrEmpty(ncGenericPopup7List) && !request.isFromReport()) {
             NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
             ncGenericPopup7.setNcLetter(request.getLetter());
+            ncGenericPopup7.setLineNumber(request.getLineNumber());
+            ncGenericPopup7.setLineLetter(request.getLetter() + request.getLineNumber());
             ncGenericPopup7.setBusinessUnit(request.getBusinessUnit());
             ncGenericPopup7.setNcsn(request.getModuleSn());
             ncGenericPopup7List.add(ncGenericPopup7);
         } else if (ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
             NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
+            ncGenericPopup7.setNcLetter(request.getLetter());
+            ncGenericPopup7.setLineNumber(request.getLineNumber());
+            ncGenericPopup7.setLineLetter(request.getLetter() + request.getLineNumber());
             ncGenericPopup7List.add(ncGenericPopup7);
         }
 
-        ncGenericPopup7List.get(0).setSupplierPoList(addDummyObjectToList());
+        ncGenericPopup7List.get(0).setSupplierPoList(
+            nonconformanceDAO.getSupplierPOList(nonconformanceDAO.getNcPartNumber(request.getModuleSn(), request.getBusinessUnit()))
+        );
+
 
         response.setNcGenericPop7List(ncGenericPopup7List);
         return response;

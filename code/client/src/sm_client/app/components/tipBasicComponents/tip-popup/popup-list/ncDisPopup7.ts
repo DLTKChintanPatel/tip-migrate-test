@@ -304,9 +304,9 @@ export const ncDisPopup7: TipPopupUiElement = {
     getAuditGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-                "id":           "supplierNumber2",
+                "id":           "supplier",
                 "alignment":    "center",
-                "dataField":    "supplierNumber",
+                "dataField":    "supplier",
                 "caption":      lang['SUPPLIER_NUMBER'],
                 "allowEditing": false
             },
@@ -349,8 +349,8 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "id":           "dateReceived",
                 "alignment":    "center",
                 "dataField":    "dateReceived",
-                // "dataType":     "date",
-                // "format":       "MM/dd/yyyy hh:mm:ss a",
+                "dataType":     "date",
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "caption":      lang['DATE_RECEIVED'],
                 "allowEditing": false
             },
