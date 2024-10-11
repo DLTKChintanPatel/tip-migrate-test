@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -43,16 +44,13 @@ public class NcClosureReportDTO {
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
     private List<NcConProdPopupPrintReportDTO> ncConProdPopupDataList;
     private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
-
     private List<NcPdPopup> ncPdPopups;
-
     private boolean includePopUpInformation;
     private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
-
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
-
     private List<NcClsPopup1ReportDTO> ncClsPopup1List;
+    private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -219,5 +217,13 @@ public class NcClosureReportDTO {
 
     public void setNcClsPopup1List(List<NcClsPopup1ReportDTO> ncClsPopup1List) {
         this.ncClsPopup1List = ncClsPopup1List;
+    }
+
+    public List<NcCustInterfacePopup2ReportDTO> getNcCustInterfacePopup2List() {
+        return ncCustInterfacePopup2List;
+    }
+
+    public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List) {
+        this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
     }
 }
