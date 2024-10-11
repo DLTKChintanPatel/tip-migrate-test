@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, , isNullOrEmptyZeroAsNotNull   } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull   } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -782,6 +782,49 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 element.showInfoDrilldown(caption, params);
             })
         }
+    }
+
+    openPartNumberFindForm(selectedFieldForFindForm: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.partNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        })
+    }
+
+    partNumberFindFormClickOK(selectedRow: PartNumberFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].partNumber;
+        
+        this.dataModified();
+    }
+
+    openDefectCodeFindForm(selectedFieldForFindForm: string, selectedFieldDesc: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.selectedFieldDesc = selectedFieldDesc;
+        this.defectCodeFindForm.loadComponent().then(element => {
+            element.showFindForm(false, {"moduleType": this.moduleType});
+        })
+    }
+
+    defectCodeFindFormClickOK(selectedRow: DefectCodeFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].defectCode;
+        this.currentPopupData[this.selectedFieldDesc] = selectedRow[0].defLongDesc;
+
+        this.dataModified();
+    }
+
+    openCauseCodeFindForm(selectedFieldForFindForm: string, selectedFieldDesc: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.selectedFieldDesc = selectedFieldDesc;
+        this.causeCodeFindForm.loadComponent().then(element => {
+            element.showFindForm(this.moduleType, )
+        })
+    }
+
+    causeCodeFindFormGridClickOK(selectedRow: CauseCodeFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].causeCode;
+        this.currentPopupData[this.selectedFieldDesc] = selectedRow[0].causeLongDesc;
+
+        this.dataModified();
     }
 }
 
