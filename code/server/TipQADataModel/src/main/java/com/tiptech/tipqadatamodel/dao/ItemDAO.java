@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GItemMasterAuditDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
@@ -3660,30 +3661,6 @@ public class ItemDAO extends BaseDAO {
         }
     }
 
-    public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(10000);
-
-            for(GItemMaster gItemMaster: itemMasterList){
-                saveOrUpdateItemMasterWithAudit(gItemMaster, null, session);
-            }
-
-            tx.commit();
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-        }
-    }
-
 
     @Transactional
     public GItemMaster getGItemMaster(String partNumber, String businessUnit) {
@@ -4983,5 +4960,25 @@ public class ItemDAO extends BaseDAO {
         List<GItemMaster> result = query.getResultList();
 
         return result;
+    }
+
+    @Transactional
+    public List<GItemMasterAuditDTO> getGItemMasterAuditList(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GItemMasterAuditDTO> criteriaQuery = builder.createQuery(GItemMasterAuditDTO.class);
+        Root<GItemMasterAudit> auditRoot = criteriaQuery.from(GItemMasterAudit.class);
+        Root<GItemMasterExtAudit> extAuditRoot = criteriaQuery.from(GItemMasterExtAudit.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(auditRoot.get(EnumTypes.FIELD_NAME.PART_NUMBER.getValue()), partNumber));
+        predicates.add(builder.equal(auditRoot.get(EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue()), businessUnit));
+        predicates.add(builder.equal(auditRoot.get("GItemMasterAuditPk"), extAuditRoot.get("GItemMasterAuditPk")));
+
+        criteriaQuery.multiselect(auditRoot, extAuditRoot)
+                .where(builder.and(predicates.toArray(Predicate[]::new)))
+                .orderBy(builder.asc(auditRoot.get(EnumTypes.FIELD_NAME.REVISION.getValue())));
+
+        return session.createQuery(criteriaQuery).getResultList();
     }
 }

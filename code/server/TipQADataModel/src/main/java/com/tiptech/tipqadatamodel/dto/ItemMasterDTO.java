@@ -115,6 +115,7 @@ public class ItemMasterDTO {
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
+    private long revision;
     
     // GItemMasterExt
     private Long shelfLifeWarningDays;
@@ -1169,5 +1170,13 @@ public class ItemMasterDTO {
 
     public void setPartType(String partType) {
         this.partType = partType;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
 }
