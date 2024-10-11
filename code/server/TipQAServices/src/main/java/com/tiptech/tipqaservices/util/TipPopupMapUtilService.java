@@ -154,7 +154,7 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue(), menuAccessKeyListForNcClsPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue(), menuAccessKeyListForCaDiscrepancyPop1);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(), menuAccessKeyListForCaGenericPopup2);
-        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(), menuAccessKeyListForNcDisPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(), menuAccessKeyListForNcDisPopup);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
     }

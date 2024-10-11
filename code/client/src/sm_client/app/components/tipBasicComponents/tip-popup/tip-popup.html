@@ -39,9 +39,9 @@
                 <h5 class="modal-title text-center">{{lang[currentPopupHistInfo.popupAuditTitle]}}</h5>
             </div>
             <div class="modal-body">
-                <div *ngIf="additionalParams?.showFieldsAboveAuditGrid ?? false" class="row">
+                <div *ngIf="additionalParams?.showFieldsAboveAuditGrid" class="row">
                     <div *ngFor="let element of currentPopupInfo.elements">
-                        <div *ngIf="element.isAboveAuditGrid ?? false">
+                        <div *ngIf="element.isAboveAuditGrid">
                             <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
                         </div>
                     </div>
@@ -63,8 +63,8 @@
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <button id='popupAuditModalOkButton' type="button" class="btn btn-primary" attr.title="{{lang.OK}}" data-dismiss="modal">
-                        {{lang.OK}}
+                    <button id='popupAuditModalOkButton' type="button" class="btn btn-primary" attr.title="{{lang.OK}}" (click)="auditGridOkClicked()" data-dismiss="modal">
+                        {{auditModalButtonText ?? lang.OK}}
                     </button>
                 </div>
             </div>

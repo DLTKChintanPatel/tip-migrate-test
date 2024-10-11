@@ -108,6 +108,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcClosurePopup4Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+                emptyCodeListName = this.validateNcDispPopup7Data(self);
             } else {
                 resolve('');
             }
@@ -207,6 +209,18 @@ export class TipPopupService {
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.temperatureCodeList", [])) == 0) {
             emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['TEMPERATURE_CODE'];
+        }
+
+        return emptyCodeListName;
+    }
+
+    validateNcDispPopup7Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.siteCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['SITE_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['INSPECTION_CODE'];
         }
 
         return emptyCodeListName;
