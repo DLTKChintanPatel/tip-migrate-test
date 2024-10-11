@@ -21,7 +21,7 @@ import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/sup
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED";
 
 
 @Injectable({
@@ -93,6 +93,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     loginIdResolveFunc: Function;
     viewOnlyMethod: Function;
     topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
     constructor() {
         super();
         this.clear();
