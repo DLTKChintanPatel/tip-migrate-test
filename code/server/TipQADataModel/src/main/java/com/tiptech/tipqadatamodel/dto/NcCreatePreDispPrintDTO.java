@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
+import com.tiptech.tipqadatamodel.domain.NcWorkCenterPopup;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop7;
 
@@ -59,6 +60,8 @@ public class NcCreatePreDispPrintDTO {
     private List<NcGenericPop10> ncPredispPop9List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
+
+    private List<NcWorkCenterPopup> ncWorkCenterPopupList;
 
     public String getLetter() {
         return letter;
@@ -392,6 +395,14 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List) {
         this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
+    }
+
+    public List<NcWorkCenterPopup> getNcWorkCenterPopupList() {
+        return ncWorkCenterPopupList;
+    }
+
+    public void setNcWorkCenterPopupList(List<NcWorkCenterPopup> ncWorkCenterPopupList) {
+        this.ncWorkCenterPopupList = ncWorkCenterPopupList;
     }
 
     public List<NcGenericPop7> getNcGenericPop7List() {
