@@ -12155,3 +12155,4 @@ NC_WORK_CENTER_POPUP=Popup ID 70 - NC Work Center Popup
 RESPONSIBLE_WORK_CENTER=Responsible Work Center
 SELECT_RESPONSIBLE_WORK_CENTER=Select the Responsible Work Center from the lookup table. The Responsible Work Center is the Work Center where the Nonconformance was introduced.
 ENTER_A_VALID_RESPONSIBLE_WORK_CENTER=Please enter a valid Responsible Work Center before continuing.
+RESP_WORK_CENTER_NEEDS_TO_BE_POPULATED=If the Pop Up is set to Must Complete then the Responsible Work Center needs to be populated, or the Pop Up will not be considered to be completed when processing to the next status.
