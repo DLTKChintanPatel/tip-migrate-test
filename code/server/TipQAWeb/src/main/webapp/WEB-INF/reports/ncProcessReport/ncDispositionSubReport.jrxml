@@ -80,6 +80,7 @@
 	<field name="ncGenericPop5ReportDTOList" class="java.util.List"/>
 	<field name="ncPredispPop9List" class="java.util.List"/>
 	<field name="ncGenericPop13List" class="java.util.List"/>
+	<field name="ncGenericPop7List" class="java.util.List"/>
 	<detail>
 		<band height="62" splitType="Stretch">
 			<staticText>
@@ -795,6 +796,20 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenericPop13List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncPredispPopup13.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="32">
+			<subreport>
+				<reportElement x="4" y="5" width="542" height="22" uuid="fa96fa2d-fc90-48f8-882e-be80bb885355">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+					<printWhenExpression><![CDATA[new Boolean ($F{ncGenericPop7List} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenericPop7List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDisPopup7.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

@@ -1,3 +1,4 @@
+import { SupplierPOLineDTO } from "../dto/supplierPOLineDTO.model";
 import { DomainBase } from "./domainBase.model";
 
 export interface NcGenericPop7 extends DomainBase {
@@ -21,4 +22,10 @@ export interface NcGenericPop7 extends DomainBase {
     inspectionCode?: string;
     ncLetterOrd?: number;
     businessUnit?: string;
+
+    //Non-db fields
+    supplierPoList?: SupplierPOLineDTO[];
+    lineletter?: string;
+    siteCodeDesc?: string;
+    inspectionCodeDesc?: string;
 }
