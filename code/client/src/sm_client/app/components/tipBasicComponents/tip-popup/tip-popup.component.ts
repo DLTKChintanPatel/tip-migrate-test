@@ -484,9 +484,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     auditRecordChanged(record: any): Promise<void> {
         this.currentPopupHistData = record;
         this.copyCommonDataFromOrigToHist();
-        if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
+
+        if(isObjectNullOrEmpty(this.currentPopupHistData)) {
+            return Promise.resolve();
+        }
+
+        if (this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
-        } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
+        } else if (this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
         } else {
             return Promise.resolve();
