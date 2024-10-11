@@ -107,6 +107,7 @@ public class DmType  extends DomainBase {
      private String validateAssignedToDueDateWe;
 
      private String validateAssignedToDueDateWr;
+     private String requireCommentOnDateExtended;
 
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
@@ -955,9 +956,14 @@ public class DmType  extends DomainBase {
     public void setValidateAssignedToDueDateWr(String validateAssignedToDueDateWr) {
         this.validateAssignedToDueDateWr = validateAssignedToDueDateWr;
     }
-    
-    
 
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
 }
 
 

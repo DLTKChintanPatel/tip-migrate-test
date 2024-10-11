@@ -25,7 +25,7 @@ import { GTaskLoadRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gT
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { DmRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { GTaskPlanUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanUpdateDTO.model';
 import config from 'devextreme/core/config';
 import { GTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanDTO.model';
@@ -42,6 +42,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { MODULE_NAME } from '../../../common/enums-angular';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'dm-task-plan',
@@ -112,6 +113,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     zoomElement: TipQaUiElement;
     gridKey: GTaskPlanDTO;
     taskPlanGridDataCopy: GTaskPlanDTO[];
+    dateExtendedRecordIndex: number;
+    reasonDateExtended: string;
+    isSaveButtonClicked: boolean;
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
@@ -416,6 +420,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
             this.saveTaskPlans(false, false, true).then(() => {
+                this.isSaveButtonClicked = false;
                 if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
                     let request: DmRecordGetRequestDTO = {
                         "dmsn":         this.dmData.dmRecord.dmsn,
@@ -537,11 +542,17 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             return Promise.resolve();
         }
+
+        this.isSaveButtonClicked = isSaveButtonClicked;
+
+        if(this.dmData.dmType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
+            return Promise.resolve();
+        }
         $log.info('saveTaskPlans');
         this.dmTaskPlanGridData.forEach(row => {
             row.dateActionDue = dateToFrmtDateDetailed(row.dateActionDue);
             row.dateExtended = dateToFrmtDateDetailed(row.dateExtended);
-    });
+        });
 
         let request: GTaskPlanUpdateDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -572,6 +583,53 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 				}
 			});
         
+    }
+
+    dateExtendedValidation () {
+        let isDateExtendedUpdated = false;
+        let index = -1;
+        for (let i = 0;i < this.dmTaskPlanGridData.length;i++) {
+            if (isNullOrUndefined(this.dmTaskPlanGridData[i].tpsn)) {
+                if (this.dmTaskPlanGridData[i].dateExtended && !!this.dmTaskPlanGridData[index].isDateExtendedUpdated) {
+                    isDateExtendedUpdated = true;
+                }
+            } else {
+                let tpsn = this.dmTaskPlanGridData[i].tpsn; 
+                index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == tpsn);
+                if (index == -1 || !this.dmTaskPlanGridData[index].isDateExtendedUpdated) {
+                    continue;
+                }
+                let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
+                let updatedDateExtendedValue = this.dmTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.dmTaskPlanGridData[i].dateExtended)) : null;
+                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
+                    isDateExtendedUpdated = true;
+                    break;
+                }
+            }
+        }
+        if (isDateExtendedUpdated) {
+            this.dateExtendedRecordIndex = index;
+            this.reasonDateExtended = '';
+            showModal('#reasonDateExtendedModal');
+            return false;
+        }
+        return true;
+    }
+
+    reasonDateExtendedModalOkClicked() {
+        if (this.reasonDateExtended.trim() == '') {
+            this.reasonDateExtendedCancel();
+        } else {
+            this.dmTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+            this.dmTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            hideModal('#reasonDateExtendedModal');
+            this.saveTaskPlans(false, false, this.isSaveButtonClicked);
+        }
+    }
+
+    reasonDateExtendedCancel() {
+        this.warningMessage = this.vari[0].REASON_DATE_EXTENDED_REQUIRED_MESSAGE;
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     updateTaskPlanText(): void {
