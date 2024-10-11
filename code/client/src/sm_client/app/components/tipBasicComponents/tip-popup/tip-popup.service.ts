@@ -38,6 +38,7 @@ import { ncCustInterfacePopup2 } from './popup-list/ncCustInterfacePopup2';
 import { ncCustInterfacePopup } from './popup-list/ncCustInterfacePopup';
 import { ncPredispPopup13 } from './popup-list/ncPredispPopup13';
 import { caMarineLocationPopup } from './popup-list/caMarineLocationPopup';
+import { ncWorkCenterPopup } from './popup-list/ncWorkCenterPopup';
 import { ncDisPopup7 } from './popup-list/ncDisPopup7';
 
 @Injectable({
@@ -78,6 +79,7 @@ export class TipPopupService {
         this.popupViewList.push(ncCustInterfacePopup2);
         this.popupViewList.push(ncPredispPopup13);
         this.popupViewList.push(caMarineLocationPopup);
+        this.popupViewList.push(ncWorkCenterPopup);
         this.popupViewList.push(ncDisPopup7);
     }
 
