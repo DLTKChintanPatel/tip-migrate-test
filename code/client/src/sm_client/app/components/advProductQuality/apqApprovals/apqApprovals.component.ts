@@ -97,6 +97,10 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
             this.activate();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.activate();
+        });
+
         this.activate();
     }
 
