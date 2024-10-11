@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
@@ -50,6 +51,7 @@ public class NcClosureReportDTO {
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
     private List<NcClsPopup1ReportDTO> ncClsPopup1List;
+    private List<NcCustInterfacePopup> ncCustInterfacePopupList;
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
 
     public String getRevisedBy() {
@@ -217,6 +219,13 @@ public class NcClosureReportDTO {
 
     public void setNcClsPopup1List(List<NcClsPopup1ReportDTO> ncClsPopup1List) {
         this.ncClsPopup1List = ncClsPopup1List;
+    }
+    public List<NcCustInterfacePopup> getNcCustInterfacePopupList() {
+        return ncCustInterfacePopupList;
+    }
+
+    public void setNcCustInterfacePopupList(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
+        this.ncCustInterfacePopupList = ncCustInterfacePopupList;
     }
 
     public List<NcCustInterfacePopup2ReportDTO> getNcCustInterfacePopup2List() {
