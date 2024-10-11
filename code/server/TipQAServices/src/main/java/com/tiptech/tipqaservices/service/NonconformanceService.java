@@ -10762,18 +10762,14 @@ public class NonconformanceService {
 
     public TipPopupRequestResponseDTO getNcFailureLevelPopupData (TipPopupRequestDTO requestDTO) {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        List<NcFailureLevelPopup> ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
-                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
-                "ncsn", requestDTO.getModuleSn());
-        if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupList) && !isNull(requestDTO.getLineNumber()) && requestDTO.getLineNumber() > 0) {
-            Long lineNumber = requestDTO.getLineNumber();
-            requestDTO.setLineNumber(0L);
-            ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
-                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
-                    "ncsn", requestDTO.getModuleSn());
-            requestDTO.setLineNumber(lineNumber);
-        }
+        List<NcFailureLevelPopup> ncFailureLevelPopupList = new ArrayList<>();
         List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList =  new ArrayList<>();
+
+        if (requestDTO.getFromAuditTrail()) {
+            ncFailureLevelPopupList = this.getNcFailureLevelPopupHistList(requestDTO);
+        } else {
+            ncFailureLevelPopupList = this.getNcFailureLevelPopupLatestRevision(requestDTO);
+        }
 
         for (NcFailureLevelPopup ncFailureLevelPopup: ncFailureLevelPopupList) {
             NcFailureLevelPopupDTO ncFailureLevelPopupDTO = new NcFailureLevelPopupDTO();
@@ -10793,12 +10789,47 @@ public class NonconformanceService {
         if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList) && !requestDTO.isFromReport()) {
             NcFailureLevelPopupDTO ncFailureLevelPopupDTO = this.setDefaultValuesForFailureLevelPopup(requestDTO);
             this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
-
-            ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);
         }
 
         response.setNcFailureLevelPopupDTOList(ncFailureLevelPopupDTOList);
         return response;
+    }
+
+    public List<NcFailureLevelPopup> getNcFailureLevelPopupLatestRevision (TipPopupRequestDTO requestDTO) {
+        List<NcFailureLevelPopup> ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn());
+
+        if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupList)) {
+            if(!isNull(requestDTO.getLineNumber()) && requestDTO.getLineNumber() > 0) {
+                Long lineNumber = requestDTO.getLineNumber();
+                requestDTO.setLineNumber(0L);
+                ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
+                        tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                        "ncsn", requestDTO.getModuleSn());
+                requestDTO.setLineNumber(lineNumber);
+            }
+        }
+
+        return ncFailureLevelPopupList;
+    }
+
+    public List<NcFailureLevelPopup> getNcFailureLevelPopupHistList (TipPopupRequestDTO requestDTO) {
+        Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
+        orderList.put("revision", BaseDAO.OrderType.ORDER_BY_ASC);
+        orderList.put("ncLetter", BaseDAO.OrderType.ORDER_BY_ASC);
+
+        List<NcFailureLevelPopupHist> ncFailureLevelPopupHistList =  codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopupHist.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn(), orderList);
+
+        List<NcFailureLevelPopup> ncFailureLevelPopupList = ncFailureLevelPopupHistList.stream().map(hist -> {
+            NcFailureLevelPopup popup = new NcFailureLevelPopup();
+            BeanUtils.copyProperties(hist, popup);
+            return popup;
+        }).collect(Collectors.toList());
+
+        return ncFailureLevelPopupList;
     }
 
     private NcFailureLevelPopupDTO setDefaultValuesForFailureLevelPopup (TipPopupRequestDTO requestDTO) {
@@ -10874,14 +10905,6 @@ public class NonconformanceService {
             this.saveNcFailureLevelPopupComments(ncFailureLevelPopupDTO, request.getModuleType());
             BeanUtils.copyProperties(ncFailureLevelPopupDTO, ncFailureLevelPopup);
 
-            //validate NC Failure Level Popup Data
-            String validationMessage = validateNcFailureLevelPopupData(ncFailureLevelPopup, request.getModuleType());
-            if(!isNull(validationMessage)){
-                BaseDTO baseDTO = new BaseDTO();
-                baseDTO.setMessage(validationMessage);
-                return baseDTO;
-            }
-
             ncFailureLevelPopup.setRevision(ncFailureLevelPopupDTO.getRevision() + 1);
             ncFailureLevelPopup.setWhoModified(userInfo.getLoginId());
             ncFailureLevelPopup.setDateModified(dateUtils.getCurrentUTCDate());
@@ -10907,47 +10930,5 @@ public class NonconformanceService {
             long newMtsn = memoService.saveMemo(moduleType, ncFailureLevelPopupDTO.getBusinessUnit(), ncFailureLevelPopupDTO.getSubLvlFailureDesc(), 0L);
             ncFailureLevelPopupDTO.setSubLvlFailureMtsn(newMtsn);
         }
-    }
-
-    private String validateNcFailureLevelPopupData(NcFailureLevelPopup ncFailureLevelPopup, String moduleType) {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(ncFailureLevelPopup.getBusinessUnit());
-        String validationMessage = PropertyUtil.getString("SUB_ASSEMBLY_LEVEL_FAILURE_VALIDATION_MESSAGE");
-        if(!isNullorEmpty(ncFailureLevelPopup.getSubLvlDefectCode())) {
-            GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode(moduleType, ncFailureLevelPopup.getSubLvlDefectCode(), businessUnits);
-            if(isNull(gDefectCodes) || !"A".equals(gDefectCodes.getRStatus())) {
-                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("DEFECT_CODE"));
-                return validationMessage;
-            }
-        }
-        if (!isNullorEmpty(ncFailureLevelPopup.getSubLvlCauseCode())){
-            GCauseCodes causeCode = gCauseCodesDAO.getCauseCode(ncFailureLevelPopup.getSubLvlCauseCode(), businessUnits);
-            if(isNull(causeCode) || !"A".equals(causeCode.getRStatus())) {
-                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("CAUSE_CODE"));
-                return validationMessage;
-            }
-        }
-        if (!isNullorEmpty(ncFailureLevelPopup.getSubLvlPartNumber())){
-            GItemMaster itemMaster = itemDAO.getItemMaster(ncFailureLevelPopup.getSubLvlPartNumber(), businessUnits);
-            if(isNull(itemMaster) || !"A".equals(itemMaster.getRStatus())) {
-                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("PART_NUMBER"));
-                return validationMessage;
-            }
-        }
-        validationMessage = PropertyUtil.getString("COMPONENT_LEVEL_FAILURE_VALIDATION_MESSAGE");
-        if (!isNullorEmpty(ncFailureLevelPopup.getCompLvlDefectCode())){
-            GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode(moduleType, ncFailureLevelPopup.getCompLvlDefectCode(), businessUnits);
-            if(isNull(gDefectCodes) || !"A".equals(gDefectCodes.getRStatus())) {
-                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("DEFECT_CODE"));
-                return validationMessage;
-            }
-        }
-        if (!isNullorEmpty(ncFailureLevelPopup.getCompLvlPartNumber())){
-            GItemMaster itemMaster = itemDAO.getItemMaster(ncFailureLevelPopup.getCompLvlPartNumber(), businessUnits);
-            if(isNull(itemMaster) || !"A".equals(itemMaster.getRStatus())) {
-                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("PART_NUMBER"));
-                return validationMessage;
-            }
-        }
-        return null;
     }
 }

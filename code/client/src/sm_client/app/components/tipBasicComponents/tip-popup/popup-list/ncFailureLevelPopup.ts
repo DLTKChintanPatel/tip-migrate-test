@@ -6,6 +6,7 @@ import { TipGridColumn } from "../../grid/grid.types";
 export const ncFailureLevelPopup: TipPopupUiElement = {
     "popupId":      62,
     "popupTitle":   "NC_FAILURE_LEVEL_POPUP_TITLE",
+    "popupAuditTitle":  "NC_FAILURE_LEVEL_POPUP_HISTORY_TITLE",
     "model":        "ncFailureLevelPopupDTOList",
     "moduleType":   "NC",
     "auditTrail":   true,
@@ -41,7 +42,52 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
     },
 
     getAuditGridColumns (lang: Map<string, string>): Array<TipGridColumn> {
-        return [];
+        let columns: Array<TipGridColumn> = [
+            {
+                "id":           "revision",
+                "alignment":    "center",
+                "dataField":    "revision",
+                "caption":      lang['REVISION'],
+                "allowEditing": false
+            },
+            {
+                "id":           "dateRevised",
+                "alignment":    "center",
+                "dataField":    "dateModified",
+                "caption":      lang['DATE_REVISED'],
+                "allowEditing": false
+            },
+            {
+                "id":           "revisedBy",
+                "alignment":    "center",
+                "dataField":    "revisedBy",
+                "caption":      lang['REVISED_BY'],
+                "allowEditing": false
+            },
+            {
+                "id":           "subLvlFailureRevised",
+                "alignment":    "center",
+                "dataField":    "subLvlFailureRevised",
+                "caption":      lang['SUB_ASSEMBLY_LEVEL_FAILURE_REVISED'],
+                "allowEditing": false
+            },            
+            {
+                "id":           "compLvlFailureRevised",
+                "alignment":    "center",
+                "dataField":    "compLvlFailureRevised",
+                "caption":      lang['COMPONENT_LEVEL_FAILURE_REVISED'],
+                "allowEditing": false
+            },
+            {
+                "id":           "addCommentsRevised",
+                "alignment":    "center",
+                "dataField":    "addCommentsRevised",
+                "caption":      lang['ADDITIONAL_COMMENTS_REVISED'],
+                "allowEditing": false
+            },
+        ];
+
+        return columns;
     }
 }
 
@@ -333,7 +379,7 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
         "elementType":          "tippopupgroupbox",
         "isVisible":            true,
         "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
-        "displayGrouBoxTitle":  "COMONENT_LEVEL_FAILURE",
+        "displayGrouBoxTitle":  "COMPONENT_LEVEL_FAILURE",
         "subElements": [
             {
                 "id":                   "compDefectCode",
