@@ -1032,5 +1032,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop13.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop13Hist.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaMarineLocationPopup.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcWorkCenterPopup.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
