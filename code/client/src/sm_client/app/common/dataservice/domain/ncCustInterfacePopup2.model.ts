@@ -29,4 +29,5 @@ export interface NcCustInterfacePopup2 extends DomainBase {
     revision?: number;
     whoModified?: string;
     windSweptSurfaceCritical?: string;
+    letterAndLine?: string;
 }

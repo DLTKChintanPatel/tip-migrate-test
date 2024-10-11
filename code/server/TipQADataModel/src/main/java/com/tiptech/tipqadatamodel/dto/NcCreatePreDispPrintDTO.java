@@ -45,7 +45,6 @@ public class NcCreatePreDispPrintDTO {
     private List<NcGenericPop8> ncPredispPopup7List;
     private List<NcPopup> ncPredispPopup3List;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
-
     private List<NcGenericPop13> ncGenericPop13List;
     private Long popupId;
     private boolean showCauseCode;
@@ -55,6 +54,7 @@ public class NcCreatePreDispPrintDTO {
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
+    private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
 
     public String getLetter() {
         return letter;
@@ -380,5 +380,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcCustInterfacePopupList(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
         this.ncCustInterfacePopupList = ncCustInterfacePopupList;
+    }
+
+    public List<NcCustInterfacePopup2ReportDTO> getNcCustInterfacePopup2List() {
+        return ncCustInterfacePopup2List;
+    }
+
+    public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List) {
+        this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
     }
 }
