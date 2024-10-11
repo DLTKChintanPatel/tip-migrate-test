@@ -587,6 +587,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     validateNcFailureLevelPopupDataBeforeSaving(): Promise<boolean> {
+        if(this.isRequired && this.currentPopupData.compLvlFaultCorrected == 'O') {
+            let errorMessage = this.getVariMessage("IF_THE_POPUP_SET_MUST_COMPLETE_THEN_THE_FAULT_CORRECTED_MUST_BE_SET_TO_YES_OR_NO");
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
         //validate Sub-Assembly Level Failure fields
         let isValidationFailed = false;
         let dataExistCount: number = 0;
