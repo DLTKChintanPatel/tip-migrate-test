@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
@@ -55,10 +56,10 @@ public class NcDispositionReportDTO {
     private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
     private List<NcGenericPop6> ncGenericPop6List;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
-
     private List<NcPdPopup> ncPdPopupList;
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
+    private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
 
     //Nc Cost Popup
     private BigDecimal shopTime;
@@ -472,5 +473,13 @@ public class NcDispositionReportDTO {
 
     public void setNcGenericPop13List(List<NcGenericPop13> ncGenericPop13List) {
         this.ncGenericPop13List = ncGenericPop13List;
+    }
+
+    public List<NcCustInterfacePopup2ReportDTO> getNcCustInterfacePopup2List() {
+        return ncCustInterfacePopup2List;
+    }
+
+    public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List) {
+        this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
     }
 }

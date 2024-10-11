@@ -31,7 +31,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="35" splitType="Stretch">
+		<band height="35" splitType="Immediate">
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="30" height="30" uuid="19aff142-4498-4c92-85ea-f97faeacccae">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
@@ -81,7 +81,7 @@
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="125" splitType="Stretch">
+		<band height="125" splitType="Immediate">
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="200" height="30" uuid="8ab6849d-10e2-4520-a0d9-09d1cf288b78">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
@@ -211,7 +211,7 @@
 				<textFieldExpression><![CDATA[$F{windSweptSurfaceCritical}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="335" splitType="Stretch">
+		<band height="335" splitType="Immediate">
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="99" height="30" uuid="003da964-2d5b-4d7d-b8e4-3b0fefa9ac8f">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
@@ -389,7 +389,7 @@
 				<textFieldExpression><![CDATA[$F{customField4}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="20" splitType="Stretch">
+		<band height="20" splitType="Immediate">
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="550" height="15" uuid="9fb6b686-b9a8-4de1-b628-0c6e38efc8c7">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
