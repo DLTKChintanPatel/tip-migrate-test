@@ -1022,16 +1022,18 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop8.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop5.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop1.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcClsPopup.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcPdPopup.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaConclusionPopupHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop10.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcCustInterfacePopup.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcCustInterfacePopup2.hbm.xml" />
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop13.hbm.xml" />
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop13.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop13Hist.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaMarineLocationPopup.hbm.xml" />
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcWorkCenterPopup.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcWorkCenterPopup.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop7.hbm.xml" />
 	</session-factory>
 </hibernate-configuration>

@@ -11032,4 +11032,47 @@ public class NonconformanceService {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcWorkCenterPopupList());
         return new BaseDTO();
     }
+
+    public TipPopupRequestResponseDTO getNcGenericPopup7Data(TipPopupRequestDTO request) {
+        List<NcGenericPop7> ncGenericPopup7List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop7.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+
+        NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
+        ncGenericPopup7.setNcLetter(request.getLetter());
+        ncGenericPopup7.setLineNumber(request.getLineNumber());
+        ncGenericPopup7.setLineLetter(request.getLetter() + request.getLineNumber());
+        if (ListUtils.isListNullOrEmpty(ncGenericPopup7List) && !request.isFromReport()) {
+            ncGenericPopup7.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPopup7.setNcsn(request.getModuleSn());
+            ncGenericPopup7List.add(ncGenericPopup7);
+        } else if(ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
+            ncGenericPopup7List.add(ncGenericPopup7);
+        } else if(!ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
+            ncGenericPopup7List.get(0).setLineLetter(ncGenericPopup7List.get(0).getNcLetter() + ncGenericPopup7List.get(0).getLineNumber());
+        }
+
+        ncGenericPopup7List.get(0).setSupplierPoList(
+            nonconformanceDAO.getSupplierPOList(nonconformanceDAO.getNcPartNumber(request.getModuleSn(), request.getBusinessUnit()))
+        );
+
+
+        response.setNcGenericPop7List(ncGenericPopup7List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPopup7Data(TipPopupRequestResponseDTO request) {
+        if(isNull(request.getNcGenericPop7List().get(0).getSketchReq())) {
+            request.getNcGenericPop7List().get(0).setSketchReq("F");
+        }
+        if(isNull(request.getNcGenericPop7List().get(0).getDesChgReq())) {
+            request.getNcGenericPop7List().get(0).setDesChgReq("F");
+        }
+        if(isNull(request.getNcGenericPop7List().get(0).getWoReq())) {
+            request.getNcGenericPop7List().get(0).setWoReq("F");
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPop7List());
+        return new BaseDTO();
+    }
 }
