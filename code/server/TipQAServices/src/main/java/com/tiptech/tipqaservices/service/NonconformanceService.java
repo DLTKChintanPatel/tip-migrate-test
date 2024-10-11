@@ -11026,8 +11026,10 @@ public class NonconformanceService {
             ncGenericPopup7.setBusinessUnit(request.getBusinessUnit());
             ncGenericPopup7.setNcsn(request.getModuleSn());
             ncGenericPopup7List.add(ncGenericPopup7);
-        } else if (ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
+        } else if(ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
             ncGenericPopup7List.add(ncGenericPopup7);
+        } else if(!ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
+            ncGenericPopup7List.get(0).setLineLetter(ncGenericPopup7List.get(0).getNcLetter() + ncGenericPopup7List.get(0).getLineNumber());
         }
 
         ncGenericPopup7List.get(0).setSupplierPoList(
