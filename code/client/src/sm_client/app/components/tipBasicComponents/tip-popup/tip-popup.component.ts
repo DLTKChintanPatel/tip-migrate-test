@@ -25,7 +25,9 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { WorkCenterListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model';
 import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
+import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 
 @Component({
     selector: 'tip-popup',
@@ -122,25 +124,27 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     clickPopupOkFunction() {
         this.validatePopupDataBeforeSaving().then((isPopupValid) => {
-            if(this.isDataSaveEnabled && isPopupValid) {
-                if (this.isPreview || !this.dataEdited) {
-                    hideModal('#tipPopupModal');
+            if(isPopupValid) {
+                if(this.isDataSaveEnabled) {
+                    if (this.isPreview || !this.dataEdited) {
+                        hideModal('#tipPopupModal');
+                    } else {
+                        let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
+                        this.tipPopupService.saveTipPopupData(params).subscribe(data => {
+                            if (data.message) {
+                                this.showWarningMessage(data.message);
+                            } else {
+                                hideModal('#tipPopupModal');
+                            }
+                        });
+                    }
+                    if(!(this.screenIsViewOnly || this.isPreview) && this.allRequiredFieldsPopulatedForPopup()) {
+                        this.onOkClicked.emit({record: this.record, letter: this.letter});
+                    }
                 } else {
-                    let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
-                    this.tipPopupService.saveTipPopupData(params).subscribe(data => {
-                        if (data.message) {
-                            this.showWarningMessage(data.message);
-                        } else {
-                            hideModal('#tipPopupModal');
-                        }
-                    });
+                    let warningMessage = this.getVariMessage('COULD_NOT_CHNG_POP_INFO');
+                    this.showWarningMessage(warningMessage);
                 }
-                if(!(this.screenIsViewOnly || this.isPreview) && this.allRequiredFieldsPopulatedForPopup()) {
-                    this.onOkClicked.emit({record: this.record, letter: this.letter});
-                }
-            } else {
-                let warningMessage = this.getVariMessage('COULD_NOT_CHNG_POP_INFO');
-                this.showWarningMessage(warningMessage);
             }
         });
     }
@@ -611,8 +615,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.validateCaConclusionPopupDataBeforeSaving();
         } else if(this.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
             return this.validatePredisp13PopupDataBeforeSaving();
-        } 
-        else {
+        } else if(this.popupId == TIP_POPUP_IDS.NC_WORK_CENTER_POPUP){
+            return this.validateNcWorkCenterPopupDataBeforeSaving();
+        } else {
             return Promise.resolve(true);
         }
     }
@@ -668,8 +673,46 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             });
         }
     }
-    
 
+    
+    validateNcWorkCenterPopupDataBeforeSaving() : Promise<boolean>{
+        let workCenterResp = this.currentPopupData["workCenterResp"];
+        if(isNullOrEmpty(workCenterResp)){
+            if (this.isRequired) {
+                let warningMessage = this.lang['RESP_WORK_CENTER_NEEDS_TO_BE_POPULATED'];
+                return this.showWarningMessage(warningMessage).then(() => {
+                    return false;
+                });
+            } else {
+                return Promise.resolve(true);
+            }
+        }
+        else {
+            let params : FindFormWorkCenterRequestDTO = {
+                "workCenter" : workCenterResp, 
+                "rStatus" : 'A', 
+                "businessUnit" : this.userData.businessUnit
+            };
+            return firstValueFrom(this.angularDataService.findWorkCenterList(params)).then(data => {
+                data = data.body;
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    return this.showWarningMessage(warningMessage).then(() => {
+                        return false; 
+                    });
+                } else {
+                    if (!data.workCenterList || data.workCenterList.length == 0) {
+                        let warningMessage = this.lang['ENTER_A_VALID_RESPONSIBLE_WORK_CENTER'];
+                        return this.showWarningMessage(warningMessage).then(() => {
+                            return false; 
+                        });
+                    } else {
+                        return Promise.resolve(true);
+                    }
+                }
+            });
+        }
+    }
 
     validateCaConclusionPopupDataBeforeSaving(): Promise<boolean> {
         if(!this.isRequired) {
