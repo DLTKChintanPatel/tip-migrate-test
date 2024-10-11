@@ -29,7 +29,7 @@ Else
 		set @ex = dbo.columnExists('G_SETUP', 'DM_VIEWER_GRID_CONFIG');
 		if @ex < 1
 		begin
-	        ALTER TABLE G_SETUP ADD DM_VIEWER_GRID_CONFIG varchar(max);
+	        ALTER TABLE G_SETUP ADD DM_VIEWER_GRID_CONFIG nvarchar(max);
 		end;
 
         -- ----------------------------------------------------------------------
