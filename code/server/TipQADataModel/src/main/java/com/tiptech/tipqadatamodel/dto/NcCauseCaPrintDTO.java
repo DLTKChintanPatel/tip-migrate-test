@@ -32,9 +32,9 @@ public class NcCauseCaPrintDTO {
     private List<NcGenericPop6> ncGenericPop6List;
     private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
-
     private List<NcGenericPop13> ncGenericPop13List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
+    private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
 
     public String getLetter() {
         return letter;
@@ -226,5 +226,14 @@ public class NcCauseCaPrintDTO {
 
     public void setNcCustInterfacePopupList(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
         this.ncCustInterfacePopupList = ncCustInterfacePopupList;
+    }
+
+
+    public List<NcCustInterfacePopup2ReportDTO> getNcCustInterfacePopup2List() {
+        return ncCustInterfacePopup2List;
+    }
+
+    public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List) {
+        this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
     }
 }

@@ -177,13 +177,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
              });
         } else {
             this.tipPopupComponent.loadComponent().then((element) => {
-                let params : any = {
-                    popupId: typePopup,
-                    screenIsViewOnly: true,
-                    isPreview:  true,
-                    isRequired: (isRequired === 'T') ? true : false,
-                }
-                let additionalParams: PopupAdditionalParamsType = {};
+                let additionalParams: PopupAdditionalParamsType = {
+                    popupCodeSetupData: this.domain.popupCodeSetupData
+                };
 
                 if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                     additionalParams.modalWidth = "1300px";
@@ -206,9 +202,17 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     this.populateDropDownDataForNcCustInterface(additionalParams);
                 } else if(typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                     this.populateDropDownDataForNcPredisp13(additionalParams);
+                } else if(typePopup == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
+                    this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
                 }
 
-                params.additionalParams = additionalParams;   
+                let params: any = {
+                    popupId:            typePopup,
+                    screenIsViewOnly:   true,
+                    isPreview:          true,
+                    isRequired:         (isRequired === 'T') ? true : false,
+                    additionalParams:   additionalParams
+                }  
                 element.openTipPopup(params);
              });
         }
@@ -298,6 +302,20 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             "faultCorrectedCodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A')
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc}  }),
+        };
+    }
+
+    populateDropdownDataForNcCustInterfacePopup2(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "clifscodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
         };
     }
 }

@@ -38,6 +38,9 @@ public class NcCustInterfacePopup2 extends DomainBase {
     private String whoModified;
     private String windSweptSurfaceCritical;
 
+    // non-DB property
+    private String letterAndLine;
+
     public NcCustInterfacePopup2() {}
 
     public long getNcCustInterfacePopup2Pk() {
@@ -262,5 +265,13 @@ public class NcCustInterfacePopup2 extends DomainBase {
 
     public void setWindSweptSurfaceCritical(String windSweptSurfaceCritical) {
         this.windSweptSurfaceCritical = windSweptSurfaceCritical;
+    }
+
+    public String getLetterAndLine() {
+        return letterAndLine;
+    }
+
+    public void setLetterAndLine(String letterAndLine) {
+        this.letterAndLine = letterAndLine;
     }
 }

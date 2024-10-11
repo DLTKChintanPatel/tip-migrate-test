@@ -1686,6 +1686,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 this.populateDropDownDataForNcPredisp13(additionalParams);
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
+                this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
                 lineNumber = 1;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);

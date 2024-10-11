@@ -6486,9 +6486,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.populateDropDownDataForNcPredisp9(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
                 this.populateDropDownDataForNcCustInterface(additionalParams);
-            }if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 lineNumber = null;
                 this.populateDropDownDataForNcPredisp13(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
+                this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
             }
             
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
@@ -6635,5 +6637,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             || !this.domain.relatedNcTypeAllowsEdit
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter;
+    }
+
+    cancelCreatingChildNc(): void {
+        setTimeout(() => {
+            this.dataLoading = false;
+        }, 250);
     }
 }
