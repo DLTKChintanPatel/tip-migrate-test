@@ -59,7 +59,10 @@ export class GlobalProductParametersDmViewerListComponent extends GlobalProductP
         let dataGrid = this.dataGrid.getGridInstance();
         this.domain.recordIsEdited();
         dataGrid.refresh();
-        this.domain.currentSelectedRecord.dmViewerGridConfigString = JSON.stringify(dataGrid.state());
+        setTimeout(() => {
+            this.domain.currentSelectedRecord.dmViewerGridConfigString = JSON.stringify(dataGrid.state());
+        }, 100);
+        
     }
 
     getListGridConfigs() {
