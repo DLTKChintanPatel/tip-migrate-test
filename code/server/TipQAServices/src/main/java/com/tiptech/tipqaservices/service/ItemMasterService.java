@@ -283,12 +283,10 @@ public class ItemMasterService {
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
                         itemMasterRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
-                        request.setDateModified(itemMasterRecord.getDateModified());
-                        request.setWhoModified(itemMasterRecord.getWhoModified());
                         GItemMasterExt itemMasterExt = new GItemMasterExt();
                         copyProperties(request, itemMasterExt);
                         itemDAO.saveOrUpdateItemMasterWithAudit(itemMasterRecord, itemMasterExt);
-                        request.setGItemMasterPk(itemMasterRecord.getGItemMasterPk());
+                        updateItemMasterDTO(itemMasterRecord, request);
                     }
                     else{
                         return response;                   
@@ -302,8 +300,6 @@ public class ItemMasterService {
                         }
                         itemMasterRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
-                        request.setDateModified(itemMasterRecord.getDateModified());
-                        request.setWhoModified(itemMasterRecord.getWhoModified());
                         GItemMasterExt itemMasterExt = new GItemMasterExt();
                         copyProperties(request, itemMasterExt);
                         if (itemMasterExt.getShelfLifeCalcDateType() == null) {
@@ -313,7 +309,7 @@ public class ItemMasterService {
                             itemMasterExt.setStorageLifeDays(0L);
                         }
                         itemDAO.saveOrUpdateItemMasterWithAudit(itemMasterRecord, itemMasterExt);
-                        
+                        updateItemMasterDTO(itemMasterRecord, request);
                         this.performItemMasterSynchronization(itemMasterRecord);
                     }
                     else{
@@ -536,9 +532,11 @@ public class ItemMasterService {
     
     public SaveItemMasterMassUpdateResponseDTO performMassUpdateForItemMasterData(SaveItemMasterMassUpdateRequestDTO request){
         SaveItemMasterMassUpdateResponseDTO response = new SaveItemMasterMassUpdateResponseDTO();
-        List<GItemMaster> reqData = request.getItemMasterList();
+        List<ItemMasterDTO> reqData = request.getItemMasterList();
+        List<ItemMasterDTO> updatedItemMasterList = new ArrayList<>();
         if(!isNull(reqData) && !reqData.isEmpty()){
-            for(GItemMaster  itemMaster: reqData){
+            for(ItemMasterDTO  itemMasterDTO: reqData){
+                GItemMaster itemMaster = itemDAO.getItemMaster(itemMasterDTO.getPartNumber(), itemMasterDTO.getBusinessUnit());
                 if(request.getClearRouteCode().equals("T") && isNullorEmpty(request.getRouteCode())){
                     itemMaster.setRouteCodeSn("");
                     itemMaster.setRouteNumber(null);
@@ -576,10 +574,11 @@ public class ItemMasterService {
                 }
                 itemMaster.setDateModified(dateUtils.getCurrentUTCDate());
                 itemMaster.setWhoModified(userInfo.getLoginId());
+                itemDAO.saveOrUpdateItemMasterWithAudit(itemMaster, null);
+                updateItemMasterDTO(itemMaster, itemMasterDTO);
+                updatedItemMasterList.add(itemMasterDTO);
             }
-            
-            itemDAO.massUpdateItemMsater(reqData);
-            response.setItemMasterList(reqData);
+            response.setItemMasterList(updatedItemMasterList);
         }
         else{
             response.setMessage("REQUEST_HAS_EMPTY_DATA");
@@ -732,5 +731,20 @@ public class ItemMasterService {
         response.setgItemMasterList(res);
 
         return response;
+    }
+
+    public void updateItemMasterDTO(GItemMaster gItemMaster, ItemMasterDTO itemMasterDTO) {
+        itemMasterDTO.setGItemMasterPk(gItemMaster.getGItemMasterPk());
+        itemMasterDTO.setDateModified(gItemMaster.getDateModified());
+        itemMasterDTO.setWhoModified(gItemMaster.getWhoModified());
+        itemMasterDTO.setRevision(gItemMaster.getRevision());
+        itemMasterDTO.setRouteCodeSn(gItemMaster.getRouteCodeSn());
+        itemMasterDTO.setRouteNumber(gItemMaster.getRouteNumber());
+        itemMasterDTO.setPartFamily(gItemMaster.getPartFamily());
+        itemMasterDTO.setPatternNumber(gItemMaster.getPatternNumber());
+        itemMasterDTO.setPartGroup(gItemMaster.getPartGroup());
+        itemMasterDTO.setCotsItem(gItemMaster.getCotsItem());
+        itemMasterDTO.setCountryCode(gItemMaster.getCountryCode());
+        itemMasterDTO.setPartIsOnHold(gItemMaster.getPartIsOnHold());
     }
 }
