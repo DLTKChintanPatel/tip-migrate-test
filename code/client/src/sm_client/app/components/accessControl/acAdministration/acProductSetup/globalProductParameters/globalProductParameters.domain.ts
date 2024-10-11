@@ -95,6 +95,11 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "title": "PASSWORD_REQUIREMENTS"
             },
             {
+                "name": "dmviewerlist",
+                "url": "app.accesscontrol.globalproductparameters.globalproductparametersdmviewerlist",
+                "title": "DM_VIEWER_LIST"
+            },
+            {
                 "name": "comments",
                 "url": "app.accesscontrol.globalproductparameters.globalproductparameterscomment",
                 "title": "COMMENTS"
