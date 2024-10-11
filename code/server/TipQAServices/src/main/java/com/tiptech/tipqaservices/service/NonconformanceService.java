@@ -10792,7 +10792,16 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcGenericPopup7Data(TipPopupRequestResponseDTO request) {
-        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPopup1List());
+        if(isNull(request.getNcGenericPop7List().get(0).getSketchReq())) {
+            request.getNcGenericPop7List().get(0).setSketchReq("F");
+        }
+        if(isNull(request.getNcGenericPop7List().get(0).getDesChgReq())) {
+            request.getNcGenericPop7List().get(0).setDesChgReq("F");
+        }
+        if(isNull(request.getNcGenericPop7List().get(0).getWoReq())) {
+            request.getNcGenericPop7List().get(0).setWoReq("F");
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPop7List());
         return new BaseDTO();
     }
 
@@ -10800,8 +10809,8 @@ public class NonconformanceService {
         class DummyObject {
             public String supplier;
             public String supplierName;
-            public long poNumber;
-            public long poLineNumber;
+            public String poNumber;
+            public long poLine;
             public long lot;
             public String project;
             public String dateTime;
@@ -10809,18 +10818,18 @@ public class NonconformanceService {
         List<Object> objectList = new ArrayList<>();
         List<String> suppliers = List.of("1000", "1001", "1002", "1003", "1004", "1005");
         List<String> supplierNames = List.of("GE Plastics", "GE Ceramics", "GE Agro", "Raihan Fisharies", "Adv. Network Devices", "Halum Glycerine");
-        List<Long> poNumbers = List.of(0L, 100L, 2L, 4L, 6556L, 13L);
+        List<String> poNumbers = List.of("0", "100", "2", "4", "6556", "13");
         List<Long> poLineNumbers = List.of(13L, 15L, 10L, 20L, 100L, 9L);
         List<Long> lots = List.of(10L, 3L, 200L, 3L, 30L, 45L);
         List<String> projects = List.of("Tip", "Tap", "Home", "Office", "Niche", "Badboy");
-        List<String> dateTimes = List.of("12/32/2024", "4/13/2020 6:36:13 PM", "4/13/2020 1:05:12 PM", "12/32/2024", "4/13/2020 6:36:13 PM", "4/13/2020 1:05:12 PM");
+        List<String> dateTimes = List.of("12/31/2024", "4/13/2020 6:36:13 PM", "4/13/2020 1:05:12 PM", "12/32/2024", "4/13/2020 6:36:13 PM", "4/13/2020 1:05:12 PM");
         int iterator = 0;
         while(iterator < suppliers.size()) {
             DummyObject tempObj = new DummyObject();
             tempObj.supplier = suppliers.get(iterator);
             tempObj.supplierName = supplierNames.get(iterator);
             tempObj.poNumber = poNumbers.get(iterator);
-            tempObj.poLineNumber = poLineNumbers.get(iterator);
+            tempObj.poLine = poLineNumbers.get(iterator);
             tempObj.lot = lots.get(iterator);
             tempObj.project = projects.get(iterator);
             tempObj.dateTime = dateTimes.get(iterator);
