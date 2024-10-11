@@ -303,9 +303,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
                 return this.fetchTextFromMtsn(this.moduleType, "extentText", "extentMtsn", false);
             });
-        } else if( this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
-            this.tipPopupService.populateDropdownDataForNcCustInterfacePopup2(this.additionalParams);
-            Promise.resolve();
         } else {
             return Promise.resolve();
         }
