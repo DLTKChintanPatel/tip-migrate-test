@@ -611,6 +611,14 @@ public class ShopFloorService {
             qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(),
                     maxplus, req.getShowGroupOp() );
+            Map<String, Boolean> offlineQuery = qOptions.getOfflineNonDbFilter();
+            if(offlineQuery.get("OFFLINE_NC_COUNT_FILTER") != null && !isNull(res) && res.size() > 0) {
+                boolean includeOpenNcOnly = offlineQuery.get("OFFLINE_NC_COUNT_FILTER");
+                res = res
+                        .stream()
+                        .filter(q -> includeOpenNcOnly ? q.getOpenNcCount().longValue() > 0 : q.getOpenNcCount().longValue() == 0 )
+                        .collect(Collectors.toList());
+            }
         }
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
