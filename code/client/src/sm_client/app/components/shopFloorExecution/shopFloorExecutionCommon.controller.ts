@@ -390,6 +390,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.domain.stepsToColorGroups = [];
         }
 
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.openNcCount > 0) {
+            this.addRedBorderToNonconformTab(true);
+        } else {
+            this.addRedBorderToNonconformTab(false);
+        }
+
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         this.domain.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(rowData.holdStepOrder) && isNullOrEmpty(rowData.holdStepOrderSub)) ||
                 (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrder) && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrderSub)) ||
@@ -1129,6 +1135,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             $('#shopDataButton').addClass("red-border-for-button");
         } else {
             $('#shopDataButton').removeClass("red-border-for-button");
+        }
+    }
+
+    addRedBorderToNonconformTab( addRedboarder?: boolean ): void {
+        if (addRedboarder) {
+            $('#sfe_nonconformance').addClass("red-border-for-tab");
+        } else {
+            $('#sfe_nonconformance').removeClass("red-border-for-tab");
         }
     }
 

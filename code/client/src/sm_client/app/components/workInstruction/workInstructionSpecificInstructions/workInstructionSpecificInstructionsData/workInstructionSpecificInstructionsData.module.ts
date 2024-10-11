@@ -12,7 +12,7 @@ import { AssetNumberFindFormModule } from '../../../common/findFormAngular/asset
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from "devextreme-angular";
-import { EditorModule } from '@tinymce/tinymce-angular'
+import { EditorModule } from '@tinymce/tinymce-angular';
 
 @NgModule({
     imports: [

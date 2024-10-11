@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
@@ -17,7 +18,9 @@ import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -42,16 +45,15 @@ public class NcClosureReportDTO {
     private List<NcGenericPop6> ncGenericPop6List;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
     private List<NcConProdPopupPrintReportDTO> ncConProdPopupDataList;
-
+    private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
     private List<NcPdPopup> ncPdPopups;
-
     private boolean includePopUpInformation;
     private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
-
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
-
     private List<NcClsPopup1ReportDTO> ncClsPopup1List;
+    private List<NcCustInterfacePopup> ncCustInterfacePopupList;
+    private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
 
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
 
@@ -205,12 +207,36 @@ public class NcClosureReportDTO {
     public void setNcPredispPop9List(List<NcGenericPop10> ncPredispPop9List) {
         this.ncPredispPop9List = ncPredispPop9List;
     }
+
+    public List<NcGenericPop5ReportDTO> getNcGenericPop5ReportDTOList() {
+        return ncGenericPop5ReportDTOList;
+    }
+
+    public void setNcGenericPop5ReportDTOList(List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList) {
+        this.ncGenericPop5ReportDTOList = ncGenericPop5ReportDTOList;
+    }
+
     public List<NcClsPopup1ReportDTO> getNcClsPopup1List() {
         return ncClsPopup1List;
     }
 
     public void setNcClsPopup1List(List<NcClsPopup1ReportDTO> ncClsPopup1List) {
         this.ncClsPopup1List = ncClsPopup1List;
+    }
+    public List<NcCustInterfacePopup> getNcCustInterfacePopupList() {
+        return ncCustInterfacePopupList;
+    }
+
+    public void setNcCustInterfacePopupList(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
+        this.ncCustInterfacePopupList = ncCustInterfacePopupList;
+    }
+
+    public List<NcCustInterfacePopup2ReportDTO> getNcCustInterfacePopup2List() {
+        return ncCustInterfacePopup2List;
+    }
+
+    public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List) {
+        this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
     }
 
     public List<NcWorkCenterPopup> getNcWorkCenterPopupList() {

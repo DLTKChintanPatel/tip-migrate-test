@@ -181,6 +181,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
             this.tipPopupOkClicked();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.activate();
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1144,9 +1149,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.validateRequiredFields().then((result: boolean) => {
             if(result) {
                 return this.saveDatatoDB(cleanup).then(() => {
-                    if(this.caData.caTypes.frcDsplyFlwPop == 'T') {
-                        this.showFlwPopUp();
-                    }
+                    this.checkAutoDisplayPopup(this, 'WFL', this.caType.frcDsplyFlwPop);
                 });
             } else {
                 return Promise.resolve();
@@ -1754,7 +1757,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     element.openCa6mPopUp(params);
                  });
             } else {
-                this.openCaPopup(this.caData.caTypes.typeFlwPopup, !this.allowEditPopup(), this.caRecord, this.caData.caTypes.frcCmpltFlwPop == 'T');
+                this.openCaPopup(
+                    this.caData.caTypes.typeFlwPopup,
+                    !this.isPopupEditable("WFL", this.caData.caTypes.editPopupWoReverseFlw),
+                    this.caRecord,
+                    this.caData.caTypes.frcCmpltFlwPop == 'T'
+                );
             }
         }
     }
@@ -1800,7 +1808,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
