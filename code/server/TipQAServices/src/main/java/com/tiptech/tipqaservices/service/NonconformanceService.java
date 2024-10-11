@@ -11000,7 +11000,10 @@ public class NonconformanceService {
                         "ncsn", requestDTO.getModuleSn());
 
                 requestDTO.setLineNumber(lineNumber);
-                ncFailureLevelPopupList.forEach(data -> data.setLineNumber(lineNumber));
+                ncFailureLevelPopupList.forEach(data -> {
+                    data.setLineNumber(lineNumber);
+                    data.setRevision(0L);
+                });
             }
         }
 
@@ -11118,6 +11121,10 @@ public class NonconformanceService {
             ncFailureLevelPopup.setRevision(ncFailureLevelPopupDTO.getRevision() + 1);
             ncFailureLevelPopup.setWhoModified(userInfo.getLoginId());
             ncFailureLevelPopup.setDateModified(dateUtils.getCurrentUTCDate());
+
+            if(ncFailureLevelPopup.getRevision() <= 1 && ncFailureLevelPopup.getNcFailureLevelPopupPk() > 0) {
+                ncFailureLevelPopup.setNcFailureLevelPopupPk(0);
+            }
 
             codeMaintenanceUtilDAO.saveOrUpdateWithHist(ncFailureLevelPopup, new NcFailureLevelPopupHist());
         }
