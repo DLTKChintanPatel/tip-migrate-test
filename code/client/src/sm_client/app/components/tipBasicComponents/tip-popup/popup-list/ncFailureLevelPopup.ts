@@ -31,7 +31,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
         this.elements = [
             isFromAuditTrail ? {isVisible: false} : getHeaderGrouBox(params),
             isFromAuditTrail ? {isVisible: false} : getUnitLevelFailureGroupBox(params),
-            isFromAuditTrail ? {isVisible: false} : getCommentBox({...params, isReadOnly: true}, "unitLevelFailureCmnt", "unitLevelFailureText"),
+            isFromAuditTrail ? {isVisible: false} : getCommentBox({...params, isReadOnly: true}, "unitLevelFailureComment", "unitLevelFailureComment"),
             getSubAssemplyLevelFailureGroupBox(params),
             getCommentBox({...params, changeFunc: self.textAreaFieldEdited.bind(self, "subLvlFailureRevised")}, "subAssemblyLevelFailureCmnt", "subLvlFailureDesc"),
             getComponentLevelFailureGroupBox(params),
@@ -110,7 +110,7 @@ function getCommentBox (params: any, id: string, bindValue: string, label?: stri
                 "bindValue":            bindValue,
                 "ngChangeEvent":        params.changeFunc,
                 "height":               "150px",
-                "cssClass":             "col-sm-12",
+                "cssClass":             "col-sm-12 form-control",
                 "cssStyleTipQaUiLabel": {width: 0},
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
                 "cssStyleParent":       {padding: 0}

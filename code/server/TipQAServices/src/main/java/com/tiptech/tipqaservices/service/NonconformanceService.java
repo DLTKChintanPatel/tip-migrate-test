@@ -10790,6 +10790,12 @@ public class NonconformanceService {
             NcFailureLevelPopupDTO ncFailureLevelPopupDTO = this.setDefaultValuesForFailureLevelPopup(requestDTO);
             this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
             ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);
+        } else if(!ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList) && !requestDTO.isFromReport() && !requestDTO.getFromAuditTrail()) {
+            String validationMessage = validateNcFailureLevelPopupData(ncFailureLevelPopupDTOList.get(0), requestDTO.getModuleName());
+            if(!isNullorEmpty(validationMessage)) {
+                response.setMessage(validationMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         }
 
         response.setNcFailureLevelPopupDTOList(ncFailureLevelPopupDTOList);
@@ -10808,7 +10814,9 @@ public class NonconformanceService {
                 ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
                         tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
                         "ncsn", requestDTO.getModuleSn());
+
                 requestDTO.setLineNumber(lineNumber);
+                ncFailureLevelPopupList.forEach(data -> data.setLineNumber(lineNumber));
             }
         }
 
@@ -10878,9 +10886,18 @@ public class NonconformanceService {
             ncFailureLevelPopupDTO.setAdditionalCommentText(memoText);
         }
 
-        ncFailureLevelPopupDTO.setAddCommentsRevised("F");
-        ncFailureLevelPopupDTO.setCompLvlFailureRevised("F");
-        ncFailureLevelPopupDTO.setSubLvlFailureRevised("F");
+        if (!requestDTO.isFromReport() && !requestDTO.getFromAuditTrail()) {
+            ncFailureLevelPopupDTO.setAddCommentsRevised("F");
+            ncFailureLevelPopupDTO.setCompLvlFailureRevised("F");
+            ncFailureLevelPopupDTO.setSubLvlFailureRevised("F");
+
+            Ncline ncline = nonconformanceDAO.getNcline(ncFailureLevelPopupDTO.getNcsn(), ncFailureLevelPopupDTO.getNcLetter(), ncFailureLevelPopupDTO.getBusinessUnit());
+            if (ncline != null && ncline.getNclineMtsn() != null && ncline.getNclineMtsn() > 0) {
+                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncline.getNclineMtsn()),
+                        ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                ncFailureLevelPopupDTO.setUnitLevelFailureComment(memoText);
+            }
+        }
 
         switch(ncFailureLevelPopupDTO.getCompLvlFaultCorrected()) {
             case "O":
@@ -10908,7 +10925,7 @@ public class NonconformanceService {
 
             //validate NC Failure Level Popup Data
             String validationMessage = validateNcFailureLevelPopupData(ncFailureLevelPopup, request.getModuleType());
-            if(!isNull(validationMessage)){
+            if(!isNullorEmpty(validationMessage)){
                 BaseDTO baseDTO = new BaseDTO();
                 baseDTO.setMessage(validationMessage);
                 return baseDTO;
