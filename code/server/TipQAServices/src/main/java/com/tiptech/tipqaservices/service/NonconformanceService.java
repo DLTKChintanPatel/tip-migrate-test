@@ -10789,6 +10789,7 @@ public class NonconformanceService {
         if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList) && !requestDTO.isFromReport()) {
             NcFailureLevelPopupDTO ncFailureLevelPopupDTO = this.setDefaultValuesForFailureLevelPopup(requestDTO);
             this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
+            ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);
         }
 
         response.setNcFailureLevelPopupDTOList(ncFailureLevelPopupDTOList);
