@@ -1913,7 +1913,7 @@ public class NonconformanceReportService {
             NcGenericPop7 ncGenericPop7 = popupData.getNcGenericPop7List().get(0);
             GDllCodes siteCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 7L, ncGenericPop7.getSiteCode());
             GDllCodes inspectionCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 8L, ncGenericPop7.getSiteCode());
-            popupData.getNcGenericPop7List().get(0).setLineLetter(!isNull(siteCode) ? siteCode.getCodeDesc() : null);
+            popupData.getNcGenericPop7List().get(0).setSiteCodeDesc(!isNull(siteCode) ? siteCode.getCodeDesc() : null);
             popupData.getNcGenericPop7List().get(0).setInspectionCodeDesc(!isNull(inspectionCode) ? inspectionCode.getCodeDesc() : null);
             letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
         } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue()){

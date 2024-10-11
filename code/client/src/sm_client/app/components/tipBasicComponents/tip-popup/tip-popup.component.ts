@@ -774,6 +774,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData.supplier = this.currentPopupHistData.supplier;
             this.currentPopupData.poNumber = this.currentPopupHistData.poNumber;
             this.currentPopupData.poLine = this.currentPopupHistData.poLine;
+            this.dataModified();
         }
     }
 
