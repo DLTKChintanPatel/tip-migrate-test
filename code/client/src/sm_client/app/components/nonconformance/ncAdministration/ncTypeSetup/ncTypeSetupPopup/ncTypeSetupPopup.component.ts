@@ -198,6 +198,8 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     this.populateDropdownDataForNcPredispPop9(additionalParams);
                 } else if (typePopup == TIP_POPUP_IDS.NC_CLS_POPUP_1) {
                     additionalParams.modalWidth = "1150px";
+                } else if (typePopup == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+                    this.populateDropDownDataForNcCustInterface(additionalParams);
                 } else if(typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                     this.populateDropDownDataForNcPredisp13(additionalParams);
                 } else if(typePopup == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
@@ -262,6 +264,21 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
+
+    
+    populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "defectClassCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }
 

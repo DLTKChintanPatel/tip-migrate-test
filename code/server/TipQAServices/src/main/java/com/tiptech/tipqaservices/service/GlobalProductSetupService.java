@@ -341,4 +341,11 @@ public class GlobalProductSetupService {
         return shouldForceAllUsersChangePwdAtNextLogin;
     }
 
+    public GSetupDTO getGSetup() throws Exception {
+        GSetupDTO response = new GSetupDTO();
+        GSetup gSetup = gSetupDao.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        BeanUtils.copyProperties(gSetup, response);
+        return response;
+    }
+
 }

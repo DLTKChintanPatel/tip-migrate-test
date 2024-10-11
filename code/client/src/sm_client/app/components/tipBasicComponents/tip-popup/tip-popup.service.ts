@@ -35,6 +35,7 @@ import { ncPredispPopup9 } from './popup-list/ncPredispPopup9';
 import { ncClsPopup1 } from './popup-list/ncClsPopup1';
 import { caDiscrepancyPopup1 } from './popup-list/caDiscrepancyPopup1';
 import { ncCustInterfacePopup2 } from './popup-list/ncCustInterfacePopup2';
+import { ncCustInterfacePopup } from './popup-list/ncCustInterfacePopup';
 import { ncPredispPopup13 } from './popup-list/ncPredispPopup13';
 import { caMarineLocationPopup } from './popup-list/caMarineLocationPopup';
 import { ncDisPopup7 } from './popup-list/ncDisPopup7';
@@ -73,6 +74,7 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup9);
         this.popupViewList.push(ncClsPopup1);
         this.popupViewList.push(caDiscrepancyPopup1);
+        this.popupViewList.push(ncCustInterfacePopup);
         this.popupViewList.push(ncCustInterfacePopup2);
         this.popupViewList.push(ncPredispPopup13);
         this.popupViewList.push(caMarineLocationPopup);
@@ -116,6 +118,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
                 emptyCodeListName = this.validateNcCustInterfacePopupData(self)
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+                emptyCodeListName = this.validateCaCustInterfacePopupData(self);
             } else if(self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 emptyCodeListName = this.validateNcPredispPopup13Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
@@ -201,6 +205,20 @@ export class TipPopupService {
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.adverseEffectOnDeviceList", [])) == 0) {
             emptyCodeList.push(self.getVariMessage('ADVERSE_EFFECT_ON_DEVICE'));
+        }
+        return emptyCodeList.join(", ");
+    }
+
+    validateCaCustInterfacePopupData(self: TipPopupComponent): string {
+        let emptyCodeList = [];
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.endCategoryList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('END_CATEGORY'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.classCodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('CLASS_CODE'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.defectClassCodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('DEFECT_CLASSIFICATION_CODE'));
         }
         return emptyCodeList.join(", ");
     }
