@@ -96,6 +96,10 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         });
         this.firstLoad = true;
         this.loadData();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.loadData();
+        });
     }
     
     ngOnDestroy(): void {

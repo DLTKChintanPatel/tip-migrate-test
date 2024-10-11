@@ -1260,6 +1260,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.previousLock) ? true : false;
+        this.domain.previousLock = false;
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -1291,6 +1293,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     }
                 } else {
                     this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                 }
                 return result;
             }
@@ -1773,10 +1778,12 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             popupCodeSetupData: this.domain.popupCodeSetupData
         };
 
-        if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+        if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {  
             this.populateadditionalParamsForCaConclusionPopup(additionalParams);
         } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             additionalParams.modalWidth = "1100px";
+        } else if (popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
+            additionalParams.modalWidth = "1500px";
         }
 
         return additionalParams;
@@ -1855,5 +1862,27 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     break;
             }
         }
+    }
+
+ //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+        let params = {
+            "loginId":      self.userData.loginId,
+            "businessUnit": self.userData.businessUnit,
+            "casn":         this.domain.headerInfo.casn
+        };
+        this.correctiveActionService.getCaRecord(params).subscribe(data => {
+            if (data?.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.setCaData(data);
+                this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
+                this.domain.dispatchEvent("RECORD_REFRESHED");
+            }
+        });
     }
 }

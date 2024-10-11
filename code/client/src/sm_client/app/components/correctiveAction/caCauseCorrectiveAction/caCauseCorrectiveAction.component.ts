@@ -213,6 +213,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		if (this.stateParams.caTaskPlanSaved) {
 			this.saveData();
 		}
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.activate();
+			this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -2643,7 +2648,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					this.domain.setCaReturnState(null);
 					this.domain.clearPreviousStateData();
 				}
-				this.domain.lockedByOther = false;
+				//this.domain.lockedByOther = false;
 				if (this.caRecord) {
 					this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
 				}

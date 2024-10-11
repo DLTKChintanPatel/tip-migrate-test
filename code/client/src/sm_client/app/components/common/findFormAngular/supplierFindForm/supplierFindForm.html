@@ -256,10 +256,18 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label for="routeCode">{{lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>
+                <label for="mfgOnly">{{lang.ASSET_MANUFACTURER}}</label>
             </div>
             <div class="col-sm-9">
                 <dx-check-box id="mfgOnly" [(value)]="findFormData.mfgOnly" (onValueChanged)="checkBoxToggled($event)" [disabled]="mfgReadOnly"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="calibrationSupplier">{{lang.CALIBRATION_SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <dx-check-box id="calibrationSupplier" [(value)]="findFormData.calibrationSupplier" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
             </div>
         </div>
         <div class="row margin-btn-rows">
