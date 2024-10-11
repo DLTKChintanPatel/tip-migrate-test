@@ -31,7 +31,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
         this.elements = [
             isFromAuditTrail ? {isVisible: false} : getHeaderGrouBox(params),
             isFromAuditTrail ? {isVisible: false} : getUnitLevelFailureGroupBox(params),
-            isFromAuditTrail ? {isVisible: false} : getCommentBox({...params, isEditDisabled: true}, "unitLevelFailureCmnt", "unitLevelFailureText"),
+            isFromAuditTrail ? {isVisible: false} : getCommentBox({...params, isReadOnly: true}, "unitLevelFailureCmnt", "unitLevelFailureText"),
             getSubAssemplyLevelFailureGroupBox(params),
             getCommentBox({...params, changeFunc: self.textAreaFieldEdited.bind(self, "subLvlFailureRevised")}, "subAssemblyLevelFailureCmnt", "subLvlFailureDesc"),
             getComponentLevelFailureGroupBox(params),
