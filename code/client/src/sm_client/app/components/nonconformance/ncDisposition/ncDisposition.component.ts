@@ -6636,4 +6636,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter;
     }
+
+    cancelCreatingChildNc(): void {
+        setTimeout(() => {
+            this.dataLoading = false;
+        }, 250);
+    }
 }
