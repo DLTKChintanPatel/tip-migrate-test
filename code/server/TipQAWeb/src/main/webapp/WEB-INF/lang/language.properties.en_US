@@ -12181,3 +12181,4 @@ COMPONENT_LEVEL_FAILURE_VALIDATION_MESSAGE=Please enter a valid Component Level 
 SUB_ASSEMBLY_LEVEL_FAILURE_REVISED=Sub-Assembly Level Failure Revised
 COMPONENT_LEVEL_FAILURE_REVISED=Component Level Failure Revised
 ADDITIONAL_COMMENTS_REVISED=Additional Comments Revised
+IF_THE_POPUP_SET_MUST_COMPLETE_THEN_THE_FAULT_CORRECTED_MUST_BE_SET_TO_YES_OR_NO=If the Pop Up is set to Must Complete then the Fault Corrected must be set to Yes or No, or the Pop Up will not be considered to be completed when processing to the next status.
