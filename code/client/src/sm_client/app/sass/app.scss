@@ -1117,7 +1117,7 @@ a {
 }
 .characteristic_admin_panel .reorder-panel {
   width: 350px !important;
-}  
+}
 
 #tab_identification .reorder-panel .scroll-wrapper {
   position: relative;
@@ -4909,11 +4909,11 @@ div.camera-modal > div.modal-dialog {
   overflow : auto
 }
 
-.dx-htmleditor-content {  
-  font-family: 'Open Sans';  
+.dx-htmleditor-content {
+  font-family: 'Open Sans';
 }
 
-.note-editable { 
+.note-editable {
   font-family: 'Open Sans' !important;
 }
 
@@ -5108,7 +5108,7 @@ a.title, a > span.title {
 
 .iconButtonDisabled {
   cursor: not-allowed !important;
-  pointer-events: none; 
+  pointer-events: none;
   opacity: .5;
 }
 
@@ -5158,7 +5158,7 @@ a.title, a > span.title {
 }
 
 .gdtSymbolSpan {
-  font-family: verisurfgdt; 
+  font-family: verisurfgdt;
   font-size: 20
 }
 
@@ -5245,7 +5245,7 @@ a.title, a > span.title {
 }
 
 .bordered-circle {
-  border:2px solid black;    
+  border:2px solid black;
   border-radius:50%;
   -moz-border-radius:50%;
   -webkit-border-radius:50%;
@@ -5425,11 +5425,15 @@ ngx-dropzone-label {
   }
 }
 
+.red-border-for-tab {
+  border-color: #f44336 !important;
+  border-width: thick;
+}
 .module-dropdown {
   color: white !important;
   font-weight: 600;
   font-size: 32px;
-  font-family: 'Robota Slab'; 
+  font-family: 'Robota Slab';
   vertical-align: middle;
   display: inline-block;
   margin-top: -5px;
@@ -5458,7 +5462,7 @@ ngx-dropzone-label {
 .module-dropdown .dropdown-menu li a:hover {
   background-color: #1A516F4F;
 }
-.module-dropdown .btn-group>.dropdown-menu:after, .dropdown-toggle>.dropdown-menu:after, .dropdown>.dropdown-menu:after, 
+.module-dropdown .btn-group>.dropdown-menu:after, .dropdown-toggle>.dropdown-menu:after, .dropdown>.dropdown-menu:after,
 .btn-group>.dropdown-menu:before, .dropdown-toggle>.dropdown-menu:before, .dropdown>.dropdown-menu:before  {
   content: none !important;
 }

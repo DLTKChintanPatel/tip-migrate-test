@@ -12188,6 +12188,7 @@ CUSTOM_FIELD_2=Custom Field 2
 CUSTOM_FIELD_3=Custom Field 3
 CUSTOM_FIELD_4=Custom Field 4
 NOT_ALL_FIELDS_REQUIRED_PLEASE_COMPLETE_REQUIRED_FIELDS=****Not all Fields Required. Please complete required fields per contract.
+WORK_ORDER_WITH_OPEN_NC=Work Order with open NC
 DEPARTMENT_BELIEVED_RESPONSIBLE=Department Believed Responsible
 MACHINE_NUMBER=Machine Number
 OPERATION_NUMBER=Operation Number
