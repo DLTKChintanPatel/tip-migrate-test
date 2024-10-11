@@ -3,7 +3,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.NcFailureLevelPopupHist" optimistic-lock="version" table="NC_FAILURE_LEVEL_POPUP_HIST">
         <id name="ncFailureLevelPopupHistPk" type="long">
-            <column name="NC_FAILURE_LEVEL_POPUP_HIST_PK" precision="10" scale="0" not-null="true"/>
+            <column name="NC_FAILURE_LEVEL_POP_HIST_PK" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">NC_FAILURE_LEVEL_POPUP_HIST_SEQ</param>
             </generator>
