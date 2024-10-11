@@ -10944,19 +10944,15 @@ public class NonconformanceService {
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
 
+        NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
+        ncGenericPopup7.setNcLetter(request.getLetter());
+        ncGenericPopup7.setLineNumber(request.getLineNumber());
+        ncGenericPopup7.setLineLetter(request.getLetter() + request.getLineNumber());
         if (ListUtils.isListNullOrEmpty(ncGenericPopup7List) && !request.isFromReport()) {
-            NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
-            ncGenericPopup7.setNcLetter(request.getLetter());
-            ncGenericPopup7.setLineNumber(request.getLineNumber());
-            ncGenericPopup7.setLineLetter(request.getLetter() + request.getLineNumber());
             ncGenericPopup7.setBusinessUnit(request.getBusinessUnit());
             ncGenericPopup7.setNcsn(request.getModuleSn());
             ncGenericPopup7List.add(ncGenericPopup7);
         } else if (ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
-            NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
-            ncGenericPopup7.setNcLetter(request.getLetter());
-            ncGenericPopup7.setLineNumber(request.getLineNumber());
-            ncGenericPopup7.setLineLetter(request.getLetter() + request.getLineNumber());
             ncGenericPopup7List.add(ncGenericPopup7);
         }
 
