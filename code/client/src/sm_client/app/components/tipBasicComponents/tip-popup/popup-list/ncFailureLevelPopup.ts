@@ -110,7 +110,7 @@ function getCommentBox (params: any, id: string, bindValue: string, label?: stri
                 "bindValue":            bindValue,
                 "ngChangeEvent":        params.changeFunc,
                 "height":               "150px",
-                "cssClass":             "col-sm-12 form-control",
+                "cssClass":             "col-sm-12",
                 "cssStyleTipQaUiLabel": {width: 0},
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
                 "cssStyleParent":       {padding: 0}
