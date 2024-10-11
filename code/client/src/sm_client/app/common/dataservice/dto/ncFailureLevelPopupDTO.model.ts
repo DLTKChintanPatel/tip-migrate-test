@@ -9,4 +9,5 @@ export interface NcFailureLevelPopupDTO extends NcFailureLevelPopup {
     additionalCommentText?: string;
     compLvlfaultCorrectedDesc?: string;
     dateRevisedStringForReport?: string;
+    unitLevelFailureComment?: string;
 }

@@ -190,9 +190,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     "lineNumber": this.lineNumber
                 };
                 return this.tipPopupService.getTipPopupData(params).subscribe(data => {
-                    if (data.message) {
+                    if (data.message && data.messageType !== 'info') {
                         this.showWarningMessage(data.message);
                     } else {
+                        if (data.message && data.messageType === 'info') {
+                            this.showWarningMessage(data.message);
+                        }
+                        
                         if(fromAuditTrail) {
                             this.currentPopupHistDataList = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model] : [];
                         } else {
