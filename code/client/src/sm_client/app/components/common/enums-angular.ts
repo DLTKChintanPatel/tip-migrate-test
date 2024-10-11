@@ -923,6 +923,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GLOBAL_PRODUCT_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "globalProductParametersHistoryGenericName",
   ENABLE_MODULE_LIST_GRID_CONTAINER = "enabledModulesListGridContainer",
   ENABLE_MODULE_LIST_GRID_GENERIC_NAME = "enabledModulesListGridGenericName",
+  GLOBAL_PRODUCT_PARAMETERS_DM_VIEWER_GRID_CONTAINER = "globalProductParametersDmViewerGridContainer",
+  GLOBAL_PRODUCT_PARAMETERS_DM_VIEWER_GRID_GENERIC_NAME = "globalProductParametersDmViewerGridGenericName",
 
   //SM > Letter Distribution
   SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",

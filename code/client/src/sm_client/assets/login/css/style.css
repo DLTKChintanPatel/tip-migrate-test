@@ -8,104 +8,87 @@ body {
     height: 100%;
 }
 
-.login-container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: url('../images/background.jpg') repeat;
+.login-style {
+    background: linear-gradient(107.56deg, #001930 58.85%, #04325B 100%) !important;
+    box-shadow: 10px 10px 25px 0px #00000040;
+    font-family: 'Roboto';
 }
 
-.login-wrapper {
+.footer {
     position: absolute;
-    width: 512px;
-    height: 597px;
-    left: calc(50% - 256px);
-    top: calc(50% - 298px);
-    background: #E1E5EC;
-    color: #67809F;
-    padding: 0 34px;
-}
-
-.login-wrapper img {
-    margin: 40px 0 15px 0;
-}
-
-.login-wrapper h1 {
-    font-size: 28px;
-    margin: 15px 0;
-    font-weight: 500;
-}
-
-.login-wrapper h3 {
-    font-size: 18px;
-    margin: 0 0 40px 0;
-}
-
-.login-wrapper .input-wrapper {
-    position: relative;
-    height: 83px;
-    text-align: left;
-}
-
-.login-wrapper .input-wrapper .input-icon {
-    display: none;
-    top: 10px;
-}
-
-.login-wrapper .input-wrapper.warning .input-icon {
-    display: block;
-}
-
-.login-wrapper .input-wrapper .fa {
-    color: #e13b2b;
-}
-
-.login-wrapper input[type=text],
-.login-wrapper input[type=password] {
-    width: 445px;
-    height: 55px;
-    line-height: 55px;
-    border: 1px solid #94a0b2;
-    padding: 0 15px;
-}
-
-.login-wrapper .input-wrapper.warning input[type=text], 
-.login-wrapper .input-wrapper.warning input[type=password] {
-    border: 1px solid #e13b2b;
-}
-
-.login-wrapper .validate-lbl {
-    color: #e13b2b;
-    text-align: left;
-    display: none;
-}
-
-.login-wrapper .input-wrapper.warning .validate-lbl {
-    display: block;
-}
-
-.login-wrapper .mt-checkbox span {
-    background: white !important;
-    border: 1px solid #94a0b2 !important;
-}
-
-.login-wrapper .mt-checkbox-list {
-    margin-bottom: 30px;
-    padding: 0;
-}
-
-.login-wrapper .signin-btn {
-    display: block;
-    width: 447px;
-    height: 47px;
-    line-height: 47px;
-    font-size: 18px;
-    background: #e13b2b;
+    bottom: 0;
     color: white;
-    text-decoration: none;
-    margin-bottom: 30px;
+    margin-left: 50px;
 }
 
-.login-wrapper .forgot-link {
-    text-decoration: underline;
+.header-button {
+    border: 1px solid white;
+    font-family: 'Roboto' !important;
+    border-radius: 50px !important;
+    background-color: transparent !important;
+    color: white;
+    margin-right: 10px;
+    font-weight: 400;
+}
+
+.header-button:hover, .header-button:focus {
+    color: white;
+}
+
+.login-button {
+    width: 20%;
+    float: right;
+    margin-top: 30px;
+    border-radius: 50px !important;
+    color: #245871;
+    font-weight: 600;
+}
+
+.dmViewer-style {  
+    float: right;
+    margin-top: 10px;
+    margin-right: 8px;
+    color: white;
+}
+
+.dmViewer-style:hover {
+    color: white;
+}
+
+.login-form {
+    float: none;
+    margin: 0 auto;
+}
+
+.login-form  input {
+    border-radius: 5px !important;
+}
+
+.background-one {
+    position: absolute;
+    top: 23%;
+    left: 45%;
+    height: 70%;
+    pointer-events: none;
+}
+
+.background-two {
+    position: absolute;
+    height: 100%;
+    right: 0;
+    pointer-events: none;
+}
+
+.workflow-title {
+    color: white;
+    font-size: 80px;
+    margin-left: -3px;
+}
+
+.workflow-title::after {
+    content: "\203A";
+    font-size: 147px;
+    position: absolute;
+    margin-top: -63px;
+    margin-left: 30px;
 }
