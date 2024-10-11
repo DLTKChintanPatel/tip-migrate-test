@@ -311,7 +311,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
     }
 
-    openTipPopup(params: TipPopupParamsType) {
+    async openTipPopup(params: TipPopupParamsType) {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
@@ -326,12 +326,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.dataEdited = false;
         this.isDataSaveEnabled = true;
 
-        this.getPopupData(false).then(() => {
-            return this.preparePopupSpecificData();
-        }).then(() => {
-            this.populateDropDownValues();
-            this.updateViews();
-        });
+        await this.getPopupData(false)
+        await this.preparePopupSpecificData();
+        this.populateDropDownValues();
+        this.updateViews();
 
         this.tipPopupService.validatePopupData(this).then(() => {
             setTimeout(() => {
@@ -444,11 +442,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let updatedElements = [];
         elements.forEach((element) => {
             if(!isNullOrEmpty(element.subElements)) {
-                if(element.elementType === 'tippopuptabgroup') {
-                    updatedElements.push(...this.extractSubElements(element.subElements));
-                } else {
-                    updatedElements.push(...element.subElements);
-                }
+                updatedElements.push(...this.extractSubElements(element.subElements));
             } else {
                 updatedElements.push(element);
             }

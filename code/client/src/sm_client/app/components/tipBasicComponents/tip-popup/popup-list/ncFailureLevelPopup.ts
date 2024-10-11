@@ -151,7 +151,7 @@ function getHeaderGrouBox (params: any): TipQaUiElement {
                         "subElements": [
                             {
                                 "id":                   "revision",
-                                "elementType":          "tippopupinput",
+                                "elementType":          "tippopupnumber",
                                 "displayLabelID":       "REVISION",
                                 "isVisible":            true,
                                 "drawRedBorder":        false,
