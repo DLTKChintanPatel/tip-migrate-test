@@ -11151,8 +11151,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let rowdata = e.component.getSelectedRowsData()[0];
                 if (rowdata) {
                     this.loadMemoText(rowdata);
-                    this.getManufacturingPlan(rowdata);
-                    this.setShopFloorComments(CommentsType.WO_CHANGE_COMMENTS, rowdata.changeCommentsMtsn);
                     this.witnessHistCommentAttachSettings.attachmentGrp = rowdata.attachmentGrp || 0;
                 }
             }
@@ -11161,8 +11159,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.loadMemoText(e.data);
-                this.getManufacturingPlan(e.data);
-                this.setShopFloorComments(CommentsType.WO_CHANGE_COMMENTS, e.data.changeCommentsMtsn);
                 this.witnessHistCommentAttachSettings.attachmentGrp = e.data.attachmentGrp || 0;
             }
         };

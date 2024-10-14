@@ -101,7 +101,6 @@ public class GWorkOrdersAudit extends DomainBase{
     private String sasyInvtAbbrv;
     private String rmInvtAbbrv;
     private String csInvtAbbrv;
-
     private Long changeCommentsMtsn;
     private Long attachGrpChangeComments;
 

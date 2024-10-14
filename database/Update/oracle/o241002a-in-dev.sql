@@ -1,10 +1,10 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-20234
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    date: 10/02/2024
    versions: 10.19
    issue: 2211682
-   desc: Add columns CHANGE_COMMENTS_MTSN and ATTACH_GRP_CHANGE_COMMENTS in G_WORK_ORDERS and G_WORK_ORDERS_AUDIT table.
+   desc: Add columns CHANGE_COMMENTS_MTSN and ATTACH_GRP_CHANGE_COMMENTS in G_WORK_ORDERS and G_WORK_ORDERS_AUDIT tables.
 */
 
 
