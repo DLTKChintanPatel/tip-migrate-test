@@ -1954,7 +1954,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.LOT_CODE,")
                 .add("TCM_TRANSACTION.CONTAINER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("WorkOrder".equals(transactionType) ? "TCM_TRANSACTION.REMAINING_ROOM_MINUTES," : "TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES,")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER, ")
                 .add("TCM_INVENTORY.PO_NUMBER, ")
                 .add("TCM_INVENTORY.PO_LINE, ")
@@ -2844,8 +2844,8 @@ public class TCMInventoryMasterService {
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         String remainingRoomMinutes = "-";
-        if (materialLabelInfo.getRoomLifeMinutes() != null){
-            remainingRoomMinutes = materialLabelInfo.getRoomLifeMinutes().toString() + " minutes.";
+        if (!isNull(materialLabelInfo.getRemainingRoomMinutes())){
+            remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes() + " minutes.";
         }
         label.setRemainingRoomMinutes(remainingRoomMinutes);
         String qrCodeString = "";
