@@ -102,6 +102,9 @@ public class GWorkOrdersAudit extends DomainBase{
     private String rmInvtAbbrv;
     private String csInvtAbbrv;
 
+    private Long changeCommentsMtsn;
+    private Long attachGrpChangeComments;
+
     public GWorkOrdersAudit() {
         super();
         setDefaultValues();
@@ -718,6 +721,22 @@ public class GWorkOrdersAudit extends DomainBase{
 
     public void setCsInvtAbbrv(String csInvtAbbrv) {
         this.csInvtAbbrv = csInvtAbbrv;
+    }
+
+    public Long getChangeCommentsMtsn() {
+        return changeCommentsMtsn;
+    }
+
+    public void setChangeCommentsMtsn(Long changeCommentsMtsn) {
+        this.changeCommentsMtsn = changeCommentsMtsn;
+    }
+
+    public Long getAttachGrpChangeComments() {
+        return attachGrpChangeComments;
+    }
+
+    public void setAttachGrpChangeComments(Long attachGrpChangeComments) {
+        this.attachGrpChangeComments = attachGrpChangeComments;
     }
 
     @Override

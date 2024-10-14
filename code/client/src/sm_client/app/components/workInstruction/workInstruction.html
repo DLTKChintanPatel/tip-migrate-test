@@ -122,6 +122,14 @@
                                         domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')">
                                         {{vari[0].CHANGE_REPORT}}
                                     </button>
+                                    <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                        (click)="saveChangeComments()" type="button" title="{{vari[0].SAVE}}">
+                                        {{vari[0].SAVE}}
+                                    </button>
+                                    <button id='workInstructionCancelButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                        (click)="cancelChangeComments()" type="button" title="{{vari[0].CANCEL}}">
+                                        {{vari[0].CANCEL}}
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -169,7 +177,23 @@
                 </div>
             </div>
             <div class="col-sm-6">
-                <!--TODO: Implement Change Comment Attachment Bar here-->
+                <div [hidden]="domain.workInstructions.queryType != 'workOrder'">
+                    <label>{{vari[0].CHANGE_COMMENTS}}</label>
+                    <label (click)="openZoomMemoFormChangeComments()" 
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" 
+                        class="form-control-feedback glyphicon glyphicon-fullscreen"
+                    ></label>
+                    <dx-html-editor id='woChangeCommentsContainerId' #changeCommentsContainer
+                        [ngStyle]="{'resize': isChangeCommentsDisabled() ? '' : 'vertical'}"
+                        [(value)]="domain.workInstructions.header.changeCommentsText"
+                        [readOnly]="isChangeCommentsDisabled()">
+                    </dx-html-editor>
+                    <tip-attachment-bar #changeCommentsAttachment
+                        [vari]="vari"
+                        [(settings)]="domain.changeCommentsAttachSettings"
+                        (saveAttachmentGrp)="saveChangeCommentsAttachments($event)">
+                    </tip-attachment-bar>
+                </div>
             </div>
         </div>
     </div>
@@ -364,3 +388,4 @@
 <!-- <tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form> -->
 <tip-step-order-find-form [lang]="vari[0]" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>
 <tip-download-file [vari]="vari"></tip-download-file>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
