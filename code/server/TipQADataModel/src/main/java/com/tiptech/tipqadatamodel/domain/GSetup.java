@@ -3,14 +3,22 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import jakarta.persistence.Basic;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Lob;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import java.sql.Clob;
 import java.util.Date;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.clobToString;
+import static com.tiptech.tipqadatamodel.util.StringHelper.stringToClob;
 
 @Component(value = "GSetup")
 @Scope("singleton")
@@ -70,9 +78,14 @@ public class GSetup extends DomainBase {
      private String allowFreeFormDataset;
      private String suppressSsoApproval;
      private String nonProdMegaColor;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    private Clob dmViewerGridConfig;
 
      //nonDb Field
      private String dbVersionInfo;
+    private String dmViewerGridConfigString;
 
     public GSetup() {
         super();
@@ -455,6 +468,24 @@ public class GSetup extends DomainBase {
 
     public void setNonProdMegaColor(String nonProdMegaColor) {
         this.nonProdMegaColor = nonProdMegaColor;
+    }
+
+    public Clob getDmViewerGridConfig() {
+        return dmViewerGridConfig;
+    }
+
+    public void setDmViewerGridConfig(Clob dmViewerGridConfig) throws Exception {
+        this.dmViewerGridConfig = dmViewerGridConfig;
+        this.dmViewerGridConfigString = clobToString(dmViewerGridConfig);
+    }
+
+    public String getDmViewerGridConfigString() {
+        return dmViewerGridConfigString;
+    }
+
+    public void setDmViewerGridConfigString(String dmViewerGridConfigString) throws Exception {
+        this.dmViewerGridConfigString = dmViewerGridConfigString;
+        this.dmViewerGridConfig = stringToClob(dmViewerGridConfigString);
     }
 }
 

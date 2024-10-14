@@ -502,6 +502,9 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     fetchUserEnabedModulesData() {
+        if (isNullOrUndefined(this.userData)) {
+            return;
+        }
         let params: UserSettingsGenericRequestDTO = {
             "loginId": this.userData.loginId,
             "settingType": "4",

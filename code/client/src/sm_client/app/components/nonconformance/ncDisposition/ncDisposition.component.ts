@@ -6484,6 +6484,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+                this.populateDropDownDataForNcCustInterface(additionalParams);
             } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 lineNumber = null;
                 this.populateDropDownDataForNcPredisp13(additionalParams);
@@ -6501,7 +6503,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 })
                 this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedLetterDefectCode);
+            } else if (popupVal == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+                additionalParams.recordProperties = new Map<string, any>();
+                additionalParams.recordProperties.set("ncPn", this.ncRecord.ncPn);
+                additionalParams.showFieldsAboveAuditGrid = true;
+                this.populateDropdownDataForNcDisPopup7(additionalParams);
             }
+            
             
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
