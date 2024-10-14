@@ -9,7 +9,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import lodash from 'lodash';
@@ -18,6 +18,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { AuditTrailColumnDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailColumnDTO.model';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -42,6 +43,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   auditTrailGridData: any[];
   auditTrailMemoAttach: AuditMemoAttach[][];
   auditTrailModule: string;
+  attachmentModule: string;
   currentResultRemarkMemoText: string;
   auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
   userData: any;
@@ -117,6 +119,16 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
           break;
         default:
           this.auditTrailModule = moduleName;
+      }
+      switch(this.auditTrailModule) {
+        case "CA_SUPREC":
+          this.attachmentModule = "CA";
+          break;
+        case "ITEM_MASTER":
+          this.attachmentModule = "G";
+          break;
+        default:
+          this.attachmentModule = this.auditTrailModule;
       }
       this.initAuditTrailGridHeader();
       this.initAuditTrailGridContainers();
@@ -224,7 +236,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         this.auditTrailMemoAttach[i][x].memoText = "";
         this.auditTrailMemoAttach[i][x].attachmentSettings = {
           "isViewOnly": true,
-          "moduleType": this.auditTrailModule,
+          "moduleType": this.attachmentModule,
           "canInsertAttachment": false,
           "maxAttachmentSize": 0,
           "allowProprietary": false,
@@ -317,7 +329,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     } else {
       let params = {
         "businessUnit": businessUnit,
-        "moduleType": (this.auditTrailModule == "CA_SUPREC") ? "CA" : this.auditTrailModule,
+        "moduleType": this.attachmentModule,
         // "rStatus":      'A',         //Do not use R_STATUS for audit trails otherwise instruction will not be pulled
         "mtsn": value
       };
@@ -353,35 +365,40 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     let dataFromDb = this.allAuditTrails[index];
     return this.getAuditTrailCaptions(dataFromDb.columnNames);
   }
+  
+  private getAuditTrailCaptions(columnNames: AuditTrailColumnDTO[]): AuditTrailColumnDTO[] {
+    columnNames = columnNames.map(nameObj => {
+        let column: TipGridColumn = { "dataField": nameObj.dataField, "alignment": 'center' }; // default
 
-  private getAuditTrailCaptions(columnNames) {
-    columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
-      "dataField": nameObj.dataField, "caption": "R Status", "alignment": 'center'
-    } : nameObj.dataField == 'reasonDateExtended' ? {
-      "dataField": nameObj.dataField, 
-      "alignment": 'left',
-      cellTemplate: (container, options) => {
-        viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
-      }
-    } : nameObj.dataField.toLowerCase().includes('date') ? {
-      "dataField": nameObj.dataField, "alignment": 'center', "dataType" : 'datetime', 
-      "format":    "MM/dd/yyyy hh:mm:ss a"
-    } : nameObj.dataField == 'remainingRoomMinutes' ? {
-      "dataField": nameObj.dataField, "caption": "Remaining Mechanical Life Minutes", "alignment": 'center'
-    } : nameObj.dataField == 'roomLifeMinutes' ? {
-      "dataField": nameObj.dataField, "caption": "Mechanical Life Minutes", "alignment": 'center'
-    } : nameObj.dataField == 'currentRemainingRoomMinutes' ? {
-      "dataField": nameObj.dataField, "caption": "Current Remaining Mechanical Life Minutes", "alignment": 'center'
-    } : nameObj.dataField == 'newRemainingRoomMinutes' ? {
-      "dataField": nameObj.dataField, "caption": "New Remaining Mechanical Life Minutes", "alignment": 'center'
-    } : nameObj.dataField == 'roomLifeWarningMinutes' ? {
-      "dataField": nameObj.dataField, "caption": "Mechanical Life Warning Minutes", "alignment": 'center'
-    } : {
-      "dataField": nameObj.dataField, "alignment": 'center'
+        if (nameObj.dataField.toLowerCase() === 'rstatus') {
+            column.caption = "R Status";
+        } else if (nameObj.dataField === 'reasonDateExtended') {
+            column.alignment = 'left';
+            column.cellTemplate = (container, options) => {
+                viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+            };
+        } else if (nameObj.dataField.toLowerCase().includes('date')) {
+            column.dataType = 'datetime';
+            column.format = "MM/dd/yyyy hh:mm:ss a";
+        } else if (nameObj.dataField === 'remainingRoomMinutes') {
+            column.caption = "Remaining Mechanical Life Minutes";
+        } else if (nameObj.dataField === 'roomLifeMinutes') {
+            column.caption = "Mechanical Life Minutes";
+        } else if (nameObj.dataField === 'currentRemainingRoomMinutes') {
+            column.caption = "Current Remaining Mechanical Life Minutes";
+        } else if (nameObj.dataField === 'newRemainingRoomMinutes') {
+            column.caption = "New Remaining Mechanical Life Minutes";
+        } else if (nameObj.dataField === 'roomLifeWarningMinutes') {
+            column.caption = "Mechanical Life Warning Minutes";
+        }
+
+        return column;
     });
+    
     const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded");
     return filteredColumns;
-  }
+}
+
 
   private getAuditTrailGridData(index) {
     let dataFromDb = this.allAuditTrails[index];
