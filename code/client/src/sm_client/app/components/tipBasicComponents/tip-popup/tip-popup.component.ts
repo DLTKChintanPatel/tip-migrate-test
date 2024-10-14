@@ -169,7 +169,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
         let excludeDateConversionElementId: TipQaUiElementId[] = ['ncConcProdPermitPopupReviewDate']
         popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
-        this.modifyDataToBeSaved(popupParams);
         return popupParams;
     }
 
@@ -756,17 +755,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.showWarningMessage(errorMessage).then(() => {
                 return false;
             });
-        }
-    }
-
-    modifyDataToBeSaved(popupParams: TipPopupRequestResponseDTO): void {
-        if(this.popupId === TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
-            let fieldList: string[] = ["fieldA", "fieldB", "fieldC", "fieldD", "fieldE"];
-            fieldList.forEach((field) => {
-                if(!isNullOrEmpty(popupParams.ncGenericPop10List[0][field])) {
-                    popupParams.ncGenericPop10List[0][field] = popupParams.ncGenericPop10List[0][field].toUpperCase();
-                }
-            })
         }
     }
 
