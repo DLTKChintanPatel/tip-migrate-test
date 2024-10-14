@@ -127,6 +127,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private boolean dataCapture;
     private Long changeCommentsMtsn;
     private Long attachGrpChangeComments;
+    
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }

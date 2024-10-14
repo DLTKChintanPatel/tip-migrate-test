@@ -123,10 +123,12 @@
                                         {{vari[0].CHANGE_REPORT}}
                                     </button>
                                     <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                        *ngIf="domain.workInstructions.queryType != 'routing'"
                                         (click)="saveChangeComments()" type="button" title="{{vari[0].SAVE}}">
                                         {{vari[0].SAVE}}
                                     </button>
                                     <button id='workInstructionCancelButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                        *ngIf="domain.workInstructions.queryType != 'routing'"
                                         (click)="cancelChangeComments()" type="button" title="{{vari[0].CANCEL}}">
                                         {{vari[0].CANCEL}}
                                     </button>
