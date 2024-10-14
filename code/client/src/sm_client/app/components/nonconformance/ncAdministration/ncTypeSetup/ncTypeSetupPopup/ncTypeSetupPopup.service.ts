@@ -48,6 +48,7 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2,
         TIP_POPUP_IDS.NC_PREDISP_POPUP_13,
         TIP_POPUP_IDS.NC_WORK_CENTER_POPUP,
+        TIP_POPUP_IDS.NC_DISP_POPUP_7,
       ]
     }
 }
