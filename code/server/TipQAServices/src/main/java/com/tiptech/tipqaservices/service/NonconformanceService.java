@@ -11087,7 +11087,7 @@ public class NonconformanceService {
         List<NcFailureLevelPopup> ncFailureLevelPopupList = new ArrayList<>();
         List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList =  new ArrayList<>();
 
-        if (requestDTO.getFromAuditTrail()) {
+        if (!requestDTO.isFromReport() && requestDTO.getFromAuditTrail()) {
             ncFailureLevelPopupList = this.getNcFailureLevelPopupHistList(requestDTO);
         } else {
             ncFailureLevelPopupList = this.getNcFailureLevelPopupLatestRevision(requestDTO);
@@ -11184,44 +11184,46 @@ public class NonconformanceService {
     }
 
     private void setCommentsAndCodesDesc (NcFailureLevelPopupDTO ncFailureLevelPopupDTO, TipPopupRequestDTO requestDTO) {
-        if (!isNullorEmpty(ncFailureLevelPopupDTO.getSubLvlDefectCode())) {
-            GDefectCodes defectCodes = defectCodesDAO.getDefectCode(ncFailureLevelPopupDTO.getSubLvlDefectCode(), requestDTO.getBusinessUnit());
-            ncFailureLevelPopupDTO.setSubLvlDefectCodeDesc(defectCodes.getDefLongDesc());
-        }
-        if (!isNullorEmpty(ncFailureLevelPopupDTO.getSubLvlCauseCode())) {
-            GCauseCodes causeCodes = gCauseCodesDAO.getCauseCode(ncFailureLevelPopupDTO.getSubLvlCauseCode(), Arrays.asList(requestDTO.getBusinessUnit()));
-            ncFailureLevelPopupDTO.setSubLvlCauseCodeDesc(causeCodes.getCauseLongDesc());
-        }
-        if (!isNullorEmpty(ncFailureLevelPopupDTO.getCompLvlDefectCode())) {
-            GDefectCodes defectCodes = defectCodesDAO.getDefectCode(ncFailureLevelPopupDTO.getCompLvlDefectCode(), requestDTO.getBusinessUnit());
-            ncFailureLevelPopupDTO.setCompLvlDefectCodeDesc(defectCodes.getDefLongDesc());
-        }
-        if (ncFailureLevelPopupDTO.getSubLvlFailureMtsn() > 0) {
-            String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getSubLvlFailureMtsn() ),
-                    ncFailureLevelPopupDTO.getBusinessUnit()).getText();
-            ncFailureLevelPopupDTO.setSubLvlFailureDesc(memoText);
-        }
-        if (ncFailureLevelPopupDTO.getCompLvlFailureMtsn() > 0) {
-            String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getCompLvlFailureMtsn() ),
-                    ncFailureLevelPopupDTO.getBusinessUnit()).getText();
-            ncFailureLevelPopupDTO.setCompLvlFailureDesc(memoText);
-        }
-        if (ncFailureLevelPopupDTO.getAddCommentsMtsn() > 0) {
-            String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getAddCommentsMtsn() ),
-                    ncFailureLevelPopupDTO.getBusinessUnit()).getText();
-            ncFailureLevelPopupDTO.setAdditionalCommentText(memoText);
-        }
-
-        if (!requestDTO.isFromReport() && !requestDTO.getFromAuditTrail()) {
-            ncFailureLevelPopupDTO.setAddCommentsRevised("F");
-            ncFailureLevelPopupDTO.setCompLvlFailureRevised("F");
-            ncFailureLevelPopupDTO.setSubLvlFailureRevised("F");
-
-            Ncline ncline = nonconformanceDAO.getNcline(ncFailureLevelPopupDTO.getNcsn(), ncFailureLevelPopupDTO.getNcLetter(), ncFailureLevelPopupDTO.getBusinessUnit());
-            if (ncline != null && ncline.getNclineMtsn() != null && ncline.getNclineMtsn() > 0) {
-                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncline.getNclineMtsn()),
+        if (!requestDTO.isFromReport()) {
+            if (!isNullorEmpty(ncFailureLevelPopupDTO.getSubLvlDefectCode())) {
+                GDefectCodes defectCodes = defectCodesDAO.getDefectCode(ncFailureLevelPopupDTO.getSubLvlDefectCode(), requestDTO.getBusinessUnit());
+                ncFailureLevelPopupDTO.setSubLvlDefectCodeDesc(defectCodes.getDefLongDesc());
+            }
+            if (!isNullorEmpty(ncFailureLevelPopupDTO.getSubLvlCauseCode())) {
+                GCauseCodes causeCodes = gCauseCodesDAO.getCauseCode(ncFailureLevelPopupDTO.getSubLvlCauseCode(), Arrays.asList(requestDTO.getBusinessUnit()));
+                ncFailureLevelPopupDTO.setSubLvlCauseCodeDesc(causeCodes.getCauseLongDesc());
+            }
+            if (!isNullorEmpty(ncFailureLevelPopupDTO.getCompLvlDefectCode())) {
+                GDefectCodes defectCodes = defectCodesDAO.getDefectCode(ncFailureLevelPopupDTO.getCompLvlDefectCode(), requestDTO.getBusinessUnit());
+                ncFailureLevelPopupDTO.setCompLvlDefectCodeDesc(defectCodes.getDefLongDesc());
+            }
+            if (ncFailureLevelPopupDTO.getSubLvlFailureMtsn() > 0) {
+                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getSubLvlFailureMtsn() ),
                         ncFailureLevelPopupDTO.getBusinessUnit()).getText();
-                ncFailureLevelPopupDTO.setUnitLevelFailureComment(memoText);
+                ncFailureLevelPopupDTO.setSubLvlFailureDesc(memoText);
+            }
+            if (ncFailureLevelPopupDTO.getCompLvlFailureMtsn() > 0) {
+                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getCompLvlFailureMtsn() ),
+                        ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                ncFailureLevelPopupDTO.setCompLvlFailureDesc(memoText);
+            }
+            if (ncFailureLevelPopupDTO.getAddCommentsMtsn() > 0) {
+                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getAddCommentsMtsn() ),
+                        ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                ncFailureLevelPopupDTO.setAdditionalCommentText(memoText);
+            }
+
+            if (!requestDTO.getFromAuditTrail()) {
+                ncFailureLevelPopupDTO.setAddCommentsRevised("F");
+                ncFailureLevelPopupDTO.setCompLvlFailureRevised("F");
+                ncFailureLevelPopupDTO.setSubLvlFailureRevised("F");
+
+                Ncline ncline = nonconformanceDAO.getNcline(ncFailureLevelPopupDTO.getNcsn(), ncFailureLevelPopupDTO.getNcLetter(), ncFailureLevelPopupDTO.getBusinessUnit());
+                if (ncline != null && ncline.getNclineMtsn() != null && ncline.getNclineMtsn() > 0) {
+                    String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncline.getNclineMtsn()),
+                            ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                    ncFailureLevelPopupDTO.setUnitLevelFailureComment(memoText);
+                }
             }
         }
 
