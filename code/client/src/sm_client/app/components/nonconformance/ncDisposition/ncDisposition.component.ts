@@ -1982,11 +1982,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (message == "FORCE_TO_CREATE_CHILD_NC") {
                         this.forceProcessChildNc = true;
                     } else {
-                        this.checkModifyNclineD();
-                        this.updateViews();
-                        setTimeout(() => {
-                            this.dataLoading = false;
-                        }, 250);
+                        this.updateDataAfterSaving();
                     }
                     if (currentLineD && !isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
                         this.checkAddTaskTemplate();
@@ -6646,6 +6642,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     cancelCreatingChildNc(): void {
+        this.updateDataAfterSaving();
+    }
+
+    updateDataAfterSaving(): void {
+        this.checkModifyNclineD();
+        this.updateViews();
         setTimeout(() => {
             this.dataLoading = false;
         }, 250);
