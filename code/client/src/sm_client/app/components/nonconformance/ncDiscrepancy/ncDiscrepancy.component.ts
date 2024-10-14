@@ -3915,7 +3915,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 additionalParams = {"modalWidth": "1350px"};
                 this.populateDropDownDataForNcPredisp7(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                additionalParams = {"modalWidth": "1200px"};
+                additionalParams = {"modalWidth": "1330px"};
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth = "1500px";
