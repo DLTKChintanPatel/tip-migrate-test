@@ -204,6 +204,8 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     this.populateDropDownDataForNcPredisp13(additionalParams);
                 } else if(typePopup == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
                     this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
+                } else if (typePopup == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+                    this.populateDropdownDataForNcDisPopup7(additionalParams);
                 }
 
                 let params: any = {
@@ -316,6 +318,17 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             "clifscodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A')
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
+        };
+    }
+
+    populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "siteCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "inspectionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
         };
     }
 }
