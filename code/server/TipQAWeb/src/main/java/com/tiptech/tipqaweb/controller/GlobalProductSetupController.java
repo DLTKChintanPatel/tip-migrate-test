@@ -97,4 +97,18 @@ public class GlobalProductSetupController {
         return response;
     }
 
+    @RequestMapping(value = "/getDmViewerGridConfigFromGSetup", method = RequestMethod.PUT)
+    public @ResponseBody
+    GSetupDTO getDmViewerGridConfigFromGSetup(HttpServletRequest request) {
+        GSetupDTO response;
+        try {
+            response = globalProductSetupService.getGSetup();
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GSetupDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
 }

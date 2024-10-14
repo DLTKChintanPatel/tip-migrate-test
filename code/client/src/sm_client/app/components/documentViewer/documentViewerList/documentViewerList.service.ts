@@ -24,6 +24,12 @@ export class DocumentViewerListService {
 		return this.angularDataService.getDMFamilyViewerList(request).pipe(map(result => result.body));
 	}
 
+    getDmViewerGridConfigFromGSetup(params) {
+        return this.angularDataService.getDmViewerGridConfigFromGSetup(params).pipe(
+            map(response => response.body)
+        );
+    }
+
 
     getDmViewerListColumns(lang: Map<string, string>): TipGridColumn[] {
       return [

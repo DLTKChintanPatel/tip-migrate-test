@@ -36,8 +36,11 @@ import { ncClsPopup1 } from './popup-list/ncClsPopup1';
 import { ncFailureLevelPopup } from './popup-list/ncFailureLevelPopup';
 import { caDiscrepancyPopup1 } from './popup-list/caDiscrepancyPopup1';
 import { ncCustInterfacePopup2 } from './popup-list/ncCustInterfacePopup2';
+import { ncCustInterfacePopup } from './popup-list/ncCustInterfacePopup';
 import { ncPredispPopup13 } from './popup-list/ncPredispPopup13';
 import { caMarineLocationPopup } from './popup-list/caMarineLocationPopup';
+import { ncWorkCenterPopup } from './popup-list/ncWorkCenterPopup';
+import { ncDisPopup7 } from './popup-list/ncDisPopup7';
 
 @Injectable({
   providedIn: 'root',
@@ -74,9 +77,12 @@ export class TipPopupService {
         this.popupViewList.push(ncClsPopup1);
         this.popupViewList.push(ncFailureLevelPopup);
         this.popupViewList.push(caDiscrepancyPopup1);
+        this.popupViewList.push(ncCustInterfacePopup);
         this.popupViewList.push(ncCustInterfacePopup2);
         this.popupViewList.push(ncPredispPopup13);
         this.popupViewList.push(caMarineLocationPopup);
+        this.popupViewList.push(ncWorkCenterPopup);
+        this.popupViewList.push(ncDisPopup7);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -116,8 +122,12 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
                 emptyCodeListName = this.validateNcCustInterfacePopupData(self)
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+                emptyCodeListName = this.validateCaCustInterfacePopupData(self);
             } else if(self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 emptyCodeListName = this.validateNcPredispPopup13Data(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+                emptyCodeListName = this.validateNcDispPopup7Data(self);
             } else {
                 resolve('');
             }
@@ -203,6 +213,20 @@ export class TipPopupService {
         return emptyCodeList.join(", ");
     }
 
+    validateCaCustInterfacePopupData(self: TipPopupComponent): string {
+        let emptyCodeList = [];
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.endCategoryList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('END_CATEGORY'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.classCodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('CLASS_CODE'));
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.defectClassCodeList", [])) == 0) {
+            emptyCodeList.push(self.getVariMessage('DEFECT_CLASSIFICATION_CODE'));
+        }
+        return emptyCodeList.join(", ");
+    }
+
     validateNcPredispPopup9Data(self: TipPopupComponent): string {
         let emptyCodeListName = "";
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.postMortemAnalysisCodeList", [])) == 0) {
@@ -242,6 +266,18 @@ export class TipPopupService {
             emptyCodeList.push(self.getVariMessage('CLIFS_CODE'));
         }
         return emptyCodeList.join(", ");
+    }
+
+    validateNcDispPopup7Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.siteCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['SITE_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['INSPECTION_CODE'];
+        }
+
+        return emptyCodeListName;
     }
 }
 

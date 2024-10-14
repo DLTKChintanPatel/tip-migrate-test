@@ -218,6 +218,8 @@ export type TipQaUiElement = {
     isTabActive?: boolean;
     isCapitalized?: boolean;
     displayRadioGroupTitle?: string;
+    cssClassFieldset?: string;
+    isAboveAuditGrid?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {

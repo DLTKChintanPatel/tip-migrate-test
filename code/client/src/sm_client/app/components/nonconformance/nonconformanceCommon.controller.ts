@@ -2228,6 +2228,20 @@ export class NonconformanceCommonController extends BaseComponentController {
         };
     }
 
+    populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "defectClassCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
+
     checkPopupId(typeClsPopup: number): boolean {
         if(typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || typeClsPopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_2) {
             return true;
@@ -2301,5 +2315,16 @@ export class NonconformanceCommonController extends BaseComponentController {
         additionalParams.parentNcSerialNum = assignedSerialNumbers?.length > 0 ? assignedSerialNumbers[0] : "";
         additionalParams.parentNcDefectCode = selectedDefectCode?.defectCode ? selectedDefectCode.defectCode : "";
         additionalParams.parentNcDefectCodeDesc = selectedDefectCode?.defLongDesc ? selectedDefectCode.defLongDesc : "";
+    }
+    
+    populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "siteCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "inspectionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+        };
     }
 }
