@@ -397,7 +397,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }).then(() => {
             this.currentPopupHistInfo = this.tipPopupService.getPopupView(this, true);
             this.updateViews(true);
-            this.setAuditTrailModalSettingsAndOpenAuditTrail(this.currentPopupHistData);
+            this.setAuditTrailModalSettingsAndOpenAuditTrail(this.currentPopupHistInfo);
         });
     }
 
@@ -891,7 +891,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
         this.dataModified();
     }
-    
+
     setAuditTrailModalSettingsAndOpenAuditTrail(popupInfo: TipPopupUiElement): void {
         this.auditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_CONTAINER;
         this.auditGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME;

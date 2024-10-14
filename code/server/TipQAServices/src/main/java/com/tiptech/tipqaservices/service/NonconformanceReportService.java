@@ -1361,15 +1361,15 @@ public class NonconformanceReportService {
             }
 
             if(shouldIncludePopup) {
-                letter.setPopupId(ncType.getTypeCaPopup());
-                if (ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
-                    List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypeCaPopup()
+                letter.setPopupId(ncType.getTypePrePopup());
+                if (ncType.getTypePrePopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
+                    List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypePrePopup()
                             ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit()));
                     if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
                         letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
                     }
-                } else if (ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue())) {
-                    List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
+                } else if (ncType.getTypePrePopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue())) {
+                    List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
                             ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, 0, ncRecord.getBusinessUnit())).getNcFailureLevelPopupDTOList();
                     if(!ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList)) {
                         letter.setNcFailureLevelPopupDTOList(ncFailureLevelPopupDTOList);
@@ -2071,8 +2071,8 @@ public class NonconformanceReportService {
                      if(!ListUtils.isListNullOrEmpty(ncConclusionPopupReportDTOList)) {
                          letter.setNcConclusionPopupList(ncConclusionPopupReportDTOList);
                      }
-                 } else if (ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
-                     List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypeCaPopup()
+                 } else if (ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
+                     List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypeClsPopup()
                              ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, ncRecord.getBusinessUnit()));
                      if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
                          letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
