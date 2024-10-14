@@ -65,7 +65,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         this.populateChangeComments();
     }
 
-    populateChangeComments() {
+    populateChangeComments(): void {
         this.domain.workInstructions.header.changeCommentsMtsn = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeCommentsMtsn);
         this.domain.workInstructions.header.attachGrpChangeComments = lodash.cloneDeep(this.domain.workInstructions.selectedWo.attachGrpChangeComments);
         this.updateChangeCommentsAttachSettings(this.domain.workInstructions.header.attachGrpChangeComments);
