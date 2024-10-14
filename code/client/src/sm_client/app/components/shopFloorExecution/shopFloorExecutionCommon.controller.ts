@@ -589,7 +589,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 scope.loadMemoText(rowData);
             }
             scope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
-            //TODO Uncomment in Next Task: scope.woChangeCommentsAttachSettings.attachmentGrp = rowData.attachGrpChangeComments;
+            scope.woChangeCommentsAttachSettings.attachmentGrp = rowData.attachGrpChangeComments;
             scope.partIsOnHold = (rowData.partIsOnHold == "T");
             this.domain.woIsActive = (rowData.rstatus == "A");
             scope.mrpRevision = rowData.mrpRouteRev;
@@ -597,7 +597,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             scope.populateSfHeaderTextAndImage(rowData);
             scope.highestChangeEvent = rowData.changeEventNum;
             scope.workOrderStatus = rowData.workOrderStatus;
-            //TODO Uncomment in Next Task: this.setShopFloorComments(CommentsType.WO_CHANGE_COMMENTS, rowData.changeCommentsMtsn);
+            this.setShopFloorComments(CommentsType.WO_CHANGE_COMMENTS, rowData.changeCommentsMtsn);
             this.getManufacturingPlan(rowData);
         } else {
             //no selected work order, need to clear header info
@@ -9300,8 +9300,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     scope.manufacturingPlan = data.gManufacturingPlan;
                     this.setShopFloorComments(CommentsType.MFG_CHANGE_COMMENTS, scope.manufacturingPlan.changeCommentsMtsn);
                     this.setShopFloorComments(CommentsType.MFG_PLAN_COMMENTS, scope.manufacturingPlan.planCommentsMtsn);
-                    scope.mfgPlanCommentsAttachSettings.attachmentGrp = scope.manufacturingPlan.changeCommentsAttachmentGrp;
-                    scope.mfgChangeCommentsAttachSettings.attachmentGrp = scope.manufacturingPlan.planCommentsAttachmentGrp;
+                    scope.mfgPlanCommentsAttachSettings.attachmentGrp = scope.manufacturingPlan.planCommentsAttachmentGrp;
+                    scope.mfgChangeCommentsAttachSettings.attachmentGrp = scope.manufacturingPlan.changeCommentsAttachmentGrp;
                 } else {
                     scope.manufacturingPlan = {};
                     this.initMfgComments();

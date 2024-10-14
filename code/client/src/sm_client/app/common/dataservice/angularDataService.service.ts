@@ -13408,6 +13408,10 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<any>('workOrderPlanApprovalUpdate', params);
     }
 
+    workOrderChangeCommentsSaveOrUpdate(params: any) {
+        return this.doPut<WorkInstChangeEventResponseDTO>('workOrderChangeCommentsSaveOrUpdate', params);
+    }
+
     updateWorkOrderHoldStep(params: any) {
         return this.doPut<any>('wo/updateWorkOrderHoldStep', params);
     }

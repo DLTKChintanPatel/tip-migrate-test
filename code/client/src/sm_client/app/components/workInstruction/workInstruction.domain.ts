@@ -78,6 +78,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     assignedSerialNumbers: any;
     scrapStatusBySerial: Map<any,any>;
     openNcSerialNumbers: any;
+    changeCommentsAttachSettings: TipAttachmentSettings;
 
     constructor () {
         super();

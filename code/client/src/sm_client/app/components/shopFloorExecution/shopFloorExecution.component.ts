@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
+import { CommentsType, ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
 import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.service';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -11151,8 +11151,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let rowdata = e.component.getSelectedRowsData()[0];
                 if (rowdata) {
                     this.loadMemoText(rowdata);
-                    this.getManufacturingPlan(rowdata);
-                    //TODO Uncomment in Next Task: this.setShopFloorComments(CommentsType.WO_CHANGE_COMMENTS, rowdata.changeCommentsMtsn);
                     this.witnessHistCommentAttachSettings.attachmentGrp = rowdata.attachmentGrp || 0;
                 }
             }
@@ -11161,8 +11159,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.loadMemoText(e.data);
-                this.getManufacturingPlan(e.data);
-                //TODO Uncomment in Next Task: this.setShopFloorComments(CommentsType.WO_CHANGE_COMMENTS, e.data.changeCommentsMtsn);
                 this.witnessHistCommentAttachSettings.attachmentGrp = e.data.attachmentGrp || 0;
             }
         };
@@ -11379,11 +11375,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             if (quillInstane) {
-                $(quillInstane.scrollingContainer).css("overflow", "hidden");
                 removeFontOnPasteFromHtml(quillInstane);
-            }
-            if (e.element) {
-                $(e.element).css('border-style', 'solid');
             }
         };
         editorConfig.readOnly = true;

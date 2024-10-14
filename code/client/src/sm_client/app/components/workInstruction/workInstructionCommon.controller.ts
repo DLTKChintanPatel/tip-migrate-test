@@ -9,6 +9,7 @@ import { showModal } from "../../utils/htmlComponentUtils";
 import BaseComponentController from '../baseComponent.controller';
 import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
+import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
@@ -61,6 +62,14 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         this.domain.workInstructions.header.changeEventNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
         this.domain.workInstructions.header.holdStepOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrder);
         this.domain.workInstructions.header.holdStepOrderSub = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrderSub);
+        this.populateChangeComments();
+    }
+
+    populateChangeComments(): void {
+        this.domain.workInstructions.header.changeCommentsMtsn = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeCommentsMtsn);
+        this.domain.workInstructions.header.attachGrpChangeComments = lodash.cloneDeep(this.domain.workInstructions.selectedWo.attachGrpChangeComments);
+        this.updateChangeCommentsAttachSettings(this.domain.workInstructions.header.attachGrpChangeComments);
+        this.loadChangeComments();
     }
 
     allowApprovalTab() {
@@ -344,6 +353,39 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 } );
 
         });
+    }
+
+    loadChangeComments(): void {
+        let mtsn = this.domain.workInstructions.header.changeCommentsMtsn;
+        if(!mtsn) {
+            this.domain.workInstructions.header.changeCommentsText = "";
+            return;
+        }
+        let changeCommentsMemoReqDto: MemoRequestDTO = {
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         mtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.angularDataService.getMemoText(changeCommentsMemoReqDto).pipe(map(response => response.body))
+            .subscribe(data => {
+                if(data.text) {
+                    this.domain.workInstructions.header.changeCommentsText = lodash.cloneDeep(data.text);
+                    this.domain.workInstructions.selectedWo.changeCommentsText = lodash.cloneDeep(data.text);
+                } else {
+                    this.domain.workInstructions.header.changeCommentsText = "";
+                    this.domain.workInstructions.selectedWo.changeCommentsText = "";
+                }
+            });
+    }
+
+    updateChangeCommentsAttachSettings(attachGrp: number) {
+        this.domain.changeCommentsAttachSettings.isViewOnly = this.isChangeCommentsDisabled();
+        this.domain.changeCommentsAttachSettings.attachmentGrp = attachGrp ? attachGrp: 0;
+    }
+
+    isChangeCommentsDisabled(): boolean {
+        return this.domain.screenIsViewOnly || this.domain.workInstructions.selectedWo.planApprovalStatus !== "NEW";
     }
 
     // loadUILayout(params : LoadLayoutRequestDTO){
