@@ -1942,7 +1942,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.APPROVAL_MTSN, \n");
         sb.append("G_WORK_ORDERS.ATTACH_GRP_APPR, \n");
         sb.append("G_WORK_ORDERS.ROUTE_NUMBER, \n");
-        sb.append("G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER \n");
+        sb.append("G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER, \n");
+        sb.append("G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n");
+        sb.append("G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS \n");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -2599,6 +2601,8 @@ public class WorkOrderDAO extends BaseDAO {
             record.setAttachGrpAppr((element[80] != null) ? ((BigDecimal) element[80]).longValue() : null);
             record.setRouteNumber((element[81] != null) ? ((BigDecimal) element[81]).longValue() : 0);
             record.setTraceByInventoryItemNumber((String) element[82]);
+            record.setChangeCommentsMtsn((element[83] != null) ? ((BigDecimal) element[83]).longValue() : null);
+            record.setAttachGrpChangeComments((element[84] != null) ? ((BigDecimal) element[84]).longValue() : null);
 			response.add(record);
         }
         logger.error("TWJ-8760: End of getWorkOrderQueryList ");

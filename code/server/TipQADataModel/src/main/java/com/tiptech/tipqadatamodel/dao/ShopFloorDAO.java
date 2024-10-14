@@ -343,7 +343,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(")\n");
         sb.append(")\n");
         sb.append(")\n");
-        sb.append("             AS OPEN_NC_COUNT \n");
+        sb.append("             AS OPEN_NC_COUNT, \n");
+        sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS \n" );
 
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -724,6 +726,10 @@ public class ShopFloorDAO extends BaseDAO {
                 index++;
             }
             dto.setOpenNcCount(( item[index] != null ) ? new BigDecimal( ( (Number) item[index]).toString() ) : BigDecimal.ZERO);
+            index++;
+            dto.setChangeCommentsMtsn(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
+            index++;
+            dto.setAttachGrpChangeComments(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
             index++;
             response.add( dto );
         }
