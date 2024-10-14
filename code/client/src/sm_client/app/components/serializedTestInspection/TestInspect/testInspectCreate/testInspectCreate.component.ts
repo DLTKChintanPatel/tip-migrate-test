@@ -1051,6 +1051,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
         } else {
             this.getWorkOrder();
+            this.disableRetestCheckbox = false;
         }
     }
 
@@ -1131,6 +1132,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     clearPartial(): void {
         $log.info('Reset Partial Data');
         this.isRetest = false;
+        this.disableRetestCheckbox = false;
         this.dataObject.serialNumberList = null;
         this.dataObject.workCenter = null;
         this.dataObject.partNumber = null;
