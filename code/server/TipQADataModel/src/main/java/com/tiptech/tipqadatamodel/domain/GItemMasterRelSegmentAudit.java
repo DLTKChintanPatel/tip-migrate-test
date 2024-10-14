@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -16,6 +17,7 @@ public class GItemMasterRelSegmentAudit extends DomainBase {
     private String businessUnit;
     private long elementId;
     private String origBusinessUnit;
+    @JsonProperty("RStatus")
     private String RStatus;
     private BigDecimal intervalHours;
     private BigDecimal intervalHoursWarn;
