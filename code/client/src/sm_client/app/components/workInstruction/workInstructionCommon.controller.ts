@@ -356,7 +356,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     loadChangeComments(): void {
-        let mtsn: number = this.domain.workInstructions.header.changeCommentsMtsn;
+        let mtsn = this.domain.workInstructions.header.changeCommentsMtsn;
         if(!mtsn) {
             this.domain.workInstructions.header.changeCommentsText = "";
             return;
