@@ -87,7 +87,8 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-11",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":      {"margin-bottom": "20px"}
+                "cssStyleParent":      {"margin-bottom": "20px"},
+                "cssStyleLabel":        {'left': 'calc(10% - 105px)'},
             },
             {
                 "id":                   "ncClsPopup1Mfg",
