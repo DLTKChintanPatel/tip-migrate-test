@@ -4,7 +4,6 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,8 +12,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
-
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 
 @Getter
@@ -67,38 +65,42 @@ public class MaterialInfoResponseDTO {
     private String shelfLifeCalcDateTypeDisplayValue;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
-        setDescription((String)rawQResult[1]);
-        setPartNumber((String)rawQResult[2]);
-        setSupplier((String)rawQResult[3]);
-        setSiteCode((String)rawQResult[4]);
-        setInAt(new Date(((Timestamp) rawQResult[5]).getTime()));
-        setLotCode((String)rawQResult[6]);
-        setContainerCode((String)rawQResult[7]);
-        setExpiresAt(rawQResult[8] != null ? new Date(((Timestamp) rawQResult[8]).getTime()) : null);
-        setRemainingRoomMinutes((BigDecimal) rawQResult[9]);
-        setWorkOrder((String)rawQResult[10]);
-        setPoNumber((String) rawQResult[11]);
-        this.setPoLineNumber((BigDecimal) rawQResult[12]);
-        this.setReceiverNumber((String) rawQResult[13]);
-        this.setDateOfManufacture((Date) rawQResult[14]);
-        this.setDateOfReceipt((Date) rawQResult[15]);
-        this.setRoomLifeMinutes((BigDecimal) rawQResult[16]);
-        this.setMaterialHandlingMinutes((BigDecimal) rawQResult[17]);
-        this.setStockRoomLocation((String) rawQResult[18]);
-        this.setTransactionSN((BigDecimal) rawQResult[19]);
-        this.setCommentMtsn((BigDecimal) rawQResult[20]);
-        this.setDateReceiverCompleted((Date) rawQResult[21]);
-        this.setToolNum((String) rawQResult[22]);
-        this.setRequalificationLimit((BigDecimal) rawQResult[23]);
-        this.setRequalificationPerformed((BigDecimal) rawQResult[24]);
-        this.setRemainingHandlingLifeMinutes((BigDecimal) rawQResult[25]);
-        this.setStorageLifeExpirationDate((Date) rawQResult[26]);
-        this.setRemainingContainerQty((BigDecimal) rawQResult[27]);
-        this.setHandlingLifeMinutes((BigDecimal) rawQResult[28]);
-        setInventoryStatus((String) rawQResult[29]);
-        setAllocationStatus((String) rawQResult[30]);
-        setInvStatDesc((String) rawQResult[31]);
-        setAllocStatDesc((String) rawQResult[32]);
-        setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue((String) rawQResult[32]));
+        int i = 1;
+        this.setDescription((String)rawQResult[i++]);
+        this.setPartNumber((String)rawQResult[i++]);
+        this.setSupplier((String)rawQResult[i++]);
+        this.setSiteCode((String)rawQResult[i++]);
+        this.setInAt(new Date(((Timestamp) rawQResult[i++]).getTime()));
+        this.setLotCode((String)rawQResult[i++]);
+        this.setContainerCode((String)rawQResult[i++]);
+        this.setExpiresAt(!isNull(rawQResult[i]) ? new Date(((Timestamp) rawQResult[i]).getTime()) : null);
+        i++;
+        this.setRemainingRoomMinutes((BigDecimal) rawQResult[i++]);
+        this.setWorkOrder((String)rawQResult[i++]);
+        this.setPoNumber((String) rawQResult[i++]);
+        this.setPoLineNumber((BigDecimal) rawQResult[i++]);
+        this.setReceiverNumber((String) rawQResult[i++]);
+        this.setDateOfManufacture((Date) rawQResult[i++]);
+        this.setDateOfReceipt((Date) rawQResult[i++]);
+        this.setRoomLifeMinutes((BigDecimal) rawQResult[i++]);
+        this.setMaterialHandlingMinutes((BigDecimal) rawQResult[i++]);
+        this.setStockRoomLocation((String) rawQResult[i++]);
+        this.setTransactionSN((BigDecimal) rawQResult[i++]);
+        this.setCommentMtsn((BigDecimal) rawQResult[i++]);
+        this.setDateReceiverCompleted((Date) rawQResult[i++]);
+        this.setToolNum((String) rawQResult[i++]);
+        this.setRequalificationLimit((BigDecimal) rawQResult[i++]);
+        this.setRequalificationPerformed((BigDecimal) rawQResult[i++]);
+        this.setRemainingHandlingLifeMinutes((BigDecimal) rawQResult[i++]);
+        this.setStorageLifeExpirationDate((Date) rawQResult[i++]);
+        this.setRemainingContainerQty((BigDecimal) rawQResult[i++]);
+        this.setHandlingLifeMinutes((BigDecimal) rawQResult[i++]);
+        this.setInventoryStatus((String) rawQResult[i++]);
+        this.setAllocationStatus((String) rawQResult[i++]);
+        this.setInvStatDesc((String) rawQResult[i++]);
+        this.setAllocStatDesc((String) rawQResult[i++]);
+        if(!isNull(rawQResult[i])) {
+            this.setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue((String) rawQResult[i]));
+        }
     }
 }
