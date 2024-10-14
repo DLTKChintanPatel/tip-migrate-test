@@ -1082,10 +1082,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.domain.workInstructions.header.changeEventNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
         this.domain.workInstructions.header.holdStepOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrder);
         this.domain.workInstructions.header.holdStepOrderSub = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrderSub);
-        this.domain.workInstructions.header.changeCommentsMtsn = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeCommentsMtsn);
-        this.domain.workInstructions.header.attachGrpChangeComments = lodash.cloneDeep(this.domain.workInstructions.selectedWo.attachGrpChangeComments);
-        this.updateChangeCommentsAttachSettings(this.domain.workInstructions.header.attachGrpChangeComments);
-        this.loadChangeComments();
+        this.populateChangeComments();
     }
 
     planApprovalTypeDisabled() {
