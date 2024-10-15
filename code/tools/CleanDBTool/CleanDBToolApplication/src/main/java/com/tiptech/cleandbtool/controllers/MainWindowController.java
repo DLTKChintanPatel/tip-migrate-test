@@ -39,7 +39,7 @@ public class MainWindowController{
         initialize();
         Scene scene = new Scene(mainAnchorPane);
         primaryStage.setScene(scene);
-        Image icon = new Image("/images/TIPQA.png");
+        Image icon = new Image("/images/DeltekTip.png");
         primaryStage.getIcons().add(icon);
         primaryStage.setTitle("TIP Database Toolset");
         primaryStage.show();

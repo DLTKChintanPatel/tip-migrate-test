@@ -50,4 +50,6 @@ export interface GVendor extends DomainBase {
     riActivity?: string;
     poActivity?: string;
     ncActivity?: string;
+    calibrationSupplier?: string;
+    suppressEscalationEmail?: string;
 }

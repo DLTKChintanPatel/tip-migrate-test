@@ -23,6 +23,7 @@ import {
     GlobalProductParametersPasswordRequirementsModule
 } from "./globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements.module";
 import { DownloadModuleTypeSettingsModule } from "../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+import { GlobalProductParametersDmViewerListModule } from "./globalProductParametersDmViewerList/globalProductParametersDmViewerList.module";
 
 @NgModule({
     imports: [
@@ -33,6 +34,7 @@ import { DownloadModuleTypeSettingsModule } from "../../../../downloadModuleType
         GlobalProductParametersHistoryModule,
         GlobalProductParametersCompanySetupModule,
         GlobalProductParametersPasswordRequirementsModule,
+        GlobalProductParametersDmViewerListModule,
         UIRouterModule.forChild({
             states: [
                 globalProductParametersState

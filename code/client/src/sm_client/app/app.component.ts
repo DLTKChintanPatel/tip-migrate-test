@@ -502,6 +502,9 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     fetchUserEnabedModulesData() {
+        if (isNullOrUndefined(this.userData)) {
+            return;
+        }
         let params: UserSettingsGenericRequestDTO = {
             "loginId": this.userData.loginId,
             "settingType": "4",
@@ -6807,6 +6810,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         } else {
             $('body').removeClass("page-sidebar-closed");
         }
+    }
+
+    doNotSwitchApplication() {
+        this.tabWorkFlow = this.userData.moduleId;
     }
 }
 

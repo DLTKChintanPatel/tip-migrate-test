@@ -9,6 +9,7 @@ import { GTaskPlanUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/gTa
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 
 @Injectable({
     providedIn: 'root',
@@ -106,11 +107,24 @@ export class DmTaskPlanService {
                 "allowEditing": true
             },
             {
+                "alignment":    'left',
+                "dataField":    'reasonDateExtended',
+                "caption":      lang['REASON_DATE_EXTENDED'],
+                "allowEditing": false,
+                cellTemplate: (container, options) => {
+                    viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                }
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang['DATE_EXTENDED'],
                 "dataType":     "date",
-                "allowEditing": true
+                "allowEditing": true,
+                "setCellValue": function (rowData, value, currentRowData) {
+                    rowData.isDateExtendedUpdated = true;
+                    this.defaultSetCellValue(rowData, value, currentRowData);
+                }
             },
             {
                 "alignment":    'center',
