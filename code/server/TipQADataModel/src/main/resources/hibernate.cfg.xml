@@ -1033,6 +1033,8 @@
 	<mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop13.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop13Hist.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaMarineLocationPopup.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcFailureLevelPopup.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcFailureLevelPopupHist.hbm.xml" />
 	<mapping resource="com/tiptech/tipqadatamodel/domain/NcWorkCenterPopup.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/NcGenericPop7.hbm.xml" />
 	</session-factory>

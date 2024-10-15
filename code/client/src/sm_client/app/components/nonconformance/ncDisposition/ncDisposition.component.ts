@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -1738,7 +1738,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
 
             if(!this.validateNCLineCauseCode(this.ncLineItem.causeCode, this.ncLineItemCauseCodesList)) {
-                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.letterAndLine;
                 this.focusId = "causeCode";
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus();
@@ -1982,11 +1982,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (message == "FORCE_TO_CREATE_CHILD_NC") {
                         this.forceProcessChildNc = true;
                     } else {
-                        this.checkModifyNclineD();
-                        this.updateViews();
-                        setTimeout(() => {
-                            this.dataLoading = false;
-                        }, 250);
+                        this.updateDataAfterSaving();
                     }
                     if (currentLineD && !isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
                         this.checkAddTaskTemplate();
@@ -6456,10 +6452,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             });
         }else{
-            if(this.ncType.typePurchPopup){
-                this.openPopupView(this.ncType.typePurchPopup);
-            }else{
+            if(this.ncType.typeDisPopup){
                 this.openPopupView(popupVal);
+            }
+            else{
+                this.openPopupView(this.ncType.typePurchPopup);
             }
         }
     }
@@ -6491,6 +6488,18 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.populateDropDownDataForNcPredisp13(additionalParams);
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
                 this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
+            }  else if(popupVal == TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
+                let selectedLetterSerialList: string[] = [];
+                let selectedLetterDefectCode: GDefectCodesExtended = {};
+                if (this.serialAssignGridData?.length > 0) {
+                    selectedLetterSerialList.push(this.serialAssignGridData[0].serialNumber);
+                }
+                this.ncData.ncline.forEach( data => {
+                    if ( data.ncLetter == this.ncLineItem.ncLetter ) {
+                        selectedLetterDefectCode = this.defectCodes?.find(x => x.defectCode == data.defectCode );
+                    }
+                })
+                this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedLetterDefectCode);
             } else if (popupVal == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
                 additionalParams.recordProperties = new Map<string, any>();
                 additionalParams.recordProperties.set("ncPn", this.ncRecord.ncPn);
@@ -6646,6 +6655,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     cancelCreatingChildNc(): void {
+        this.updateDataAfterSaving();
+    }
+
+    updateDataAfterSaving(): void {
+        this.checkModifyNclineD();
+        this.updateViews();
         setTimeout(() => {
             this.dataLoading = false;
         }, 250);

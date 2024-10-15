@@ -17,6 +17,7 @@ import { FindFormPartCriticalityResponseDTO } from "src/sm_client/app/common/dat
 import { PartCriticalityFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 
 @Component({
     selector: 'query-build',
@@ -69,6 +70,11 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     partCriticalityFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
     @ViewChild(PartCriticalityFindFormComponent) set partCriticalityFindFormInit(element: PartCriticalityFindFormComponent) {
         this.partCriticalityFindForm.componentSetter(element);
+    }
+
+    routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
+    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
+        this.routeCodeFindForm.componentSetter(e);
     }
 
     constructor(queryBuildService: QueryBuildService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
@@ -268,4 +274,18 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     checkBoxToggled(event: any): void { 
         triStateCheckBoxToggled(event);
     }
+
+    findRouteCode(){
+        this.routeCodeFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        })
+        
+    }
+
+    routeCodeFindFormGridClickOK(selectedRow){
+        if (selectedRow && selectedRow.length > 0){
+            this.purchaseData.routeCode = selectedRow[0].routeCode;
+        }
+    }
+
 }
