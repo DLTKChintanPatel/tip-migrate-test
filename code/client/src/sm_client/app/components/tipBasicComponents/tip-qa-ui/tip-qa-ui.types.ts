@@ -15,6 +15,8 @@ export type TipQaUiElement = {
     cssStyle?: any;
     cssStyleLabel?: any;
     cssStyleTipQaUiLabel?: any;
+    cssOptionsClass?: any;
+    cssOptionsStyle?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -235,4 +237,6 @@ export type GroupedSelectionOptions = {
 export type TipQaRadioGroupOptions = {
     displayValue?: string;
     displayKey?: string;
+    cssClass?: string;
+    cssStyle?: any;
 };
