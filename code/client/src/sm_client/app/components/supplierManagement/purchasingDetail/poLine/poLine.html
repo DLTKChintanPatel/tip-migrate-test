@@ -131,16 +131,11 @@
                     <label for="routeCode" style="float:right" >{{vari[0].ROUTE_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <!-- <div ng-show="purchasingDetailService.userCanEdit"> -->
-                    <div [hidden]="!purchasingDetailService.userCanEdit">
-                        <select [disabled]="!purchasingDetailService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" (ngModelChange)="needUpdate('newRouteCode')" [(ngModel)]="purchasingDetailService.newRouteCode" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:18')">
-                            <option *ngFor="let x of purchasingDetailService.routeCodeList" [value]="x">{{x}}</option>
-                        </select>
-                    </div>
-                    <!-- <div ng-show="!purchasingDetailService.userCanEdit"> -->
-                    <div [hidden]="purchasingDetailService.userCanEdit">
-                        <input type="text" [disabled]="!purchasingDetailService.currentPoActiveStatus" readonly class="form-control input-sm" id="routeCodeUserCannotEdit" [(ngModel)]="purchasingDetailService.newRouteCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:19')">
-                    </div>
+                    <input id='routeCode' type="text" class="form-control uppercase" maxlength="10" [(ngModel)]="purchasingDetailService.newRouteCode"  (ngModelChange)="needUpdate('newRouteCode')" name="none" autocomplete="off" 
+                            maxlength="10" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:18')" >
+                            <span (click)="findRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 0px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus" style="float:right" >{{vari[0].PLANNING_STATUS}}</label>
@@ -262,3 +257,5 @@
 
 <tip-zoom-memo-form [lang]='vari[0]' *ngIf="zoomMemoFormComponent.componentLoaded"></tip-zoom-memo-form>
 <tip-clause-id-find-form [lang]='vari[0]' *ngIf="clauseIdFindForm.componentLoaded" (onOkClicked)="caluseIdFindFormGridClickOK($event)" ></tip-clause-id-find-form>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+                          (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>

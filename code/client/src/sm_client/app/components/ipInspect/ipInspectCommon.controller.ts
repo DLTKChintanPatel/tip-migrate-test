@@ -491,7 +491,9 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn) {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedByOther) ? true : false;
         this.domain.lockedByOther = false;
+        this.domain.wasRecordLockedByOther = false
         this.domain.recordLockStatusMessage = "";
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -521,6 +523,10 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
                     this.updateLockStatus(0, false);
                 }
                 return data;
@@ -1017,8 +1023,11 @@ export class IpInspectCommonController extends BaseComponentController {
                 let goingTo = transitionInfo.goingToState;
                 $log.info( "goingtostate=", goingTo );
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
+                    if(!this.domain.wasRecordLockedByOther) {
+                        this.domain.wasRecordLockedByOther = this.domain.lockedByOther;
+                    }
                     this.unlockIP( false );
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 break;
@@ -1921,6 +1930,12 @@ export class IpInspectCommonController extends BaseComponentController {
         let dataGrid = this.domain.ipTraceGrid.getGridInstance();
         this.ipTraceGridData.push( {} );
         dataGrid.refresh();
+        setTimeout(() => {
+            const newRowIndex = this.ipTraceGridData.length - 1;
+            dataGrid.selectRowsByIndexes([newRowIndex]);
+            dataGrid.option('focusedRowIndex', newRowIndex);
+            dataGrid.focus(dataGrid.getCellElement(newRowIndex, 0));
+        }, 100);
     }
 
     removeTraceRow () {
@@ -3946,9 +3961,15 @@ export class IpInspectCommonController extends BaseComponentController {
         };
         return firstValueFrom(this.ipInspectService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
             if (data) {
-                this.newRec.operationCode = data.operationCode;
-                this.newRec.stepOrder = data.stepOrder;
-                this.newRec.stepOrderSub = data.stepOrderSub;
+                if ( data.operationCode != null && data.operationCode !== "") {
+                    this.newRec.operationCode = data.operationCode;
+                }
+                if ( data.stepOrder != 0 ) {
+                    this.newRec.stepOrder = data.stepOrder;
+                }
+                if ( data.stepOrderSub != 0 ) {
+                    this.newRec.stepOrderSub = data.stepOrderSub;
+                }
                 if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
                     this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
                 } else if (this.newRec && this.newRec.lotQty && data.stepQty && (this.newRec.lotQty > data.stepQty)) {
