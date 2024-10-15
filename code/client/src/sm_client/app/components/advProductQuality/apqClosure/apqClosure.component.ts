@@ -342,8 +342,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

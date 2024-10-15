@@ -2170,12 +2170,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             } else if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
                 this.populateDropdownDataForNcClosurePop4(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                additionalParams = {"modalWidth": "1200px"};
+                additionalParams = {"modalWidth": "1330px"};
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             }  else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_CLS_POPUP_1) {
-                additionalParams = {"modalWidth": "1150px"};
+                additionalParams = {"modalWidth": "1300px"};
             } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
                 this.populateDropDownDataForNcCustInterface(additionalParams);
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
