@@ -8195,14 +8195,8 @@ public class ShopFloorService {
         String module = "G";
         Long parentMtsn = parentWorkOrder.getChangeCommentsMtsn();
         Long parentAttachGrp = parentWorkOrder.getAttachGrpChangeComments();
-        if(!isNull(parentMtsn) && parentMtsn != 0) {
-            long newMtsn = memosDAO.copyMemo(module, parentMtsn, businessUnit, module, businessUnit);
-            childWorkOrder.setChangeCommentsMtsn(newMtsn);
-        }
-        if(!isNull(parentAttachGrp) && parentAttachGrp != 0) {
-            long newAttachGrp = attachmentsDAO.copyAttachmentGroup(module, parentAttachGrp, businessUnit, module, businessUnit);
-            childWorkOrder.setAttachGrpChangeComments(newAttachGrp);
-        }
+        childWorkOrder.setChangeCommentsMtsn(memosDAO.copyMemo(module, isNull(parentMtsn) ? 0 : parentMtsn, businessUnit, module, businessUnit));
+        childWorkOrder.setAttachGrpChangeComments(attachmentsDAO.copyAttachmentGroup(module, isNull(parentAttachGrp) ? 0 : parentAttachGrp, businessUnit, module, businessUnit));
     }
 
     public DataSegmentExportListResponseDTO getDataSegmentExportListing(QueryRequestDTO request) throws Exception{
