@@ -99,8 +99,6 @@ public class MaterialInfoResponseDTO {
         this.setAllocationStatus((String) rawQResult[i++]);
         this.setInvStatDesc((String) rawQResult[i++]);
         this.setAllocStatDesc((String) rawQResult[i++]);
-        if(!isNull(rawQResult[i])) {
-            this.setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue((String) rawQResult[i]));
-        }
+        this.setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue((String) rawQResult[i]));
     }
 }
