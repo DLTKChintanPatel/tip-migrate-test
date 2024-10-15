@@ -89,7 +89,10 @@
                     <!-- BEGIN NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> | {{userData.firstName}} {{userData.lastName}} | {{userData.vendorName}} - {{userData.restrictSupplier}}
+                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
+                            <span *ngIf="(userData.firstName != null && userData.firstName != '') || (userData.lastName != null && userData.lastName != '')">
+                                | {{userData.firstName}} {{userData.lastName}}</span> 
+                            <span *ngIf="userData.restrictSupplier">| {{userData.vendorName}} - {{userData.restrictSupplier}}</span>
                             </div>
                     </li>
                     <!-- END NOTIFICATION DROPDOWN -->
@@ -582,21 +585,6 @@
             </div>
             <div class="modal-footer">
                 <button id='appButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}" ><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Permission warning model -->
-<div class="modal2" id="warningMessageWorkflowSwitch" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='appButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}" (click)="switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}</div></button>
-                <button id='appButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.NO : ''}}" (click)="doNotSwitchApplication()"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.NO : '' }}</div></button>
             </div>
         </div>
     </div>
