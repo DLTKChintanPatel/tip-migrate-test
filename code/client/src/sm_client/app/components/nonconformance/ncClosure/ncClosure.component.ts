@@ -2147,10 +2147,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
             });
         }else{
-            if(this.ncType.typePurchPopup){
-                this.openPopupView(this.ncType.typePurchPopup);
-            }else{
+            if(this.ncType.typeClsPopup){
                 this.openPopupView(popupVal);
+            }else{
+                this.openPopupView(this.ncType.typePurchPopup);
             }
         }
     }
