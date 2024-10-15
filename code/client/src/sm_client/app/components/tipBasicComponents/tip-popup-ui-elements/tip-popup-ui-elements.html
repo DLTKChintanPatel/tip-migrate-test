@@ -400,3 +400,32 @@
 		</span>
 	</div>
 </div>
+
+<div *ngIf="element.elementType == 'tippopuptextareawithouthtml'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div [ngClass]="{'elem-span': element.updateElement}" >
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID != null">
+			<label 
+				(mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
+				(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
+				{{lang[element.displayLabelID] || element.label}}
+			</label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+		</div>
+		<div class="{{element.cssClass}} text-left" [ngStyle]="element.cssStyle">
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<dx-text-area id='tippopuptextareawithouthtml'
+				name="{{element.bindValue}}"
+				height="{{element.height? element.height : '80px'}}"
+				[ngStyle]="{'background-color': '#FFFFFF'}"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				[maxLength]="element.maxlength"
+				[readOnly]="element.isReadOnly"
+				[(value)]="element.dataSource[element.bindValue]"
+				(onChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+			></dx-text-area>	
+		</div>
+	</div>
+</div>
