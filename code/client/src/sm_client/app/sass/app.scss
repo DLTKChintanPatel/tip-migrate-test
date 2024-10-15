@@ -4787,6 +4787,18 @@ span.left-menu-icon {
   line-height: 31px;
 }
 
+.tip-pop-up-icon-position-3 {
+  position: absolute;
+  right: 3% !important;
+  line-height: 31px;
+}
+
+.tip-pop-up-icon-position-4 {
+  position: absolute;
+  right: 9% !important;
+  line-height: 31px;
+}
+
 .icon-position-1 {
     left: calc(100% - 46px) !important;
     line-height: 34px;
@@ -5409,6 +5421,19 @@ input:checked + .slider-enabled:before {
 .tip-red-border {
   border: 1px solid $tipweb-red-clr;
   border-radius: 3px;
+}
+
+.padding-right-none {
+  padding-right: 0;
+}
+
+.padding-left-none {
+  padding-left: 0;
+}
+
+.padding-side-none {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .mt-1 {
