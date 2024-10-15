@@ -2698,6 +2698,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             // this.openWorkOrderOperationStepFindForm();
             if(workOrderRecord.traceBySerialNumber == "T") {
                 this.turnSerialNumberModeOn();
+            } else {
+                this.serialWorkOrderSelectionLock = true;
             }
         }
     }
