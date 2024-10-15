@@ -6456,10 +6456,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             });
         }else{
-            if(this.ncType.typePurchPopup){
-                this.openPopupView(this.ncType.typePurchPopup);
-            }else{
+            if(this.ncType.typeDisPopup){
                 this.openPopupView(popupVal);
+            }
+            else{
+                this.openPopupView(this.ncType.typePurchPopup);
             }
         }
     }
