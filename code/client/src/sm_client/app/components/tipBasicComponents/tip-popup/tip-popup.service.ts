@@ -33,6 +33,7 @@ import { ncClosurePopup4 } from './popup-list/ncClosurePop4';
 import { caConclusionPopup } from './popup-list/caConclusionPopup';
 import { ncPredispPopup9 } from './popup-list/ncPredispPopup9';
 import { ncClsPopup1 } from './popup-list/ncClsPopup1';
+import { ncFailureLevelPopup } from './popup-list/ncFailureLevelPopup';
 import { caDiscrepancyPopup1 } from './popup-list/caDiscrepancyPopup1';
 import { ncCustInterfacePopup2 } from './popup-list/ncCustInterfacePopup2';
 import { ncCustInterfacePopup } from './popup-list/ncCustInterfacePopup';
@@ -74,6 +75,7 @@ export class TipPopupService {
         this.popupViewList.push(ncClosurePopup4);
         this.popupViewList.push(ncPredispPopup9);
         this.popupViewList.push(ncClsPopup1);
+        this.popupViewList.push(ncFailureLevelPopup);
         this.popupViewList.push(caDiscrepancyPopup1);
         this.popupViewList.push(ncCustInterfacePopup);
         this.popupViewList.push(ncCustInterfacePopup2);
