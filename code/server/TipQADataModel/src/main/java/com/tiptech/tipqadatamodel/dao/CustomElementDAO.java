@@ -558,24 +558,6 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
-    public List<NcCustomData> getNcCustomElementDataListForAudit(long ncSn, String ncLetter, long ncLine, String screenName, List<Long> elementIdList, String businessUnit) {
-        List<NcCustomData> ncCustomAuditDataList = new ArrayList<>();
-        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncsn", ncSn));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "screenName", screenName));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "elementId", elementIdList));
-        if (!isNullorEmpty(ncLetter)) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncLetter", ncLetter));
-        }
-        if(ncLine != 0) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncLine", ncLine));
-        }
-        ncCustomAuditDataList = queryList(NcCustomData.class, conditions);
-
-        return ncCustomAuditDataList;
-    }
-
     public List<ChCustomData> getChCustomElementsData(long chSn, String chLetter, String screenName, List<Long> elementIdList, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getChCustomElementsData(session, chSn, chLetter, screenName, elementIdList, businessUnit);
@@ -2370,14 +2352,23 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     private <T> String getCustomDataTableName(Class<T> className) {
-        if(CmCustomData.class.equals(className)) {
+        if (CmCustomData.class.equals(className)) {
             return "CM_CUSTOM_DATA";
+        } else if (ImCustomData.class.equals(className)) {
+            return "IM_CUSTOM_DATA";
+        } else if (NcCustomData.class.equals(className)) {
+            return "NC_CUSTOM_DATA";
         }
         return null;
     }
+
     private <T> String getCustomDataSnColumnName(Class<T> className) {
-        if(CmCustomData.class.equals(className)) {
+        if (CmCustomData.class.equals(className)) {
             return "CMSN";
+        } else if (ImCustomData.class.equals(className)) {
+            return "G_ITEM_MASTER_PK";
+        } else if (NcCustomData.class.equals(className)) {
+            return "NCSN";
         }
         return null;
     }
@@ -2388,23 +2379,28 @@ public class CustomElementDAO extends BaseDAO {
         return null;
     }
 
-    public <T> List<T> getCustomElementsData(Class<T> className, long sn, String screenName, List<Long> elementIdList, String businessUnit) throws Exception {
+    public <T> List<T> getCustomElementsData(Class<T> className, long sn, String screenName, List<Long> elementIdList,
+                                             String businessUnit, boolean fromAudit) {
         StringBuilder sql = new StringBuilder(2048);
         String tableName = getCustomDataTableName(className);
         String snColumnName = getCustomDataSnColumnName(className);
         if(isNullorEmpty(tableName) || isNullorEmpty(snColumnName)) {
-            throw new Exception("Table name or Sn column name for custom data not found for the class Name: " + className.getName());
+            throw new IllegalArgumentException("Table name or Sn column name for custom data not found for the class Name: " + className.getName());
         }
         sql.append("SELECT A.*\n" +
-                "FROM " + tableName + " A\n" +
-                "LEFT JOIN "+ tableName + " B\n" +
-                "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
-                "AND A."+ snColumnName + " = B."+ snColumnName + "\n" +
-                "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
-                "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
-                "AND A.REVISION < B.REVISION\n" +
-                "WHERE B.REVISION IS NULL\n" +
-                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "FROM " + tableName + " A\n");
+        if (fromAudit) {
+            sql.append("WHERE 1 = 1\n");
+        } else {
+            sql.append("LEFT JOIN "+ tableName + " B\n" +
+                    "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                    "AND A."+ snColumnName + " = B."+ snColumnName + "\n" +
+                    "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                    "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                    "AND A.REVISION < B.REVISION\n" +
+                    "WHERE B.REVISION IS NULL\n");
+        }
+        sql.append("AND A.ELEMENT_ID IN (:elementIdList)\n" +
                 "AND A."+ snColumnName + " = :sn \n" +
                 "AND A.BUSINESS_UNIT = :businessUnit \n" +
                 "AND (A.SCREEN_NAME = :screenName)\n");

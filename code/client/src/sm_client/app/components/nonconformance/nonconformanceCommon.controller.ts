@@ -205,7 +205,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     popupView: TipQaUiElement[] = [];
 	isFromNcUIConfig: boolean;
     refToMemoText: string;
-	auditCustomElementDataObj: any = {};
     customElementDataByLetter: Map<string, any>;
     validData: boolean;
     focusId: string
@@ -996,7 +995,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean, isForAuditTrail?: boolean): TipQaUiElement {
+    prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = element.elementId;
         elementToView.carryForwardData = (element.carryForwardData == "T") ? true : false;
@@ -1053,20 +1052,15 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
             }
         }
-        elementToView.dataSourceName = (isForAuditTrail == true) ? 'auditCustomElementDataObj' : 'customElementData';
-        elementToView.dataSource = (isForAuditTrail == true) ? this.auditCustomElementDataObj : this.customElementData;
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.dataModified.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoFormForDataSegment.bind(this);
         elementToView.bindValue = element.elementId;
         elementToView.bindValue2 = element.elementId + 'ev2';
         elementToView.bindValue3 = element.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            if (isForAuditTrail == true) {
-                this.auditCustomElementDataObj[elementToView.bindValue] = elementToView.defaultSelectedOption;
-            } else {
-                
-                this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
-            }
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
