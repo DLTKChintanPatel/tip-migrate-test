@@ -13561,4 +13561,8 @@ saveOrUpdateAccessControlModule(params) {
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
         return this.doPut<CombineAttachmentResponseDTO>('getCombinedAttachmentGrp', params);
     }
+
+    getDmViewerGridConfigFromGSetup(params?) {
+        return this.doPut<GSetupDTO>("getDmViewerGridConfigFromGSetup", params);
+    }
 }

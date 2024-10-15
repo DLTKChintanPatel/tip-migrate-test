@@ -163,6 +163,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_PROCESS", () => {
             this.process(true);
         })
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -1061,7 +1065,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     super.unlockCh( this.chRecord.chsn );
                     doLogout = false;
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 break;
             case "tip:download":
                 if ( this.commentsAttachSettings.viewingDoc || this.updatecommentsAttachSettings.viewingDoc ) {

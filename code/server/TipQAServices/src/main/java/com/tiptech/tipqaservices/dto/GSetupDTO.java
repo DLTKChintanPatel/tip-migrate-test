@@ -6,14 +6,22 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import jakarta.persistence.Basic;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Lob;
 
+import java.sql.Clob;
 import java.util.Date;
 import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.clobToString;
+import static com.tiptech.tipqadatamodel.util.StringHelper.stringToClob;
 
 public class GSetupDTO extends BaseDTO {
 
@@ -71,6 +79,12 @@ public class GSetupDTO extends BaseDTO {
     private String allowFreeFormDataset;
     private String nonProdMegaColor;
     private String suppressSsoApproval;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    private Clob dmViewerGridConfig;
+    private String dmViewerGridConfigString;
 
     //For updateRelation only
     private String loginId;
@@ -532,5 +546,23 @@ public class GSetupDTO extends BaseDTO {
 
     public void setSuppressSsoApproval(String suppressSsoApproval) {
         this.suppressSsoApproval = suppressSsoApproval;
+    }
+
+    public Clob getDmViewerGridConfig() {
+        return dmViewerGridConfig;
+    }
+
+    public void setDmViewerGridConfig(Clob dmViewerGridConfig) throws Exception {
+        this.dmViewerGridConfig = dmViewerGridConfig;
+        this.dmViewerGridConfigString = clobToString(dmViewerGridConfig);
+    }
+
+    public String getDmViewerGridConfigString() {
+        return dmViewerGridConfigString;
+    }
+
+    public void setDmViewerGridConfigString(String dmViewerGridConfigString) throws Exception {
+        this.dmViewerGridConfigString = dmViewerGridConfigString;
+        this.dmViewerGridConfig = stringToClob(dmViewerGridConfigString);
     }
 }

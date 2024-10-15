@@ -14,6 +14,7 @@ import { PartFamilyFindFormModule } from "src/sm_client/app/components/common/fi
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule } from "devextreme-angular";
+import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 
 
 @NgModule({
@@ -33,7 +34,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
         FormsModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
-        DxCheckBoxModule
+        DxCheckBoxModule,
+        RouteCodeFindFormModule
     ],
     declarations: [ QueryBuild ]
 })

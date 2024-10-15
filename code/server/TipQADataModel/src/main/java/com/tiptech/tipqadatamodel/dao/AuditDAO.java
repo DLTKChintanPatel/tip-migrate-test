@@ -1150,6 +1150,14 @@ public class AuditDAO extends BaseDAO{
         String sortOrder = "";
         Long totalCount = 0L;
         String filterString = "";
+        String lockString = "";
+        String currentDate = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        }else{
+            currentDate = "SYSDATE";
+        }
 
         if(loadOptions.containsKey("sort")){
             String sortOptionsString = loadOptions.get("sort");
@@ -1186,14 +1194,14 @@ public class AuditDAO extends BaseDAO{
         //-- Get country codes associated with the logged-in user
         sql.append("WITH LoginCountryCodes AS (\n" +
                 "    SELECT COUNTRY_CODE \n" +
-                "    FROM AC_ID_COUNTRY_CODE_REL WITH (NOLOCK)\n" +
+                "    FROM AC_ID_COUNTRY_CODE_REL "+lockString+"\n" +
                 "    WHERE LOGINID = :loginId -- Replace with parameter :loginId CP8\n" +
                 "),");
 
         //-- Define the relevant business units
         sql.append("BusinessUnits AS (\n" +
                 "    SELECT DISTINCT BUSINESS_UNIT \n" +
-                "    FROM G_BUSINESS_UNIT WITH (NOLOCK)\n" +
+                "    FROM G_BUSINESS_UNIT "+lockString+"\n" +
                 "    WHERE BUSINESS_UNIT IN (:buList) -- Replace with parameter :sessionBusinessUnits \n" +
                 "),");
 
@@ -1207,9 +1215,9 @@ public class AuditDAO extends BaseDAO{
                 "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0\n" +
                 "            ELSE 1\n" +
                 "        END AS HAS_COUNTRY_CODE\n" +
-                "    FROM G_ITEM_MASTER WITH (NOLOCK)\n" +
-                "    WHERE PART_NUMBER IN (SELECT PART_NUMBER FROM AM_AUDIT_TO_PN WITH (NOLOCK) WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK)))\n" +
-                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "    FROM G_ITEM_MASTER "+lockString+"\n" +
+                "    WHERE PART_NUMBER IN (SELECT PART_NUMBER FROM AM_AUDIT_TO_PN "+lockString+" WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+"))\n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
                 "),");
 
         //-- Retrieve relevant export license information
@@ -1226,62 +1234,84 @@ public class AuditDAO extends BaseDAO{
                 "            WHEN ELD.PART_NUMBER IS NULL OR ELD.PART_NUMBER = '' THEN 1 -- Global license\n" +
                 "            ELSE 0 -- Specific license\n" +
                 "        END AS IS_GLOBAL_LICENSE\n" +
-                "    FROM AC_EXPORT_LICENSE EL WITH (NOLOCK)\n" +
-                "    LEFT JOIN AC_EXPORT_LICENSE_DETAIL ELD WITH (NOLOCK) ON (ELD.BUSINESS_UNIT = EL.BUSINESS_UNIT AND ELD.ELSN = EL.ELSN)\n" +
-                "    WHERE EL.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "    FROM AC_EXPORT_LICENSE EL "+lockString+"\n" +
+                "    LEFT JOIN AC_EXPORT_LICENSE_DETAIL ELD "+lockString+" ON (ELD.BUSINESS_UNIT = EL.BUSINESS_UNIT AND ELD.ELSN = EL.ELSN)\n" +
+                "    WHERE EL.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
                 "    AND EL.R_STATUS = 'A'\n" +
                 "    AND EL.IS_LICENSE_DELETED = 'F'\n" +
-                "    AND EL.EXPORT_DATE_VALID >= GETDATE()\n" +
+                "    AND EL.EXPORT_DATE_VALID >= "+currentDate+"\n" +
                 "),");
 
         //-- Check if export control is active
         //--This needs to be coming from User Session
-        sql.append("ExportControlActive AS (\n" +
-                "    SELECT TOP 1 CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
-                "    FROM G_SETUP WITH (NOLOCK)\n" +
-                "    ORDER BY GSETUP_SN DESC\n" +
-                "\n" +
-                "),");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            sql.append("ExportControlActive AS (\n" +
+                    "    SELECT TOP 1 CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+                    "    FROM G_SETUP "+lockString+"\n" +
+                    "    ORDER BY GSETUP_SN DESC\n" +
+                    "\n" +
+                    "),");
+        }else{
+            sql.append("ExportControlActive AS (\n" +
+                    "    SELECT CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+                    "    FROM G_SETUP "+lockString+"\n" +
+                    "    WHERE ROWNUM = 1\n"+
+                    "    ORDER BY GSETUP_SN DESC\n" +
+                    "\n" +
+                    "),");
+        }
+
 
         //-- Retrieve security group information for the logged-in user
         sql.append("SecurityGroupInfo AS (\n" +
                 "    SELECT \n" +
                 "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS\n" +
-                "    FROM AC_SECURITY_GROUP WITH (NOLOCK)\n" +
-                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL WITH (NOLOCK) WHERE LOGINID = :loginId) -- Replace with parameter :userSecurityGroups\n" +
-                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "    FROM AC_SECURITY_GROUP "+lockString+"\n" +
+                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL "+lockString+" WHERE LOGINID = :loginId) -- Replace with parameter :userSecurityGroups\n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
                 "),");
 
         //-- Common Table Expression to check if any part number associated with an AMSN is proprietary ('T')
         sql.append("ProprietaryPartCheck AS (\n" +
                 "    SELECT DISTINCT AMSN\n" +
-                "    FROM AM_AUDIT_TO_PN AATP WITH (NOLOCK)\n" +
-                "    INNER JOIN ItemMasterInfo IMI WITH (NOLOCK) ON AATP.PART_NUMBER = IMI.PART_NUMBER\n" +
+                "    FROM AM_AUDIT_TO_PN AATP "+lockString+"\n" +
+                "    INNER JOIN ItemMasterInfo IMI "+lockString+" ON AATP.PART_NUMBER = IMI.PART_NUMBER\n" +
                 "    WHERE IMI.PROPRIETARY = 'T'\n" +
                 "),");
 
         //-- Determine if access is managed by site code
-        sql.append("ManageBySiteCode AS (\n" +
-                "    SELECT TOP 1 ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
-                "    FROM G_BUSINESS_UNIT WITH (NOLOCK) \n" +
-                "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
-                "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
-                "),");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            sql.append("ManageBySiteCode AS (\n" +
+                    "    SELECT TOP 1 ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT "+lockString+" \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    "),");
+        }else{
+            sql.append("ManageBySiteCode AS (\n" +
+                    "    SELECT ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT "+lockString+" \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
+                    "    AND ROWNUM = 1\n"+
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    "),");
+        }
+
 
         //-- Check if the supplier is restricted
         sql.append("RestrictSupplier AS (\n" +
                 "    SELECT RESTRICT_SUPPLIER AS restrictSupplier\n" +
-                "    FROM AC_IDS_BUM WITH (NOLOCK)\n" +
+                "    FROM AC_IDS_BUM "+lockString+"\n" +
                 "    WHERE LOGINID = :loginId \n" +
-                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
                 "),");
 
         //-- Retrieve supplier site codes for the logged-in user
         sql.append("SupplierSiteCodes AS (\n" +
                 "    SELECT SUPPLIER_NUMBER, SITE_CODE\n" +
-                "    FROM AC_ID_SUPPLIER_REL WITH (NOLOCK)\n" +
+                "    FROM AC_ID_SUPPLIER_REL "+lockString+"\n" +
                 "    WHERE LOGINID = :loginId \n" +
-                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits WITH (NOLOCK))\n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
                 "),");
 
         sql.append("FinalResults AS (\n" +
@@ -1347,42 +1377,42 @@ public class AuditDAO extends BaseDAO{
         sql.append(" \n");
 
         sql.append("FROM \n" +
-                "    AM_RECORD WITH (NOLOCK)\n" +
-                "LEFT JOIN G_VENDOR WITH (NOLOCK) ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
+                "    AM_RECORD "+lockString+"\n" +
+                "LEFT JOIN G_VENDOR "+lockString+" ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
                 "    AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
-                "LEFT JOIN G_CUSTOMER WITH (NOLOCK) ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n" +
+                "LEFT JOIN G_CUSTOMER "+lockString+" ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n" +
                 "    AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
-                "LEFT JOIN G_PROJECT WITH (NOLOCK) ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n" +
+                "LEFT JOIN G_PROJECT "+lockString+" ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n" +
                 "    AND (G_PROJECT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits))\n" +
-                "LEFT JOIN AC_IDS AC_IDS1 WITH (NOLOCK) ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n" +
-                "LEFT JOIN AC_IDS AC_IDS2 WITH (NOLOCK) ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n" +
-                "LEFT JOIN AC_IDS AC_IDS3 WITH (NOLOCK) ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n" +
-                "LEFT JOIN AC_IDS AC_IDS4 WITH (NOLOCK) ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n" +
-                "LEFT JOIN AM_AUDIT_TO_PN AM_AUDIT_TO_PN1 WITH (NOLOCK) ON (AM_RECORD.AMSN = AM_AUDIT_TO_PN1.AMSN)\n" +
+                "LEFT JOIN AC_IDS AC_IDS1 "+lockString+" ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS2 "+lockString+" ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS3 "+lockString+" ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS4 "+lockString+" ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n" +
+                "LEFT JOIN AM_AUDIT_TO_PN AM_AUDIT_TO_PN1 "+lockString+" ON (AM_RECORD.AMSN = AM_AUDIT_TO_PN1.AMSN)\n" +
                 "    AND (AM_AUDIT_TO_PN1.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT)\n" +
-                "LEFT JOIN ItemMasterInfo IMI WITH (NOLOCK) ON (AM_AUDIT_TO_PN1.PART_NUMBER = IMI.PART_NUMBER)");
+                "LEFT JOIN ItemMasterInfo IMI "+lockString+" ON (AM_AUDIT_TO_PN1.PART_NUMBER = IMI.PART_NUMBER)");
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
             sql.append("\n");
         }
-        sql.append("CROSS APPLY ExportControlActive ECA WITH (NOLOCK)");
+        sql.append("CROSS APPLY ExportControlActive ECA "+lockString+"");
         sql.append("WHERE (\n" +
                 "    -- Case 1: If manageBySiteCode is false and restrictSupplier is NULL, allow access\n" +
                 "    NOT EXISTS (\n" +
                 "        SELECT 1\n" +
-                "        FROM ManageBySiteCode WITH (NOLOCK)\n" +
+                "        FROM ManageBySiteCode "+lockString+"\n" +
                 "        WHERE manageBySiteCode = 'T'\n" +
                 "    )\n" +
                 "    OR NOT EXISTS (\n" +
                 "        SELECT 1\n" +
-                "        FROM RestrictSupplier WITH (NOLOCK)\n" +
+                "        FROM RestrictSupplier "+lockString+"\n" +
                 "        WHERE (restrictSupplier IS NOT NULL AND restrictSupplier <> '')\n" +
                 "    )\n" +
                 "\n" +
                 "    -- Case 2: If manageBySiteCode is true and supplier/sitecode is null, restrict access\n" +
                 "    OR NOT EXISTS (\n" +
                 "        SELECT 1\n" +
-                "        FROM ManageBySiteCode WITH (NOLOCK)\n" +
+                "        FROM ManageBySiteCode "+lockString+"\n" +
                 "        WHERE manageBySiteCode = 'T'\n" +
                 "        AND (AM_RECORD.SUPPLIER IS NULL OR AM_RECORD.SUPPLIER = '' OR AM_RECORD.SITE_CODE IS NULL OR AM_RECORD.SITE_CODE = '')\n" +
                 "    )\n" +
@@ -1390,7 +1420,7 @@ public class AuditDAO extends BaseDAO{
                 "    -- Case 3: If manageBySiteCode is true, check user supplier/sitecode list\n" +
                 "    OR EXISTS (\n" +
                 "        SELECT 1\n" +
-                "        FROM SupplierSiteCodes WITH (NOLOCK)\n" +
+                "        FROM SupplierSiteCodes "+lockString+"\n" +
                 "        WHERE SUPPLIER_NUMBER = AM_RECORD.SUPPLIER\n" +
                 "        AND SITE_CODE = AM_RECORD.SITE_CODE\n" +
                 "    )\n" +
@@ -1431,7 +1461,7 @@ public class AuditDAO extends BaseDAO{
                 "                    CASE \n" +
                 "                        WHEN EXISTS (\n" +
                 "                            SELECT 1 \n" +
-                "                            FROM SecurityGroupInfo WITH (NOLOCK) \n" +
+                "                            FROM SecurityGroupInfo "+lockString+" \n" +
                 "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
                 "                        ) THEN 0 -- Not restricted if allowed\n" +
                 "                        ELSE 1 -- Restricted if not allowed\n" +
@@ -1451,7 +1481,7 @@ public class AuditDAO extends BaseDAO{
                 "                        CASE\n" +
                 "\t                        \n" +
                 "                            -- Login ID / Country Match\n" +
-                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)) THEN\n" +
+                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+") THEN\n" +
                 "\t\t                                CASE\n" +
                 "\t\t\t                                \n" +
                 "\t\t\t                             --Item Master is Proprietary    \n" +
@@ -1460,8 +1490,8 @@ public class AuditDAO extends BaseDAO{
                 "\t\t                                    -- Export License Relation exists\n" +
                 "\t\t\t\t                                    WHEN EXISTS (\n" +
                 "\t\t\t\t                                        SELECT 1 \n" +
-                "\t\t\t\t                                        FROM ExportLicenses EL WITH (NOLOCK)\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)))\n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )\n" +
@@ -1475,8 +1505,8 @@ public class AuditDAO extends BaseDAO{
                 "\t\t                             \tCASE \n" +
                 "\t\t                             \t\t WHEN EXISTS (\n" +
                 "\t\t\t\t                                         SELECT 1 \n" +
-                "\t\t\t\t                                        FROM ExportLicenses EL WITH (NOLOCK)\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)))\n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )\n" +
@@ -1492,8 +1522,8 @@ public class AuditDAO extends BaseDAO{
                 "                                CASE\n" +
                 "                                    -- Security Group Proprietary On\n" +
                 "                                    WHEN EXISTS (  SELECT 1 \n" +
-                "\t\t\t\t                                        FROM ExportLicenses EL WITH (NOLOCK)\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes WITH (NOLOCK)))\n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
@@ -1509,7 +1539,7 @@ public class AuditDAO extends BaseDAO{
                 "                    WHEN IMI.PROPRIETARY = 'T' THEN\n" +
                 "                        CASE\n" +
                 "                            -- Security Group Proprietary On\n" +
-                "                            WHEN EXISTS (SELECT 1 FROM SecurityGroupInfo WITH (NOLOCK) WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
+                "                            WHEN EXISTS (SELECT 1 FROM SecurityGroupInfo "+lockString+" WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
                 "                            ELSE 0 -- Do Not Show Part\n" +
                 "                        END\n" +
                 "                    ELSE 1 -- Show Part\n" +
@@ -1522,14 +1552,14 @@ public class AuditDAO extends BaseDAO{
         //-- It's used to get the total count of records that match the criteria
         sql.append("CountCTE AS (\n" +
                 "    SELECT COUNT(*) AS TotalCount\n" +
-                "    FROM FinalResults WITH (NOLOCK)\n" +
+                "    FROM FinalResults "+lockString+"\n" +
                 "),\n");
 
         //-- PaginatedResults: This CTE selects all columns from FinalResults
         //-- It's used as the base for our paginated output
         sql.append("PaginatedResults AS (\n" +
                 "    SELECT *\n" +
-                "    FROM FinalResults WITH (NOLOCK)\n" +
+                "    FROM FinalResults "+lockString+"\n" +
                 ")");
 
         //-- Main SELECT statement: This combines the paginated results with the total count
@@ -1537,9 +1567,9 @@ public class AuditDAO extends BaseDAO{
                 "    PR.*,  -- Select all columns from PaginatedResults\n" +
                 "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
                 "FROM \n" +
-                "    PaginatedResults PR WITH (NOLOCK)\n" +
+                "    PaginatedResults PR "+lockString+"\n" +
                 "CROSS JOIN \n" +
-                "    CountCTE CC WITH (NOLOCK) \n" +
+                "    CountCTE CC "+lockString+"\n" +
                 "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
 
         if(sortSelector.isEmpty()){
@@ -1710,13 +1740,6 @@ public class AuditDAO extends BaseDAO{
                 dbColumnInfo.append(".");
                 dbColumnInfo.append(mappedColumn.get("columnName1"));
             }
-
-//            if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName2")){
-//                dbColumnInfo1.append(mappedColumn.get("dbName"));
-//                dbColumnInfo1.append(".");
-//                dbColumnInfo1.append(mappedColumn.get("columnName2"));
-//            }
-
 
             // Handle numbers and strings
             if (filterOptions.get(2).isNumber()) {
