@@ -1224,7 +1224,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.setScreenViewOnly();
                 } else if (!this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
+                        if (!this.domain.userHasEditAccess || !this.screenPerm ||
+                                !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
                                 this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
@@ -2181,16 +2182,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
                 this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
             }
-            this.openNcPopup(popupVal, !this.isPopupeditable(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
+            this.openNcPopup(popupVal, !this.isPopupEditable(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
-    isPopupeditable(): boolean {
-        return !this.isStatusViewOnly && !isObjectNullOrEmpty(this.ncRecord) && !isObjectNullOrEmpty(this.ncLineItem)
-            && (
-                this.ncRecord.ncStatus == 'WCL'
-                || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')
-            );
+    isPopupEditable(): boolean {
+        return !this.isStatusViewOnly && !this.isScreenViewOnly && !isObjectNullOrEmpty(this.ncRecord) && !isObjectNullOrEmpty(this.ncLineItem);
     }
 
     isPopupDetailsDisabled(): boolean {
