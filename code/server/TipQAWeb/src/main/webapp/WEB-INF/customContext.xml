@@ -194,6 +194,7 @@
         <security:intercept-url pattern="/dm/printReportHeader" access="permitAll"/>
         <security:intercept-url pattern="/cm/getDepartmentListForCodeMaintenance" access="permitAll"/>
         <security:intercept-url pattern="/saml/logout" access="permitAll"/>
+        <security:intercept-url pattern="/getDmViewerGridConfigFromGSetup" access="permitAll"/>
 
         <!-- dmviewer url ends -->
 

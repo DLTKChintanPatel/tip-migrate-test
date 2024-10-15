@@ -37,7 +37,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "dataSourceName":          "currentPopupData",
                 "maxlength":               5,
                 "cssClass":                "col-sm-6 tip-pop-up-box-1 form-control",
-                "cssClassLabel":           "col-sm-5",
+                "cssClassLabel":           "col-sm-4",
                 "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline",
             },
             {
@@ -52,7 +52,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "ngChangeEvent":           self.dataModified.bind(self),
                 "dataSourceName":          "currentPopupData",
                 "cssClass":                "col-sm-1",
-                "cssClassLabel":           "col-sm-8",
+                "cssClassLabel":           "col-sm-6",
                 "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline",
             },
             {
@@ -84,10 +84,11 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "maxlength":            255,
                 "height":               "150px",
-                "cssClass":             "col-sm-10",
-                "cssClassLabel":        "col-sm-2",
+                "cssClass":             "col-sm-11",
+                "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":      {"margin-bottom": "20px"}
+                "cssStyleParent":      {"margin-bottom": "20px"},
+                "cssStyleLabel":        {'left': 'calc(10% - 105px)'},
             },
             {
                 "id":                   "ncClsPopup1Mfg",
@@ -173,8 +174,9 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-6 form-control",
                 "cssClassLabel":        "col-sm-5",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":           {'margin-top': '15px'}
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssStyleParent":       {'margin-top': '15px'},
+                "cssStyle":             {"width": "120px"}
             },
             {
                 "id":                      "ncClsPopup1SeeComAbv",
@@ -183,9 +185,10 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-                "cssClassLabel":           "col-sm-8",
-                "cssClassParent":          "col-sm-5",
-                "cssStyleParent":           {'margin-top': '15px'}
+                "cssClassLabel":           "col-sm-7",
+                "cssClassParent":          "col-sm-9",
+                "cssStyleParent":          {'margin-top': '15px'},
+                "cssStyleLabel":           {"float": "right"}
             },
             {
                 "id":                   "ncClsPopup1LineItemCmplt",
@@ -200,8 +203,8 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "maxlength":            8,
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-4 form-control",
-                "cssClassLabel":        "col-sm-7",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassLabel":        "col-sm-5",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "cssStyle":              {"width": "120px"},
                 "cssStyleParent":        {'clear': 'both', 'margin-top': '10px'}
             },
@@ -220,7 +223,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-8 form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "cssStyle":                {"width": "140px"},
                 "cssStyleParent":           {'margin-top': '10px'}
             },
@@ -238,7 +241,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-6 form-control",
                 "cssClassLabel":        "col-sm-5",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "cssStyle":                {"width": "120px"},
                 "cssStyleParent":           {'margin-top': '10px'}
             },

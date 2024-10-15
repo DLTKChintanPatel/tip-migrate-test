@@ -12,7 +12,7 @@ DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @ex int;
 
-SELECT @filename = 'm240927a';
+SELECT @filename = 'm240927b';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
 BEGIN
