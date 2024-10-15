@@ -180,7 +180,7 @@
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="165" y="262" width="99" height="18" uuid="c95c9a81-95c5-442d-a77f-cd67c7a6f42a"/>
+				<reportElement x="165" y="262" width="25" height="18" uuid="c95c9a81-95c5-442d-a77f-cd67c7a6f42a"/>
 				<textFieldExpression><![CDATA[$F{compLvlFaultCorrected}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
@@ -199,7 +199,7 @@
 				<text><![CDATA[Reference Designator]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="265" y="262" width="281" height="18" uuid="0390b7d3-b8d3-4dd1-9217-9b8489433ab2"/>
+				<reportElement x="195" y="262" width="281" height="18" uuid="0390b7d3-b8d3-4dd1-9217-9b8489433ab2"/>
 				<textFieldExpression><![CDATA[$F{compLvlfaultCorrectedDesc}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">

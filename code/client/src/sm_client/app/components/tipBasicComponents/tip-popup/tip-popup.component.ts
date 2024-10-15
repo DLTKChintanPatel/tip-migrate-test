@@ -210,13 +210,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     "lineNumber": this.lineNumber
                 };
                 return this.tipPopupService.getTipPopupData(params).subscribe(data => {
-                    if (data.message && data.messageType !== 'info') {
+                    if (data.message) {
                         this.showWarningMessage(data.message);
-                    } else {
-                        if (data.message && data.messageType === 'info') {
-                            this.showWarningMessage(data.message);
-                        }
-                        
+                    } 
+                    if (!data.message || data.messageType === 'info') {                        
                         if(fromAuditTrail) {
                             this.currentPopupHistDataList = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model] : [];
                         } else {
@@ -361,7 +358,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.dataEdited = false;
         this.isDataSaveEnabled = true;
 
-        await this.getPopupData(false)
+        await this.getPopupData(false);
         await this.preparePopupSpecificData();
         this.populateDropDownValues();
         this.updateViews();
@@ -881,7 +878,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.selectedFieldForFindForm = selectedFieldForFindForm
         this.selectedFieldDesc = selectedFieldDesc;
         this.causeCodeFindForm.loadComponent().then(element => {
-            element.showFindForm(this.moduleType, )
+            element.showFindForm(this.moduleType, false);
         })
     }
 
