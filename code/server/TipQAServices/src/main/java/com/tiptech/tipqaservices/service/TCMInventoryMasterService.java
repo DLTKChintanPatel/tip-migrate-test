@@ -1974,7 +1974,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, ")
                 .add("TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ")
                 .add("TCM_INVENTORY.HANDLING_LIFE_MINUTES, ")
-                .add("TCM_INVENTORY.INVENTORY_STATUS, ")
+                .add("TCM_TRANSACTION.INVENTORY_STATUS, ")
                 .add("TCM_TRANSACTION.ALLOCATION_STATUS, ")
                 .add("TCM_INV_STAT.DESCRIPTION as InvStatDesc, ")
                 .add("TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc, ")

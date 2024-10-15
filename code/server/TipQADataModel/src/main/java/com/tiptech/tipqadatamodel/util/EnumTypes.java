@@ -1358,7 +1358,11 @@ public final class EnumTypes {
 
         public static String getDisplayValue(String shelfLifeCalcDateType) {
             try {
-                return SHELF_LIFE_CALC_DATE_TYPE.valueOf(shelfLifeCalcDateType).displayValue;
+                if(StringHelper.isNullorEmpty(shelfLifeCalcDateType)) {
+                    return "-";
+                } else {
+                    return SHELF_LIFE_CALC_DATE_TYPE.valueOf(shelfLifeCalcDateType).displayValue;
+                }
             } catch (IllegalArgumentException e) {
                 return "-";
             }
