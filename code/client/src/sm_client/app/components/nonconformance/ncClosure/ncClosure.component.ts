@@ -22,7 +22,7 @@ import lodash from "lodash";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -2181,14 +2181,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
                 this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
+            this.openNcPopup(popupVal, !this.isPopupeditable(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
-    isPopupViewOnly(): boolean {
-        return this.ncRecord.ncStatus != 'WCL'
-        || this.objectIsNullOrEmpty(this.ncLineItem)
-        || this.isStatusViewOnly ;
+    isPopupeditable(): boolean {
+        return !this.isStatusViewOnly && !isObjectNullOrEmpty(this.ncRecord) && !isObjectNullOrEmpty(this.ncLineItem)
+            && (
+                this.ncRecord.ncStatus == 'WCL'
+                || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')
+            );
     }
 
     isPopupDetailsDisabled(): boolean {
