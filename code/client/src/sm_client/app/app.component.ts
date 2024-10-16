@@ -1106,7 +1106,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.uiRouter.stateService.go("app.dashboard");
     }
 
-    switchApplication(moduleId, confirm) {
+    switchApplication() {
         if (this.userData.moduleId == 'SFE') {
             console.log("Switching to TIPQA");
             this.loadUserOnSwitching("TIPQA");
