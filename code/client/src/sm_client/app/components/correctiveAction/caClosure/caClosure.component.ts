@@ -145,9 +145,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
-			if (assignTo && typeof assignTo === 'string') {
+			if (assignTo?.payload?.assignTo && typeof assignTo.payload.assignTo === 'string') {
 				console.log("child", assignTo);
-				this.process(assignTo);
+				this.process(assignTo.payload.assignTo);
 			} else {
 				this.process();
 			}
@@ -160,6 +160,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
 			this.setLanguageFromUiConfiguration();
 		});
+
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.domain.clearMemoText();
+			this.activate();
+        });
 
 	}
 
@@ -1519,7 +1525,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }

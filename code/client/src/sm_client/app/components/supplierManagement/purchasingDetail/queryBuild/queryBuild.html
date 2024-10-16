@@ -179,9 +179,11 @@
                                 <label for="routeCode" style="float:right" >{{vari[0].ROUTE_CODE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <select class="form-control input-sm" id="routeCode" [(ngModel)]="purchaseData.routeCode" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:14')">
-                                    <option *ngFor="let x of purchasingDetailService.routeCodeList" [value]="x">{{x}}</option>
-                                </select>
+                            <input id='routeCode' type="text" class="form-control uppercase"  [(ngModel)]="purchaseData.routeCode"  
+                            (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:14')" >
+                            <span (click)="findRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 0px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                             </div>
                         </div>
                         <div class="col-sm-12">
@@ -321,3 +323,6 @@
 <tip-part-criticality-find-form 
     [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"> 
 </tip-part-criticality-find-form>
+
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+                          (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>

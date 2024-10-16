@@ -68,6 +68,8 @@ import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
+import { AuditListComponent } from '../auditList/auditList.component';
+import { Subscription } from 'rxjs';
 
 type SetParamsType = {
     supplier?: string,
@@ -235,6 +237,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+
+    
     
     constructor(private auditIdentificationService: AuditIdentificationService, 
             public auditProcessService: AuditProcessService,
@@ -387,7 +391,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             setTimeout(() => {
             this.setAuditIdentificationReadOnlyWhenApproved();
             }, 0);
-        }
+        }  
     }
 
     reflectChangesInAmTypeRecord() {
@@ -458,7 +462,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 this.unlockAudit(false);
                 this.domain.stateToReturn = null;
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 return true;
             case "tip:download":
@@ -1807,7 +1811,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.lookUpUIElementById.get("supplier").isReadOnly = true;
                 this.lookUpUIElementById.get("vname").isReadOnly = true;
                 this.lookUpUIElementById.get("location").isReadOnly = true;
-                this.lookUpUIElementById.get("project").isReadOnly = true;
             }
         }
     }

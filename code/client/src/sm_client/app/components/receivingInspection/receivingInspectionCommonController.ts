@@ -1,4 +1,3 @@
-// LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
 'use strict';
 import $log from 'hlog';
 import { NotificationService } from '../../common/notification/notification.service';
@@ -6,7 +5,7 @@ import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -14,7 +13,7 @@ import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
+import { ExtendedRiTransctDTO, RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusResponseDTO.model';
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
@@ -22,13 +21,10 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
-import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
-import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -755,10 +751,10 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         return false;
     }
 
-    checkGoingToStateToSaveModifiedData (goingToState: string) {
+    checkLeavingStateToSaveModifiedData (leavingState: string) {
         let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
         for( let i = 0 ; i < tabs.length; i++ ) {
-            if(goingToState.includes(tabs[i])) {
+            if(leavingState.includes(tabs[i])) {
                 return this.domain.recordIsEdited;;
             }
         }
@@ -840,6 +836,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     }
 
     checkRecordLockStatus(lockSn) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -870,6 +867,10 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
                     this.updateLockStatus(0, false);
                 }
                 return result;
@@ -922,7 +923,8 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.checkGoingToStateToSaveModifiedData(transitionInfo.goingToState)) {
+                $log.info("leavingState=", transitionInfo.leavingState);
+                if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
                     doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -998,7 +1000,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         let hostNumberByQty = {};
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
             this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
-            !isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost)) {
+            this.isHostNumberPopulationRequired()) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
                     hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
@@ -1015,6 +1017,17 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                 });
             }
         }
+    }
+
+    isHostNumberPopulationRequired() {
+        let isTraceFromHostNotEmpty = !isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost);
+        let isOracleMrpType = this.domain.modifiedRiIdentRec.riRecord.hostMrpType === 'ORACLE';
+        let sendLotOrSerialToOracle = (this.userData?.businessUnitObj?.oraMaterialLotTransaction == 'T' || 
+            this.userData?.businessUnitObj?.oraRiSerialTrans == 'T');
+        if (isTraceFromHostNotEmpty || (isOracleMrpType && sendLotOrSerialToOracle)) {
+            return true;
+        }
+        return false;
     }
 
     getNextAvailableHostOrderNumber(hostNumberByQty, qtySn) {
@@ -1478,23 +1491,23 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     }
 
     getUniqueTraceableElementList() {
-        let list: RiTransactDTO[] = this.domain.modifiedRiIdentRec.transactList ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList) : [];
+        let list: ExtendedRiTransctDTO[] = this.domain.modifiedRiIdentRec.transactList ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList) : [];
         let traceableElementMap = new Map();
-        let serialsAdded: string[] = [];
         list.forEach(item => {
             if (item.lotCode || item.heatCode || item.dateCode) {
                 let key = this.getUniqueKeyOfTraceableElement(item);
                 if (!traceableElementMap.has(key)) {
+                    item.serialsAdded = [];
                     if (item.beginningSn) {
-                        serialsAdded.push(item.beginningSn);
+                        item.serialsAdded.push(item.beginningSn);
                     }
                     traceableElementMap.set(key, item);
                 } else {
                     let mapItem = traceableElementMap.get(key);
                     item.qtySn += mapItem.qtySn;
-                    serialsAdded = mapItem.serialsAdded;
+                    item.serialsAdded = mapItem.serialsAdded;
                     if (item.beginningSn) {
-                        serialsAdded.push(item.beginningSn);
+                        item.serialsAdded.push(item.beginningSn);
                     }
                     traceableElementMap.set(key, item);
                 }

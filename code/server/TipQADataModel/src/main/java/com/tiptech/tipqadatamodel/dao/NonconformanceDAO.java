@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -87,13 +86,13 @@ import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPOLineDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -115,8 +114,13 @@ import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
-import java.util.*;
-import java.util.logging.Level;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -6848,7 +6852,7 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setNcPn( (String)item[5] );
         nonconform.setNcSummary( (String)item[6] );
         nonconform.setNcPo( (String)item[7] );
-        nonconform.setNcLn( (Long)item[8] );
+        nonconform.setNcLn( isNull(item[8]) ? null :  ((BigDecimal)item[8]).longValue() );
         nonconform.setReleaseNum( isNull(item[9]) ? null :  ((BigDecimal)item[9]).longValue() );
         nonconform.setDateCheckedOut( (Date)item[10] );
         nonconform.setCheckedOutBy( (String)item[11] );
@@ -6905,5 +6909,48 @@ public class NonconformanceDAO extends BaseDAO {
         Date filterDate = DateUtils.addOrSubtractMonths(startDateOfMonth, -Math.toIntExact(months));
         conditions.add(new QueryCondition(ConditionType.GT, "ncDateCreat", filterDate));
         return String.valueOf(queryList(Nonconform.class, conditions).size());
+    }
+
+    public String getNcPartNumber(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteria = builder.createQuery(String.class);
+        Root<Nonconform> root = criteria.from(Nonconform.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+        criteria.select(root.get("ncPn")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getSingleResult();
+    }
+
+    public List<SupplierPOLineDTO> getSupplierPOList(String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append( "SELECT DISTINCT \n" );
+        sql.append( "    RI.SUPPLIER, GV.V_NAME, RI.PO_NUMBER, RI.LINE_NUMBER, \n" );
+        sql.append( "    RI.LOT_QTY, RI.WDS_PROJECT, RI.DATE_REC \n" );
+        sql.append( "FROM \n" );
+        sql.append( "    RI_RECORD RI, G_VENDOR GV \n" );
+        sql.append( "WHERE \n" );
+        sql.append( "    (RI.SUPPLIER = GV.V_NUMBER) \n" );
+        sql.append( "    AND (PART_NUMBER = :part) \n" );
+        sql.append( "    AND (SUPPLIER <> ' ') \n" );
+        sql.append( "    AND (PO_NUMBER <> ' ') \n" );
+        sql.append( "    AND (LINE_NUMBER <> 0) \n" );
+        sql.append( "ORDER BY \n" );
+        sql.append( "    SUPPLIER \n" );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("part", partNumber);
+        List<Object[]> resultList = query.list();
+        List<SupplierPOLineDTO> supplierPOLineDTOList = new ArrayList<>();
+        for(Object[] objList: resultList) {
+            SupplierPOLineDTO supplierPOLineDTO = new SupplierPOLineDTO(objList);
+            supplierPOLineDTOList.add(supplierPOLineDTO);
+        }
+        return supplierPOLineDTOList;
     }
 }

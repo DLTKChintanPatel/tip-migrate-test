@@ -16,4 +16,5 @@ export interface DefectDTO {
     componentPart?: string;
     componentSerial?: string;
     refDesignator?: string;
+    attachmentGrp?: number;
 }

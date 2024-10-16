@@ -533,9 +533,7 @@ public class ChangeManagementService {
             if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())) {
                 fails.put("changeDisposition", "V");
             }
-            if ("T".equals(cmTypeHist.getReqDmNumber()) && cmRecord.getDmNum() == null) {
-                fails.put("dmNum", "V");
-            }
+
         }
         if ("T".equals(cmTypeHist.getReqReasonForChange()) && (cmRecord.getReasonChangeMtsn() == 0)) {
             fails.put("reasonForChangeComment", "V");
