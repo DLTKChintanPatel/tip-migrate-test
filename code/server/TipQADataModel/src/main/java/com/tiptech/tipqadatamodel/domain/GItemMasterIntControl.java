@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  *
@@ -23,6 +29,11 @@ public class GItemMasterIntControl {
     private String lifeLimited;
     private BigDecimal lifeLimit;
     private BigDecimal lifeLimitWarnAt;
+    private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date dateModified;
+    private long revision;
 
     public long getgItemMasterIntControlPk() {
         return gItemMasterIntControlPk;
@@ -99,4 +110,27 @@ public class GItemMasterIntControl {
         this.lifeLimitWarnAt = lifeLimitWarnAt;
     }
 
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
 }

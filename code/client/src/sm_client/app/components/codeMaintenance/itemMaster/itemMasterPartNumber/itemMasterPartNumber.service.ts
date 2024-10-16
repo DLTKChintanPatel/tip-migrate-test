@@ -3,9 +3,6 @@ import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {
-    GetItemMasterUiConfigRequestDTO
-} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 import {CustomDataSaveRequestDTO} from "../../../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import {
@@ -67,12 +64,6 @@ export class ItemMasterPartNumberService {
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
         return this.angularDataService.getAllCustomElements(params).pipe(
-            map(response => response.body)
-        );
-    }
-
-    getItemMasterUiConfig(params: GetItemMasterUiConfigRequestDTO) {
-        return this.angularDataService.getItemMasterUiConfig(params).pipe(
             map(response => response.body)
         );
     }

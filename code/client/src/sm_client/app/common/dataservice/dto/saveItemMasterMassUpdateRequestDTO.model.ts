@@ -1,6 +1,6 @@
-import { GItemMaster } from '../domain/gItemMaster.model';
+import { ItemMasterDTO } from "./itemMasterDTO.model";
 export interface SaveItemMasterMassUpdateRequestDTO {
-    itemMasterList?: GItemMaster[];
+    itemMasterList?: ItemMasterDTO[];
     clearPartFamily?: string;
     serialPattern?: string;
     partFamily?: string;
