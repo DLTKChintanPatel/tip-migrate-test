@@ -458,24 +458,4 @@ public class UtilDAO extends BaseDAO {
         }
         return;
     }
-
-    public <E, T> void saveOrUpdateWithAudit(E updatedRecord, boolean isNewRecord, Class<T> auditClass)
-            throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
-        saveOrUpdateWithAudit(List.of(updatedRecord), isNewRecord, auditClass);
-    }
-
-    public <E, T> void saveOrUpdateWithAudit(List<E> updatedRecords, boolean isNewRecord, Class<T> auditClass)
-            throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
-        Session session = sessionFactory.getCurrentSession();
-        for (E updatedRecord: updatedRecords) {
-            if (isNewRecord) {
-                session.persist(updatedRecord);
-            } else {
-                session.merge(updatedRecord);
-            }
-            T auditRecord = auditClass.getDeclaredConstructor().newInstance();
-            copyProperties(updatedRecord, auditRecord);
-            session.persist(auditRecord);
-        }
-    }
 }

@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -129,9 +128,6 @@ public class ItemMasterService {
 
     @Autowired
     private CustomElementDAO customElementDAO;
-
-    @Autowired
-    private UtilDAO utilDAO;
 
     final static Logger logger = LogManager.getLogger( ItemMasterService.class );
 
@@ -454,12 +450,12 @@ public class ItemMasterService {
                     element.setProcessCode("N/A");
                 }
                 element.setRevision(1);
-                utilDAO.saveOrUpdateWithAudit(element, true, GPnToOperationAudit.class);
+                itemDAO.saveOrUpdateWithAudit(List.of(element), true, GPnToOperationAudit.class);
             } else {
                 if (Boolean.TRUE.equals(element.getIsModified())) {
                     element.setDateModified(dateUtils.getCurrentUTCDate());
                     element.setRevision(element.getRevision() + 1);
-                    utilDAO.saveOrUpdateWithAudit(element, false, GPnToOperationAudit.class);
+                    itemDAO.saveOrUpdateWithAudit(List.of(element), false, GPnToOperationAudit.class);
                 }
             }
         }
@@ -658,8 +654,8 @@ public class ItemMasterService {
             intervalControl.setDateModified(dateUtils.getCurrentUTCDate());
             intervalControl.setWhoModified(userInfo.getLoginId());
         }
-        utilDAO.saveOrUpdateWithAudit(newIntervalControlList, true, GItemMasterIntControlAudit.class);
-        utilDAO.saveOrUpdateWithAudit(saveUpdateIntervalControlList, false, GItemMasterIntControlAudit.class);
+        itemDAO.saveOrUpdateWithAudit(newIntervalControlList, true, GItemMasterIntControlAudit.class);
+        itemDAO.saveOrUpdateWithAudit(saveUpdateIntervalControlList, false, GItemMasterIntControlAudit.class);
         itemDAO.deleteObjects(deleteIntervalControlList);
         response.setIntervalControlList(itemDAO.getIntervalControl(req.getPartNumber(), req.getBusinessUnit()));
         return response;
@@ -714,8 +710,8 @@ public class ItemMasterService {
             relatedSegment.setWhoModified(userInfo.getLoginId());
             relatedSegment.setRevision(relatedSegment.getRevision() + 1);
         }
-        utilDAO.saveOrUpdateWithAudit(newRelatedSegmentList, true, GItemMasterRelSegmentAudit.class);
-        utilDAO.saveOrUpdateWithAudit(saveUpdateRelatedSegmentList, false, GItemMasterRelSegmentAudit.class);
+        itemDAO.saveOrUpdateWithAudit(newRelatedSegmentList, true, GItemMasterRelSegmentAudit.class);
+        itemDAO.saveOrUpdateWithAudit(saveUpdateRelatedSegmentList, false, GItemMasterRelSegmentAudit.class);
         itemDAO.deleteObjects(deleteRelatedSegmentList);
         response.setRelatedSegmentList(itemDAO.getRelatedSegmentList(req.getBusinessUnit(), req.getPartNumber(), null));
         return response;

@@ -43,8 +43,6 @@ import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecordHist;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.GAltItemAudit;
-import com.tiptech.tipqadatamodel.domain.GItemMasterAudit;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExtAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHoldAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterIntControlAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegmentAudit;
@@ -295,7 +293,7 @@ public class AuditTrailService {
         itemMasterHistTable.put(GAltItemAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
         itemMasterHistTable.put(GItemMasterRelSegmentAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
         itemMasterHistTable.put(GItemMasterIntControlAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
-        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.ITEM_MASTER.toString(), itemMasterHistTable);
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.IM.toString(), itemMasterHistTable);
     }
     
     private Map<String, List<String>> buildCompositeKeyMap(String compositeKeyFieldName, List<String> compositKeyFieldList) {
@@ -334,7 +332,7 @@ public class AuditTrailService {
             return getCmAuditTrailRecords(moduleParam, businessUnit);
         }
 
-        if (EnumTypes.MODULE_NAME.ITEM_MASTER.toString().equals(moduleName)) {
+        if (EnumTypes.MODULE_NAME.IM.toString().equals(moduleName)) {
             records = getItemMasterAuditTrailRecords(moduleParam, businessUnit);
         }
 
@@ -379,7 +377,7 @@ public class AuditTrailService {
             //4
             Map<String, Object> criteria = new HashMap<>();
             
-            if(auditTrailTables.get(classType).equals("toolNum") || EnumTypes.MODULE_NAME.ITEM_MASTER.toString().equals(moduleName)){
+            if(auditTrailTables.get(classType).equals("toolNum") || EnumTypes.MODULE_NAME.IM.toString().equals(moduleName)){
                 criteria.put(auditTrailTables.get(classType), moduleParam);
             }else if(auditTrailTables.get(classType).equals("receiverNum")){
                 //Exclusive for one case only
