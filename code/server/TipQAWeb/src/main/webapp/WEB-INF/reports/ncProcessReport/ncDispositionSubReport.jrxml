@@ -445,7 +445,7 @@
 				<subreportExpression><![CDATA["ncPurchasingPopup1.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="26">
+		<band height="26" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 70)]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="6" width="551" height="20" uuid="4d540f8d-4ca2-4573-adbb-7ba493f05e1d">
