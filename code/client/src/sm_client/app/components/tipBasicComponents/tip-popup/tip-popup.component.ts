@@ -167,7 +167,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
     }
 
-    allRequiredFieldsPopulatedForPopup(elements) : boolean {
+    allRequiredFieldsPopulatedForPopup(elements: TipQaUiElement[]) : boolean {
         let requiredFieldsPopulated = true;
         elements.forEach(element => {
             if (element.isRequired && isNullOrEmpty(this.currentPopupData[element.bindValue])) {
