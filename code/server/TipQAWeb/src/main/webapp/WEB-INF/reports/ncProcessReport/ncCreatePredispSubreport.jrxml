@@ -548,9 +548,6 @@
 				<subreportExpression><![CDATA["ncPredispPopup9Disc.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="32">
-			<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPop9List} != null)]]></printWhenExpression>
-		</band>
 		<band height="31" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean ($F{ncGenericPop13List} != null)]]></printWhenExpression>
 			<subreport isUsingCache="true" runToBottom="true">
@@ -597,7 +594,7 @@
 				<subreportExpression><![CDATA["ncCustInterfacePopup2SubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="23">
+		<band height="23" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 70)]]></printWhenExpression>
 			<subreport>
 				<reportElement x="4" y="3" width="522" height="20" uuid="166408ca-6ddb-459a-a3d5-fe40ca70b8e5">
