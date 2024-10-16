@@ -156,7 +156,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                             }
                         });
                     }
-                    if(!(this.screenIsViewOnly || this.isPreview) && this.allRequiredFieldsPopulatedForPopup()) {
+                    if(!(this.screenIsViewOnly || this.isPreview) && this.allRequiredFieldsPopulatedForPopup(this.currentPopupInfo.elements)) {
                         this.onOkClicked.emit({record: this.record, letter: this.letter});
                     }
                 } else {
@@ -167,11 +167,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
     }
 
-    allRequiredFieldsPopulatedForPopup() : boolean {
+    allRequiredFieldsPopulatedForPopup(elements: TipQaUiElement[]) : boolean {
         let requiredFieldsPopulated = true;
-        this.currentPopupInfo.elements.forEach(element => {
+        elements.forEach(element => {
             if (element.isRequired && isNullOrEmpty(this.currentPopupData[element.bindValue])) {
                 requiredFieldsPopulated = false;
+            }
+            if (lodash.size(element.subElements) > 0) {
+                requiredFieldsPopulated = requiredFieldsPopulated && this.allRequiredFieldsPopulatedForPopup(element.subElements);
             }
         });
         return requiredFieldsPopulated;
@@ -632,6 +635,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.validateNcWorkCenterPopupDataBeforeSaving();
         } else if(this.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7 && this.isRequired) {
             return this.validateNcDisPopup7DataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_1){
+            return this.validateNcGenericPopup1DataBeforeSaving();
         } else {
             return Promise.resolve(true);
         }
@@ -929,6 +934,20 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.dataModified();
         }
         this.updateViews();
+    }
+
+    validateNcGenericPopup1DataBeforeSaving() {
+        if(!this.isRequired) {
+            return Promise.resolve(true);
+        }
+        if(isNullOrUndefined(this.currentPopupData["techIdTest"])){
+            let errorMessage = this.getVariMessage("TEST_TECH_STAMP_NOT_POPULATED").replace('%s%',this.currentPopupData["ncLetter"] );
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        } else {
+            return Promise.resolve(true);
+        }
     }
 }
 
