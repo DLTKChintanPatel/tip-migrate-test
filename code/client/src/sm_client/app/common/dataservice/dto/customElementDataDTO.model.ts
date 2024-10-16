@@ -14,4 +14,5 @@ export interface CustomElementDataDTO {
     guiElementsFk?: number;
     pieceSequence?: number;
     isNewPieceDataRow?: boolean;
+    docRevision?: number;
 }
