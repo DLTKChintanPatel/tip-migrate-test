@@ -1621,7 +1621,7 @@ $screen-md-min: 992px !default;
         margin-left: 0 !important;
         margin-right: 45px !important; }
       .page-sidebar-closed .page-content-wrapper .page-content {
-        margin-left: 45px !important; }
+        margin-left: 0px !important; }
       .page-sidebar-closed .page-content-wrapper .no-margin {
         margin-left: 0px !important; }
       .page-sidebar-closed.page-sidebar-hide .page-content-wrapper .page-content {
@@ -2021,7 +2021,8 @@ $screen-md-min: 992px !default;
     height: auto !important; }
   /* Sidebar Closed */
   .page-sidebar-closed .page-sidebar {
-    width: 45px !important; }
+    width: 45px !important;
+    display: none !important; }
     .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed {
       /* sidebar */
       /* width: 45px !important; */
