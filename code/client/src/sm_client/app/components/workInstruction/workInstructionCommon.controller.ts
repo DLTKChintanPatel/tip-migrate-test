@@ -10,6 +10,9 @@ import BaseComponentController from '../baseComponent.controller';
 import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
+import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { WorkOrderQueryResult } from '../../common/dataservice/dto/workOrderQueryResult.model';
+import { RoutingListDTO } from '../../common/dataservice/dto/routingListDTO.model';
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
@@ -178,14 +181,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
-                                    if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
-                                        this.navigationToIpSpecificCriteriaTab();
-                                    } else {
-                                        this.navigateToSpecificInstructionTab();
-                                    }
-                                    // if (navigate) {
-                                    // }
+                                    this.proceedToNavigation();
                                 });
                         } else {
                             params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
@@ -194,28 +190,23 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
-                                    if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
-                                        this.navigationToIpSpecificCriteriaTab();
-                                    } else {
-                                        this.navigateToSpecificInstructionTab();
-                                    }
-                                    // if (navigate) {
-                                    // }
+                                    this.proceedToNavigation();
                                 });
                         }
                     } else {
-                        this.domain.dispatchEvent("OP_STEP_CHANGED");
-                        if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
-                            this.navigationToIpSpecificCriteriaTab();
-                        } else {
-                            this.navigateToSpecificInstructionTab();
-                        }
-                        // if (navigate) {
-                        // }
+                        this.proceedToNavigation();
                     }
                 }
             } );
+    }
+
+    proceedToNavigation() {
+        this.domain.dispatchEvent("OP_STEP_CHANGED");
+        if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
+            this.navigationToIpSpecificCriteriaTab();
+        } else {
+            this.navigateToSpecificInstructionTab();
+        }
     }
 
     navigationToIpSpecificCriteriaTab() {
@@ -388,8 +379,71 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         return this.domain.screenIsViewOnly || this.domain.workInstructions.selectedWo.planApprovalStatus !== "NEW";
     }
 
-    // loadUILayout(params : LoadLayoutRequestDTO){
-    //     super.loadUILayout(params);
-    // }   
+    prevRecord() {
+        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;         
+        this.setCurrentRecord(index - 1);
+    }
+
+    nextRecord() {
+        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;         
+        this.setCurrentRecord(index + 1);
+    }
+
+    firstRecord() {
+        this.setCurrentRecord(0);
+    }
+
+    lastRecord() {
+        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.woListGridData.length - 1 
+            : this.domain.routeListGridData.length - 1;         
+        this.setCurrentRecord(index);
+    }
+
+    setCurrentRecord(index: number) {
+        index = (index < 0) ? 0 : index;
+        let isRecordChanged = false;
+        if (this.domain.workInstructions.queryType == 'workOrder' && this.domain.woListGridData && this.domain.woListGridData.length > 1) {
+            index = (index > this.domain.woListGridData.length - 1) ? this.domain.woListGridData.length - 1 : index;                
+            this.domain.workInstructions.selectedWoIndex = index;
+            this.domain.workInstructions.selectedWo = this.domain.woListGridData[this.domain.workInstructions.selectedWoIndex];
+            isRecordChanged = true;
+        } else if (this.domain.workInstructions.queryType == 'routing' && this.domain.routeListGridData && this.domain.routeListGridData.length > 1) {
+            index = (index > this.domain.routeListGridData.length - 1) ? this.domain.routeListGridData.length - 1 : index;
+            this.domain.workInstructions.selectedRoutingIndex = index;
+            this.domain.workInstructions.selectedRouting = this.domain.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
+            isRecordChanged = true;
+        }
+        if (isRecordChanged) {
+            this.setHeader();
+            this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
+            this.domain.dispatchEvent("UPDATE_WORK_ORDER_SELECTION");
+            this.domain.dispatchEvent("WO_RECORD_CHANGED", true);
+            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+        }
+    }
+
+    allowPrev() {
+        let result = false;
+        if (this.domain.workInstructions.queryType == 'workOrder') {
+            result = this.domain.workInstructions.selectedWoIndex > 0;
+        } else if (this.domain.workInstructions.queryType == 'routing') {
+            result = this.domain.workInstructions.selectedRoutingIndex > 0;
+        }
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if (this.domain.workInstructions.queryType == 'workOrder') {
+            if ( this.domain.woListGridData ) {
+                result = (this.domain.workInstructions.selectedWoIndex < (this.domain.woListGridData.length - 1) ? true : false);
+            }
+        } else if (this.domain.workInstructions.queryType == 'routing') {
+            if ( this.domain.workInstructions.routingList ) {
+                result = (this.domain.workInstructions.selectedRoutingIndex < (this.domain.workInstructions.routingList.length - 1) ? true : false);
+            }
+        }
+        return result;
+    } 
    
 }

@@ -2,7 +2,7 @@
     <div style="padding-bottom: 10px" class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <button id='workInstructionListButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
+                <button id='workInstructionListButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrev()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button id='workInstructionListButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
@@ -11,7 +11,7 @@
                 <button id='workInstructionListButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button id='workInstructionListButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
+                <button id='workInstructionListButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNext()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
             </div>
