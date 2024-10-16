@@ -176,7 +176,7 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             "isReadOnly":           self.screenIsViewOnly,
             "dataSource":           self.currentPopupData,
             "dataSourceName":       "currentPopupData",
-            "isRequired":           false,
+            "isRequired":           self.isRequired,
             "bindValue":            "techIdTest",
             "maxlength":            8,
             "ngChangeEvent":        self.dataModified.bind(self),
