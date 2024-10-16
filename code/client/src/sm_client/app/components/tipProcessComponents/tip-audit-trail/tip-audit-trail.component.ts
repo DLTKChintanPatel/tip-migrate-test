@@ -266,7 +266,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
   private refreshGrids() {
     if (this.allAuditTrails && this.auditGridComponents) {
-      this.auditGridComponents.forEach(grid => grid.getGridInstance().refresh())
       setTimeout(() => {
         this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
       }, 100);
