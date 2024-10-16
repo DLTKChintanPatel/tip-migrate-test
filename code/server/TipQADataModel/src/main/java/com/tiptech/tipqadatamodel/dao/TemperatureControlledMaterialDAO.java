@@ -646,7 +646,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    TCM_INVENTORY.COMMENT_MTSN, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_PERFORMED, ");
-        sql.append("    TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("    TCM_TRANSACTION.INVENTORY_STATUS, ");
         sql.append("    TCM_TRANSACTION.ALLOCATION_STATUS, ");
         sql.append("    TCM_INV_STAT.DESCRIPTION as InvStatDesc, ");
         sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc, ");

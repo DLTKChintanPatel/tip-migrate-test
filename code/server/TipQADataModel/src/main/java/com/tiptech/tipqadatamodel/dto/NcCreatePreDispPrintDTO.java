@@ -60,6 +60,7 @@ public class NcCreatePreDispPrintDTO {
     private List<NcGenericPop10> ncPredispPop9List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
+    private List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
 
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
 
@@ -411,5 +412,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcGenericPop7List(List<NcGenericPop7> ncGenericPop7List) {
         this.ncGenericPop7List = ncGenericPop7List;
+    }
+
+    public List<NcFailureLevelPopupDTO> getNcFailureLevelPopupDTOList() {
+        return ncFailureLevelPopupDTOList;
+    }
+
+    public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
+        this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
     }
 }
