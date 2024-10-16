@@ -1421,6 +1421,7 @@ public class NonconformanceReportService {
             letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
         } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue()){
             letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
+            letter.setPopupId(popupId);
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_7.getValue()) {
             letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
@@ -1937,6 +1938,7 @@ public class NonconformanceReportService {
             letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
         } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue()) {
             letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
+            letter.setPopupId(popupId);
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
             letter.setPopupId(popupId);
             letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
