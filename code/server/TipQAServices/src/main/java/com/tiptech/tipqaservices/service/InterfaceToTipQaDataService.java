@@ -269,9 +269,6 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private ConfigurationService configurationService;
 
-    @Autowired
-    private UtilDAO utilDAO;
-
     private String errorSeparator = "___";
 
     private static final String separatorOfSecurityGroup = ",";
@@ -10975,7 +10972,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 altItem.setDateModified(dateUtils.getCurrentUTCDate());
                 altItem.setRevision(altItem.getRevision() + 1);
                 try {
-                    utilDAO.saveOrUpdateWithAudit(altItem, newRecord, GAltItemAudit.class);
+                    itemDAO.saveOrUpdateWithAudit(List.of(altItem), newRecord, GAltItemAudit.class);
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
