@@ -168,7 +168,8 @@
 				<textFieldExpression><![CDATA[$F{attachment}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="41" splitType="Stretch">
+		<band height="25" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement mode="Opaque" x="0" y="-20" width="148" height="18" backcolor="#A1A1A1" uuid="b4b7f14f-8e30-42e5-846c-62ad692dbab4">
 					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
@@ -230,7 +231,7 @@
 				<subreportExpression><![CDATA["ncConclusionPopupSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="50">
+		<band height="37">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="3930dbbb-47c0-49cc-ab2e-a556607c9462">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -253,7 +254,7 @@
 				<subreportExpression><![CDATA["ncClosurePop4.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="25">
+		<band height="17">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 19)]]></printWhenExpression>
 			<subreport>
@@ -265,9 +266,9 @@
 				<subreportExpression><![CDATA["ncConcessionProdPermitPopUp.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="37">
+		<band height="21">
 			<subreport>
-				<reportElement positionType="Float" x="3" y="20" width="550" height="17" uuid="2f0ef476-3b0e-4797-9073-e9879a486861">
+				<reportElement positionType="Float" x="3" y="4" width="550" height="17" uuid="2f0ef476-3b0e-4797-9073-e9879a486861">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($F{ncPdPopups} != null)]]></printWhenExpression>
@@ -276,7 +277,7 @@
 				<subreportExpression><![CDATA["ncPurchasingPopup1.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="50">
+		<band height="20">
 			<subreport>
 				<reportElement x="0" y="0" width="555" height="20" uuid="e7dbbe63-d9ab-45b2-8f21-fb80c4a6e4a9"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenPopup1List})]]></dataSourceExpression>
@@ -290,14 +291,14 @@
 				<subreportExpression><![CDATA["ncPredispPopup9DispClosure.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="44">
+		<band height="23" splitType="Immediate">
 			<subreport>
-				<reportElement x="2" y="10" width="568" height="20" uuid="5113b941-285a-4ead-85d2-a2fdd1489bb6"/>
+				<reportElement x="2" y="3" width="568" height="20" uuid="5113b941-285a-4ead-85d2-a2fdd1489bb6"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncClsPopup1List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncClsPopup1.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="25" splitType="Stretch">
+		<band height="20" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[new Boolean ($F{ncCustInterfacePopupList} != null)]]></printWhenExpression>
 			<subreport>
@@ -326,7 +327,7 @@
 				<subreportExpression><![CDATA["ncCustInterfacePopup2SubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="25">
+		<band height="25" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 70)]]></printWhenExpression>
 			<subreport>
 				<reportElement x="1" y="5" width="555" height="20" uuid="dba5777c-b116-4127-87cc-9f85f8f317cc">

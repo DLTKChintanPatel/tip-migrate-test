@@ -73,6 +73,7 @@ import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { NcSerialMaster } from "../../common/dataservice/domain/ncSerialMaster.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -2304,6 +2305,12 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     }
 
+    prepareAdditionalDataForFailureLevel(additionalParams: PopupAdditionalParamsType, assignedSerialNumbers: string[], selectedDefectCode: GDefectCodesExtended): void {
+        additionalParams.parentNcSerialNum = assignedSerialNumbers?.length > 0 ? assignedSerialNumbers[0] : "";
+        additionalParams.parentNcDefectCode = selectedDefectCode?.defectCode ? selectedDefectCode.defectCode : "";
+        additionalParams.parentNcDefectCodeDesc = selectedDefectCode?.defLongDesc ? selectedDefectCode.defLongDesc : "";
+    }
+    
     populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
             "siteCodeList": this.domain.popupCodeSetupData.gDllCodes

@@ -74,7 +74,7 @@ export const ncClsPopup1: TipPopupUiElement = {
             },
             {
                 "id":                   "ncClsPopup1Comments",
-                "elementType":          "tippopuptextarea",
+                "elementType":          "tippopuptextareawithouthtml",
                 "displayLabelID":       "COMMENTS",
                 "isVisible":            true,
                 "isReadOnly":           self.screenIsViewOnly,

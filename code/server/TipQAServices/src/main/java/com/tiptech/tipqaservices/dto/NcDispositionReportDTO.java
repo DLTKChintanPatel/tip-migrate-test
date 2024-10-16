@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
@@ -88,6 +89,7 @@ public class NcDispositionReportDTO {
     private boolean showCauseCode;
     private boolean showDisp;
     private List<NcGenericPop10> ncPredispPop9List;
+    List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
 
     private List<NcGenericPop13> ncGenericPop13List;
 
@@ -511,5 +513,13 @@ public class NcDispositionReportDTO {
 
     public void setNcGenericPop7List(List<NcGenericPop7> ncGenericPop7List) {
         this.ncGenericPop7List = ncGenericPop7List;
+    }
+
+    public List<NcFailureLevelPopupDTO> getNcFailureLevelPopupDTOList() {
+        return ncFailureLevelPopupDTOList;
+    }
+
+    public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
+        this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
     }
 }
