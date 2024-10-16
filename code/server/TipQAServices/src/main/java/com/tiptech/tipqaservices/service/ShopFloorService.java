@@ -2970,12 +2970,14 @@ public class ShopFloorService {
             GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), buList, session);
             List<GSerialAssignDTO> serialList = request.getSerialAssignments();
             GSerialAssignDTO lastDto = null;
-            if (serialList.size() > 0) {
+            if (!serialList.isEmpty()) {
                 lastDto = serialList.get(serialList.size() - 1);
                 // 41243 - No need to update last Serial Number used of child record
                 if (isNullorEmpty(gItemMaster.getPartFamily()) || gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())){
                     gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
-                    itemDAO.updateItemMaster(gItemMaster);
+                    gItemMaster.setDateModified(dateUtils.getCurrentUTCDate());
+                    gItemMaster.setWhoModified(userInfo.getLoginId());
+                    itemDAO.saveOrUpdateItemMasterWithAudit(gItemMaster, null, session);
                 }
                 if ("F".equals(gItemMaster.getSerialNumberUniqueness()) && !gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
                     GItemMaster gItemMasterFamily = itemDAO.getItemMaster(gItemMaster.getPartFamily(), buList, session);
@@ -2983,7 +2985,9 @@ public class ShopFloorService {
                         GItemMaster gItemMasterFamilyCopy = new GItemMaster();
                         BeanUtils.copyProperties(gItemMasterFamily, gItemMasterFamilyCopy);
                         gItemMasterFamilyCopy.setLastSerialNumberUsed(lastDto.getSerialNum());
-                        itemDAO.updateItemMaster(gItemMasterFamilyCopy);
+                        gItemMasterFamilyCopy.setDateModified(dateUtils.getCurrentUTCDate());
+                        gItemMasterFamilyCopy.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMasterWithAudit(gItemMasterFamilyCopy, null, session);
                     }
                 }
             }
@@ -2997,6 +3001,9 @@ public class ShopFloorService {
                     } else {
                         GItemMaster gItemMasterFam = itemDAO.getItemMaster(cp.getPartNumber(), buList, session);
                         gItemMasterFam.setLastSerialNumberUsed(lastDto.getCustSerialNumber());
+                        gItemMasterFam.setDateModified(dateUtils.getCurrentUTCDate());
+                        gItemMasterFam.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMasterWithAudit(gItemMasterFam, null, session);
                     }
                 }
             }
@@ -3265,6 +3272,9 @@ public class ShopFloorService {
                     }
                     if (gItemMasterCust != null) {
                         gItemMasterCust.setLastSerialNumberUsed(newsn.get(nsize - 1));
+                        gItemMasterCust.setDateModified(dateUtils.getCurrentUTCDate());
+                        gItemMasterCust.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMasterWithAudit(gItemMasterCust, null, session);
                     } else {
                         custPartRel.setLastSerialNumberUsed(newsn.get(nsize - 1));
                     }

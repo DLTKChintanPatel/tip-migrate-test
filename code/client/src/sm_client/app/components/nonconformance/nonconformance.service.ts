@@ -146,10 +146,6 @@ export class NonconformanceService {
         return this.angularDataService.getAllCustomElements(request).pipe(map(result => result.body));
     }
 
-    getSavedCustomElementAuditDataForNc(request: NcCustomDataGetRequestDTO) {
-        return this.angularDataService.getSavedCustomElementAuditDataForNc(request).pipe(map(result => result.body));
-    }
-
     getMemoText(request: MemoRequestDTO) {
         return this.angularDataService.getMemoText(request).pipe(map(result => result.body));
     }

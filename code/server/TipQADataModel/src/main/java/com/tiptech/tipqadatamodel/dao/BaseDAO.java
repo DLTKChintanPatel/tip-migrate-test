@@ -18,8 +18,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -28,6 +28,8 @@ import jakarta.persistence.criteria.Order;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Expression;
+
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -730,5 +732,21 @@ public class BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    @Transactional
+    public <E, T> void saveOrUpdateWithAudit(List<E> updatedRecords, boolean isNewRecord, Class<T> auditClass)
+            throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
+        Session session = sessionFactory.getCurrentSession();
+        for (E updatedRecord: updatedRecords) {
+            if (isNewRecord) {
+                session.persist(updatedRecord);
+            } else {
+                session.merge(updatedRecord);
+            }
+            T auditRecord = auditClass.getDeclaredConstructor().newInstance();
+            BeanUtils.copyProperties(updatedRecord, auditRecord);
+            session.persist(auditRecord);
+        }
     }
 }
