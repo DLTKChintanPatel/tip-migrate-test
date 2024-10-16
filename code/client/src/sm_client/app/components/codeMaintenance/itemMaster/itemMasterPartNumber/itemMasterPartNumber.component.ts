@@ -2182,6 +2182,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
+                "id":             "revision",
+                "elementType":    "input",
+                "displayLabelID": "REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSource":     this.itemMasterRecord,
+                "bindValue":      "revision",
+                "helpdoc_key":    "REVISION"
+            },
+            {
                 "id": "dateModified",
                 "elementType": "date",
                 "displayLabelID": "DATE_REVISED",
