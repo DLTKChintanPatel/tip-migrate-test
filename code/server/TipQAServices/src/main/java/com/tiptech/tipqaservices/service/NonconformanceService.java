@@ -71,6 +71,8 @@ import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -223,6 +225,7 @@ import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
@@ -245,6 +248,7 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -514,6 +518,9 @@ public class NonconformanceService {
 
     @Autowired
     private GDllCodesDAO gDllCodesDao;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2216,6 +2223,7 @@ public class NonconformanceService {
             if(!isNullorEmpty(forceProcessPre)) {
                 ncline.setProcessCode(forceProcessPre);
             }
+            ncline.setAttachmentGrp(defect.getAttachmentGrp());
 
             nclines.add(ncline);
         }
@@ -4607,6 +4615,13 @@ public class NonconformanceService {
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
 
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
+
+        String popupValidationMessage = this.validatePopupBeforeProcess(originalStatus, ncTypeHistObj, req.getNcsn(), req.getBusinessUnit());
+        if(!isNullorEmpty(popupValidationMessage)) {
+            response.setMessage(popupValidationMessage);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
 
         String caMessage = checkCaNumberNeeded(nonconformObj, ncTypeHistObj, businessUnitList);
 
@@ -8346,8 +8361,15 @@ public class NonconformanceService {
 
         ipResponse.getIpRec().setQtyMrb(ncrQty);
 
+        IpRecord ipRecord = inspectionDAO.getIpRecord(nonconformRec.getBusinessUnit(), ipResponse.getIpRec().getIpsn() );
+        IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+        boolean isCompleteInspection = true;
+        if ("F".equals(ipRecord.getIptype()) && "T".equals(ipType.getFirstReceipt()) && "A".equals(ipType.getFaiProcessType())) {
+            isCompleteInspection = false;
+        }
+
         SaveInspectionRowRequestDTO inspectionRequest = new SaveInspectionRowRequestDTO(ipResponse.getIpRec().getIpsn(),
-                true,
+                isCompleteInspection,
                 ipResponse.getIpRec().getInspStatus(),
                 ipResponse.getIpRec().getQtyAccepted(),
                 ipResponse.getIpRec().getQtyScrap(),
@@ -8369,8 +8391,7 @@ public class NonconformanceService {
         }
         boolean isSerializedInspection = ( inspectionRequest.getSerialNumbers() != null && !inspectionRequest.getSerialNumbers().isEmpty() );
         if (isSerializedInspection && inspectionRequest.isIsCompleting()) {
-            IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionRequest.getBusinessUnit(), inspectionRequest.getIpsn() );
-            IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+            ipRecord = inspectionDAO.getIpRecord(inspectionRequest.getBusinessUnit(), inspectionRequest.getIpsn() );
             if ("T".equals(ipType.getCreateSnTransRecord())) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : inspectionRequest.getSerialNumbers() ) {
                     IpTransact ipTransact = transactionDAO.getIpTransact(inspectionRequest.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
@@ -8394,6 +8415,8 @@ public class NonconformanceService {
 
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
+        }else if(!inspectionRequest.isIsCompleting()){
+            response = "COMPLETE_LINKED_FAI_FROM_IP";
         }else if(inspectionResponse.isOperationStepComplete()){
             response = "OPERATION_COMPLETED";
         }
@@ -8440,6 +8463,7 @@ public class NonconformanceService {
 
         String response = new String();
         RiRecord riRecord = receivingDAO.getRiRecord(nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn(), null);
+        RiSetup riSetup = riSetupDAO.getSiConfig(nonconformRec.getBusinessUnit());
         RiFirstArticle faInsp = riFirstArticleDAO.getRiFirstArticle(nonconformRec.getModLinkSn(), nonconformRec.getBusinessUnit());
         List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
         //update Ri Record Quantitys
@@ -8493,8 +8517,14 @@ public class NonconformanceService {
         riRequest.setRisn(nonconformRec.getModLinkSn());
         riRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         // updated what closes ri
-        if(riRecord.getQtyOpen() != null && riRecord.getQtyMrb() != null && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) == 0 && riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) {
+        boolean isCompleteInspection = true;
+        if ("T".equals(riSetup.getFirstReceipt()) && "F".equals(riRecord.getIitype())) {
+            isCompleteInspection = false;
+        }
+        if(isCompleteInspection && riRecord.getQtyOpen() != null && riRecord.getQtyMrb() != null && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) == 0 && riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) {
             riRequest.setCompleteInspection(true);
+        } else {
+            riRequest.setCompleteInspection(false);
         }
         riRequest.setRiRecord(riRecord);
         riRequest.setRiFirstArticle(faInsp);
@@ -8512,6 +8542,8 @@ public class NonconformanceService {
         }
         if(!isNullorEmpty(saveRiResult.getMessage())){
             response = saveRiResult.getMessage();
+        } else if(!isCompleteInspection){
+            response = "COMPLETE_LINKED_FAI_FROM_RI";
         }
         return response;
     }
@@ -9893,14 +9925,114 @@ public class NonconformanceService {
                 ncPopup.setCostPlus("F");
                 ncPopup.setExpire("F");
                 ncPopup.setInspComp("F");
+                ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
+                ncPopupList.add(ncPopup);
+            } else if (request.isFromReport()) {
+                ncPopupList.add(new NcPopup());
             }
-
-            ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
-            ncPopupList.add(ncPopup);
         }
 
         response.setNcPopupList(ncPopupList);
         return response;
+    }
+
+    private NcGenericPop5ReportDTO createNcGenericPop5ReportDTO(NcGenericPop5 ncGenericPop5) {
+        NcGenericPop5ReportDTO ncGenericPop5ReportDTO = new NcGenericPop5ReportDTO();
+        String[] dllProperties = {"faultCorrected", "activity", "temperature", "testType"};
+        String[] ignoreProperties = (String[])ArrayUtils.addAll(getNullPropertyNames(ncGenericPop5), dllProperties);
+        BeanUtils.copyProperties(ncGenericPop5, ncGenericPop5ReportDTO);
+
+        GDllCodes activityCode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                    EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_ACTIVITY_CODE.getValue(), ncGenericPop5ReportDTO.getActivity());
+        GDllCodes faultCorrectedCode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE.getValue(), ncGenericPop5ReportDTO.getFaultCorrected());
+        GDllCodes temperatureCode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE.getValue(), ncGenericPop5ReportDTO.getTemperature());
+        GDllCodes testTypecode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE.getValue(), ncGenericPop5ReportDTO.getTestType());
+
+        ncGenericPop5ReportDTO.setActivity(StringUtils.concatenate(activityCode.getCodeId(), " ", activityCode.getCodeDesc()));
+        ncGenericPop5ReportDTO.setFaultCorrected(StringUtils.concatenate(faultCorrectedCode.getCodeId(), " ", faultCorrectedCode.getCodeDesc()));
+        ncGenericPop5ReportDTO.setTemperature(StringUtils.concatenate(temperatureCode.getCodeId(), " ", temperatureCode.getCodeDesc()));
+        ncGenericPop5ReportDTO.setTestType(StringUtils.concatenate(testTypecode.getCodeId(), " ", testTypecode.getCodeDesc()));
+
+        return ncGenericPop5ReportDTO;
+    }
+
+    public List<NcGenericPop5ReportDTO> getNcGenericPopup5DataForReport(TipPopupRequestDTO request) {
+        List<NcGenericPop5> popupList = this.getNcGenericPopup5Data((request)).getNcGenericPop5List();
+        List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList = new ArrayList<>();
+
+        popupList.forEach(popup -> {
+            ncGenericPop5ReportDTOList.add(createNcGenericPop5ReportDTO(popup));
+        });
+
+        return ncGenericPop5ReportDTOList;
+    }
+
+    public TipPopupRequestResponseDTO getNcGenericPopup5Data(TipPopupRequestDTO request) {
+        List<NcGenericPop5> popupList = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop5.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+
+        if (ListUtils.isListNullOrEmpty(popupList)) {
+            NcGenericPop5 popup = setNcGenericPop5DefaultValues(request.isFromReport(), request.getLetter(), request.getLineNumber(), request.getBusinessUnit(), request.getModuleSn());
+
+            if (!request.isFromReport()) {
+                response.setContainsDefault(true);
+            }
+            popupList.add(popup);
+        }
+
+        response.setNcGenericPop5List(popupList);
+        return response;
+    }
+
+    private NcGenericPop5 setNcGenericPop5DefaultValues(boolean isFromReport, String ncLetter, Long ncLine, String businessUnit, long moduleSn) {
+        NcGenericPop5 popup = new NcGenericPop5();
+        popup.setNcLetter(ncLetter);
+        popup.setBusinessUnit(businessUnit);
+        popup.setNcsn(moduleSn);
+        if (ncLine != null) {
+            popup.setLineNumber(ncLine);
+        }
+
+        if (!isFromReport) {
+            popup.setMtlReqFlag("F");
+            popup.setMtlIssueInd("F");
+            populateDefaultCodesForNcClosurePop4(popup);
+        }
+
+        return popup;
+    }
+
+    private void populateDefaultCodesForNcClosurePop4(NcGenericPop5 popup) {
+        List<Long> codeTypeSnList = Arrays.asList(
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_ACTIVITY_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE.getValue()
+        );
+        List<GDllCodes> gDllCodes = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(codeTypeSnList, userInfo.getBusinessUnit());
+
+        for(Long codeTypeSn: codeTypeSnList) {
+            String dllCode = gDllCodes.stream()
+                    .filter(gDllCode -> codeTypeSn.equals(gDllCode.getCodetypeSn()))
+                    .map(GDllCodes::getCodeId)
+                    .findAny().orElse(null);
+            if(!isNullorEmpty(dllCode)) {
+                if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_ACTIVITY_CODE.getValue())) {
+                    popup.setActivity(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE.getValue())) {
+                    popup.setTemperature(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE.getValue())) {
+                    popup.setFaultCorrected(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE.getValue())) {
+                    popup.setTestType(dllCode);
+                }
+            }
+        }
     }
 
     private String calculateNcPopupHistory(long moduleSn, String businessUnit) {
@@ -9918,7 +10050,12 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
- public TipPopupRequestResponseDTO getNcDisPopupData(TipPopupRequestDTO request){
+    public BaseDTO saveNcGenericPop5Data(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPop5List());
+        return new BaseDTO();
+    }
+
+   public TipPopupRequestResponseDTO getNcDisPopupData(TipPopupRequestDTO request){
         List<NcDisPopup> ncDisPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcDisPopup.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModuleSn());
@@ -9958,15 +10095,139 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
+    public TipPopupRequestResponseDTO getNcCustInterfacePopupData(TipPopupRequestDTO request){
+        List<NcCustInterfacePopup> ncCustInterfacePopupList = codeMaintenanceUtilDAO.getTipPopupData(NcCustInterfacePopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        boolean isDefaultSet = false;
+        if (ListUtils.isListNullOrEmpty(ncCustInterfacePopupList)) {
+            NcCustInterfacePopup ncCustInterfacePopup = new NcCustInterfacePopup();
+            setDefaultValForNcCustInterfacePopup(ncCustInterfacePopup, request, isDefaultSet);
+            ncCustInterfacePopupList.add(ncCustInterfacePopup);
+        }
+        response.setNcCustInterfacePopupList(ncCustInterfacePopupList);
+        response.setContainsDefault(isDefaultSet);
+        return response;
+    }
+
+    private void setDefaultValForNcCustInterfacePopup(NcCustInterfacePopup ncCustInterfacePopup,TipPopupRequestDTO request, boolean isDefaultSet) {
+        ncCustInterfacePopup.setNcLetter(request.getLetter());
+        ncCustInterfacePopup.setBusinessUnit(request.getBusinessUnit());
+        if (!request.isFromReport()) {
+            ncCustInterfacePopup.setNcsn(request.getModuleSn());
+            ncCustInterfacePopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
+            ncCustInterfacePopup.setCustIntReqAffected("N/A");
+            ncCustInterfacePopup.setFieldObservable("N/A");
+            ncCustInterfacePopup.setContractMaterial("N/A");
+            ncCustInterfacePopup.setFractureCritical("N/A");
+            ncCustInterfacePopup.setWindSweftSurfaceMaterial("N/A");
+            ncCustInterfacePopup.setCoordination("N/A");
+            ncCustInterfacePopup.setAfunction("N/A");
+            ncCustInterfacePopup.setLife("N/A");
+            ncCustInterfacePopup.setSafety("N/A");
+            ncCustInterfacePopup.setInterfac("N/A");
+            isDefaultSet = populateDefaultCodesForNcCustInterfacePopup( ncCustInterfacePopup);
+        }
+    }
+
+    private boolean populateDefaultCodesForNcCustInterfacePopup(NcCustInterfacePopup ncCustInterfacePopup) {
+        List<Long> codeTypeSnList = Arrays.asList(
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_END_CATEGORY.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_CLASS_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE.getValue()
+        );
+        List<GDllCodes> gDllCodesForNcConclusion = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(codeTypeSnList, userInfo.getBusinessUnit());
+        if(ListUtils.isListNullOrEmpty(gDllCodesForNcConclusion)) {
+            return false;
+        }
+
+        for(Long codeTypeSn: codeTypeSnList) {
+            String dllCode = gDllCodesForNcConclusion.stream()
+                    .filter(gDllCode -> codeTypeSn.equals(gDllCode.getCodetypeSn()))
+                    .map(GDllCodes::getCodeId)
+                    .findAny().orElse(null);
+            if(!isNullorEmpty(dllCode)) {
+                if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_END_CATEGORY.getValue())) {
+                    ncCustInterfacePopup.setEndCategory(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_CLASS_CODE.getValue())) {
+                    ncCustInterfacePopup.setClassCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE.getValue())) {
+                    ncCustInterfacePopup.setDefectClassCode(dllCode);
+                }
+            }
+        }
+        return true;
+    }
+
+    public BaseDTO saveNcCustInterfacePopupData(TipPopupRequestResponseDTO request) {
+        for(NcCustInterfacePopup ncCustInterfacePopup: request.getNcCustInterfacePopupList()) {
+            ncCustInterfacePopup.setWhoModified(userInfo.getLoginId());
+            ncCustInterfacePopup.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcCustInterfacePopupList());
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcMarineLocationPopupData(TipPopupRequestDTO request){
+        List<NcMarineLocationPopup> ncMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcMarineLocationPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncMarineLocationPopupList)) {
+            NcMarineLocationPopup ncMarineLocationPopup = new NcMarineLocationPopup();
+            setDefaultValForMarineLocationPop(ncMarineLocationPopup,request);
+            ncMarineLocationPopupList.add(ncMarineLocationPopup);
+        }
+        pupulateMarineLocationComment(ncMarineLocationPopupList);
+        response.setNcMarineLocationPopupList(ncMarineLocationPopupList);
+        return response;
+    }
+    public void setDefaultValForMarineLocationPop(NcMarineLocationPopup ncMarineLocationPopup, TipPopupRequestDTO request) {
+        ncMarineLocationPopup.setNcLetter(request.getLetter());
+        ncMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
+        if (!request.isFromReport()) {
+            ncMarineLocationPopup.setNcsn(request.getModuleSn());
+            ncMarineLocationPopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
+            ncMarineLocationPopup.setAftForwardFrame("N");
+            ncMarineLocationPopup.setPortCentStarbFrame("N");
+            ncMarineLocationPopup.setAboveBelowDeckLevel("N");
+            ncMarineLocationPopup.setWhoModified(userInfo.getLoginId());
+            ncMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+    }
+
+    public void pupulateMarineLocationComment( List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        for (NcMarineLocationPopup ncMarineLocationPopup :ncMarineLocationPopupList) {
+            if (ncMarineLocationPopup.getLocationCommentMtsn() != null && ncMarineLocationPopup.getLocationCommentMtsn() > 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncMarineLocationPopup.getLocationCommentMtsn(), ncMarineLocationPopup.getBusinessUnit());
+                ncMarineLocationPopup.setCommentsText(memoService.getMemoText(memoRequestDTO, ncMarineLocationPopup.getBusinessUnit()).getText());
+            }
+        }
+    }
+
+    public BaseDTO saveNcMarineLocationPopupData(TipPopupRequestResponseDTO request) {
+        List<NcMarineLocationPopup> ncMarineLocationPopupList = new ArrayList<>();
+        ncMarineLocationPopupList = request.getNcMarineLocationPopupList();
+        for (NcMarineLocationPopup ncMarineLocationPopup: ncMarineLocationPopupList) {
+            ncMarineLocationPopup.setLocationCommentMtsn((memoService.saveMemo(request.getModuleType(), ncMarineLocationPopup.getBusinessUnit(), ncMarineLocationPopup.getCommentsText(), 0L)));
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcMarineLocationPopupList());
+        return new BaseDTO();
+    }
+
     public TipPopupRequestResponseDTO getNcConclusionPopupData(TipPopupRequestDTO request) {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if(request.getFromAuditTrail()) {
+        if(!isNull(request.getFromAuditTrail()) && request.getFromAuditTrail()) {
+            Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
+            orderList.put("revision", BaseDAO.OrderType.ORDER_BY_ASC);
+            orderList.put("ncLetter", BaseDAO.OrderType.ORDER_BY_ASC);
             List<NcConclusionPopupHist> ncConclusionPopupHistList = codeMaintenanceUtilDAO.getTipPopupData(
                     NcConclusionPopupHist.class,
                     tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                     "ncsn",
                     request.getModuleSn(),
-                    Map.of("revision", BaseDAO.OrderType.ORDER_BY_DESC)
+                    orderList
             );
             if(!ListUtils.isListNullOrEmpty(ncConclusionPopupHistList)){
                 List<NcConclusionPopup> ncConclusionPopupList = new ArrayList<>();
@@ -9984,33 +10245,180 @@ public class NonconformanceService {
                     "ncsn",
                     request.getModuleSn()
             );
-            if(!ListUtils.isListNullOrEmpty(ncConclusionPopupList)){
-                response.setNcConclusionPopupList(ncConclusionPopupList);
+            boolean isDefaultSet = false;
+            if(ListUtils.isListNullOrEmpty(ncConclusionPopupList)){
+                if(request.isFromReport()) {
+                    return response;
+                }
+                NcConclusionPopup ncConclusionPopup = new NcConclusionPopup();
+                ncConclusionPopup.setNcsn(request.getModuleSn());
+                ncConclusionPopup.setNcLetter(request.getLetter());
+                ncConclusionPopup.setBusinessUnit(request.getBusinessUnit());
+                long line = isNull(request.getLineNumber()) ? 1 : request.getLineNumber();
+                ncConclusionPopup.setLineNumber(line);
+                isDefaultSet = this.populateDefaultCodesForNcConclusionPopup(ncConclusionPopup);
+                ncConclusionPopup.setAttachmentGrp(0); // we are not using this property, but it is required in DB
+                ncConclusionPopupList = List.of(ncConclusionPopup);
             }
+            response.setNcConclusionPopupList(ncConclusionPopupList);
+            response.setContainsDefault(isDefaultSet);
         }
 
         return response;
+    }
+
+    private boolean populateDefaultCodesForNcConclusionPopup(NcConclusionPopup ncConclusionPopup) {
+        List<Long> codeTypeSnList = Arrays.asList(
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_METHOD_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_RESULT_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_CONCLUSION_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE.getValue()
+        );
+        List<GDllCodes> gDllCodesForNcConclusion = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(codeTypeSnList, userInfo.getBusinessUnit());
+        if(ListUtils.isListNullOrEmpty(gDllCodesForNcConclusion)) {
+            return false;
+        }
+
+        for(Long codeTypeSn: codeTypeSnList) {
+            String dllCode = gDllCodesForNcConclusion.stream()
+                    .filter(gDllCode -> codeTypeSn.equals(gDllCode.getCodetypeSn()))
+                    .map(GDllCodes::getCodeId)
+                    .findAny().orElse(null);
+            if(!isNullorEmpty(dllCode)) {
+                if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_METHOD_CODE.getValue())) {
+                    ncConclusionPopup.setMethodCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_RESULT_CODE.getValue())) {
+                    ncConclusionPopup.setResultCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_CONCLUSION_CODE.getValue())) {
+                    ncConclusionPopup.setConclusionCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE.getValue())) {
+                    ncConclusionPopup.setRemedialActionCode(dllCode);
+                }
+            }
+        }
+        return true;
+    }
+
+    public TipPopupRequestResponseDTO getNcPredispPopup13Data(TipPopupRequestDTO requestDTO){
+        TipPopupRequestResponseDTO responseDTO = new TipPopupRequestResponseDTO();
+        if(!isNull(requestDTO.getFromAuditTrail()) && requestDTO.getFromAuditTrail()) {
+            Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
+            orderList.put("revision", BaseDAO.OrderType.ORDER_BY_ASC);
+            orderList.put("ncLetter", BaseDAO.OrderType.ORDER_BY_ASC);
+            List<NcGenericPop13Hist> ncGenericPop13HistList = codeMaintenanceUtilDAO.getTipPopupData(
+                    NcGenericPop13Hist.class,
+                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                    "ncsn",
+                    requestDTO.getModuleSn(),
+                    orderList
+            );
+            if(!ListUtils.isListNullOrEmpty(ncGenericPop13HistList)){
+                List<NcGenericPop13> ncGenericPop13List = new ArrayList<>();
+                for(NcGenericPop13Hist ncGenericPop13Hist: ncGenericPop13HistList){
+                    NcGenericPop13 ncGenericPop13 = new NcGenericPop13();
+                    copyProperties(ncGenericPop13Hist, ncGenericPop13);
+                    ncGenericPop13List.add(ncGenericPop13);
+                }
+                responseDTO.setNcGenericPop13List(ncGenericPop13List);
+            }
+        }else{
+            List<NcGenericPop13> ncGenericPop13List = codeMaintenanceUtilDAO.getTipPopupData(
+                    NcGenericPop13.class,
+                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                    "ncsn",
+                    requestDTO.getModuleSn()
+            );
+            boolean isDefaultSet = false;
+            if(ListUtils.isListNullOrEmpty(ncGenericPop13List)){
+                if(requestDTO.isFromReport()) {
+                    return responseDTO;
+                }
+                NcGenericPop13 ncGenericPop13 = new NcGenericPop13();
+                ncGenericPop13.setNcsn(requestDTO.getModuleSn());
+                ncGenericPop13.setBusinessUnit(requestDTO.getBusinessUnit());
+                ncGenericPop13.setNcLetter(requestDTO.getLetter());
+                /*
+                long line = isNull(requestDTO.getLineNumber()) ? 1 : requestDTO.getLineNumber();
+                ncGenericPop13.setLineNumber(line);
+                 */
+                ncGenericPop13.setComsec("F");
+                ncGenericPop13.setCustFurnishedNc("F");
+                ncGenericPop13.setEmailSent("F");
+                ncGenericPop13.setGfeDd250("F");
+                ncGenericPop13.setGfeDd1149("F");
+                ncGenericPop13.setRevision(0);
+                isDefaultSet = true;
+                ncGenericPop13List = List.of(ncGenericPop13);
+            }
+            populateDefaultValsForNcPredispPopup13(ncGenericPop13List, responseDTO, isDefaultSet);
+            responseDTO.setNcGenericPop13List(ncGenericPop13List);
+        }
+        return responseDTO;
+    }
+
+    public BaseDTO saveNcPreDisp13PopupData(TipPopupRequestResponseDTO request){
+        List<NcGenericPop13> ncGenericPop13List = request.getNcGenericPop13List();
+        for(NcGenericPop13 ncGenericPop13: ncGenericPop13List) {
+            NcGenericPop13Hist ncGenericPop13Hist = new NcGenericPop13Hist();
+            ncGenericPop13.setRevision(this.getNextRevisionForNcGenericPop13(ncGenericPop13));
+            ncGenericPop13.setDateModified(dateUtils.getCurrentUTCDate());
+            ncGenericPop13.setWhoModified(userInfo.getLoginId());
+            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop13);
+            copyProperties(ncGenericPop13, ncGenericPop13Hist);
+            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop13Hist);
+        }
+        return new BaseDTO();
+    }
+
+    private long getNextRevisionForNcGenericPop13(NcGenericPop13 ncGenericPop13){
+        if(!isNull(ncGenericPop13.getRevision())) {
+            return ncGenericPop13.getRevision()+1; // when we have saved some data for the letter and line
+        }
+        TipPopupRequestResponseDTO otherLines = this.getNcPredispPopup13Data(new TipPopupRequestDTO(
+                EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue(),
+                ncGenericPop13.getNcsn(),
+                ncGenericPop13.getNcLetter(),
+                true,
+                ncGenericPop13.getBusinessUnit()
+        ));
+        if(!ListUtils.isListNullOrEmpty(otherLines.getNcGenericPop13List())) {
+            NcGenericPop13 lastLine = otherLines.getNcGenericPop13List().get(otherLines.getNcGenericPop13List().size() - 1);
+            return lastLine.getRevision() + 1; // when we have saved some data for the same letter
+        }
+        return 1; // when we are creating a new line
     }
 
     public BaseDTO saveNcConclusionPopupData(TipPopupRequestResponseDTO request) {
         List<NcConclusionPopup> ncConclusionPopupList = request.getNcConclusionPopupList();
         for(NcConclusionPopup ncConclusionPopup: ncConclusionPopupList) {
             NcConclusionPopupHist ncConclusionPopupHist = new NcConclusionPopupHist();
-            long revision;
-            ncConclusionPopup.setLineNumber(0);
-            ncConclusionPopup.setAttachmentGrp(0);
-            revision = isNull(ncConclusionPopup.getRevision()) ? 1 : ncConclusionPopup.getRevision()+1;
-            ncConclusionPopup.setRevision(revision);
+            ncConclusionPopup.setRevision(this.getNextRevisionForNcConclusionPopup(ncConclusionPopup));
             ncConclusionPopup.setDateModified(dateUtils.getCurrentUTCDate());
             ncConclusionPopup.setWhoModified(userInfo.getLoginId());
             if(!isNullorEmpty(ncConclusionPopup.getIsCommentsRevised()) && ncConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
                 ncConclusionPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), ncConclusionPopup.getBusinessUnit(), ncConclusionPopup.getCommentsText(), 0L));
             }
-            codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopup);
-            copyProperties(ncConclusionPopup, ncConclusionPopupHist);
-            codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopupHist);
+            codeMaintenanceUtilDAO.saveOrUpdateWithHist(ncConclusionPopup, ncConclusionPopupHist);
         }
         return new BaseDTO();
+    }
+
+    private long getNextRevisionForNcConclusionPopup(NcConclusionPopup popupObj) {
+        if(!isNull(popupObj.getRevision())) {
+            return popupObj.getRevision()+1; // when we have saved some data for the letter and line
+        }
+        TipPopupRequestResponseDTO otherLines = this.getNcConclusionPopupData(new TipPopupRequestDTO(
+                EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(),
+                popupObj.getNcsn(),
+                popupObj.getNcLetter(),
+                true,
+                popupObj.getBusinessUnit()
+        ));
+        if(ListUtils.isListNullOrEmpty(otherLines.getNcConclusionPopupList())) {
+            return 1; // when we are creating a new revision for a letter and no lines exist yet
+        }
+        // when we are creating new revision for a line, and other lines exist for the letter
+        return otherLines.getNcConclusionPopupList().stream().mapToLong(NcConclusionPopup::getRevision).max().orElse(0) + 1;
     }
 
     public TipPopupRequestResponseDTO getNcPresipPopup7Data(TipPopupRequestDTO request) {
@@ -10025,7 +10433,7 @@ public class NonconformanceService {
             ncPredispPopup7.setNcsn(request.getModuleSn());
             ncPredispPopup7List.add(ncPredispPopup7);
         }
-        populateDfltValsForNcPredispPopup7(ncPredispPopup7List);
+        populateDfltValsForNcPredispPopup7(ncPredispPopup7List, response);
         response.setNcPredispPopup7List(ncPredispPopup7List);
         return response;
     }
@@ -10035,7 +10443,32 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
-    private void populateDfltValsForNcPredispPopup7(List<NcGenericPop8> ncPredispPopup7List) {
+    private void populateDefaultValsForNcPredispPopup13(List<NcGenericPop13> ncGenericPop13List, TipPopupRequestResponseDTO response, boolean containsDefault){
+        List<GDllCodes> gDllCodesForNcPreDisp13 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(Arrays.asList(
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_POPUP_13_ESCAPE_TYPE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE.getValue()
+        ), userInfo.getBusinessUnit());
+
+        String escapeType = gDllCodesForNcPreDisp13.stream().filter(gDllCode ->
+                gDllCode.getCodetypeSn() == 32).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+
+        String departmentResp = gDllCodesForNcPreDisp13.stream().filter(gDllCode ->
+                gDllCode.getCodetypeSn() == 33).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+
+        for(NcGenericPop13 ncGenericPop13 : ncGenericPop13List){
+            if(isNullorEmpty(ncGenericPop13.getEscapeType())){
+                ncGenericPop13.setEscapeType(escapeType);
+                containsDefault = true;
+            }
+            if(isNullorEmpty(ncGenericPop13.getDepartmentResp())){
+                ncGenericPop13.setDepartmentResp(departmentResp);
+                containsDefault = true;
+            }
+        }
+        response.setContainsDefault(containsDefault);
+    }
+
+    private void populateDfltValsForNcPredispPopup7(List<NcGenericPop8> ncPredispPopup7List, TipPopupRequestResponseDTO response) {
         List<GDllCodes> gDllCodesForNcPredisp7 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(Arrays.asList(EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_OBSER_CODE.getValue(),
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_ESCAPE_TYPE.getValue(), EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_INSP_TYPE.getValue()), userInfo.getBusinessUnit());
         String inspectionType = gDllCodesForNcPredisp7.stream().filter(gDllCode ->
@@ -10044,16 +10477,854 @@ public class NonconformanceService {
                 gDllCode.getCodetypeSn() == 10).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
         String observationCode = gDllCodesForNcPredisp7.stream().filter(gDllCode ->
                 gDllCode.getCodetypeSn() == 15).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+        boolean containsDefault = false;
         for (NcGenericPop8 ncPredispPop7: ncPredispPopup7List) {
             if (isNullorEmpty(ncPredispPop7.getInspectionType())) {
                 ncPredispPop7.setInspectionType(inspectionType);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncPredispPop7.getEscapeType())) {
                 ncPredispPop7.setEscapeType(escapeType);
+                containsDefault = true;
             }
             if (isNullorEmpty(ncPredispPop7.getObservationCode())) {
                 ncPredispPop7.setObservationCode(observationCode);
+                containsDefault = true;
             }
          }
+        response.setContainsDefault(containsDefault);
+    }
+
+    private String validatePopupBeforeProcess(NonconformanceStatus currentStatus, NcTypeHistDTO ncTypeHist, long ncSn, String businessUnit) {
+        String validationMessage = null;
+        switch (currentStatus) {
+            case NEW:
+            case SPR:
+                if(!isNull(ncTypeHist.getTypePrePopup()) && ("T".equalsIgnoreCase(ncTypeHist.getFrcCmpltIdnPop()) || "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltNewPop()))) {
+                    validateDiscrepencyPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypePrePopup());
+                }
+                break;
+            case WPD:
+                if(!isNull(ncTypeHist.getTypePrePopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltPrePop())) {
+                    validateDiscrepencyPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypePrePopup());
+                }
+                break;
+            case WCA:
+                if(!isNull(ncTypeHist.getTypeCaPopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltCaPop())) {
+                    validationMessage = this.validateCauseCaPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeCaPopup());
+                }
+                break;
+            case WD:
+                if(!isNull(ncTypeHist.getTypeDisPopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltDisPop())) {
+                    validationMessage = this.validateDispositionPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeDisPopup());
+                }
+                break;
+            case WCL:
+                if(!isNull(ncTypeHist.getTypeClsPopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltClsPop())) {
+                    validationMessage = this.validateClosurePopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeClsPopup());
+                }
+                break;
+            default:
+                break;
+        }
+
+        return validationMessage;
+    }
+
+    private String validateDiscrepencyPopupBeforeProcess(long ncSn, String businessUnit, long popupId) {
+        List<Ncline> lines = nonconformanceDAO.getNclines(ncSn, businessUnit);
+        Set<String> popupCodeFieldSet = new HashSet<>();
+        Set<String> letterSet = new HashSet<>();
+
+        for(Ncline line: lines) {
+            if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
+                Set<String> emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), 0);
+                if(!emptyFieldSet.isEmpty()) {
+                    popupCodeFieldSet.addAll(emptyFieldSet); // 0 means no line
+                    letterSet.add(line.getNcLetter());
+                }
+            }
+        }
+
+        return this.prepareMessageForMissingPopupData(popupCodeFieldSet, letterSet);
+    }
+
+    private String validateCauseCaPopupBeforeProcess(long ncSn, String businessUnit, long popupId) {
+        List<NclineC> ccaLines = nonconformanceDAO.getNclinesCaCo(ncSn, businessUnit);
+        Set<String> popupCodeFieldSet = new HashSet<>();
+        Set<String> letterSet = new HashSet<>();
+
+        for(NclineC line: ccaLines) {
+            Set<String> emptyFieldSet = new HashSet<>();
+
+            if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
+                emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), 0);
+            }
+            else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
+                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), 0);
+            }
+
+            if(!emptyFieldSet.isEmpty()) {
+                popupCodeFieldSet.addAll(emptyFieldSet); // 0 means no line
+                letterSet.add(line.getNcLetter());
+            }
+        }
+
+        return this.prepareMessageForMissingPopupData(popupCodeFieldSet, letterSet);
+    }
+
+    private String validateDispositionPopupBeforeProcess(long ncSn, String businessUnit, long popupId) {
+        List<NclineD> dispositionLines = nonconformanceDAO.getNclinesD(ncSn, businessUnit);
+        Set<String> popupCodeFieldSet = new HashSet<>();
+        Set<String> letterSet = new HashSet<>();
+
+        for(NclineD line: dispositionLines) {
+            Set<String> emptyFieldSet = new HashSet<>();
+
+            if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
+                emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
+            }
+            else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
+                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
+            }
+
+            if(!emptyFieldSet.isEmpty()) {
+                popupCodeFieldSet.addAll(emptyFieldSet);
+                letterSet.add(line.getNcLetter() + line.getLineNumber());
+            }
+        }
+
+        return this.prepareMessageForMissingPopupData(popupCodeFieldSet, letterSet);
+    }
+
+    private String validateClosurePopupBeforeProcess(long ncSn, String businessUnit, long popupId) {
+        List<NclineCls> closureLines = nonconformanceDAO.getNclinesCls(ncSn, businessUnit);
+        Set<String> popupCodeFieldSet = new HashSet<>();
+        Set<String> letterSet = new HashSet<>();
+
+        for(NclineCls line: closureLines) {
+            Set<String> emptyFieldSet = new HashSet<>();
+
+            if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
+                emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
+            }
+            else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
+                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
+            }
+
+            if(!emptyFieldSet.isEmpty()) {
+                popupCodeFieldSet.addAll(emptyFieldSet);
+                letterSet.add(line.getNcLetter() + line.getLineNumber());
+            }
+        }
+
+        return this.prepareMessageForMissingPopupData(popupCodeFieldSet, letterSet);
+    }
+
+    private String prepareMessageForMissingPopupData(Set<String> popupCodeFieldSet, Set<String> letterSet) {
+        String validationMessage = null;
+        if(!popupCodeFieldSet.isEmpty() && !letterSet.isEmpty()) {
+            validationMessage = PropertyUtil.getString("NO_CODE_POPULATED_FOR_POPUP_FOR_LETTER");
+            validationMessage = validationMessage.replace("%1%", String.join(", ", popupCodeFieldSet));
+            validationMessage = validationMessage.replace("%2%", String.join(", ", letterSet));
+        }
+        return validationMessage;
+    }
+
+    private Set<String> validateNcConclusionPopup(String businessUnit, long ncSn, String letter, long line) {
+        Set<String> popupCodeFieldSet = new HashSet<>();
+        TipPopupRequestResponseDTO responseDTO = this.getNcConclusionPopupData(
+                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), ncSn, letter, true, line, businessUnit)
+        );
+        if(!ListUtils.isListNullOrEmpty(responseDTO.getNcConclusionPopupList())) {
+            List<NcConclusionPopup> ncConclusionPopupList = responseDTO.getNcConclusionPopupList();
+            if(isNullorEmpty(ncConclusionPopupList.get(0).getMethodCode())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("METHOD_CODE"));
+            }
+            if(isNullorEmpty(ncConclusionPopupList.get(0).getResultCode())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("RESULT_CODE"));
+            }
+            if(isNullorEmpty(ncConclusionPopupList.get(0).getConclusionCode())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("CONCLUSION_CODE"));
+            }
+            if(isNullorEmpty(ncConclusionPopupList.get(0).getRemedialActionCode())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("REMEDIAL_ACTION_CODE"));
+            }
+        } else {
+            popupCodeFieldSet.add(PropertyUtil.getString("METHOD_CODE"));
+            popupCodeFieldSet.add(PropertyUtil.getString("RESULT_CODE"));
+            popupCodeFieldSet.add(PropertyUtil.getString("CONCLUSION_CODE"));
+            popupCodeFieldSet.add(PropertyUtil.getString("REMEDIAL_ACTION_CODE"));
+        }
+        return popupCodeFieldSet;
+    }
+
+    private Set<String> validateNcClosurePopup4Data(String businessUnit, long ncSn, String letter, long line) {
+        Set<String> popupCodeFieldSet = new HashSet<>();
+        TipPopupRequestResponseDTO responseDTO = this.getNcGenericPopup5Data(
+                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue(), ncSn, letter, true, line, businessUnit)
+        );
+        if (!ListUtils.isListNullOrEmpty(responseDTO.getNcGenericPop5List())) {
+            List<NcGenericPop5> popupList = responseDTO.getNcGenericPop5List();
+            if (isNullorEmpty(popupList.get(0).getActivity())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("ACTIVITY_CODE"));
+            }
+            if (isNullorEmpty(popupList.get(0).getTestType())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("TEST_TYPE_CODE"));
+            }
+            if (isNullorEmpty(popupList.get(0).getTemperature())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("TEMPERATURE_CODE"));
+            }
+            if (isNullorEmpty(popupList.get(0).getFaultCorrected())) {
+                popupCodeFieldSet.add(PropertyUtil.getString("FAULT_CORRECTED_CODE"));
+            }
+        } else {
+            popupCodeFieldSet.add(PropertyUtil.getString("ACTIVITY_CODE"));
+            popupCodeFieldSet.add(PropertyUtil.getString("TEST_TYPE_CODE"));
+            popupCodeFieldSet.add(PropertyUtil.getString("TEMPERATURE_CODE"));
+            popupCodeFieldSet.add(PropertyUtil.getString("FAULT_CORRECTED_CODE"));
+        }
+        return popupCodeFieldSet;
+    }
+
+    public TipPopupRequestResponseDTO getNcGenericPop6Data(TipPopupRequestDTO request){
+        request.setLineNumber(Long.valueOf(0));
+        List<NcGenericPop6> ncGenericPop6List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop6.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncGenericPop6List) && !request.isFromReport()) {
+            NcGenericPop6 ncGenericPop6 = new NcGenericPop6();
+            ncGenericPop6.setNcLetter(request.getLetter());
+            ncGenericPop6.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPop6.setNcsn(request.getModuleSn());
+            if(!isNull(request.getLineNumber())) {
+                ncGenericPop6.setLineNumber(request.getLineNumber());
+            }
+            ncGenericPop6List.add(ncGenericPop6);
+        }
+
+        for(NcGenericPop6 ncGenericPop6: ncGenericPop6List) {
+            MemoRequestDTO memoReq = new MemoRequestDTO();
+            MemoResponseDTO memo;
+
+            if(!isNull(ncGenericPop6.getCharasticMtsn())){
+                memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("NC");
+                memoReq.setMtsn(ncGenericPop6.getCharasticMtsn());
+                memoReq.setrStatus("A");
+                memo = memoService.getMemoText(memoReq, ncGenericPop6.getBusinessUnit());
+                ncGenericPop6.setCharasticText(memo.getText());
+            }
+
+            if(!isNull(ncGenericPop6.getExtentMtsn())) {
+                memoReq.setModuleType("NC");
+                memoReq.setMtsn(ncGenericPop6.getExtentMtsn());
+                memoReq.setrStatus("A");
+                memo = memoService.getMemoText(memoReq, ncGenericPop6.getBusinessUnit());
+                ncGenericPop6.setExtentText(memo.getText());
+            }
+        }
+
+        response.setNcGenericPop6List(ncGenericPop6List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPop6Data(TipPopupRequestResponseDTO request) {
+        List<NcGenericPop6> ncGenericPop6List = request.getNcGenericPop6List();
+        for(NcGenericPop6 ncGenericPop6: ncGenericPop6List) {
+            ncGenericPop6.setLineNumber(0);
+            ncGenericPop6.setCharasticMtsn(memoService.saveMemo(request.getModuleType(), ncGenericPop6.getBusinessUnit(), ncGenericPop6.getCharasticText(), 0L));
+            ncGenericPop6.setExtentMtsn(memoService.saveMemo(request.getModuleType(), ncGenericPop6.getBusinessUnit(), ncGenericPop6.getExtentText(), 0L));
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(ncGenericPop6List);
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcConcProdPermitPopupData(TipPopupRequestDTO requestDTO) {
+        List<NcClsPopup> ncClsPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcClsPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn());
+        for (NcClsPopup ncClsPopup: ncClsPopupList) {
+            ncClsPopup.setNcLetterAndLineNumber(ncClsPopup.getNcLetter() + ncClsPopup.getLineNumber());
+        }
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncClsPopupList) && !requestDTO.isFromReport()) {
+            NcClsPopup ncClsPopup = new NcClsPopup();
+            ncClsPopup.setNcLetter(requestDTO.getLetter());
+            ncClsPopup.setBusinessUnit(requestDTO.getBusinessUnit());
+            ncClsPopup.setNcsn(requestDTO.getModuleSn());
+            ncClsPopup.setrStatus("A");
+            ncClsPopupList.add(ncClsPopup);
+        }
+        response.setNcConcProdPemitPopupList(ncClsPopupList);
+        return response;
+    }
+
+    public BaseDTO saveNcConcProdPermitPopupData(TipPopupRequestResponseDTO request) {
+        for (NcClsPopup ncClsPopup: request.getNcConcProdPemitPopupList()) {
+            ncClsPopup.setCloseOut("F");
+            ncClsPopup.setSerialized("F");
+            ncClsPopup.setReloadTables("F");
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcConcProdPemitPopupList());
+        return new BaseDTO();
+    }
+
+
+
+    public TipPopupRequestResponseDTO getNcPurchasingPopupData(TipPopupRequestDTO request){
+        List<NcPdPopup> ncPdPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcPdPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if(ListUtils.isListNullOrEmpty(ncPdPopupList) && !request.isFromReport()){
+            NcPdPopup ncPdPopup = new NcPdPopup();
+            ncPdPopup.setNcLetter(request.getLetter());
+            ncPdPopup.setLineNumber( 1L );
+            ncPdPopup.setBusinessUnit(request.getBusinessUnit());
+            ncPdPopup.setRStatus("A");
+            ncPdPopup.setNcsn(request.getModuleSn());
+            ncPdPopupList.add(ncPdPopup);
+        }
+        ncPdPopupList.stream().map(ncPdPopup -> {
+            ncPdPopup.setLetterAndLine(ncPdPopup.getNcLetter()+ncPdPopup.getLineNumber());
+            return ncPdPopup;
+        }).collect(Collectors.toList());
+        response.setNcPdPopupList(ncPdPopupList);
+        return response;
+    }
+
+    public BaseDTO saveNcPurchasingPopupData(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcPdPopupList());
+        return new BaseDTO();
+    }
+    private void populateDfltValsForNcGenericPopup1(List<NcGenericPop1> ncGenericPopup1List, TipPopupRequestResponseDTO response) {
+        List<GDllCodes> gDllCodesForNcGenericPopup1 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(Arrays.asList(EnumTypes.G_DLL_CODE_TYPE_SN.NC_GEN_POP_1_ENV.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_GEN_POP_1_SYMPTOM.getValue()), userInfo.getBusinessUnit());
+        String environment = gDllCodesForNcGenericPopup1.stream().filter(gDllCode ->
+                gDllCode.getCodetypeSn() == 1).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+        String symptom = gDllCodesForNcGenericPopup1.stream().filter(gDllCode ->
+                gDllCode.getCodetypeSn() == 2).map(gDllCode -> gDllCode.getCodeId()).findAny().orElse(null);
+        boolean containsDefault = false;
+        for (NcGenericPop1 ncGenericPop1: ncGenericPopup1List) {
+            if (isNullorEmpty(ncGenericPop1.getEnvCode())) {
+                ncGenericPop1.setEnvCode(environment);
+                containsDefault = true;
+            }
+            if (isNullorEmpty(ncGenericPop1.getSymptomCode())) {
+                ncGenericPop1.setSymptomCode(symptom);
+                containsDefault = true;
+            }
+        }
+        response.setContainsDefault(containsDefault);
+    }
+
+    public TipPopupRequestResponseDTO getNcGenPopup1Data(TipPopupRequestDTO request) {
+        List<NcGenericPop1> ncGenericPopup1List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop1.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncGenericPopup1List) && !request.isFromReport()) {
+            NcGenericPop1 ncGenericPopup1 = new NcGenericPop1();
+            ncGenericPopup1.setNcLetter(request.getLetter());
+            ncGenericPopup1.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPopup1.setNcsn(request.getModuleSn());
+            ncGenericPopup1List.add(ncGenericPopup1);
+        } else if (ListUtils.isListNullOrEmpty(ncGenericPopup1List)) {
+            NcGenericPop1 ncGenericPopup1 = new NcGenericPop1();
+            ncGenericPopup1List.add(ncGenericPopup1);
+            response.setNcGenericPopup1List(ncGenericPopup1List);
+            return response;
+        }
+        populateDfltValsForNcGenericPopup1(ncGenericPopup1List, response);
+        response.setNcGenericPopup1List(ncGenericPopup1List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenPopup1Data(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPopup1List());
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcGenericPop10Data(TipPopupRequestDTO requestDTO) {
+        List<NcGenericPop10> ncGenericPop10List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop10.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        filterNcGenericPop10Data(requestDTO,ncGenericPop10List);
+
+        if (ListUtils.isListNullOrEmpty(ncGenericPop10List)) {
+            if(!requestDTO.isFromReport()) {
+                NcGenericPop10 ncGenericPop10 = new NcGenericPop10();
+                ncGenericPop10.setBusinessUnit(requestDTO.getBusinessUnit());
+                ncGenericPop10.setNcsn(requestDTO.getModuleSn());
+                ncGenericPop10List.add(ncGenericPop10);
+            } else if(requestDTO.isFromReport()) {
+                long lineNumber = !isNull(requestDTO.getLineNumber()) ? requestDTO.getLineNumber() : 0L;
+                NcGenericPop10 ncGenericPop10 = new NcGenericPop10();
+                ncGenericPop10.setNcLetter(requestDTO.getLetter());
+                ncGenericPop10.setLineNumber(lineNumber);
+                ncGenericPop10.setNcLetterAndLineNumber(requestDTO.getLetter() + " " + (lineNumber));
+                ncGenericPop10List.add(ncGenericPop10);
+            }
+        }
+        for (NcGenericPop10 ncGenericPop10 : ncGenericPop10List) {
+            ncGenericPop10.setNcLetterAndLineNumber(ncGenericPop10.getNcLetter() + ncGenericPop10.getLineNumber());
+        }
+        response.setNcGenericPop10List(ncGenericPop10List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPop10Data(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPop10List());
+        return new BaseDTO();
+    }
+
+    void filterNcGenericPop10Data(TipPopupRequestDTO requestDTO, List<NcGenericPop10> ncGenericPop10List) {
+        if(requestDTO.getPopupId() == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterForNcPredispositionPop9Data(requestDTO, ncGenericPop10List);
+        }
+    }
+
+    void filterForNcPredispositionPop9Data(TipPopupRequestDTO requestDTO, List<NcGenericPop10> ncGenericPop10List) {
+       if (ncGenericPop10List.size() > 1) {
+           for (Iterator<NcGenericPop10> iterator = ncGenericPop10List.iterator(); iterator.hasNext(); ) {
+               NcGenericPop10 ncGenericPop10 = iterator.next();
+               if (!isNull(requestDTO.getLineNumber()) && ncGenericPop10.getLineNumber() != requestDTO.getLineNumber()) {
+                   iterator.remove();
+               }
+           }
+       } else if(ncGenericPop10List.size() == 1 && (ncGenericPop10List.get(0).getLineNumber() != 0 || requestDTO.isFromReport()) && !isNull(requestDTO.getLineNumber()) && ncGenericPop10List.get(0).getLineNumber() != requestDTO.getLineNumber()) {
+           ncGenericPop10List.clear();
+       }
+    }
+
+    public TipPopupRequestResponseDTO getNcClsPopup1Data(TipPopupRequestDTO request) {
+        List<NcClsPopup> ncClsPopup1List = codeMaintenanceUtilDAO.getTipPopupData(NcClsPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        String lineLetterNum = request.getLetter() + request.getLineNumber();
+        if (ListUtils.isListNullOrEmpty(ncClsPopup1List) && !request.isFromReport()) {
+            NcClsPopup ncClsPopup1 = new NcClsPopup();
+            ncClsPopup1.setNcLetter(request.getLetter());
+            ncClsPopup1.setLineNumber(request.getLineNumber());
+            ncClsPopup1.setNcLetterAndLineNumber(lineLetterNum);
+            ncClsPopup1.setBusinessUnit(request.getBusinessUnit());
+            ncClsPopup1.setNcsn(request.getModuleSn());
+            ncClsPopup1List.add(ncClsPopup1);
+        } else if (ListUtils.isListNullOrEmpty(ncClsPopup1List)) {
+            NcClsPopup ncClsPopup1 = new NcClsPopup();
+            ncClsPopup1.setNcLetter(request.getLetter());
+            ncClsPopup1.setLineNumber(request.getLineNumber());
+            ncClsPopup1.setNcLetterAndLineNumber(lineLetterNum);
+            ncClsPopup1List.add(ncClsPopup1);
+            response.setNcClsPopup1List(ncClsPopup1List);
+            return response;
+        } else {
+            for (NcClsPopup ncClsPopup: ncClsPopup1List) {
+                ncClsPopup.setNcLetterAndLineNumber(lineLetterNum);
+            }
+        }
+        response.setNcClsPopup1List(ncClsPopup1List);
+        return response;
+    }
+
+    public BaseDTO saveNcClsPopup1Data(TipPopupRequestResponseDTO request) {
+        for (NcClsPopup ncClsPopup: request.getNcClsPopup1List()) {
+            ncClsPopup.setrStatus("A");
+            if (isNullorEmpty(ncClsPopup.getSerialized())) {
+                ncClsPopup.setSerialized("F");
+            }
+            if (isNullorEmpty(ncClsPopup.getReloadTables())) {
+                ncClsPopup.setReloadTables("F");
+            }
+            if (isNullorEmpty(ncClsPopup.getCloseOut())) {
+                ncClsPopup.setCloseOut("F");
+            }
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcClsPopup1List());
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcCustInterfacePopup2Data(TipPopupRequestDTO request) {
+        List<NcCustInterfacePopup2> ncCustInterfacePopup2List = codeMaintenanceUtilDAO.getTipPopupData(
+                NcCustInterfacePopup2.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn",
+                request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        boolean isDefaultSet = false;
+
+        if (ListUtils.isListNullOrEmpty(ncCustInterfacePopup2List)) {
+            if (request.isFromReport()) {
+                return response;
+            } else {
+                NcCustInterfacePopup2 ncCustInterfacePopup2 = new NcCustInterfacePopup2();
+                ncCustInterfacePopup2.setNcLetter(request.getLetter());
+                ncCustInterfacePopup2.setLineNumber(request.getLineNumber());
+                ncCustInterfacePopup2.setBusinessUnit(request.getBusinessUnit());
+                ncCustInterfacePopup2.setNcsn(request.getModuleSn());
+                isDefaultSet = this.populateDefaultCodesForCaConclusionPopup(ncCustInterfacePopup2);
+                ncCustInterfacePopup2List.add(ncCustInterfacePopup2);
+            }
+        }
+
+        ncCustInterfacePopup2List.forEach(item -> item.setLetterAndLine(item.getNcLetter() + item.getLineNumber()));
+        response.setNcCustInterfacePopup2List(ncCustInterfacePopup2List);
+        response.setContainsDefault(isDefaultSet);
+        return response;
+    }
+
+    public BaseDTO saveNcCustInterfacePopup2Data(TipPopupRequestResponseDTO request) {
+        if(!ListUtils.isListNullOrEmpty(request.getNcCustInterfacePopup2List())) {
+            for (NcCustInterfacePopup2 ncCustInterfacePopup : request.getNcCustInterfacePopup2List()) {
+                ncCustInterfacePopup.setRevision(ncCustInterfacePopup.getRevision() + 1);
+                ncCustInterfacePopup.setDateModified(dateUtils.getCurrentUTCDate());
+                ncCustInterfacePopup.setWhoModified(userInfo.getLoginId());
+            }
+            codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcCustInterfacePopup2List());
+        }
+        return new BaseDTO();
+    }
+
+    private boolean populateDefaultCodesForCaConclusionPopup(NcCustInterfacePopup2 ncCustInterfacePopup2) {
+        List<Long> codeTypeSnList = Arrays.asList(
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE.getValue()
+        );
+        List<GDllCodes> gDllCodesForNcCustInterfacePopup2 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(codeTypeSnList, userInfo.getBusinessUnit());
+        if(ListUtils.isListNullOrEmpty(gDllCodesForNcCustInterfacePopup2)) {
+            return false;
+        }
+
+        for(Long codeTypeSn: codeTypeSnList) {
+            String dllCode = gDllCodesForNcCustInterfacePopup2.stream()
+                    .filter(gDllCode -> codeTypeSn.equals(gDllCode.getCodetypeSn()))
+                    .map(GDllCodes::getCodeId)
+                    .findAny().orElse(null);
+            if(!isNullorEmpty(dllCode)) {
+                if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY.getValue())) {
+                    ncCustInterfacePopup2.setEndCategory(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE.getValue())) {
+                    ncCustInterfacePopup2.setClassCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE.getValue())) {
+                    ncCustInterfacePopup2.setClifscode(dllCode);
+                }
+            }
+        }
+        return true;
+    }
+
+    public TipPopupRequestResponseDTO getNcWorkCenterPopupData(TipPopupRequestDTO request){
+        List<NcWorkCenterPopup> ncWorkCenterPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcWorkCenterPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(ncWorkCenterPopupList) && !request.isFromReport()) {
+            NcWorkCenterPopup ncWorkCenterPopup = new NcWorkCenterPopup();
+            ncWorkCenterPopup.setNcLetter(request.getLetter());
+            ncWorkCenterPopup.setBusinessUnit(request.getBusinessUnit());
+            ncWorkCenterPopup.setNcsn(request.getModuleSn());
+            ncWorkCenterPopupList.add(ncWorkCenterPopup);
+        }
+        response.setNcWorkCenterPopupList(ncWorkCenterPopupList);
+        return response;
+    }
+
+    public BaseDTO saveNcWorkCenterPopupData(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcWorkCenterPopupList());
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcGenericPopup7Data(TipPopupRequestDTO request) {
+        List<NcGenericPop7> ncGenericPopup7List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop7.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+
+        NcGenericPop7 ncGenericPopup7 = new NcGenericPop7();
+        ncGenericPopup7.setNcLetter(request.getLetter());
+        ncGenericPopup7.setLineNumber(request.getLineNumber());
+        ncGenericPopup7.setLineLetter(request.getLetter() + request.getLineNumber());
+        if (ListUtils.isListNullOrEmpty(ncGenericPopup7List) && !request.isFromReport()) {
+            ncGenericPopup7.setBusinessUnit(request.getBusinessUnit());
+            ncGenericPopup7.setNcsn(request.getModuleSn());
+            ncGenericPopup7List.add(ncGenericPopup7);
+        } else if(ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
+            ncGenericPopup7List.add(ncGenericPopup7);
+        } else if(!ListUtils.isListNullOrEmpty(ncGenericPopup7List)) {
+            ncGenericPopup7List.get(0).setLineLetter(ncGenericPopup7List.get(0).getNcLetter() + ncGenericPopup7List.get(0).getLineNumber());
+        }
+
+        ncGenericPopup7List.get(0).setSupplierPoList(
+            nonconformanceDAO.getSupplierPOList(nonconformanceDAO.getNcPartNumber(request.getModuleSn(), request.getBusinessUnit()))
+        );
+
+
+        response.setNcGenericPop7List(ncGenericPopup7List);
+        return response;
+    }
+
+    public BaseDTO saveNcGenericPopup7Data(TipPopupRequestResponseDTO request) {
+        if(isNull(request.getNcGenericPop7List().get(0).getSketchReq())) {
+            request.getNcGenericPop7List().get(0).setSketchReq("F");
+        }
+        if(isNull(request.getNcGenericPop7List().get(0).getDesChgReq())) {
+            request.getNcGenericPop7List().get(0).setDesChgReq("F");
+        }
+        if(isNull(request.getNcGenericPop7List().get(0).getWoReq())) {
+            request.getNcGenericPop7List().get(0).setWoReq("F");
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcGenericPop7List());
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcFailureLevelPopupData (TipPopupRequestDTO requestDTO) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        List<NcFailureLevelPopup> ncFailureLevelPopupList = new ArrayList<>();
+        List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList =  new ArrayList<>();
+
+        if (!requestDTO.isFromReport() && requestDTO.getFromAuditTrail()) {
+            ncFailureLevelPopupList = this.getNcFailureLevelPopupHistList(requestDTO);
+        } else {
+            ncFailureLevelPopupList = this.getNcFailureLevelPopupLatestRevision(requestDTO);
+        }
+
+        for (NcFailureLevelPopup ncFailureLevelPopup: ncFailureLevelPopupList) {
+            NcFailureLevelPopupDTO ncFailureLevelPopupDTO = new NcFailureLevelPopupDTO();
+            BeanUtils.copyProperties(ncFailureLevelPopup, ncFailureLevelPopupDTO);
+
+            ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + (requestDTO.getLineNumber() != null? requestDTO.getLineNumber().toString(): "0") );
+            this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
+
+            if(requestDTO.isFromReport()) {
+                Date dateModified = dateUtils.convertToBuTimeZone(ncFailureLevelPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                ncFailureLevelPopupDTO.setDateRevisedStringForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
+            }
+
+            ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);
+        }
+
+        if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList) && !requestDTO.isFromReport()) {
+            NcFailureLevelPopupDTO ncFailureLevelPopupDTO = this.setDefaultValuesForFailureLevelPopup(requestDTO);
+            this.setCommentsAndCodesDesc(ncFailureLevelPopupDTO, requestDTO);
+            ncFailureLevelPopupDTOList.add(ncFailureLevelPopupDTO);
+        } else if(!ListUtils.isListNullOrEmpty(ncFailureLevelPopupDTOList) && !requestDTO.isFromReport() && !requestDTO.getFromAuditTrail()) {
+            String validationMessage = validateNcFailureLevelPopupData(ncFailureLevelPopupDTOList.get(0), requestDTO.getModuleName());
+            if(!isNullorEmpty(validationMessage)) {
+                response.setMessage(validationMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        }
+
+        response.setNcFailureLevelPopupDTOList(ncFailureLevelPopupDTOList);
+        return response;
+    }
+
+    public List<NcFailureLevelPopup> getNcFailureLevelPopupLatestRevision (TipPopupRequestDTO requestDTO) {
+        List<NcFailureLevelPopup> ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn());
+
+        if (ListUtils.isListNullOrEmpty(ncFailureLevelPopupList)) {
+            if(!isNull(requestDTO.getLineNumber()) && requestDTO.getLineNumber() > 0) {
+                Long lineNumber = requestDTO.getLineNumber();
+                requestDTO.setLineNumber(0L);
+                ncFailureLevelPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopup.class,
+                        tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                        "ncsn", requestDTO.getModuleSn());
+
+                requestDTO.setLineNumber(lineNumber);
+                ncFailureLevelPopupList.forEach(data -> {
+                    data.setLineNumber(lineNumber);
+                    data.setRevision(0L);
+                    data.setNcFailureLevelPopupPk(0);
+                });
+            }
+        }
+
+        return ncFailureLevelPopupList;
+    }
+
+    public List<NcFailureLevelPopup> getNcFailureLevelPopupHistList (TipPopupRequestDTO requestDTO) {
+        Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
+        orderList.put("revision", BaseDAO.OrderType.ORDER_BY_ASC);
+        orderList.put("ncLetter", BaseDAO.OrderType.ORDER_BY_ASC);
+
+        List<NcFailureLevelPopupHist> ncFailureLevelPopupHistList =  codeMaintenanceUtilDAO.getTipPopupData(NcFailureLevelPopupHist.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(requestDTO),
+                "ncsn", requestDTO.getModuleSn(), orderList);
+
+        List<NcFailureLevelPopup> ncFailureLevelPopupList = ncFailureLevelPopupHistList.stream().map(hist -> {
+            NcFailureLevelPopup popup = new NcFailureLevelPopup();
+            BeanUtils.copyProperties(hist, popup);
+            return popup;
+        }).collect(Collectors.toList());
+
+        return ncFailureLevelPopupList;
+    }
+
+    private NcFailureLevelPopupDTO setDefaultValuesForFailureLevelPopup (TipPopupRequestDTO requestDTO) {
+        NcFailureLevelPopupDTO ncFailureLevelPopupDTO = new NcFailureLevelPopupDTO();
+
+        ncFailureLevelPopupDTO.setNcLetter(requestDTO.getLetter());
+        ncFailureLevelPopupDTO.setLineNumber(requestDTO.getLineNumber() != null? requestDTO.getLineNumber(): 0);
+        ncFailureLevelPopupDTO.setLetterAndLine(requestDTO.getLetter() + ncFailureLevelPopupDTO.getLineNumber());
+        ncFailureLevelPopupDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+        ncFailureLevelPopupDTO.setNcsn(requestDTO.getModuleSn());
+        ncFailureLevelPopupDTO.setCompLvlFaultCorrected("O");
+        ncFailureLevelPopupDTO.setAddCommentsMtsn(0);
+        ncFailureLevelPopupDTO.setCompLvlFailureMtsn(0);
+        ncFailureLevelPopupDTO.setSubLvlFailureMtsn(0);
+
+        return ncFailureLevelPopupDTO;
+    }
+
+    private void setCommentsAndCodesDesc (NcFailureLevelPopupDTO ncFailureLevelPopupDTO, TipPopupRequestDTO requestDTO) {
+        if (!requestDTO.isFromReport()) {
+            if (!isNullorEmpty(ncFailureLevelPopupDTO.getSubLvlDefectCode())) {
+                GDefectCodes defectCodes = defectCodesDAO.getDefectCode(ncFailureLevelPopupDTO.getSubLvlDefectCode(), requestDTO.getBusinessUnit());
+                ncFailureLevelPopupDTO.setSubLvlDefectCodeDesc(defectCodes.getDefLongDesc());
+            }
+            if (!isNullorEmpty(ncFailureLevelPopupDTO.getSubLvlCauseCode())) {
+                GCauseCodes causeCodes = gCauseCodesDAO.getCauseCode(ncFailureLevelPopupDTO.getSubLvlCauseCode(), Arrays.asList(requestDTO.getBusinessUnit()));
+                ncFailureLevelPopupDTO.setSubLvlCauseCodeDesc(causeCodes.getCauseLongDesc());
+            }
+            if (!isNullorEmpty(ncFailureLevelPopupDTO.getCompLvlDefectCode())) {
+                GDefectCodes defectCodes = defectCodesDAO.getDefectCode(ncFailureLevelPopupDTO.getCompLvlDefectCode(), requestDTO.getBusinessUnit());
+                ncFailureLevelPopupDTO.setCompLvlDefectCodeDesc(defectCodes.getDefLongDesc());
+            }
+            if (ncFailureLevelPopupDTO.getSubLvlFailureMtsn() > 0) {
+                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getSubLvlFailureMtsn() ),
+                        ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                ncFailureLevelPopupDTO.setSubLvlFailureDesc(memoText);
+            }
+            if (ncFailureLevelPopupDTO.getCompLvlFailureMtsn() > 0) {
+                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getCompLvlFailureMtsn() ),
+                        ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                ncFailureLevelPopupDTO.setCompLvlFailureDesc(memoText);
+            }
+            if (ncFailureLevelPopupDTO.getAddCommentsMtsn() > 0) {
+                String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncFailureLevelPopupDTO.getAddCommentsMtsn() ),
+                        ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                ncFailureLevelPopupDTO.setAdditionalCommentText(memoText);
+            }
+
+            if (!requestDTO.getFromAuditTrail()) {
+                ncFailureLevelPopupDTO.setAddCommentsRevised("F");
+                ncFailureLevelPopupDTO.setCompLvlFailureRevised("F");
+                ncFailureLevelPopupDTO.setSubLvlFailureRevised("F");
+
+                Ncline ncline = nonconformanceDAO.getNcline(ncFailureLevelPopupDTO.getNcsn(), ncFailureLevelPopupDTO.getNcLetter(), ncFailureLevelPopupDTO.getBusinessUnit());
+                if (ncline != null && ncline.getNclineMtsn() != null && ncline.getNclineMtsn() > 0) {
+                    String memoText = memoService.getMemoText(new MemoRequestDTO(requestDTO.getModuleName(), "A", ncline.getNclineMtsn()),
+                            ncFailureLevelPopupDTO.getBusinessUnit()).getText();
+                    ncFailureLevelPopupDTO.setUnitLevelFailureComment(memoText);
+                }
+            }
+        }
+
+        switch(ncFailureLevelPopupDTO.getCompLvlFaultCorrected()) {
+            case "O":
+                ncFailureLevelPopupDTO.setCompLvlfaultCorrectedDesc("(Unknown)");
+                break;
+            case "Y":
+                ncFailureLevelPopupDTO.setCompLvlfaultCorrectedDesc("(Yes)");
+                break;
+            case "N":
+                ncFailureLevelPopupDTO.setCompLvlfaultCorrectedDesc("(No)");
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    public BaseDTO saveNcFailureLevelPopupData (TipPopupRequestResponseDTO request) {
+        List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList = request.getNcFailureLevelPopupDTOList();
+
+        for (NcFailureLevelPopupDTO ncFailureLevelPopupDTO : ncFailureLevelPopupDTOList) {
+            NcFailureLevelPopup ncFailureLevelPopup = new NcFailureLevelPopup();
+            this.saveNcFailureLevelPopupComments(ncFailureLevelPopupDTO, request.getModuleType());
+            BeanUtils.copyProperties(ncFailureLevelPopupDTO, ncFailureLevelPopup);
+
+            //validate NC Failure Level Popup Data
+            String validationMessage = validateNcFailureLevelPopupData(ncFailureLevelPopup, request.getModuleType());
+            if(!isNullorEmpty(validationMessage)){
+                BaseDTO baseDTO = new BaseDTO();
+                baseDTO.setMessage(validationMessage);
+                return baseDTO;
+            }
+
+            ncFailureLevelPopup.setRevision(ncFailureLevelPopupDTO.getRevision() + 1);
+            ncFailureLevelPopup.setWhoModified(userInfo.getLoginId());
+            ncFailureLevelPopup.setDateModified(dateUtils.getCurrentUTCDate());
+
+            codeMaintenanceUtilDAO.saveOrUpdateWithHist(ncFailureLevelPopup, new NcFailureLevelPopupHist());
+        }
+
+        return new BaseDTO();
+    }
+
+    private void saveNcFailureLevelPopupComments (NcFailureLevelPopupDTO ncFailureLevelPopupDTO, String moduleType) {
+        if(!isNullorEmpty(ncFailureLevelPopupDTO.getAddCommentsRevised()) && ncFailureLevelPopupDTO.getAddCommentsRevised().equalsIgnoreCase("T")) {
+            long newMtsn = memoService.saveMemo(moduleType, ncFailureLevelPopupDTO.getBusinessUnit(), ncFailureLevelPopupDTO.getAdditionalCommentText(), 0L);
+            ncFailureLevelPopupDTO.setAddCommentsMtsn(newMtsn);
+        }
+
+        if(!isNullorEmpty(ncFailureLevelPopupDTO.getCompLvlFailureRevised()) && ncFailureLevelPopupDTO.getCompLvlFailureRevised().equalsIgnoreCase("T")) {
+            long newMtsn = memoService.saveMemo(moduleType, ncFailureLevelPopupDTO.getBusinessUnit(), ncFailureLevelPopupDTO.getCompLvlFailureDesc(), 0L);
+            ncFailureLevelPopupDTO.setCompLvlFailureMtsn(newMtsn);
+        }
+
+        if(!isNullorEmpty(ncFailureLevelPopupDTO.getSubLvlFailureRevised()) && ncFailureLevelPopupDTO.getSubLvlFailureRevised().equalsIgnoreCase("T")) {
+            long newMtsn = memoService.saveMemo(moduleType, ncFailureLevelPopupDTO.getBusinessUnit(), ncFailureLevelPopupDTO.getSubLvlFailureDesc(), 0L);
+            ncFailureLevelPopupDTO.setSubLvlFailureMtsn(newMtsn);
+        }
+    }
+
+    private String validateNcFailureLevelPopupData(NcFailureLevelPopup ncFailureLevelPopup, String moduleType) {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(ncFailureLevelPopup.getBusinessUnit());
+        String validationMessage = PropertyUtil.getString("SUB_ASSEMBLY_LEVEL_FAILURE_VALIDATION_MESSAGE");
+        if(!isNullorEmpty(ncFailureLevelPopup.getSubLvlDefectCode())) {
+            GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode(moduleType, ncFailureLevelPopup.getSubLvlDefectCode(), businessUnits);
+            if(isNull(gDefectCodes) || !"A".equals(gDefectCodes.getRStatus())) {
+                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("DEFECT_CODE"));
+                return validationMessage;
+            }
+        }
+        if (!isNullorEmpty(ncFailureLevelPopup.getSubLvlCauseCode())){
+            GCauseCodes causeCode = gCauseCodesDAO.getCauseCode(ncFailureLevelPopup.getSubLvlCauseCode(), businessUnits);
+            if(isNull(causeCode) || !"A".equals(causeCode.getRStatus())) {
+                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("CAUSE_CODE"));
+                return validationMessage;
+            }
+        }
+        if (!isNullorEmpty(ncFailureLevelPopup.getSubLvlPartNumber())){
+            GItemMaster itemMaster = itemDAO.getItemMaster(ncFailureLevelPopup.getSubLvlPartNumber(), businessUnits);
+            if(isNull(itemMaster) || !"A".equals(itemMaster.getRStatus())) {
+                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("PART_NUMBER"));
+                return validationMessage;
+            }
+        }
+        validationMessage = PropertyUtil.getString("COMPONENT_LEVEL_FAILURE_VALIDATION_MESSAGE");
+        if (!isNullorEmpty(ncFailureLevelPopup.getCompLvlDefectCode())){
+            GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode(moduleType, ncFailureLevelPopup.getCompLvlDefectCode(), businessUnits);
+            if(isNull(gDefectCodes) || !"A".equals(gDefectCodes.getRStatus())) {
+                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("DEFECT_CODE"));
+                return validationMessage;
+            }
+        }
+        if (!isNullorEmpty(ncFailureLevelPopup.getCompLvlPartNumber())){
+            GItemMaster itemMaster = itemDAO.getItemMaster(ncFailureLevelPopup.getCompLvlPartNumber(), businessUnits);
+            if(isNull(itemMaster) || !"A".equals(itemMaster.getRStatus())) {
+                validationMessage = validationMessage.replace("%1%", PropertyUtil.getString("PART_NUMBER"));
+                return validationMessage;
+            }
+        }
+        return null;
     }
 }

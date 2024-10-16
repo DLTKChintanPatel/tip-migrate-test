@@ -9,7 +9,7 @@ import NonconformanceService from './nonconformance.service';
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
@@ -61,7 +61,7 @@ import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../t
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, REQUIRED_LINE_NUM_FOR_TIP_POPUP } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
@@ -348,6 +348,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
         this.loadPopupCodeSetupData();
+        this.loadManufacturerList();
     }
 
     ngOnDestroy(): void {
@@ -742,12 +743,24 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
+    populateLineNumReqParams (params: NcReportRequestDTO) {
+        params.reqiuredLineInCaCo = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeCaPopup));
+        params.reqiuredLineInPre = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typePrePopup));
+        params.reqiuredLineInDisp = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeDisPopup));
+        params.reqiuredLineInCls = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeClsPopup));
+    }
+
+    handleNullValue(value) {
+        return isNull(value) ? REQUIRED_LINE_NUM_FOR_TIP_POPUP.DEFAULT_VALUE : value;
+    }
+
     prepParamsForReport(): NcReportRequestDTO {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
+        this.populateLineNumReqParams(params);
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
             if (this.domain.headerInfo.ncsn) {
@@ -3426,6 +3439,20 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.popupCodeSetupData = data;
+                }
+            });
+    }
+
+    loadManufacturerList(): void {
+        let params = {
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.angularDataService.findManufacturerList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.manufactuerList = data.gManufacturerList;
                 }
             });
     }

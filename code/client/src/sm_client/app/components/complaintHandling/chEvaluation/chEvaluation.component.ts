@@ -329,6 +329,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
             this.setLanguageFromUiConfiguration();
         })
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -909,7 +913,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.setElementState("defectCode", "F", "O", this.chTypeObject.reqDefectCode);
             this.setElementState("returnAuthNumber", "F", "O", this.chTypeObject.reqRmaNumber);
             this.setElementState("casn", this.chTypeObject.chTypeExt.allowAssociationExistingCa == "T" ? "F" : "T", "O", "F");
-            if ( this.chRecord ) {
+            if ( !isNullOrUndefined(this.chRecord) && Object.keys(this.chRecord).length > 0 ) {
+                //this.chRecord.chSerials is undefined so isChNonTraceable is set to False 
+                //leading to ncFieldsVisible to be D and that is what hiding ncStatus and Ncsn
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
                 let ncFieldsVisible = this.isChNonTraceable ? "O" : "D";
                 this.setElementState("ncsn", "T", ncFieldsVisible, "F");
@@ -1278,6 +1284,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             }
                             let ncsnRecord:any = {};
                             let chEvaluationTemp:any = {};
+                            let ncsn:any = {};
                             if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
                                 chEvaluationTemp = this.getChEvaluation(currentNumber);
                             }else if(isNullOrUndefined(currentNumber)){
@@ -1285,8 +1292,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             }
                             if(this.serialAssignGridData.length > 0){
                                 ncsnRecord = this.serialAssignGridData.find(obj => obj.chLetter == chEvaluationTemp.chLetter);
+                                ncsn = ncsnRecord?.ncsn;
                             }
-                            if (chEvaluationTemp.complaintValid == "T" && !isNullOrUndefined(ncsnRecord) && isNullOrEmpty(ncsnRecord.ncsn) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T" ) {
+                            if(this.chRecord?.chSerials == 'F' && this.serialAssignGridData?.length == 0)
+                            {
+                                ncsn = chEvaluationTemp.ncsn;
+                            } 
+                            if (chEvaluationTemp.complaintValid == "T" && (isNullOrEmpty(ncsn) || isNullOrUndefined(ncsn)) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T" ) {
                                 if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
                                     self.createNc(currentNumber);
                                 }else{
@@ -2150,7 +2162,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     } else {
                         // this.updateMemosTextForLetter();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;

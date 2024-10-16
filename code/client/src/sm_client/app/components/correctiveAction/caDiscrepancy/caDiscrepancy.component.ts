@@ -43,6 +43,7 @@ import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dat
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 
 @Component({
@@ -180,7 +181,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
-			this.saveData();
+			this.saveData(null, null, true);
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
@@ -198,6 +199,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
 			this.setLanguageFromUiConfiguration();
 		});
+
+        this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
+            this.popupDataOkclicked();
+        });
+
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.domain.clearMemoText();
+			this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1477,7 +1487,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 // self.origIdx = self.scope.currentNumber;
                 let promise1 = this.preloadAllMemos();
                 let promise2 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
-                Promise.all( [ promise1, promise2 ] ).then( () => {
+				let checkPopupCompletePromise = this.checkPopupDataCompleted(this.caDiscrepancyData.calineD);
+				// Added checkPopupCompletePromise before all other promises because this is the promise with least complexity
+                Promise.all( [ checkPopupCompletePromise, promise1, promise2 ] ).then( () => {
                     if ( this.validateCaLines() ) {
                         this.acceptedDescFailLetterList = [];
                         this.processToWCA(reassignTo);
@@ -1707,7 +1719,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
 		}
 	}
-	saveData(cleanup?: boolean, riskAssesment?: boolean): Promise<boolean> {
+	saveData(cleanup?: boolean, riskAssesment?: boolean, shouldCheckAutoDisplay?: boolean): Promise<boolean> {
 		let resolveFunc;
 		let finalPromise = new Promise<void>(resolve => resolveFunc = resolve);
 		if (!this.caRecord) {
@@ -1795,7 +1807,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										}
 									}
 									this.caDataCopy = lodash.cloneDeep(this.caData);
-									let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
+									let isautoDisplayPopup82 = shouldCheckAutoDisplay && this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
 									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
 										this.domain.firstLetterAdded = false;
 										this.domain.addedNewLine = false;
@@ -1805,6 +1817,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										});
 									} else {
 										resolve(true);
+									}
+									if(shouldCheckAutoDisplay && !isautoDisplayPopup82) {
+										this.checkAutoDisplayPopup(this, 'NEW', this.caType.frcDsplyDisPop);
 									}
 								}
 							});
@@ -2679,46 +2694,53 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.closureAttachmentSettings.attachmentGrp = attach;
     }
 
-    showDispPopUp() {
+    showDisPopUp() {
         if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
             if (this.caData.caTypes.typeDisPopup == 81) {
-				let params = {
-                    "isStatusViewOnly": this.isStatusViewOnly,
-                    "caRecord": this.caRecord,
-                    "caLineItem": this.caLineItem
-                };
-
-                this.ca6mPopUpFindForm.loadComponent().then((element) => {
-                    element.openCa6mPopUp(params);
-                 });
-            }
-            if (this.caData.caTypes.typeDisPopup == 78) {
-                let params = {
-                    "casn":         this.caLineItem.casn,
-                    "caLetter":     this.caLineItem.caLetter,
-                    "businessUnit": this.caLineItem.businessUnit
-                };
-                this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        this.caSupplierRecoveryPopupCodes = data.documentTypeList;
-                        this.caSupplierRecoveryPopUpLoaded = true;
-						let popUpParam: CaSupRecPopUpInitParamType = {
-							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
-							caLineItem: this.caLineItem,
-							caRecord: this.caRecord,
-							isStatusViewOnly: this.isStatusViewOnly,
-						}
-						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
-                    }
-                });
-            }
-			if (this.caData.caTypes.typeDisPopup == 82) {
+				this.openCa6mPopUp();
+            } else if (this.caData.caTypes.typeDisPopup == 78) {
+                this.openCaSupplierRecoveryPopUp();
+            } else if (this.caData.caTypes.typeDisPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
-			}
+	    } else {
+                this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
+            }
         }
     }
+
+    openCa6mPopUp() {
+		let params = {
+			"isStatusViewOnly": this.isStatusViewOnly,
+			"caRecord": this.caRecord,
+			"caLineItem": this.caLineItem
+		};
+		this.ca6mPopUpFindForm.loadComponent().then((element) => {
+			element.openCa6mPopUp(params);
+		});
+	}
+
+	openCaSupplierRecoveryPopUp() {
+		let params = {
+			"casn":         this.caLineItem.casn,
+			"caLetter":     this.caLineItem.caLetter,
+			"businessUnit": this.caLineItem.businessUnit
+		};
+		this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
+			if (data.message) {
+				this.showWarningMessage(data.message);
+			} else {
+				this.caSupplierRecoveryPopupCodes = data.documentTypeList;
+				this.caSupplierRecoveryPopUpLoaded = true;
+				let popUpParam: CaSupRecPopUpInitParamType = {
+					caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
+					caLineItem: this.caLineItem,
+					caRecord: this.caRecord,
+					isStatusViewOnly: this.isStatusViewOnly,
+				}
+				this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
+			}
+		});
+	}
 
 	getDefaultContacts(): void {
 		if (this.caRecord && this.caRecord.caSupplier) {
@@ -2863,7 +2885,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.domain.setCaReturnState(null);
 					this.domain.clearPreviousStateData();
 				}
-				this.domain.lockedByOther = false;
+				//this.domain.lockedByOther = false;
 				if (this.caRecord) {
 					this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
 				}
@@ -2895,4 +2917,14 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return true;
 	}
 
+	popupDataOkclicked(): void {
+        if (this.isPopupRequired()) {
+			this.caDiscrepancyData.calineD.forEach(caLine => {
+				if(caLine.caLetter === this.caLineItem.caLetter) {
+					caLine.popupComplete = "T";
+				}
+			});
+            this.saveData();
+        }
+    }
 }

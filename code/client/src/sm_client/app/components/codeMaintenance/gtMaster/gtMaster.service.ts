@@ -145,4 +145,9 @@ export class GtMasterService {
         );
     }
     
+    getGTMasterRecord(params: GtMasterRequestDTO) {
+        return this.angularDataService.getGTMasterRecord(params).pipe(
+            map(res => res.body)
+        );
+    }
 }

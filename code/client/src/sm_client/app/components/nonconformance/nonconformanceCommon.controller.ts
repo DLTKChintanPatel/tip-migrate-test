@@ -55,7 +55,6 @@ import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTa
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
@@ -72,16 +71,11 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../c
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
-import { TIP_POPUP_CODE_TYPES } from "../common/enums-angular";
+import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
+import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { NcSerialMaster } from "../../common/dataservice/domain/ncSerialMaster.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
-
-export type PopupAdditionalParamsType = {
-    popupCodeSetupData?: PopupSetupResponseDTO;
-    modalWidth?: string;
-    dropDownData?: any;
-}
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     causeCodeList?: GCauseCodes[];
@@ -144,6 +138,8 @@ export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     isTaskReopening?: boolean;
     isInspectionCompleteViewOnly?: boolean;
     isTaskCompleteViewOnly?: boolean;
+    isExpanded?: boolean;
+    isDateExtendedUpdated?: boolean;
 }
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
@@ -565,6 +561,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(ncsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -596,6 +593,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                     }
                 } else {
                     this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                 }
                 return data;
             }
@@ -2156,7 +2156,11 @@ export class NonconformanceCommonController extends BaseComponentController {
         return findIndex != -1? true : false;
     }
 
-    isPopupComplete(frcCmplt: string, ncLines, warningMessage?: string): boolean {
+    isPopupComplete(frcCmplt: string, ncLines: any, warningMessage?: string, popupId?: number): boolean {
+        if(!isNullOrUndefined(popupId) && (popupId == TIP_POPUP_IDS.NC_CONCLUSION_POPUP)) {
+            //* we will perform validation for this on the server.
+            return true;
+        }
         if (frcCmplt == 'T') {
             let incompleteLetterAndLineList = ncLines.filter(ncLine => ncLine.popupComplete == 'F')
                 .map((ncLine) => {
@@ -2180,20 +2184,147 @@ export class NonconformanceCommonController extends BaseComponentController {
         return true;
     }
 
+    getLineIfPopupDisplaysMultiTabs(popupID: number) {
+        let key: string = this.getPopupNameByValue(TIP_POPUP_IDS, popupID);
+        return Object.keys(REQUIRED_LINE_NUM_FOR_TIP_POPUP).includes(key) ? REQUIRED_LINE_NUM_FOR_TIP_POPUP[key] : null;
+    }
+
+    getPopupNameByValue = (myEnum: any, enumValue: number): string => {
+        return Object.keys(myEnum).find(key => myEnum[key] === enumValue) as string;
+    };
+
     populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.modalWidth = "1150px";
         additionalParams.dropDownData = {
             "methodCodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A')
-                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
             "resultCodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A')
-                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
             "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A')
-                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
             "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+        };
+    }
+
+    populateDropdownDataForNcClosurePop4(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "testTypeCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "activityCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_ACTIVITY_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "temperatureCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "faultCorrectedCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc}  }),
+        };
+    }
+
+    populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "defectClassCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A')
+                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
+
+    checkPopupId(typeClsPopup: number): boolean {
+        if(typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || typeClsPopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_2) {
+            return true;
+        }
+
+        return false;
+    }
+
+    populateDropDownDataForNcGenericPopup1(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "environmentList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_ENVIRONMENT && code.rstatus == 'A').map((code) => {
+                return {"name": code.codeId, "description": code.codeDesc}}),
+            "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
+                return {"name": code.codeId, "description": code.codeDesc}}),
+            "manufactuerList": this.domain.manufactuerList.map(code => {
+                    return {"name": code.manufacturer, "description": code.manufacturerDesc}})
+        };
+    }
+
+    populateDropDownDataForNcPredisp9(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "postMortemAnalysisCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE && code.rstatus == 'A').map((code) => {
+                return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
+
+    populateDropdownDataForNcCustInterfacePopup2(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A')
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "clifscodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
+        };
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let request: NonconformanceGetRequestDTO = {
+            "loginId":        self.userData.loginId,
+            "businessUnit":   self.userData.businessUnit,
+            "ncsn":           this.domain.ncData.ncRecord.ncsn,
+            "ncnumber":       this.domain.ncData.ncRecord.ncNumber,
+            "securityGroups": this.userData.securityGroups,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "supplierNumber": this.userData.restrictSupplier,
+            "isNcViewOnly":   true,
+        };
+
+        this.nonconformanceService.getNcRecord(request)
+            .subscribe(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.clearSelectedLetterAndLine();
+                    this.setHeaderInfo(data.ncRecord);
+                    this.domain.dispatchEvent('RECORD_REFRESHED');
+                }
+            });
+
+    }
+
+    prepareAdditionalDataForFailureLevel(additionalParams: PopupAdditionalParamsType, assignedSerialNumbers: string[], selectedDefectCode: GDefectCodesExtended): void {
+        additionalParams.parentNcSerialNum = assignedSerialNumbers?.length > 0 ? assignedSerialNumbers[0] : "";
+        additionalParams.parentNcDefectCode = selectedDefectCode?.defectCode ? selectedDefectCode.defectCode : "";
+        additionalParams.parentNcDefectCodeDesc = selectedDefectCode?.defLongDesc ? selectedDefectCode.defLongDesc : "";
+    }
+    
+    populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "siteCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
+            "inspectionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A')
+                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
         };
     }
 }

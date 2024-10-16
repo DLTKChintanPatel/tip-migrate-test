@@ -150,6 +150,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         this.domain.firstRILoad = true;
         this.checkRiRecordLockStatus();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.refreshList();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshList();
+        }
         
     }
 
@@ -235,6 +242,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     refreshList() {
         if (this.savedQuery) {
             this.loadRIListGrid(this.savedQuery);
+        } else if(this.domain.lastQuery) {
+            this.loadRIListGrid(this.domain.lastQuery);
         }
     }
 
@@ -299,6 +308,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     loadRIListGrid(params) {
         let self = this;
+        this.domain.lastQuery = params;
         $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.receivingInspectionListService.queryRIList(params).subscribe( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
@@ -329,12 +339,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
-                    if (self.domain.receivingInspectionListData.length == 1) {
+                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing) {
                         self.domain.modifiedRiIdentRec = {};
                         self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     } else {
                         self.changeSelectedRow();
                     }
+                    this.domain.isRecordRefreshing = false;
                     self.initializeRiIdentificationFields();
                 }
                 setTimeout(() => {
@@ -571,6 +582,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (gridDoubleClick(e)) {
                     this.doubleClicked = true;
                     this.domain.modifiedRiIdentRec = {};
+                    this.domain.modifiedRiIdentRec.riRecord = {};
                     this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                 } else {
                     this.domain.currentSelectedRI = e.data ?? {};
