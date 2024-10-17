@@ -3082,7 +3082,8 @@ public class ReceivingInspectionService {
                 }
             } else {
                 receiverResult = new RiResult();
-                RiResult riResult = riResultDAO.getRiResult(businessUnit, riRecord.getRisn(), dto.getCritCode(), dto.getCritSn(), dto.getCritType());
+                RiResult riResult = riResultDAO.getRiResult(businessUnit, riRecord.getRisn(), dto.getCritCode(),
+                        isNull(dto.getCritSn()) ? 0L : dto.getCritSn(), dto.getCritType());
                 if(riResult == null) {
                     isNewCriteria = true;
                 }
