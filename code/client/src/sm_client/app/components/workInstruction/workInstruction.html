@@ -16,7 +16,7 @@
                 <div class="row">
                     <div class="col-sm-12 has-feedback">
                         <label> {{ domain.workInstructions.queryType == 'routing' ? vari[0].ROUTE_CODE : vari[0].WORK_ORDER }} </label>
-                        <span class="inline-block-margin">
+                        <span class="sfe-clear-refresh-button">
                             <button id='workInstructionButton3' class="btn btn-default" [disabled]="true" title="Clear" (click)="clear(domain.workInstructions.queryType)">
                                 <i class="glyphicon glyphicon-erase "></i>
                             </button>
