@@ -33,6 +33,7 @@ import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.mo
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -734,11 +735,12 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     prepareWarningMessage(notFoundFields: string[]): string {
         let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
         notFoundFields.forEach(key => {
-            let str = this.getVariMessage("YES_NO_VARIABLE");
-            warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
         return warningMessage;
     }
 
@@ -759,7 +761,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            const res = await this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+            const res = await this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO, true);
             if (res == MESSAGE_DIALOG_BOX.NO) {
                 setTimeout(() => {
                     this.doFocus();
@@ -774,8 +776,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
             .then(() => this.doFocus());
     }
 
-    showMessageBox(message: string, option: string): Promise<string> {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option: string, preserveSpaces?: boolean): Promise<string> {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     doFocus(focusId?: string): void {
