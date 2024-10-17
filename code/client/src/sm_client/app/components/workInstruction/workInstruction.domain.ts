@@ -70,6 +70,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     newRecord: boolean;
     active: boolean;
     gridSettings: any;
+    woListGridData: WorkOrderQueryResult[];
+    routeListGridData: RoutingListDTO[];
 
     // 4619
     serialNumbers: any;

@@ -85,16 +85,16 @@
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <button id='workInstructionListButton1' class="btn" attr.title="{{vari[0].BEGINNING}}">
+                                    <button id='workInstructionListButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrev()" (click)="firstRecord()">
                                         <i class="glyphicon glyphicon-step-backward noMargin"></i>
                                     </button>
-                                    <button id='workInstructionListButton2' class="btn" attr.title="{{vari[0].BACK}}">
+                                    <button id='workInstructionListButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
                                         <i class="glyphicon glyphicon-backward noMargin"></i>
                                     </button>
-                                    <button id='workInstructionListButton3' class="btn" attr.title="{{vari[0].FORWARD}}">
+                                    <button id='workInstructionListButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
                                         <i class="glyphicon glyphicon-forward noMargin"></i>
                                     </button>
-                                    <button id='workInstructionListButton4' class="btn" attr.title="{{vari[0].END}}">
+                                    <button id='workInstructionListButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNext()" (click)="lastRecord()">
                                         <i class="glyphicon glyphicon-step-forward noMargin"></i>
                                     </button>
                                 </div>
