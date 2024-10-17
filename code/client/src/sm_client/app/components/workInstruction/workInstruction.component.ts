@@ -398,8 +398,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         };
         this.queryData = [];
         this.dataObject = {};
-        // this.domain.workInstructions = {};
-        // this.domain.workInstructions.header = {};
 
         this.domain.workInstructions.queryType = type;
         this.domain.workInstructions.header = header;
@@ -408,12 +406,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.populateHeaderForWorkOrderType();
             this.domain.workInstructions.header.manufacturingPlanRequired = this.domain.workInstructions.selectedWo.manufacturingPlanRequired;
             this.domain.workInstructions.header.planApprovalStatus = this.domain.workInstructions.selectedWo.planApprovalStatus;
-            // this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
-        } else {
-            // this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
-            if (this.domain.workInstructions.selectedRouting) {
-                this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
-            }
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+        } else if (this.domain.workInstructions.selectedRouting) {
+            this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
         }
         header.businessUnit = this.userData.businessUnit;
         if (type == "routing") {
@@ -579,6 +575,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         }
                         this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
@@ -637,6 +635,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
                     this.domain.workInstructions.selectedWo = data.workOrder;
+                    this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                    this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
@@ -684,6 +684,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     if (data.workOrder) {
                         this.domain.workInstructions.selectedWo = data.workOrder;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);

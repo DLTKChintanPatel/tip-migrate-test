@@ -50,6 +50,8 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         if (updatedWorkOrder) {
             lodash.merge(this.domain.workInstructions.selectedWo, updatedWorkOrder);
             this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
             this.setHeader();
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");

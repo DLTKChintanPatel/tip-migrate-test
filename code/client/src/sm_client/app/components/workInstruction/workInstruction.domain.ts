@@ -70,6 +70,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     newRecord: boolean;
     active: boolean;
     gridSettings: any;
+    auditTrailRouteRev: number | null;
+    maxRouteRev: number | null;
 
     // 4619
     serialNumbers: any;
