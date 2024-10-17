@@ -14,6 +14,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { WOOpStepRelComponent } from "./woOpStepRel.component";
 import { woOpStepRelState } from "./woOpStepRel.state";
+import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import { woOpStepRelState } from "./woOpStepRel.state";
         GridModule,
         DxTextBoxModule,
         TipAttributeDirectivesModule,
+        TipAuditTrailModule,
         UIRouterModule.forChild({
             states: [
                 woOpStepRelState

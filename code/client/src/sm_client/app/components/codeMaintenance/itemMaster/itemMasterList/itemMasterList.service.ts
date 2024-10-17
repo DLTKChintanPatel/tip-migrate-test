@@ -607,7 +607,16 @@ export class ItemMasterListService {
                     return (data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true);
                 },
             },
-
+            {
+                "alignment": 'center',
+                "dataField": 'partType',
+                "caption": lang['AS9102_PART_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang['REVISION']
+            }
         ];
         return columns;
     }

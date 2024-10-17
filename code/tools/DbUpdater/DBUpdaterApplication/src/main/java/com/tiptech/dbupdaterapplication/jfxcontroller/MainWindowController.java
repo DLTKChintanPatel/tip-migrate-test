@@ -79,7 +79,7 @@ public class MainWindowController implements Initializable {
         Scene scene = new Scene(root);
         stage.setScene(scene);
 
-        Image icon = new Image("/Images/TIPQA.png");
+        Image icon = new Image("/Images/DeltekTip.png");
         if (icon != null) {
             stage.getIcons().add(icon);
         }

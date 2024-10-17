@@ -70,6 +70,7 @@ public class ItemMasterRelSegmentDTO extends GItemMasterRelSegment {
         i++;
         setWhoModified((String) data[i++]);
         setDateModified((Date) data[i++]);
+        setRevision(((Number) data[i++]).longValue());
         setLabel((String) data[i++]);
         setElementType((String) data[i++]);
         setSegmentStyle((String) data[i++]);

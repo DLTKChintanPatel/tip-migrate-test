@@ -12,7 +12,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { ApqProcessQueryParams } from "./apqList/apqList.component";
 
-export type APQDomainEvents = "CREATE_APQ" | "SAVE_APQ" | "APQ_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
+export type APQDomainEvents = "CREATE_APQ" | "SAVE_APQ" | "APQ_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 
 export type ApqProcessHeaderInfo = {
     apqnumber?: string,
@@ -92,6 +92,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     lockedByOther: any;
     supplierRestrictionObj: any;
     defaultContacts: any[];
+    isRecordRefreshing: boolean = false;
     constructor () {
         super();
         this.userData = {};

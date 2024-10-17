@@ -26,7 +26,7 @@ import { RskLoginIdRelationComponent } from "./rskLoginIdRelation.component";
     }),
   ],
   declarations: [RskLoginIdRelationComponent],
-  entryComponents: []
+  
 })
 class RskLoginIdRelationModule { }
 

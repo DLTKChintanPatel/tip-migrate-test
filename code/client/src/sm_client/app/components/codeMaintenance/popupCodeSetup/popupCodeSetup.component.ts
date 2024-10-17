@@ -26,6 +26,7 @@ import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservi
 })
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+
     angularDataService: AngularDataService;
     domain: PopupCodeSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -133,6 +134,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                 this.selectedPopupCodeIndex = 0;
                 //this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
                 this.selectedPopupCode = e.component.getSelectedRowsData()[0];
+                this.selectedPopupCodeCopy = lodash.cloneDeep(this.selectedPopupCode);
                 if (this.selectedPopupCode && this.selectedPopupCode.gdllCodesPk) {
                     e.component.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
                 }
@@ -250,7 +252,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     populateListOfPopupForms(): void {
         this.listOfPopupForms = [];
-        let filteredPopupFormData = this.gDllFormsData.filter(popupForms => popupForms.dllFormSn == 78 || popupForms.dllFormSn == 81);
+        let popupIds = this.popupCodeSetupService.getAvailablePopupIds(); 
+        let filteredPopupFormData = this.gDllFormsData.filter(popupForms => popupIds.includes(popupForms.dllFormSn));
         filteredPopupFormData.forEach(item => {
             this.listOfPopupForms.push(item);
         });
@@ -390,7 +393,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.savePopupData(params);
     }
 
-    savePopupCode(): void {
+    savePopupCode(previousDefaultGDllCodeRecord?: GDllCodes): void {
         let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
         if (lodash.isEmpty(popupCodeData.codeId)) {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_A_CODE"), MESSAGE_DIALOG_BOX.OK);
@@ -400,7 +403,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                 "isDeleting":       false,
                 "isNewRecord":      this.newPopupCode,
                 "isReactivation":   false,
-                "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes
+                "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes,
+                "previousDefaultGDllCodeRecord": previousDefaultGDllCodeRecord
             };
             if (this.newPopupCode) {
                 params.gDllCodeRecord.gdllCodesPk = null;
@@ -443,5 +447,16 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                 break;
         }
         return true;
+    }
+
+    setDefault() {
+        if (lodash.get(this.selectedPopupCode,"isDefault","F") === "F") {
+            let previousDefaultGDllCodeRecord = this.popupCodeSetupGridData.find(popupCode => popupCode.isDefault == 'T');
+            this.selectedPopupCode.isDefault = "T";
+            if (previousDefaultGDllCodeRecord) {
+                previousDefaultGDllCodeRecord.isDefault = "F";
+            }
+            this.savePopupCode(previousDefaultGDllCodeRecord);
+        }
     }
 }

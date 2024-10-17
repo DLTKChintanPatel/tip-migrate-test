@@ -136,13 +136,18 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
-			if (assignTo && typeof assignTo === 'string') {
+			if (assignTo  && assignTo.payload && assignTo.payload.assignTo && typeof assignTo.payload.assignTo === 'string') {
 				console.log("child", assignTo);
-				this.process(assignTo, true);
+				this.process(assignTo.payload?.assignTo, true);
 			} else {
 				this.process(null, true);
 			}
 		});
+
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.activate();
+        });
 
 		this.activate();
 		config({
@@ -167,7 +172,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
 		}
-		this.getForceLoginIdApprGridConfig();
+		this.forceLoginIdApprGridConfig = this.getForceLoginIdApprGridConfig();
 	}
 
 	setEditorConfig() {
@@ -1236,7 +1241,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 // this.saveData();
                 if ( ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) || transitionInfo.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                 }
                 if ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);

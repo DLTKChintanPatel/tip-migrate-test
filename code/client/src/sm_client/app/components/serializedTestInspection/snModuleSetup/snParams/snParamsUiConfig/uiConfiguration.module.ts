@@ -22,7 +22,7 @@ import { UiConfigTcDetailModule } from "./uiConfigTcDetail/uiConfigTcDetail.modu
     UiConfigTcDetailModule, 
   ],
   declarations: [ UiConfiguration ],
-  entryComponents: []
+  
 })
 class UiConfigurationModule { }
 

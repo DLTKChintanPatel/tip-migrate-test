@@ -15,7 +15,7 @@ import { cmTypeUiConfigCmProcessingState } from "./uiConfigCmProcessing.state";
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class CmTypeUiConfigCmProcessingModule { }
 
