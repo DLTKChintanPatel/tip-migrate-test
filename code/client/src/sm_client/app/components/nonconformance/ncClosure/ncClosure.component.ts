@@ -22,7 +22,7 @@ import lodash from "lodash";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -1224,7 +1224,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.setScreenViewOnly();
                 } else if (!this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
+                        if (!this.domain.userHasEditAccess || !this.screenPerm ||
+                                !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
                                 this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
@@ -2181,14 +2182,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
                 this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
+            this.openNcPopup(popupVal, !this.isPopupEditable(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
-    isPopupViewOnly(): boolean {
-        return this.ncRecord.ncStatus != 'WCL'
-        || this.objectIsNullOrEmpty(this.ncLineItem)
-        || this.isStatusViewOnly ;
+    isPopupEditable(): boolean {
+        return !this.isStatusViewOnly && !this.isScreenViewOnly && !isObjectNullOrEmpty(this.ncRecord) && !isObjectNullOrEmpty(this.ncLineItem);
     }
 
     isPopupDetailsDisabled(): boolean {

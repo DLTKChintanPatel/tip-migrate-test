@@ -11,7 +11,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="80" splitType="Stretch">
+		<band height="65" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement mode="Opaque" x="10" y="1" width="490" height="20" backcolor="#CCCCCC" uuid="63e1dc16-224e-4c79-ad2f-05fb351d59c8"/>
