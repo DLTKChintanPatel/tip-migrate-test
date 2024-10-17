@@ -774,7 +774,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
 
         if (typeof record.dateOfInventory) {
-            record.dateOfInventory = dateToFrmtLocalDateTime(record.dateOfInventory);
+            record.dateOfInventory = dateToFrmtDateDetailed(record.dateOfInventory);
         }
 
         if (typeof record.dateRevised === 'string') {
@@ -1568,7 +1568,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     disablePoNumberFields() {
-        return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber;
+        return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber || !this.domain.newRecord;
     }
 
     isOnlyNullOrEmpty(field) {

@@ -47,6 +47,6 @@ import { ApqReportsModule } from "./apqReports/apqReports.module";
     }),
   ],
   declarations: [ AdvProductQualityComponent ],
-  entryComponents: []
+  
 })
 export class AdvProductQualityModule { }

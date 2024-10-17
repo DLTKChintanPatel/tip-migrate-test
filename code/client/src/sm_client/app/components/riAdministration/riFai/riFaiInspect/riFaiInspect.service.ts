@@ -4,6 +4,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'
@@ -22,6 +24,18 @@ export class RiFaiInspectService {
     getCurrentDBTime() {
         return this.angularDataService.getCurrentDBTime();
     }
+
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+        return this.angularDataService.getLinkedNCCount(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getRiRecord(params: RiRecordRequestDTO) {
+        return this.angularDataService.getRiRecord(params).pipe(
+            map(response => response.body)
+        );
+      }
 
     getFaiTraceListColumns ( lang: Map<string, string> ): TipGridColumn[] {
         return [

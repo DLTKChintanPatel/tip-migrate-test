@@ -23,22 +23,16 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Property;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.transform.AliasToEntityMapResultTransformer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -162,8 +156,8 @@ public class StgWorkOrderDAO extends BaseDAO{
         }else{
             sql.append("            and UL_SERIAL_NUMBER IS NULL \n");
         }
-        sql.append("            and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
-        sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
+        sql.append("            and UL_PART_NUMBER = :partNumber \n");
+        sql.append("            and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
         sql.append(" (select count(ULSN) from SN_BOM_UPPER ");
         sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
         sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev) as DOES_BOM_UPPER_EXIST, \n");

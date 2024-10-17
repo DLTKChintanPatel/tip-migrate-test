@@ -9,6 +9,8 @@ import { GDmItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
+import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -23,6 +25,16 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
 
     updateSaveRelationRecord(params: GDmItemMasterRequestDTO) {
         return this.angularDataService.updateSavedmAssocPartNumberRecord(params)
+            .pipe(map(response => response.body));
+    }
+
+    getSupplierPartNumberRelList(params: GDmItemMasterRequestDTO) {
+        return this.angularDataService.getSupplierPartNumberRelList(params)
+            .pipe(map(response => response.body));
+    }
+
+    saveSupplierDMRelRecord(params: GDmVendorRelRequestDTO) {
+        return this.angularDataService.updateSavedmAssociateRecord(params)
             .pipe(map(response => response.body));
     }
 
@@ -125,5 +137,51 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
             },
         ];
         return columns;
+    }
+
+
+    getSupplierPartNumberGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "caption":      lang['PART_NUMBER']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partDesc',
+                "caption":      lang['DESCRIPTION']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'supplierNumber',
+                "caption":      lang['SUPPLIER_NUMBER']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'supplierName',
+                "caption":      lang['SUPPLIER_NAME']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'siteCode',
+                "caption":      lang['SUPPLIER_SITE_CODE_NAME']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'supplierStatus',
+                "caption":      lang['PART_SUPPLIER_STATUS']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'hostOrganization',
+                "caption":      lang['HOST_ORGANIZATION']
+            }
+        ];
+        return columns;
+    }
+    
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params).pipe(map(result => result.body));
     }
 }

@@ -50,9 +50,11 @@ License: You must have a valid license purchased only from themeforest(the above
 		<link href="./assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
 		<link href="./assets/global/css/components.min.css" id="style_components" rel="stylesheet" type="text/css" />
 		<link href="./assets/login/css/style.css" rel="stylesheet" type="text/css" />
+		<link href='https://fonts.googleapis.com/css?family=Roboto Slab' rel='stylesheet'>
+		<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
         <!-- END LOGIN STYLES -->
 
-		<link rel="shortcut icon" href="./images/icons/TIPQA.ico" />
+		<link rel="shortcut icon" href="./images/icons/DeltekTip.ico" />
 		<!-- <link rel="manifest" href="manifest.json">-->
 	</head>
     <!-- END HEAD -->
@@ -77,43 +79,67 @@ License: You must have a valid license purchased only from themeforest(the above
         <!-- END PAGE SPINNER -->
         <!--div class="clearfix"> </div-->
         <!-- BEGIN CONTAINER -->
-		<div id="loginForm" class="login-container">
-			<div class="login-wrapper text-center">
-				<img src="./assets/login/images/login-logo.png" alt="logo">
-				<h1>Welcome to TIPQA</h1>
-				<h3>Please sign in to your account</h3>
-				<div id="name-container" class="input-wrapper">
-					<div class="input-icon right">
-						<i class="fa fa-warning tooltips"></i>
+		<div class="container-fluid login-style" style="height: 100%">
+			<img src="assets/login/images/background_1.png" class="background-one">
+			<img src="assets/login/images/background_2.png" class="background-two">
+
+			<div class="row" style="margin-top: 30px; margin-right: 60px;">
+				<div class="col pull-right">
+					<button id="deltek" name="deltek" type="button" class="btn header-button" onclick="clickHeaderButton('deltek')">Deltek.com</button>
+					<button id="blog" type="button" class="btn header-button" onclick ="clickHeaderButton('blog')"> Blog</button>
+					<button id="deltek" type="button" class="btn header-button" onclick="clickHeaderButton('contact')">Contact Us</button>
+					<button id="customer" type="button" class="btn header-button" onclick="clickHeaderButton('customer')">Customer Care</button>	
+				</div>
+			</div>
+
+			<div class="row" style="margin-top: 100px">
+				<div class="col-sm-12" style="padding-left: 100px; font-family: 'Roboto Slab';">
+					<img src="assets/login/images/deltek_logomark.png">
+					<p class="workflow-title">TIPQA</p>
+					<div style="border-bottom: 7.69px solid #2C90BA; width: 30%;"></div>
+				</div>
+			</div>
+		
+			<div class="row" style="position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);">
+				<div class="col-sm-12">
+					<div id="loginForm" class="container">
+						<div class="row">
+							<div class="col-sm-3" style="padding: 0; color: red;">
+								<div id ="login_error" class="error pull-right"></div>
+							</div>
+							<div class="col-sm-5 login-form" >
+								<label style="color: white;">USER ID</label>
+								<input type="text" class="form-control" ng-model="login" placeholder="User Id" name="name" 
+								id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');"/>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-5 login-form" style="margin-top: 10px; border-radius: 5px;">
+								<label style="color: white;">PASSWORD</label>
+								<input type="password" class="form-control" type="password" ng-model="password" placeholder="Password" name="word" id="pwd"
+								 autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" />
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-sm-5 login-form">
+								<button class="btn login-button" type="button" id="login" name="login">Login</button>
+							</div>
+						</div>
+		
+						<div class="row"></div>
+							<div class="col-sm-5 login-form">
+								<a href="#" class="dmViewer-style" onclick="dmViewerClick()" id="DMViewer" name="DMViewer" 
+								>DM Viewer</a>
+							</div>
+						</div>
 					</div>
-					<input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-					<label class="validate-lbl">Please enter a valid login id</label>
 				</div>
-				<div id="password-container" class="input-wrapper">
-					<div class="input-icon right">
-						<i class="fa fa-warning tooltips"></i>
-					</div>
-					<input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-					<label class="validate-lbl">Please enter your password</label>
-				</div>
-				<!-- <div class="mt-checkbox-list text-left">
-					<label class="mt-checkbox mt-checkbox-outline">
-						<input type="checkbox"> Remember Me
-						<span></span>
-					</label>
-				</div> -->
-				<div class="text-left text-danger">
-					<label style="color: #E13B2B">
-						<div id ="login_error" class="error"></div>
-					</label>
-				</div>
-				
-				<a class="signin-btn" href="#"  id="login" name="login">Sign In</a>
-				<a href="#" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DMViewer</a> 
-				<!-- <a class="forgot-link" href="#">Forgot your password? Click here to reset</a>-->
+				<footer class="footer">
+					<p >&copy; Deltek. All rights reserved.</p>
+				</footer>
 			</div>
 		</div>
-		
         <!-- END CONTAINER -->
 
         <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
@@ -177,6 +203,8 @@ License: You must have a valid license purchased only from themeforest(the above
 			$("#word").keyup(function() {
 				$('#password-container').removeClass('warning');
 			});
+
+			// document.getElementById("deltek").addEventListener("click", clickHeaderButton('deltek'));
 			$(document)
 			  .ajaxStart(function () {
 				$loading.show();
@@ -189,7 +217,8 @@ License: You must have a valid license purchased only from themeforest(the above
 			  });
 		      
 			  $("#login").click(doLogin);
-			  
+			 
+			 
 			  function doLogin() {	
 					  username = $("#loginid").val().toLowerCase();
 					  password = $("#pwd").val();
@@ -203,16 +232,16 @@ License: You must have a valid license purchased only from themeforest(the above
 						beforeSend: function()
 							{
 							  if($("#loginid").val().trim() == '' && $("#pwd").val().trim() == ''){
-								$('#name-container').addClass('warning');
-								$('#password-container').addClass('warning');
+								$("#login_error").show();
+								$("#login_error").html("Invalid User ID or Password");
 								return false;
 							  }else if($("#loginid").val().trim() == ''){
-								$('#password-container').removeClass('warning');
-								$('#name-container').addClass('warning');
+								$("#login_error").show();
+								$("#login_error").html("Invalid User ID or Password");
 								return false;
 							  }else if($("#pwd").val().trim() == ''){
-							    $('#name-container').removeClass('warning');
-								$('#password-container').addClass('warning');
+								$("#login_error").show();
+								$("#login_error").html("Invalid User ID or Password");
 								return false;
 							  }else{
 								console.log('Sending request to server...');
@@ -243,9 +272,9 @@ License: You must have a valid license purchased only from themeforest(the above
 							console.log('Response ',result);
 							if(result.statusText != 'canceled'){
 								$("#login_error").show();
-							}
 								$("#login_error").html("Error: "+result.statusText);
-							$("#loginid").trigger("focus");
+								$("#loginid").trigger("focus");
+							}
 						}
 					);
 				}
@@ -281,6 +310,26 @@ License: You must have a valid license purchased only from themeforest(the above
 			function dmViewerClick() {
 				window.location.replace("index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery");
 			}
+
+			function clickHeaderButton(buttonName){
+					switch (buttonName) {
+						case "deltek":
+							window.open("https://www.deltek.com/en");
+							break;
+						case "blog":
+						    window.open("https://www.deltek.com/en/blog/tip-technologies");
+						    break;
+						case "contact":
+							window.open("https://www.deltek.com/en/about/contact-us");
+							break;
+						case "customer":
+							window.open("https://www.deltek.com/en/support");
+							break;
+						
+					}
+				};
+
+
 		</script>
         <!-- END APP LEVEL JQUERY SCRIPTS -->
         <!-- END JAVASCRIPTS -->

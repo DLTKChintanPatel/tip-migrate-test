@@ -11,10 +11,11 @@
                         <ngx-dropzone-image-preview
                           ngProjectAs="ngx-dropzone-preview"
                           *ngFor="let file of files"
+                          [file] = "file"
                           [removable]="true"
                           (removed)="onRemove(file)"
                         >
-                        <ngx-dropzone-label>{{ file.name }} <br> {{file.size / 1000}} KB</ngx-dropzone-label>
+                        <ngx-dropzone-label class="custom-dropzone-label">{{ file.name }} <br> {{file.size / 1000}} KB</ngx-dropzone-label>
                         </ngx-dropzone-image-preview>
                       </ngx-dropzone>
                 </div>

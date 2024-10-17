@@ -24,22 +24,19 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.StringUtils;
-import org.hibernate.Criteria;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Predicate;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -638,50 +635,57 @@ public class TcmInventoryDAO extends BaseDAO{
 
         TCMInventoryPartResponseDTO result = new TCMInventoryPartResponseDTO();
 
-        Object item[] = queryResponse.get(0);
+        if (queryResponse != null && !queryResponse.isEmpty()) {
+            Object item[] = queryResponse.get(0);
 
-        result.setPartDesc((String) item[0]);
-        result.setPartBuyer((String) item[1]);
-        result.setPartPlanner((String) item[2]);
-        if(item[3] != null) {
-            result.setShelfLife(((BigDecimal) item[3]).longValue());
-        };
-        result.setMsdsNumber((String) item[4]);
-//        result.setSupplierName((String) item[5]);
-        if(item[5] != null) {
-            result.setShelfLifeWarningDays(((BigDecimal) item[5]).longValue());
-        };
-        if(item[6] != null) {
-            result.setRoomLifeMinutes(((BigDecimal) item[6]).longValue());
-        };
-        if(item[7] != null) {
-            result.setRoomLifeWarningMinutes(((BigDecimal) item[7]).longValue());
-        };
-        if(item[8] != null) {
-            result.setRequalificationLimit(((BigDecimal) item[8]).longValue());
-        };
+            result.setPartDesc((String) item[0]);
+            result.setPartBuyer((String) item[1]);
+            result.setPartPlanner((String) item[2]);
+            if (item[3] != null) {
+                result.setShelfLife(((BigDecimal) item[3]).longValue());
+            }
+            ;
+            result.setMsdsNumber((String) item[4]);
+            if (item[5] != null) {
+                result.setShelfLifeWarningDays(((BigDecimal) item[5]).longValue());
+            }
+            ;
+            if (item[6] != null) {
+                result.setRoomLifeMinutes(((BigDecimal) item[6]).longValue());
+            }
+            ;
+            if (item[7] != null) {
+                result.setRoomLifeWarningMinutes(((BigDecimal) item[7]).longValue());
+            }
+            ;
+            if (item[8] != null) {
+                result.setRequalificationLimit(((BigDecimal) item[8]).longValue());
+            }
+            ;
 
-        if (!isNull(item[9])) {
-            result.setMslLevel((String) item[9]);
+            if (!isNull(item[9])) {
+                result.setMslLevel((String) item[9]);
+            }
+            result.setRequireManufactureDate((String) item[10]);
+            if (item[11] != null) {
+                result.setShelfLifeDaysWip(((BigDecimal) item[11]).longValue());
+            }
+            if (item[12] != null) {
+                result.setCoolerLifeMinutes(((BigDecimal) item[12]).longValue());
+            }
+            ;
+            if (item[13] != null) {
+                result.setCoolerLifeWarningMinutes(((BigDecimal) item[13]).longValue());
+            }
+            if (item[14] != null) {
+                result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
+            }
+            result.setItemMasterUom((String) item[15]);
+            result.setShelfLifeCalcDateType((String) item[16]);
+            result.setStorageLifeDays(item[17] != null ? ((BigDecimal) item[17]).longValue() : 0L);
+            result.setHandlingLifeMinutes(item[18] != null ? ((BigDecimal) item[18]).longValue() : 0L);
+            result.setHandlingLifeWarningMinutes(item[19] != null ? ((BigDecimal) item[19]).longValue() : 0L);
         }
-        result.setRequireManufactureDate((String) item[10]);
-        if(item[11] != null) {
-            result.setShelfLifeDaysWip(((BigDecimal) item[11]).longValue());
-        }
-        if(item[12] != null) {
-            result.setCoolerLifeMinutes(((BigDecimal) item[12]).longValue());
-        };
-        if(item[13] != null) {
-            result.setCoolerLifeWarningMinutes(((BigDecimal) item[13]).longValue());
-        }
-        if(item[14] != null) {
-            result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
-        }
-        result.setItemMasterUom((String) item[15]);
-        result.setShelfLifeCalcDateType((String)item[16]);
-        result.setStorageLifeDays(item[17] != null ? ((BigDecimal) item[17]).longValue() : 0L);
-        result.setHandlingLifeMinutes(item[18] != null ? ((BigDecimal) item[18]).longValue() : 0L);
-        result.setHandlingLifeWarningMinutes(item[19] != null ? ((BigDecimal) item[19]).longValue() : 0L);
         return result;
     }
 
@@ -1220,7 +1224,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REASON_CODE, ");
         sql.append("        TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_HANDLING_LIFE_MINUTES, ");
         sql.append("        TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_EXPIRATION_DATE, ");
         sql.append("        TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REM_STAGING_LIFE_MIN_CURE, ");
         sql.append("        TCM_TRANSACTION.LOCATION_CODE, ");

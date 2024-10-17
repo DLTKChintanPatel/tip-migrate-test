@@ -407,6 +407,8 @@ public class NcTypeHistDTO {
     private String notiTempltReassigned;
     private BigDecimal autoCloseBelowExtendedCost;
     private String validateResponsibleUser;
+
+    private String requireCommentOnDateExtended;
     
     public NcTypeHistDTO() {}
 
@@ -3520,5 +3522,13 @@ public class NcTypeHistDTO {
 
     public void setValidateResponsibleUser(String validateResponsibleUser) {
         this.validateResponsibleUser = validateResponsibleUser;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }

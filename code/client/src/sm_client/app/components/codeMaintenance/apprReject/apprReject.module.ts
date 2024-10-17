@@ -19,7 +19,7 @@ import { ApprRejectQueryModule } from "./apprRejectQuery/apprRejectQuery.module"
     ApprRejectQueryModule
   ],
   declarations: [ ApprReject ],
-  entryComponents: []
+  
 })
 class ApprRejectModule { }
 

@@ -21,7 +21,8 @@ public class RiPoLineItemDTO {
     private String commodity;
     private String partGroup;
     private String siteCode;
-    
+    private String partRevision;
+
     
 
     public String getPoNumber() {
@@ -103,5 +104,12 @@ public class RiPoLineItemDTO {
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
-    
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
 }

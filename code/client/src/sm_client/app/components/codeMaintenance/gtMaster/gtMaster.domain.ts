@@ -23,7 +23,7 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
 import { GtMasterHistResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
-export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED";
+export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED" | "RECORD_REFRESHED";
 
 type modifiedProperties = "dateModified" | "lastActivityDate" | "lastCalDate" | "calDueDate" | "purchaseDate" | "contractAuthDate" | "contractPostDate" 
     | "invDate" | "invRefDocDate" | "invPostDate" | "dateService" | "dueDate" | "freqChangeDate" | "recalcCalStatusDate" | "pmDueDate"
@@ -139,6 +139,8 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     commentAttachment: TipAttachmentBarComponent;
     toolLimitationAttachment: TipAttachmentBarComponent;
     topicSubscribers: any[] = [];
+    isRecordRefreshing?: boolean = false;
+    wasRecordLockedbyOther?: boolean = false;
 
     constructor() {
         super();   

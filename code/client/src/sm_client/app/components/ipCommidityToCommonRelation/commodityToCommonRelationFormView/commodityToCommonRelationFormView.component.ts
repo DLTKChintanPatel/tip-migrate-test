@@ -253,7 +253,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                         warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                         row.critCode = "";
                     } else if (data.message == "INVALID_CRITERIA") {
-                        warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                        warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
                         row.critCode = "";
                     } else if (data.message == "INVALID_OPERATION") {
                         warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
@@ -264,10 +264,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
                     } else {
                         warningMessage = data.message;
                     }
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    this.loadData();
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                     
                 } else {
                     this.relationDataEdited = false;
@@ -316,27 +313,22 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
             "ipCommToCritList": []
         };
         for ( let i = 0; i < data.length; i++ ) {
-            if ( !this.checkCritCode(data[i].critCode) ) {
-                let opToCrit = {
-                    "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                    "critCode":     data[i].critCode,
-                    "warehouse":    data[i].warehouse,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId":      this.userData.loginId
-                };
-                params.ipCommToCritList.push( opToCrit );
-            } else {
-                warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-                return;
-            }
+           
+            let opToCrit = {
+                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
+                "critCode":     data[i].critCode,
+                "warehouse":    data[i].warehouse,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            params.ipCommToCritList.push( opToCrit );  
         }
         this.commodityToCommonCriteriaService.saveMultipleIpCommToCommonCriteria( params ).subscribe( data2 =>{
             if ( data2.message ) {
                 if ( data2.message == "RELATION_EXIST" ) {
                     warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 } else if ( data2.message == "INVALID_CRITERIA" ) {
-                    warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                    warningMessage = this.vari[0].INVALID_CRITERIA;
                 } else if ( data2.message == "INVALID_OPERATION" ) {
                     warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                 } else {
@@ -385,15 +377,11 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         if ( data ) {
             if ( this.fromGrid ) {
                 this.fromGrid = false;
-                if (this.checkCritCode(data[0].critCode)) {
-                    let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-
-                } else {
-                    this.selectedRelation.critCode = data[0].critCode;
-                    this.selectedRelation.description = data[0].critDesc;
-                    this.relationDataEdited = true;
-                }
+               
+                this.selectedRelation.critCode = data[0].critCode;
+                this.selectedRelation.description = data[0].critDesc;
+                this.relationDataEdited = true;
+                
             } else {
                 this.insertMutipleRecords( data );
             }
@@ -413,15 +401,6 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
             this.selectedRelation.warehouse = rowData[0].warehouse;
             this.relationDataEdited = true;
         }
-    }
-
-
-    checkCritCode(critCode: string) {
-        let index = lodash.findIndex(this.ipCommodityToCommonCriteriaGridData, (data => {
-            return data.critCode === critCode;
-        }));
-
-        return index != -1;
     }
 
     onOperationCodeValueChanged(e: ValueChangedEvent) {

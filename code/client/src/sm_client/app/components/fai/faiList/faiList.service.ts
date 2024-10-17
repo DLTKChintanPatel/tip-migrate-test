@@ -80,7 +80,7 @@ export class FaiListService {
             {
                 alignment: "center",
                 dataField: 'reason',
-                caption:   lang['PARTIAL_REASON']
+                caption:   lang['FAI_FULL_PARTIAL_REASON']
             },
             {
                 alignment: "center",
@@ -111,7 +111,11 @@ export class FaiListService {
             {
                 alignment: "center",
                 dataField: 'ipsn',
-                caption:   lang['SEQUENCE_NUMBER']
+                caption:   lang['FAI_IDENTIFIER'],
+                headerCellTemplate: (headerElement, headerInfo) => {
+                    $(headerElement).text(headerInfo.column.caption); // Set the column header text
+                    $(headerElement).attr('title', lang['INSPECTION_SEQUENCE_NUMBER']); // Set the tooltip
+                }
             },
             {
                 alignment: "center",

@@ -51,7 +51,7 @@ import { ncReportsHistoryState } from "./ncReportsHistory.state";
     }),
   ],
   declarations: [ NcReportsHistory ],
-  entryComponents: []
+  
 })
 class NcReportsHistoryModule { }
 

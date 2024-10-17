@@ -32,7 +32,7 @@ import { TransactionInAndOutWarningModule } from "../../common/transactionInAndO
         TransactionInAndOutWarningModule,
     ],
     declarations: [TcmTransactionOutComponent],
-    entryComponents: []
+    
 })
 class TcmTransactionOutModule{};
 export {TcmTransactionOutModule};

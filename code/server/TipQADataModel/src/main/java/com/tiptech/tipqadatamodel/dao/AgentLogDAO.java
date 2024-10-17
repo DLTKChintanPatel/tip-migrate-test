@@ -249,7 +249,7 @@ public class AgentLogDAO extends BaseDAO {
         logHeaderDeletionSql.append("  and AGENT_TYPE = :agentType ");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery logHeaderDeletionQuery = session.createSQLQuery(logHeaderDeletionSql.toString());
+        NativeQuery logHeaderDeletionQuery = session.createNativeQuery(logHeaderDeletionSql.toString());
         logHeaderDeletionQuery.setParameter("deleteFrom", deleteFromDate);
         logHeaderDeletionQuery.setParameter("businessUnit", businessUnit);
         logHeaderDeletionQuery.setParameter("serviceType", serviceType);

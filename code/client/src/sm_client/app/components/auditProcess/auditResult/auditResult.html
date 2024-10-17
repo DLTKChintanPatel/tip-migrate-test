@@ -4,7 +4,7 @@
         <div  class="white-bk">
             <div class="row" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button id='auditResultButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow?.auditStatus == 'W' || domain.isAuditReadOnly" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                    <button id='auditResultButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow?.auditStatus == 'W' || domain.isAuditReadOnly || this.params?.auditApproved == 'T'" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
                     <button id='auditResultButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromAmUIConfig || amTypeDomain.isScreenReadOnly || !userData.isWebAdmin"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
@@ -21,7 +21,9 @@
                         [templates]="[
                             {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
                             {templateName: 'passFailViewTemplate', template: passFailViewTemplate},
-                            {templateName: 'caNumberViewTemplate', template: caNumberViewTemplate}
+                            {templateName: 'caNumberViewTemplate', template: caNumberViewTemplate},
+                            {templateName: 'scoreEditTemplate', template: scoreEditTemplate},
+                            {templateName: 'scoreViewTemplate', template: scoreViewTemplate}
                         ]">
                     </tip-grid>
                 </div>
@@ -441,6 +443,18 @@
         {{options.value}}
         <i *ngIf="!isNullOrEmpty(options.value)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="goToCA(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #scoreEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-number-box [(ngModel)]="options.data.amResult.score" (onInput)="onScoreValueInput($event)" format="#"></dx-number-box>
+    </div>
+</ng-template>
+
+<ng-template #scoreViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
     </div>
 </ng-template>
 

@@ -73,6 +73,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
 
     setCurrentSelected(record) : void {
         this.currentSelectedRecord = record;
+        this.currentSelectedRecord.clientModuleList.sort((a, b) => a.name.localeCompare(b.name));
         this.currentSelectedRecordOriginal = lodash.cloneDeep(this.currentSelectedRecord);
     }
 
@@ -92,6 +93,11 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "name": "passwordRequirements",
                 "url": "app.accesscontrol.globalproductparameters.globalproductparameterspasswordrequirements",
                 "title": "PASSWORD_REQUIREMENTS"
+            },
+            {
+                "name": "dmviewerlist",
+                "url": "app.accesscontrol.globalproductparameters.globalproductparametersdmviewerlist",
+                "title": "DM_VIEWER_LIST"
             },
             {
                 "name": "comments",
@@ -154,6 +160,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
 
     setCurrentSelectedRecord(currentSelectedRecord: GSetupDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord.clientModuleList.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
