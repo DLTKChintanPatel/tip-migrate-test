@@ -245,3 +245,20 @@ export function viewMoreViewLessFeature (container: any, options: any, columnNam
     updateContent();
 }
 
+export function prepareSingularMessage(notFoundFieldLabels: string[], vari: any): string {
+    let warningMessage = '';
+    if (notFoundFieldLabels.length > 1) {
+        let fieldList = '';
+        notFoundFieldLabels.forEach(fieldLabel => {
+            fieldList += "\t\t" + fieldLabel + '\n';
+        });
+        fieldList += '\n';
+        let multiFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        warningMessage = multiFieldMessage.replace("%1%", fieldList);
+    } else {
+        let singleFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        warningMessage = singleFieldMessage.replace("%1%", notFoundFieldLabels[0]);
+    }
+    return warningMessage;
+}
+

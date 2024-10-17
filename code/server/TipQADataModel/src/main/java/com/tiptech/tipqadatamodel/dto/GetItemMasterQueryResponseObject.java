@@ -117,6 +117,7 @@ public class GetItemMasterQueryResponseObject {
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
     private String dfltLocationAccept;
+    private long revision;
     // ext
     private Long shelfLifeWarningDays;
     private Long shelfLifeDaysWip;
@@ -302,6 +303,7 @@ public class GetItemMasterQueryResponseObject {
         cnt++;
         this.dfltLocationAccept = (String)queryResult[cnt++];
         this.partType = (String)queryResult[cnt++];
+        this.revision = ((Number) queryResult[cnt++]).longValue();
         //ext fields
         this.shelfLifeWarningDays = (queryResult[cnt] != null) ? ((BigDecimal)queryResult[cnt]).longValue() : null;
         cnt++;
@@ -1339,5 +1341,13 @@ public class GetItemMasterQueryResponseObject {
 
     public void setPartType(String partType) {
         this.partType = partType;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
 }

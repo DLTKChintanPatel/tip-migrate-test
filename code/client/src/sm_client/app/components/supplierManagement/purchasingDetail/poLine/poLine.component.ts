@@ -147,7 +147,6 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.purchasingDetailService.activeCancel = false;
 
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
-            setTimeout(() => {
                 this.purchasingDetailService.activeNew = this.purchasingDetailService.userCanEdit;
                 this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
                 this.purchaseOrderLineNotes[0].isReadOnly = !this.canEditAndIsActivePO;
@@ -187,7 +186,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
                         }
                     ];
-            }, 0);
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         });
     }
 

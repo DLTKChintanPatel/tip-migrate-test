@@ -9887,6 +9887,10 @@ public class NonconformanceService {
             ncCaPopup.setNcsn(request.getModuleSn());
             ncCaPopup.setCaReq("F");
             ncCaPopupList.add(ncCaPopup);
+        } else if (ListUtils.isListNullOrEmpty(ncCaPopupList)) {
+            NcCaPopup ncCaPopup = new NcCaPopup();
+            ncCaPopup.setNcLetter(request.getLetter());
+            ncCaPopupList.add(ncCaPopup);
         }
         response.setNcCaPopupList(ncCaPopupList);
         return response;

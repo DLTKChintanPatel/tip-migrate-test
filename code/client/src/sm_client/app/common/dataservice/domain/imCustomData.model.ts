@@ -17,4 +17,5 @@ export interface ImCustomData extends DomainBase {
     guiElementsFk?: number;
     elementId?: number;
     businessUnit?: string;
+    docRevision?: number;
 }
