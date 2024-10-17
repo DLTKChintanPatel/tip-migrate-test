@@ -11977,7 +11977,7 @@ AT_LEAST_ONE_FEILD_REQ_FOR_POPUP= ~ = At least one field required for pop up to 
 CUSTOMER_WAIVER_REQUIRED = Customer Waiver Required
 WORK_ORDER_REQUIRED = Work Order Required
 WO_NUM = WO Number
-PURCHASE_ORDER_REQUIRED =  Purchanse Order Required
+PURCHASE_ORDER_REQUIRED =  Purchase Order Required
 HOURS = Hours
 NC_DISPOSITION_POPUP_4 = Pop Up ID 22: NC DISPOSITION POPUP (4)
 COST_OF_QUALITY_ANALYSIS =  Cost Of Quality Analysis
