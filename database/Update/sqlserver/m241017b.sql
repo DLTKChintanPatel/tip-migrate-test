@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 10/02/2024
+   date: 10/17/2024
    versions: 10.19
-   issue: 2211682
+   issue: 2119957
    desc: Add columns CHANGE_COMMENTS_MTSN and ATTACH_GRP_CHANGE_COMMENTS in G_WORK_ORDERS and G_WORK_ORDERS_AUDIT tables.
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm241002a-in-dev'
+select @filename = 'm241017b'
 DECLARE @res int
 
 DECLARE @ex int
@@ -45,7 +45,7 @@ Begin
 		ALTER TABLE G_WORK_ORDERS_AUDIT ADD CHANGE_COMMENTS_MTSN numeric(10,0);
 	END;
 
-     SET @ex = dbo.columnExists('G_WORK_ORDERS_AUDIT', 'ATTACH_GRP_CHANGE_COMMENTS');
+    SET @ex = dbo.columnExists('G_WORK_ORDERS_AUDIT', 'ATTACH_GRP_CHANGE_COMMENTS');
 	IF @ex < 1
 	BEGIN
 		ALTER TABLE G_WORK_ORDERS_AUDIT ADD ATTACH_GRP_CHANGE_COMMENTS numeric(10,0);

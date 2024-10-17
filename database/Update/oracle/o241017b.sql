@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
-   date: 10/02/2024
+   date: 10/17/2024
    versions: 10.19
-   issue: 2211682
+   issue: 2119957
    desc: Add columns CHANGE_COMMENTS_MTSN and ATTACH_GRP_CHANGE_COMMENTS in G_WORK_ORDERS and G_WORK_ORDERS_AUDIT tables.
 */
 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o241002a-in-dev';
+  filename := 'o241017b';
   res := update_begin_step(filename, '10.19');
   if res = 1 then
     Begin

@@ -23,7 +23,8 @@ export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
     'SAVE_ELEMENT_REL' |
     'SPECIFIC_INSTRUCTION_LIST_CHANGED' |
     'APPROVAL_PARENT_RECORD_CHANGED' |
-    'WO_RECORD_CHANGED';
+    'WO_RECORD_CHANGED' |
+    'SPECIFIC_LIST_GRID_DATA_CLEARED';
 
 const TIC = new WeakMap();
 const AP = new WeakMap();

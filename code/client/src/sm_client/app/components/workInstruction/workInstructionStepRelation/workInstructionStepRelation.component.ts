@@ -381,7 +381,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             if (objectIsEmpty(this.opListGridData)) {
                 this.domain.workInstructions.specificInstructionList = [];
                 this.clearSpecificInstructionDomain();
-                this.domain.dispatchEvent('WORK_INSTRUCTIONS_CLEARED');
+                this.domain.dispatchEvent('SPECIFIC_LIST_GRID_DATA_CLEARED');
                 this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
             }
         });
