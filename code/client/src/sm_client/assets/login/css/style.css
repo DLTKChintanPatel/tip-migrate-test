@@ -8,6 +8,16 @@ body {
     height: 100%;
 }
 
+@font-face {
+    font-family: 'Roboto';
+    src: url('../../../fonts/Roboto/Roboto-Regular.ttf') format('truetype'),
+}
+  
+@font-face {
+    font-family: 'Roboto Slab';
+    src: url('../../../fonts/Roboto_Slab/RobotoSlab-Regular.ttf') format('truetype'),
+}
+
 .login-style {
     background: linear-gradient(107.56deg, #001930 58.85%, #04325B 100%) !important;
     box-shadow: 10px 10px 25px 0px #00000040;
