@@ -81,6 +81,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
+    onInit(): void {
+        super.onInit();
+        this.subscribeForRecordLockNotification();
+    }
+
     drilldownAssignedTo() {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getFmeRecord().fmeWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -130,6 +135,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         if (this.domain.doNotCheckRecordLockStatus) {
             this.domain.doNotCheckRecordLockStatus = false;
             return Promise.resolve(null);
@@ -143,12 +149,12 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         };
         return firstValueFrom(this.failureModeEffectsService.recordLockStatus(params))
             .then(data => {
-                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
             });
     }
 
-    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -158,6 +164,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
             this.resetRecordLockInformation();
+            if(previouslock) {
+                this.refreshSelectedRecord();
+            }
         }
     }
 
@@ -1177,5 +1186,27 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 break;
         }
         return doLogout;
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let params: FailureModeEffectsRequestDTO = {
+            "businessUnit": self.userData.businessUnit,
+            "fmesn":        this.domain.fmeData.fmeRecord.fmesn,
+        };
+        this.failureModeEffectsService.getFmeData( params )
+            .subscribe(data => {
+                if ( data.message ) {
+                    this.showWarningMessage(data.message);
+                } else if ( data.fmeRecord ) {
+                    this.setFmeDataInScreen(data);
+                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+            });
     }
 }

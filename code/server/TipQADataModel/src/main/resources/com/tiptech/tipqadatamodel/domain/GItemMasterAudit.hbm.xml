@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GItemMasterAudit" optimistic-lock="version" table="G_ITEM_MASTER_AUDIT">
+        <comment>Audit/Hist Table for the Item Master.</comment>
+        <id name="GItemMasterAuditPk" type="long">
+            <column name="G_ITEM_MASTER_AUDIT_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_ITEM_MASTER_AUDIT_SEQ</param>
+            </generator>
+        </id>
+        <property name="GItemMasterPk" type="long">
+            <column name="G_ITEM_MASTER_PK" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0">
+                <comment>Revision: Numerical revision of the document.</comment>
+            </column>
+        </property>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
+        </property>
+        <property name="partDesc" type="string">
+            <column length="240" name="PART_DESC">
+                <comment>Part Description : An explanation of the Part. If the description is longer than 240 characters
+                    the PART_DESC2 field contains the extra explanation.</comment>
+            </column>
+        </property>
+        <property name="commRefNum" type="string">
+            <column length="81" name="COMM_REF_NUM">
+                <comment>Commodity Code: A user-defined unique code to denote or group similar parts
+                    into a broader classification of inspection requirements. Usually, this code is passed over
+                    to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
+            </column>
+        </property>
+        <property name="partDesc2" type="string">
+            <column length="240" name="PART_DESC2">
+                <comment>Part Description 2 : Contains any added information pertaining to the part,
+                    which is not in the field PART_DESC.</comment>
+            </column>
+        </property>
+        <property name="partStdCost" type="big_decimal">
+            <column name="PART_STD_COST" precision="15" scale="4">
+                <comment>Part Standard Cost: The standard cost of the part. Generally derived from the host system
+                    if interfaced. Otherwise, can be assigned by the user at the
+                    Item Master level.</comment>
+            </column>
+        </property>
+        <property name="classCode" type="string">
+            <column length="6" name="CLASS_CODE">
+                <comment>Item Class Code: A class of inventory as assigned by the host MRP system and passed over
+                    in some interface routines.</comment>
+            </column>
+        </property>
+        <property name="invCode" type="string">
+            <column length="30" name="INV_CODE">
+                <comment>Inventory Code: A code passed over from the Host system that is provide in TIPQA(TM)
+                    purely from a data reporting stand point if the user elects to do
+                    Ad-hoc reporting. Code is not used by any functionality within TIPQA(TM).</comment>
+            </column>
+        </property>
+        <property name="partBuyer" type="string">
+            <column length="12" name="PART_BUYER">
+                <comment>Buyer: The Buyer of the part (brought over from the host system if interfaced).</comment>
+            </column>
+        </property>
+        <property name="partPlanner" type="string">
+            <column length="12" name="PART_PLANNER">
+                <comment>Planner: The ID of the person assigned to generate/oversee the planning for a part.</comment>
+            </column>
+        </property>
+        <property name="RStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="prodGroup" type="string">
+            <column length="16" name="PROD_GROUP">
+                <comment>Product Group: A user-defined field used to group products to simplify
+                    inspection planning process and to facilitate reporting by groups of similar products.</comment>
+            </column>
+        </property>
+        <property name="routeCodeSn" type="string">
+            <column length="50" name="ROUTE_CODE_SN">
+                <comment>Route Code: Alpha/numeric user-defined code for routings maintained within
+                    the SN module of TIPQA(TM).</comment>
+            </column>
+        </property>
+        <property name="shelfLife" type="java.lang.Long">
+            <column name="SHELF_LIFE" precision="10" scale="0">
+                <comment>Shelf Life (Days) The number of days a product can remain unused before it must be discarded
+                    or re-tested. Similar to the expiration date on consumer products.</comment>
+            </column>
+        </property>
+        <property name="patternNumber" type="string">
+            <column length="40" name="PATTERN_NUMBER">
+                <comment>SN Pattern Format: The serialized pattern format position, alpha</comment>
+            </column>
+        </property>
+        <property name="tariffCode" type="string">
+            <column length="20" name="TARIFF_CODE">
+                <comment>Tariff Code: A code assigned to group parts for purposes of tariff reporting.
+                    Host system reference (for information purposes only).</comment>
+            </column>
+        </property>
+        <property name="partGroup" type="string">
+            <column length="20" name="PART_GROUP">
+                <comment>Part Group: A user-defined grouping for multiple part numbers to facilitate
+                    inspection planning and/or reporting.</comment>
+            </column>
+        </property>
+        <property name="primaryLocation" type="string">
+            <column length="10" name="PRIMARY_LOCATION">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="factoryCode" type="string">
+            <column length="10" name="FACTORY_CODE"/>
+        </property>
+        <property name="partRevision" type="string">
+            <column length="20" name="PART_REVISION">
+                <comment>Part Revision: Revision number for the part number.</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alphanumeric user-defined code for the Business Unit utilized by the site.
+                    The Business Units defined will be marked to all transactions within the system.</comment>
+            </column>
+        </property>
+        <property name="traceBySerialNumber" type="string">
+            <column length="1" name="TRACE_BY_SERIAL_NUMBER" not-null="true">
+                <comment>Trace By Serial Number: When set (T)rue, it forces input of a Serial Number.</comment>
+            </column>
+        </property>
+        <property name="traceByLotCode" type="string">
+            <column length="1" name="TRACE_BY_LOT_CODE" not-null="true">
+                <comment>Trace By Lot Code: When set (T)rue, it forces input of a Lot Code.</comment>
+            </column>
+        </property>
+        <property name="traceByDateCode" type="string">
+            <column length="1" name="TRACE_BY_DATE_CODE" not-null="true">
+                <comment>Trace By Date Code: When set (T)rue, it forces input of a Date Code.</comment>
+            </column>
+        </property>
+        <property name="traceByReceiverNumber" type="string">
+            <column length="1" name="TRACE_BY_RECEIVER_NUMBER" not-null="true">
+                <comment>Trace By Receiver Number: When set (T)rue, it forces input of a Receiver Number.</comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="7" name="DATE_MODIFIED">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="unitOfMeasure" type="string">
+            <column length="4" name="UNIT_OF_MEASURE">
+                <comment>Unit of Measure: Establishes a default unit of measurement that will be filled in automatically
+                    when measurements are recorded as part of the planning criteria
+                    unless overridden at the criteria level.</comment>
+            </column>
+        </property>
+        <property name="modelNumber" type="string">
+            <column length="50" name="MODEL_NUMBER">
+                <comment>Model Number, or known as End Use Part/Model Number.</comment>
+            </column>
+        </property>
+        <property name="itemMake" type="string">
+            <column length="1" name="ITEM_MAKE" not-null="true">
+                <comment>Item Make: When True indicates that the Item was produced in house.</comment>
+            </column>
+        </property>
+        <property name="itemBuy" type="string">
+            <column length="1" name="ITEM_BUY" not-null="true">
+                <comment>Item Buy: When True, indicates the item was bought.</comment>
+            </column>
+        </property>
+        <property name="inspRequired" type="string">
+            <column length="1" name="INSP_REQUIRED" not-null="true">
+                <comment>Inspection Required: Choices are:Checked (true) indicates an inspection is requiredUnchecked
+                    (false) indicates an inspection is not required</comment>
+            </column>
+        </property>
+        <property name="riPlanningRequired" type="string">
+            <column length="1" name="RI_PLANNING_REQUIRED" not-null="true">
+                <comment>Receiving Inspection Planning Required: When True, indicates the Item has no Criteria setup
+                    for a Receving Inspeciton.</comment>
+            </column>
+        </property>
+        <property name="designAuthority" type="string">
+            <column length="10" name="DESIGN_AUTHORITY">
+                <comment>Design Authority: The Entity or Governing Body responsible for the Design
+                    with the authority to allow deviations from the design.</comment>
+            </column>
+        </property>
+        <property name="appliesToFracas" type="string">
+            <column length="1" name="APPLIES_TO_FRACAS" not-null="true">
+                <comment>Applies to FRACAS (Failure Reporting and Corrective Action System).
+                    When checked (T)rue a document with this code applied can be identified as a possible FRACAS document.
+                    When unchecked (F)alse the document is ignored during FRACAS evaluations.</comment>
+            </column>
+        </property>
+        <property name="traceByHeatCode" type="string">
+            <column length="1" name="TRACE_BY_HEAT_CODE" not-null="true">
+                <comment>Trace By Heat Code: When set True, it forces input of a Heat Code.</comment>
+            </column>
+        </property>
+        <property name="traceByTraceCode" type="string">
+            <column length="1" name="TRACE_BY_TRACE_CODE" not-null="true">
+                <comment>Trace By Trace Code: When set True, it forces input of a Trace Code.</comment>
+            </column>
+        </property>
+        <property name="autoGenSerialNumber" type="string">
+            <column length="1" name="AUTO_GEN_SERIAL_NUMBER" not-null="true">
+                <comment>Values are (O)ff, From (S)creen and From (I)nterface.
+                    If set to 'S', Auto-Assign button is active on the Serial Number Assignment Screen.
+                    (I) does not yet have any functionality.</comment>
+            </column>
+        </property>
+        <property name="startingSerialNumber" type="string">
+            <column length="40" name="STARTING_SERIAL_NUMBER">
+                <comment>The first Serial Number to be used along with the SN Pattern Format and Quantity
+                    to Auto-Assign serial numbers.</comment>
+            </column>
+        </property>
+        <property name="lastSerialNumberUsed" type="string">
+            <column length="40" name="LAST_SERIAL_NUMBER_USED">
+                <comment>After SN's are Auto-Assigned, the Last SN used in the process.
+                    The next time, this SN will be incremented and used to Auto-Assign additional SN's.</comment>
+            </column>
+        </property>
+        <property name="serialNumberUniqueness" type="string">
+            <column length="1" name="SERIAL_NUMBER_UNIQUENESS" not-null="true">
+                <comment>Values are (S)erial Number Unique, (P)art/Serial Number Unique and Part (F)amily Unique.
+                    (S) means the SN is unique for all Part Numbers with Uniquness set to 'S' within the Business Unit.
+                    (P) means the SN is unique for that Part Number within the Business Unit.
+                    (F) means the SN is unique within the Part Family within the Business Unit.</comment>
+            </column>
+        </property>
+        <property name="partFamily" type="string">
+            <column length="50" name="PART_FAMILY">
+                <comment>The Part Number that is the top Part Number in the Family that other parts belong to.
+                    This forms a Parent / Child relationship in the Item Master
+                    table.</comment>
+            </column>
+        </property>
+        <property name="partCriticalityCode" type="string">
+            <column length="15" name="PART_CRITICALITY_CODE">
+                <comment>A unique user-defined code used to describe the Criticality of the Part being documented.</comment>
+            </column>
+        </property>
+        <property name="itemCfeGfe" type="string">
+            <column length="1" name="ITEM_CFE_GFE" not-null="true">
+                <comment>When set to True this indicates the Item is a Customer or Government Furnished Equipment.</comment>
+            </column>
+        </property>
+        <property name="proprietary" type="string">
+            <column length="1" name="PROPRIETARY" not-null="true">
+                <comment>A flag which denotes that the attachment is a proprietary attachment.</comment>
+            </column>
+        </property>
+        <property name="classKDefectLimit" type="java.lang.Long">
+            <column name="CLASS_K_DEFECT_LIMIT" not-null="true" precision="1" scale="0">
+                <comment>Force NC record when Class this value. Values are from 0 to 9. Default is 0.</comment>
+            </column>
+        </property>
+        <property name="countryCode" type="string">
+            <column length="3" name="COUNTRY_CODE">
+                <comment>3 character text field denoting the Country</comment>
+            </column>
+        </property>
+        <property name="traceByUid" type="string">
+            <column length="1" name="TRACE_BY_UID" not-null="true">
+                <comment>Indicates if traceability by stored UID is activated for a particular item</comment>
+            </column>
+        </property>
+        <property name="drawingNumber" type="string">
+            <column length="30" name="DRAWING_NUMBER">
+                <comment>Custom Popup Field</comment>
+            </column>
+        </property>
+        <property name="traceByWorkOrder" type="string">
+            <column length="1" name="TRACE_BY_WORK_ORDER" not-null="true"/>
+        </property>
+        <property name="configurationRequired" type="string">
+            <column length="1" name="CONFIGURATION_REQUIRED" not-null="true"/>
+        </property>
+        <property name="excessiveReworkLimit" type="java.lang.Long">
+            <column name="EXCESSIVE_REWORK_LIMIT" not-null="true" precision="1" scale="0"/>
+        </property>
+        <property name="excessiveDeliddingLimit" type="java.lang.Long">
+            <column name="EXCESSIVE_DELIDDING_LIMIT" not-null="true" precision="1" scale="0"/>
+        </property>
+        <property name="prvntWoCloseOpenIp" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_OPEN_IP" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseOpenNc" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_OPEN_NC" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseMissingConfig" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_MISSING_CONFIG" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseIncompConfig" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_INCOMP_CONFIG" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseDeviceConfig" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_DEVICE_CONFIG" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseRoutedQty" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_ROUTED_QTY" not-null="true"/>
+        </property>
+        <property name="endingSerialNumber" type="string">
+            <column length="40" name="ENDING_SERIAL_NUMBER"/>
+        </property>
+        <property name="traceByShelfLife" type="string">
+            <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true"/>
+        </property>
+        <property name="lifeCycleDuration" type="java.lang.Long">
+            <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>
+        </property>
+        <property name="timeControlledItem" type="string">
+            <column length="1" name="TIME_CONTROLLED_ITEM" not-null="true"/>
+        </property>
+        <property name="softwareRequired" type="string">
+            <column length="1" name="SOFTWARE_REQUIRED" not-null="true"/>
+        </property>
+        <property name="hazmatControlled" type="string">
+            <column length="1" name="HAZMAT_CONTROLLED" not-null="true"/>
+        </property>
+        <property name="msdsNumber" type="string">
+            <column length="10" name="MSDS_NUMBER"/>
+        </property>
+        <property name="nationalStockNumber" type="string">
+            <column length="15" name="NATIONAL_STOCK_NUMBER"/>
+        </property>
+        <property name="partIsOnHold" type="string">
+            <column length="1" name="PART_IS_ON_HOLD" not-null="true"/>
+        </property>
+        <property name="itemType" type="string">
+            <column length="1" name="ITEM_TYPE" not-null="true"/>
+        </property>
+        <property name="softwareType" type="string">
+            <column length="1" name="SOFTWARE_TYPE" not-null="true"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column length="12" name="HOST_MRP_TYPE">
+                <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
+            </column>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column length="10" name="HOST_ORGANIZATION"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE">
+                <comment>Host System Last Import Date: This denotes the last time the record has been imported
+                    from the host ERP system.</comment>
+            </column>
+        </property>
+        <property name="lineReplaceableUnit" type="string">
+            <column length="1" name="LINE_REPLACEABLE_UNIT" not-null="true"/>
+        </property>
+        <property name="mslLevel" type="string">
+            <column length="2" name="MSL_LEVEL" not-null="true"/>
+        </property>
+        <property name="productSubgroup" type="string">
+            <column length="10" name="PRODUCT_SUBGROUP"/>
+        </property>
+        <property name="released" type="string">
+            <column length="1" name="RELEASED" not-null="true"/>
+        </property>
+        <property name="cotsItem" type="string">
+            <column length="1" name="COTS_ITEM" not-null="true"/>
+        </property>
+        <property name="promptCustSnInfo" type="string">
+            <column length="1" name="PROMPT_CUST_SN_INFO" not-null="true"/>
+        </property>
+        <property name="manageByAssetNumber" type="string">
+            <column length="1" name="MANAGE_BY_ASSET_NUMBER" not-null="true"/>
+        </property>
+        <property name="customerReportable" type="string">
+            <column length="1" name="CUSTOMER_REPORTABLE" not-null="true"/>
+        </property>
+        <property name="externallyManaged" type="string">
+            <column length="1" name="EXTERNALLY_MANAGED" not-null="true"/>
+        </property>
+        <property name="allowQtyGreaterThanOne" type="string">
+            <column length="1" name="ALLOW_QTY_GREATER_THAN_ONE" not-null="true"/>
+        </property>
+        <property name="routeNumber" type="java.lang.Long">
+            <column name="ROUTE_NUMBER" precision="10" scale="0"/>
+        </property>
+        <property name="routingSequenceId" type="java.lang.Long">
+            <column name="ROUTING_SEQUENCE_ID" precision="10" scale="0"/>
+        </property>
+        <property name="allowSnSpecialChars" type="string">
+            <column length="1" name="ALLOW_SN_SPECIAL_CHARS" not-null="true"/>
+        </property>
+        <property name="allowDupLlForAQty" type="string">
+            <column length="1" name="ALLOW_DUP_LL_FOR_A_QTY" not-null="true"/>
+        </property>
+        <property name="allowDupLlForQty" type="java.lang.Long">
+            <column name="ALLOW_DUP_LL_FOR_QTY" precision="10" scale="0"/>
+        </property>
+        <property name="receivingOpportunityCount" type="java.lang.Long">
+            <column name="RECEIVING_OPPORTUNITY_COUNT" precision="4" scale="0"/>
+        </property>
+        <property name="dfltLocationAccept" type="string">
+            <column length="60" name="DFLT_LOCATION_ACCEPT"/>
+        </property>
+        <property name="partType" type="string">
+            <column length="20" name="PART_TYPE">
+                <comment>AS9102 Rev C part type</comment>
+            </column>
+        </property>
+    </class>
+
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX G_ITEM_MASTER_AUDIT_PK
+            ON G_ITEM_MASTER_AUDIT (G_ITEM_MASTER_AUDIT_PK)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX G_ITEM_MASTER_AUDIT001
+            ON G_ITEM_MASTER_AUDIT (PART_NUMBER, REVISION, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX G_ITEM_MASTER_AUDIT002
+            ON G_ITEM_MASTER_AUDIT (PART_NUMBER, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE G_ITEM_MASTER_AUDIT_SEQ
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER G_ITEM_MASTER_AUDIT_TRG
+            BEFORE INSERT ON G_ITEM_MASTER_AUDIT
+            FOR EACH ROW
+            WHEN ((NEW.G_ITEM_MASTER_AUDIT_PK IS NULL) OR (NEW.G_ITEM_MASTER_AUDIT_PK &lt; 1))
+            BEGIN
+                :NEW.G_ITEM_MASTER_AUDIT_PK := G_ITEM_MASTER_AUDIT_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>

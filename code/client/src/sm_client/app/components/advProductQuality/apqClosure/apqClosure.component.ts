@@ -118,6 +118,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             this.initializeUILayout();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.subscribeForRecordLockNotification();
+            this.initializeApqClosureFields();
+        });
+
         this.domain.currentTab = this.name;
     }
 
@@ -337,8 +342,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

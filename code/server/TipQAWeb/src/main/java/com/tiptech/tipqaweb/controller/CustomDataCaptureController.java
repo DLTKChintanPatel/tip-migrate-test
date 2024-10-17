@@ -308,27 +308,6 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-
-    @RequestMapping(value = "nc/dataCapture/getSavedAuditData", method = RequestMethod.PUT)
-    public @ResponseBody NcCustomDataGetResponseDTO getSavedCustomElementAuditDataForNc(@RequestBody NcCustomDataGetRequestDTO request) {
-        NcCustomDataGetResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
-        try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (request != null && request.validate()) {
-                    response = customDataCaptureService.getNcCustomElementsAuditData(request);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-        } catch (Exception e) {
-            response = new NcCustomDataGetResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
     
     @RequestMapping(value = "ch/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody ChCustomDataGetResponseDTO getSavedCustomElementDataForCh(@RequestBody ChCustomDataGetRequestDTO request) {

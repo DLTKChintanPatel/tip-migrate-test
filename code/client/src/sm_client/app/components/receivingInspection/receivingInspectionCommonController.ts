@@ -837,6 +837,7 @@ import { prepareSingularMessage } from '../../utils/tipUtils';
     }
 
     checkRecordLockStatus(lockSn) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -867,6 +868,10 @@ import { prepareSingularMessage } from '../../utils/tipUtils';
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
                     this.updateLockStatus(0, false);
                 }
                 return result;

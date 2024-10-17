@@ -38,6 +38,10 @@ public final class PropertyHelper {
         String[] result = new String[names.size()];
         return names.toArray(result);    
     }
+
+    public static boolean isModified(Object original, Object potentiallyUpdated, String... properties) {
+        return isModified(original, potentiallyUpdated, false, properties);
+    }
     
     //lgh - 12/16/2015: NOTE: The properies must match in Type or CopyProperties could have set one to null.
     public static boolean isModified(Object original, Object potentiallyUpdated, boolean isIncludedPropertiesOnly, String... properties) {

@@ -15,6 +15,8 @@ export type TipQaUiElement = {
     cssStyle?: any;
     cssStyleLabel?: any;
     cssStyleTipQaUiLabel?: any;
+    cssOptionsClass?: any;
+    cssOptionsStyle?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -128,6 +130,7 @@ export type TipQaUiElement = {
      * radioGroupOptions can be a list of strings containing the options
      */
     radioGroupOptions?: string[] | TipQaRadioGroupOptions[];
+    checkBoxGroupOptions?:  TipQaUiElement[];
     className?: string;
     displayCheckBoxLabelID?: string;
     displayButtonID?: string;
@@ -214,6 +217,9 @@ export type TipQaUiElement = {
     tabTitle?: string;
     isTabActive?: boolean;
     isCapitalized?: boolean;
+    displayRadioGroupTitle?: string;
+    cssClassFieldset?: string;
+    isAboveAuditGrid?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {
@@ -231,4 +237,6 @@ export type GroupedSelectionOptions = {
 export type TipQaRadioGroupOptions = {
     displayValue?: string;
     displayKey?: string;
+    cssClass?: string;
+    cssStyle?: any;
 };

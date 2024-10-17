@@ -19,4 +19,5 @@ export interface FindSupplierRequestDTO extends BaseRequestDTO {
     parentSupplierId?: string;
     subtierType?: string;
     useReqBuOnly?: boolean;
+    calibrationSupplier?: string;
 }

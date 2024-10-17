@@ -2090,7 +2090,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 });
                             }
                             if (data.operationStepComplete != true) {
-                                this.domain.externalDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                             } else {
                                 this.tipSharedService.appDomain.dispatchEvent("REFRESH_CURRENT_DATA");
                             }

@@ -32,6 +32,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -161,6 +162,13 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.updateGridRow();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshList();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshList();
+        }
     }
 
     ngOnDestroy(): void {
@@ -174,6 +182,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         setTimeout(() => {
             this.setPivotGridConfig();
         }, 100);
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentRecordIndex].toolNum);
     }
 
     getStockRoomLocation () {
@@ -542,5 +551,25 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     checkBoxToggled(event: any) {
         triStateCheckBoxToggled(event);
+    }
+
+    checkRecordLockStatusForRefreshingList(toolNum: string) {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedbyOther) ? true : false;
+        this.domain.wasRecordLockedbyOther = false;
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockValue":    toolNum,
+            "moduleCode":   "GT"
+        };
+        return firstValueFrom(this.gtMasterService.recordLockStatusWithValue(params)).then( data => {
+            if (data) {
+                if (!(data.isLocked && data.lockedBy != this.userData.loginId) && !(data.isLocked && data.lockedBy == this.userData.loginId) && previouslock) {
+                    this.refreshSelectedRecord();
+                }
+                return data;
+            }
+            return null;
+        });
     }
 }

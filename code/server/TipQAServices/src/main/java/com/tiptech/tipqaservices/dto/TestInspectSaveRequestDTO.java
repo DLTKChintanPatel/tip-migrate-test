@@ -29,6 +29,8 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO {
     private String operator;
     private boolean fromSFE;
 
+    private String controlMfg;
+
     public String getLoginId() {
         return loginId;
     }
@@ -200,4 +202,11 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO {
         return result;
     }
 
+    public String getControlMfg() {
+        return controlMfg;
+    }
+
+    public void setControlMfg(String controlMfg) {
+        this.controlMfg = controlMfg;
+    }
 }
