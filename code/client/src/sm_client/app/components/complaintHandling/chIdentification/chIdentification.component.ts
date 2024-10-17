@@ -495,7 +495,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     clickWarningYes(): void {
         let index = this.savedDataWarningMsgs.indexOf(this.focusId);
         if (index > -1) {
-            if (this.focusId == 'ncRcvrWoPn') {
+            if (this.focusId == 'chRcvrWoPn') {
                 this.savedDataWarningMsgs.splice(index, 1);
             } else {
                 this.savedDataWarningMsgs = [];

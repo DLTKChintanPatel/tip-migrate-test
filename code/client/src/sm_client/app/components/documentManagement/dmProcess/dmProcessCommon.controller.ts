@@ -914,7 +914,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 if (this.lookUpUIElementById) {
                     label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
                 } else {
-                label = this.getDisplayLabel(fieldName);
+                    label = this.getDisplayLabel(fieldName);
                 }
                 notFoundFieldLabels.push(this.vari[0][label]);
             });

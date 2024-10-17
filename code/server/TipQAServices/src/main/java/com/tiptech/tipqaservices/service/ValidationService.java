@@ -1181,8 +1181,11 @@ public class ValidationService {
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            List<SrVendorType> srVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A", value, "");
-            resultPair.isSuccessful = (srVendorTypeList != null && srVendorTypeList.size() > 0);
+            List<SrVendorType> srVendorTypeList = new ArrayList<>();
+            if(value != null) {
+                srVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A", value, "");
+            }
+            resultPair.isSuccessful = (value != null && srVendorTypeList != null && srVendorTypeList.size() > 0);
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Supplier Type", value);
             }
