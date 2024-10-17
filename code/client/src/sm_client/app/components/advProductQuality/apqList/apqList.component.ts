@@ -93,6 +93,14 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+        });
+
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
         
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
@@ -152,7 +160,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         gridConfig.paging = {
             "pageSize": this.pageSize
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -255,10 +262,13 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
-                this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf( source );
+                this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(item => item.apqsn == source.apqsn && item.businessUnit == source.businessUnit);
                 this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
                 this.setApqDataInScreen(data);
-                this.navigateToIdentification();
+                if(!this.domain.isRecordRefreshing) {
+                    this.navigateToIdentification();
+                }
+                this.domain.isRecordRefreshing = false;
             }
         } );
     }

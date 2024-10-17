@@ -29,4 +29,5 @@ export interface RIIdentificationRecordDTO extends BaseDTO {
     validationNotRequired?: boolean;
     userAcceptedWarnings?: string[];
     editClosedComment?: string;
+    fromRiMaint?: boolean;
 }

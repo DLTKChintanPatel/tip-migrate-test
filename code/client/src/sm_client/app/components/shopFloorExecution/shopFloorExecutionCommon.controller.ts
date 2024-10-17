@@ -390,6 +390,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.domain.stepsToColorGroups = [];
         }
 
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.openNcCount > 0) {
+            this.addRedBorderToNonconformTab(true);
+        } else {
+            this.addRedBorderToNonconformTab(false);
+        }
+
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         this.domain.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(rowData.holdStepOrder) && isNullOrEmpty(rowData.holdStepOrderSub)) ||
                 (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrder) && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrderSub)) ||
@@ -845,8 +851,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "enabled": true
         };
 
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
         };
@@ -1131,6 +1135,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             $('#shopDataButton').addClass("red-border-for-button");
         } else {
             $('#shopDataButton').removeClass("red-border-for-button");
+        }
+    }
+
+    addRedBorderToNonconformTab( addRedboarder?: boolean ): void {
+        if (addRedboarder) {
+            $('#sfe_nonconformance').addClass("red-border-for-tab");
+        } else {
+            $('#sfe_nonconformance').removeClass("red-border-for-tab");
         }
     }
 
@@ -7930,7 +7942,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'none',
+            "mode": 'standard',
             "showScrollbar" : 'always'
         };
         gridConfig.height = 200;
@@ -8147,7 +8159,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig['columns'] = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.vari[0]);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridcanedit,
+            "allowUpdating": this.pieceLevelElementsGridCanEdit,
         };
         gridConfig['stateStoring'] = {
             "enabled":       true,
@@ -8416,8 +8428,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     snCompletionRightAllBeforeLoadingModal(): void {
         // similar method as above, but instead of JQuery using logic since ui is not loaded yet
-        let serialNumbers: string[] = lodash.get(this, 'domain.serialNumbers', [])
-            .filter(serial => !this.doesSerialHaveScrapStatus(serial));
+        let serialNumbersList: string[] = lodash.get(this, 'domain.serialNumbers', []);
+
+        let serialNumbers: string[] = serialNumbersList.filter(serial => !this.doesSerialHaveScrapStatus(serial));
         let selectedOpts: { value: string; }[] = serialNumbers.map(row => ({ "value": row })); // mocking
         if (this.validateSnCompletionRight(serialNumbers)) {
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);

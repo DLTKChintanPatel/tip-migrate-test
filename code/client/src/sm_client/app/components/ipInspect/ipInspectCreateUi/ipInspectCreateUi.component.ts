@@ -281,6 +281,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":       this.newRec,
                 "bindValue":        "partNumber",
                 "ngClickEvent":     this.openPartFind.bind(this),
+                "ngChangeEvent":    this.partNumberChanged.bind(this),
                 "ngBlurEvent":      this.partSubLoad.bind(this),
                 "maxlength":        50,
                 "helpdoc_key":      "PART_NUMBER"
@@ -504,6 +505,19 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "maxlength":      10,
                 "helpdoc_key":    "SALES_ORDER_LINE_ITEM"
             },
+            {
+                "id":                "partGroup",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PART_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "partGroup",
+                "ngClickEvent":      this.openPartGroupFind.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this) 
+            },
         ];
 
         this.adminDrawerView = [
@@ -556,19 +570,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "commRefNum",
                 "ngClickEventName":  "openCommodityFind",
-                "ngChangeEventName": "valChanged",
-            },
-            {
-                "id":                "partGroup",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "partGroup",
-                "ngClickEventName":  "openPartGroupFind",
                 "ngChangeEventName": "valChanged",
             },
             {

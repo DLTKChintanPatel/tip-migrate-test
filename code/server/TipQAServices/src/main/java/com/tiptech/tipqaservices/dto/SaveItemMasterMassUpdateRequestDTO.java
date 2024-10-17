@@ -6,7 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
+
 import java.util.List;
 
 /**
@@ -14,7 +15,7 @@ import java.util.List;
  * @author Dhaivat
  */
 public class SaveItemMasterMassUpdateRequestDTO {
-    private List<GItemMaster> itemMasterList;
+    private List<ItemMasterDTO> itemMasterList;
     private String clearPartFamily;
     private String serialPattern;
     private String partFamily;
@@ -27,11 +28,11 @@ public class SaveItemMasterMassUpdateRequestDTO {
     private String countryCode;
     private String cotsItem;
 
-    public List<GItemMaster> getItemMasterList() {
+    public List<ItemMasterDTO> getItemMasterList() {
         return itemMasterList;
     }
 
-    public void setItemMasterList(List<GItemMaster> itemMasterList) {
+    public void setItemMasterList(List<ItemMasterDTO> itemMasterList) {
         this.itemMasterList = itemMasterList;
     }
 

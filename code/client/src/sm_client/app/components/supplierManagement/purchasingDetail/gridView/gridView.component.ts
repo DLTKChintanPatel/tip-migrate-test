@@ -15,6 +15,8 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GRouteCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model";
 import { PurchasingDetailListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailListResponseDTO.model";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 
 @Component({
     selector: 'grid-view',
@@ -29,7 +31,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     fromName: string;
-    selectMode : string;
+    selectMode : 'single' | 'multiple' | 'none';
     routeCode: string;
     inspectionRequired: any;
     gridContainer: string;
@@ -45,6 +47,11 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     @ViewChild('massUpdate', { static: false }) massUpdate: ElementRef;
     planningStatus: string;
     massUpdateDisabled: boolean;
+
+    routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
+    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
+        this.routeCodeFindForm.componentSetter(e);
+    }
 
     constructor(gridViewService: GridViewService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
@@ -130,7 +137,6 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.selection.mode = this.selectMode;
         gridConfig.selection.showCheckBoxesMode = "none";
         gridConfig.selection.allowSelectAll = false;
@@ -352,5 +358,17 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             }
         }
         this.changeSelectedRow();
-    }  
+    } 
+    
+    findRouteCode(){
+        this.routeCodeFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        })
+    }
+
+    routeCodeFindFormGridClickOK(selectedRow){
+        if (selectedRow && selectedRow.length > 0){
+            this.routeCode =  selectedRow[0].routeCode;
+        }  
+    }
 }

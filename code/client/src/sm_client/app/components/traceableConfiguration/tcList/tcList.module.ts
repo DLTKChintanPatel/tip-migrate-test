@@ -28,7 +28,7 @@ import { TcListState } from "./tcList.state";
       }),
   ],
   declarations: [ TcList ],
-  entryComponents: []
+  
 })
 export class TcListModule { }
 

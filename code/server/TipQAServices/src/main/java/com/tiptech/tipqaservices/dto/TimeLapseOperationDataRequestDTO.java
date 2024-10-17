@@ -16,7 +16,7 @@ public class TimeLapseOperationDataRequestDTO extends BaseRequestDTO {
     }
 
     public TimeLapseOperationDataRequestDTO(long gOperationPk, long gUiElementPk, String workOrder, long opCodeRevision,
-                                            long snsn, String screenName, String businessUnit) {
+                                            Long snsn, String screenName, String businessUnit) {
         this.gOperationPk = gOperationPk;
         this.gUiElementPk = gUiElementPk;
         this.workOrder = workOrder;

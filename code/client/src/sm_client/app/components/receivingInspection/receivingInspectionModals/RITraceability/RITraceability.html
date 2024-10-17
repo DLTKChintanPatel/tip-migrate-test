@@ -55,15 +55,6 @@
                                         [(ngModel)]="shelfLifeExpire" />
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <label>{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input id="tInventoryItemNumber" type="text" [disabled]="hostInventoryItemNumber || isViewOnly || disableInventoryItemNumberField" class="form-control input-sm uppercase" autocomplete="off"
-                                        [(ngModel)]="inventoryItemNumber" />
-                                </div>
-                            </div>
                             <div class="row" *ngIf="!isSerialized()">
                                 <div class="col-sm-4">
                                     <label>{{vari[0].MANUFACTURER}}</label>

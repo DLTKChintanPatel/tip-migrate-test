@@ -4,14 +4,14 @@ import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
-import { WorkInstructionDomain } from "../../workInstruction.domain";
+import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import angular from 'angular';
-import { addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, showModal, cleanTinyMCEEditor, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
@@ -27,7 +27,9 @@ import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-
+import { EditorComponent } from '@tinymce/tinymce-angular';
+import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { DomSanitizer } from "@angular/platform-browser";
 
 @Component({
     selector: 'work-instruction-specific-instruction-data',
@@ -44,7 +46,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     specificAttachSettings: any;
     auditTrailVisibleAttachmentSettings: any;
     specificInstructionAuditTrailAttachmentSettings: any;
-    summernoteDisabled: boolean;
     isFromMfgPlan: boolean;
     specificInstructionAuditTrailSelectedRecord: any;
     mdManufacturingPlanDomain: any;
@@ -64,7 +65,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     assetTypePromtLabel: string;
     assetTypePromtHeader: string;
     assetTypeLabel: string;
-    summerNoteConfig: any;
     currentRecordIndex: number;
     timeLapseEventListData: any;
     selectedRecordAssetRowIndex: number;
@@ -87,7 +87,15 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     specificInstructionAuditListHelper: GridHelper;
     opCodeCustomDataCalcGridHelper: GridHelper;
     customDataCalcGridGenericName: string;
-    specificInstructionAuditTrailListGridConfig: any
+    timeLapseEventListGridConainer: string;
+    specificInstructionAuditTrailListGridConfig: any;
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
+    tinyMceDisabled: boolean;
+    tinyMceLoaded: boolean;
+    tinyMceConfig: any;
+    tinymceFirstLoad: boolean;
+    isAuditTrailGridContentReady: boolean;
+    isAuditTrailScreen: boolean;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
     @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
@@ -97,12 +105,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
     @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
     @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
-    @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
     @ViewChild("specificAttachment") specificAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
     constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
-        private renderer : Renderer2, private elementRef: ElementRef) {
+        private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer) {
         super( 'WorkInstructionSpecificInstructionsData', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
         this.domain = workInstructionDomain;
         this.angularDataService = angularDataService;
@@ -113,14 +121,17 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //this.$scope = $scope;
         //this.$compile = $compile;
         this.customDataCaptureView = [];
-        this.summerNoteConfig = this.getSummerNoteConfig();
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, true);
+        this.tinyMceLoaded = false;
+        this.tinymceFirstLoad = true;
+        this.isAuditTrailGridContentReady = false;
+        this.isAuditTrailScreen = false;
 
         this.customElementData = {};
         this.buildElementsList = {};
         this.originalTimeLapseEvents = [];
         this.customDataCaptureView = [];
         this.specificInstructionAuditTrailSelectedRecord = {};
-        this.summernoteDisabled = true;
         this.htmlElementTemp = "";
         this.visibleAttachSettings = {
             "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
@@ -239,6 +250,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     ngAfterViewInit(): void{
+        this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
         this.initializeCustomVariable();
@@ -259,7 +271,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
         this.domain.workInstructions.selectedRouting.planNumber === 0)
         && this.isEditableBasedOnHoldStep()
-        && this.isEditableBasedOnOpStep();
+        && this.isEditableBasedOnOpStep()
+        && !this.isAuditTrailScreen;
     }
 
     isEditableBasedOnHoldStep () {
@@ -291,47 +304,22 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificAttachSettings.isViewOnly = !this.canEditOrDeleteSpecificInstruction();
     }
 
-    getSummerNoteConfig() {
-        let self = this;
-        let config = {
-            'toolbar':   [
-                [ 'headline', [ 'style' ] ],
-                [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
-                [ 'textsize', [ 'fontsize' ] ],
-                [ 'color', [ 'color' ] ],
-                [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
-                [ 'height', [ 'height' ] ],
-                //[ 'table', [ 'table' ] ],
-                [ 'insert', [ 'link', 'picture', 'video', 'hr' ] ],
-                [ 'view', [ 'fullscreen' ] ]
-            ],
-            'callbacks': {
-                // "onKeyup": function(e) {
-                //     console.log('Key is released:', e.keyCode);
-                // },
-                "onChange": function(contents, $editable) {
-                    if (self.domain.workInstructions.recordEdited == false && self.canEditOrDeleteSpecificInstruction()
-                        && self.domain.workInstructions.specificInstructionsHeaderText !== contents) {
-                        self.updateSpecificInstructionText();
-                        //$('#summernote').summernote('insertText', '');
-                    }
-                    if (contents.includes('font-family')) {
-                        let allSelector = $editable[0].children;
-                        for (let selector of allSelector) {
-                            self.findSubSelectorAndSetFont(selector);
-                        }
-                    }
-                }
-            },
-            'height': 450,
-            'popover': {
-                "image": [],
-                "link":  [],
-                "air":   []
-            },
-            'disableDragAndDrop': true
-        };
-        return config;
+    createNewLineAndMoveCursor() {
+        // Create a new <br> element
+        let br = document.createElement('br');
+
+        // Get the current selection
+        let selection = window.getSelection();
+        let range = selection.getRangeAt(0);
+
+        // Insert the <br> element at the caret position
+        range.insertNode(br);
+
+        // Move the caret after the <br> element
+        range.setStartAfter(br);
+        range.setEndAfter(br);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
     findSubSelectorAndSetFont(selector) { /// simple DFS approach
@@ -349,7 +337,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     replaceFont(font) {
         font = font ? font.replace("\"", "").replace("'", "") : null;
         if (font) {
-            return "Unifont";
+            return "Open Sans";
         }
         return font;
     }
@@ -385,44 +373,41 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.domain.workInstructions.textEdited = true;
     }
 
-    setSpecificInstructionData() {
+    async setSpecificInstructionData() {
+        await this.checkIfTinyMceLoaded();
         this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
 
         this.setAttachmentGrps();
-        this.htmlElementTemp = this.domain.workInstructions.specificInstructionsHeaderText;
+        this.htmlElementTemp = "";
+        this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText);
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
-                this.loadElements();
+                await this.loadElements();
                 let self = this;
                 setTimeout(() => {
                     if (!this.checkEditOrDeleteSpecificInstruction(self)) {
-                        $('.note-editable').attr('contenteditable', "false");
-                        this.summernoteDisabled = true;
+                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                        this.tinyMceEditor.editor.nodeChanged();
                     } else {
-                        $('.note-editable').attr('contenteditable', "true");
-                        $('.note-editable').on('drop', (event) => {
-                            event.preventDefault();
-                        });
-                        this.summernoteDisabled = false;
+                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                        this.tinyMceEditor.editor.nodeChanged();
                     }
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
                 setTimeout(() => {
-                    $('.note-editable').attr('contenteditable', "true");
-                    $('.note-editable').on('drop', (event) => {
-                        event.preventDefault();
-                    });
-                    this.summernoteDisabled = false;
+                    this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                    this.tinyMceEditor.editor.nodeChanged();
                     this.setCustomDataCaptureView();
                 }, 500);
             }
         } else {
+            cleanTinyMCEEditor(this.tinyMceEditor);
             setTimeout(() => {
-                $('.note-editable').attr('contenteditable', "false");
-                this.summernoteDisabled = true;
+                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                this.tinyMceEditor.editor.nodeChanged();
             }, 500);
         }
     }
@@ -503,7 +488,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         return operationTimeLapseDataList;
     }
 
-    loadElements () {
+    async loadElements () {
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
         let params = {
@@ -514,135 +499,89 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
-                $log.info("getAllCustomElements: ", data);
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    showModal('#generalWorkInstructionDataWarningModal');
-                } else {
-                    if (data.customRecordDetail) {
-                        this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                        this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                        this.dateModified = data.customRecordDetail.dateModified;
-                        this.whoModified = data.customRecordDetail.whoModified;
-                        this.customRecordRev = data.customRecordDetail.revision;
-                    }
-                    if (data.elements && data.elements.length > 0) {
-                        data.elements.forEach(element => {
-                            element.embeddedHtml = true;
-                            element.isVisible = true;
-                            element.isReadOnly = true;
-                            element.updateElement = true;
-                            element.isRequired = element.isRequired == 'T' ? true : false;
-                            element.id = element.elementId;
-                            element.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
-                            element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
-                            if (element.elementType === 'attachmentbarWithTextarea') {
-                                if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
-                                    element.attachmentSettings.isViewOnly = !this.checkEditOrDeleteSpecificInstruction(this);
-                                } else {
-                                    element.attachmentSettings = {
-                                        "isViewOnly": !this.checkEditOrDeleteSpecificInstruction(this)
-                                    };
-                                }
-                            }
-                            //Convert String to JSON object
-                            if (element.attributes && element.elementType != 'timeLapseEvent') {
-                                let lData = JSON.parse(element.attributes);
-                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
-                                lData.numMaxValue = null;
-                                lData.numMinValue = null;
-                                for (let key in lData) {
-                                    element[key] = lData[key];
-                                }
-                            }
-                        });
-                        for (var i = 0; i < data.elements.length; i++) {
-                            if (data.elements[i].elementType === 'timeLapseEvent') {
-                                this.prepareTimeLapseEvent(data.elements[i], false);
-                            }
-                            if (data.elements[i].elementType == "recordAsset") {
-                                this.processRecordAssetGroupInfo(data.elements[i]);
-                                this.prepareSubElementsForRecordAsset(data.elements[i]);
-                            }
-                            if (data.elements[i].elementType === 'customDataCalculation') {
-                                if (data.elements[i].customGrid) {
-                                    this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
-                                } else {
-                                    this.customDataCalcGridData[data.elements[i].elementId] = [];
-                                }
+            const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
+            const data = result.body;    
+            $log.info("getAllCustomElements: ", data);
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                showModal('#generalWorkInstructionDataWarningModal');
+            } else {
+                if (data.customRecordDetail) {
+                    this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                    this.dateModified = data.customRecordDetail.dateModified;
+                    this.whoModified = data.customRecordDetail.whoModified;
+                    this.customRecordRev = data.customRecordDetail.revision;
+                }
+                if (data.elements && data.elements.length > 0) {
+                    data.elements.forEach(element => {
+                        element.embeddedHtml = true;
+                        element.isVisible = true;
+                        element.isReadOnly = true;
+                        element.updateElement = true;
+                        element.isRequired = element.isRequired == 'T' ? true : false;
+                        element.id = element.elementId;
+                        element.isViewOnlyUser = !this.checkEditOrDeleteSpecificInstruction(this);
+                        element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
+                        if (element.elementType === 'attachmentbarWithTextarea') {
+                            if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
+                                element.attachmentSettings.isViewOnly = !this.checkEditOrDeleteSpecificInstruction(this);
+                            } else {
+                                element.attachmentSettings = {
+                                    "isViewOnly": !this.checkEditOrDeleteSpecificInstruction(this)
+                                };
                             }
                         }
-                        data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
-                        this.customDataCaptureView = data.elements;
-                        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
-                        this.buildCustomDataElements(false);
+                        //Convert String to JSON object
+                        if (element.attributes && element.elementType != 'timeLapseEvent') {
+                            let lData = JSON.parse(element.attributes);
+                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                            lData.numMaxValue = null;
+                            lData.numMinValue = null;
+                            for (let key in lData) {
+                                element[key] = lData[key];
+                            }
+                        }
+                    });
+                    for (var i = 0; i < data.elements.length; i++) {
+                        if (data.elements[i].elementType === 'timeLapseEvent') {
+                            await this.prepareTimeLapseEvent(data.elements[i], false);
+                        }
+                        if (data.elements[i].elementType == "recordAsset") {
+                            this.processRecordAssetGroupInfo(data.elements[i]);
+                            this.prepareSubElementsForRecordAsset(data.elements[i]);
+                        }
+                        if (data.elements[i].elementType === 'customDataCalculation') {
+                            if (data.elements[i].customGrid) {
+                                this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                            } else {
+                                this.customDataCalcGridData[data.elements[i].elementId] = [];
+                            }
+                        }
                     }
+                    data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
+                    this.customDataCaptureView = data.elements;
+                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
                 }
-            });
-        }
-    }
-
-    getFillElements(isAuditTrail) {
-        let fillElements: any = [];
-        if (!isAuditTrail) {
-            if (document.getElementsByClassName("form-control input-md summernote")[0]) {
-                document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
-            }
-            fillElements = document.getElementsByClassName("customElement");
-        } else {
-            let auditTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
-            if (auditTrialModalInstructionDiv) {
-                fillElements = auditTrialModalInstructionDiv.getElementsByClassName("customElement");
+                this.buildCustomDataElements(false);
+                setTimeout(() => {
+                    this.tinymceFirstLoad = true;
+                    this.tinyMceEditor.editor.save();
+                    this.tinyMceEditor.editor.setDirty(false);
+                }, 100);
             }
         }
-        return fillElements;
-    }
-
-    getDataSegmentHtml(isAuditTrail, fillElementId) {
-        let html: any = "";
-        let customElements = null;
-        if (isAuditTrail) {
-            html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-            if (isNaN(fillElementId)) {
-                html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-            }
-        } else {
-            if(isNaN(fillElementId)) {
-                customElements = this.customDataCaptureView.filter(element => element.id == fillElementId);
-            } else {
-                customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
-            }
-            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions");
-        }
-        return html;
     }
 
     buildCustomDataElements(isAuditTrail) {
-        let self = this;
-        let fillElements = Array.from(this.getFillElements(isAuditTrail));
-        let elementIdMap: Map<string | number, string | number> = new Map<string | number , string | number>();
-        fillElements.forEach((element: any) => {
-            let elemId = this.getElementIdFromID(element.id);
-            if(!lodash.isEmpty(elementIdMap.get(elemId))) {
-                //preparing for paint all the segments freshly
-                removeDataSegmentElementFromEditor(element.id, this.renderer);
-                return;
-            }
-            elementIdMap.set(elemId, element.id);
-            //preparing for paint all the segments freshly
-            removeDataSegmentElementFromEditor(element.id, this.renderer);
-        })
-        elementIdMap.forEach((value: string | number, key: string | number) => {
-            if(key != 0 ) {
-                let html = this.getDataSegmentHtml(isAuditTrail, value)
-                self.cancelDataModified(isAuditTrail);
-            }
-        })
-        self.cancelDataModified(isAuditTrail);
+        if (isAuditTrail) {
+            addElementsToAuditTrail(this.auditTrailCustomDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions");
+        } else {
+            addElementsToEditor(this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, this.tinyMceEditor.editor);
+            this.cancelDataModified(isAuditTrail);
+        }
     }
 
     cancelDataModified(isAuditTrail) {
@@ -650,56 +589,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
         }
-    }
-
-    extraElementArguments() {
-        let string = `
-        <div id="cdc-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'customDataCalculation' && element.updateElement">
-            <div class="scheduler-border"  ng-show="true">
-                <div class="row margin-btn-rows" ng-show="true">
-                    <div class = "col-md-6">
-                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
-                    </div>
-                    <div class = "col-md-3">
-                        <input type="checkbox" ng-disabled="!vm.checkEditOrDeleteSpecificInstruction(vm)" ng-model="element.isRequired" />
-		                <label>{{vm.vari[0].REQUIRED}}</label>
-                    </div>
-                    <div class='col-xs-12' >
-                        <tipgrid
-                            gridcontainer="vm.customDataCalcGridContainer"
-                            gridconfig="vm.customDataCalcGridConfig"
-                            results="vm.customDataCalcGridData[element.elementId]"
-                            lang= "vm.vari[0]"
-                            pagescope= "vm">
-                        </tipgrid>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="tle-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'timeLapseEvent' && element.updateElement">
-            <div class="scheduler-border"  ng-show="true">
-                <div class="row margin-btn-rows" ng-show="true">
-                    <div class='col-xs-6 text-left'>
-                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vm.vari[0].TIME_LAPSE_EVENT}}</label></div>
-                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" ng-model="element.label" readonly/></div>
-                    </div>
-                    <div class='col-xs-12 margin-btn-rows'>
-                        <tipgrid
-                            gridcontainer= "element.timeLapseEventListGridConainer" 
-                            gridconfig= "element.timeLapseEventListGridConfig" 
-                            results= "element.attributes" 
-                            gridcanedit= "true"
-                            stategenericname= "element.timeLapseEventListGenericName"
-                            lang= "vm.vari[0]"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
-                    </div>
-                </div>
-            </div>
-        </div>`;
-        return string;
     }
 
     openAssetFamilyFindForm () {
@@ -777,21 +666,20 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         }
     }
 
-    getDataSegments() {
+    async getDataSegments() {
         let params = {
             "businessUnit": this.userData.businessUnit,
         };
 
-        return firstValueFrom(this.angularDataService.findCustomElement(params)).then(data =>{
-            let dataSegmentListGridData = [];
-            if (data.message) {
-                this.warningMessage = data.message;
-                showModal('#specificInstructionDetailsWarningModal');
-            } else {
-                dataSegmentListGridData = data.customElements;
-            }
-            return dataSegmentListGridData;
-        });
+        const data = await firstValueFrom(this.angularDataService.findCustomElement(params));//.then(data =>{
+        let dataSegmentListGridData = [];
+        if (data.message) {
+            this.warningMessage = data.message;
+            showModal('#specificInstructionDetailsWarningModal');
+        } else {
+            dataSegmentListGridData = data.customElements;
+        }
+        return dataSegmentListGridData;
     }
 
     getOperationCodes() {
@@ -824,89 +712,85 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         });
     }
 
-    prepareTimeLapseEvent (timeLapseEvent, isNew) {
+    async prepareTimeLapseEvent (timeLapseEvent, isNew) {
         timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
         let dataSegments: any = [];
         this.timeLapseEventListData = [];
-        //this.operationCodes = [];
 
-        this.getDataSegments().then( data => {
-            //find segments by matching element Id
-            for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
-                let element = timeLapseEvent.attributes[i];
-                let segment = data.find(x => x.guiElementsPk === element.elementsPk);
-                if ( segment ) {
-                    segment = angular.copy(segment);
-                    if ( element.warnMinutes )
-                        segment.warnMinutes = element.warnMinutes;
-                    if ( element.warnPriorToFailure )
-                        segment.warnPriorToFailure = element.warnPriorToFailure;
-                    if ( element.minDuration )
-                        segment.minDuration = element.minDuration;
-                    if ( element.maxDuration )
-                        segment.maxDuration = element.maxDuration;
+        const data = await this.getDataSegments();
+        //find segments by matching element Id
+        for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+            let element = timeLapseEvent.attributes[i];
+            let segment = data.find(x => x.guiElementsPk === element.elementsPk);
+            if ( segment ) {
+                segment = angular.copy(segment);
+                if ( element.warnMinutes )
+                    segment.warnMinutes = element.warnMinutes;
+                if ( element.warnPriorToFailure )
+                    segment.warnPriorToFailure = element.warnPriorToFailure;
+                if ( element.minDuration )
+                    segment.minDuration = element.minDuration;
+                if ( element.maxDuration )
+                    segment.maxDuration = element.maxDuration;
 
-                    segment.stepOrder = null;
-                    segment.subStepOrder = null;
-                    segment.operationCodeEvaluated = null;
-                    segment.operationCodeCollectionPk = i > 0 ? this.domain.workInstructions.selectedOperationStep.goperationPk : null;
-                    segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
-                    dataSegments.push(segment);
+                segment.stepOrder = null;
+                segment.subStepOrder = null;
+                segment.operationCodeEvaluated = null;
+                segment.operationCodeCollectionPk = i > 0 ? this.domain.workInstructions.selectedOperationStep.goperationPk : null;
+                segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
+                dataSegments.push(segment);
+            }
+        }
+
+        if (dataSegments.length) {
+            const data = await this.getOperationCodes();
+            this.operationCodeCollections = data;
+            if (this.currentInstOperation) {
+                this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation.goperationPk;
+            }
+
+            if (dataSegments.length > 1) {
+                //TWJ-5248: Last time lapse row should have the current operation code
+                dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.domain.workInstructions.selectedOperationStep.goperationPk;
+            }
+
+            timeLapseEvent.attributes = dataSegments;
+            timeLapseEvent.id = timeLapseEvent.elementId;
+            if ( isNew ) {
+                this.prepareTimeLapseGridConfig(timeLapseEvent);
+                this.prepareElementToDisplay( timeLapseEvent );
+                this.createHtml(timeLapseEvent);
+                this.isDataModified = true;
+                //this.customDataCaptureView.push( timeLapseEvent );
+            } else {
+                const data = await this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
+                this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk);//.then(data=>{
+                let attributes = timeLapseEvent.attributes;
+
+                data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
+
+                for (let i = 0; i < attributes.length; i++) {
+                    let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
+                    if (segment) {
+                        attributes[i].stepOrder = segment.stepOrder;
+                        attributes[i].subStepOrder = segment.subStepOrder;
+                        attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
+
+                        if ( i > 0 ) {
+                            attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
+                        }
+                    }
                 }
+
+                for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
+                    if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
+                        this.customDataCaptureView[i] = timeLapseEvent;
+                        break;
+                    }
+                }
+                this.prepareTimeLapseGridConfig(timeLapseEvent);
             }
-
-            if (dataSegments.length) {
-                this.getOperationCodes().then( data => {
-                    this.operationCodeCollections = data;
-                    if (this.currentInstOperation) {
-                        this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation.goperationPk;
-                    }
-
-                    if (dataSegments.length > 1) {
-                        //TWJ-5248: Last time lapse row should have the current operation code
-                        dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.domain.workInstructions.selectedOperationStep.goperationPk;
-                    }
-
-                    timeLapseEvent.attributes = dataSegments;
-                    timeLapseEvent.id = timeLapseEvent.elementId;
-                    if ( isNew ) {
-                        this.prepareElementToDisplay( timeLapseEvent );
-                        this.createHtml(timeLapseEvent);
-                        this.isDataModified = true;
-                        //this.customDataCaptureView.push( timeLapseEvent );
-                        this.prepareTimeLapseGridConfig(timeLapseEvent);
-                    } else {
-                        this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
-                            this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk).then(data=>{
-                            let attributes = timeLapseEvent.attributes;
-
-                            data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
-
-                            for (let i = 0; i < attributes.length; i++) {
-                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
-                                if (segment) {
-                                    attributes[i].stepOrder = segment.stepOrder;
-                                    attributes[i].subStepOrder = segment.subStepOrder;
-                                    attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
-
-                                    if ( i > 0 ) {
-                                        attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
-                                    }
-                                }
-                            }
-
-                            for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
-                                if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
-                                    this.customDataCaptureView[i] = timeLapseEvent;
-                                    break;
-                                }
-                            }
-                            this.prepareTimeLapseGridConfig(timeLapseEvent);
-                        });
-                    }
-                });
-            }
-        });
+        }
     }
 
     getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
@@ -939,6 +823,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = GridComponent.getGridDefaultConfig(selectedRow.timeLapseEventListGridConainer);   //Load default config from Grid Component
         gridConfig['columns'] = this.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['scrolling'] = {
+            "mode": 'virtual',
+            "useNative": true,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1005,27 +895,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             }
                         });
                         valueChangedSuper(args);
-                        //enable summernote?
-                      //  $('#summernote').summernote('insertText', '');
                     };
                 }
             }
-            // if (e.parentType === "dataRow" && (e.dataField === "subStepOrder" || e.dataField === "stepOrder")) {
-            //     if (e.row.data.elementType == 'timeLapseEvent') {
-            //         if (e.dataField === "subStepOrder") {
-            //             e.editorOptions.onValueChanged = (args) => {
-            //                 e.row.data.subStepOrder = args.value;
-            //                 $('summernote').summernote('insertText', 'aaa');
-            //             };
-            //         }
-            //         if (e.dataField === "stepOrder") {
-            //             e.editorOptions.onValueChanged = (args) => {
-            //                 e.row.data.stepOrder = args.value;
-            //                 $('summernote').summernote('insertText', 'aaa');
-            //             };
-            //         }
-            //     }
-            // }
         };
 
         gridConfig.onCellPrepared = (e) => {
@@ -1096,7 +968,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             return;
         }
         let self = this;
-        this.setFocusAtCursorPosition();
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
@@ -1163,7 +1034,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer);
+                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer, this.tinyMceEditor.editor);
                 }
             }
         }
@@ -1181,25 +1052,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             let customElements = null;
             if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id as number)) {
                 customElements = this.customDataCaptureView.filter(element => element.id == elementToView.id);
-                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             } else {
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
-                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
-            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions");
+            addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor.editor);
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
-        //     let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
-
-        //    // let html = '<span>element rendering</span>'
-        //      let html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
-        //     if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
-        //         html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{id:${elementToView.id}}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
-        //     }
-        //     html += "</span></br>";
-        //     htmlCode += html;
-        //     this.htmlElementTemp = htmlCode;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal( '#generalWorkInstructionDataWarningModal' );
@@ -1256,7 +1114,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     updateRecordsToElementsRelation() {
-        var elements = document.getElementsByClassName("customElement");
+        var elements = this.tinyMceEditor.editor.getBody().getElementsByClassName("customElement");
         $log.info("elements ===>", elements);
         let elementIds: any = [];
         let elementList: any = [];
@@ -1268,7 +1126,22 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 elts.forEach(element => {
                     let elementSpecData: any = {};
                     elementSpecData.elementId = elementId;
-                    elementSpecData.isRequired = element.isRequired ? "T" : "F";
+                    let containerElement;
+                    if (element.elementType == "customDataCalculation") {
+                        containerElement = this.tinyMceEditor.editor.dom.get("cdc-"+elementId.toString());
+                    } else {
+                        containerElement = this.tinyMceEditor.editor.dom.get(elementId.toString());
+                    }
+                    if (containerElement) {
+                        const firstCheckbox = containerElement.querySelector('input[type="checkbox"]')  as HTMLInputElement;
+                        if (firstCheckbox) {
+                            elementSpecData.isRequired = firstCheckbox.checked ? "T" : "F";
+                        } else {
+                            elementSpecData.isRequired = element.isRequired ? "T" : "F";
+                        }
+                    } else {
+                        elementSpecData.isRequired = element.isRequired ? "T" : "F";
+                    }
                     if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" && element.assetInputType != "undefined")  {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
@@ -1320,6 +1193,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             this.currentSpecificInstructionAuditTrailGridResults = [];
             this.qyeryButton = false;
             this.auditTrailFirstLoad = true;
+            this.isAuditTrailGridContentReady = false;
+            this.isAuditTrailScreen = true;
             this.mapSource = new DataSource( {
                 "store":    this.specificInstructionAuditTrailListGridData,
                 "paginate": false
@@ -1368,7 +1243,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             superOnContentReady(e);
             let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
 
-            if (self.specificInstructionAuditTrailListGridData.length > 0) {
+            if (self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
+                this.isAuditTrailGridContentReady = true;
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -1409,6 +1285,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.isAuditTrailGridContentReady = false;
                 this.specificInstructionAuditTrailSelectedRecord = e.data;
                 this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf(e.data);
                 this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
@@ -1420,7 +1297,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         return gridConfig;
     }
 
-    loadCustomElementForAuditTrial() {
+    async loadCustomElementForAuditTrial() {
         if (this.specificInstructionAuditTrailSelectedRecord) {
             let params = {
                 "moduleFk":   this.specificInstructionAuditTrailSelectedRecord.snSpecInstructionsPk,
@@ -1429,67 +1306,68 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "screenName": "specificInstructions"
             };
             if (params.moduleFk > 0 && params.moduleRev > 0) {
-                this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data=> {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        showModal('#generalWorkInstructionDataWarningModal');
-                    } else if (data.elements && data.elements.length > 0) {
-                        data.elements.forEach(element => {
-                            if (!isNaN(element.elementId)) {
-                                element.elementId = -1 * element.elementId;
+                const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
+                const data = result.body;
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    showModal('#generalWorkInstructionDataWarningModal');
+                } else if (data.elements && data.elements.length > 0) {
+                    data.elements.forEach(element => {
+                        if (!isNaN(element.elementId)) {
+                            element.elementId = -1 * element.elementId;
+                        } else {
+                            element.elementId =  Number("-" + element.elementId);
+                        }
+                        element.embeddedHtml = true;
+                        element.isVisible = true;
+                        element.isReadOnly = true;
+                        element.updateElement = true;
+                        element.isRequired = element.isRequired == 'T' ? true : false;
+                        element.id = element.elementId;
+                        element.isViewOnlyUser = true;
+                        element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
+                        if (element.elementType === 'attachmentbarWithTextarea') {
+                            if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
+                                element.attachmentSettings.isViewOnly == true;
                             } else {
-                                element.elementId =  Number("-" + element.elementId);
-                            }
-                            element.embeddedHtml = true;
-                            element.isVisible = true;
-                            element.isReadOnly = true;
-                            element.updateElement = true;
-                            element.isRequired = element.isRequired == 'T' ? true : false;
-                            element.id = element.elementId;
-                            element.isViewOnlyUser = true;
-                            element.isRequiredCheckboxDisabled = element.isViewOnlyUser;
-                            if (element.elementType === 'attachmentbarWithTextarea') {
-                                if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
-                                    element.attachmentSettings.isViewOnly == true;
-                                } else {
-                                    element.attachmentSettings = {
-                                        "isViewOnly": true
-                                    };
-                                }
-                            }
-                            //Convert String to JSON object
-                            if (element.attributes && element.elementType != 'timeLapseEvent') {
-                                let lData = JSON.parse(element.attributes);
-                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
-                                lData.numMaxValue = null;
-                                lData.numMinValue = null;
-                                for (let key in lData) {
-                                    element[key] = lData[key];
-                                }
-                            }
-                        });
-                        for (var i = 0; i < data.elements.length; i++) {
-                            if (data.elements[i].elementType === 'timeLapseEvent') {
-                                this.prepareTimeLapseEvent(data.elements[i], false);
-                            }
-                            if (data.elements[i].elementType == "recordAsset") {
-                                this.processRecordAssetGroupInfo(data.elements[i]);
-                                this.prepareSubElementsForRecordAsset(data.elements[i]);
-                            }
-                            if (data.elements[i].elementType === 'customDataCalculation') {
-                                if (data.elements[i].customGrid) {
-                                    this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
-                                } else {
-                                    this.customDataCalcGridData[data.elements[i].elementId] = [];
-                                }
+                                element.attachmentSettings = {
+                                    "isViewOnly": true
+                                };
                             }
                         }
-                        data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
-                        this.auditTrailCustomDataCaptureView = data.elements;
-                        this.buildCustomDataElements(true);
+                        //Convert String to JSON object
+                        if (element.attributes && element.elementType != 'timeLapseEvent') {
+                            let lData = JSON.parse(element.attributes);
+                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                            lData.numMaxValue = null;
+                            lData.numMinValue = null;
+                            for (let key in lData) {
+                                element[key] = lData[key];
+                            }
+                        }
+                    });
+                    for (var i = 0; i < data.elements.length; i++) {
+                        if (data.elements[i].elementType === 'timeLapseEvent') {
+                            await this.prepareTimeLapseEvent(data.elements[i], false);
+                        }
+                        if (data.elements[i].elementType == "recordAsset") {
+                            this.processRecordAssetGroupInfo(data.elements[i]);
+                            this.prepareSubElementsForRecordAsset(data.elements[i]);
+                        }
+                        if (data.elements[i].elementType === 'customDataCalculation') {
+                            if (data.elements[i].customGrid) {
+                                this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                            } else {
+                                this.customDataCalcGridData[data.elements[i].elementId] = [];
+                            }
+                        }
                     }
-                });
+                    data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
+                    this.auditTrailCustomDataCaptureView = data.elements;
+                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditTrailCustomDataCaptureView);
+                    this.buildCustomDataElements(true);
+                }
             }
         }
     }
@@ -1514,7 +1392,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             let negativeId = ids[i].replace('="', '="-');
                             data.text = data.text.replace(ids[i], negativeId);
                         }
-                        self.specificInstructionAuditTrailSelectedRecord.specificInstruction = data.text;
+                        self.specificInstructionAuditTrailSelectedRecord.specificInstruction = this.sanitizer.bypassSecurityTrustHtml(data.text);
                         self.loadCustomElementForAuditTrial();
                     } );
             } else {
@@ -1615,8 +1493,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
         gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
+        gridConfig['scrolling'] = {
+            "mode": 'virtual',
+            "useNative": true,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'false'
@@ -1639,9 +1521,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "allowSearch": false
         };
 
-        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig.allowColumnReordering = false;
 
-        gridConfig['editing'] =  { "mode": 'cell' };
+        // gridConfig['selection'] = { "mode": 'single' };
+
+        // gridConfig['editing'] =  { "mode": 'cell' };
 
         gridConfig.onContentReady = ( e ) => {
             this.customDataCalcGridInstance = e.component;
@@ -1649,7 +1533,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.rowIndex ]);
+                //e.component.selectRowsByIndexes([ e.row.rowIndex ]);
                 if (e.row.data.finalChekbox == "F") {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
@@ -1753,8 +1637,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA,
-                "minWidth":  300
+                "caption":   lang.FORMULA
             }
         ];
         return columns;
@@ -1974,8 +1857,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             //If the added segment being cleared by backspace instead of clicking the x button at the top
             //then the segment will be removed from spec inst text but will still be in the data capture array
             //therefore checking only in the array will not be enough, need to double check in spec inst text also
-            let elemIdStr = '<span id="' + duplicateElement.elementId + '"';
-            if (!this.domain.workInstructions.specificInstructionsHeaderText.includes(elemIdStr)) {
+            if (!this.checkForDuplicateCustomElement(duplicateElement.elementId.toString())) {
                 this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
                 duplicateElement = null;
             }
@@ -2157,10 +2039,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
-                        removeDataSegmentElementFromEditor(elem.id, this.renderer);
-                        // let htmlElem : any = document.getElementById(elem.id);
-                        // htmlElem = angular.element(htmlElem);
-                        // htmlElem.remove();
+                        removeDataSegmentElementFromEditor(elem.id, this.renderer, this.tinyMceEditor.editor);
                     });
                     let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
@@ -2169,12 +2048,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     this.updateSpecificInstructionText();
                 }
             });
-    }
-
-    setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
     }
 
     setAttachmentGrps() {
@@ -2213,5 +2086,38 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
+
+    checkForDuplicateCustomElement(elementId) {
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor)
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                if (element.id == elementId) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    checkIfTinyMceLoaded(): Promise<boolean> {
+        return new Promise((resolve) => {
+            const check = () => {
+                if (this.tinyMceLoaded) {
+                    resolve(true);
+                } else {
+                    setTimeout(check, 100); // Adjust the interval as needed
+                }
+            };
+            check();
+        });
+    }
+
+    closeAuditModal (): void {
+        this.isAuditTrailScreen = false;
+        hideModal("#specificInstructionAuditTrailWarningModal");
+    }
+
 }
 

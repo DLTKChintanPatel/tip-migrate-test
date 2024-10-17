@@ -59,7 +59,6 @@ export interface CmTypeHist extends DomainBase {
     reqChangeDesc?: string;
     reqChangeEffectivity?: string;
     reqChangePriority?: string;
-    reqDmNumber?: string;
     reqReasonForChange?: string;
     alwVdFromNew?: string;
     alwVdFromWp?: string;

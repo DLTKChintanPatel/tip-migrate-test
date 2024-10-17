@@ -1135,6 +1135,16 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
+    filterAllowRevDifferenceColumnBasedOnSnParms(columns: Array<TipGridColumn>, snSetup?:any): Array<TipGridColumn> {
+        columns = columns.filter((column) => {
+            if (column["dataField"] === "allowRevDifference" && !(snSetup && snSetup.activateRevDiffCheck == 'T')) {
+                return false; // Exclude this column
+            }
+            return true; // Include this column
+        });
+        return columns;
+    }
+
     // merge problem?
     getLowerLevelGridColumns(self: any, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
         let lang: Map<string, string> = self.vari[0];
@@ -1568,6 +1578,8 @@ export class ShopFloorExecutionService {
                 "caption":   lang["COMPONENT_TYPE"],
             },
         ];
+
+        columns = this.filterAllowRevDifferenceColumnBasedOnSnParms(columns, self.snSetup);
         return columns;
     }
 

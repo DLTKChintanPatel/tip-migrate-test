@@ -26,7 +26,7 @@ import { TcManageIndentureModule } from "./tcManageIndenture/tcManageIndenture.m
       }),
   ],
   declarations: [ TraceableConfiguration ],
-  entryComponents: []
+  
 })
 export class TraceableConfigurationModule { }
 
