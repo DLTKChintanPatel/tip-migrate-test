@@ -207,8 +207,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
     }
 
-    showMessageBox(message, option) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message, option, preserveSpaces?: boolean) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     getCmAuxiliaryData (force: boolean) {
@@ -1223,7 +1223,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {

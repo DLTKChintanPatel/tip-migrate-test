@@ -761,7 +761,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            const res = await this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+            const res = await this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO, true);
             if (res == MESSAGE_DIALOG_BOX.NO) {
                 setTimeout(() => {
                     this.doFocus();
@@ -776,8 +776,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
             .then(() => this.doFocus());
     }
 
-    showMessageBox(message: string, option: string): Promise<string> {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option: string, preserveSpaces?: boolean): Promise<string> {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     doFocus(focusId?: string): void {

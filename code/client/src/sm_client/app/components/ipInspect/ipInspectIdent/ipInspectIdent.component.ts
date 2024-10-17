@@ -1787,7 +1787,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             if ( data.message ) {
                 this.setLookupObj( this.lookUpUIElementById );
                 this.setIpDto( this.domain.inspectDetails );
-                this.handleValidationErrors( data.message );
+                this.handleValidationErrors( data.message, true, true );
             } else {
                 if ( data ) {
                     if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {

@@ -231,8 +231,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    showMessageBox(message: string, option) {
-        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option, preserveSpaces?: boolean) {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     isWebAdminAndFromUiConfig() {
@@ -638,7 +638,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {

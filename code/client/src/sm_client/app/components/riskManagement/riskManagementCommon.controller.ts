@@ -414,8 +414,8 @@ export class RiskManagementCommonController extends BaseComponentController {
         return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
     }
 
-    showMessageBox(message: string, option: any) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option: any, preserveSpaces?: boolean) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     makeScreenViewOnly(): void {
@@ -1059,7 +1059,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 return Promise.resolve(false);
             });
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
