@@ -133,92 +133,104 @@ where ssh.ATTACHMENT_GRP > 0;
     }
 
     public void transferAttachmentsAfterMigration(ConnectionSettings connectionSettings) throws Exception{
-
-        String oldBusinessUnit = "";
-        long lastGroup = 0l;
-        long nextAtSn = 0l;
-        long nextGroup = 0l;
-        List<SrAttachments> srAttachmentsList = getSrAttachments(connectionSettings);
-        //get SR_ATTACHMENT migration script completion datetime
-        Date srAttachmentScriptCompletionDate = getScriptCompletionDate(connectionSettings, "_200327b");
-        //get G_VENDOR_HIST migration script completion datetime
-        Date gVendorScriptCompletionDate = getScriptCompletionDate(connectionSettings, "_210616c");
-        //create data maps for migration
-        createDataMapsForMigration(connectionSettings, true);
-        //get all new records from sr_grp_to_attach which is not related to sr_setup
-        getSrGrpToAttach(connectionSettings);
-
-        createZNextIdHashMap(connectionSettings);
-
-        for (SrAttachments srAttachment : srAttachmentsList) {
-            if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
-                nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
-            } else {
-                Pair<Long, String> pair = new Pair<>(srAttachment.getAttachmentGrp(), srAttachment.getBusinessUnit());
-                //checks if srAttachment exists in GVendorHist and added to the Sr_Attachment table before migration
-                if (gVendorHistMap.containsKey(pair) && isSrAttachmentBelongsToGVendor(pair, gVendorScriptCompletionDate)) {
-                    GVendorHist gVendorHist = gVendorHistMap.get(pair).get(0);
-                    long gVendorPk = gVendorHist.getGVendorPk();
-                    GVendor gVendor = gVendorPkMap.get(gVendorPk);
-                    //attachment group in GVendor is equal to the GVendorHist table. attachment group might be updated after migration
-                    if (gVendor.getAttachmentGrp() == srAttachment.getAttachmentGrp()) {
-                        //checks if same attachment group exists in srPnCertAudit table or not. if exists in srPnCertAudit(updated after migration so there must be entries in srGrpToAttach for srPnCert) or srGrpToAttach has no data for this attachment group, that's mean attachment group of gvendor is not updated after migration. so create new rows.
-                        if (srPnCertAuditMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
-                            nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
-                            addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                            addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
-
-                            addCorrespondingGVendorRecordForUpdate(srAttachment, nextGroup);
-                            //if srGrpToAttach has data that means it updated after migration so just merge the attachments
-                        } else if (srGrpToAttachMSet.contains(pair)) {
+        try {
+            String oldBusinessUnit = "";
+            long lastGroup = 0l;
+            long nextAtSn = 0l;
+            long nextGroup = 0l;
+            List<SrAttachments> srAttachmentsList = getSrAttachments(connectionSettings);
+            //get SR_ATTACHMENT migration script completion datetime
+            Date srAttachmentScriptCompletionDate = getScriptCompletionDate(connectionSettings, "_200327b");
+            //get G_VENDOR_HIST migration script completion datetime
+            Date gVendorScriptCompletionDate = getScriptCompletionDate(connectionSettings, "_210616c");
+            //create data maps for migration
+            createDataMapsForMigration(connectionSettings, true);
+            //get all new records from sr_grp_to_attach which is not related to sr_setup
+            getSrGrpToAttach(connectionSettings);
+    
+            createZNextIdHashMap(connectionSettings);
+    
+            Log.appendLog("2207815 : Beginning Migration SR_ATTACH from transferAttachmentsAfterMigration");
+            for (SrAttachments srAttachment : srAttachmentsList) {
+                Log.appendLog("2207815 : MIGRATING SR_ATTACH( AtSn: " + srAttachment.getAtSn() + " AttachmentGrp: " + srAttachment.getAttachmentGrp() + " BusinessUnit: " + srAttachment.getBusinessUnit());
+                if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
+                    nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                    addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
+                    addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                } else {
+                    Pair<Long, String> pair = new Pair<>(srAttachment.getAttachmentGrp(), srAttachment.getBusinessUnit());
+                    //checks if srAttachment exists in GVendorHist and added to the Sr_Attachment table before migration
+                    if (gVendorHistMap.containsKey(pair) && isSrAttachmentBelongsToGVendor(pair, gVendorScriptCompletionDate)) {
+                        GVendorHist gVendorHist = gVendorHistMap.get(pair).get(0);
+                        long gVendorPk = gVendorHist.getGVendorPk();
+                        GVendor gVendor = gVendorPkMap.get(gVendorPk);
+                        //attachment group in GVendor is equal to the GVendorHist table. attachment group might be updated after migration
+                        if (gVendor.getAttachmentGrp() == srAttachment.getAttachmentGrp()) {
+                            //checks if same attachment group exists in srPnCertAudit table or not. if exists in srPnCertAudit(updated after migration so there must be entries in srGrpToAttach for srPnCert) or srGrpToAttach has no data for this attachment group, that's mean attachment group of gvendor is not updated after migration. so create new rows.
+                            if (srPnCertAuditMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
+                                nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                                nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
+                                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
+                                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+    
+                                addCorrespondingGVendorRecordForUpdate(srAttachment, nextGroup);
+                                //if srGrpToAttach has data that means it updated after migration so just merge the attachments
+                            } else if (srGrpToAttachMSet.contains(pair)) {
+                                nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                                nextGroup = gVendor.getAttachmentGrp();
+                                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
+                                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                            }
+                            //attachment group of gVendor updated after migration. merge srAttachment to the existing entry
+                        } else if (gVendor.getAttachmentGrp() > 0){
                             nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
                             nextGroup = gVendor.getAttachmentGrp();
                             addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
                             addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
                         }
-                        //attachment group of gVendor updated after migration. merge srAttachment to the existing entry
-                    } else if (gVendor.getAttachmentGrp() > 0){
-                        nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                        nextGroup = gVendor.getAttachmentGrp();
-                        addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                        addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
-                    }
-                } else if (srPnCertAuditMap.containsKey(pair) && isSrAttachmentBelongsToPnCert(pair, srAttachmentScriptCompletionDate)) {
-                    SrPnCertAudit srPnCertAudit = srPnCertAuditMap.get(pair).get(0);
-                    long pnCertAuditPk = srPnCertAudit.getSrPnCertAuditPk();
-                    long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
-                    SrPnCert pnCert = srPnCertPkMap.get(pnCertPk);
-                    if (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp()) {
-                        if (gVendorHistMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
-                            nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
-                            addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                            addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
-                            addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
-                        }  else if (srGrpToAttachMSet.contains(pair)) {
+                    } else if (srPnCertAuditMap.containsKey(pair) && isSrAttachmentBelongsToPnCert(pair, srAttachmentScriptCompletionDate)) {
+                        SrPnCertAudit srPnCertAudit = srPnCertAuditMap.get(pair).get(0);
+                        long pnCertAuditPk = srPnCertAudit.getSrPnCertAuditPk();
+                        SrPnCert pnCert = null;
+                        if (srPnCertAndAuditMap.get(pnCertAuditPk) != null) {
+                            long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
+                            pnCert = srPnCertPkMap.get(pnCertPk);
+                        }
+    
+                        if (pnCert == null || (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp())) {
+                            if (gVendorHistMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
+                                nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                                nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
+                                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
+                                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                                addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
+                            }  else if (srGrpToAttachMSet.contains(pair)) {
+                                nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                                nextGroup = srAttachment.getAttachmentGrp();
+                                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
+                                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                            }
+                        } else if (pnCert.getPnCertAttachmentGrp() > 0){
                             nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
                             nextGroup = pnCert.getPnCertAttachmentGrp();
                             addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
                             addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
                         }
-                    } else if (pnCert.getPnCertAttachmentGrp() > 0){
-                        nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                        nextGroup = pnCert.getPnCertAttachmentGrp();
-                        addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                        addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
                     }
                 }
+                oldBusinessUnit = srAttachment.getBusinessUnit();
+                lastGroup = srAttachment.getAttachmentGrp();
             }
-            oldBusinessUnit = srAttachment.getBusinessUnit();
-            lastGroup = srAttachment.getAttachmentGrp();
+            inserOrUpdateZNextId(connectionSettings);
+            insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
+            //save the updated records(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit) to the database
+            updateCorrespondingRecord(connectionSettings);
+            Log.appendLog("2207815 : Finished Migration transferAttachmentsAfterMigration");
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while in transferAttachmentsAfterMigration: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
         }
-        inserOrUpdateZNextId(connectionSettings);
-        insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
-        //save the updated records(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit) to the database
-        updateCorrespondingRecord(connectionSettings);
     }
 
     private boolean isSrAttachmentBelongsToGVendor(Pair<Long, String> pair, Date gVendorScriptCompletionDate) {
@@ -245,68 +257,76 @@ where ssh.ATTACHMENT_GRP > 0;
         return false;
     }
 
-
-
     public void executeSRAttachmentMigration(ConnectionSettings connectionSettings) throws Exception {
-        List<SrAttachments> srAttachmentsList;
-        String oldBusinessUnit = "";
-        long lastAtSn = 0l;
-        long lastGroup = 0l;
-        srAttachmentsList = getSrAttachments(connectionSettings);
-        if (isSrCritAttachAndSrGrpToAttachEmpty(connectionSettings)) {
-            for (SrAttachments srAttachment : srAttachmentsList) {
-                if (!oldBusinessUnit.isEmpty() && !oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
+        try {
+            List<SrAttachments> srAttachmentsList;
+            String oldBusinessUnit = "";
+            long lastAtSn = 0l;
+            long lastGroup = 0l;
+            srAttachmentsList = getSrAttachments(connectionSettings);
+            Log.appendLog("2207815 : Beginning Migration No Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
+            if (isSrCritAttachAndSrGrpToAttachEmpty(connectionSettings)) {
+                for (SrAttachments srAttachment : srAttachmentsList) {
+                    Log.appendLog("2207815 : MIGRATING SR_ATTACH( AtSn: " + srAttachment.getAtSn() + " AttachmentGrp: " + srAttachment.getAttachmentGrp() + " BusinessUnit: " + srAttachment.getBusinessUnit());
+                    if (!oldBusinessUnit.isEmpty() && !oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
+                        addToZNextIdHashMap(oldBusinessUnit, "SR_CRIT_ATTACH", "ATTACHMENT", lastAtSn);
+                        addToZNextIdHashMap(oldBusinessUnit, "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", lastGroup);
+                    }
+                    oldBusinessUnit = srAttachment.getBusinessUnit();
+                    lastAtSn = srAttachment.getAtSn();
+                    lastGroup = srAttachment.getAttachmentGrp();
+                    addSrGrpToAttachToUpdateList(connectionSettings, lastGroup, lastAtSn, oldBusinessUnit);
+                    addSrCritAttachToUpdateList(connectionSettings, srAttachment, lastAtSn);
+                }
+                if (!oldBusinessUnit.isEmpty()) {
                     addToZNextIdHashMap(oldBusinessUnit, "SR_CRIT_ATTACH", "ATTACHMENT", lastAtSn);
                     addToZNextIdHashMap(oldBusinessUnit, "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", lastGroup);
                 }
-                oldBusinessUnit = srAttachment.getBusinessUnit();
-                lastAtSn = srAttachment.getAtSn();
-                lastGroup = srAttachment.getAttachmentGrp();
-                addSrGrpToAttachToUpdateList(connectionSettings, lastGroup, lastAtSn, oldBusinessUnit);
-                addSrCritAttachToUpdateList(connectionSettings, srAttachment, lastAtSn);
-            }
-            if (!oldBusinessUnit.isEmpty()) {
-                addToZNextIdHashMap(oldBusinessUnit, "SR_CRIT_ATTACH", "ATTACHMENT", lastAtSn);
-                addToZNextIdHashMap(oldBusinessUnit, "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", lastGroup);
-            }
-            inserOrUpdateZNextId(connectionSettings);
-            insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
-        } else {
-            // SR_CRIT_ATTACH or SR_GRP_TO_ATTACH has pre-existing data
-            createDataMapsForMigration(connectionSettings, false);
-            createZNextIdHashMap(connectionSettings);
-            oldBusinessUnit = "";
-            lastGroup = 0l;
-            long nextAtSn = 0l;
-            long nextGroup = 0l;
-            int count = 1;
-            for (SrAttachments srAttachment : srAttachmentsList) {
-                if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
-                    nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                } else {
-                    nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                    nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
-                }
-                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                inserOrUpdateZNextId(connectionSettings);
+                insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
+                Log.appendLog("2207815 : Finished Migration No Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
+            } else {
+                // SR_CRIT_ATTACH or SR_GRP_TO_ATTACH has pre-existing data
+                createDataMapsForMigration(connectionSettings, false);
+                createZNextIdHashMap(connectionSettings);
+                oldBusinessUnit = "";
+                lastGroup = 0l;
+                long nextAtSn = 0l;
+                long nextGroup = 0l;
+                int count = 1;
+                Log.appendLog("2207815 : Beginning Migration Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
+                for (SrAttachments srAttachment : srAttachmentsList) {
+                    Log.appendLog("2207815 : MIGRATING SR_ATTACH( AtSn: " + srAttachment.getAtSn() + " AttachmentGrp: " + srAttachment.getAttachmentGrp() + " BusinessUnit: " + srAttachment.getBusinessUnit());
+                    if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
+                        nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                    } else {
+                        nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                        nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
+                    }
+                    addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
+                    addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
 
-                //update attachment group of the corresponding record(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit)
-                if (lastGroup != srAttachment.getAttachmentGrp() || !oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
-                    addCorrespondingGVendorRecordForUpdate(srAttachment, nextGroup);
-                    addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
-                }
+                    //update attachment group of the corresponding record(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit)
+                    if (lastGroup != srAttachment.getAttachmentGrp() || !oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
+                        addCorrespondingGVendorRecordForUpdate(srAttachment, nextGroup);
+                        addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
+                    }
 
-                oldBusinessUnit = srAttachment.getBusinessUnit();
-                lastGroup = srAttachment.getAttachmentGrp();
+                    oldBusinessUnit = srAttachment.getBusinessUnit();
+                    lastGroup = srAttachment.getAttachmentGrp();
+                }
+                inserOrUpdateZNextId(connectionSettings);
+                insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
+                //save the updated records(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit) to the database
+                updateCorrespondingRecord(connectionSettings);
+                Log.appendLog("2207815 : Finished Migration Pre-Existing SR_CRIT_ATTACH & SR_GRP_TO_ATTACH data");
             }
-            inserOrUpdateZNextId(connectionSettings);
-            insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
-            //save the updated records(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit) to the database
-            updateCorrespondingRecord(connectionSettings);
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while in executeSRAttachmentMigration: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
         }
     }
-
-
 
     private void addToZNextIdHashMap(String businessUnit, String tableName, String filedName, long nextId) {
         ZNextKey zNextKey = new ZNextKey(businessUnit, tableName, filedName);
@@ -465,14 +485,20 @@ where ssh.ATTACHMENT_GRP > 0;
 
 
     private List<SrAttachments> getSrAttachments(ConnectionSettings connectionSettings) throws Exception {
-        StringBuilder sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM SR_ATTACHMENTS \n");
-        sql.append(" WHERE R_STATUS = 'A' \n");
-        sql.append(" ORDER BY BUSINESS_UNIT, ATTACHMENT_GRP, AT_SN  \n");
-
-        List<SrAttachments> srAttachmentsList = queryList(connectionSettings, sql.toString(), SrAttachments.class);
-        return srAttachmentsList;
+        try {
+            StringBuilder sql  = new StringBuilder();
+            sql.append(" SELECT * \n");
+            sql.append(" FROM SR_ATTACHMENTS \n");
+            sql.append(" WHERE R_STATUS = 'A' \n");
+            sql.append(" ORDER BY BUSINESS_UNIT, ATTACHMENT_GRP, AT_SN  \n");
+    
+            List<SrAttachments> srAttachmentsList = queryList(connectionSettings, sql.toString(), SrAttachments.class);
+            return srAttachmentsList;
+        } catch (Exception e) {
+            Log.appendLog("Error while getting SR_ATTACHMENTS list: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     private List<SrGrpToAttach> getSrGrpToAttach(ConnectionSettings connectionSettings) throws Exception {
