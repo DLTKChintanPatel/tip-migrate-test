@@ -18,15 +18,18 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Order;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Expression;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Order;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Expression;
+
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -34,6 +37,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 public class BaseDAO {
     
@@ -707,5 +712,41 @@ public class BaseDAO {
     private boolean isComparisonSymbol(String symbol) {
         final List<String> compSymbols = Arrays.asList(">", ">=", "=>", "<", "<=", "=<", "=");
         return compSymbols.contains(symbol);
+    }
+
+    public boolean saveOrUpdateWithHist(Object currentObject, Object histObject){
+        Transaction tx = null;
+        boolean isSuccess = false;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(currentObject);
+            copyProperties(currentObject, histObject);
+            session.save(histObject);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    @Transactional
+    public <E, T> void saveOrUpdateWithAudit(List<E> updatedRecords, boolean isNewRecord, Class<T> auditClass)
+            throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
+        Session session = sessionFactory.getCurrentSession();
+        for (E updatedRecord: updatedRecords) {
+            if (isNewRecord) {
+                session.persist(updatedRecord);
+            } else {
+                session.merge(updatedRecord);
+            }
+            T auditRecord = auditClass.getDeclaredConstructor().newInstance();
+            BeanUtils.copyProperties(updatedRecord, auditRecord);
+            session.persist(auditRecord);
+        }
     }
 }

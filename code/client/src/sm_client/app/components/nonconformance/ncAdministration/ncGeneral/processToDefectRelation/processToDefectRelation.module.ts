@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProcessToDefectRelation ],
-  entryComponents: []
+  
 })
 class ProcessToDefectRelationModule { }
 

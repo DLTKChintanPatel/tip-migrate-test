@@ -57,7 +57,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         if (this.domain.dmData.dmRecord) {
             let params: DmDocumentManagementRequestDTO = {
                 "dmsn":         this.domain.dmData.dmRecord.dmsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.dmData.dmRecord.businessUnit
             };
             this.dmWhereUsedService.getDmWhereUsedList(params).subscribe(data => {
                 if (data.message) {

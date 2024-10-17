@@ -89,6 +89,14 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.changeSelectedRow(false);
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+            this.domain.isRecordRefreshing = false;
+        }
     }
 
     ngOnDestroy(): void {
@@ -115,6 +123,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 this.buildAdditionalGridColumns(this);
             }, 0);
         } else {
+            this.domain.allowNavigatingtoIdentification = true;
             this.refreshData();
         }
     }
@@ -203,6 +212,10 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 self.domain.allSelectedRskListRows = e.selectedRowsData;
                 self.domain.selectedRskListRow = e.selectedRowsData[0];
                 self.domain.currentRskRecordIndex = self.domain.currentGridResults.findIndex(row => row.rsksn == e.selectedRowsData[0].rsksn && row.businessUnit == e.selectedRowsData[0].businessUnit);
+                if(this.domain.headerInfo != null && self.domain.selectedRskListRow.rsksn != this.domain.headerInfo.rsksn) {
+                    self.setCurrentRecord(this.domain.currentGridResults[self.domain.currentRskRecordIndex]);
+                }
+            
             } else {
                 self.clearGridSelection();
             }
@@ -270,7 +283,10 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf( source );
                 this.domain.selectedRskListRow = this.domain.currentGridResults[this.domain.currentRskRecordIndex];
                 this.setRskDataInScreen(data);
-                this.navigateToIdentification();
+                if(this.domain.allowNavigatingtoIdentification){
+                    this.navigateToIdentification();
+                    this.domain.allowNavigatingtoIdentification = false;
+                }
             }
         } );
     }

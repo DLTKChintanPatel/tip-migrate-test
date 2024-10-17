@@ -29,7 +29,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ AssetFamily ],
-  entryComponents: []
+  
 })
 class AssetFamilyModule { }
 

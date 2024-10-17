@@ -60,6 +60,8 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     private boolean singleTraceableBomSelected;
     private boolean reactivating;
 
+    private boolean createConfigurationWithLatestBOM;
+
     public String getWorkOrder() {
         return workOrder;
     }
@@ -330,5 +332,13 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
 
     public void setUlsn(long ulsn) {
         this.ulsn = ulsn;
+    }
+
+    public boolean isCreateConfigurationWithLatestBOM() {
+        return createConfigurationWithLatestBOM;
+    }
+
+    public void setCreateConfigurationWithLatestBOM(boolean createConfigurationWithLatestBOM) {
+        this.createConfigurationWithLatestBOM = createConfigurationWithLatestBOM;
     }
 }

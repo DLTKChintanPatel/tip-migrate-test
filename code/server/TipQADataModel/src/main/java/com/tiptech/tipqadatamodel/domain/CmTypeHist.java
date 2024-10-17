@@ -81,7 +81,6 @@ public class CmTypeHist extends DomainBase {
     private String reqChangeDesc;
     private String reqChangeEffectivity;
     private String reqChangePriority;
-    private String reqDmNumber;
     private String reqReasonForChange;
     // Void / Revision / Reassingment
     private String alwVdFromNew;
@@ -510,14 +509,6 @@ public class CmTypeHist extends DomainBase {
 
     public void setReqChangePriority(String reqChangePriority) {
         this.reqChangePriority = reqChangePriority;
-    }
-
-    public String getReqDmNumber() {
-        return reqDmNumber;
-    }
-
-    public void setReqDmNumber(String reqDmNumber) {
-        this.reqDmNumber = reqDmNumber;
     }
 
     public String getReqReasonForChange() {

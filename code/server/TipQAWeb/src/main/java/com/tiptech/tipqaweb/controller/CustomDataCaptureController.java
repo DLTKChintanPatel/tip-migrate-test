@@ -103,7 +103,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -303,27 +303,6 @@ public class CustomDataCaptureController {
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "nc/dataCapture/getSavedAuditData", method = RequestMethod.PUT)
-    public @ResponseBody NcCustomDataGetResponseDTO getSavedCustomElementAuditDataForNc(@RequestBody NcCustomDataGetRequestDTO request) {
-        NcCustomDataGetResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
-        try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (request != null && request.validate()) {
-                    response = customDataCaptureService.getNcCustomElementsAuditData(request);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-        } catch (Exception e) {
-            response = new NcCustomDataGetResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

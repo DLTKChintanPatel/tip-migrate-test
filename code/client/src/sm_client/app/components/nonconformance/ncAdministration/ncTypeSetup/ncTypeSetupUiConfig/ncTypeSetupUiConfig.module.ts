@@ -29,7 +29,7 @@ import { NcTypeSetupUiConfigClosureModule } from './ncTypeSetupUiConfigClosure/n
     NcTypeSetupUiConfigClosureModule
   ],
   declarations: [ NcTypeSetupUiConfig ],
-  entryComponents: []
+  
 })
 class NcTypeSetupUiConfigModule { }
 
