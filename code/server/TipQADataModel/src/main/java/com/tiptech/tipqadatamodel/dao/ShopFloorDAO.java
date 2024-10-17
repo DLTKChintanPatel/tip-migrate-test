@@ -730,7 +730,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setChangeCommentsMtsn(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
             index++;
             dto.setAttachGrpChangeComments(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
-            index++;
+
             response.add( dto );
         }
         return response;

@@ -9325,7 +9325,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         })
     }
 
-    setShopFloorComments(commentsType: String, mtsn: number) {
+    setShopFloorComments(commentsType: string, mtsn: number) {
         let scope = this.domain.parentScope;
         this.getShopFloorComments(mtsn).then(text => {
             if(commentsType === CommentsType.WO_CHANGE_COMMENTS) {
