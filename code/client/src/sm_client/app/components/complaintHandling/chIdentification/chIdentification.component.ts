@@ -49,6 +49,7 @@ import { GCustomerSites } from "src/sm_client/app/common/dataservice/domain/gCus
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -488,16 +489,16 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     
     clickWarningYes(): void {
-        // if (this.addingAssociatedWO) {
-        //     this.deleteAssocWOClickYes();
-        // } else {
         let index = this.savedDataWarningMsgs.indexOf(this.focusId);
         if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
+            if (this.focusId == 'ncRcvrWoPn') {
+                this.savedDataWarningMsgs.splice(index, 1);
+            } else {
+                this.savedDataWarningMsgs = [];
+            }
         }
         hideModal("#warningMessYesNoChIdent");
         this.showNextWarningMessage();
-        // }
     }
 
     
@@ -507,17 +508,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     showNextWarningMessage(): boolean {
-        let notFoundFieldLabels: string[] = [];
-        this.focusId = this.savedDataWarningMsgs[0];
-        let chRcvrWoPnIndex = this.savedDataWarningMsgs.indexOf('chRcvrWoPn');
-        if (chRcvrWoPnIndex > -1) {
-            this.savedDataWarningMsgs.splice(chRcvrWoPnIndex, 1);
-            notFoundFieldLabels.push('');
-        }
-        this.savedDataWarningMsgs.forEach(key => {
-            //notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
-        });
-
         if (lodash.size(this.savedDataWarningMsgs) > 0) {
             let key = this.savedDataWarningMsgs[0];
             // Have to handle FORCE_MATCHING_PART differently
@@ -526,10 +516,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.focusId = 'chRcvrWoPn';
             } else {
                 this.focusId = key;
-                this.warningMessage = this.getVariMessage("YES_NO_VARIABLE");
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                let notFoundFieldLabels: string[] = [];
+                this.savedDataWarningMsgs.forEach(key => {
+                    notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                });
+                this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
             }
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if(response == MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else {

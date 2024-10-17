@@ -42,7 +42,7 @@ import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 
@@ -1870,12 +1870,14 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (this.lookUpFieldsForWarning.length == 0) {
 			this.saveData();
 		} else {
-			let key = this.lookUpFieldsForWarning[0];
-			let warningMessage = this.vari[0].YES_NO_VARIABLE;
-			warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lookUpUIElementById.get(key).displayLabelID));
-			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+			let notFoundFieldLabels: string[] = [];
+            this.lookUpFieldsForWarning.forEach(key => {
+                notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+            });
+            let warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-					this.lookUpFieldsForWarning.splice(0, 1);
+					this.lookUpFieldsForWarning = [];
 					this.showLookUpWarningMessage();
 				} else {
 					this.userAcceptedAllWarnings = false;

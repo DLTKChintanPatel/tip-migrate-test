@@ -280,8 +280,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.dispatchEvent(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY);
     }
 
-    showMessageBox(message: string, option: string) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option: string, preserveSpaces?: boolean) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     getSubscriptionTokenForCurrentFmeRecord(fmesn?: number) {
@@ -710,7 +710,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {

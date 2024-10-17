@@ -19,7 +19,7 @@ import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { buildfailedOpCode, sortSerialNum } from '../../utils/tipUtils';
+import { buildfailedOpCode, prepareSingularMessage, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
@@ -559,7 +559,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
 
 
-    handleValidationErrors ( message ) {
+    handleValidationErrors ( message, lookUpValidate?: boolean ) {
         let errors;
         let isJson = true;
         var self = this;
@@ -620,9 +620,43 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (!lodash.isEqual(this.domain.savedDataWarningMsgs, [] )) {
-                    this.showNextWarningMessage();
+                    if (lookUpValidate) {
+                        this.showNextWarningMessageForLookup();
+                    } else {
+                        this.showNextWarningMessage();
+                    }
                 }
             }
+        }
+    }
+
+    showNextWarningMessageForLookup() {
+        if ( this.domain.savedDataWarningMsgs.length > 0 ) {
+            this.ynSelect = "lookUpWarn";
+            this.domain.focusId = this.domain.savedDataWarningMsgs[0][0];
+            let notFoundFieldLabels: string[] = [];
+            this.domain.savedDataWarningMsgs.forEach(field => {
+                let key = field[0];
+                let dkey = this.getLookupObj().get(key).displayLabelID;
+                if (!dkey) {
+                    dkey = key;
+                }
+                notFoundFieldLabels.push(this.getVariMessage(dkey));
+            });
+            this.setIpInspectYesNoMessage(prepareSingularMessage(notFoundFieldLabels, this.vari));
+
+            this.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.clickWarningYes();
+                } else {
+                    this.clickWarningNo();
+                }
+            });
+            return false;
+        } else {
+            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            this.saveFunc();
+            return true;
         }
     }
 

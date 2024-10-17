@@ -37,7 +37,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
@@ -347,21 +347,24 @@ export class GtMasterCommonController extends BaseComponentController  {
         return elementDisplayId;
     }
 
-    showNextWarningMessage() {
-        if (this.savedDataWarningMsgs.length) {
+    showNextWarningMessage(): boolean {
+        if (this.savedDataWarningMsgs.length > 0) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            let displayId = key;
-            let lookUpElement = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
-            if (lookUpElement) {
-                let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
-                displayId = this.vari[0][fieldLabelKey];
-            } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
-                displayId = this.vari[0][this.domain.lookUpField[displayId]];
-            }
-            this.warningMessage = this.warningMessage.replace("%1%", displayId);
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            let notFoundFieldLabels: string[] = [];
+            this.savedDataWarningMsgs.forEach(key => {
+                let displayId = key;
+                let lookUpElement = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
+                if (lookUpElement) {
+                    let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
+                    displayId = this.vari[0][fieldLabelKey];
+                } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
+                    displayId = this.vari[0][this.domain.lookUpField[displayId]];
+                }
+                notFoundFieldLabels.push(displayId);
+            });
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else {
@@ -1168,11 +1171,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     clickWarningYes() {
-        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
-        if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
-        }
-
+        this.savedDataWarningMsgs = [];
         hideModal('#warningMessYesNoGtIdent');
         this.showNextWarningMessage();
     }
