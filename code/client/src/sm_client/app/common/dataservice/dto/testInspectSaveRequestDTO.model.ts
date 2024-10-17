@@ -23,4 +23,5 @@ export interface TestInspectSaveRequestDTO extends TestInspectValidationRequestD
     customElementsData?: CustomElementDataDTO[];
     operator?: string;
     fromSFE?: boolean;
+    controlMfg?: string;
 }

@@ -132,6 +132,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -990,6 +994,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                     }
                     super.cleanup();
                     $log.info("goingtostate=", goingToState);
+                    this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

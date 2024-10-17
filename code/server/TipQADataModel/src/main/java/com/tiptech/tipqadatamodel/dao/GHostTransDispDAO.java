@@ -17,11 +17,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Order;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Order;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -127,7 +127,7 @@ public class GHostTransDispDAO extends BaseDAO{
         try {
             session = sessionFactory.openSession();
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT * FROM G_HOST_TRANS_DISP ");
+            sql.append(" SELECT G_HOST_TRANS_DISP.* FROM G_HOST_TRANS_DISP ");
             sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
             sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
             if (!StringHelper.isNullorEmpty(gHostTrans.getHostOrderNumber())) {

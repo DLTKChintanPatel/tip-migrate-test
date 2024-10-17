@@ -164,11 +164,7 @@ public class CmTypeService {
         cmType.setDateModified(now);
         cmType.setWhoModified(userInfo.getLoginId());
         cmType.setTypeRev(cmType.getTypeRev() + 1);
-
-        if (cmType.getCmStyle() != null && !cmType.getCmStyle().equals("documentManagementChangeRequest")) {
-            cmType.setReqDmNumber("F");
-        }
-
+        
         if (request.isIsCommentsUpdated()) {
             cmType.setCommentsMtsn(memoService.saveMemo("CM", cmType.getBusinessUnit(), request.getComments(), cmType.getCommentsMtsn()));
         }
@@ -201,7 +197,7 @@ public class CmTypeService {
         //Update the allow deny map in userInfo
         allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
         if (cmTypesToCreate.size() > 0) {
-            List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, request.getBusinessUnit());
+            List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, businessUnitList);
             response.setCmTypeList(cmTypes);
         }
         return response;

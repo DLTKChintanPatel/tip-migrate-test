@@ -2,10 +2,13 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { ManufacturerRequestDTO } from "src/sm_client/app/common/dataservice/dto/manufacturerRequestDTO.model";
+import { RICriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model";
 import { RiFaiRequestDTO } from "src/sm_client/app/common/dataservice/dto/riFaiRequestDTO.model";
 import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
 import { RiMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/riMasterRequestDTO.model";
@@ -56,8 +59,7 @@ export class RIInitiationService {
         return this.angularDataService.getSupplierSubtiersList(params).pipe(map(response => response.body));
     }
 
-
-
-
-
+    validateInitialization(params: RICriteriaRequestDTO): Observable<BaseDTO> {
+        return this.angularDataService.validateRiInitialization(params).pipe(map(response => response.body));
+    }
 }

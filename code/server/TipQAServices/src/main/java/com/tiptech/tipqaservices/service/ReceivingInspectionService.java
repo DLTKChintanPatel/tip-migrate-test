@@ -141,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.GetRiTransactListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
@@ -327,13 +328,14 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.servlet.ServletContext;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -1282,6 +1284,27 @@ public class ReceivingInspectionService {
         dto.setSelectAs("RI_TRANSACT_SN");
         dto.setDisplayKey("RI_TRANSACT_SN");
         selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM1");
+        dto.setSelectAs("CUSTOM1");
+        dto.setDisplayKey("CUSTOM1_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM2");
+        dto.setSelectAs("CUSTOM2");
+        dto.setDisplayKey("CUSTOM2_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM3");
+        dto.setSelectAs("CUSTOM3");
+        dto.setDisplayKey("CUSTOM3_LABEL");
+        selects.add(i, dto);
     }
 
     private void addShowTraceJoins(QueryOptionsDTO qOptions) {
@@ -2182,6 +2205,18 @@ public class ReceivingInspectionService {
         return !isTraceable && isSourceInsp;
     }
 
+    @Transactional
+    public BaseDTO validateInitialization(RICriteriaRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
+        response.setMessage(validateInitialization(session, riSetup, riRecord, req, itemMaster, false));
+        return response;
+    }
+
     private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
@@ -2240,6 +2275,13 @@ public class ReceivingInspectionService {
             resultPair = validationService.validateFactory(session, req.getFactoryCode(), businessUnit, validationType,
                     EnumTypes.MODULE_NAME.RI);
             addThisFailure(fails, resultPair, validationType, "factoryCode", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype())
+                || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiProgram()))) {
+            validationType = ValidationType.fromString(riSetup.getProgramValidate());
+            resultPair = validationService.validateProgram(session, req.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), riRecord.getWdsProject());
+            addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
         }
 
         if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
@@ -2692,15 +2734,6 @@ public class ReceivingInspectionService {
             }
 
             if(req.isInitialize()) {
-                //validate the values passed in
-                if(!"S".equals(riRecord.getInspOrigin()) && !isFromInterface) {
-                    String message = validateInitialization(session, riSetup, riRecord, req, itemMaster, isFromInterface);
-                    if (StringUtils.isNotEmpty(message)) {
-                        response.setMessage(message);
-                        return response;
-                    }
-                }
-
                 //validate the serial numbers passed in
                 if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                     List<String> serialNumbers = getSerialList(req.getSerialList());
@@ -2822,6 +2855,9 @@ public class ReceivingInspectionService {
             }
             if(StringUtils.isNotEmpty(req.getCommRefNum()) && !StringUtils.equals(riRecord.getCommRefNum(), req.getCommRefNum())) {
                 riRecord.setCommRefNum(req.getCommRefNum());
+            }
+            if(StringUtils.isNotEmpty(req.getProgramCode()) && !StringUtils.equals(riRecord.getProgramCode(), req.getProgramCode())) {
+                riRecord.setProgramCode(req.getProgramCode());
             }
             if(StringUtils.isNotEmpty(req.getReinspect())) {
                 String reinspect = req.getReinspect().toUpperCase();
@@ -3080,7 +3116,7 @@ public class ReceivingInspectionService {
                 critReq.setPartGroup(itemMaster.getPartGroup());
                 critReq.setCommodity(itemMaster.getCommRefNum());
                 String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
-                res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
+                res.addAll(receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq));
             } else {
                 StringBuilder sb = new StringBuilder(184);
                 if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
@@ -3177,14 +3213,16 @@ public class ReceivingInspectionService {
             if (("S".equals(riCriteria.getPeriodType()) && (!isNull(riCriteria.getDateNextLoad()) && riCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadThisCrit = false;
             }
-            if (("E".equals(riCriteria.getPeriodType()) && (isNull(riCriteria.getDateExpires()) || (!isNull(riCriteria.getDateExpires()) && riCriteria.getDateExpires().before(currentDBDate))))) {
-                loadThisCrit = false;
-            }
-            if (("E".equals(riCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(riCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
-                loadThisCrit = false;
-            }
-            if (("E".equals(riCriteria.getPeriodType()) && ("L".equals(riCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
-                loadThisCrit = false;
+            if (("E".equals(riCriteria.getPeriodType()))) {
+                if (!isNull(riCriteria.getDateExpires()) && riCriteria.getDateExpires().before(currentDBDate)) {
+                    loadThisCrit = false;
+                }
+                if ("L".equals(riCriteria.getQuantityType()) && (qtyPlusOneCompare == 1)) {
+                    loadThisCrit = false;
+                }
+                if("P".equals(riCriteria.getQuantityType()) && (totalQtyCompare == 1)) {
+                    loadThisCrit = false;
+                }
             }
             if (("Q".equals(riCriteria.getPeriodType()) && ("P".equals(riCriteria.getQuantityType())) && (totalQtyCompare <= 0))) {
                 loadCritHidden = true;
@@ -3397,7 +3435,7 @@ public class ReceivingInspectionService {
         BigDecimal lotQty = !isNull(riRecord.getLotQty()) ? riRecord.getLotQty() : BigDecimal.ZERO;
         Long numberRowsPerPiece = !isNull(critList.get(0).getNumberRowsPerPiece()) ? critList.get(0).getNumberRowsPerPiece() : 1;
 
-        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
+        if(!isNull(riRecord.getLotQty()) && BigDecimal.valueOf(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
             validationType = ValidationType.Validation;
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
@@ -4159,6 +4197,10 @@ public class ReceivingInspectionService {
     }
 
     private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC, boolean isFromInterface) throws Throwable {
+        return validateRiRecord(session, rec, riSetup, warningsAccepted, isFromNC, isFromInterface, false);
+    }
+
+    private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC, boolean isFromInterface, boolean isFromRiMaint) throws Throwable {
 
 
         ResultAndMessage resultPair;
@@ -4187,30 +4229,28 @@ public class ReceivingInspectionService {
             }
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiMan())) {
+        if((!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiMan())) && !isFromRiMaint) {
             validationType = ValidationType.fromString(riSetup.getManufactrValidate());
             resultPair = validationService.validateManufacturer(session, rec.getManufacturer(), buList, validationType);
             addThisFailure(fails, resultPair, validationType, "manufacturer", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiLoc())) {
+        if((!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiLoc())) && !isFromRiMaint) {
             validationType = ValidationType.fromString(riSetup.getLocationValidate());
             resultPair = validationService.validateLocation(session, rec.getLocation(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI, "F", null);
             addThisFailure(fails, resultPair, validationType, "location", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiFac())) {
+        if((!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiFac())) && !isFromRiMaint) {
             validationType = ValidationType.fromString(riSetup.getFactoryValidate());
             resultPair = validationService.validateFactory(session, rec.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI);
             addThisFailure(fails, resultPair, validationType, "factoryCode", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) {
+        if((!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) && !isFromRiMaint) {
             validationType = ValidationType.fromString(riSetup.getProgramValidate());
-            if(!(ValidationType.Lookup.equals(validationType) && isNullorEmpty(rec.getProgramCode()))){
             resultPair = validationService.validateProgram(session, rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject());
             addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
-        }
         }
 
         if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
@@ -4373,7 +4413,7 @@ public class ReceivingInspectionService {
 
         String message = "";
         if (!dto.isValidationNotRequired()) {
-            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false, false);
+            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false, false, dto.isFromRiMaint());
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 message = tempMessage.trim();
@@ -4993,7 +5033,7 @@ public class ReceivingInspectionService {
             setRiSetupRequired(riSetup);
         }
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(session, req.getBusinessUnit(), "", ""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(session, req.getBusinessUnit(), "RI"));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(session, buList, "RI"));
         response.setOperationStati(gOperationStatusDAO.getOperationStatusList(session, buList, "RI"));
         response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;
@@ -10767,6 +10807,7 @@ public class ReceivingInspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
+        parameters.put("f1Comments", reportService.getTextForReport(rec.getFaiScopeMtsn(), riRecord.getBusinessUnit(), true,  "RI", "A"));
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
@@ -10925,7 +10966,7 @@ public class ReceivingInspectionService {
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
 
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevB" + File.separator + "as9102RevB.jasper";
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevC" + File.separator + "as9102RevC.jasper";
 
         List<as9102DTO> recList =  receivingDAO.getAs9102InitialData(req, buList);
         if (recList.isEmpty()) {
@@ -10935,10 +10976,10 @@ public class ReceivingInspectionService {
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
 
         String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
-                "as9102RevB";
+                "as9102RevC";
         //File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
         String strDate = getCurrentLocalDateTimeStamp();
-        String zipFileName = "as9102RevBreport";
+        String zipFileName = "as9102RevCreport";
         String zipName = zipFileName + "_" + strDate;
 
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
@@ -10949,8 +10990,9 @@ public class ReceivingInspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdf(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
+                    rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
+
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
@@ -11272,5 +11314,27 @@ public class ReceivingInspectionService {
         memoReq.setMtsn(notesMtsn);
         MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit, false, session);
         return memoText.getText();
+    }
+
+    public BaseDTO evaluateFAIRecordReviewedBy (RiFaiReportRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessage("");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+
+        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        List<as9102DTO> recList =  receivingDAO.getAs9102InitialData(req, buList);
+        if (recList.isEmpty()) {
+            response.setMessage("AS9102_NOT_FOUND_FOR_SEARCH");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        for (as9102DTO rec : recList) {
+            if (isNullorEmpty(rec.getReviewedBy())) {
+                response.setMessage("FAI_NOT_REVIEWED_WARNING");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                break;
+            }
+        }
+        return response;
     }
 }

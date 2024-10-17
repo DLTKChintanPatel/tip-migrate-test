@@ -20,7 +20,7 @@ import { RITraceabilityModule } from "../RITraceability/RITraceability.module";
     RITraceabilityModule
 ],
   declarations: [RISerialNumber],
-  entryComponents: [],
+  
   exports:[RISerialNumber]
 })
 export class RISerialNumberModule { }

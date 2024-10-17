@@ -35,6 +35,8 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { GetTotalNcQtyForLinkedNCRequestDTO } from "../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
+import { AllCombineAttachmentRequestDTO } from "../../common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -220,6 +222,16 @@ export class ReceivingInspectionService {
         return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+        return this.angularDataService.getLinkedNCCount(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+    }
 
 
     getPurchasingDetailsColumns(lang: Map<string, string> ) {

@@ -1797,6 +1797,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( !this.massDataEntry ) {
             this.isApplyClicked = false;
             if ( this.stateParams && this.stateParams.serialNum && this.stateParams.partNumber ) {
+                this.domain.partList = [];
                 let params = {
                     "serialNumber": this.stateParams.serialNum,
                     "partNumber":   this.stateParams.partNumber,
@@ -1814,6 +1815,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     
                 } );
             } else if ( this.stateParams.ulsn ) {
+                this.domain.partList = [];
                 let params = {
                     "ulsn":         this.stateParams.ulsn,
                     "businessUnit": this.userData.businessUnit
@@ -1830,6 +1832,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     
                 } );
             } else if ( this.stateParams && (this.stateParams.receiverNumber || this.stateParams.ipsn)) {
+                this.domain.partList = [];
                 let params = {
                     "serialNumber":   this.stateParams.serialNum,
                     "lotCode":        this.stateParams.lotCode,
@@ -1853,6 +1856,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     
                 } );
             } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
+                this.domain.partList = [];
                 let params = {
                     "workOrder":    this.stateParams.workOrder,
                     "partNumber":   this.stateParams.partNumber,
@@ -3049,6 +3053,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                 if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
                                     this.unlockRecord(this.snUpperLevel.ulsn);
                                 }
+                                this.initializeUILayout();
                                 resolve([]);
                             });
                         }
@@ -4408,12 +4413,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.tcDetailService.createIndependentTcRecord(params).subscribe(data =>{
             if (data.message) {
                 if (data.message == 'TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM') {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.newTcRecord.reactivating = true;
                             this.createIndependentTc();
-                        } 
-
+                        } else if(choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.newTcRecord.createConfigurationWithLatestBOM = true;
+                            this.createIndependentTc();
+                        }
                     });
                 } else {
                     this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;

@@ -25,7 +25,8 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
-import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
+import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -56,18 +57,18 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.type.IntegerType;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Path;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.sql.Timestamp;
@@ -152,7 +153,11 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "  G_DM_VENDOR_REL.SUPPLIER, \n" );
             sql.append( "  DM_DOCUMENT.PO_LINE, \n" );
             sql.append( "  DM_DOCUMENT.PO_NUMBER, \n" );
-            sql.append( "  DM_DOCUMENT.RELEASE_NUM \n" );
+            sql.append( "  DM_DOCUMENT.RELEASE_NUM, \n" );
+            sql.append( "  DM_DOCUMENT.DMRSN_SECONDARY, \n" );
+            sql.append( "  DM_DOCUMENT.FILENAME_SECONDARY, \n" );
+            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+            sql.append( "  DM_DOCUMENT.BUSINESS_UNIT \n" );
         }
 
         if(!StringHelper.isNullorEmpty(extraSelects)) {
@@ -195,7 +200,11 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       G_DM_VENDOR_REL.SUPPLIER, \n" );
         sql.append( "       DM_DOCUMENT.PO_LINE, \n" );
         sql.append( "       DM_DOCUMENT.PO_NUMBER, \n" );
-        sql.append( "       DM_DOCUMENT.RELEASE_NUM \n" );
+        sql.append( "       DM_DOCUMENT.RELEASE_NUM, \n" );
+        sql.append( "       DM_DOCUMENT.DMRSN_SECONDARY, \n" );
+        sql.append( "       DM_DOCUMENT.FILENAME_SECONDARY, \n" );
+        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+        sql.append( "       DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -243,14 +252,24 @@ public class DMDocumentDAO extends BaseDAO {
             document.setDocAuthor( (String) item[8] );
             document.setOwner( (String) item[9] );
             document.setDateModified( (Timestamp) item[10] );
-            document.setFilename( (String) item[11] );
             document.setDocReviewDate( (Timestamp) item[12] );
-            document.setDmrsn( ( (BigDecimal) item[13] ).longValueExact() );
+
+            long dmrsnSecondary = ( (BigDecimal) item[19] ).longValueExact();
+            String fileNameSecondary = StringHelper.getStringValueFromQueryResult(item[20]);
+            String alwReleaseSecdOnly = StringHelper.getStringValueFromQueryResult(item[21]);
+            if (("T").equals(alwReleaseSecdOnly) && fileNameSecondary != null && dmrsnSecondary != 0) {
+                document.setFilename( fileNameSecondary );
+                document.setDmrsn( dmrsnSecondary );
+            } else {
+                document.setFilename( (String) item[11] );
+                document.setDmrsn( ( (BigDecimal) item[13] ).longValueExact() );
+            }
             document.setAllowViewFromPortal( (String) item[14]);
             document.setAssociatedSupplier((String) item[15]);
             document.setPoLine(item[16] != null ? ((BigDecimal)item[16]).longValueExact() : null);
             document.setPoNumber(StringHelper.getStringValueFromQueryResult(item[17]));
             document.setReleaseNum(item[18] != null ? ((BigDecimal)item[18]).longValueExact() : null);
+            document.setBusinessUnit((String) item[22]);
             response.add( document );
         }
 
@@ -2122,14 +2141,14 @@ public class DMDocumentDAO extends BaseDAO {
         if(succes){
          String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN";
-          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
         count = (Integer) query.uniqueResult();
         }else{
          String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null ";
-          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
         count = (Integer) query.uniqueResult();
@@ -2144,7 +2163,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(succes){
             String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND DOC_REV =:DOCREV";
-            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("DMSN", dmsn);
             query.setParameter("DOCREV", docRev);
@@ -2152,7 +2171,7 @@ public class DMDocumentDAO extends BaseDAO {
         }else{
             String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND DOC_REV =:DOCREV AND approval_status is not null ";
-            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("DMSN", dmsn);
             query.setParameter("DOCREV", docRev);
@@ -2187,9 +2206,14 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        List<DmAging> resList = queryList(DmAging.class, conditions, session);
+
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "actionDate"));
+
+        List<DmAging> resList = queryList(DmAging.class, conditions, orderConditions, session);
         if ( resList == null ) {
             resList = new ArrayList<>();
         }
@@ -3398,7 +3422,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     public List<DmWhereUsed> getDmWhereUsedList(String businessUnit, long dmsn) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "originatingBusinessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         return queryList(DmWhereUsed.class, conditions);
     }
@@ -3424,5 +3448,83 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", req.getModuleType()));
         conditions.add(new QueryCondition(ConditionType.EQ, "seqSuppNum", req.getPrevSeqSuppNum()));
         return queryList(DmWhereUsed.class, conditions, session);
+    }
+
+    public List<GDmItemMasterRel> getDmItemMasterRelByPn(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        return queryList(GDmItemMasterRel.class, conditions, session);
+    }
+
+    public List<GDmVendorRel> getDmVendorRelByPn(Long dmsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        return queryList(GDmVendorRel.class, conditions, session);
+    }
+
+    public List<Long> getDmToSkipRemovingSupplierSiteCodeAssociation(String supplier, String siteCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("WITH FilteredParts AS (\n");
+        sql.append("    SELECT DISTINCT pns.PART_NUMBER\n");
+        sql.append("    FROM SR_PART_NUMBER_STATUS pns\n");
+        sql.append("    INNER JOIN SR_VALID_STATUS vs ON vs.SUPPLIER_STATUS = pns.SUPPLIER_STATUS\n");
+        sql.append("        AND vs.BUSINESS_UNIt = pns.BUSINESS_UNIT\n");
+        sql.append("    WHERE SUPPLIER_NUMBER = :supplier\n");
+        sql.append("    AND pns.SITE_CODE = :siteCode\n");
+        sql.append("    AND pns.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND vs.STATUS_CODE <> 'D'\n");
+        sql.append(")\n");
+        sql.append("SELECT DISTINCT vr.DMSN\n");
+        sql.append("FROM G_DM_VENDOR_REL vr\n");
+        sql.append("INNER JOIN G_DM_ITEM_MASTER_REL mr ON vr.DMSN = mr.DMSN AND vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
+        sql.append("WHERE mr.PART_NUMBER IN (SELECT PART_NUMBER FROM FilteredParts)\n");
+        sql.append("AND vr.SUPPLIER = :supplier\n");
+        sql.append("AND vr.SITE_CODE = :siteCode\n");
+        sql.append("AND vr.BUSINESS_UNIT = :businessUnit\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("supplier", supplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("businessUnit", businessUnit);
+
+        return query.list();
+    }
+
+    public void removeSupplierSiteCodeAssociationFromDocument(List<Long> dmListToSkip, String supplier, String siteCode, String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        if(dmListToSkip.isEmpty()) {
+            dmListToSkip.add(-1L);
+        }
+
+        sql.append("DELETE FROM G_Dm_Vendor_Rel\n");
+        sql.append("WHERE G_DM_VENDOR_REL_PK IN (\n");
+        sql.append("    SELECT vr.G_DM_VENDOR_REL_PK\n");
+        sql.append("    FROM G_Dm_Vendor_Rel vr\n");
+        sql.append("    INNER JOIN G_DM_ITEM_MASTER_REL mr on vr.DMSN = mr.DMSN and vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
+        sql.append("    INNER JOIN DM_DOCUMENT dd ON vr.DMSN = dd.DMSN AND vr.DMSN_BUSINESS_UNIT = dd.BUSINESS_UNIT\n");
+        sql.append("    WHERE vr.DMSN NOT IN (:dmListToSkip)\n");
+        sql.append("    AND mr.PART_NUMBER = :partNumber\n");
+        sql.append("    AND vr.SUPPLIER = :supplier\n");
+        sql.append("    AND vr.SITE_CODE = :siteCode\n");
+        sql.append("    AND vr.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND (dd.DM_STATUS <> 'VD' AND dd.DM_STATUS <> 'OBS')\n");
+        sql.append(")\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("dmListToSkip", dmListToSkip);
+        query.setParameter("supplier", supplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnit", businessUnit);
+
+        query.executeUpdate();
     }
 }

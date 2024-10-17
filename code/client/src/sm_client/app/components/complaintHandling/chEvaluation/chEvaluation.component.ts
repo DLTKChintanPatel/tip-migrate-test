@@ -52,6 +52,7 @@ import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from "../../../utils/objectUtils";
 
 export type ChEvaluationDateTypes = "dateActualReturn";
 
@@ -153,6 +154,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
+    
     @ViewChild(CorrectiveActionFindFormComponent) set correctiveActionFindFormInit(element: CorrectiveActionFindFormComponent) {
         this.correctiveActionFindFormComponent.componentSetter(element);
     }
@@ -327,6 +329,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
             this.setLanguageFromUiConfiguration();
         })
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -907,7 +913,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.setElementState("defectCode", "F", "O", this.chTypeObject.reqDefectCode);
             this.setElementState("returnAuthNumber", "F", "O", this.chTypeObject.reqRmaNumber);
             this.setElementState("casn", this.chTypeObject.chTypeExt.allowAssociationExistingCa == "T" ? "F" : "T", "O", "F");
-            if ( this.chRecord ) {
+            if ( !isNullOrUndefined(this.chRecord) && Object.keys(this.chRecord).length > 0 ) {
+                //this.chRecord.chSerials is undefined so isChNonTraceable is set to False 
+                //leading to ncFieldsVisible to be D and that is what hiding ncStatus and Ncsn
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
                 let ncFieldsVisible = this.isChNonTraceable ? "O" : "D";
                 this.setElementState("ncsn", "T", ncFieldsVisible, "F");
@@ -1225,7 +1233,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
     }
 
-    saveData ( cleanup?: boolean ) {
+    saveData ( cleanup?: boolean , currentNumber? : number) {
         let self = this;
 
         if ( this.chRecord.chsn && this.chData.chEvaluation.length > 0 ) {
@@ -1249,7 +1257,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.updateMemosTextForLetter();
                 return firstValueFrom(this.chEvaluationService.saveChEvaluation( params ))
                     .then( data => {
-                        $log.info( 'Received: ', data );
+                        console.log( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
                             this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
@@ -1274,8 +1282,28 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             if ( !self.processClick ) {
                                 self.checkFromState();
                             }
-                            if (this.chEvaluation.complaintValid == "T" && this.isNullOrEmpty(this.chEvaluation.ncsn) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T") {
-                                self.createNc(self.currentNumber);
+                            let ncsnRecord:any = {};
+                            let chEvaluationTemp:any = {};
+                            let ncsn:any = {};
+                            if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
+                                chEvaluationTemp = this.getChEvaluation(currentNumber);
+                            }else if(isNullOrUndefined(currentNumber)){
+                                chEvaluationTemp = this.chEvaluation;
+                            }
+                            if(this.serialAssignGridData.length > 0){
+                                ncsnRecord = this.serialAssignGridData.find(obj => obj.chLetter == chEvaluationTemp.chLetter);
+                                ncsn = ncsnRecord?.ncsn;
+                            }
+                            if(this.chRecord?.chSerials == 'F' && this.serialAssignGridData?.length == 0)
+                            {
+                                ncsn = chEvaluationTemp.ncsn;
+                            } 
+                            if (chEvaluationTemp.complaintValid == "T" && (isNullOrEmpty(ncsn) || isNullOrUndefined(ncsn)) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T" ) {
+                                if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
+                                    self.createNc(currentNumber);
+                                }else{
+                                    self.createNc(self.currentNumber);
+                                }   
                             }
                             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                         }
@@ -1550,7 +1578,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
     }
 
-    setActiveRecord ( index: number ): void {
+    setActiveRecord ( index: number, previousIndex?: number ): void {
         this.currentNumber = index;
         this.userClickedOkayForChDescWarning = [];
 
@@ -1563,7 +1591,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChEvaluationData( () => {
-            this.saveData().then( () => {
+            this.saveData(false, previousIndex).then( () => {
                 this.chEvaluation = this.getChEvaluation( index );
                 this.loadCustomElementsData(this.chEvaluation.chLetter);
                 // this.checkModifyChEvaluation();    //TODO - Need to implement
@@ -1579,9 +1607,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.currentNumber <= 0 ) {
             return;
         }
-
         let index = this.currentNumber - 1;
-        this.setActiveRecord( index );
+        this.setActiveRecord( index, this.currentNumber );
     }
 
     clickNext (): void {
@@ -1590,7 +1617,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             return;
         }
         let index = this.currentNumber + 1;
-        this.setActiveRecord( index );
+        this.setActiveRecord( index, this.currentNumber );
     }
 
     clickFirst (): void {
@@ -1598,8 +1625,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.currentNumber <= 0 ) {
             return;
         }
-
-        this.setActiveRecord( 0 );
+        this.setActiveRecord( 0 , this.currentNumber);
     }
 
     clickLast (): void {
@@ -1607,9 +1633,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter( this.letterHighest ) ) {
             return;
         }
-
         let index = this.getNumberFromLetter( this.letterHighest );
-        this.setActiveRecord( index );
+        this.setActiveRecord( index , this.currentNumber);  
     }
 
     allowPrev(): boolean {
@@ -2137,7 +2162,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     } else {
                         // this.updateMemosTextForLetter();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;

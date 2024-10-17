@@ -22,11 +22,7 @@ import {
 import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
 import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
-import {AcItemMasterUiConfig} from "../../../../common/dataservice/domain/acItemMasterUiConfig.model";
 import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import {
-    GetItemMasterUiConfigRequestDTO
-} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import {CustomElementGetRequestDTO} from "../../../../common/dataservice/dto/customElementGetRequestDTO.model";
 import {firstValueFrom} from "../../../../utils/observableUtils";
 import {dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate} from "../../../../utils/dateUtils";
@@ -81,6 +77,7 @@ import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministratio
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 
 
 type keyValueType = {
@@ -97,13 +94,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     itemMasterPartNumberService: ItemMasterPartNumberService;
 
-    isFromUIConfig: boolean;
     accessType: string;
     selectedPartNumber: CustomerPartNumberRelDTO;
     cancelling: boolean;
     relationNewRecord: boolean;
     stateInfoService: StateInfoService;
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
+    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
 
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
@@ -151,7 +148,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     shelfLifeCalcDateTypeArray: keyValueType[];
     gridHelper: GridHelper;
     gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
-    uiConfig: AcItemMasterUiConfig;
     attachmentSetting: TipAttachmentSettings;
     zoomElement: TipQaUiElement;
 
@@ -236,16 +232,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     ngOnInit(): void {
         super.onInit();
 
-        this.isFromUIConfig = false;
-
         this.domain.intervalControlListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.domain.intervalControlListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.domain.intervalControlListGridData = [];
         this.intervalControlListGridResults = [];
-
-        if (this.stateInfoService.getCurrentState().includes('uiconfig')) {
-            this.isFromUIConfig = true;
-        }
 
         this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
@@ -292,7 +282,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.domain.deleteDisable = false;
         this.isDataModified = false;
         if (!this.isFromUIConfig) {
-            this.getUiConfig();
+            this.uiConfigPromise.then(() => this.loadDataOnScreen());
         }
     }
 
@@ -470,86 +460,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 this.showWarningMessage(this.warningMessage);
             }
         });
-    }
-
-    getUiConfig() : void {
-        let params: GetItemMasterUiConfigRequestDTO = {
-            "securityGroup": this.userData.primarySecurityGroup
-        };
-        this.itemMasterPartNumberService.getItemMasterUiConfig(params).subscribe(data => {
-            if (data.itemMasterUiConfig) {
-                this.uiConfig = data.itemMasterUiConfig;
-            } else {
-                this.installMock();
-            }
-            this.loadDataOnScreen();
-        });
-    }
-
-    installMock() : void {
-        this.uiConfig = {
-            "lockPartNumber": "F",
-            "lockPartRevision": "F",
-            "lockPartIsOnHold": "F",
-            "lockPartBuyer": "F",
-            "lockPartPlanner": "F",
-            "lockPartDesc": "F",
-            "lockProdGroup": "F",
-            "lockProductSubgroup": "F",
-            "lockDrawingNumber": "F",
-            "lockMslLevel": "F",
-            "lockPartCriticalityCode": "F",
-            "lockUnitOfMeasure": "F",
-            "lockCommRefNum": "F",
-            "lockRecevingOpportunityCount": "F",
-            "lockPartStdCost": "F",
-            "lockModelNumber": "F",
-            "lockClassCode": "F",
-            "lockInvCode": "F",
-            "lockPartGroup": "F",
-            "lockFactoryCode": "F",
-            "lockRouteCodeSn": "F",
-            "lockRouteNumber": "F",
-            "lockNationalStockNumber": "F",
-            "lockManufacturingPlanRequired": "F",
-            "lockPlanningApprovalType": "F",
-            "lockTimeControlledItem": "F",
-            "lockLifeCycleDuration": "F",
-            "lockShelfLife": "F",
-            "lockShelfLifeWarningDays": "F",
-            "lockShelfLifeDaysWip": "F",
-            "lockLifeLimitDays": "F",
-            "lockRequireManufactureDate": "F",
-            "lockWarnDaysPastManufacture": "F",
-            "lockTemperatureControlledItem": "F",
-            "lockRoomLifeMinutes": "F",
-            "lockRoomLifeWarningMinutes": "F",
-            "lockCoolerLifeMinutes": "F",
-            "lockMinimumWarmupMinutes": "F",
-            "lockRequalificationLimit": "F",
-            "lockSuppressMatAllocToHost": "F",
-            "lockCureType": "F",
-            "lockTraceBySerialNumber": "F",
-            "lockTraceByHeatCode": "F",
-            "lockTraceByLotCode": "F",
-            "lockTraceByTraceCode": "F",
-            "lockTraceByDateCode": "F",
-            "lockTraceByWorkOrder": "F",
-            "lockTraceByReceiverNumber": "F",
-            "lockTraceByUid": "F",
-            "lockTraceByShelfLife": "F",
-            "lockTraceByInventoryItemNumber": "F",
-            "lockItemType": "F",
-            "lockAppliesToFracas": "F",
-            "lockConfigurationRequired": "F",
-            "lockLineReplaceableUnit": "F",
-            "lockHazmatControlled": "F",
-            "lockMsdsNumber": "F",
-            "lockCotsItem": "F",
-            "lockCustomerReportable": "F",
-            "lockSoftwareRequired": "F",
-            "lockSoftwareType": "F",
-        };
     }
 
     loadDataOnScreen() : void {
@@ -749,6 +659,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.temperatureControlledItem = "F";
         this.itemMasterRecord.treatInventoryAsSingleItem = "F";
         this.itemMasterRecord.storageLifeDays = 0;
+        this.itemMasterRecord.partType = "";
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();
@@ -1148,6 +1059,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("customerReportable", this.uiConfig.lockCustomerReportable, "O", "F");
         this.setElementState("softwareRequired", this.uiConfig.lockSoftwareRequired, "O", "F");
         this.setElementState("softwareType", this.uiConfig.lockSoftwareType, "O", "F");
+        this.setElementState("partType", this.uiConfig.lockPartType, "O", "F");
 
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
@@ -1233,7 +1145,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.uiConfig.lockCustomerReportable = this.lookUpUIElementById.get("customerReportable").isLocked ? "T" : "F";
         this.uiConfig.lockSoftwareRequired = this.lookUpUIElementById.get("softwareRequired").isLocked ? "T" : "F";
         this.uiConfig.lockSoftwareType = this.lookUpUIElementById.get("softwareType").isLocked ? "T" : "F";
-
+        this.uiConfig.lockPartType = this.lookUpUIElementById.get("partType").isLocked ? "T" : "F";
         this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
     }
 
@@ -1756,6 +1668,24 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST"
             },
+            {
+                "id": "partType",
+                "elementType": "dropdown",
+                "displayLabelID": "AS9102_PART_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "partType",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "dropdownselection": this.partTypeArray,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "AS9102_PART_TYPE"
+            },
         ];
         this.durationView = [{
             "id": "durationOnlyLabel",
@@ -2250,6 +2180,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+            },
+            {
+                "id":             "revision",
+                "elementType":    "input",
+                "displayLabelID": "REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSource":     this.itemMasterRecord,
+                "bindValue":      "revision",
+                "helpdoc_key":    "REVISION"
             },
             {
                 "id": "dateModified",
@@ -3194,8 +3134,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    saveCustomElementsData(itemMasterRecord): void {
-        let dataToSave: CustomElementDataDTO [] = this.createCustomElemenetDataDto();
+    saveCustomElementsData(itemMasterRecord: ItemMasterDTO): void {
+        let dataToSave: CustomElementDataDTO [] = this.createCustomElemenetDataDto(itemMasterRecord.revision);
         if (itemMasterRecord && itemMasterRecord.gitemMasterPk) {
             let params: CustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
@@ -3213,7 +3153,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    createCustomElemenetDataDto(): CustomElementDataDTO [] {
+    createCustomElemenetDataDto(docRevision: number): CustomElementDataDTO [] {
         let customElementDataDTO: CustomElementDataDTO[] = [];
         if (this.customElementData) {
             for (let key in this.customElementData) {
@@ -3259,6 +3199,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                         default:
                             break;
                     }
+                    data.docRevision = docRevision;
                     customElementDataDTO.push(data);
                 }
             }

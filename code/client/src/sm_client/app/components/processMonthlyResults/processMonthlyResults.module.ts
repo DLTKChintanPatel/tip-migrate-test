@@ -47,7 +47,7 @@ import {TipAttributeDirectivesModule} from "../../common/tipAttributeDirectives/
         TipAttributeDirectivesModule,
     ],
     declarations: [ProcessMonthlyResults],
-    entryComponents: [],
+    
 })
 class ProcessMonthlyResultsModule {
 }

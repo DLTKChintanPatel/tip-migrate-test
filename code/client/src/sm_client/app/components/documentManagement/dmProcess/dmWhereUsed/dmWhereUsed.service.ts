@@ -28,7 +28,7 @@ export class DmWhereUsedService {
             {
 				"id":	     'dmWhereUsedGrid2',
                 "alignment": 'center',
-                "dataField": 'moduleType',
+                "dataField": 'whereUsedModule',
                 "caption":   lang['MODULE_CODE']
             },
             {
@@ -91,6 +91,18 @@ export class DmWhereUsedService {
                 "alignment": 'center',
                 "dataField": 'attachBarName',
                 "caption":   lang['ATTACH_BAR_NAME']
+            },
+            {
+				"id":        'dmWhereUsedGrid13',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang['BUSINESS_UNIT']
+            },
+            {
+				"id":        'dmWhereUsedGrid14',
+                "alignment": 'center',
+                "dataField": 'originatingBusinessUnit',
+                "caption":   lang['ORIGINATING_BUSINESS_UNIT']
             }
         ];
         return columns;

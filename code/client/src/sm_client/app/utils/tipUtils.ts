@@ -1,7 +1,9 @@
 import dxDataGrid from "devextreme/ui/data_grid";
-import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
-import {isNullOrEmpty} from "./objectUtils";
+import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
+import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { dateToFrmtDate } from "./dateUtils";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -177,14 +179,69 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     setter(dataGrid.state());
 }
 
-export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string, 
+export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number, 
     attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
         paramTypeCode: paramTypeCode,
         partAssetNum: partAssetNum,
-        critTaskSerial: critTaskSerial,
+        critTaskSerial: critTaskSerial?.toString(),
         attachBarName: attachBarName,
         seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
     };
     return additionalDmWhereUsedData;
 }
+
+
+export function isTraceableElement(element: string): boolean {
+    if (element == TraceableElements.SERIAL_NUMBER || element == TraceableElements.HEAT_CODE || element == TraceableElements.TRACE_CODE
+        || element == TraceableElements.LOT_CODE || element == TraceableElements.DATE_CODE) {
+        return true;
+    }
+
+    return false;
+}
+
+export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
+    elementList.forEach(element => {
+        if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
+            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        }
+    });
+    return params;
+}
+
+export function viewMoreViewLessFeature (container: any, options: any, columnName: string, maxLength: number) {
+    // Function to update the content in the grid based on the state
+    const updateContent = () => {
+        let content = options.data[columnName];
+        if (isNullOrUndefined(content)) {
+            content = '';
+        }
+        const rowData = options.data;
+        container.innerHTML = '';
+        const isExpanded = rowData.isExpanded;
+        const displayText = isExpanded ? content : content.slice(0, maxLength);
+        const textElement = document.createElement('span');
+        textElement.style.whiteSpace = 'pre-wrap';
+        textElement.textContent = displayText;
+        container.append(textElement);
+
+        if (content.length > maxLength) {
+            const toggleLink = document.createElement('a');
+            toggleLink.style.marginLeft = '5px';
+            toggleLink.style.setProperty("color", "#000000", "important");
+            toggleLink.style.textDecoration = 'underline';
+            toggleLink.innerText = isExpanded ? 'View Less' : 'View More';
+            toggleLink.href = '#';
+            toggleLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                rowData.isExpanded = !rowData.isExpanded;
+                updateContent();
+            });
+            container.append(toggleLink);
+        }
+    };
+
+    updateContent();
+}
+

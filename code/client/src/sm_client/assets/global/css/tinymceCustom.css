@@ -1,0 +1,56 @@
+.required-field {
+    border-color: red !important;
+    border-width: 1px !important;
+}
+
+.required-field2 {
+    border-color: red !important;
+    border-style: solid !important;
+    border-width: 1px !important;
+}
+
+.icon-position-1 {
+    left: calc(100% - 46px) !important;
+    line-height: 34px;
+}
+
+.icon-position-2 {
+    left: calc(100% - 84px);
+    line-height: 34px;
+}
+
+.tipui-checkbox-label {
+    display: inline-block;
+    vertical-align: top;
+    max-width: calc(100% - 33px - 4px); /* 33px is for checkbox and 4px is for spaces*/
+}
+  
+.tipui-checkbox-label-required {
+    max-width: calc(100% - 33px - 4px - 14px); /* 33px is for checkbox and 4px is for spaces and 14px for asterisk(*) */
+}
+  
+.tipui-label {
+    word-wrap: break-word;
+}
+
+.elem-span {
+    margin-left: -70px;
+}
+
+.req-span {
+    position: relative;
+    font-size: 90%;
+    top:-14px;
+}
+
+.tip-red-background{
+    background-color: #ff3333 !important;
+    border-bottom: 1px solid#ff3333 !important;
+    border-top: 1px solid #ff3333 !important;
+    color: #ffffff !important;
+}
+
+
+
+
+

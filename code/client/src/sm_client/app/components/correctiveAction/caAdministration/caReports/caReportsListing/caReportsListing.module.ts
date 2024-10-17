@@ -48,7 +48,7 @@ import { caReportsListingState } from './caReportsListing.state';
     })
   ],
   declarations: [ CaReportsListing ],
-  entryComponents: []
+  
 })
 class CaReportsListingModule { }
 
