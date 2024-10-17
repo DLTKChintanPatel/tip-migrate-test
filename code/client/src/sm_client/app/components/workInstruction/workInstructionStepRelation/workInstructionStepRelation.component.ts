@@ -2,12 +2,13 @@
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -42,16 +43,26 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
         this.subscribeToEventQueueService(this.domain, 'WORK_INSTRUCTIONS_CLEARED', () => {
             this.opListGridData = [];
         } );
+
+        this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', (isFromNavigation) => {
+            this.initiate(isFromNavigation.payload);
+        } );
+
     }
 
     ngOnInit(): void {
+        this.initiate();
+    }
 
+    initiate(isFromNavigation?: boolean) {
         this.opListGridData = [];
         this.opListGridContainer = 'opListGridContainer';
-        this.opListGridConfig = this.getOpListGridConfig(this);
-        if (this.domain.workInstructions.opListGridData) {
+        if (isFromNavigation) {
+            this.loadData();
+        } else if (this.domain.workInstructions.opListGridData) {
             this.opListGridData = this.domain.workInstructions.opListGridData ?? [];
         }
+        this.opListGridConfig = this.getOpListGridConfig(this);
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.workinstruction.workinstructionsteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
@@ -69,7 +80,8 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 && !self.domain.workInstructions.selectedOperationStepIndex) {
+            if (keys.length == 0 && 
+                (!self.domain.workInstructions.selectedOperationStepIndex || self.domain.workInstructions.selectedOperationStepIndex == -1)) {
                 e.component.selectRowsByIndexes([0]);
                 self.domain.workInstructions.selectedOperationStepIndex = 0;
                 self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[0];
@@ -352,5 +364,26 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
         }
         // hideSecondPane("workInstructionStepSplitter");
         this.secondPaneVisible = false;
+    }
+
+    loadData() {
+        if (isNullOrUndefined(this.domain.workInstructions.selectedRouting)) {
+            return;
+        }
+        this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting).then(() => {
+            this.opListGridData = this.domain.workInstructions.opListGridData;
+            let dataGrid = this.opListGridGrid?.getGridInstance();
+            if (dataGrid) {
+                // deselecting the selected record so that specific instructions get reloaded from onContentReady
+                let selectedKeys = dataGrid.getSelectedRowKeys();
+                dataGrid.deselectRows(selectedKeys);
+            }
+            if (objectIsEmpty(this.opListGridData)) {
+                this.domain.workInstructions.specificInstructionList = [];
+                this.clearSpecificInstructionDomain();
+                this.domain.dispatchEvent('WORK_INSTRUCTIONS_CLEARED');
+                this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
+            }
+        });
     }
 }
