@@ -5497,6 +5497,17 @@ ngx-dropzone-label {
   }
 }
 
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../fonts/Roboto/Roboto-Regular.woff2') format('woff2'),
+}
+
+@font-face {
+  font-family: 'Roboto Slab';
+  src: url('../../fonts/Roboto_Slab/RobotoSlab-Regular.woff2') format('woff2'),
+}
+
+
 .red-border-for-tab {
   border-color: #f44336 !important;
   border-width: thick;
@@ -5505,7 +5516,7 @@ ngx-dropzone-label {
   color: white !important;
   font-weight: 600;
   font-size: 32px;
-  font-family: 'Robota Slab';
+  font-family: 'Roboto Slab';
   vertical-align: middle;
   display: inline-block;
   margin-top: -5px;
@@ -5516,7 +5527,7 @@ ngx-dropzone-label {
   height: 59px;
   font-size: 20px;
   font-weight: 400;
-  font-family: 'Robota';
+  font-family: 'Roboto';
   text-align: center;
   background-color: white !important;
   color: #03294B;
