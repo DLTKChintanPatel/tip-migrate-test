@@ -3457,11 +3457,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
     }
 
-    shouldWoVisibleInHeader() {
+    shouldWoBeVisibleInHeader() {
         return !isNullOrEmpty(this.domain.headerInfo.workOrder); 
     }
 
-    shouldRecNumVisibleInHeader() {
+    shouldRecNumBeVisibleInHeader() {
         return !isNullOrEmpty(this.domain.headerInfo.ncRecNum);
     }
 }
