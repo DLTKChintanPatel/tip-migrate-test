@@ -10,9 +10,6 @@ import BaseComponentController from '../baseComponent.controller';
 import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
-import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { WorkOrderQueryResult } from '../../common/dataservice/dto/workOrderQueryResult.model';
-import { RoutingListDTO } from '../../common/dataservice/dto/routingListDTO.model';
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
@@ -371,12 +368,15 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     updateChangeCommentsAttachSettings(attachGrp: number) {
-        this.domain.changeCommentsAttachSettings.isViewOnly = this.isChangeCommentsDisabled();
         this.domain.changeCommentsAttachSettings.attachmentGrp = attachGrp ? attachGrp: 0;
     }
 
     isChangeCommentsDisabled(): boolean {
-        return this.domain.screenIsViewOnly || this.domain.workInstructions.selectedWo.planApprovalStatus !== "NEW";
+        let isDisabled: boolean = this.domain.screenIsViewOnly || this.domain.workInstructions.selectedWo.planApprovalStatus !== "NEW";
+        if(this.domain.changeCommentsAttachSettings) {
+            this.domain.changeCommentsAttachSettings.isViewOnly = isDisabled;
+        }
+        return isDisabled;
     }
 
     prevRecord() {
