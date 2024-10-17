@@ -27,6 +27,7 @@ export class MessageDialogBox implements OnInit {
     message: string;
     onClose: Subject<string>;
     angularDataService: AngularDataService;
+    preserveSpace: boolean;
 
     constructor(public bsModalService: BsModalService, public tipSharedService: TipSharedService, public bsModalRef: BsModalRef) {
         this.angularDataService = this.tipSharedService.angularDataService;

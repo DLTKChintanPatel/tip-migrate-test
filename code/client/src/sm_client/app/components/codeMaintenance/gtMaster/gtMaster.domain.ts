@@ -217,7 +217,9 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
             "fedSupplyCode":  "FEDERAL_SUPPLY_CODE",
             "fedSupplyClass": "FEDERAL_SUPPLY_CLASSIFICATION",
             "commRefNum":     "PROCEDURE_CODE",
-            "toolFamily":     "TOOL_FAMILY"
+            "toolFamily":     "TOOL_FAMILY",
+            "warehouse":      "WAREHOUSE",
+            "poNumber":       "PO_NUMBER_PO_LINE_NUMBER_COMBINATION"
         };
     }
 

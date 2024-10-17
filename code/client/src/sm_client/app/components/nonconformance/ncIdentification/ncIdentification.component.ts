@@ -117,6 +117,7 @@ import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/d
 import { LinkedNcCreationLetterTypeForCh } from "../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
+import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -882,7 +883,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     clickWarningYes(): void {
         let index = this.savedDataWarningMsgs.indexOf(this.focusId);
         if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
+            if (this.focusId == 'ncRcvrWoPn') {
+                this.savedDataWarningMsgs.splice(index, 1);
+            } else {
+                this.savedDataWarningMsgs = [];
+            }
         }
         this.showNextWarningMessage();
     }
@@ -900,10 +905,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.focusId = 'ncRcvrWoPn';
             } else {
                 this.focusId = key;
-                this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                let notFoundFieldLabels: string[] = [];
+                this.savedDataWarningMsgs.forEach(key => {
+                    notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                });
+                this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
             }
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else {
@@ -1230,7 +1238,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                         this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
                                     }
                                     
-                                    this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     this.domain.externalDomain.dispatchEvent('UPDATE_OP_STATUS');
                                 } else {
                                     if (this.stateParams.isCreateFromOtherMod) {
