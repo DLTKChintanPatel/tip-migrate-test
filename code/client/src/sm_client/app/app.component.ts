@@ -502,6 +502,9 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     fetchUserEnabedModulesData() {
+        if (isNullOrUndefined(this.userData)) {
+            return;
+        }
         let params: UserSettingsGenericRequestDTO = {
             "loginId": this.userData.loginId,
             "settingType": "4",
@@ -1103,25 +1106,17 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.uiRouter.stateService.go("app.dashboard");
     }
 
-    switchApplication(moduleId, confirm) {
-        if (this.userData.moduleId == moduleId && !confirm) {
-            return;
-        }
-        if (!confirm) {
-            this.warningMessage = this.vari[0].DO_YOU_WISH_TO_CHANGE_WORKFLOW;
-            showModal("#warningMessageWorkflowSwitch");
+    switchApplication() {
+        if (this.userData.moduleId == 'SFE') {
+            console.log("Switching to TIPQA");
+            this.loadUserOnSwitching("TIPQA");
         } else {
-            if (this.userData.moduleId == 'SFE') {
-                console.log("Switching to TIPQA");
-                this.loadUserOnSwitching("TIPQA");
+            console.log("Switching to TIPSFE");
+            if (!this.userData.licenseInfo.sfe) {
+                this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
+                showModal("#warningMessageAMIAccess");
             } else {
-                console.log("Switching to TIPSFE");
-                if (!this.userData.licenseInfo.sfe) {
-                    this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
-                    showModal("#warningMessageAMIAccess");
-                } else {
-                    this.loadUserOnSwitching("SFE");
-                }
+                this.loadUserOnSwitching("SFE");
             }
         }
     }

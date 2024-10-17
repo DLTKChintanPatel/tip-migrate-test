@@ -161,6 +161,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			this.setLanguageFromUiConfiguration();
 		});
 
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.domain.clearMemoText();
+			this.activate();
+        });
+
 	}
 
 	ngOnDestroy(): void {
@@ -1519,7 +1525,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }

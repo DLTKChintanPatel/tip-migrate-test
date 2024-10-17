@@ -8,6 +8,7 @@ import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
@@ -41,6 +42,11 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecordHist;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.GAltItemAudit;
+import com.tiptech.tipqadatamodel.domain.GItemMasterHoldAudit;
+import com.tiptech.tipqadatamodel.domain.GItemMasterIntControlAudit;
+import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegmentAudit;
+import com.tiptech.tipqadatamodel.domain.GPnToOperationAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
@@ -66,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.RskRecordHist;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
+import com.tiptech.tipqadatamodel.dto.GItemMasterAuditDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -107,8 +114,10 @@ public class AuditTrailService {
     @Autowired
     private WorkOrderDAO workOrderDAO;
 
+    @Autowired
+    private ItemDAO itemDAO;
 
-    private Map<String, Map<Class, String>> auditTrailTableByModule = new HashMap<>();
+    private Map<String, Map<Class<?>, String>> auditTrailTableByModule = new HashMap<>();
     private Map<String, ArrayList<AuditTrailMemoAttachDTO>> auditTrailMemoAttachByTable = new HashMap<>();
     private Map<String, Map<String, List<String>>> auditTrailTableCompositeKey = new HashMap<>();
 
@@ -185,10 +194,10 @@ public class AuditTrailService {
         ncHistTables.put(NcHoldRelHist.class, "ncsn");
         
         auditTrailTableCompositeKey.put(NcHoldRelHist.class.getSimpleName(),
-                buildCompositeKeyMap("ncHoldRelHistId", Arrays.asList("ncsn","revision","businessUnit")));
+                buildCompositeKeyMap("ncHoldRelHistId", Arrays.asList("ncsn","revision", EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue())));
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
         
-        //Nonconformance audit trail config
+        //Complaint Handling audit trail config
         Map chHistTable = new LinkedHashMap();
         chHistTable.put(ChIdentificationAudit.class, "chsn");
         addMemoAttach(ChIdentificationAudit.class.getSimpleName(), "COMMENTS", "approvalMtsn", "attachGrpAppr");
@@ -275,6 +284,16 @@ public class AuditTrailService {
         workOrderHistTables.put(GWorkOrdersAudit.class, "workOrder");
         addMemoAttach(GWorkOrdersAudit.class.getSimpleName(), "WORK_ORDER_NOTES", "workOrderNoteMtsn", "attachmentGrp");
         auditTrailTableByModule.put("G", workOrderHistTables);
+
+        // Item Master audit trail config
+        Map<Class<?>, String> itemMasterHistTable = new LinkedHashMap<>();
+        itemMasterHistTable.put(GItemMasterHoldAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
+        addMemoAttach(GItemMasterHoldAudit.class.getSimpleName(), "REASON_FOR_HOLD", "reasonForHoldMtsn", "attachGrpReason");
+        itemMasterHistTable.put(GPnToOperationAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
+        itemMasterHistTable.put(GAltItemAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
+        itemMasterHistTable.put(GItemMasterRelSegmentAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
+        itemMasterHistTable.put(GItemMasterIntControlAudit.class, EnumTypes.FIELD_NAME.PART_NUMBER.getValue());
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.IM.toString(), itemMasterHistTable);
     }
     
     private Map<String, List<String>> buildCompositeKeyMap(String compositeKeyFieldName, List<String> compositKeyFieldList) {
@@ -313,6 +332,10 @@ public class AuditTrailService {
             return getCmAuditTrailRecords(moduleParam, businessUnit);
         }
 
+        if (EnumTypes.MODULE_NAME.IM.toString().equals(moduleName)) {
+            records = getItemMasterAuditTrailRecords(moduleParam, businessUnit);
+        }
+
         if("WO_OP".equals(moduleName)) {
             List<Pair<Long, Long>> steps = new ArrayList<>();
             JsonParser jsonParser = new JsonParser();
@@ -323,10 +346,10 @@ public class AuditTrailService {
                 JsonObject stepObject = (JsonObject) iterator.next();
                 steps.add(new Pair<>(Long.parseLong(stepObject.get("stepOrder").getAsString()), Long.parseLong(stepObject.get("stepOrderSub").getAsString())));
             }
-            return getWoOpStepRelAuditTrailRecords(jsonObject.get("workOrder").getAsString(), jsonObject.get("businessUnit").getAsString(), steps);
+            return getWoOpStepRelAuditTrailRecords(jsonObject.get("workOrder").getAsString(), jsonObject.get( EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue()).getAsString(), steps);
         }
 
-        Map<Class,String> auditTrailTables = auditTrailTableByModule.get(moduleName);
+        Map<Class<?>,String> auditTrailTables = auditTrailTableByModule.get(moduleName);
 
         if(StringHelper.isNullorEmpty(moduleParam) || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
             response.setMessage("REQUEST_PARAMS_INVALID");
@@ -354,7 +377,7 @@ public class AuditTrailService {
             //4
             Map<String, Object> criteria = new HashMap<>();
             
-            if(auditTrailTables.get(classType).equals("toolNum")){
+            if(auditTrailTables.get(classType).equals("toolNum") || EnumTypes.MODULE_NAME.IM.toString().equals(moduleName)){
                 criteria.put(auditTrailTables.get(classType), moduleParam);
             }else if(auditTrailTables.get(classType).equals("receiverNum")){
                 //Exclusive for one case only
@@ -476,7 +499,7 @@ public class AuditTrailService {
                 "hostMrpType",
                 "hostOrganization",
                 "hostLastImportDate",
-                "businessUnit",
+                EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue(),
                 "whoModifiedStep",
                 "dateModifiedStep",
                 "alternateGrp",
@@ -560,8 +583,8 @@ public class AuditTrailService {
                 "isRiskTextRevised",
                 "isRiskAttachmentRevised",
                 "taskPlanComplete",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
         List<String> closureColumns = Arrays.asList(
                 "apqsn",
@@ -570,13 +593,13 @@ public class AuditTrailService {
                 "closureAttachmentGrp",
                 "isClosureTextRevised",
                 "isClosureAttachmentRevised",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
         List<String> commonColumns = Arrays.asList(
                 "apqsn",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
 
         allFields = getAllFields(new ArrayList(), ApqRecordHist.class);
@@ -706,8 +729,8 @@ public class AuditTrailService {
                 "isProcessingTextRevised",
                 "isProcessingAttachRevised",
                 "taskPlanComplete",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
         List<String> closureColumns = Arrays.asList(
                 "rsksn",
@@ -716,13 +739,13 @@ public class AuditTrailService {
                 "closureAttachmentGrp",
                 "isClosureTextRevised",
                 "isClosureAttachmentRevised",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
         List<String> commonColumns = Arrays.asList(
                 "rsksn",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
 
         allFields = getAllFields(new ArrayList(), RskRecordHist.class);
@@ -848,8 +871,8 @@ public class AuditTrailService {
                 "isProcessingTextRevised",
                 "isProcessingAttachRevised",
                 "taskPlanComplete",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
         List<String> closureColumns = Arrays.asList(
                 "fmesn",
@@ -858,13 +881,13 @@ public class AuditTrailService {
                 "closureAttachmentGrp",
                 "isClosureTextRevised",
                 "isClosureAttachmentRevised",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
         List<String> commonColumns = Arrays.asList(
                 "fmesn",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
 
         allFields = getAllFields(new ArrayList(), FmeRecordHist.class);
@@ -1023,8 +1046,8 @@ public class AuditTrailService {
                 "isReasonChangeTextRevised",
                 "isReasonChangeAttachRevised",
                 "taskPlanComplete",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         ));
         if (!isCmEngineeringChangeRequest(cmTypeHist)) {
             List<String> nonEngineeringColumns = Arrays.asList(
@@ -1046,13 +1069,13 @@ public class AuditTrailService {
                 "closureAttachmentGrp",
                 "isClosureTextRevised",
                 "isClosureAttachmentRevised",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
         List<String> commonColumns = Arrays.asList(
                 "cmsn",
-                "whoModified",
-                "dateModified"
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
         );
 
         allFields = getAllFields(new ArrayList(), CmRecordHist.class);
@@ -1154,5 +1177,112 @@ public class AuditTrailService {
                 break;
         }
         return memoAttachDTO;
+    }
+
+    public List<AuditTrailRecordDTO> getItemMasterAuditTrailRecords(String partNumber, String businessUnit) {
+        List<AuditTrailRecordDTO> records = new ArrayList<>();
+        List<String> tableNames = new ArrayList<>(Arrays.asList("PART_NUMBER", "SERIAL_NUMBER_CONTROL", "INTEGRATION"));
+        Map<String, List<AuditTrailColumnDTO>> itemMasterAuditTrailColumns = getItemMasterAuditTrailColumns();
+        List<Object> rowData = new ArrayList<>(itemDAO.getGItemMasterAuditList(partNumber, businessUnit));
+        for (String tableName : tableNames) {
+            AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
+            auditTrailRecord.setTableName(tableName);
+            auditTrailRecord.setColumnNames(itemMasterAuditTrailColumns.get(tableName));
+            auditTrailRecord.setRowData(rowData);
+            auditTrailRecord.setMemoAttachments(Collections.emptyList());
+            records.add(auditTrailRecord);
+        }
+        return records;
+    }
+
+    private Map<String, List<AuditTrailColumnDTO>> getItemMasterAuditTrailColumns() {
+        Map<String, List<AuditTrailColumnDTO>> columnResponse = new HashMap<>();
+        List<Field> allFields = getAllFields(new ArrayList<>(), GItemMasterAuditDTO.class);
+        List<String> snControlColumns = Arrays.asList(
+                EnumTypes.FIELD_NAME.PART_NUMBER.getValue(),
+                EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue(),
+                EnumTypes.FIELD_NAME.REVISION.getValue(),
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue(),
+                "autoGenSerialNumber",
+                "serialNumberUniqueness",
+                "startingSerialNumber",
+                "lastSerialNumberUsed",
+                "endingSerialNumber",
+                "partFamily",
+                "patternNumber",
+                "autoGenSnWorkOrder",
+                "woSnSuffPattern",
+                "promptCustSnInfo",
+                "allowQtyGreaterThanOne",
+                "manageByAssetNumber",
+                "externallyManaged",
+                "allowSnSpecialChars",
+                "allowDupLlForAQty",
+                "allowDupLlForQty"
+        );
+        List<String> integrationColumns = Arrays.asList(
+                EnumTypes.FIELD_NAME.PART_NUMBER.getValue(),
+                EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue(),
+                EnumTypes.FIELD_NAME.REVISION.getValue(),
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue(),
+                "proprietary",
+                "countryCode",
+                "tcmOverConsumptionVld",
+                "tariffCode",
+                "designAuthority",
+                "sendBuyerMatOverConsNotif",
+                "prvntWoCloseOpenIp",
+                "prvntWoCloseOpenNc",
+                "prvntWoCloseMissingConfig",
+                "prvntWoCloseIncompConfig",
+                "prvntWoCloseDeviceConfig",
+                "prvntWoCloseRoutedQty",
+                "classKDefectLimit",
+                "excessiveReworkLimit",
+                "excessiveDeliddingLimit",
+                "itemMake",
+                "itemBuy",
+                "itemCfeGfe",
+                "inspRequired",
+                "riPlanningRequired",
+                "dfltLocationAccept"
+        );
+        List<String> commonColumns = Arrays.asList(
+                EnumTypes.FIELD_NAME.PART_NUMBER.getValue(),
+                EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue(),
+                EnumTypes.FIELD_NAME.REVISION.getValue(),
+                EnumTypes.FIELD_NAME.WHO_MODIFIED.getValue(),
+                EnumTypes.FIELD_NAME.DATE_MODIFIED.getValue()
+        );
+
+        List<AuditTrailColumnDTO> columnDtos = allFields.stream()
+                .filter(item -> (((!snControlColumns.contains(item.getName()) && !integrationColumns.contains(item.getName()))
+                        || commonColumns.contains(item.getName())) && !item.getName().toUpperCase().endsWith("PK")))
+                .map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column.getName());
+                    return auditTrailColumn;
+                }).toList();
+        columnResponse.put("PART_NUMBER", columnDtos);
+
+        columnDtos = snControlColumns.stream()
+                .map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column);
+                    return auditTrailColumn;
+                }).toList();
+        columnResponse.put("SERIAL_NUMBER_CONTROL", columnDtos);
+
+        columnDtos = integrationColumns.stream()
+                .map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column);
+                    return auditTrailColumn;
+                }).toList();
+        columnResponse.put("INTEGRATION", columnDtos);
+
+        return columnResponse;
     }
 }

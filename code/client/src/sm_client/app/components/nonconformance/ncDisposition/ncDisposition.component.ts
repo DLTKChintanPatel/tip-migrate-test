@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -80,7 +80,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 interface NcSerialDisposition extends NcSerialMaster {
@@ -457,6 +457,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.handleReverse();
         }
         this.saveParentDispositionData();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1734,7 +1738,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
 
             if(!this.validateNCLineCauseCode(this.ncLineItem.causeCode, this.ncLineItemCauseCodesList)) {
-                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.letterAndLine;
                 this.focusId = "causeCode";
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus();
@@ -1978,11 +1982,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (message == "FORCE_TO_CREATE_CHILD_NC") {
                         this.forceProcessChildNc = true;
                     } else {
-                        this.checkModifyNclineD();
-                        this.updateViews();
-                        setTimeout(() => {
-                            this.dataLoading = false;
-                        }, 250);
+                        this.updateDataAfterSaving();
                     }
                     if (currentLineD && !isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
                         this.checkAddTaskTemplate();
@@ -5272,7 +5272,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             this.domain.previousState = null;
                         }
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
@@ -6452,10 +6452,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             });
         }else{
-            if(this.ncType.typePurchPopup){
-                this.openPopupView(this.ncType.typePurchPopup);
-            }else{
+            if(this.ncType.typeDisPopup){
                 this.openPopupView(popupVal);
+            }
+            else{
+                this.openPopupView(this.ncType.typePurchPopup);
             }
         }
     }
@@ -6466,21 +6467,58 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            let lineNumber =  this.ncLineItem.lineNumber;
+            let lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal) == -1 ? null : this.ncLineItem.lineNumber;
             let additionalParams: PopupAdditionalParamsType = {};
-            if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+            
+            if (popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                this.populateDropdownDataForNcClosurePop4(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth ="1500px";
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                additionalParams.modalWidth = "1200px";
-                lineNumber = null;
+                additionalParams.modalWidth = "1330px";
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 this.populateDropDownDataForNcPredisp9(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+                this.populateDropDownDataForNcCustInterface(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+                lineNumber = null;
+                this.populateDropDownDataForNcPredisp13(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
+                this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
+            }  else if(popupVal == TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
+                let selectedLetterSerialList: string[] = [];
+                let selectedLetterDefectCode: GDefectCodesExtended = {};
+                if (this.serialAssignGridData?.length > 0) {
+                    selectedLetterSerialList.push(this.serialAssignGridData[0].serialNumber);
+                }
+                this.ncData.ncline.forEach( data => {
+                    if ( data.ncLetter == this.ncLineItem.ncLetter ) {
+                        selectedLetterDefectCode = this.defectCodes?.find(x => x.defectCode == data.defectCode );
+                    }
+                })
+                this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedLetterDefectCode);
+            } else if (popupVal == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+                additionalParams.recordProperties = new Map<string, any>();
+                additionalParams.recordProperties.set("ncPn", this.ncRecord.ncPn);
+                additionalParams.showFieldsAboveAuditGrid = true;
+                this.populateDropdownDataForNcDisPopup7(additionalParams);
             }
+            
+            
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
+    }
+
+    populateDropDownDataForNcPredisp13(additionalParams: PopupAdditionalParamsType){
+        additionalParams.dropDownData = {
+            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
     }
 
     isPopupViewOnly() {
@@ -6614,5 +6652,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             || !this.domain.relatedNcTypeAllowsEdit
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter;
+    }
+
+    cancelCreatingChildNc(): void {
+        this.updateDataAfterSaving();
+    }
+
+    updateDataAfterSaving(): void {
+        this.checkModifyNclineD();
+        this.updateViews();
+        setTimeout(() => {
+            this.dataLoading = false;
+        }, 250);
     }
 }

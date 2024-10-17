@@ -621,6 +621,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -651,7 +652,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
-                    this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
+                    this.updateLockStatus(0, false)
                 }
 
                 return data;

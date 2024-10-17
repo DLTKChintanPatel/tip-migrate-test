@@ -91,6 +91,7 @@ export interface GetItemMasterQueryResponseObject extends BaseInterface {
     allowDupLlForQty?: number;
     receivingOpportunityCount?: number;
     dfltLocationAccept?: string;
+    revision?: number;
     shelfLifeWarningDays?: number;
     shelfLifeDaysWip?: number;
     temperatureControlledItem?: string;

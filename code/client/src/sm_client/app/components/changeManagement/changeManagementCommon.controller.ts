@@ -784,6 +784,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn, showInfoMessageIfLockedByOther): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         if (this.domain.doNotCheckRecordLockStatus) {
             this.domain.doNotCheckRecordLockStatus = false;
             return Promise.resolve(null);
@@ -797,14 +798,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
         };
         return firstValueFrom(this.changeManagementService.recordLockStatus(params)).then( data => {
             if (data) {
-                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
             }
             return null;
             });
     }
 
-    handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther) {
+    handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock?) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -814,6 +815,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
             this.resetRecordLockInformation();
+            if(previouslock) {
+                this.refreshSelectedRecord();
+            }
         }
     }
 
@@ -1356,5 +1360,28 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     businessUnit: this.userData.businessUnit
                 });
             })
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let params : ChangeManagementRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "cmsn":         this.domain.cmData.cmRecord.cmsn,
+        };
+              
+        this.changeManagementService.getCmData(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.cmRecord) {
+                    this.setCmDataInScreen(data);
+                    this.domain.dispatchEvent("CM_RECORD_CHANGED");
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+            });
     }
 }

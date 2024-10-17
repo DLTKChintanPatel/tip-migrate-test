@@ -487,6 +487,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.setLanguageFromUiConfiguration();
         })
         this.moduleName = "CH";
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -3705,7 +3709,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;

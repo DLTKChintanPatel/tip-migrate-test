@@ -72,7 +72,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
                 "label":                self.lang["REVIEWED"],
                 "isVisible":            true,
                 "ngClickEvent":         self.ncConcessionProdPopupReviewButtonClicked.bind(self),
-                "isDisabled":           self.record?.ncStatus != 'WCL' ? true : false,
+                "isDisabled":           self.screenIsViewOnly,
                 "cssClassParent":       "col-sm-2",
                 "cssClass":             "btn btn-primary btn-md",
                 "cssStyleParent":       {'margin-bottom': '20px'}

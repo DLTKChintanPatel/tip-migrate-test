@@ -366,7 +366,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "editPartWoReverseValue":          false,
             "editPopupWoReverseDiscValue":     false,
             "editPopupWoReverseFlwValue":      false,
-            "editPopupWoReverseId":            "F",
+            "editPopupWoReverseIdValue":       false,
             "editPopupWoReverseWcaValue":      false,
             "editPrevDescOnCauseTabValue":     false,
             "editProcessOnDiscrepTabValue":    false,

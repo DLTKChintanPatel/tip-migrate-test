@@ -1783,7 +1783,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
          TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.processCodeByOperationStep = null;
             this.inspectionProcessCodeGridData = lodash.cloneDeep(this.domain.inspectDetails.processCodeRel);
-            this.lockRecord();
+            this.lockRecord(this.domain.inspectDetails.ipRec.ipsn);
             this.isInitiating =  true;
             this.setDataForNewRecord(true);
             this.loadHeaderAndLayout();

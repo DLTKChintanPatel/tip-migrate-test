@@ -203,6 +203,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
             this.popupDataOkclicked();
         });
+
+		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.domain.clearMemoText();
+			this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -2882,7 +2887,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.domain.setCaReturnState(null);
 					this.domain.clearPreviousStateData();
 				}
-				this.domain.lockedByOther = false;
+				//this.domain.lockedByOther = false;
 				if (this.caRecord) {
 					this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
 				}

@@ -502,7 +502,9 @@ public class SerialDAO extends BaseDAO {
         }
 
         itemMasterForGeneration.setLastSerialNumberUsed(lastSn);
-        saveOrUpdate(itemMasterForGeneration);
+        itemMasterForGeneration.setDateModified(dateUtils.getCurrentUTCDate());
+        itemMasterForGeneration.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        itemDAO.saveOrUpdateItemMasterWithAudit(itemMasterForGeneration, null);
         utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
         return;
     }
@@ -578,7 +580,9 @@ public class SerialDAO extends BaseDAO {
             finalList.add(newSnList.get(0));
         }
         itemFamily.setLastSerialNumberUsed(lastSn);
-        saveOrUpdate(itemFamily);
+        itemFamily.setDateModified(dateUtils.getCurrentUTCDate());
+        itemFamily.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        itemDAO.saveOrUpdateItemMasterWithAudit(itemFamily, null);
         return true;
     }
 

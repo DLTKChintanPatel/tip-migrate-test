@@ -167,6 +167,33 @@
     </div>
 </div>
 
+<div *ngIf="element.elementType == 'tippopupradiogroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+    <div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+        <label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
+            (mouseout)="element.labelMuseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
+            {{lang[element.displayLabelID] || element.label}}
+        </label>
+        <span [hidden]="!element.isRequired" class="required">*</span>
+    </div>
+    <div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" 
+		[ngClass]="{'required-field2': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}">
+        <validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+        <div *ngFor="let option of element.radioGroupOptions; let i = index"
+			class="{{option.cssClass ? option.cssClass : element.cssOptionsClass}}" 
+			[ngStyle]="option.cssStyle ? option.cssStyle : element.cssOptionsStyle" >
+			<input id='tip-qa-ui3-{{i}}' 
+				type="radio" name="{{element.id}}" 
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
+				[(ngModel)]="element.dataSource[element.bindValue]" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				[value]="option.displayKey || option" 
+				[disabled]="element.isReadOnly" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			{{lang[option.displayValue] || option}}
+		</div>
+    </div>
+</div>
+
 <div *ngIf="element.elementType == 'tippopupdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
 		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
@@ -212,15 +239,15 @@
 </div>
 
 <div *ngIf="element.elementType == 'tippopupgroupbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
-	<fieldset class="scheduler-border">
-		<legend class="scheduler-border" attr.title="{{lang[element.displayGrouBoxTitle]}}">{{lang[element.displayGrouBoxTitle]}}</legend>
+	<fieldset class="scheduler-border" class="{{element.cssClassFieldset}}">
+		<legend class="scheduler-border" [hidden]="!element.displayGrouBoxTitle" attr.title="{{lang[element.displayGrouBoxTitle]}}">{{lang[element.displayGrouBoxTitle]}}</legend>
 		<div *ngFor="let subElement of element.subElements">
 			<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
 		</div>
 	</fieldset>			
 </div>
 
-<div *ngIf="element.elementType == 'tippopupbutton'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}">
+<div *ngIf="element.elementType == 'tippopupbutton'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="row form-inline">
 		<button id="{{element.id}}" type="button" class="{{element.cssClass}}" [disabled]="element.isDisabled" 
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
@@ -316,6 +343,89 @@
 			<div *ngFor="let subElement of tabElement.subElements">
 				<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
 			</div>
+		</div>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'tippopupcheckboxWithTextRight'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}" >
+		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
+			[ngClass]="{'tipui-checkbox-label-required':element.isRequired}" siblingSelectorToNegate="#{{element.id}}" 
+			extraSpace="{{element.isRequired ? 12: 0}}">
+		</tip-qa-ui-label>
+		<span [hidden]="!element.isRequired" class="required">*</span>
+	</div>
+	<div >
+		<input id="{{element.id}}" type="checkbox" class="{{element.cssClass}}" [ngStyle]="element.cssStyle"  [(ngModel)]="element.dataSource[element.bindValue]" [readonly]="element.isReadOnly" 
+			[disabled]="element.isReadOnly || element.isDisabled" 
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element); element.ngClickEvent && element.ngClickEvent($event, element);" 
+			tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+		<i [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)"  
+		style="pointer-events: auto;cursor:pointer;" class="glyphicon glyphicon-info-sign"></i>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+	</div>
+	<div class="{{element.cssClassLabelRight}}" [ngStyle]="element.cssStyleLabelRight">
+		<label [ngStyle]="" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang[element.displayLabelIDRight] || element.labelRight || '&nbsp;'}}</label>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'tippopupinputwithicon'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID || element.label">
+		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label>
+		<span [hidden]="!element.isRequired" class="required">*</span>
+	</div>
+	<div class="{{element.cssClass}} form-group has-feedback">
+		<input type="text" autocomplete="off"
+			id="{{element.id}}" name="{{element.id}}"
+			maxlength="{{element.maxlength}}"
+			class="form-control"
+			style="width: 100%;"
+			[capitalize]="element.isCapitalized ?? false"
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+			[ngStyle]="element.cssStyle"
+			[readonly]="element.isReadOnly"
+			[(ngModel)]="element.dataSource[element.bindValue]" 
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
+			(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
+		/>
+		<span
+			style="pointer-events: auto;cursor:pointer;text-align: left !important;"
+			class="form-control-feedback"
+			[hidden]="!element.isDrilldown"
+			(click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)">
+			<i class="glyphicon glyphicon-info-sign"></i>
+		</span>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'tippopuptextareawithouthtml'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div [ngClass]="{'elem-span': element.updateElement}" >
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID != null">
+			<label 
+				(mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
+				(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
+				{{lang[element.displayLabelID] || element.label}}
+			</label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+		</div>
+		<div class="{{element.cssClass}} text-left" [ngStyle]="element.cssStyle">
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<dx-text-area id='tippopuptextareawithouthtml'
+				name="{{element.bindValue}}"
+				height="{{element.height? element.height : '80px'}}"
+				[ngStyle]="{'background-color': '#FFFFFF'}"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				[maxLength]="element.maxlength"
+				[readOnly]="element.isReadOnly"
+				[(value)]="element.dataSource[element.bindValue]"
+				(onChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+			></dx-text-area>	
 		</div>
 	</div>
 </div>

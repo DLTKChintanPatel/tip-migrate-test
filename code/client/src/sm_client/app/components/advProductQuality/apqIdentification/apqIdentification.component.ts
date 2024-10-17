@@ -191,6 +191,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.initializeUILayout();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.subscribeForRecordLockNotification();
+            this.initializeApqIdentificationFields();
+        });
+
     }
 
     ngOnDestroy(): void {

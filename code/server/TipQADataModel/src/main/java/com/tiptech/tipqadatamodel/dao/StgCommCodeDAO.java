@@ -140,6 +140,7 @@ public class StgCommCodeDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commodityCode));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         GCommCode commCode = querySingle(session, GCommCode.class, conditions);
         if (Objects.isNull(commCode)) {
             commCode = new GCommCode();
