@@ -88,7 +88,7 @@
 				</textElement>
 				<text><![CDATA[Work Order Required]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="245" y="77" width="75" height="20" uuid="fce9b096-f91d-4935-bfc7-4db513f95b17">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>

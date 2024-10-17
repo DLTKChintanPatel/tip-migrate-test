@@ -66,7 +66,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { map } from 'rxjs/operators';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 import { AuditListComponent } from '../auditList/auditList.component';
 import { Subscription } from 'rxjs';
@@ -3134,12 +3134,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    showNextWarningMessage() {
-        if (this.savedDataWarningMsgs.length) {
+    showNextWarningMessage(): boolean {
+        if (this.savedDataWarningMsgs.length > 0) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][key]);
+            let notFoundFieldLabels: string[] = [];
+            this.savedDataWarningMsgs.forEach(key => {
+                notFoundFieldLabels.push(this.vari[0][key]);
+            });
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
             showModal('#warningMessYesNoAmIdent');
             return false;
         } else {
@@ -3158,11 +3161,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     clickWarningYes() {
-        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
-        if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
-        }
-
+        this.savedDataWarningMsgs = [];
         hideModal('#warningMessYesNoAmIdent');
         this.showNextWarningMessage();
     }

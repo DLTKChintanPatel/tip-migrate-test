@@ -87,8 +87,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.metadata.ClassMetadata;
-import org.hibernate.metamodel.model.domain.spi.JpaMetamodelImplementor;
 import org.hibernate.metamodel.spi.MetamodelImplementor;
 import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.hibernate.query.NativeQuery;
@@ -219,7 +217,6 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private RiPoLineItemClauseDAO riPoLineItemClauseDAO;
-
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
@@ -2731,15 +2728,13 @@ public class InterfaceToTipQaDataService {
                     itemMaster.setReceivingOpportunityCount(1L);
 
                     try {
-                        itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
-                        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
-                        if (gItemMasterExt == null) {
+                        GItemMasterExt gItemMasterExt = null;
+                        if (newRecord) {
                             gItemMasterExt = getDefaultItemMasterExt();
                             gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
                             gItemMasterExt.setBusinessUnit(businessUnit);
-                            gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
-                            itemDAO.saveOrUpdate(gItemMasterExt);
                         }
+                        itemDAO.saveOrUpdateItemMasterWithAudit(itemMaster, gItemMasterExt);
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
@@ -10975,9 +10970,9 @@ stgSpecificCriteria.getSiteCode() : null,
 
                 altItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 altItem.setDateModified(dateUtils.getCurrentUTCDate());
-
+                altItem.setRevision(altItem.getRevision() + 1);
                 try {
-                    itemDAO.saveOrUpdate(altItem);
+                    itemDAO.saveOrUpdateWithAudit(List.of(altItem), newRecord, GAltItemAudit.class);
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
