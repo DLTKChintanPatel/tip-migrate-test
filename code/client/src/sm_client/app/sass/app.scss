@@ -5570,3 +5570,18 @@ ngx-dropzone-label {
   margin-left: 8px;
   margin-right: 8px;
 }
+
+.sfe-clear-refresh-button {
+  display: inline-block;
+  margin-left: 10px;
+  margin-bottom: 5px;
+}
+
+.sfe-comments-editor {
+  background-color: #eeeeee;
+  height: 95px;
+}
+
+.sfe-comments-editor .dx-htmleditor-content p {
+  margin: 0px !important;
+}
