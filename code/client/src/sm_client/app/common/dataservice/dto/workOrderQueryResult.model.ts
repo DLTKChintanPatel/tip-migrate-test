@@ -82,4 +82,7 @@ export interface WorkOrderQueryResult extends BaseDTO {
     priority?: string;
     prioritySequence?: number;
     projectPriorityRating?: string;
+    changeCommentsText?: string;
+    changeCommentsMtsn?: number;
+    attachGrpChangeComments?: number;
 }
