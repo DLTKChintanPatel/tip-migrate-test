@@ -734,5 +734,17 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.domain.caRequired = val;
     }
 
+    isReocredReadOnly(): boolean {
+        if ( this.domain.lockedByOther || this.domain.isAuditReadOnly
+            || ( this.domain?.getSelectedListRow()?.RStatus == "I")
+            || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit)
+            || (this.domain?.getSelectedListRow()?.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getSelectedListRow().assignedTo, "AM")))
+            || (this.domain?.getSelectedListRow()?.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
+            return true;
+        }
+        return false;
+    }
+
     
 }

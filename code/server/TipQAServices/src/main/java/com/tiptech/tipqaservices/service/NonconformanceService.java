@@ -3400,9 +3400,9 @@ public class NonconformanceService {
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
 
         ncReverseToNextStatus = checkForApprovalGrp(nonconformObj, acIdsBumObj, ncReverseToNextStatus, ncTypeHistObj, req, true);
-        if (ncReverseToNextStatus.getApprovalGroups() != null || req.isIsCreateApprovalGroup() ||
+        if (validateTaskPlan(nonconformObj, ncTypeHistObj, ncReverseToNextStatus, req) && (ncReverseToNextStatus.getApprovalGroups() != null || req.isIsCreateApprovalGroup() ||
                 (!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) ||
-                ncReverseToNextStatus.getConditionalGroupReqsMet()) {
+                ncReverseToNextStatus.getConditionalGroupReqsMet())) {
              processNcToWA(nonconformObj, acIdsBumObj, ncReverseToNextStatus, ncTypeHistObj, ncReverseToNextStatus.getApprovalGroups(), req, ncCauseCodes, false);
         }
 
@@ -4582,6 +4582,17 @@ public class NonconformanceService {
         return null;
     }
 
+    public boolean validateTaskPlan(Nonconform aNonconformance, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusResponseDTO response, NcProcessToNextStatusRequestDTO req) {
+        if (!hasTaskPlan(aNonconformance, ncTypeHistObj)) {
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return false;
+        } else if (!isNullorEmpty(response.getMessage()) || req.isOnlyValidating()) {
+            return false;
+        }
+        return true;
+    }
+
     public NcProcessToNextStatusResponseDTO processToNextNcState(NcProcessToNextStatusRequestDTO req, boolean isFromInterface) throws Exception {
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
 //        NonconformanceDTO responseDTO = new NonconformanceDTO();
@@ -4709,13 +4720,17 @@ public class NonconformanceService {
                     setMessage(response, validDispCode);
                     doSave = false;
                 } else {
-                    response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, true);
-                    if (response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() ||
-                            (!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) ||
-                            response.getConditionalGroupReqsMet()) {
-                        nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req, ncCauseCodes, true);
-                    } else {
+                    if (!validateTaskPlan(nonconformObj, ncTypeHistObj, response, req)) {
                         doSave = false;
+                    } else {
+                        response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, true);
+                        if (response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() ||
+                                (!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) ||
+                                response.getConditionalGroupReqsMet()) {
+                            nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req, ncCauseCodes, true);
+                        } else {
+                            doSave = false;
+                        }
                     }
                 }
                 break;
@@ -5186,11 +5201,7 @@ public class NonconformanceService {
 
     private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO request, NcPwadmin ncPwadmin) throws Exception {
         //TODO all other tasks to get to SPR
-        if (!hastaskPlan(aNonconformance, ncTypeHistObj)) {
-            response.setMessage("NO_TASKPLAN_ASSOCIATED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return aNonconformance;
-        } else if (!isNullorEmpty(response.getMessage()) || request.isOnlyValidating()) {
+        if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, request)) {
             return aNonconformance;
         }
 
@@ -5221,11 +5232,7 @@ public class NonconformanceService {
 
     private Nonconform processNcToWCA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response,
                                       NcTypeHistDTO ncTypeHistObj, List<GCauseCodes> ncCauseCodes, NcProcessToNextStatusRequestDTO req) throws Exception {
-        if(isNull(acIdsBumObj)) {
-        }
-        if (!hastaskPlan(aNonconformance, ncTypeHistObj)) {
-            response.setMessage("NO_TASKPLAN_ASSOCIATED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, req)) {
             return aNonconformance;
         }
 
@@ -5267,13 +5274,7 @@ public class NonconformanceService {
 
     private Nonconform processNcToWPD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response,
                                       NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO req) throws Exception {
-        if(isNull(acIdsBumObj)) {
-        }
-        if (!hastaskPlan(aNonconformance, ncTypeHistObj)) {
-            response.setMessage("NO_TASKPLAN_ASSOCIATED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return aNonconformance;
-        } else if (!isNullorEmpty(response.getMessage()) || req.isOnlyValidating()) {
+        if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, req)) {
             return aNonconformance;
         }
 
@@ -5295,13 +5296,7 @@ public class NonconformanceService {
 
     private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response,
                                      NcTypeHistDTO ncTypeHistObj, List<GCauseCodes> ncCauseCodes, NcProcessToNextStatusRequestDTO req) throws Exception {
-        if(isNull(acIdsBumObj)) {
-        }
-        if (!hastaskPlan(aNonconformance, ncTypeHistObj)) {
-            response.setMessage("NO_TASKPLAN_ASSOCIATED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return aNonconformance;
-        } else if (!isNullorEmpty(response.getMessage()) || req.isOnlyValidating()) {
+        if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, req)) {
             return aNonconformance;
         }
 
@@ -5441,14 +5436,8 @@ public class NonconformanceService {
     }
 
     private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, List<NcApprovals> approvalGroups, NcProcessToNextStatusRequestDTO req, List<GCauseCodes> ncCauseCodes, Boolean isProcessing) throws Exception {
-        if (!hastaskPlan(aNonconformance, ncTypeHistObj)) {
-            response.setMessage("NO_TASKPLAN_ASSOCIATED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return aNonconformance;
-        } else if (ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups) || approvalGroups.isEmpty()) && isProcessing) {
+        if (ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups) || approvalGroups.isEmpty()) && isProcessing) {
             processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj, ncCauseCodes, req);
-            return aNonconformance;
-        } else if (!isNullorEmpty(response.getMessage()) || req.isOnlyValidating()) {
             return aNonconformance;
         }
 
@@ -5581,17 +5570,10 @@ public class NonconformanceService {
 
     private Nonconform processNcToWCL(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response,
                                       NcTypeHistDTO ncTypeHistObj, List<GCauseCodes> ncCauseCodes, NcProcessToNextStatusRequestDTO req) throws SQLException, IllegalAccessException, InvocationTargetException{
-        if(isNull(acIdsBumObj)) {
-        }
-        if(hastaskPlan(aNonconformance, ncTypeHistObj)){
-//            if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA")){
-                // insertIntoNclineDFromNcline();
-                insertDataInIntermediateStatses(aNonconformance, false, ncCauseCodes, ncTypeHistObj);
-//            }
-        }else{
-            response.setMessage("NO_TASKPLAN_ASSOCIATED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, req)) {
             return aNonconformance;
+        } else {
+            insertDataInIntermediateStatses(aNonconformance, false, ncCauseCodes, ncTypeHistObj);
         }
 
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
@@ -5842,11 +5824,7 @@ public class NonconformanceService {
     private Nonconform processNcToCLS(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO req, List<GCauseCodes> ncCauseCodes, boolean isFromInterface) throws Exception {
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceTaskService.performActionBasedOnSetup
-        if (isNull(acIdsBumObj)) {
-        }
-        if (!hastaskPlan(aNonconformance, ncTypeHistObj)) {
-            response.setMessage("NO_TASKPLAN_ASSOCIATED");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, req)) {
             return aNonconformance;
         } else if (!isTaskPlansCompleted(aNonconformance, req.isFromInterface())) {
             response.setMessage("TASKPLAN_INCOMPLETE_WARN");
@@ -7040,10 +7018,22 @@ public class NonconformanceService {
         }
     }
 
-    public boolean hastaskPlan(Nonconform nonconformance, NcTypeHistDTO ncTypeHistObj){
+    public boolean shouldValidateNcTaskPlanReqForCurrentSatus(Nonconform nonconformance, NcTypeHistDTO ncTypeHistObj) {
+        if (nonconformance.getNcStatus().equals("NEW") && !ncTypeHistObj.getActivateSpr().equals("T") && !ncTypeHistObj.getActivatePre().equals("T") && !ncTypeHistObj.getActivateDis().equals("T")) {
+            return true;
+        } else if(nonconformance.getNcStatus().equals("SPR") && !ncTypeHistObj.getActivatePre().equals("T") && !ncTypeHistObj.getActivateDis().equals("T")) {
+            return true;
+        } else if (nonconformance.getNcStatus().equals("WPD") && !ncTypeHistObj.getActivateDis().equals("T")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean hasTaskPlan(Nonconform nonconformance, NcTypeHistDTO ncTypeHistObj){
         Set letterWithTaskPlan = nonconformanceTaskDAO.getLetterAndLineByTaskPlan(nonconformance.getBusinessUnit(), nonconformance.getNcsn());
 //        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformance.getNcType(), nonconformance.getNcTypeRev(), nonconformance.getBusinessUnit());
-        if((nonconformance.getNcStatus().equals("WPD") && !ncTypeHistObj.getActivateDis().equals("T")) || (nonconformance.getNcStatus().equals("SPR") && !ncTypeHistObj.getActivateDis().equals("T"))){
+        if(shouldValidateNcTaskPlanReqForCurrentSatus(nonconformance, ncTypeHistObj)){
             List<Ncline> nclineList = nonconformanceDAO.getNclines(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
             if(ncTypeHistObj.getApplyTaskPlanToEntireNc().equals("T")){
                 if("T".equals(nclineList.get(0).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(0).getNcLetter()+"1")){

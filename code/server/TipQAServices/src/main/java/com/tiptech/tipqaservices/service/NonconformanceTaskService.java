@@ -352,7 +352,7 @@ public class NonconformanceTaskService {
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceService.processNcToCLS
         Nonconform ncResponse = null;
-        if(nonconformanceService.hastaskPlan(ncRecord, ncTypeHist)){
+        if(nonconformanceService.hasTaskPlan(ncRecord, ncTypeHist)){
             if(nonconformanceService.isTaskPlansCompleted(ncRecord, false)){
                 if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                     ncRecord.setNcWhoResp(ncRecord.getNcInspector());
