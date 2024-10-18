@@ -112,8 +112,15 @@ import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutRe
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
 import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
 import { isNull } from "@uirouter/core";
+import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
+export enum CommentsType {
+    WO_CHANGE_COMMENTS = 'woChangeComments',
+    MFG_CHANGE_COMMENTS = 'mfgChangeComments',
+    MFG_PLAN_COMMENTS = 'mfgPlanComments'
+}
 export class ShopFloorExecutionCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
@@ -588,11 +595,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 scope.loadMemoText(rowData);
             }
             scope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
+            scope.woChangeCommentsAttachSettings.attachmentGrp = rowData.attachGrpChangeComments;
             scope.partIsOnHold = (rowData.partIsOnHold == "T");
             this.domain.woIsActive = (rowData.rstatus == "A");
             scope.mrpRevision = rowData.mrpRouteRev;
             scope.alternate = rowData.alternate;
             scope.populateSfHeaderTextAndImage(rowData);
+            scope.highestChangeEvent = rowData.changeEventNum;
+            scope.workOrderStatus = rowData.workOrderStatus;
+            this.setShopFloorComments(CommentsType.WO_CHANGE_COMMENTS, rowData.changeCommentsMtsn);
+            this.getManufacturingPlan(rowData);
         } else {
             //no selected work order, need to clear header info
             scope.initializeSfeHeaderInfo();
@@ -9292,5 +9304,108 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             || this.domain.failedPreReleaseMaterialSerialNumbers[serial] 
             || this.domain.failedOpSerialNumbers[serial] 
             || this.domain.openNcSerialNumbers[serial];
+    }
+    
+    getManufacturingPlan(rowData: any) {
+        let scope = this.domain.parentScope;
+        let params: ManufacturingPlanRequestDTO = {
+            planNumber: rowData.planNumber,
+            planRevision: rowData.planRevision,
+            businessUnit: rowData.businessUnit
+        }
+        this.shopFloorExecutionService.getManufacturingPlan(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessageOk(data.message);
+            } else {
+                if(data.gManufacturingPlan) {
+                    scope.manufacturingPlan = data.gManufacturingPlan;
+                    this.setShopFloorComments(CommentsType.MFG_CHANGE_COMMENTS, scope.manufacturingPlan.changeCommentsMtsn);
+                    this.setShopFloorComments(CommentsType.MFG_PLAN_COMMENTS, scope.manufacturingPlan.planCommentsMtsn);
+                    scope.mfgPlanCommentsAttachSettings.attachmentGrp = scope.manufacturingPlan.planCommentsAttachmentGrp;
+                    scope.mfgChangeCommentsAttachSettings.attachmentGrp = scope.manufacturingPlan.changeCommentsAttachmentGrp;
+                } else {
+                    scope.manufacturingPlan = {};
+                    this.initMfgComments();
+                    this.clearMfgCommentsAttachGrp();
+                }
+            }
+        })
+    }
+
+    setShopFloorComments(commentsType: string, mtsn: number) {
+        let scope = this.domain.parentScope;
+        this.getShopFloorComments(mtsn).then(text => {
+            if(commentsType === CommentsType.WO_CHANGE_COMMENTS) {
+                scope.woChangeComments = text;
+            } else if (commentsType === CommentsType.MFG_CHANGE_COMMENTS) {
+                scope.mfgChangeComments = text;
+            } else if (commentsType === CommentsType.MFG_PLAN_COMMENTS) {
+                scope.mfgPlanComments = text;
+            }
+        });
+    }
+
+    getShopFloorComments(mtsn: number): Promise<string> {
+        if (!mtsn) {
+            return Promise.resolve("");
+        }
+        let descriptionMemoReqDto: MemoRequestDTO = {
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         mtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        return new Promise((resolve, reject) => {
+            this.shopFloorExecutionService.getMemoText(descriptionMemoReqDto)
+                .subscribe(data => {
+                    if (data.text) {
+                        let text: string = data.text;
+                        resolve(text);
+                    } else {
+                        resolve(""); 
+                    }
+                }, 
+                error => {
+                    resolve(""); 
+                });
+        });
+    }
+
+    initSfeComments(): void {
+        this.initWoComments()
+        this.initMfgComments();
+    }
+
+    initWoComments(): void {
+        let scope = this.domain.parentScope;
+        scope.woChangeComments = '';
+    }
+
+    initMfgComments(): void {
+        let scope = this.domain.parentScope;
+        scope.mfgChangeComments = '';
+        scope.mfgPlanComments = '';
+    }
+
+    clearSfeCommentsAttachGrp(): void  {
+        this.clearWoCommentsAttachGrp();
+        this.clearMfgCommentsAttachGrp()
+    }
+
+    clearWoCommentsAttachGrp(): void {
+        let scope = this.domain.parentScope;
+        this.clearAttachGrp(scope.woChangeCommentsAttachSettings);
+    }
+
+    clearMfgCommentsAttachGrp(): void {
+        let scope = this.domain.parentScope;
+        this.clearAttachGrp(scope.mfgChangeCommentsAttachSettings);
+        this.clearAttachGrp(scope.mfgPlanCommentsAttachSettings);
+    }
+
+    clearAttachGrp(attachmentSettings: TipAttachmentSettings): void {
+        if(attachmentSettings) {
+            attachmentSettings.attachmentGrp = 0;
+        }
     }
 }

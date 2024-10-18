@@ -2912,6 +2912,9 @@ import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.mod
 import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from './dto/allCombineAttachmentRequestDTO.model';
 import { CombineAttachmentResponseDTO } from './dto/combineAttachmentResponseDTO.model';
+import { ManufacturingPlanResponseDTO } from './dto/manufacturingPlanResponseDTO.model';
+import { ManufacturingPlanRequestDTO } from './dto/manufacturingPlanRequestDTO.model';
+import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -9901,6 +9904,10 @@ export class AngularDataService {
         return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanQueryList", params);
     }
 
+    getManufacturingPlan(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<ManufacturingPlanResponseDTO>("gd/getManufacturingPlan", params);
+    }
+
     getManufacturingPlanForDashboard(params: BaseRequestDTO) {
         return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanForDashBoard", params);
     }
@@ -13384,6 +13391,10 @@ saveOrUpdateAccessControlModule(params) {
 
     workOrderPlanApprovalUpdate(params: any) {
         return this.doPut<any>('workOrderPlanApprovalUpdate', params);
+    }
+
+    workOrderChangeCommentsSaveOrUpdate(params: any) {
+        return this.doPut<WorkInstChangeEventResponseDTO>('workOrderChangeCommentsSaveOrUpdate', params);
     }
 
     updateWorkOrderHoldStep(params: any) {

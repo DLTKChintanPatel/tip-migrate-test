@@ -12253,3 +12253,7 @@ GALTITEMAUDIT = Alternate Parts
 GITEMMASTERRELSEGMENTAUDIT = Related Segments
 GITEMMASTERINTCONTROLAUDIT = Interval Control
 SUBASSY_COMPONENT_PART_NUMBER_WARN = The Subassy/Component Part Number entered is not found in the system. Do you wish to continue?
+HIGHEST_CHANGE_EVENT=Highest Change Event
+MANUFACTURING_PLAN_COMMENTS=Manufacturing Plan Comments
+MANUFACTURING_PLAN_REVISION_CHANGE_COMMENTS=Manufacturing Plan Revision Change Comments
+WORK_ORDER_CHANGE_EVENT_COMMENTS=Work Order Change Event Comments
