@@ -53,6 +53,7 @@ import { PartCriticalityFindFormEvent } from "../common/findFormAngular/partCrit
 import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { GProcessCodeResponseDTO } from "../../common/dataservice/dto/gProcessCodeResponseDTO.model";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -726,7 +727,7 @@ export class IpInspectCommonController extends BaseComponentController {
             });
         }
     }
-    handleValidationErrors ( message ) {
+    handleValidationErrors ( message, lookUpValidate?: boolean, isFromIpIdent?: boolean ) {
         let errors;
         let isJson = true;
         var self = this;
@@ -791,7 +792,11 @@ export class IpInspectCommonController extends BaseComponentController {
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (!lodash.isEqual(this.domain.savedDataWarningMsgs, [] )) {
-                    this.showNextWarningMessage();
+                    if (lookUpValidate) {
+                        this.showNextWarningMessageForLookup(isFromIpIdent);
+                    } else {
+                        this.showNextWarningMessage();
+                    }
                 }
             }
         }
@@ -815,6 +820,39 @@ export class IpInspectCommonController extends BaseComponentController {
     }
     setIpInspectMessage ( val ) {
         this.domain.ipInspectMessage = val;
+    }
+
+    showNextWarningMessageForLookup (isFromIpIdent?: boolean) {
+        if ( this.domain.savedDataWarningMsgs.length > 0 ) {
+            this.ynSelect = "lookUpWarn";
+            this.domain.focusId = this.domain.savedDataWarningMsgs[0][0];
+            let notFoundFieldLabels: string[] = [];
+            this.domain.savedDataWarningMsgs.forEach(field => {
+                let key = field[0];
+                let dkey = this.getLookupObj().get(key).displayLabelID;
+                if (!dkey) {
+                    dkey = key;
+                }
+                notFoundFieldLabels.push(this.getVariMessage(dkey));
+            });
+            this.setIpInspectYesNoMessage(prepareSingularMessage(notFoundFieldLabels, this.vari));
+            this.tipSharedService.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.clickWarningYes(isFromIpIdent);
+                } else {
+                    this.clickWarningNo();
+                }
+            });
+            return false;
+        } else {
+            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            if (isFromIpIdent) {
+                this.domain.dispatchEvent('IP_RECORD_SAVE');
+            } else {
+                this.saveFunc();
+            }
+            return true;
+        }
     }
 
     showNextWarningMessage () {
@@ -1668,7 +1706,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                 }
                             } else {
                                 this.setLookupObj( this.lookUpCreateElementById );
-                                this.handleValidationErrors( data.message );
+                                this.handleValidationErrors( data.message, true );
                             }
                         } else {
                             this.domain.ipDto.userAcceptedWarnings = [];
@@ -1788,7 +1826,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    clickWarningYes () {
+    clickWarningYes (isFromIpIdent?: boolean) {
         switch ( this.ynSelect ) {
             case "firstIP":
                 this.domain.setFlagChange( false );
@@ -1814,6 +1852,13 @@ export class IpInspectCommonController extends BaseComponentController {
             case "traceableWarn":
                 this.domain.ipDto.userAcceptedWarnings.push("TRACEABLE_WARNING");
                 this.continueSaveNewIpRecord();
+                break;
+            case "lookUpWarn":
+                this.domain.savedDataWarningMsgs.forEach(field => {
+                    this.domain.ipDto.userAcceptedWarnings.push(field[0]);
+                });
+                this.domain.savedDataWarningMsgs = [];
+                this.showNextWarningMessageForLookup(isFromIpIdent);
                 break;
             default: {
                 var self = this;
