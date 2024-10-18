@@ -8,6 +8,10 @@ export function isNullOrEmptyString(field: any) {
     return field == null || field == "";
 }
 
+export function isNullOrUndefinedOrEmptyString(field: any) {
+    return field == null || field == undefined || field == "";
+}
+
 export function objectIsEmpty(obj: any) {
     return (!obj || Object.keys(obj).length <= 0);
 }

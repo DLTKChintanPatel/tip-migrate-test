@@ -187,6 +187,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClass":             "col-sm-7 form-control tip-pop-up-box-3",
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssStyle":             {'margin-left': '-2px'},
             },
             {
                 "id":                   "ncPredispPopup7ObserFinding",
@@ -208,7 +209,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClass":             "col-sm-7 form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":       {'left': 'calc(10% - 205px)'},
+                "cssStyleParent":       {'left': 'calc(10% - 198px)'},
             },
             {
                 "id":                   "ncPredispPopup7MajMin",
@@ -264,7 +265,8 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
                 "integerLen":              6,
-                "floatLen":                0
+                "floatLen":                0,
+                "cssStyle":             {'margin-left': '-2px'},
             },
             {
                 "id":                   "ncPredispPopup7Optional1",
