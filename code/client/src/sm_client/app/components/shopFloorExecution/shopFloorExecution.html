@@ -95,64 +95,129 @@
     </div>
 
     <div class="header-menu detail-wrapper collapse">
-        <p *ngIf="sfePwadmin?.allowViewWorkOrderNotes == 'T'">
-            <label >{{vari[0].WO_NOTES}}:</label>
-            <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
-            <!--TODO: Test :  focus-->
-            <tip-attachment-bar #workOrderAttachment
-                class="dropdown"
-                [vari]="vari"
-                [(settings)]="workOrderAttachSettings"
-                (saveAttachmentGrp)="saveAttachments($event)"
-                (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:5')"
-            ></tip-attachment-bar>
-        </p>
-        <button id='shopFloorExecutionButton9' class="btn btn-default btn-md pull-right" [hidden]="!domain.selectedWorkOrderData || !domain.selectedWorkOrderData.workOrder || !domain.selectedWorkOrderData.businessUnit" [disabled]="checkWorkOrderStatusNotOpen(domain.selectedWorkOrderData.workOrderStatus)" (click)="orderCloseValidation()" type="button" name="button" attr.title="{{vari[0].ORDER_CLOSE_VERIFICATION}}">{{vari[0].ORDER_CLOSE_VERIFICATION}}</button>
-        <p>{{vari[0].WO_NUMBER}}:
-            <span class="blue-text">{{woNumber}}</span>
-        </p>
-        <p>{{vari[0].PART_NUMBER}}:
-            <span class="blue-text">{{partNumber}}</span>
-        </p>
-        <p>{{vari[0].PART_NUM_DESC}}:
-            <span class="blue-text">{{partNumberDesc}}</span>
-        </p>
-        <p>{{vari[0].PART_REVISION}}:
-            <span class="blue-text">{{partRevision}}</span>
-        </p>
-        <p>{{vari[0].ORDER_QUANTITY}}:
-            <span class="blue-text">{{orderQty}}</span>
-        </p>
-        <p>{{vari[0].ROUTE_REVISION}}:
-            <span class="blue-text">{{routeRevision}}</span>
-        </p>
-        <p>{{vari[0].DATE_ADDED_TO_SYSTEM}}:
-            <span class="blue-text">{{dateInSystem}}</span>
-        </p>
-        <p>{{vari[0].DATE_RELEASED}}:
-            <span class="blue-text">{{dateReleased}}</span>
-        </p>
-        <p>{{vari[0].DATE_COMPLETE_SCHED}}:
-            <span class="blue-text">{{dateCompletionScheduled}}</span>
-        </p>
-        <p>{{vari[0].PLAN_NUMBER}}:
-            <span class="blue-text">{{planNumber}}</span>
-        </p>
-        <p>{{vari[0].PLAN_REVISION}}:
-            <span class="blue-text">{{planRevision}}</span>
-        </p>
-        <p>{{vari[0].ROUTING_NUMBER}}:
-            <span class="blue-text">{{routeNumber}}</span>
-        </p>
-        <p>{{vari[0].ROUTE_CODE}}:
-            <span class="blue-text">{{routeCode}}</span>
-        </p>
-        <p>{{vari[0].MRP_REVISION}}:
-            <span class="blue-text">{{mrpRevision}}</span>
-        </p>
-        <p>{{vari[0].ALTERNATE}}:
-            <span class="blue-text">{{alternate}}</span>
-        </p>
+        <div class="row mt-1">
+            <div class="col-sm-6" *ngIf="sfePwadmin?.allowViewWorkOrderNotes == 'T'">
+                <label >{{vari[0].WO_NOTES}}:</label>
+                <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
+                <tip-attachment-bar #workOrderAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="workOrderAttachSettings"
+                    (saveAttachmentGrp)="saveAttachments($event)"
+                    (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:5')"
+                ></tip-attachment-bar>
+            </div>
+            <div class="col-sm-6">
+                <label >{{vari[0].MANUFACTURING_PLAN_COMMENTS}}:</label>
+                <dx-html-editor id='mfgPlanCommentsId' #mfgPlanCommentsContainer
+                    class="sfe-comments-editor"
+                    [(value)]="mfgPlanComments"
+                    [readOnly]="true"
+                ></dx-html-editor>
+                <tip-attachment-bar #mfgPlanCommentsAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="mfgPlanCommentsAttachSettings"
+                ></tip-attachment-bar>
+            </div>
+        </div>
+        <div class="row mt-1">
+            <div class="col-sm-6">
+                <label >{{vari[0].MANUFACTURING_PLAN_REVISION_CHANGE_COMMENTS}}:</label>
+                <dx-html-editor id='mfgChangeCommentsId' #mfgChangeCommentsContainer
+                    class="sfe-comments-editor"
+                    [(value)]="mfgChangeComments"
+                    [readOnly]="true"
+                ></dx-html-editor>
+                <tip-attachment-bar #mfgChangeCommentsAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="mfgChangeCommentsAttachSettings"
+                ></tip-attachment-bar>
+            </div>
+            <div class="col-sm-6">
+                <label >{{vari[0].WORK_ORDER_CHANGE_EVENT_COMMENTS}}:</label>
+                <dx-html-editor id='woChangeCommentsId' #woChangeCommentsContainer
+                    class="sfe-comments-editor"
+                    [(value)]="woChangeComments"
+                    [readOnly]="true"
+                ></dx-html-editor>
+                <tip-attachment-bar #woChangeCommentsAttachment
+                    class="dropdown"
+                    [vari]="vari"
+                    [(settings)]="woChangeCommentsAttachSettings"
+                ></tip-attachment-bar>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-9">
+                <div class="row">
+                    <p class="col-sm-4">{{vari[0].DATE_ADDED_TO_SYSTEM}}:
+                        <span class="blue-text">{{dateInSystem}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].ROUTING_NUMBER}}:
+                        <span class="blue-text">{{routeNumber}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].PLAN_NUMBER}}:
+                        <span class="blue-text">{{planNumber}}</span>
+                    </p>
+                </div>
+                <div class="row">
+                    <p class="col-sm-4">{{vari[0].DATE_RELEASED}}:
+                        <span class="blue-text">{{dateReleased}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].ROUTE_CODE}}:
+                        <span class="blue-text">{{routeCode}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].PLAN_REVISION}}:
+                        <span class="blue-text">{{planRevision}}</span>
+                    </p>
+                </div>
+                <div class="row">
+                    <p class="col-sm-4">{{vari[0].DATE_COMPLETE_SCHED}}:
+                        <span class="blue-text">{{dateCompletionScheduled}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].ROUTE_REVISION}}:
+                        <span class="blue-text">{{routeRevision}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].HIGHEST_CHANGE_EVENT}}:
+                        <span class="blue-text">{{highestChangeEvent}}</span>
+                    </p>
+                </div>
+                <div class="row">
+                    <p class="col-sm-4">{{vari[0].PART_REVISION}}:
+                        <span class="blue-text">{{partRevision}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].ALTERNATE}}:
+                        <span class="blue-text">{{alternate}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].WORK_ORDER_STATUS}}:
+                        <span class="blue-text">{{workOrderStatus}}</span>
+                    </p>
+                </div>
+                <div class="row">
+                    <p class="col-sm-4">{{vari[0].PART_NUM_DESC}}:
+                        <span class="blue-text">{{partNumberDesc}}</span>
+                    </p>
+                    <p class="col-sm-4">{{vari[0].MRP_REVISION}}:
+                        <span class="blue-text">{{mrpRevision}}</span>
+                    </p>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="row">
+                    <p class="col-sm-12">
+                        <button id='shopFloorExecutionButton9' 
+                            class="btn btn-primary btn-md pull-right" 
+                            [hidden]="isOrderCloseVerificationButtonHidden()" 
+                            [disabled]="checkWorkOrderStatusNotOpen(domain.selectedWorkOrderData.workOrderStatus)" 
+                            (click)="orderCloseValidation()" 
+                            type="button" name="button" attr.title="{{vari[0].ORDER_CLOSE_VERIFICATION}}"
+                        >{{vari[0].ORDER_CLOSE_VERIFICATION}}</button>
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="mru-menu detail-wrapper collapse">
         <p>MRU Menu</p>
