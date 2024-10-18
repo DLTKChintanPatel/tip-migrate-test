@@ -446,7 +446,13 @@ public class NonconformanceReportService {
 
         return response;
     }
-    
+
+    private boolean is5WhySelectedInAnyTab(NcType ncType) {
+        return ncType.getTypePrePopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) || ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue())
+                || ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) || ncType.getTypePurchPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue())
+                || ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue());
+    }
+
     private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
@@ -590,7 +596,7 @@ public class NonconformanceReportService {
 //            ncProcessReport.setShowCreatePre("F");
 //        }
         JRBeanCollectionDataSource nc5WhyPopUpDataSource = null;
-        if(request.isIncludePopUpInformation()) {
+        if(request.isIncludePopUpInformation() && is5WhySelectedInAnyTab(ncType)) {
             List<WhyPopUpDTO> nc5WhyPopUpData = new ArrayList<>();
             List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
 
