@@ -1509,7 +1509,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         if (this.domain.workOrderSerializable) {
                             if (completeAll) {
                                 this.domain.notCompletedSerials = this.domain.notCompletedSerials.filter((x) => {
-                                    return !this.domain.scrapStatusBySerial[x];
+                                    return !this.domain.scrapStatusBySerial.get(x);
                                 });
                                 if (!this.isStepAlreadyReversedFromComplete
                                     && !this.completeAllOpenQtyValidation(this.domain.notCompletedSerials.length)) {
@@ -9299,6 +9299,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType != 'E';
     }
 
+    shouldDrawRedBackgroudForSerial(serial: any): boolean {
+        return this.domain.scrapStatusBySerial.get(serial)
+            || this.domain.failedPreReleaseMaterialSerialNumbers[serial] 
+            || this.domain.failedOpSerialNumbers[serial] 
+            || this.domain.openNcSerialNumbers[serial];
+    }
+    
     getManufacturingPlan(rowData: any) {
         let scope = this.domain.parentScope;
         let params: ManufacturingPlanRequestDTO = {
