@@ -32,14 +32,14 @@
                     <img  src="images/workflow.png" title="Workflow"/>
                 </span>
             
-                 <div class="dropdown module-dropdown" *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
+                 <div class="dropdown module-dropdown">
                     <div  data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
                         id="dropdownAnchor">
                         <a >{{tabWorkFlow == 'TIPQA' ? 'TIPQA' : 'TIPSFE' }}
-                            <span><i class="glyphicon glyphicon-chevron-down workflow-dropdown-arrow"></i></span>
+                            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer"><i class="glyphicon glyphicon-chevron-down workflow-dropdown-arrow"></i></span>
                         </a>
                   </div>
-                <ul class="dropdown-menu">
+                <ul class="dropdown-menu" *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
                     <li [hidden]="tabWorkFlow === 'TIPQA'">
                         <a (click)="switchApplication()">TIPQA</a>
                     </li>
