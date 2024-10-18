@@ -14,27 +14,20 @@
         <div class="row">
             <div class="col-sm-3">
                 <div class="row">
-                    <div [hidden]="domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
-                        <label >{{vari[0].WORK_ORDER}}</label>
-                        <button id='workInstructionButton1' class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
-                            {{vari[0].HEADER}}
-                        </button>
-                        <div class="input-group add-on" style="width: 100%;">
+                    <div class="col-sm-12 has-feedback">
+                        <label> {{ domain.workInstructions.queryType == 'routing' ? vari[0].ROUTE_CODE : vari[0].WORK_ORDER }} </label>
+                        <span class="sfe-clear-refresh-button">
+                            <button id='workInstructionButton3' class="btn btn-default" [disabled]="true" title="Clear" (click)="clear(domain.workInstructions.queryType)">
+                                <i class="glyphicon glyphicon-erase "></i>
+                            </button>
+                            <button id='workInstructionButton4' class="btn btn-default" [disabled]="domain.recordEdited || domain.workInstructions.recordEdited" title="Refresh" (click)="refresh(domain.workInstructions.queryType)">
+                                <i class="glyphicon glyphicon-refresh "></i>
+                            </button>
+                        </span>
+                        <div [hidden]="domain.workInstructions.queryType == 'routing'" class="input-group add-on" style="width: 100%;">
                             <input id='workInstruction1' type="text" class="form-control input" [disabled]="true" [(ngModel)]="domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:0')"/>
-                            <!-- <datalist id="workOrderMRUList">
-                                <option ng-repeat="workOrderMRUData in workOrderMRUValues" value="{{workOrderMRUData}}"></option>
-                            </datalist>
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" *ngIf="domain.workInstructions.header.approvalStatus == 'NEW'" (click)="openWorkOrderFindForm()">
-                                <i class="fa fa-ellipsis-v" />
-                            </span> -->
                         </div>
-                    </div>
-                    <div [hidden]="domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">
-                        <label >{{vari[0].ROUTE_CODE}}</label>
-                        <button id='workInstructionButton2' class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
-                            {{vari[0].HEADER}}
-                        </button>
-                        <div class="input-group add-on" style="width: 100%;">
+                        <div [hidden]="domain.workInstructions.queryType != 'routing'" class="input-group add-on" style="width: 100%;">
                             <input id='workInstruction2' type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" [(ngModel)]="domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:1')"/>
                             <datalist id="routeCodeMRUList">
                                 <option *ngFor="let routeCodeMRUData of routeCodeMRUValues" value="{{routeCodeMRUData}}"></option>
@@ -45,14 +38,6 @@
                         </div>
                     </div>
                     <div class="col-sm-12  has-feedback">
-                        <label>{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
-                        <span>
-                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="planApprovalTypeDisabled()" class="form-control input" id="approvalTypeList">
-                                <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
-                            </select>
-                        </span>
-                    </div>
-                    <div *ngIf="displayDetail" class="col-sm-12  has-feedback">
                         <label >{{vari[0].PART_NUMBER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input id='workInstruction3' type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" [(ngModel)]="domain.workInstructions.header.partNumber" (blur)="headerPartNumberChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:2')"/>
@@ -64,61 +49,11 @@
                             </span>
                         </div>
                     </div>
-                    <div *ngIf="displayDetail" class="col-sm-12  has-feedback" [hidden]="domain.workInstructions.queryType == 'routing'">
-                        <label>{{vari[0].APPROVAL_STATUS}}</label>
-                        <div class="input-group add-on" style="width: 100%;">
-                            <input id='workInstruction4' type="text" class="form-control input" [disabled]="true" [(ngModel)]="domain.workInstructions.header.approvalStatus" capitalize="true"/>
-                        </div>
-                    </div>
                 </div>
             </div>
-            <div class="col-sm-9 col-xs-12" style="padding-top: 23px">
-                <div class="row" style="margin-left: 5px;">
-                    <button id='workInstructionButton3' class="btn btn-default" [disabled]="true" title="Clear" (click)="clear(domain.workInstructions.queryType)">
-                        <i class="glyphicon glyphicon-erase "></i>
-                    </button>
-                    <button id='workInstructionButton4' class="btn btn-default" [disabled]="domain.recordEdited || domain.workInstructions.recordEdited" title="Refresh" (click)="refresh(domain.workInstructions.queryType)">
-                        <i class="glyphicon glyphicon-refresh "></i>
-                    </button>
-                    <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
-                        {{vari[0].MASS_UPDATE}}
-                    </button>
-                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" 
-                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
-                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (click)="changeEvent()">
-                        {{vari[0].CHANGE_EVENT}}
-                    </button>
-                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()"
-                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
-                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (mousedown)="cancelChangeEvent()"
-                        attr.title="{{vari[0].CANCEL_CHANGE_EVENT}}">
-                        {{vari[0].CANCEL_CHANGE_EVENT}}
-                    </button>
-                    <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()"
-                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
-                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')">
-                        {{vari[0].CHANGE_REPORT}}
-                    </button>
-                    <!-- <button id='workInstructionButton9' class="btn btn-md" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">
-                        {{vari[0].HEADER}}
-                    </button> -->
-                </div>
-                <div [hidden]="domain.workInstructions.queryType != 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
-                    <div class="col-sm-4">
-                        <label >{{vari[0].ROUTING_NUMBER}}</label>
-                        <div>
-                            <input type="text" validate-number class="form-control input" id="routingNumber"  [disabled]="domain.workInstructions.queryType != 'routing'" [(ngModel)]="domain.workInstructions.header.routingNumber" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:3')"/>
-                        </div>
-                    </div>
-                </div>
-                <div [hidden]="domain.workInstructions.queryType == 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
-                    <div class="col-sm-4">
-                        <label>{{vari[0].CHANGE_EVENT_NUMBER}}</label>
-                        <div>
-                            <input type="text" validate-number class="form-control input" id="changeEventNum"  [disabled]="true" [(ngModel)]="domain.workInstructions.header.changeEventNum" />
-                        </div>
-                    </div>
-                    <div class="col-sm-5">
+            <div class="col-sm-9 col-xs-12">
+                <div class="row">
+                    <div [hidden]="domain.workInstructions.queryType == 'routing'" class="col-sm-5" style="margin-top: 23px;">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" attr.title="{{vari[0].HOLD_STEP}}">{{vari[0].HOLD_STEP}}</legend>
                             <div class="row">
@@ -136,30 +71,130 @@
                             </div>
                         </fieldset>
                     </div>
+                    <div [hidden]="domain.workInstructions.queryType != 'routing'" class="col-sm-5" style="margin-top: 14px;">
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <label >{{vari[0].ROUTING_NUMBER}}</label>
+                                <div>
+                                    <input type="text" validate-number class="form-control input" id="routingNumber"  [disabled]="domain.workInstructions.queryType != 'routing'" [(ngModel)]="domain.workInstructions.header.routingNumber" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:3')"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-7">
+                        <div class="row" style="margin-top: 5px;">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <button id='workInstructionListButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrev()" (click)="firstRecord()">
+                                        <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                                    </button>
+                                    <button id='workInstructionListButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
+                                        <i class="glyphicon glyphicon-backward noMargin"></i>
+                                    </button>
+                                    <button id='workInstructionListButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
+                                        <i class="glyphicon glyphicon-forward noMargin"></i>
+                                    </button>
+                                    <button id='workInstructionListButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNext()" (click)="lastRecord()">
+                                        <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top: 14px;">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
+                                        {{vari[0].MASS_UPDATE}}
+                                    </button>
+                                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" 
+                                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
+                                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (click)="changeEvent()">
+                                        {{vari[0].CHANGE_EVENT}}
+                                    </button>
+                                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()"
+                                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
+                                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (mousedown)="cancelChangeEvent()"
+                                        attr.title="{{vari[0].CANCEL_CHANGE_EVENT}}">
+                                        {{vari[0].CANCEL_CHANGE_EVENT}}
+                                    </button>
+                                    <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()"
+                                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
+                                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')">
+                                        {{vari[0].CHANGE_REPORT}}
+                                    </button>
+                                    <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                        *ngIf="domain.workInstructions.queryType != 'routing'"
+                                        (click)="saveChangeComments()" type="button" title="{{vari[0].SAVE}}">
+                                        {{vari[0].SAVE}}
+                                    </button>
+                                    <button id='workInstructionCancelButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                        *ngIf="domain.workInstructions.queryType != 'routing'"
+                                        (click)="cancelChangeComments()" type="button" title="{{vari[0].CANCEL}}">
+                                        {{vari[0].CANCEL}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="row" style="margin-left: 5px;">
-                    <!-- <button id='workInstructionButton10' class="btn btn-default" [disabled]="false" title="" (click)="">
-                        <i class="glyphicon glyphicon-tasks "></i>
-                    </button> -->
-                </div>
-                <!-- <div *ngIf="displayDetail" class="row" style="margin-left: -5px;margin-top: 5px;">
-                    <button id='workInstructionButton11' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
-                        {{vari[0].MASS_UPDATE}}
-                    </button>
-                </div> -->
             </div>
         </div>
-        <div class="row" [hidden]="domain.workInstructions.queryType != 'workOrder' || !displayDetail">
-            <div class="col-sm-3  has-feedback">
-                <label>{{vari[0].PLAN_NUMBER}}</label>
-                <div class="input-group add-on" style="width: 100%;">
-                    <input id='workInstruction5' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planNumber" [disabled]="true"  />
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="row" [hidden]="domain.workInstructions.queryType != 'workOrder'">
+                    <div class="col-sm-3 has-feedback">
+                        <label>{{vari[0].PLAN_NUMBER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='workInstruction5' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planNumber" [disabled]="true"  />
+                        </div>
+                    </div>
+                    <div class="col-sm-3 has-feedback">
+                        <label>{{vari[0].PLAN_REVISION}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='workInstruction6' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planRevision" [disabled]="true" />
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>{{vari[0].CHANGE_EVENT_NUMBER}}</label>
+                        <div>
+                            <input type="text" validate-number class="form-control input" id="changeEventNum"  [disabled]="true" [(ngModel)]="domain.workInstructions.header.changeEventNum" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 has-feedback">
+                        <label>{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                        <span>
+                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="planApprovalTypeDisabled()" class="form-control input" id="approvalTypeList">
+                                <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
+                            </select>
+                        </span>
+                    </div> 
+                    <div class="col-sm-6 has-feedback" [hidden]="domain.workInstructions.queryType == 'routing'">
+                        <label>{{vari[0].APPROVAL_STATUS}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='workInstruction4' type="text" class="form-control input" [disabled]="true" [(ngModel)]="domain.workInstructions.header.approvalStatus" capitalize="true"/>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-sm-3  has-feedback">
-                <label>{{vari[0].PLAN_REVISION}}</label>
-                <div class="input-group add-on" style="width: 100%;">
-                    <input id='workInstruction6' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.header.planRevision" [disabled]="true" />
+            <div class="col-sm-6">
+                <div [hidden]="domain.workInstructions.queryType != 'workOrder'">
+                    <label>{{vari[0].CHANGE_COMMENTS}}</label>
+                    <label (click)="openZoomMemoFormChangeComments()" 
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" 
+                        class="form-control-feedback glyphicon glyphicon-fullscreen"
+                    ></label>
+                    <dx-html-editor id='woChangeCommentsContainerId' #changeCommentsContainer
+                        [ngStyle]="{'resize': isChangeCommentsDisabled() ? '' : 'vertical'}"
+                        [(value)]="domain.workInstructions.header.changeCommentsText"
+                        [readOnly]="isChangeCommentsDisabled()">
+                    </dx-html-editor>
+                    <tip-attachment-bar #changeCommentsAttachment
+                        [vari]="vari"
+                        [(settings)]="domain.changeCommentsAttachSettings"
+                        (saveAttachmentGrp)="saveChangeCommentsAttachments($event)">
+                    </tip-attachment-bar>
                 </div>
             </div>
         </div>
@@ -355,3 +390,4 @@
 <!-- <tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form> -->
 <tip-step-order-find-form [lang]="vari[0]" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>
 <tip-download-file [vari]="vari"></tip-download-file>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>

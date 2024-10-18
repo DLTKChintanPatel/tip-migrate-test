@@ -944,6 +944,22 @@ public class WorkOrderController {
         return response;
     }
 
+    @RequestMapping(value = "/workOrderChangeCommentsSaveOrUpdate", method = RequestMethod.PUT)
+    public WorkInstChangeEventResponseDTO workOrderChangeCommentsSaveOrUpdate(@RequestBody WorkInstChangeEventRequestDTO req) {
+        WorkInstChangeEventResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.workOrderChangeCommentsSaveOrUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstChangeEventResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "api/autoAssignCustSerialNumbers", method = RequestMethod.PUT)
     public SuccessDTO apiAssignCustSerialNumbers(@RequestBody WorkOrderRequestDTO req) {
         SuccessDTO response = null;

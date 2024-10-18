@@ -312,6 +312,16 @@
                 <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
             </column>
         </property>
+        <property name="changeCommentsMtsn" type="java.lang.Long">
+            <column name="CHANGE_COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Stores the mapping to Change Comments from SFE Work Instruction.</comment>
+            </column>
+        </property>
+        <property name="attachGrpChangeComments" type="java.lang.Long">
+            <column name="ATTACH_GRP_CHANGE_COMMENTS" precision="10" scale="0">
+                <comment>Stores the mapping to Change Comments Attachment Files from SFE Work Instruction.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
