@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefinedOrEmptyString   } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -628,7 +628,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(this.tipSharedService.stateInfoService.getCurrentState() == "app.nctypesetup.nctypesetuppopup") {
             return Promise.resolve(true);
         }
-        
+
         if(this.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.validateCaConclusionPopupDataBeforeSaving();
         } else if(this.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
@@ -962,17 +962,17 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
 
         let doesEmptyRequiredFieldExists: boolean = false;
-        if (isNullOrUndefinedOrEmptyString(this.currentPopupData["inspectionType"])) {
+        if (isNullOrEmptyZeroAsNotNull(this.currentPopupData["inspectionType"])) {
             doesEmptyRequiredFieldExists = true;
-        } else if(isNullOrUndefinedOrEmptyString(this.currentPopupData["workCenter"])) {
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["workCenter"])) {
             doesEmptyRequiredFieldExists = true;
-        } else if(isNullOrUndefinedOrEmptyString(this.currentPopupData["escapeType"])) {
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["escapeType"])) {
             doesEmptyRequiredFieldExists = true;
-        } else if(isNullOrUndefinedOrEmptyString(this.currentPopupData["shopResp"])) {
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["shopResp"])) {
             doesEmptyRequiredFieldExists = true;
-        } else if(isNullOrUndefinedOrEmptyString(this.currentPopupData["respForDefect"])) {
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["respForDefect"])) {
             doesEmptyRequiredFieldExists = true;
-        } else if(isNullOrUndefinedOrEmptyString(this.currentPopupData["comOrMil"])) {
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["comOrMil"])) {
             doesEmptyRequiredFieldExists = true;
         }
 
