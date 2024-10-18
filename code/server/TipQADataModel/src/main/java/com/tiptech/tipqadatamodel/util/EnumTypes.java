@@ -1393,7 +1393,7 @@ public final class EnumTypes {
         NC_CLOSURE_POPUP_1(17),
         NC_FAILURE_LEVEL_POPUP(62),
         CA_DISCREPANCY_POPUP_1(34),
-        FIVE_WHY_POPUP(82),
+        FIVE_WHY_POPUP(84),
         CA_GENERIC_POPUP_2(35),
         NC_CUST_INTERFACE_POPUP(63),
         NC_CUSTOMER_INTERFACE_POPUP_2(79),
