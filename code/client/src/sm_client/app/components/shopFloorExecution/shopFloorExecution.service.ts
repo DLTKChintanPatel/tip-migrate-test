@@ -93,6 +93,7 @@ import { TcmInventoryWorkOrderDataDTO } from "../../common/dataservice/dto/TcmIn
 import { Observable } from "rxjs";
 import { ItemMasterResponseDTO } from "../../common/dataservice/dto/itemMasterResponseDTO.model";
 import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryListDTO.model";
+import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -575,6 +576,10 @@ export class ShopFloorExecutionService {
 
     changeWorkOrderStatusToWIPIfRel(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
         return this.angularDataService.changeWorkOrderStatusToWIPIfRel(params).pipe(map(response => response.body));
+    }
+
+    getManufacturingPlan (params: ManufacturingPlanRequestDTO) {
+        return this.angularDataService.getManufacturingPlan(params).pipe(map(response => response.body ));
     }
     
     getTimeLapseNonSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {

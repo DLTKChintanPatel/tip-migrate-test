@@ -83,4 +83,6 @@ export interface SfeWorkOrderDTO extends BaseInterface {
     shopFloorHeaderMtsn?: number;
     shopFloorHeaderAttachGrp?: number;
     shopFloorHeaderEnable?: string;
+    changeCommentsMtsn?: number;
+    attachGrpChangeComments?: number;
 }

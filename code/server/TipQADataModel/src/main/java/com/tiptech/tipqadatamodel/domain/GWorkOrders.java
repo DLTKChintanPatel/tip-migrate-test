@@ -114,8 +114,9 @@ public class GWorkOrders  extends DomainBase {
     private String csInvtAbbrv;
     private Long approvalMtsn;
     private Long attachGrpAppr;
-
     private long routeNumber;
+    private Long changeCommentsMtsn;
+    private Long attachGrpChangeComments;
 
     public GWorkOrders() {
         super();
@@ -745,6 +746,22 @@ public class GWorkOrders  extends DomainBase {
 
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public Long getChangeCommentsMtsn() {
+        return changeCommentsMtsn;
+    }
+
+    public void setChangeCommentsMtsn(Long changeCommentsMtsn) {
+        this.changeCommentsMtsn = changeCommentsMtsn;
+    }
+
+    public Long getAttachGrpChangeComments() {
+        return attachGrpChangeComments;
+    }
+
+    public void setAttachGrpChangeComments(Long attachGrpChangeComments) {
+        this.attachGrpChangeComments = attachGrpChangeComments;
     }
 
     @Override
