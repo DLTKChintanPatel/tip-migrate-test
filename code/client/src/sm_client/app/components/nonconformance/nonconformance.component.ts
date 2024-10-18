@@ -3235,6 +3235,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
     }
 
+    ncPopupDataClickCancel() : void {
+        this.domain.dispatchEvent("POP_UP_DATA_CANCEL_CLICKED");
+    }
+
     loadPopupCodeSetupData(): void {
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit

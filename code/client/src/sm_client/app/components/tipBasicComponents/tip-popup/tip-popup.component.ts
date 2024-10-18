@@ -40,6 +40,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() moduleType: any;
     @Output() onOkClicked = new EventEmitter<popupOkClickType>();
+    @Output() onCancelClicked = new EventEmitter<void>();
     angularDataService: AngularDataService;
     userData: any;
     name: string;
@@ -387,6 +388,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.dataEdited = false;
         this.activeTabTitle?.classList.remove('active');
         this.isDataSaveEnabled = true;
+        this.onCancelClicked.emit();
     }
 
     clickAudit() {
