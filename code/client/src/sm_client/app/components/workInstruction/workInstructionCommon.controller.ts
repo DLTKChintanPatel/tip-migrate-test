@@ -272,7 +272,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         return new Promise<boolean>((resolve, reject) => {
             let params = {
                 "workOrder":    req.workOrder,
-                // "routeRev":     req.routeRev,
+                "routeRev":     req.routeRev,
                 "businessUnit": this.userData.businessUnit
             };
     

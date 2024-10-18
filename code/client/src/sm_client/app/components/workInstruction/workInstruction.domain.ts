@@ -73,6 +73,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     gridSettings: any;
     woListGridData: WorkOrderQueryResult[];
     routeListGridData: RoutingListDTO[];
+    auditTrailRouteRev: number | null;
+    maxRouteRev: number | null;
 
     // 4619
     serialNumbers: any;
