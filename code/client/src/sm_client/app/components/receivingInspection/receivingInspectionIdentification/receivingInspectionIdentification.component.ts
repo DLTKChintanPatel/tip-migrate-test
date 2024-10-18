@@ -354,8 +354,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+
+            this.elementComponentList.changes.subscribe(() => {
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            });
         });
     }
 
