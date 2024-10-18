@@ -275,7 +275,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.clear();
         }
 
-        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        this.elementComponentList.changes.subscribe(() => {
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        });
 
         if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 

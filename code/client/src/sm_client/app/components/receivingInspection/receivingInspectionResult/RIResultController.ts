@@ -308,13 +308,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         this.defaultUiFields();
         this.loadUiExisting().then(()=>{
-            let uiView = this.getUILayoutView();
-            this.domain.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(uiView);
-            this.initUISortingOptions();
-            this.loadCustomElementsData();
+            let uiView: TipQaUiElement[][] = this.getUILayoutView();
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
             });
+            this.domain.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(uiView);
+            this.initUISortingOptions();
+            this.loadCustomElementsData();
             if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
