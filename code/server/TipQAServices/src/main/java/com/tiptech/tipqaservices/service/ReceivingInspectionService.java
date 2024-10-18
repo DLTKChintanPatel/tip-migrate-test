@@ -2348,7 +2348,7 @@ public class ReceivingInspectionService {
             errSet.add(riSetup.getSrStatusPrevent3());
         }
 
-        if(!"O".equals(riRecord.getIitype()) && (warnSet.size() > 0 || errSet.size() > 0)) {
+        if((warnSet.size() > 0 || errSet.size() > 0)) {
                 FindSupplierRequestDTO supReqDTO = new FindSupplierRequestDTO();
                 supReqDTO.setBusinessUnit(riRecord.getBusinessUnit());
                 supReqDTO.setSupplier(riRecord.getSupplier());
