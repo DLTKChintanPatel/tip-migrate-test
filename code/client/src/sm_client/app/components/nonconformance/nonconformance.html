@@ -1038,7 +1038,7 @@
     
 <nc-work-flow-hold-status-prompt lang="vari[0]" *ngIf="domain.ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
 <tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>
-<tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="ncPopuDataClickOk($event)"></tip-popup>
+<tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
     
     
     
