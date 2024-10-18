@@ -26,6 +26,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
 import { prepareSingularMessage } from '../../utils/tipUtils';
+import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -345,8 +346,13 @@ import { prepareSingularMessage } from '../../utils/tipUtils';
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = this.valueChanged.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentbarWithTextareaSegmentModified.bind(this);
         }
+    }
+
+    attachmentbarWithTextareaSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
+        element.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.valueChanged();
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
@@ -473,7 +479,13 @@ import { prepareSingularMessage } from '../../utils/tipUtils';
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoText( dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "RI" ).then( data => {
+                                    let params: MemoRequestDTO = {
+                                        "businessUnit": this.userData.businessUnit,
+                                        "moduleType":   isFromOtherModule ? moduleName : "RI",
+                                        "rStatus":      'A',
+                                        "mtsn":         dataFromDb[i].textMtsn
+                                    };
+                                    this.receivingInspectionService.getMemoText(params).subscribe(data => {
                                         let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
@@ -1595,6 +1607,13 @@ import { prepareSingularMessage } from '../../utils/tipUtils';
                                 resolve([]);
                             });
                         }
+                    });
+                });
+                Promises.push(promise);
+            } else if(this.domain.isResultsTabEdited) {
+                let promise = new Promise((resolve, reject) => {
+                    this.saveCustomElementsData().then(() => {
+                        resolve([]);
                     });
                 });
                 Promises.push(promise);
