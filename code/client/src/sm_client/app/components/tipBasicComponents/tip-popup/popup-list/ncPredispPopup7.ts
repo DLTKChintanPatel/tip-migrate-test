@@ -209,8 +209,8 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClass":             "col-sm-7 form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyleLabel":       {'left': '-12%'},
-                "cssStyle":            {'left': '-11.75%'},
+                "cssStyleLabel":        {'left': '-12%'},
+                "cssStyle":             {'left': '-11.75%'},
             },
             {
                 "id":                   "ncPredispPopup7MajMin",
