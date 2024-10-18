@@ -1363,7 +1363,7 @@
                         <div class="col-sm-5">
                             <label>{{vari[0].UNASSIGNED}}</label>
                             <select style="width:100%" id="unassignedSerial" size="15" multiple >
-                                <option *ngFor="let options of domain.serialNumbers" [value]="options" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial[options] || domain.failedPreReleaseMaterialSerialNumbers[options] || domain.failedOpSerialNumbers[options] || domain.openNcSerialNumbers[options] }" [disabled]="domain.scrapStatusBySerial[options]">
+                                <option *ngFor="let options of domain.serialNumbers" [value]="options" [ngClass]="{ 'red-bg' : shouldDrawRedBackgroudForSerial(options) }" [disabled]="domain.scrapStatusBySerial.get(options)">
                                     {{options}}
                                 </option>
                             </select>
