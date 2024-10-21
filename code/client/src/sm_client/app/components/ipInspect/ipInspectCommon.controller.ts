@@ -1206,7 +1206,7 @@ export class IpInspectCommonController extends BaseComponentController {
         value = Number(value);
         return Number(value.toFixed(precision));
     }
-    requireTextValidation(ipType, rows) {
+    requireTextValidation(ipType: IpType, rows: InspectionSaveCritDTO[]) {
         //Require Text to be entered in results feild
         return new Promise(( resolve, reject ) => {
             let failedCriterias = "";
