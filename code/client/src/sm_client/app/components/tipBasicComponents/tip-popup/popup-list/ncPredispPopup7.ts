@@ -215,7 +215,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
             {
                 "id":                   "ncPredispPopup7MajMin",
                 "elementType":          "tippopupdropdown",
-                "displayLabelID":       "MAJOR_MINOR",
+                "displayLabelID":       "MAJOR_MINOR~",
                 "isVisible":            true,
                 "dropdownselection":    "majMinList",
                 "isReadOnly":           self.screenIsViewOnly,
