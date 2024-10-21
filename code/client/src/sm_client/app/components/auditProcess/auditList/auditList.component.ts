@@ -146,11 +146,11 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         else {
              this.refreshData();  
         }
-        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
             this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentAuditRecordIndex].amsn);
         }
     }
-    
+
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
         this.domain.setSelectedListRow(rowData);
