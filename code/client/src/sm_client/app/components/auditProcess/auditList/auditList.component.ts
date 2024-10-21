@@ -150,6 +150,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentAuditRecordIndex].amsn);
         }
     }
+    
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
         this.domain.setSelectedListRow(rowData);
