@@ -2260,11 +2260,8 @@ public class ReceivingInspectionService {
         if(!"O".equals(riRecord.getIitype())
                 || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiLoc()))) {
             validationType = ValidationType.fromString(riSetup.getLocationValidate());
-            if( StringUtils.isNotEmpty(req.getLocation())) {
-                riRecord.setLocation(req.getLocation());
-            }
             resultPair = validationService.validateLocation(
-                    session, riRecord.getLocation(), businessUnit, validationType,
+                    session, req.getLocation(), businessUnit, validationType,
                     EnumTypes.MODULE_NAME.RI, "F", null);
             addThisFailure(fails, resultPair, validationType, "location", warningsAccepted);
         }
