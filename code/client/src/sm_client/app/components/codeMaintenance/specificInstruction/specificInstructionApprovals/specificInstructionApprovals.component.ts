@@ -70,7 +70,6 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     }
 
     performPostNavigationOperationOnMfgPlan(self: any) {
-        //self.domain.clearDomain();
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
