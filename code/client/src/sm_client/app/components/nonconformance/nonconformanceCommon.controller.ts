@@ -2321,4 +2321,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
         };
     }
+
+    doesPwAdminAllowEditWithoutRevese(status: string): boolean {
+        return status === 'CLS' ? this.domain.getPwAdmin().alwEditWoRevCls === 'T' : this.domain.getPwAdmin().alwEditWoRev === 'T';
+    }
 }
