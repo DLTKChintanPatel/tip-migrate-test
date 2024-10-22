@@ -3976,7 +3976,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     canEditPopupWithoutrevesing(status: string): boolean {
         return this.ncType.editPopupWoReverseWpd === 'T' 
-        && this.doesPwAdminAllowEditWithoutRevese(status);
+            && this.doesPwAdminAllowEditWithoutRevese(status);
     }
 
     initializePopup75AndLoadData(): void {
