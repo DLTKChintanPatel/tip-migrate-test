@@ -1783,7 +1783,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             additionalParams.modalWidth = "1100px";
         } else if (popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
-            additionalParams.modalWidth = "1500px";
+            additionalParams.modalWidth = "1700px";
         }
 
         return additionalParams;
