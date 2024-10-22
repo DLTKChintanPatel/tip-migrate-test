@@ -23,18 +23,14 @@ export class SnParamsCommonController extends BaseComponentController {
         return this.isSnParamsModuleViewOnly();
     }
 
-    checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
-        let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.snparams")) {
-            return true;
-        }
-        return false;
+    allowStateChange(goingToState: string): boolean {
+        let notAllowedStateWithoutSave = ["app.snparams.snparamshistlist", "app.snparams.snparamsuiconfig.tcdetail"];
+        return this.domain.saveDataDisable || (goingToState.includes("app.snparams") && !notAllowedStateWithoutSave.includes(goingToState));
     }
 
     dataChanged(): void {
         this.domain.saveDataDisable = false;
         this.domain.dataChanged = true;
-        this.domain.saveDataDisable = false;
         this.domain.recordNotEditing = false;
         this.domain.dispatchEvent('RECORD_EDITABLE');
     }
