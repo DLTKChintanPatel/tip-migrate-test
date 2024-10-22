@@ -8,7 +8,7 @@ import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMas
 import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "../../utils/objectUtils";
 import { SrCategoryDTO } from "../../common/dataservice/dto/srCategoryDTO.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { firstValueFrom } from "../../utils/observableUtils";
@@ -810,6 +810,31 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {
         this.zoomMemoForm.openZoomMemoForm(element);
+    }
+
+    updateCustomElementValidations(): void {
+        if (this.lookUpUIElementById) {
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+
+    isElementValid(element: TipQaUiElement, smRecord: any): boolean {
+        if (element.isRequired && 
+            ((element.isCustomElement && isNullOrEmptyZeroAsNotNull(this.customElementData[element.bindValue]))||
+            (!element.isCustomElement && isNullOrEmptyZeroAsNotNull(smRecord[element.id])) ||
+            (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F'))) {
+            
+            return false;
+        }
+
+        return true;
     }
 
 }
