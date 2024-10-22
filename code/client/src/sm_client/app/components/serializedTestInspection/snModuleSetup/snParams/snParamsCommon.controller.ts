@@ -65,9 +65,9 @@ export class SnParamsCommonController extends BaseComponentController {
         return this.domain.localizationService && this.domain.localizationService.edited;
     }
 
-    setRecord ( record ) {
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+    setRecord(record: ExtendedSnSetupDTO) {
+        this.domain.selectedListRow = lodash.cloneDeep(record);
+        this.domain.originalRecord = lodash.cloneDeep(record);
         this.resetFlags();
         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED')
     }
