@@ -1424,6 +1424,12 @@
                             <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="woNumber" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
                         </div>
                     </div>
+                    <div class="row" *ngIf="isFromPartialBatchComplete">
+                        <div class="col-xs-6">
+                            <label for="serialBatchNumber" >{{vari[0].BATCH_NUMBER}}</label>
+                            <input type="text" class="form-control" style="width: 250px" id="serialBatchNumber" [value]="domain.currentSelectedBatch?.batchNumber" readonly>
+                        </div>
+                    </div>
                     <div class="row" style="padding-top:10px">
                         <div class="col-sm-5">
                             <label>{{vari[0].UNASSIGNED}}</label>
@@ -1434,16 +1440,16 @@
                             </select>
                         </div>
                         <div class="col-sm-2 text-center" style="margin-top: 100px">
-                            <div>
+                            <div *ngIf="!isFromPartialBatchComplete">
                                 <button id='shopFloorExecutionButton86' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
                             </div>
-                            <div>
+                            <div *ngIf="!isFromPartialBatchComplete">
                                 <button id='shopFloorExecutionButton87' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                             </div>
-                            <div>
+                            <div *ngIf="!isFromPartialBatchComplete">
                                 <button id='shopFloorExecutionButton88' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
                             </div>
-                            <div>
+                            <div *ngIf="!isFromPartialBatchComplete">
                                 <button id='shopFloorExecutionButton89' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
                             </div>
                         </div>
@@ -1457,7 +1463,7 @@
 
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" *ngIf="!isFromPartialBatchComplete">
                         <div style="padding-top:10px">
                             <input id="inputAssignedSerial" (keydown.enter)="inputSerial()" (keydown.tab)="inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                         </div>
@@ -1467,8 +1473,10 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='shopFloorExecutionButton90' type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="serialNumberCompletionModalClickCancel()">{{vari[0].CANCEL}}</button>
-                    <button id='shopFloorExecutionButton91' type="button" [disabled]="!domain.assignedSerialNumbers || domain.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="callAllocateSerialNumbers()">{{vari[0].OK}}</button>
+                    <button id='shopFloorExecutionButton90' type="button" class="btn btn-sm btn-default" data-dismiss="modal" 
+                        (click)="!isFromPartialBatchComplete && serialNumberCompletionModalClickCancel()">{{vari[0].CANCEL}}</button>
+                    <button id='shopFloorExecutionButton91' type="button" [disabled]="!domain.assignedSerialNumbers || domain.assignedSerialNumbers.length < 1" 
+                        class="btn btn-sm btn-primary" data-dismiss="modal" (click)="!isFromPartialBatchComplete && callAllocateSerialNumbers()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -2974,17 +2982,27 @@
                         <h5 class = "modal-title text-center">{{vari[0].SHOP_DATA_BATCH_RECORDS}}</h5>
                         <div class = "row">
                             <div class = "col-md-6">
-                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
-                                <input type="text" id="label" class="form-control" name="none" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
+                                <div class="col-md-6">
+                                    <button id='shopFloorExecutionButton248' type="button" class="btn btn-primary" style="margin-top: 20px;" 
+                                        [disabled]="!domain.workOrderSerializable || !domain.currentSelectedBatch?.batchNumber" 
+                                        (click)="openSelectSerialModal(null, true, true)">
+                                        {{vari[0].SERIAL_NUMBERS}}
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
+                                    <input type="text" id="label" class="form-control" name="none" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly 
+                                        (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
+                                </div>
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="col-md-6">
-                                    <label >{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
+                                    <label class="wrap-lablel">{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
                                     <input id='shopFloorExecution62' type="text" readonly class="form-control"
                                     [value]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                                 </div>
                                 <div class="col-md-6">
-                                    <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
+                                    <label class="wrap-lablel">{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
                                     <input id='shopFloorExecution63' type="text" validate-number min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
                                     (keypress)="limitKeyPress($event)">
                                 </div>
@@ -3012,7 +3030,7 @@
                     </div>
                     <div class="modal-footer">
                         <button id='shopFloorExecutionButton172' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="completePartialModalClickCancel()" >{{vari[0].CANCEL}}</button>
-                        <button id='shopFloorExecutionButton173' type="button" class="btn btn-primary" [disabled]="isNullOrEmpty(domain.currentSelectedBatch.batchNumber) && !updatePctCmplt" (click)="completePartialModalClickOK(false)" >{{vari[0].OK}}</button>
+                        <button id='shopFloorExecutionButton173' type="button" class="btn btn-primary" [disabled]="!canPartiallyCompleteBatch()" (click)="completePartialModalClickOK(false)" >{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
