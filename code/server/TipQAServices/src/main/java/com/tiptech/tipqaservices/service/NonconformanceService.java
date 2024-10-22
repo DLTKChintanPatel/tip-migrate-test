@@ -4470,10 +4470,10 @@ public class NonconformanceService {
             nclineUpdate.setDetailTaskPlanReq("F");
         }
         nclineUpdate.setIsLetterDeleted("F");
-        nclineUpdate.setAttachmentGrpInvestigation(0);
-        nclineUpdate.setInvestigationMtsn(0L);
-        nclineUpdate.setIsAttachmentRevised("F");
-        nclineUpdate.setIsInvestAttachmentRevised("F");
+        nclineUpdate.setAttachmentGrpInvestigation(isNull(nclineUpdate.getAttachmentGrpInvestigation()) ? 0 : nclineUpdate.getAttachmentGrpInvestigation());
+        nclineUpdate.setInvestigationMtsn(isNull(nclineUpdate.getInvestigationMtsn()) ? 0L : nclineUpdate.getInvestigationMtsn());
+        nclineUpdate.setIsAttachmentRevised(isNull(nclineUpdate.getIsAttachmentRevised()) ? "F" : nclineUpdate.getIsAttachmentRevised());
+        nclineUpdate.setIsInvestAttachmentRevised(isNull(nclineUpdate.getIsInvestAttachmentRevised()) ? "F" : nclineUpdate.getIsInvestAttachmentRevised());
      }
 
      public ValidatePartNumberResponseDTO validatePartNumber(ValidatePartNumberRequestDTO req){
