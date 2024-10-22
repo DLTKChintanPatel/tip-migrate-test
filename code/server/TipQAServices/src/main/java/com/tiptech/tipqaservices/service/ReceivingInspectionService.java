@@ -1680,13 +1680,13 @@ public class ReceivingInspectionService {
                     groupOrd = sorted.get(key);
                     Set<String> clauses = new HashSet<>();
                     List<String> poClauses = null;
-                    if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+                    if(!isNullorEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
                         poClauses = purchasingDetailDAO.getClauseCodesWithHeader(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
                     }
                     if(poClauses != null) {
                         clauses.addAll(poClauses);
                     }
-                    if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+                    if(!isNullorEmpty(riRecord.getPartGroup())) {
                         List<String> pgrpClauses = purchasingDetailDAO.getPgrpClauseCodes(session, buList, riRecord.getPartGroup());
                         if(pgrpClauses != null) {
                             clauses.addAll(pgrpClauses);
@@ -1703,7 +1703,7 @@ public class ReceivingInspectionService {
                     }
                     break;
                 case "pgrpOrd":
-                    if(critReq.getPartGroup() == null) {
+                    if(isNullorEmpty(critReq.getPartGroup())) {
                         break;
                     }
                     groupOrd = sorted.get(key);
@@ -1714,7 +1714,7 @@ public class ReceivingInspectionService {
                     }
                     break;
                 case "commOrd":
-                    if(critReq.getCommodity() == null) {
+                    if(isNullorEmpty(critReq.getCommodity())) {
                         break;
                     }
                     groupOrd = sorted.get(key);
