@@ -1737,9 +1737,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
 	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
-		    || (!['CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T' 
+		    || (this.caRecord?.caStatus == 'CLS' && editPopupWoReverseProperty === 'T' 
 			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
-		    || (this.caRecord?.caStatus !== 'CLS' && editPopupWoReverseProperty === 'T'
+		    || (!['NEW','CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T'
 			    && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
     }
 
