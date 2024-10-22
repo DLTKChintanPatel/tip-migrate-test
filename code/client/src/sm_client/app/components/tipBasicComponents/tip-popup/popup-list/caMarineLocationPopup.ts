@@ -86,11 +86,11 @@ export const caMarineLocationPopup: TipPopupUiElement = {
                                                 "dataSource":           self.currentPopupData,
                                                 "dataSourceName":       "currentPopupData",
                                                 "bindValue":            "frameDimension",
-                                                "ngModelChange":        self.dataModified.bind(self),
+                                                "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            30,
                                                 "cssClass":             "col-sm-6 tip-pop-up-box-3   form-control",
                                                 "cssClassLabel":        "col-sm-2  no-padding",
-                                                "cssClassParent":       "col-sm-4    form-inline"
+                                                "cssClassParent":       "col-sm-4  no-padding  form-inline"
                                             },
                                             {
                                                 "id":                   "caAftForwardFrame",
@@ -241,7 +241,7 @@ export const caMarineLocationPopup: TipPopupUiElement = {
                                                 "maxlength":            30,
                                                 "cssClass":             "col-sm-6 tip-pop-up-box-3   form-control",
                                                 "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-4    form-inline"
+                                                "cssClassParent":       "col-sm-4 no-padding form-inline"
                                             },
                                             {
                                                 "id":                   "aboveBelowDeckLevel",
