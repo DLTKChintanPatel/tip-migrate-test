@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockRetDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -68,43 +70,81 @@ public class SfeClockDAO extends BaseDAO {
 
     public List<SfeClockSubDTO> getSfeMultipleOperationClockWarningData(String loginId, String businessUnit, String transactType) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("Select DISTINCT\n");
-        sb.append("sc.WORK_ORDER,\n");  //0
-        sb.append("sc.OPERATION_CODE,\n");
-        sb.append("sc.CLOCK_SN,\n");
-        sb.append("sc.SFE_CLOCK_PK,\n"); //3
-        sb.append("sc.STEP_ORDER,\n");
-        sb.append("sc.STEP_ORDER_SUB,\n");
-        sb.append("sc.BUSINESS_UNIT,\n");
-        sb.append("gwoos.STEP_ORDER_DESC,\n"); //7
-        sb.append(" sc.LOGINID,\n");
-        sb.append(" sc.TRANSACT_TYPE,\n");
-        sb.append(" sc.WORK_CENTER,\n");
-        sb.append(" sc.CLOCK_IN_OUT_TIME,\n"); //11
-        sb.append(" sc.LABOR_TYPE,\n");
-        sb.append(" sc.REJECT_DOCUMENT,\n");
-        sb.append(" sc.DEPT_NUM,\n");
-        sb.append(" sc.WORK_SHIFT,\n");  //15
-        sb.append(" sc.CLOCK_FROM_MACHINE\n");
-        sb.append("FROM\n");
-        sb.append("SFE_CLOCK sc\n");
-        sb.append("JOIN G_WORK_ORDER_OPERATION_STEPS gwoos\n");
-        sb.append("ON sc.WORK_ORDER = gwoos.WORK_ORDER\n");
-        sb.append("AND sc.OPERATION_CODE = gwoos.OPERATION_CODE\n");
-        sb.append("AND sc.STEP_ORDER = gwoos.STEP_ORDER\n");
-        sb.append("AND sc.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB\n");
-        sb.append("AND sc.BUSINESS_UNIT = gwoos.BUSINESS_UNIT\n");
-        sb.append("WHERE sc.LOGINID = :loginId\n");
-        sb.append("AND sc.BUSINESS_UNIT = :businessUnit\n");
-        sb.append("AND sc.TRANSACT_TYPE = :transactType\n");
-        sb.append("AND sc.CLOCK_SN = ( SELECT MAX(sc2.CLOCK_SN)\n");
-        sb.append("FROM SFE_CLOCK sc2\n");
-        sb.append("WHERE sc.LOGINID = sc2.LOGINID\n");
-        sb.append("AND sc.BUSINESS_UNIT = sc2.BUSINESS_UNIT\n");
-        sb.append("AND sc.WORK_ORDER = sc2.WORK_ORDER\n");
-        sb.append("AND sc.OPERATION_CODE = sc2.OPERATION_CODE\n");
-        sb.append("AND sc.STEP_ORDER = sc2.STEP_ORDER\n");
-        sb.append("AND sc.STEP_ORDER_SUB = sc2.STEP_ORDER_SUB)\n");
+        sb.append("WITH MaxClock AS (\n" +
+                "    SELECT \n" +
+                "        LOGINID,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        WORK_ORDER,\n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        MAX(CLOCK_SN) AS MAX_CLOCK_SN\n" +
+                "    FROM \n" +
+                "        SFE_CLOCK\n" );
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" WITH (NOLOCK) ");
+        }
+
+        sb.append("    GROUP BY \n" +
+                "        LOGINID,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        WORK_ORDER,\n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB\n" +
+                ")\n" +
+                " \n" +
+                "SELECT DISTINCT\n" +
+                "    sc.WORK_ORDER,\n" +
+                "    sc.OPERATION_CODE,\n" +
+                "    sc.CLOCK_SN,\n" +
+                "    sc.SFE_CLOCK_PK,\n" +
+                "    sc.STEP_ORDER,\n" +
+                "    sc.STEP_ORDER_SUB,\n" +
+                "    sc.BUSINESS_UNIT,\n" +
+                "    gwoos.STEP_ORDER_DESC,\n" +
+                "    sc.LOGINID,\n" +
+                "    sc.TRANSACT_TYPE,\n" +
+                "    sc.WORK_CENTER,\n" +
+                "    sc.CLOCK_IN_OUT_TIME,\n" +
+                "    sc.LABOR_TYPE,\n" +
+                "    sc.REJECT_DOCUMENT,\n" +
+                "    sc.DEPT_NUM,\n" +
+                "    sc.WORK_SHIFT,\n" +
+                "    sc.CLOCK_FROM_MACHINE\n" +
+                "FROM \n" +
+                "    SFE_CLOCK sc \n" );
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" WITH (NOLOCK) ");
+        }
+
+        sb.append("JOIN \n" +
+                "    G_WORK_ORDER_OPERATION_STEPS gwoos " );
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" WITH (NOLOCK) ");
+        }
+
+        sb.append(" ON sc.WORK_ORDER = gwoos.WORK_ORDER\n" +
+                "    AND sc.OPERATION_CODE = gwoos.OPERATION_CODE\n" +
+                "    AND sc.STEP_ORDER = gwoos.STEP_ORDER\n" +
+                "    AND sc.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB\n" +
+                "    AND sc.BUSINESS_UNIT = gwoos.BUSINESS_UNIT\n" +
+                "JOIN \n" +
+                "    MaxClock mc ON sc.LOGINID = mc.LOGINID\n" +
+                "    AND sc.BUSINESS_UNIT = mc.BUSINESS_UNIT\n" +
+                "    AND sc.WORK_ORDER = mc.WORK_ORDER\n" +
+                "    AND sc.OPERATION_CODE = mc.OPERATION_CODE\n" +
+                "    AND sc.STEP_ORDER = mc.STEP_ORDER\n" +
+                "    AND sc.STEP_ORDER_SUB = mc.STEP_ORDER_SUB\n" +
+                "    AND sc.CLOCK_SN = mc.MAX_CLOCK_SN\n" +
+                "WHERE \n" +
+                "    sc.LOGINID = :loginId\n" +
+                "    AND sc.BUSINESS_UNIT = :businessUnit\n" +
+                "    AND sc.TRANSACT_TYPE = :transactType\n" +
+                "    And sc.clock_in_out_time > dateadd(day, :clockoutDate, getutcdate());\n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -112,6 +152,7 @@ public class SfeClockDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("transactType", transactType);
+        query.setParameter("clockoutDate", (Integer.parseInt(PropertyUtil.getSystemPropertiesValue("SFE_CLOCK_DATE_SUBTRACTION")) * -1));
 
         List<Object[]> queryResult = query.list();
         List<SfeClockSubDTO> sfeMultipleOperationClockWarningData = new ArrayList<>();
@@ -614,12 +655,18 @@ public class SfeClockDAO extends BaseDAO {
         sb.append(" STEP_ORDER, WORK_CENTER, CLOCK_IN_OUT_TIME, BUSINESS_UNIT, STEP_ORDER_SUB, \n");
         sb.append(" LABOR_TYPE, REJECT_DOCUMENT, DEPT_NUM, SFE_CLOCK_PK, WORK_SHIFT, CLOCK_FROM_MACHINE, REVISED_BY \n");
         sb.append(" FROM SFE_CLOCK sc \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" WITH (NOLOCK) ");
+        }
         sb.append(" WHERE sc.TRANSACT_TYPE = 'I' \n");
         sb.append(" AND sc.LOGINID = :loginId \n");
         sb.append(" AND sc.BUSINESS_UNIT = :businessUnit \n");
         sb.append(" AND sc.CLOCK_IN_OUT_TIME < :clockoutTime \n");
         sb.append(" AND sc.CLOCK_SN = ( \n");
         sb.append(" SELECT MAX(CLOCK_SN) FROM SFE_CLOCK sc2 \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" WITH (NOLOCK) ");
+        }
         sb.append(" 	WHERE sc.LOGINID = sc2.LOGINID  \n");
         sb.append(" 	AND sc.BUSINESS_UNIT = sc2.BUSINESS_UNIT  \n");
         sb.append(" 	AND sc.WORK_ORDER = sc2.WORK_ORDER \n");
