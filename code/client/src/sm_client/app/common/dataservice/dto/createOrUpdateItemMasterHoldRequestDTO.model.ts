@@ -1,8 +1,8 @@
 import { BaseDTO } from '../dto/baseDTO.model';
-import { GItemMaster } from '../domain/gItemMaster.model';
+import { ItemMasterDTO } from './itemMasterDTO.model';
 import { GItemMasterHold } from '../domain/gItemMasterHold.model';
 export interface CreateOrUpdateItemMasterHoldRequestDTO extends BaseDTO {
-    gItemMaster?: GItemMaster;
+    gItemMaster?: ItemMasterDTO;
     gItemMasterHold?: GItemMasterHold;
     operationType?: string;
     isCreating?: boolean;

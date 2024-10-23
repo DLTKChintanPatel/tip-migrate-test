@@ -37,6 +37,7 @@ import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/s
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../common/enums-angular";
 import { map } from "rxjs/operators";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 type CmValidationError = {
     [key: string]: string
@@ -206,8 +207,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
     }
 
-    showMessageBox(message, option) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message, option, preserveSpaces?: boolean) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     getCmAuxiliaryData (force: boolean) {
@@ -783,6 +784,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn, showInfoMessageIfLockedByOther): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         if (this.domain.doNotCheckRecordLockStatus) {
             this.domain.doNotCheckRecordLockStatus = false;
             return Promise.resolve(null);
@@ -796,14 +798,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
         };
         return firstValueFrom(this.changeManagementService.recordLockStatus(params)).then( data => {
             if (data) {
-                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
             }
             return null;
             });
     }
 
-    handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther) {
+    handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock?) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -813,6 +815,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
             this.resetRecordLockInformation();
+            if(previouslock) {
+                this.refreshSelectedRecord();
+            }
         }
     }
 
@@ -1201,15 +1206,19 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     prepareWarningMessage(notFoundFields: string[]): string {
         let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
+        let cmPoIndex = notFoundFields.indexOf('cmPo');
+        if (cmPoIndex > -1) {
+            notFoundFields.splice(cmPoIndex, 1);
+            notFoundFieldLabels.push('PO Number');
+            notFoundFieldLabels.push('Line Number');
+            notFoundFieldLabels.push('Release Number');
+        }
         notFoundFields.forEach(key => {
-            if (key == 'cmPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
         return warningMessage;
     }
 
@@ -1218,7 +1227,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
@@ -1253,7 +1262,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
             'changePriority':         'CHANGE_PRIORITY',
             "changeDescComment":      'CHANGE_DESC',
             "reasonForChangeComment": 'REASON_FOR_CHANGE',
-            "dmNum":                  'DM_NUMBER'
+            "dmNum":                  'DM_NUMBER',
+            "changeEffectivity":   'CHANGE_EFFECTIVITY'
         };
     }
 
@@ -1350,5 +1360,28 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     businessUnit: this.userData.businessUnit
                 });
             })
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let params : ChangeManagementRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "cmsn":         this.domain.cmData.cmRecord.cmsn,
+        };
+              
+        this.changeManagementService.getCmData(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.cmRecord) {
+                    this.setCmDataInScreen(data);
+                    this.domain.dispatchEvent("CM_RECORD_CHANGED");
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+            });
     }
 }

@@ -21,7 +21,7 @@
                         attr.title="{{vari[0].MODIFY_KEY_DATA}}">
                     {{vari[0].MODIFY_KEY_DATA}}
                 </button>
-                <button id='ipInspectButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canEditIP() || !domain.ipSelectRow || domain.ipSelectRow.inspStatus != 'W' || domain.lockedByOther" (click)="initiateIPModal()">
+                <button id='ipInspectButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canEditIP() || !domain.inspectDetails || !domain.inspectDetails.ipRec || domain.inspectDetails.ipRec.inspStatus != 'W' || domain.lockedByOther" (click)="initiateIPModal()">
                     {{ vari[0].INITIATE }}
                 </button>
                 <button id='ipInspectButton3' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" *ngIf="!(domain.lockedSn == 0 && !domain.lockedByOther)"><i class="fa fa-lock fa-lg"></i></button>

@@ -15,7 +15,7 @@ import { snNotificationTemplateState } from "./snNotificationTemplate.state";
   
   ],
   declarations: [ SnNotificationTemplate],
-  entryComponents: []
+  
 })
 class SnNotificationTemplateModule { }
 

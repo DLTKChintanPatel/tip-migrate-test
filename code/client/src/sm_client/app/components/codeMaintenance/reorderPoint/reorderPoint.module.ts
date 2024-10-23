@@ -24,7 +24,7 @@ import { reorderPointState } from './reorderPoint.state';
     })
   ],
   declarations: [ ReorderPoint ],
-  entryComponents: []
+  
 })
 class ReorderPointModule { }
 

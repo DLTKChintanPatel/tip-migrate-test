@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -90,7 +90,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngOnInit(): void {
-
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
@@ -122,6 +121,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "display": 'SHOW_TRACE',
             "val":     false
         };
+        this.addCol.showTraceQueryTab = {
+            "display": 'SHOW_TRACE',
+            "val":     false
+        };
         // this.queryArg = {
         //     "queryType":    'RI',
         //     "accessName":   '',
@@ -140,10 +143,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "addCol":       this.addCol
         };
 
-        if (this.passedQuery) {
-            this.handleQuery(lodash.cloneDeep(this.passedQuery));
-        }
-
         this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
             $log.info('SI record added');
             this.addListItem(arg);
@@ -151,6 +150,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         this.domain.firstRILoad = true;
         this.checkRiRecordLockStatus();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.refreshList();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshList();
+        }
         
     }
 
@@ -168,6 +174,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
             this.setPivotGridConfig();
         }, 100);
+
+        if (this.passedQuery) {
+            this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
+        }
     }
 
     ngOnDestroy(): void {
@@ -232,6 +242,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     refreshList() {
         if (this.savedQuery) {
             this.loadRIListGrid(this.savedQuery);
+        } else if(this.domain.lastQuery) {
+            this.loadRIListGrid(this.domain.lastQuery);
         }
     }
 
@@ -261,6 +273,15 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
         }
         if (this.passedQuery) {
+            if(params.conditions.includes(':385,'))
+            {
+                this.domain.queryCheckBoxData.waitingInspection = false;
+                this.domain.queryCheckBoxData.startedInspection = false;
+                this.domain.queryCheckBoxData.completedInspection = false;
+                this.domain.queryCheckBoxData.waitingSourceInspection = false;
+                this.domain.queryCheckBoxData.startedSourceInspection = false;
+                this.domain.queryCheckBoxData.completedSourceInspection = false;
+            }
             params.waitingInspection = false;
             params.startedInspection = false;
             params.completedInspection = false;
@@ -277,12 +298,17 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         params.allowViewRecordsInpectedByOthers = (this.domain.riPwAdmin.allowViewEditInspections === 'T');
 
+        if (!params.showTrace && this.addCol.showTraceQueryTab.val == true) {
+            params.showTrace = true;
+        }
+
         this.savedQuery = lodash.cloneDeep(params);
         this.loadRIListGrid(params);
     }
 
     loadRIListGrid(params) {
         let self = this;
+        this.domain.lastQuery = params;
         $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.receivingInspectionListService.queryRIList(params).subscribe( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
@@ -299,6 +325,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.pivotGridConfig = {};
                 self.loadPivotGrid = false;
                 self.domain.clear();
+                self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
                     "store":    self.domain.receivingInspectionListData,
@@ -312,12 +339,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
-                    if (self.domain.receivingInspectionListData.length == 1) {
+                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing) {
                         self.domain.modifiedRiIdentRec = {};
                         self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     } else {
                         self.changeSelectedRow();
                     }
+                    this.domain.isRecordRefreshing = false;
                     self.initializeRiIdentificationFields();
                 }
                 setTimeout(() => {
@@ -482,7 +510,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -555,6 +582,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (gridDoubleClick(e)) {
                     this.doubleClicked = true;
                     this.domain.modifiedRiIdentRec = {};
+                    this.domain.modifiedRiIdentRec.riRecord = {};
                     this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                 } else {
                     this.domain.currentSelectedRI = e.data ?? {};
@@ -853,9 +881,23 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let dataGrid = this.dataGrid.getGridInstance();
         let columns = this.receivingInspectionListService.getListGridColumns(this.vari[0]);
 
+        this.updateCustomColumnNames();
+
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.receivingInspectionListData, columns, [ 'RI_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
+    }
+
+    updateCustomColumnNames(): void {
+        this.domain.receivingInspectionListData[0].additionalFields.forEach(field => {
+            if(field.name == 'CUSTOM1' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom1Label)) {
+                field.displayName = this.domain.riSetup.custom1Label;
+            } else if(field.name == 'CUSTOM2' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom2Label)) {
+                field.displayName = this.domain.riSetup.custom2Label;
+            } else if(field.name == 'CUSTOM3' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom3Label)) {
+                field.displayName = this.domain.riSetup.custom3Label;
+            }
+        })
     }
 
     isSourceInspActive() {

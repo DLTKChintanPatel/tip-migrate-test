@@ -66,7 +66,8 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME, RSK, SPC, CM
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME,
+        RSK, SPC, CM, IM
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -1358,10 +1359,114 @@ public final class EnumTypes {
 
         public static String getDisplayValue(String shelfLifeCalcDateType) {
             try {
-                return SHELF_LIFE_CALC_DATE_TYPE.valueOf(shelfLifeCalcDateType).displayValue;
+                if(StringHelper.isNullorEmpty(shelfLifeCalcDateType)) {
+                    return "-";
+                } else {
+                    return SHELF_LIFE_CALC_DATE_TYPE.valueOf(shelfLifeCalcDateType).displayValue;
+                }
             } catch (IllegalArgumentException e) {
                 return "-";
             }
         }
     }
+
+    public enum TIP_POPUPS_TYPES {
+        NC_CA_POPUP (11),
+        NC_PREDISP_POPUP_1(12),
+        NC_PREDISP_POPUP_2(13),
+        NC_PREDISP_POPUP_4(15),
+	NC_DISP_POPUP_1 (16),
+        NC_DIS_POPUP_2 (20),
+        NC_DISP_POPUP_3(21),
+        NC_DIS_POPUP_4 (22),
+	NC_PREDISP_POPUP_7(36),
+        NC_CONCLUSION_POPUP(46),
+        NC_PREDISP_POPUP_3(14),
+        NC_GENERIC_POPUP_2(32),
+        NC_MARINE_LOCATION_POPUP_64(64),
+        NC_CONC_PROD_PERMIT_POPUP(19),
+        NC_CLOSURE_POPUP4(31),
+        NC_PURCHASING_POPUP_1(23),
+        NC_GENERIC_POPUP_1(24),
+        CA_CONCLUSION_POPUP(59),
+        NC_PREDISP_POPUP_9(40),
+        NC_CLOSURE_POPUP_1(17),
+        NC_FAILURE_LEVEL_POPUP(62),
+        CA_DISCREPANCY_POPUP_1(34),
+        FIVE_WHY_POPUP(84),
+        CA_GENERIC_POPUP_2(35),
+        NC_CUST_INTERFACE_POPUP(63),
+        NC_CUSTOMER_INTERFACE_POPUP_2(79),
+        NC_PREDISP_POPUP_13(61),
+	    CA_MARINE_LOCATION_POPUP(65),
+        NC_WORK_CENTER_POPUP(70),
+        NC_DISP_POPUP_7(33);
+
+        private final long value;
+        private TIP_POPUPS_TYPES(long value) {
+            this.value = value;
+        }
+
+        public long getValue() {
+            return value;
+        }
+
+    }
+
+    public enum G_DLL_CODE_TYPE_SN {
+        NC_PREDISP_ESCAPE_TYPE (10L),
+        NC_PREDISP_INSP_TYPE(9L),
+        NC_PREDISP_OBSER_CODE(15L),
+        NC_CONCLUSION_POPUP_METHOD_CODE(16L),
+        NC_CONCLUSION_POPUP_RESULT_CODE(17L),
+        NC_CONCLUSION_POPUP_CONCLUSION_CODE(18L),
+        NC_CLOSURE_POPUP_4_TEST_TYPE_CODE (3),
+        NC_CLOSURE_POPUP_4_ACTIVITY_CODE(4),
+        NC_CLOSURE_POPUP_4_TEMPERATURE_CODE(5),
+        NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE(6),
+        NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE(19L),
+        NC_GEN_POP_1_ENV (1L),
+        NC_GEN_POP_1_SYMPTOM(2L),
+        CA_CONCLUSION_POPUP_VALIDATION_REQUIRED(25L),
+        CA_CONCLUSION_POPUP_VERIFIED(26L),
+        CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED(27L),
+        CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE(28L),
+        NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY(58L),
+        NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE(59L),
+        NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE(60L),
+        NC_PREDISP_POPUP_13_ESCAPE_TYPE(32L),
+        NC_CUST_INTERFACE_POPUP_END_CATEGORY(34l),
+        NC_CUST_INTERFACE_POPUP_CLASS_CODE(35L),
+        NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE(36L),
+        NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE(33L);
+
+
+        private final long value;
+        private G_DLL_CODE_TYPE_SN(long value) {
+            this.value = value;
+        }
+
+        public long getValue() {
+            return value;
+        }
+    }
+
+    public enum FIELD_NAME {
+        BUSINESS_UNIT("businessUnit"),
+        WHO_MODIFIED("whoModified"),
+        DATE_MODIFIED("dateModified"),
+        REVISION("revision"),
+        PART_NUMBER("partNumber");
+
+        private final String value;
+
+        FIELD_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
 }

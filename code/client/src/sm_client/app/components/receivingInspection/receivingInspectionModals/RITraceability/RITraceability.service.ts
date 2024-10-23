@@ -92,7 +92,7 @@ export class RITraceabilityService {
                 "alignment":     "center",
                 "dataField":     "inventoryItemNumber",
                 "caption":       lang['INVENTORY_ITEM_NUMBER'],
-                "allowEditing":  true,
+                "allowEditing":  false,
                 "customizeText":  (cell) => {
                     return cell.valueText.toUpperCase();
                 }

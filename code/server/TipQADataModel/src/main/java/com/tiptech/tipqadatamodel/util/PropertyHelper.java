@@ -38,6 +38,10 @@ public final class PropertyHelper {
         String[] result = new String[names.size()];
         return names.toArray(result);    
     }
+
+    public static boolean isModified(Object original, Object potentiallyUpdated, String... properties) {
+        return isModified(original, potentiallyUpdated, false, properties);
+    }
     
     //lgh - 12/16/2015: NOTE: The properies must match in Type or CopyProperties could have set one to null.
     public static boolean isModified(Object original, Object potentiallyUpdated, boolean isIncludedPropertiesOnly, String... properties) {
@@ -144,12 +148,12 @@ public final class PropertyHelper {
                     String srcString = consolidatedType.getSimpleName().equals("long") ? String.valueOf(srcValue) : (String) srcValue;
                     String consolidatedString = consolidatedType.getSimpleName().equals("long") ? String.valueOf(consolidatedValue) : (String) consolidatedValue;
                     
-                    if (org.apache.commons.lang.StringUtils.isNumeric(srcString)) {
-                        int srcInt = org.apache.commons.lang.StringUtils.isNotBlank(srcString) ? Integer.parseInt(srcString) : 0;
+                    if (org.apache.commons.lang3.StringUtils.isNumeric(srcString)) {
+                        int srcInt = org.apache.commons.lang3.StringUtils.isNotBlank(srcString) ? Integer.parseInt(srcString) : 0;
                         int consolidatedInt;
                         
-                        if (org.apache.commons.lang.StringUtils.isNumeric(consolidatedString)) {
-                            consolidatedInt = org.apache.commons.lang.StringUtils.isNotBlank(consolidatedString) ? Integer.parseInt(consolidatedString) : 0;
+                        if (org.apache.commons.lang3.StringUtils.isNumeric(consolidatedString)) {
+                            consolidatedInt = org.apache.commons.lang3.StringUtils.isNotBlank(consolidatedString) ? Integer.parseInt(consolidatedString) : 0;
                         } else {
                             consolidatedInt = 0;
                         }

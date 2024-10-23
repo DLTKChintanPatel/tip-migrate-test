@@ -11,10 +11,10 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -118,7 +118,11 @@ public class SrReceiverDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.NULL, "shipmentNum", null));
         }
 
-        return querySingle(session, SrReceiver.class, conditions);
+        List<SrReceiver> srReceiverList = queryList(SrReceiver.class, conditions, session);
+        if (srReceiverList.isEmpty()) {
+            return null;
+        }
+        return srReceiverList.get(0);
     }
 
     public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
@@ -131,7 +135,11 @@ public class SrReceiverDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
         }
 
-        return querySingle(session, SrReceiver.class, conditions);
+        List<SrReceiver> srReceiverList = queryList(SrReceiver.class, conditions, session);
+        if (srReceiverList.isEmpty()) {
+            return null;
+        }
+        return srReceiverList.get(0);
     }
 
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {

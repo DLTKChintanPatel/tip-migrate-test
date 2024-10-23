@@ -217,6 +217,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setLanguageFromUiConfiguration();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.unlockIP(false);
+            this.getData();
+        });
     }
 
     ngOnDestroy(): void {
@@ -525,7 +529,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "elementType":       "dropdownOper",
                 "displayLabelID":    "DEFAULT_INSPECTION_TYPE",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                "dataSource":    this.domain.inspectDetails.ipRec,
@@ -1787,7 +1791,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             if ( data.message ) {
                 this.setLookupObj( this.lookUpUIElementById );
                 this.setIpDto( this.domain.inspectDetails );
-                this.handleValidationErrors( data.message );
+                this.handleValidationErrors( data.message, true, true );
             } else {
                 if ( data ) {
                     if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {

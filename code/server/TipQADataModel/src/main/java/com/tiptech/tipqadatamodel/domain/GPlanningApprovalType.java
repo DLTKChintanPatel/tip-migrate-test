@@ -22,6 +22,10 @@ public class GPlanningApprovalType extends DomainBase {
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String requireCompleteCm;
+    private String sendEmailAtStatusWaiting;
+    private String activateParallelEmail;
+    private String mfgPlanNotiTemplt;
+    private String workOrderNotiTemplt;
 
     public GPlanningApprovalType() {
     }
@@ -98,5 +102,37 @@ public class GPlanningApprovalType extends DomainBase {
 
     public void setRequireCompleteCm(String requireCompleteCm) {
         this.requireCompleteCm = requireCompleteCm;
+    }
+
+    public String getSendEmailAtStatusWaiting() {
+        return sendEmailAtStatusWaiting;
+    }
+
+    public void setSendEmailAtStatusWaiting(String sendEmailAtStatusWaiting) {
+        this.sendEmailAtStatusWaiting = sendEmailAtStatusWaiting;
+    }
+
+    public String getActivateParallelEmail() {
+        return activateParallelEmail;
+    }
+
+    public void setActivateParallelEmail(String activateParallelEmail) {
+        this.activateParallelEmail = activateParallelEmail;
+    }
+
+    public String getMfgPlanNotiTemplt() {
+        return mfgPlanNotiTemplt;
+    }
+
+    public void setMfgPlanNotiTemplt(String mfgPlanNotiTemplt) {
+        this.mfgPlanNotiTemplt = mfgPlanNotiTemplt;
+    }
+
+    public String getWorkOrderNotiTemplt() {
+        return workOrderNotiTemplt;
+    }
+
+    public void setWorkOrderNotiTemplt(String workOrderNotiTemplt) {
+        this.workOrderNotiTemplt = workOrderNotiTemplt;
     }
 }

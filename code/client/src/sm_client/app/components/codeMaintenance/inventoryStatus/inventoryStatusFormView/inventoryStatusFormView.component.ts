@@ -93,7 +93,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         this.disabledState.inventoryStatus = true;
 
         let calculateReadOnly = this.readOnly
-            || record == null || record == {}
+            || objectIsEmpty(record)
             || this.domain.currentRecordIndex == -1
             || record.rstatus == 'I'
             || record.businessUnit != this.userData.businessUnit;

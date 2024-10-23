@@ -141,6 +141,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
         });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
 
         if (this.passedQuery) {
             this.loadCAList(this.passedQuery);
@@ -161,6 +167,11 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }, 100);
         } else {
             this.refreshData();
+        }
+
+        if (this.domain.gridList[this.domain.currentCaRecordIndex] && this.domain.gridList[this.domain.currentCaRecordIndex].casn > 0) {
+            //Check the lock status
+            this.checkRecordLockStatus(this.domain.gridList[this.domain.currentCaRecordIndex].casn);
         }
     }
 
@@ -259,7 +270,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             "enabled": false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -513,7 +523,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     this.domain.setSelectedListRow(this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
                     super.updateDomainData(data);
                     // this.domain.setDomainData( data );
-                    this.navigateToIdentificationTab(data.caResults);
+                    if(!this.domain.isRecordRefreshing) {
+                        this.navigateToIdentificationTab(data.caResults);
+                    }
+                    this.domain.isRecordRefreshing = false;
                 }
             }
         });
