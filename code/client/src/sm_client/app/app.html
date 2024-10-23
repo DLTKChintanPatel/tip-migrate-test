@@ -422,7 +422,7 @@
                                 <ng-container *ngFor="let fm of selectedFavoriteMenu">
                                     <li class="nav-item side_Menu" *ngIf="fm.isAMIAccess">
                                         <a (click)="updateDocumentTitle(fm);isAccessForMenuItem(fm)">
-                                            <span class="title">{{fm.name}} </span>
+                                            <span class="title">{{fm.moduleName}}: {{fm.name}} </span>
                                         </a>
                                     </li>
                                 </ng-container>
@@ -516,7 +516,7 @@
                             <ul>
                                 <ng-container *ngFor="let fm of selectedFavoriteMenu">
                                     <li *ngIf="fm.isAMIAccess">
-                                        <a data-dismiss="modal" class="nav-link nav-toggle" (click)="isAccessForMenuItem(fm)"  > {{fm.name}} </a>
+                                        <a data-dismiss="modal" class="nav-link nav-toggle" (click)="isAccessForMenuItem(fm)"  >{{fm.moduleName}}: {{fm.name}} </a>
                                     </li>
                                   </ng-container>
                             </ul>

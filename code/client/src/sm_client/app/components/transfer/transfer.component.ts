@@ -518,7 +518,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (workFlowTab == this.enums.MODULE_NAME.SFE) {
             sfeLoadUrl = this.getSFELoadURL();
         }
-        this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+        if(!this.stateParams.workFlowChangedFromFavorite) {
+            this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+        } else {
+            this.tipSharedService.appDomain.dispatchEvent("CHANGE_WORKFLOW_FROM_FAVORITE");
+        }
     }
 
     setStateParamsForSaml() {
