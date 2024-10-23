@@ -4087,7 +4087,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
-    public List<GWorkOrders> getWorkOrders(List<String> businessUnits, String workOrder, String partNumber) {
+    public List<GWorkOrders> getWorkOrders(List<String> businessUnits, String workOrder, String partNumber, String lotCode) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
@@ -4096,6 +4096,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if (!isNullorEmpty(partNumber)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        if (!isNullorEmpty(lotCode)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", lotCode));
         }
         return queryList(GWorkOrders.class, conditions);
     }
