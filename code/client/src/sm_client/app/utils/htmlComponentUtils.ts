@@ -2,8 +2,8 @@ import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
 import { AngularDataService } from "../common/dataservice/angularDataService.service";
 import lodash from 'lodash';
-import { isNullOrEmpty } from "./objectUtils";
-
+import { isNullOrEmpty, objectIsEmpty } from "./objectUtils";
+import tinymce from 'tinymce';
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
     ($(selector as any).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
@@ -69,7 +69,7 @@ export function removeClassFromElement(element: any, className: string) {
 
 /**
  * Remove tabIndex property from all the modal that has negative tabIndex. One must call the returned function when the effect is no longer needed.
- * 
+ *
  * @returns function to restore all the modals negative tabIndex from which tabIndex was removed
  */
 export function removeNegativeTabIndexFromExistingModals() {
@@ -120,18 +120,17 @@ export function openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
     }
 }
 
-export function removeDataSegmentElementFromEditor(id: string | number, renderer: Renderer2) {
-    let htmlElem = document.getElementById(id as string);
+export function removeDataSegmentElementFromEditor(id: string | number, renderer: Renderer2, tinyMceEditorElem?: any) {
+    let htmlElem = tinyMceEditorElem.getDoc().getElementById(id as string);
     while(htmlElem) {
-        // let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elem.id);
         renderer.removeChild(htmlElem.parentNode, htmlElem);
         htmlElem.remove();
-        htmlElem = document.getElementById(id as string);
+        htmlElem = tinyMceEditorElem.getDoc().getElementById(id as string);
     }
 }
 
-export function addSingleCustomElementToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], elementId: string | number, newSegment: boolean, angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
-    screenName: string, parentSummernoteEditorElementId: string) {
+export function addSingleCustomElementToEditor(customElements: SfeTipQaUiElement[], elementId: string | number, newSegment: boolean, angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
+    screenName: string, tinyMceEditorElem?: any) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let spanId: string = "" + elementId + "";
     if(newSegment) {
@@ -140,11 +139,8 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         renderer.setAttribute(dsSpanElement, "class", "customElement");
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
 
-        const tempHtml = renderer.createElement('p');
-        tempHtml.append(dsSpanElement);
-
-        const rng = $(parentSummernoteEditorElementId).summernote('editor.getLastRange');
-        (rng as any).insertNode(tempHtml);
+        let htmlCode = '<p></p><br><p>' + dsSpanElement.outerHTML + '</p><br>';
+        tinyMceEditorElem.execCommand('mceInsertContent', false, htmlCode);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
@@ -153,11 +149,8 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     // const child = renderer.createElement('div');
     // renderer.setProperty(child, 'innerHTML', htmlCode);
     // const appendedChild = parent.appendChild(child);
-    
-    // let dsSpanElementInstance = parentScope.elementRef.nativeElement.querySelector("#"+spanId);
-    let dsSpanElementInstance = document.getElementById(spanId);
-    // renderer.setAttribute(childElement, 'input', JSON.stringify(parentScope.inputObj));
-    // dsSpanElementInstance.appendChild(childElement);
+
+    let dsSpanElementInstance = tinyMceEditorElem.getDoc().getElementById(spanId);
     const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
     renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
     renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
@@ -168,62 +161,94 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     });
 
     const breakLine = renderer.createElement("br");
-    parentSummernoteEditorElement.appendChild(breakLine);
+    tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), breakLine);
 }
 
-export function addElementsToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
-    screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[]) {
+export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
+    screenName: string): void {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
-    
-    for (let i=0; i < dividedHtmlStrings.length; i++) {
-        const tempDiv = renderer.createElement('div');
-        renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
-        while (tempDiv.childNodes.length != 0) {
-            const htmlnode = tempDiv.childNodes[0];
-            parentSummernoteEditorElement.appendChild(htmlnode);
-        }
-
-        if (j < customElementSpanIds.length) {
-            let element = customElements.filter(element => element.id == customElementSpanIds[j]);
-
-            let spanId: string = "" + element[0].id + "";
-            
-            let dsSpanElement = renderer.createElement('span');
-            renderer.setAttribute(dsSpanElement, "id", spanId);
-            renderer.setAttribute(dsSpanElement, "class", "customElement");
-            renderer.setAttribute(dsSpanElement, "contenteditable", "false");
-            
-            parentSummernoteEditorElement.appendChild(dsSpanElement);
-        
-           
+    for (let i=0; i < customElements.length; i++) {
+        let element = customElements[i];
+        if (!objectIsEmpty(element)) {
+            let spanId: string = element.elementId.toString();
             let dsSpanElementInstance = document.getElementById(spanId);
 
             const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
             renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
             let cusArray = [];
-            cusArray.push(element[0]);
+            cusArray.push(element);
             renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
             renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
             dsSpanElementInstance.appendChild(instWithDsElement);
-            renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
-                parentScope.deleteElement(event?.detail);
-            });
+        }
+    }
+}
 
-            const breakLine = renderer.createElement("br");
-            parentSummernoteEditorElement.appendChild(breakLine);
+export function addElementsToEditor(customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
+    screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[], tinyMceEditorElem?: any) {
+    angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
+    let j=0;
+    for (let i=0; i < dividedHtmlStrings.length; i++) {
+        const tempDiv = renderer.createElement('div');
+        renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
+        while (tempDiv.childNodes.length != 0) {
+            const htmlnode = tempDiv.childNodes[0];
+            tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), htmlnode);
+        }
+
+        if (j < customElementSpanIds.length) {
+            let element = customElements.filter(element => element.id == customElementSpanIds[j]);
+
+            if (!objectIsEmpty(element)) {
+                let spanId: string = "" + element[0].id + "";
+
+                let dsSpanElement = renderer.createElement('span');
+                renderer.setAttribute(dsSpanElement, "id", spanId);
+                renderer.setAttribute(dsSpanElement, "class", "customElement");
+                renderer.setAttribute(dsSpanElement, "contenteditable", "false");
+
+                let ptag = renderer.createElement('p');
+                ptag.appendChild(dsSpanElement);
+                tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), ptag);
+
+                let dsSpanElementInstance = tinyMceEditorElem.getDoc().getElementById(spanId);
+
+                const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
+                renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+                let cusArray = [];
+                cusArray.push(element[0]);
+                renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
+                renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+                dsSpanElementInstance.appendChild(instWithDsElement);
+                renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+                    parentScope.deleteElement(event?.detail);
+                });
+            }
 
             j++;
         }
 
         const breakLine = renderer.createElement("br");
-        parentSummernoteEditorElement.appendChild(breakLine);
+        tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), breakLine);
     }
 }
 
-export function getSummernoteEditorHtmlElement(elementRef: ElementRef): any {
-    let parentSummernoteHtmlEditor = elementRef.nativeElement.querySelector('.note-editable');
-    return parentSummernoteHtmlEditor;
+export function getTinyMCEEditorHtmlElement(tinyMceEditorElem: any): any {
+    let parentTinyMCEHtmlEditor = tinyMceEditorElem.getBody();
+    return parentTinyMCEHtmlEditor;
+}
+
+export function getFirstTinyMCEEditorHtmlElement() {
+    const editorInstances = tinymce.get(); // Get all editor instances
+    let editor;
+    if (editorInstances.length > 0) {
+        const firstEditorInstance = editorInstances[0];
+        editor = firstEditorInstance.getBody();
+    } else {
+        editor = null;
+    }
+    return editor;
 }
 
 export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
@@ -250,22 +275,16 @@ export function removeSpanElementIfRedundant(htmlContent: string, id: string | n
     return false;
 }
 
-export function cleanInstructionEditor(elementRef: ElementRef) {
-    let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(elementRef);
-
-    // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
-    // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.  
-    if(!parentSummernoteEditorElement) {
-        parentSummernoteEditorElement = $('.note-editable')[0];
+export function cleanTinyMCEEditor(tinymceEditor: any) {
+    if (tinymceEditor && tinymceEditor.editor) {
+        // Access the TinyMCE editor instance and clear its content
+        const editorInstance = tinymceEditor.editor;
+        editorInstance.setContent('');
     }
-
-    parentSummernoteEditorElement.innerHTML = '';
-
-    return parentSummernoteEditorElement;
 }
 
 /*
-    The purpose of this method is to divide a html string into multiple segments based on the '<span>' element. 
+    The purpose of this method is to divide a html string into multiple segments based on the '<span>' element.
     For example, we have a html string like following:
 
     "<p>te</p><span id="1"></span><p>s</p><span id="2"><span id="3"></span></span><p>t</p>"
@@ -285,9 +304,10 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
     let customElementSpanIds = [];
     let tempString: string = '';
     let spanStack: number[] = [];
-    
+    let isCustomElement : boolean = false;
+
     for (let idx = 0; idx < html.length; idx++) {
-        if (html[idx] == '<' && (idx+1) < html.length) {      
+        if (html[idx] == '<' && (idx+1) < html.length) {
             if (html[idx+1] == '/') {
                 if ((idx+2) < html.length && checkForSpanTag(html,idx+2)) {
                     spanStack.pop();
@@ -295,22 +315,30 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
                     continue;
                 }
             } else if (checkForSpanTag(html,idx+1)) {
+                if(hasClassInTag(html, idx, "customElement")){
+                    isCustomElement = true;
+                }
                 spanStack.push(idx);
             }
         }
 
         if (spanStack.length === 0) {
             tempString += html[idx];
+            isCustomElement = false;
         } else {
-            if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {                 
-                customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
-            }
+            if(isCustomElement) {
+                if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {
+                    customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
+                }
 
-            if (!isNullOrEmpty(tempString)) {
-                instructionStringsPartionedBySpan.push(tempString);
-                tempString = '';
+                if (!isNullOrEmpty(tempString)) {
+                    instructionStringsPartionedBySpan.push(tempString);
+                    tempString = '';
+                }
+            }else {
+                tempString += html[idx];
             }
-        } 
+        }
     }
 
     if (!isNullOrEmpty(tempString)) {
@@ -355,3 +383,20 @@ function getIdFromHtmlTag(html: string, index: number): number {
 
     return id;
 }
+
+function hasClassInTag(html: string, startIdx: number, className: string): boolean {
+    const endIndex = html.indexOf('>', startIdx);
+    if (endIndex === -1) {
+        return false;
+    }
+    const tagContent = html.substring(startIdx, endIndex + 1);
+    const classAttrRegex = /\bclass\s*=\s*["']([^"']*)["']/;
+    const match = tagContent.match(classAttrRegex);
+    if (match && match[1]) {
+        const classes = match[1].split(/\s+/);
+        return classes.includes(className);
+    }
+    return false;
+}
+
+

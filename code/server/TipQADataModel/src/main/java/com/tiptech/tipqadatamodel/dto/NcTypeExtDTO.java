@@ -433,7 +433,9 @@ public class NcTypeExtDTO {
 
     private String validateAssignedToDueDateWcl;
 
-    
+    private String requireCommentOnDateExtended;
+
+
     public NcTypeExtDTO() {
     }
 
@@ -3709,5 +3711,12 @@ public class NcTypeExtDTO {
     
     public void setForceEndItemSn(String forceEndItemSn) {
         this.forceEndItemSn = forceEndItemSn;
+    }
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }

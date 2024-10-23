@@ -80,6 +80,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { Popup5WhyComponent } from "../../5WhyPopup/5WhyPopup.component";
 import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 
 export interface TraceOrAssignGridRecord extends ChSerialMaster {
     chsn?:            number;
@@ -486,6 +487,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.setLanguageFromUiConfiguration();
         })
         this.moduleName = "CH";
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -2014,16 +2019,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     clickWarningYesValidation(): void {
-        // if (this.addingAssociatedWO) {
-        //     this.deleteAssocWOClickYes();
-        // } else {
-        let index = this.savedDataWarningMsgs.indexOf(this.invalidField);
-        if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
-        }
+        this.savedDataWarningMsgs = [];
         hideModal("#warningMessYesNoValidation");
         this.showNextWarningMessage();
-        // }
     }
 
     clickWarningNoValidation() {
@@ -2532,8 +2530,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
             this.checkViewUpdate();
             this.focusId = this.invalidField.fieldName;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(this.invalidField.fieldName).displayLabelID]);
+            let notFoundFieldLabels: string[] = [];
+            this.savedDataWarningMsgs.forEach(field => {
+                notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(field.fieldName).displayLabelID]);
+            });
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
             showModal("#warningMessYesNoValidation");
             return false;
         } else {
@@ -3708,7 +3709,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;

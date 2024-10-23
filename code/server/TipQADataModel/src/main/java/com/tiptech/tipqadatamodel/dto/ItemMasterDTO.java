@@ -115,6 +115,7 @@ public class ItemMasterDTO {
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
+    private long revision;
     
     // GItemMasterExt
     private Long shelfLifeWarningDays;
@@ -157,6 +158,7 @@ public class ItemMasterDTO {
     private boolean inspRequiredBoolean;
     private boolean riPlanningRequiredBoolean;
     private String itemTypeFullName;
+    private String partType;
 
 
     public String getIntervalControlledItem() {
@@ -1160,5 +1162,21 @@ public class ItemMasterDTO {
 
     public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
         this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
+    }
+
+    public String getPartType() {
+        return partType;
+    }
+
+    public void setPartType(String partType) {
+        this.partType = partType;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
 }

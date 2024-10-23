@@ -53,8 +53,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 ;
     viewOnly: boolean;
     stepOrderAttachSettings: TipAttachmentSettings;
-    auditTrailRouteRev: number | null;
-    maxRouteRev: number | null;
     woOpStepRelGridCanEdit: boolean;
     gridCanEdit: boolean;
     workOrderStepGridContainer: string;
@@ -157,8 +155,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.initLanguage();
         }
 
-        this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', () => {
-            this.activate();
+        this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', (isFromNavigation) => {
+            this.activate(isFromNavigation.payload);
         } );
 
         this.subscribeToEventQueueService(this.domain, 'OP_STEP_LIST_CHANGED', (fromChangeEvent?) => {
@@ -529,13 +527,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         return !isNullOrUndefined(selectedOperationStepIndex) && selectedOperationStepIndex >= 0 && selectedOperationStepIndex < gridDataLengh;
     }
 
-    activate() {
+    activate(isFromNavigation?: boolean) {
         if (this.domain.workInstructions.selectedWo) {
-            this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-            this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
         } else {
-            this.auditTrailRouteRev = null;
-            this.maxRouteRev = null;
+            this.domain.auditTrailRouteRev = null;
+            this.domain.maxRouteRev = null;
         }
         this.woOpStepRelGridCanEdit = this.gridCanEdit;
         this.workOrderStepGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_OPERATION_STEP_GRID_CONTAINER;
@@ -550,7 +548,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         this.opStepListGridData = [];
         this.initOpStepListGridData = [];
-        this.getRouteCodeData();
+        this.loadData(isFromNavigation);
+        
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
@@ -922,8 +921,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.domain.workInstructions.selectedWo = data.workOrder;
                         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                         this.convertDates(this.domain.workInstructions.selectedWo);
-                        this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.opStepListGridData = data.woOperationStepsList;
                         this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
@@ -1039,7 +1038,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            if (keys.length == 0 && (!self.newRec || self.newRec == -1)) {
                 e.component.selectRowsByIndexes([0]);
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -1445,15 +1444,15 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     getRouteCodeData() {
-        if (this.domain.workInstructions.selectedWo && this.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.routeRev && this.auditTrailRouteRev != null) {
+        if (this.domain.workInstructions.selectedWo && this.domain.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.routeRev && this.domain.auditTrailRouteRev != null) {
             let params = {
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
-                "routeRev":     this.auditTrailRouteRev,
+                "routeRev":     this.domain.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body))
-                .subscribe(data => {
+            return firstValueFrom(this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body)))
+                .then(data => {
                     $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1470,9 +1469,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                             this.newRec = this.selectedStepIndex;
                             this.loadAssignedSerialNumbersForOperationStep();
                         }
-
                     }
                 });
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -1926,8 +1926,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                 this.convertDates(this.domain.workInstructions.selectedWo);
 
-                this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                 this.opStepListGridData = data.woOperationStepsList;
                 this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                 this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
@@ -2588,5 +2588,24 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
+    }
+
+    loadData(isFromNavigation?: boolean) {
+        this.getRouteCodeData().then(() => {
+            if (isFromNavigation) {
+                let dataGrid = this.workOrderStepGridComponent?.getGridInstance();
+                if (dataGrid) {
+                    // deselecting the selected record so that specific instructions get reloaded from onContentReady
+                    let selectedKeys = dataGrid.getSelectedRowKeys();
+                    dataGrid.deselectRows(selectedKeys);
+                }
+                if (objectIsEmpty(this.opStepListGridData)) {
+                    this.domain.workInstructions.specificInstructionList = [];
+                    this.clearSpecificInstructionDomain();
+                    this.domain.dispatchEvent('SPECIFIC_LIST_GRID_DATA_CLEARED');
+                    this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
+                }
+            }
+        });
     }
 }

@@ -35,6 +35,11 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { GetTotalNcQtyForLinkedNCRequestDTO } from "../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
+import { AllCombineAttachmentRequestDTO } from "../../common/dataservice/dto/allCombineAttachmentRequestDTO.model";
+import { Observable } from "rxjs";
+import { RiCustomDataGetResponseDTO } from "../../common/dataservice/dto/riCustomDataGetResponseDTO.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -58,8 +63,7 @@ export class ReceivingInspectionService {
        return this.angularDataService.getRiCriteriaList(params).pipe(map(response => response.body));
     }
 
-    getMemoText(params: MemoRequestDTO) {
-       
+    getMemoText(params: MemoRequestDTO): Observable<MemoResponseDTO> {
         return this.angularDataService.getMemoText(params).pipe(map(response => response.body));
     }
 
@@ -131,8 +135,7 @@ export class ReceivingInspectionService {
         return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(response => response.body));
     }
 
-    getSavedCustomElementDataForRi (params: RiCustomDataGetRequestDTO) {
-      
+    getSavedCustomElementDataForRi (params: RiCustomDataGetRequestDTO): Observable<RiCustomDataGetResponseDTO> {
        return this.angularDataService.getSavedCustomElementDataForRi(params).pipe(map(response => response.body));
     }
 
@@ -220,6 +223,16 @@ export class ReceivingInspectionService {
         return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+        return this.angularDataService.getLinkedNCCount(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+    }
 
 
     getPurchasingDetailsColumns(lang: Map<string, string> ) {

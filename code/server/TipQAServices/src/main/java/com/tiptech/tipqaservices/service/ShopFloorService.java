@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
@@ -315,7 +317,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -581,6 +583,12 @@ public class ShopFloorService {
     @Autowired
     private TCMAllocationStatusDAO TCMAllocationStatusDAO;
 
+    @Autowired
+    private MemosDAO memosDAO;
+
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
+
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
         String customer = userInfo.getRestrictCustomer();
@@ -611,6 +619,14 @@ public class ShopFloorService {
             qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(),
                     maxplus, req.getShowGroupOp() );
+            Map<String, Boolean> offlineQuery = qOptions.getOfflineNonDbFilter();
+            if(offlineQuery.get("OFFLINE_NC_COUNT_FILTER") != null && !isNull(res) && res.size() > 0) {
+                boolean includeOpenNcOnly = offlineQuery.get("OFFLINE_NC_COUNT_FILTER");
+                res = res
+                        .stream()
+                        .filter(q -> includeOpenNcOnly ? q.getOpenNcCount().longValue() > 0 : q.getOpenNcCount().longValue() == 0 )
+                        .collect(Collectors.toList());
+            }
         }
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
@@ -1644,6 +1660,8 @@ public class ShopFloorService {
                 }
                 workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                 workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+                workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+                workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
             }
@@ -1655,6 +1673,9 @@ public class ShopFloorService {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(specificInstructionToSave, mfgPlanBusinessUnit);
             }
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
+            if (request.isIsFromManufacturingPlan()) {
+                specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(specificInstructionToSave, mfgPlanBusinessUnit.equals(specificInstructionToSave.getBusinessUnit()));
+            }
             if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
                 GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(),
                         specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
@@ -2957,12 +2978,14 @@ public class ShopFloorService {
             GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), buList, session);
             List<GSerialAssignDTO> serialList = request.getSerialAssignments();
             GSerialAssignDTO lastDto = null;
-            if (serialList.size() > 0) {
+            if (!serialList.isEmpty()) {
                 lastDto = serialList.get(serialList.size() - 1);
                 // 41243 - No need to update last Serial Number used of child record
                 if (isNullorEmpty(gItemMaster.getPartFamily()) || gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())){
                     gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
-                    itemDAO.updateItemMaster(gItemMaster);
+                    gItemMaster.setDateModified(dateUtils.getCurrentUTCDate());
+                    gItemMaster.setWhoModified(userInfo.getLoginId());
+                    itemDAO.saveOrUpdateItemMasterWithAudit(gItemMaster, null, session);
                 }
                 if ("F".equals(gItemMaster.getSerialNumberUniqueness()) && !gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
                     GItemMaster gItemMasterFamily = itemDAO.getItemMaster(gItemMaster.getPartFamily(), buList, session);
@@ -2970,7 +2993,9 @@ public class ShopFloorService {
                         GItemMaster gItemMasterFamilyCopy = new GItemMaster();
                         BeanUtils.copyProperties(gItemMasterFamily, gItemMasterFamilyCopy);
                         gItemMasterFamilyCopy.setLastSerialNumberUsed(lastDto.getSerialNum());
-                        itemDAO.updateItemMaster(gItemMasterFamilyCopy);
+                        gItemMasterFamilyCopy.setDateModified(dateUtils.getCurrentUTCDate());
+                        gItemMasterFamilyCopy.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMasterWithAudit(gItemMasterFamilyCopy, null, session);
                     }
                 }
             }
@@ -2984,6 +3009,9 @@ public class ShopFloorService {
                     } else {
                         GItemMaster gItemMasterFam = itemDAO.getItemMaster(cp.getPartNumber(), buList, session);
                         gItemMasterFam.setLastSerialNumberUsed(lastDto.getCustSerialNumber());
+                        gItemMasterFam.setDateModified(dateUtils.getCurrentUTCDate());
+                        gItemMasterFam.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMasterWithAudit(gItemMasterFam, null, session);
                     }
                 }
             }
@@ -3252,6 +3280,9 @@ public class ShopFloorService {
                     }
                     if (gItemMasterCust != null) {
                         gItemMasterCust.setLastSerialNumberUsed(newsn.get(nsize - 1));
+                        gItemMasterCust.setDateModified(dateUtils.getCurrentUTCDate());
+                        gItemMasterCust.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMasterWithAudit(gItemMasterCust, null, session);
                     } else {
                         custPartRel.setLastSerialNumberUsed(newsn.get(nsize - 1));
                     }
@@ -3490,7 +3521,7 @@ public class ShopFloorService {
                     GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit());
                     if (!isNull(gSerialAssign)) {
                         if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
-                                && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
+                                && org.apache.commons.lang3.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
                             UidDTO uDto = new UidDTO();
                             uDto.setStoredUid(gSerialAssign.getStoredUid());
                             uDto.setRawUid(gSerialAssign.getRawUid());
@@ -3501,14 +3532,12 @@ public class ShopFloorService {
                             gSerialAssign.setRawUid(resDto.getRawUid());
                             gSerialAssign.setConcatenatedUid(resDto.getConcatenatedUid());
                         }
-                        gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
                         gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
                     } else {
                         gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
                         gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
-                        gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
                         gSerialAssign.setRevision(1);
@@ -5906,7 +5935,7 @@ public class ShopFloorService {
         return response;
     }
 
-    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
+    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws Exception {
         WorkOrderResponseDTO response = new WorkOrderResponseDTO();
 
         List<GWorkOrders> workOrderList = request.getWorkOrderList();
@@ -6390,9 +6419,9 @@ public class ShopFloorService {
                 hostTrans.setLocatorId(material.getLocatorId());
                 hostTrans.setDateModified(today);
                 hostTrans.setInvAbbrev(material.getInvAbbr());
-                hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
+                hostTrans.setPersonnelId(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
-                hostTrans.setInspBy(userInfo.getLoginId());
+                hostTrans.setInspBy(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userInfo.getLoginId());
                 hostTrans.setLineNumber(TipUtils.convertStringToLong(request.getLineNumber()));
                 if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
                     timeZoneConvertService.convertTimeZoneForGHostTrans(hostTrans);
@@ -8147,7 +8176,7 @@ public class ShopFloorService {
      * A list of child work orders is being sent from client to either put them in change event under @parentWorkOrder
      * or remove @parentWorkOrder as parent and cancel change event.
      */
-    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList, String businessUnit) {
+    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList, String businessUnit) throws Exception {
         Date now = dateUtils.getCurrentUTCDate();
         List<GWorkOrdersAudit> workOrdersAuditList = new ArrayList<>();
         GWorkOrders parentWorkOrderObj = workOrderDAO.getGWorkOrder(parentWorkOrder, businessUnit);
@@ -8165,6 +8194,7 @@ public class ShopFloorService {
                 workOrder.setHoldStepOrder(null);
                 workOrder.setHoldStepOrderSub(null);
             }
+            updateChangeCommentsToChildWorkOrder(parentWorkOrderObj, workOrder, businessUnit);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
             workOrder.setWhoModifiedRouting(userInfo.getLoginId());
@@ -8175,6 +8205,15 @@ public class ShopFloorService {
         }
         workOrderDAO.saveOrUpdateObjects(childWorkOrderList);
         workOrderDAO.saveOrUpdateObjects(workOrdersAuditList);
+    }
+
+    private void updateChangeCommentsToChildWorkOrder(GWorkOrders parentWorkOrder, GWorkOrders childWorkOrder, String businessUnit) throws Exception {
+        String module = "G";
+        Long parentMtsn = parentWorkOrder.getChangeCommentsMtsn();
+        Long parentAttachGrp = parentWorkOrder.getAttachGrpChangeComments();
+        childWorkOrder.setChangeCommentsMtsn(memosDAO.copyMemo(module, isNull(parentMtsn) ? 0 : parentMtsn, businessUnit, module, businessUnit));
+        childWorkOrder.setAttachGrpChangeComments(attachmentsDAO.copyAttachmentGroup(module, isNull(parentAttachGrp) ? 0 : parentAttachGrp,
+                businessUnit, module, businessUnit));
     }
 
     public DataSegmentExportListResponseDTO getDataSegmentExportListing(QueryRequestDTO request) throws Exception{

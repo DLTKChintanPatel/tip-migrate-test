@@ -68,6 +68,8 @@ public class TaskPlanDataDTO extends BaseDTO{
     private boolean isExistInDb;
     private String resultsText;
     private String taskPlanText;
+
+    private String reasonDateExtended;
     
     public TaskPlanDataDTO(){
     }
@@ -129,7 +131,7 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.whoModified = (String) queryResult[33];
         this.businessUnit = (String)queryResult[34];
         this.lineNumber = ((BigDecimal)queryResult[35]).longValueExact();
-        
+        this.reasonDateExtended = (String) queryResult[36];
     }
 
     public String getTaskCode() {
@@ -467,8 +469,12 @@ public class TaskPlanDataDTO extends BaseDTO{
     public void setLineNumber(long lineNumber) {
         this.lineNumber = lineNumber;
     }
-    
-    
-    
-    
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 }

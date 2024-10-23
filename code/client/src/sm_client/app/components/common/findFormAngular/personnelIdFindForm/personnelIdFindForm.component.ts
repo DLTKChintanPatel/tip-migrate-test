@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, Inject } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -18,7 +18,9 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 
 export class PersonnelIdFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<PersonnelIdFindFormEvent>();
+    @Input() title: string; // use this if custom modal title is required for some screens
+    @Output() onOkClicked = new EventEmitter<PersonnelIdFindFormEvent>();
+
     multiSelect: boolean = false;
     findForm: PersonnelIdFindFormDataType;
     angularDataService: AngularDataService;

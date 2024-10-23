@@ -17,4 +17,5 @@ export interface GItemMasterRelSegment extends DomainBase {
     lifeUse?: number;
     whoModified?: string;
     dateModified?: string;
+    revision?: number;
 }
