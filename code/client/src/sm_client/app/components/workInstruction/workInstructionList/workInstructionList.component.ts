@@ -34,8 +34,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     routeListGridGenericName: string;
     routeListGridHelper: GridHelper;
     routeListGridConfig: TipGridConfig<RoutingListDTO>
-    woListGridData: WorkOrderQueryResult[];
-    routeListGridData: RoutingListDTO[];
     isGridFirstLoad: boolean;
     sortOptions: any;
     filter: any;
@@ -50,8 +48,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain,"WORK_INSTRUCTIONS_CLEARED", () => {
-            this.woListGridData = [];
-            this.routeListGridData = [];
+            this.domain.woListGridData = [];
+            this.domain.routeListGridData = [];
         });
         this.subscribeToEventQueueService(this.domain,"UPDATE_WORK_ORDER_SELECTION", () => {
             this.changeSelectedRow();
@@ -76,7 +74,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
              })
          }       
 
-        if(!this.woListGridData || (this.woListGridData && this.woListGridData.length == 0) || isObjectNullOrEmpty(this.domain.workInstructions.selectedWo)) {
+        if(!this.domain.woListGridData || (this.domain.woListGridData && this.domain.woListGridData.length == 0) || isObjectNullOrEmpty(this.domain.workInstructions.selectedWo)) {
             this.domain.planningApprovalType = '';
         }    
      }
@@ -91,18 +89,18 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             this.initLanguage( );
         }
         //this.clickTimer = null;
-        this.routeListGridData = [];
+        this.domain.routeListGridData = [];
         this.routeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_ROUTE_GRID_CONTAINER;
         this.routeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_ROUTE_GRID_GENERIC_NAME;
         if (this.domain.workInstructions.routingList) {
-            this.routeListGridData = this.domain.workInstructions.routingList;
+            this.domain.routeListGridData = this.domain.workInstructions.routingList;
         }
 
-        this.woListGridData = [];
+        this.domain.woListGridData = [];
         this.woListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_WO_GRID_CONTAINER;
         this.woListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_WO_GRID_GENERIC_NAME;
         if ( this.domain.workInstructions.workOrderList) {
-            this.woListGridData = this.domain.workInstructions.workOrderList;
+            this.domain.woListGridData = this.domain.workInstructions.workOrderList;
         }
 
         // $scope.$on( 'tip:logout', () => {
@@ -136,7 +134,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "store":    this.domain.workInstructions.workOrderList.slice(),
             "paginate": false
         });
-        this.woListGridData = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
+        this.domain.woListGridData = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
         this.sortOptions = null;
         this.filter = null;
     }
@@ -152,11 +150,11 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     }
 
     setRecordAfterSortOrFilterChanged() {
-        this.domain.workInstructions.selectedWoIndex = this.woListGridData.indexOf(this.domain.workInstructions.selectedWo);
+        this.domain.workInstructions.selectedWoIndex = this.domain.woListGridData.indexOf(this.domain.workInstructions.selectedWo);
         if (this.domain.workInstructions.selectedWoIndex == -1) {
-            if (this.woListGridData.length > 0) {
+            if (this.domain.woListGridData.length > 0) {
                 this.domain.workInstructions.selectedWoIndex = 0;
-                this.domain.workInstructions.selectedWo = this.woListGridData[0];
+                this.domain.workInstructions.selectedWo = this.domain.woListGridData[0];
             } else {
                 this.clearGridSelection();
             }
@@ -190,27 +188,14 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             // var currentIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
-            if (self.routeListGridData.length > 0) {
+            if (self.domain.routeListGridData.length > 0) {
                 self.domain.workInstructions.selectedRoutingIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex];
 
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
-
-                // if(this.domain.workInstructions.selectedRouting){
-                //     if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
-                //         this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-                //         angular.element('#generalWorkInstructionListWarningModal').modal('show');
-                //     }
-                //     // else{
-                //     //     this.clickOk();
-                //     // }
-                // }
                 self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
-                // else{
-                //     this.clickOk();
-                // }
                 this.setHeader();
                 this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
                 if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.routeCode) {
@@ -257,9 +242,9 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && isObjectNullOrEmpty(self.domain.workInstructions.selectedWo)) {
-                        self.domain.workInstructions.selectedWo = self.woListGridData[0];
+                        self.domain.workInstructions.selectedWo = self.domain.woListGridData[0];
                     }
-                    self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(self.domain.workInstructions.selectedWo);
+                    self.domain.workInstructions.selectedWoIndex = self.domain.woListGridData.indexOf(self.domain.workInstructions.selectedWo);
                     if (self.domain.workInstructions.selectedWoIndex >= 0) {
                         self.changeSelectedRow();
                     }
@@ -276,12 +261,12 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                    self.woListGridData = self.domain.mapSource.store()._array.slice();
+                    self.domain.woListGridData = self.domain.mapSource.store()._array.slice();
 
                     if (self.filter || self.sortOptions) {
                         self.domain.mapSource.load().done((items) => {
                             $log.info('My filtered datasource', items);
-                            self.woListGridData = items;
+                            self.domain.woListGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
                     } else {
@@ -297,7 +282,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.workInstructions.selectedWo = e.selectedRowsData[0];
-                self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(e.selectedRowsData[0]);
+                self.domain.workInstructions.selectedWoIndex = self.domain.woListGridData.indexOf(e.selectedRowsData[0]);
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
@@ -317,7 +302,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                     self.navigateToSpecificInstructionTab();
                 } else {
                     self.domain.workInstructions.selectedWo = e.data;
-                    self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(e.data);
+                    self.domain.workInstructions.selectedWoIndex = self.domain.woListGridData.indexOf(e.data);
                 }
             }
         };
@@ -342,7 +327,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 }, 300);
             });
         }
-        this.setHeader();
         // dataGrid.refresh();
         // this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
     }
@@ -676,119 +660,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         ];
         return columns;
-    }
-
-    //navigation
-    prevRecord() {
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            if (this.woListGridData && this.woListGridData.length > 1 && this.domain.workInstructions.selectedWoIndex > 0) {
-                this.domain.workInstructions.selectedWoIndex--;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
-                this.changeSelectedRow();
-            }
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            if (this.routeListGridData && this.routeListGridData.length > 1 && this.domain.workInstructions.selectedRoutingIndex > 0) {
-                this.domain.workInstructions.selectedRoutingIndex--;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
-                this.changeSelectedRow();
-            }
-        }
-    }
-
-    nextRecord() {
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            if (this.woListGridData && this.woListGridData.length > 1 && this.domain.workInstructions.selectedWoIndex < this.woListGridData.length - 1) {
-                this.domain.workInstructions.selectedWoIndex++;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
-                this.changeSelectedRow();
-            }
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            if (this.routeListGridData && this.routeListGridData.length > 1 && this.domain.workInstructions.selectedRoutingIndex < this.routeListGridData.length - 1) {
-                this.domain.workInstructions.selectedRoutingIndex++;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
-                this.changeSelectedRow();
-            }
-        }
-    }
-
-    firstRecord() {
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            if (this.woListGridData && this.woListGridData.length > 1) {
-                this.domain.workInstructions.selectedWoIndex = 0;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
-                this.changeSelectedRow();
-            }
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            if (this.routeListGridData && this.routeListGridData.length > 1) {
-                this.domain.workInstructions.selectedRoutingIndex = 0;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
-                this.changeSelectedRow();
-            }
-        }
-    }
-
-    lastRecord() {
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            if (this.woListGridData && this.woListGridData.length > 1) {
-                this.domain.workInstructions.selectedWoIndex = this.woListGridData.length - 1;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
-                this.changeSelectedRow();
-            }
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            if (this.routeListGridData && this.routeListGridData.length > 1) {
-                this.domain.workInstructions.selectedRoutingIndex = this.routeListGridData.length - 1;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
-                this.changeSelectedRow();
-            }
-        }
-    }
-
-    allowFirst() {
-        let result;
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            result = (this.domain.workInstructions.selectedWoIndex > 0 ? true : false);
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            result = (this.domain.workInstructions.selectedRoutingIndex > 0 ? true : false);
-        }
-        return result;
-    }
-
-    allowPrev() {
-        let result;
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            result = (this.domain.workInstructions.selectedWoIndex > 0 ? true : false);
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            result = (this.domain.workInstructions.selectedRoutingIndex > 0 ? true : false);
-        }
-        return result;
-    }
-
-    allowNext() {
-        let result = false;
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            if ( this.woListGridData ) {
-                result =  (this.domain.workInstructions.selectedWoIndex < (this.woListGridData.length - 1) ? true : false);
-            }
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            if ( this.domain.workInstructions.routingList ) {
-                result =  (this.domain.workInstructions.selectedRoutingIndex < (this.domain.workInstructions.routingList.length - 1) ? true : false);
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.workInstructions.queryType == 'workOrder') {
-            if ( this.woListGridData ) {
-                result =  (this.domain.workInstructions.selectedWoIndex < (this.woListGridData.length - 1) ? true : false);
-            }
-        } else if (this.domain.workInstructions.queryType == 'routing') {
-            if ( this.domain.workInstructions.routingList ) {
-                result =  (this.domain.workInstructions.selectedRoutingIndex < (this.domain.workInstructions.routingList.length - 1) ? true : false);
-            }
-        }
-        return result;
     }
 
     findPartNumbers (routeCode) {

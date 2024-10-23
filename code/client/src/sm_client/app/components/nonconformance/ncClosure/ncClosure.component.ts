@@ -2195,7 +2195,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             (!this.ncType?.typeClsPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'D'))
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter
-            || (this.ncRecord?.ncStatus != 'WCL' && !this.domain.userHasEditAccess)
             || this.isFromNcUIConfig
             || !this.domain.relatedNcTypeAllowsEdit
             || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);

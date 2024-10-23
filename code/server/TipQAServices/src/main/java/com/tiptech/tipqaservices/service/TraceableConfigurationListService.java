@@ -6334,6 +6334,7 @@ public class TraceableConfigurationListService {
         outboundCreateReq.setTransactionDate(relatedData.getRequestDTO().getTransactionDate());
         outboundCreateReq.setLineNumber(relatedData.getMatchingLowerLevels().get(0).getLlComponentBomConfigId());
         outboundCreateReq.setHostMrpType(relatedData.getTransactHostMrpType());
+        outboundCreateReq.setTransactedBy(relatedData.getRequestDTO().getTransactedBy());
         shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
     }
 

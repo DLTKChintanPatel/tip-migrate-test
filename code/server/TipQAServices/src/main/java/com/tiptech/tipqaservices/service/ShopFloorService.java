@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
@@ -580,6 +582,12 @@ public class ShopFloorService {
 
     @Autowired
     private TCMAllocationStatusDAO TCMAllocationStatusDAO;
+
+    @Autowired
+    private MemosDAO memosDAO;
+
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -5927,7 +5935,7 @@ public class ShopFloorService {
         return response;
     }
 
-    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
+    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws Exception {
         WorkOrderResponseDTO response = new WorkOrderResponseDTO();
 
         List<GWorkOrders> workOrderList = request.getWorkOrderList();
@@ -6411,9 +6419,9 @@ public class ShopFloorService {
                 hostTrans.setLocatorId(material.getLocatorId());
                 hostTrans.setDateModified(today);
                 hostTrans.setInvAbbrev(material.getInvAbbr());
-                hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
+                hostTrans.setPersonnelId(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
-                hostTrans.setInspBy(userInfo.getLoginId());
+                hostTrans.setInspBy(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userInfo.getLoginId());
                 hostTrans.setLineNumber(TipUtils.convertStringToLong(request.getLineNumber()));
                 if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
                     timeZoneConvertService.convertTimeZoneForGHostTrans(hostTrans);
@@ -8168,7 +8176,7 @@ public class ShopFloorService {
      * A list of child work orders is being sent from client to either put them in change event under @parentWorkOrder
      * or remove @parentWorkOrder as parent and cancel change event.
      */
-    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList, String businessUnit) {
+    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList, String businessUnit) throws Exception {
         Date now = dateUtils.getCurrentUTCDate();
         List<GWorkOrdersAudit> workOrdersAuditList = new ArrayList<>();
         GWorkOrders parentWorkOrderObj = workOrderDAO.getGWorkOrder(parentWorkOrder, businessUnit);
@@ -8186,6 +8194,7 @@ public class ShopFloorService {
                 workOrder.setHoldStepOrder(null);
                 workOrder.setHoldStepOrderSub(null);
             }
+            updateChangeCommentsToChildWorkOrder(parentWorkOrderObj, workOrder, businessUnit);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
             workOrder.setWhoModifiedRouting(userInfo.getLoginId());
@@ -8196,6 +8205,15 @@ public class ShopFloorService {
         }
         workOrderDAO.saveOrUpdateObjects(childWorkOrderList);
         workOrderDAO.saveOrUpdateObjects(workOrdersAuditList);
+    }
+
+    private void updateChangeCommentsToChildWorkOrder(GWorkOrders parentWorkOrder, GWorkOrders childWorkOrder, String businessUnit) throws Exception {
+        String module = "G";
+        Long parentMtsn = parentWorkOrder.getChangeCommentsMtsn();
+        Long parentAttachGrp = parentWorkOrder.getAttachGrpChangeComments();
+        childWorkOrder.setChangeCommentsMtsn(memosDAO.copyMemo(module, isNull(parentMtsn) ? 0 : parentMtsn, businessUnit, module, businessUnit));
+        childWorkOrder.setAttachGrpChangeComments(attachmentsDAO.copyAttachmentGroup(module, isNull(parentAttachGrp) ? 0 : parentAttachGrp,
+                businessUnit, module, businessUnit));
     }
 
     public DataSegmentExportListResponseDTO getDataSegmentExportListing(QueryRequestDTO request) throws Exception{

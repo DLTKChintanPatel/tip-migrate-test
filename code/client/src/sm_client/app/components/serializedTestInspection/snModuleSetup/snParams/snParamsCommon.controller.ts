@@ -23,18 +23,14 @@ export class SnParamsCommonController extends BaseComponentController {
         return this.isSnParamsModuleViewOnly();
     }
 
-    checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
-        let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.snparams")) {
-            return true;
-        }
-        return false;
+    allowStateChange(goingToState: string): boolean {
+        let notAllowedStateWithoutSave = ["app.snparams.snparamshistlist", "app.snparams.snparamsuiconfig.tcdetail"];
+        return this.domain.saveDataDisable || (goingToState.includes("app.snparams") && !notAllowedStateWithoutSave.includes(goingToState));
     }
 
     dataChanged(): void {
         this.domain.saveDataDisable = false;
         this.domain.dataChanged = true;
-        this.domain.saveDataDisable = false;
         this.domain.recordNotEditing = false;
         this.domain.dispatchEvent('RECORD_EDITABLE');
     }
@@ -69,9 +65,9 @@ export class SnParamsCommonController extends BaseComponentController {
         return this.domain.localizationService && this.domain.localizationService.edited;
     }
 
-    setRecord ( record ) {
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+    setRecord(record: ExtendedSnSetupDTO) {
+        this.domain.selectedListRow = lodash.cloneDeep(record);
+        this.domain.originalRecord = lodash.cloneDeep(record);
         this.resetFlags();
         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED')
     }
