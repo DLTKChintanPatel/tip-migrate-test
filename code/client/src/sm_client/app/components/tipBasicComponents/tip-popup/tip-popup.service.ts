@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
-import { PopupAdditionalParamsType, TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
+import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
 import { Observable } from 'rxjs';
 import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
 import { ncCaPopup } from './popup-list/ncCaPopup';
@@ -20,7 +20,7 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { ncGenPopup1 } from './popup-list/ncGenPopup1';
-import { MESSAGE_DIALOG_BOX, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
 import { ncPurchasingPopup1 } from './popup-list/ncPurchasingPopup1';
@@ -41,6 +41,7 @@ import { ncPredispPopup13 } from './popup-list/ncPredispPopup13';
 import { caMarineLocationPopup } from './popup-list/caMarineLocationPopup';
 import { ncWorkCenterPopup } from './popup-list/ncWorkCenterPopup';
 import { ncDisPopup7 } from './popup-list/ncDisPopup7';
+import { ncPredispPopup11 } from './popup-list/ncPredispPopup11';
 
 @Injectable({
   providedIn: 'root',
@@ -83,6 +84,7 @@ export class TipPopupService {
         this.popupViewList.push(caMarineLocationPopup);
         this.popupViewList.push(ncWorkCenterPopup);
         this.popupViewList.push(ncDisPopup7);
+        this.popupViewList.push(ncPredispPopup11);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {

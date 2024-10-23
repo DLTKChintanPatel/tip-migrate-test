@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-end">
+    <button id='firstRecordButton' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+        <i class="glyphicon glyphicon-step-backward noMargin"></i>
+    </button>
+    <button id='prevRecordButton' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+        <i class="glyphicon glyphicon-backward noMargin"></i>
+    </button>
+    <button id='nextRecordButton' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+        <i class="glyphicon glyphicon-forward noMargin"></i>
+    </button>
+    <button id='lastRecordButton' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+        <i class="glyphicon glyphicon-step-forward noMargin"></i>
+    </button>
+    <button id='addNewRowButton' class="btn" title="New" [disabled]="!allowAdd()" *ngIf="element.isAddEnabled" (click)="addNewRow()">
+        <i class="glyphicon glyphicon-plus noMargin"></i>
+    </button>
+    <button id='deleteRowButton' class="btn" title="Delete" [disabled]="!allowDelete()" *ngIf="element.isDeleteEnabled" (click)="deleteRow()">
+        <i class="glyphicon glyphicon-minus noMargin"></i>
+    </button>
+    <button id='saveChangesButton' class="btn" title="Save" [disabled]="!allowSave()" *ngIf="element.isGridCanEdit" (click)="saveChanges()">
+        <i class="glyphicon glyphicon-ok noMargin"></i>
+    </button>
+    <button id='cancelChangesButton' class="btn" title="Cancel" [disabled]="!allowCancel()" *ngIf="element.isGridCanEdit" (click)="cancelChanges()">
+        <i class="glyphicon glyphicon-remove noMargin"></i>
+    </button>
+</div>
+<div class="row">
+    <tip-grid #popupGridElement
+        [gridContainer]="element.gridContainer"
+        [stateGenericName]="element.genericName"
+        [gridConfig]="element.gridConfig"
+        [results]="element.dataSource[element.bindValue]"
+        [lang]="lang"
+    ></tip-grid>
+</div>

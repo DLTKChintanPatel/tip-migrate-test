@@ -9,6 +9,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipQaUiDropDownModule } from "../tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.module";
 import { ValidationSetupModule } from "../tip-qa-ui/validation-setup/validation-setup.module";
+import { TipPopupGridModule } from "../tip-popup-grid/tip-popup-grid.module";
 
 @NgModule({
     imports: [
@@ -20,6 +21,7 @@ import { ValidationSetupModule } from "../tip-qa-ui/validation-setup/validation-
         TipQaUiLabelModule,
         TipDateFieldModule,
         TipAttributeDirectivesModule,
+        TipPopupGridModule,
         TipQaUiDropDownModule,
         ValidationSetupModule,
     ],
