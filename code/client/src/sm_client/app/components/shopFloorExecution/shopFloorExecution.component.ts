@@ -5349,6 +5349,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             selectedRowData.receiverNumber = "";
             this.clearTraceability(selectedRowData, true);
         }
+        this.tcLowerLevelGrid.setFocusAndEditCell(selectedRowData.id, this.focusId);
     }
 
     clickApplyChanges(fromTransactMaterial: boolean = false): void {
@@ -5375,7 +5376,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 for (let row of this.domain.tcLowerLevelList) {
                     row.validateSerialNumber = row.traceBySerialNumber == 'T';
                 }
-                this.tcDetailService.validateChanges(false, this).then(result => { //mob 7/15/16 #32909
+                this.tcDetailService.validateChanges(this).then(result => { //mob 7/15/16 #32909
                     if (result) {
                         this.recordTraceabilityIsApplyClicked = false;
                         if (!this.massDataEntry) {

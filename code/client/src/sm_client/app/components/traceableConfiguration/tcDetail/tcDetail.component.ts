@@ -110,7 +110,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     showUnconfirmRow: boolean;
     skipLowerLevelValidation: boolean;
     newData: any;
-    warningMessageOk: any;
     llSerialNumberChanged: boolean;
     llPartNumberChanged: boolean;
     uidLowerEnabled: boolean;
@@ -221,6 +220,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     deviceApprovalListGridGenericName: string;
     deviceApprovalListGridContainer: string;
     recordSaved: any;
+    focusId: string;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild('tcLowerLevelGrid') tcLowerLevelGrid: GridComponent;
     @ViewChild('tcLowerAuditGrid') tcLowerAuditGrid: GridComponent;
@@ -440,7 +440,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.skipLowerLevelValidation = true;
        this.skipDupRowValidation = false;
        this.newData = {} ;
-       this.warningMessageOk = null;
        this.llSerialNumberChanged = false;
        this.llPartNumberChanged = false;
        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.tipSharedService.stateInfoService.stateInfo.previousState;
@@ -1752,11 +1751,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     editReceiverNumber (lowerRecordReturned = true) {
         this.lowerRecordReturned = lowerRecordReturned;
         setTimeout(() => {
-            let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-            let rowIndex = dataGrid.getRowIndexByKey(this.evaluatedLowerRecord.id);
-            let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
-            dataGrid.focus(cellElement);
-            dataGrid.editCell(rowIndex, "receiverNumber");
+            this.tcLowerLevelGrid.setFocusAndEditCell(this.evaluatedLowerRecord.id, "receiverNumber");
         }, 250);
     }
 
@@ -3461,6 +3456,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     clickNo() {
         this.isFailedLowerLevelValidation = true;
+        let selectedRowData = this.failedRow ? this.failedRow : this.getSelectedRow();
+        this.tcLowerLevelGrid.setFocusAndEditCell(selectedRowData.id, this.focusId);
     }
 
     updateLowerLevelCommentsText () {
@@ -3511,8 +3508,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     clickApplyChangesAction() {
         return TipAttachmentBarComponent.saveAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
-            // 40219 - remove sub step order validation and allow null.
-            // if (this.validateStepOrderSub()) {
             return this.validateSnUpperLevelRevision().then(passed => {
                 if (passed) {
                     this.latestSnUpperLevel = null;
@@ -3526,7 +3521,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
-            // }
         });
     }
 
@@ -3539,9 +3533,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return TipAttachmentBarComponent.saveAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
             return this.tcLowerLevelGrid.getGridInstance().saveEditData().then(() => {
                 this.isApplyClicked = true;
-                this.skipDupRowValidation = true;
-                // 40219 - remove sub step order validation and allow null.
-                // if (this.validateStepOrderSub()) {
                 return this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation).then(() => {
                     this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
                     this.lowerEditingStart = false;
@@ -3557,7 +3548,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.lockIfUnlocked();
                     }
                     this.originalCurrentLowerRecord = {};
-                    // }
                 });
             });
         });
@@ -3573,7 +3563,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (!this.isFailedLowerLevelValidation) {
             return true;
         } else {
-            return this.tcDetailService.validateChanges(false, this);
+            return this.tcDetailService.validateChanges(this);
         }
     }
 
@@ -3614,36 +3604,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return columns.find((col) => col.dataField == dataField).allowEditing;
     }
 
-    validateStepOrderSub () {
-        for (let lower of this.domain.tcLowerLevelList || []) {
-            if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
-                this.warningMessageOk = () => {
-                    this.warningMessageOk = null;
-                    let grid = this.tcLowerLevelGrid?.getGridInstance();
-                    let data = this.domain.tcLowerLevelList || [];
-                    for (let i = 0; i < data.length; i++) {
-                        let lower = data[i];
-                        if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
-                            let rowIndex = grid.getRowIndexByKey(lower.id);
-                            if (rowIndex != -1) {
-                                grid.editRow(rowIndex);
-                                grid.focus(grid.getCellElement(rowIndex, 'stepOrderSub'));
-                                break;
-                            }
-                        }
-                    }
-                };
-                this.warningMessage = this.vari[0].SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED;
-               
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-        }
-        return true;
-    }
-
     validateRowChanges() {
-        return this.tcDetailService.validateChanges( false, this ).then( result =>{ //mob 7/15/16 #32909
+        return this.tcDetailService.validateChanges( this ).then( result =>{ //mob 7/15/16 #32909
             if ( result ) {
                 return this.updateRows();
             }
