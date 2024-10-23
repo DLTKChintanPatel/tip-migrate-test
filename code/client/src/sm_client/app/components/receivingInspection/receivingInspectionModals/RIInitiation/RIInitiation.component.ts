@@ -151,7 +151,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
                 this.performNextStep = this.saveInitializationData;
-                this.handleValidationErrors(data.message);
+                this.handleValidationErrors(data.message, false, true);
             } else {
                 this.saveInitializationData();
             }

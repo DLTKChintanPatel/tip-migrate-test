@@ -119,7 +119,6 @@ import { ProcessCodeUpdateRequestDTO } from './dto/processCodeUpdateRequestDTO.m
 import { ProcessCodeUpdateResponseDTO } from './dto/processCodeUpdateResponseDTO.model';
 import { ClassCodeListRequestDTO } from './dto/classCodeListRequestDTO.model';
 import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';
-
 import { ClassCodeUpdateRequestDTO } from './dto/classCodeUpdateRequestDTO.model';
 import { ClassCodeUpdateResponseDTO } from './dto/classCodeUpdateResponseDTO.model';
 import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
@@ -721,7 +720,6 @@ import { MdDefectLocationListRequestDTO } from './dto/mdDefectLocationListReques
 import { DefectLocationDefectRelSaveRequestDTO } from './dto/defectLocationDefectRelSaveRequestDTO.model';
 import { DefectLocationDefectDataResponseDTO } from './dto/defectLocationDefectDataResponseDTO.model';
 import { DefectLocationDefectRelDeleteRequestDTO } from './dto/defectLocationDefectRelDeleteRequestDTO.model';
-
 import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO.model';
 import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
 import { ItemMasterRequestDTO } from './dto/itemMasterRequestDTO.model';
@@ -2164,7 +2162,6 @@ import { GetSpecInstOperationInfoResponseDTO } from './dto/getSpecInstOperationI
 import { GetSpecInstOperationInfoRequestDTO } from './dto/getSpecInstOperationInfoRequestDTO.model';
 import { GetCustomElementRequestDTO } from './dto/getCustomElementRequestDTO.model';
 import { GetCustomElementsResponseDTO } from './dto/getCustomElementsResponseDTO.model';
-
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
@@ -2875,7 +2872,6 @@ import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
-
 import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
 import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
 import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialNumberAssignmentsQueryResultListResponseDTO.model';
@@ -2916,6 +2912,9 @@ import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.mod
 import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from './dto/allCombineAttachmentRequestDTO.model';
 import { CombineAttachmentResponseDTO } from './dto/combineAttachmentResponseDTO.model';
+import { ManufacturingPlanResponseDTO } from './dto/manufacturingPlanResponseDTO.model';
+import { ManufacturingPlanRequestDTO } from './dto/manufacturingPlanRequestDTO.model';
+import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6925,10 +6924,6 @@ export class AngularDataService {
         return this.doPut<ncPwAdminResponseDTO>('nc/pwAdmin', params);
     }
 
-    getSavedCustomElementAuditDataForNc(params: NcCustomDataGetRequestDTO) {
-        return this.doPut<NcCustomDataGetResponseDTO>('nc/dataCapture/getSavedAuditData', params);
-    }
-
     getCaTypeHistList(params: CaTypeRequestDTO) {
         return this.doPut<CaTypeHistListResponseDTO>('ca/getCaTypeHistList', params);
     }
@@ -9907,6 +9902,10 @@ export class AngularDataService {
 
     getManufacturingPlanQueryList(params: QueryRequestDTO) {
         return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanQueryList", params);
+    }
+
+    getManufacturingPlan(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<ManufacturingPlanResponseDTO>("gd/getManufacturingPlan", params);
     }
 
     getManufacturingPlanForDashboard(params: BaseRequestDTO) {
@@ -13392,6 +13391,10 @@ saveOrUpdateAccessControlModule(params) {
 
     workOrderPlanApprovalUpdate(params: any) {
         return this.doPut<any>('workOrderPlanApprovalUpdate', params);
+    }
+
+    workOrderChangeCommentsSaveOrUpdate(params: any) {
+        return this.doPut<WorkInstChangeEventResponseDTO>('workOrderChangeCommentsSaveOrUpdate', params);
     }
 
     updateWorkOrderHoldStep(params: any) {

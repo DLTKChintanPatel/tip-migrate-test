@@ -66,7 +66,8 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME, RSK, SPC, CM
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME,
+        RSK, SPC, CM, IM
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -1392,7 +1393,7 @@ public final class EnumTypes {
         NC_CLOSURE_POPUP_1(17),
         NC_FAILURE_LEVEL_POPUP(62),
         CA_DISCREPANCY_POPUP_1(34),
-        FIVE_WHY_POPUP(82),
+        FIVE_WHY_POPUP(84),
         CA_GENERIC_POPUP_2(35),
         NC_CUST_INTERFACE_POPUP(63),
         NC_CUSTOMER_INTERFACE_POPUP_2(79),
@@ -1449,4 +1450,23 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public enum FIELD_NAME {
+        BUSINESS_UNIT("businessUnit"),
+        WHO_MODIFIED("whoModified"),
+        DATE_MODIFIED("dateModified"),
+        REVISION("revision"),
+        PART_NUMBER("partNumber");
+
+        private final String value;
+
+        FIELD_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
 }
