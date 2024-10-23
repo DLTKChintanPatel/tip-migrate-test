@@ -791,8 +791,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
                 "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode,
                 "acceptWarning":            acceptWarning,
-                "calibrationSupplier":      this.orignalSmRecord.calibrationSupplier? this.orignalSmRecord.calibrationSupplier : 'F',
-                "suppressEscalationEmail":  this.orignalSmRecord.suppressEscalationEmail? this.orignalSmRecord.suppressEscalationEmail : 'F'
+                "calibrationSupplier":      this.orignalSmRecord.calibrationSupplier,
+                "suppressEscalationEmail":  this.orignalSmRecord.suppressEscalationEmail
             };
 
             this.smCurrentRatingService.saveSmGeneral(smRecordParms)

@@ -827,9 +827,10 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     isElementValid(element: TipQaUiElement, smRecord: any): boolean {
         if (element.isRequired && 
-            ((element.isCustomElement && isNullOrEmptyZeroAsNotNull(this.customElementData[element.bindValue]))||
+            ((element.isCustomElement && isNullOrEmptyZeroAsNotNull(this.customElementData[element.bindValue])) ||
+            (element.isCustomElement && element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
             (!element.isCustomElement && isNullOrEmptyZeroAsNotNull(smRecord[element.id])) ||
-            (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F'))) {
+            (!element.isCustomElement && element.elementType == 'checkbox' && smRecord[element.id] == 'F'))) {
             
             return false;
         }
