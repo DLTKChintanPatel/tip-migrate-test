@@ -271,6 +271,11 @@
                 <comment>Color to render mega menu background for non-production instances</comment>
             </column>
         </property>
+        <property name="dmViewerGridConfig" type="clob">
+            <column name="DM_VIEWER_GRID_CONFIG">
+                <comment>Grid configuration will be used for any non-authenticated DM Viewer user</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

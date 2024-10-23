@@ -198,7 +198,6 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "reqChangeDesc":             "T",
             "reqChangeEffectivity":      "T",
             "reqChangePriority":         "T",
-            "reqDmNumber":               "F",
             "reqReasonForChange":        "T",
             "alwVdFromNew":              "T",
             "alwVdFromWp":               "T",

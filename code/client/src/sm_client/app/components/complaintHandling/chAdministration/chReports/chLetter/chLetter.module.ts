@@ -25,7 +25,7 @@ import { chLetterState } from "./chLetter.state";
   
   ],
   declarations: [ ChLetter],
-  entryComponents: []
+  
 })
 class ChLetterModule { }
 

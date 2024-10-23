@@ -4,4 +4,5 @@ export interface GenericCustomDataGetRequestDTO extends BaseRequestDTO {
     moduleName?: string;
     moduleSn?: number;
     screenName?: string;
+    fromAuditTrail?: boolean;
 }

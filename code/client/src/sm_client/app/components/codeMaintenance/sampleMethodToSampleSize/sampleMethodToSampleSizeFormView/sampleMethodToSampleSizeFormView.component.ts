@@ -244,16 +244,28 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         this.changeSelectedRow();
     }
 
+    isBuDifferent(): boolean {
+        return this.userData?.businessUnit != this.domain.currentSelectedRecord?.businessUnit;
+    }
+
     canAddSize(): boolean {
-        return !this.domain.screenReadOnly && this.domain.saveDataDisable && ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T');
+        return !this.domain.screenReadOnly && this.domain.saveDataDisable
+            && !this.isBuDifferent()
+            && (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T');
     }
 
     canDeleteSize(): boolean {
-        return !this.domain.screenReadOnly && !isNullOrEmpty(this.domain.currentSampleSizeRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.tipDefault != 'T' && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && this.domain.saveDataDisable
+            && !isNullOrEmpty(this.domain.currentSampleSizeRecord)
+            && !this.isBuDifferent()
+            && this.domain.currentSelectedRecord.tipDefault != 'T' && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
     }
 
     canSaveOrCancelSize(): boolean {
-        return !this.domain.screenReadOnly && !this.domain.saveDataDisable && ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T') && this.domain.currentSampleSizeRecord && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && !this.domain.saveDataDisable
+            && !this.isBuDifferent()
+            && (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T')
+            && this.domain.currentSampleSizeRecord && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
     }
 
     allowNextSize(): boolean {

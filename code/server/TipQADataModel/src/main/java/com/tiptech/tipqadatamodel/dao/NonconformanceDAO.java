@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -87,38 +86,41 @@ import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPOLineDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections4.ListUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.*;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
-import java.util.*;
-import java.util.logging.Level;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -368,7 +370,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                " SELECT * FROM NONCONFORM  " +
+                " SELECT NONCONFORM.* FROM NONCONFORM  " +
                         " WHERE NCSN = :ncsn  AND BUSINESS_UNIT = :businessUnit "
         );
         String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", loginId, businessUnit, true);
@@ -1195,7 +1197,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcSerialMaster> getNcSerialMasterByWorkOrder(String workOrder, String aBusinessUnit, long ncsn) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT NC_SERIAL_MASTER.* \n");
         sql.append("FROM NC_SERIAL_MASTER \n");
         sql.append("WHERE \n");
         sql.append("    NCSN = :ncsn \n");
@@ -1340,7 +1342,7 @@ public class NonconformanceDAO extends BaseDAO {
         Root<NcSerialMaster> root = criteria.from(NcSerialMaster.class);
         List<Predicate> predicates = new ArrayList<>();
 
-        Subquery<String> subquery = criteria.subquery(String.class);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
         Root<NcSerialCreate> subRoot = subquery.from(NcSerialCreate.class);
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
@@ -1408,7 +1410,7 @@ public class NonconformanceDAO extends BaseDAO {
         Root<NcSerialCreate> root = criteria.from(NcSerialCreate.class);
         List<Predicate> predicates = new ArrayList<>();
 
-        Subquery<String> subquery = criteria.subquery(String.class);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
         Root<NcSerialDisp> subRoot = subquery.from(NcSerialDisp.class);
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
@@ -1511,7 +1513,7 @@ public class NonconformanceDAO extends BaseDAO {
         CriteriaQuery<NcSerialDisp> criteria = builder.createQuery(NcSerialDisp.class);
         Root<NcSerialDisp> root = criteria.from(NcSerialDisp.class);
         List<Predicate> predicates = new ArrayList<>();
-        Subquery<String> subquery = criteria.subquery(String.class);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
         Root<NcSerialCls> subRoot = subquery.from(NcSerialCls.class);
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
@@ -1916,7 +1918,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcPwadmin> getNcPwadmins(String aLoginId, String aBusinessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select * from NC_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
+        sql.append("select NC_PWADMIN.* from NC_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
         sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3550,6 +3552,27 @@ public class NonconformanceDAO extends BaseDAO {
 
     }
 
+    public Long getTotalLinkedNC(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n"
+                + " count(*) \n"
+                + " FROM NONCONFORM\n"
+                + " WHERE NONCONFORM.BUSINESS_UNIT = :businessUnit \n"
+                + " AND NONCONFORM.MOD_LINK_SN = :moduleLinkSN \n"
+                + " AND NONCONFORM.MOD_LINK_FROM = :moduleLinkFrom \n"
+                + " AND NONCONFORM.NC_STATUS <> 'VD' ");
+
+        query = session.createNativeQuery(sql.toString());
+        query.setParameter("moduleLinkSN", moduleLinkSN);
+        query.setParameter("moduleLinkFrom", moduleLinkFrom);
+        query.setParameter("businessUnit", businessUnit);
+
+        Long openLinkedNcQty = ((Number) query.uniqueResult()).longValue();
+        return openLinkedNcQty;
+    }
+
     
     public List<NcSerialMaster> getNcPerSerials(String serialNum, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -3577,7 +3600,7 @@ public class NonconformanceDAO extends BaseDAO {
             excludedStatusList.add("VD");
             StringBuilder sql = new StringBuilder(2048);
 
-            sql.append("SELECT * \n");
+            sql.append("SELECT NONCONFORM.* \n");
             sql.append("FROM NONCONFORM \n");
             sql.append("WHERE NC_STATUS not in (:excludedStatusList) \n");
             sql.append(" AND " + getInClause("ncsn", ncsn));
@@ -5223,7 +5246,7 @@ public class NonconformanceDAO extends BaseDAO {
       List<Nonconform> response = new ArrayList<>();
       
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT *  \n");
+        sb.append(" SELECT n.*  \n");
         sb.append(" FROM nonconform n, nc_serial_master nsm  \n");
         sb.append(" WHERE n.business_unit = :businessUnit  \n");
         sb.append(" AND n.business_unit = nsm.business_unit  \n");
@@ -5254,7 +5277,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.addEntity(Nonconform.class);
+        query.addEntity("n", Nonconform.class);
         query.setParameter("businessUnit", businessUnit);
 
         if (StringUtils.isNotEmpty(pn)) {
@@ -6203,7 +6226,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<Nonconform> getRemainingOpenNcPerSerial(Long closingNcsn, String sn, String aBusinessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append(" SELECT * FROM NONCONFORM   ");
+        sql.append(" SELECT NONCONFORM.* FROM NONCONFORM   ");
         sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
         sql.append(" AND NCSN != :closingNcsn AND NC_STATUS != 'VD' AND NC_STATUS != 'CLS' ");
         sql.append(" AND NCSN IN (SELECT NC_SERIAL_MASTER.NCSN  FROM NC_SERIAL_MASTER WHERE NC_SERIAL_MASTER.SN = :sn AND BUSINESS_UNIT = :businessUnit) ");
@@ -6829,7 +6852,7 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setNcPn( (String)item[5] );
         nonconform.setNcSummary( (String)item[6] );
         nonconform.setNcPo( (String)item[7] );
-        nonconform.setNcLn( (Long)item[8] );
+        nonconform.setNcLn( isNull(item[8]) ? null :  ((BigDecimal)item[8]).longValue() );
         nonconform.setReleaseNum( isNull(item[9]) ? null :  ((BigDecimal)item[9]).longValue() );
         nonconform.setDateCheckedOut( (Date)item[10] );
         nonconform.setCheckedOutBy( (String)item[11] );
@@ -6871,5 +6894,63 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setSupplierName( (String)item[47] );
         nonconform.setNcPnDesc( (String)item[48] );
         return nonconform;
+    }
+
+    public String getNcCountCreatedBeforeDate(Long months, String ncPn, String businessUnit, Long ncsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncPn", ncPn));
+        conditions.add(new QueryCondition(ConditionType.NE, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "ncStatus", "VD"));
+
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        Date startDateOfMonth = DateUtils.getFirstDateOfMonth(DateUtils.getYearFromDate(currentDate),
+                DateUtils.getMonthFromDate(currentDate));
+        Date filterDate = DateUtils.addOrSubtractMonths(startDateOfMonth, -Math.toIntExact(months));
+        conditions.add(new QueryCondition(ConditionType.GT, "ncDateCreat", filterDate));
+        return String.valueOf(queryList(Nonconform.class, conditions).size());
+    }
+
+    public String getNcPartNumber(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteria = builder.createQuery(String.class);
+        Root<Nonconform> root = criteria.from(Nonconform.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+        criteria.select(root.get("ncPn")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getSingleResult();
+    }
+
+    public List<SupplierPOLineDTO> getSupplierPOList(String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append( "SELECT DISTINCT \n" );
+        sql.append( "    RI.SUPPLIER, GV.V_NAME, RI.PO_NUMBER, RI.LINE_NUMBER, \n" );
+        sql.append( "    RI.LOT_QTY, RI.WDS_PROJECT, RI.DATE_REC \n" );
+        sql.append( "FROM \n" );
+        sql.append( "    RI_RECORD RI, G_VENDOR GV \n" );
+        sql.append( "WHERE \n" );
+        sql.append( "    (RI.SUPPLIER = GV.V_NUMBER) \n" );
+        sql.append( "    AND (PART_NUMBER = :part) \n" );
+        sql.append( "    AND (SUPPLIER <> ' ') \n" );
+        sql.append( "    AND (PO_NUMBER <> ' ') \n" );
+        sql.append( "    AND (LINE_NUMBER <> 0) \n" );
+        sql.append( "ORDER BY \n" );
+        sql.append( "    SUPPLIER \n" );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("part", partNumber);
+        List<Object[]> resultList = query.list();
+        List<SupplierPOLineDTO> supplierPOLineDTOList = new ArrayList<>();
+        for(Object[] objList: resultList) {
+            SupplierPOLineDTO supplierPOLineDTO = new SupplierPOLineDTO(objList);
+            supplierPOLineDTOList.add(supplierPOLineDTO);
+        }
+        return supplierPOLineDTOList;
     }
 }

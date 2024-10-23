@@ -105,6 +105,13 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         }
         this.domain.currentTab = this.name;
 
+        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+           this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
     }
 
     ngOnDestroy(): void {
@@ -222,10 +229,13 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
-                this.domain.currentFmeRecordIndex = this.domain.currentGridResults.indexOf( source );
+                this.domain.currentFmeRecordIndex = this.domain.currentGridResults.findIndex(item => item.fmesn == source.fmesn && item.businessUnit == source.businessUnit);
                 this.domain.selectedFmeListRow = this.domain.currentGridResults[this.domain.currentFmeRecordIndex];
                 this.setFmeDataInScreen(data);
-                this.navigateToIdentification();
+                if(!this.domain.isRecordRefreshing) {
+                    this.navigateToIdentification();
+                }
+                this.domain.isRecordRefreshing = false;
             }
         } );
     }

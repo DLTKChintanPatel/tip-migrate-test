@@ -21,7 +21,7 @@ import { NcTypeSetupEscalationModule } from "./ncTypeSetupEscalation/ncTypeSetup
     NcTypeSetupEscalationModule,
   ],
   declarations: [ NcTypeSetupNotifications ],
-  entryComponents: []
+  
 })
 class NcTypeSetupNotificationsModule { }
 

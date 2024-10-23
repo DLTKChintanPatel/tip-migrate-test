@@ -405,4 +405,5 @@ export interface NcType extends DomainBase {
     commentText?: string;
     limitSpecificOperationSteps?: string;
     dfltCustomerReportableVal?: string;
+    requireCommentOnDateExtended?: string;
 }

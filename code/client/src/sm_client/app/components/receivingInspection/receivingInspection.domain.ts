@@ -1,7 +1,5 @@
-// LINT_TAG 9F3EE51F586E30BEBDC684E98F80C824BEFF6B6866C0E18EED3A22FAB86EF422
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
@@ -16,7 +14,6 @@ import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumbe
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
-import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RiFirstArticle } from '../../common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from '../../common/dataservice/domain/riFirstArticleTransact.model';
 import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
@@ -34,6 +31,7 @@ import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -51,7 +49,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "CREATE_RI_PARAMETER_REVISION"
 | "UI_CONFIG_LANGUAGE_CHANGED"
 | "EDIT_RECEIVING_INSPECTION_IDENTIFICATION"
-| "SHOW_EDIT_CLOSED_COMMENT_MODAL";
+| "SHOW_EDIT_CLOSED_COMMENT_MODAL"
+| "RECORD_REFRESHED";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -155,6 +154,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     riInventoryMasterModal = new LazyLoadedChildHelper<RIInventoryMaster>();
     riSelectSIModal = new LazyLoadedChildHelper<RiSelectSI>();
+    traceableElementSelectModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
     // Criteria tab data
     riFirstArticle: RiFirstArticle;
     riFirstArticleTransact: RiFirstArticleTransact[];
@@ -174,6 +174,8 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     setIdentificationToEditMode: boolean;
     integrationPromptShown: boolean;
     topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
+    lastQuery: QueryBuilderQueryType = {};
 
     constructor() {
         super();

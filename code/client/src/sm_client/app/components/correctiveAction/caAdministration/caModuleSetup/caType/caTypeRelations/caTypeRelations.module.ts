@@ -36,7 +36,7 @@ import { CaTypeRelTaskPlanTemplateModule } from "./caTypeRelTaskPlanTemplate/caT
     }),
   ],
   declarations: [ CaTypeRelations ],
-  entryComponents: []
+  
 })
 class CaTypeRelationsModule { }
 

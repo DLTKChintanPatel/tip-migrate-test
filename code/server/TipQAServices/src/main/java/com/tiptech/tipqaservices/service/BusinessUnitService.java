@@ -767,7 +767,10 @@ public class BusinessUnitService {
     }
     
     private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{
-        this.handleSamplePlanDefaultData(businessUnit, session);
+        if(businessUnit.getBusinessUnit().equalsIgnoreCase(businessUnit.getParentBu())) {
+            // since we are now allowing MBU data to flow down to CBU, do not create the default records for CBU
+            this.handleSamplePlanDefaultData(businessUnit, session);
+        }
         businessUnitHelperDao.insertDefaultSampleLevels(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefaultStandardDeviation(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefault1916AQLSample(session, businessUnit.getBusinessUnit());
@@ -1208,17 +1211,5 @@ public class BusinessUnitService {
             }
         }
         return businessUList;
-    }
-
-    //If BU is the parent, it will return the parent and its children. If BU is the child, it will return the child.
-    public List<String> getChildOrParentChildBuList(String businessUnit) {
-        List<String> buList = new ArrayList<>();
-        buList.add(businessUnit);
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
-        if(gBusinessUnit != null && !isChildBusinessUnit(gBusinessUnit)) {
-            List<String> childBuList = businessUnitDao.getChildBusinessUnits(businessUnit);
-            buList.addAll(childBuList);
-        }
-        return buList;
     }
 }

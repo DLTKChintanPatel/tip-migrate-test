@@ -177,7 +177,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             "enabled": true
         };
         gridConfig['scrolling'] = {
-            "mode": 'none',
+            "mode": 'standard',
             "showScrollbar": 'always'
         };
         gridConfig['height'] = 500;
@@ -186,7 +186,6 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
