@@ -101,7 +101,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     isIPEnabled: boolean;
     tabWorkFlow: string;
     updateGtFlag: boolean;
-    selectedFavoriteMenu: any[];
+    selectedFavoriteMenu: favoriteItemType[];
     megaMenuItem: any;
     clickedItemIconUri: any;
     isGtMenu: boolean;
@@ -149,6 +149,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     selectBuGridData: MasterBUDTO[];
     userEnabledModulesOrig: GSetupModuleExt[];
     userEnabledModulesCopy: GSetupModuleExt[];
+    selectedFavorite: favoriteItemType;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
@@ -242,7 +243,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.vari.push({});
     }
     ngOnInit(): void{
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM", "SFE" ];
         this.selectedModule = this.module[0];
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
@@ -316,6 +317,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.modifyOpenItemsArray(transition.to());
         });
 
+        this.subscribeToEventQueueService(this.domain, "CHANGE_WORKFLOW_FROM_FAVORITE", () => {
+            this.navigateToSelectedFavoriteMenu(this.selectedFavorite);
+        })
 
         this.modalShowBsHandler();
 
@@ -1106,22 +1110,22 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.uiRouter.stateService.go("app.dashboard");
     }
 
-    switchApplication() {
+    switchApplication(fromFavorite?: boolean) {
         if (this.userData.moduleId == 'SFE') {
             console.log("Switching to TIPQA");
-            this.loadUserOnSwitching("TIPQA");
+            this.loadUserOnSwitching("TIPQA", fromFavorite);
         } else {
             console.log("Switching to TIPSFE");
             if (!this.userData.licenseInfo.sfe) {
                 this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
                 showModal("#warningMessageAMIAccess");
             } else {
-                this.loadUserOnSwitching("SFE");
+                this.loadUserOnSwitching("SFE", fromFavorite);
             }
         }
     }
 
-    loadUserOnSwitching(newModuleId) {
+    loadUserOnSwitching(newModuleId, fromFavorite?: boolean) {
         let self = this;
         let buObj = {
             "businessUnit": this.userData.businessUnit,
@@ -1133,6 +1137,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (result.message) {
                 // angular.element("#selectBU").modal("hide");
                 // angular.element("#buChangeFailed").modal("hide");
+                this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.angularDataService.getUser().setUserData(result);
                 this.openedModules = [];
@@ -1199,7 +1204,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 // self.getUserFavorites();
                 self.updateAssetTypeStockRoom();
                 this.angularDataService.updateLoggedInUsers("ServiceCall", true);
-                this.uiRouter.stateService.go("app.transfer", {}, { "reload": 'app.transfer' });
+                this.uiRouter.stateService.go("app.transfer", {"workFlowChangedFromFavorite": fromFavorite}, { "reload": 'app.transfer' });
             }
         });
         $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -1296,6 +1301,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                 break;
             case 'CM':
                 this.dmTreeGridList = this.favorite.cmMenu;
+                break;
+            case 'SFE':
+                this.dmTreeGridList = this.favorite.sfeMenu;
                 break;
             default:
                 this.dmTreeGridList = [];
@@ -1528,6 +1536,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.setSelectedFavoriteMenu(ldata.spcMenu, this.favorite.spcMenu);
                 this.setSelectedFavoriteMenu(ldata.tmMenu, this.favorite.tmMenu);
                 this.setSelectedFavoriteMenu(ldata.rskMenu, this.favorite.rskMenu);
+                this.setSelectedFavoriteMenu(ldata.fmeMenu, this.favorite.fmeMenu);
+                this.setSelectedFavoriteMenu(ldata.sfeMenu, this.favorite.sfeMenu);
             } else {
                 this.getDefaultFavoriteMenu();
             }
@@ -1553,6 +1563,8 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.setToSelectedFavoriteMenu(this.favorite.snMenu);
             this.setToSelectedFavoriteMenu(this.favorite.spcMenu);
             this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.fmeMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.sfeMenu);
             // save on server
             let loginId = this.angularDataService.getUser().getUserData().loginId;
             let ldata = JSON.stringify(this.favorite);
@@ -1684,6 +1696,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     isAccessForMenuItem(clickedItem) {
+        this.selectedFavorite = clickedItem;
         if (clickedItem.moduleName == "GT" && (!this.selectedStockRoom || !this.selectedStockRoom.gtype || !this.selectedStockRoom.stockRoom || !this.userData.gtData || !this.userData.gtData.gtAccessMap)) {
             console.log("Please Select GT Tool Type and Stock Room from GT Mega Menu before continuing");
             this.warningMessage = this.vari[0].SELECT_GT_TOOL_TYPE_AND_STOCK_ROOM_FROM_GT_MEGA_MENU;
@@ -1696,9 +1709,11 @@ export default class AppComponent extends BaseComponentController implements OnI
                 (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckOut" && (this.userData.gtData.gtAccessMap['GTfrmCheckOutCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferOutEmp233'] != 'N' ))) {
                 console.log("You have permission to launch the selected link!");
                 let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] ? this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType : "";
-                this.updateOpenItems(clickedItem, accessType);
-                this.updateDocumentTitle(clickedItem);
-                this.navigateTo(clickedItem.url, accessType);
+                if((this.userData.moduleId !== clickedItem.moduleName) && (this.userData.moduleId === "SFE" || clickedItem.moduleName === "SFE")) {
+                    this.switchApplication(true);
+                } else {
+                    this.navigateToSelectedFavoriteMenu(clickedItem);
+                }
                 return true;
             } else {
                 console.log("You don't have permission to launch the selected link!");
@@ -1708,10 +1723,11 @@ export default class AppComponent extends BaseComponentController implements OnI
             }
         } else if (clickedItem.isAMIAccess) {
             console.log("You have permission to launch the selected link!");
-            // this.$state.go(clickedItem.url);
-            this.updateOpenItems(clickedItem, clickedItem.accessType);
-            this.updateDocumentTitle(clickedItem);
-            this.navigateTo(clickedItem.url, clickedItem.accessType);
+            if((this.userData.moduleId !== clickedItem.moduleName) && (this.userData.moduleId === "SFE" || clickedItem.moduleName === "SFE")) {
+                this.switchApplication(true);
+            } else {
+               this.navigateToSelectedFavoriteMenu(clickedItem);
+            }
             return true;
         } else {
             console.log("You don't have permission to launch the selected link!");
@@ -1725,7 +1741,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     getDefaultFavoriteMenu() {
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu = this.favorite.fmeMenu = this.favorite.gtMenu =
             this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.rskMenu = this.favorite.smMenu = this.favorite.snMenu =
-            this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = this.favorite.cmMenu = [];
+            this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = this.favorite.cmMenu = this.favorite.sfeMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
             this.favorite.amMenu = this.getAMMenu();
@@ -1746,6 +1762,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.favorite.apqMenu = this.getAPQMenu();
             this.favorite.tcmMenu = this.getTCMMenu();
             this.favorite.cmMenu = this.getCMMenu();
+            this.favorite.sfeMenu = this.getSFEMenu();
         }
     }
 
@@ -2023,7 +2040,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         return activeMenuObj;
     }
 
-    buildFavoritesMenu(acMenu) {
+    buildFavoritesMenu(acMenu, moduleName?: string) {
         let acFavs = [];
         let keyId = 1;
         for (let i = 0; i < acMenu.length; i++) {
@@ -2036,7 +2053,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     "markedFavorite":  false,
                     "parentId":        0,
                     "checkBoxVisible": false,
-                    "moduleName":      acMenu[i].moduleName || "",
+                    "moduleName":      acMenu[i].moduleName ? acMenu[i].moduleName : moduleName,
                     "moduleAccess":    acMenu[i].moduleAccess || ""
                 };
                 acFavs.push(heading);
@@ -2051,7 +2068,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "markedFavorite":  false,
                                 "parentId":        parentId,
                                 "checkBoxVisible": false,
-                                "moduleName":      menuItem.moduleName || "",
+                                "moduleName":      menuItem.moduleName ? menuItem.moduleName : moduleName,
                                 "moduleAccess":    menuItem.moduleAccess || ""
                             };
                             acFavs.push(subHeading);
@@ -2067,7 +2084,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     "accessType":      menuItem.li[j].accessType,
                                     "parentID":        parentId,
                                     "checkBoxVisible": true,
-                                    "moduleName":      menuItem.li[j].moduleName || "",
+                                    "moduleName":      menuItem.li[j].moduleName ? menuItem.li[j].moduleName : moduleName,
                                     "parentName":      menuItem.li[j].parentName || "",
                                     "moduleAccess":    menuItem.li[j].moduleAccess || ""
                                 };
@@ -2083,102 +2100,109 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     getACMenu() {
         let acMenu = this.getAccessControl(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(acMenu);
+        return this.buildFavoritesMenu(acMenu, "AC");
     }
 
     getSFEMenu() {
         let menu = this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
-    }
+        let favoriteSFEMenuItemList: any[] = this.buildFavoritesMenu(menu, "SFE");
+        let sfeMenuItems: string[] = ["Process", "Manufacturing Plan", "Shop Floor", "Serial Number Assignment", "Work Instruction", "Work Order Priority",
+            "Reports", "Work Order Traveler", "Data Segment Export", "Code Maintenance", "SFE Work Order Priority"];
+        
+        return favoriteSFEMenuItemList.filter(menu => {
+            let index = sfeMenuItems.indexOf(menu.name);
+            return index !=-1 ? true : false;
+        });
+    } 
 
     getRIMenu() {
         let menu = this.getReceivingInspection(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "RI");
     }
 
     getTCMMenu() {
         let menu = this.getTemperatureControlledMaterial(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "TC");
     }
 
     getMDMenu() {
         let menu = this.getMasterDataManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "MD");
     }
 
     getAPQMenu() {
         let menu = this.getAdvProductQuality(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "APQ");
     }
 
     getTMMenu() {
         let menu = this.getTrainingManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "TM");
     }
 
     getSPCMenu() {
         let menu = this.getStatisticalProcessControl(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "SPC");
     }
 
     getSNMenu() {
         let menu = this.getConfigurationManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "STI");
     }
 
     getSMMenu() {
         let menu = this.getSupplierManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "SM");
     }
 
     getNCMenu() {
         let menu = this.getNonconformance(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "NC");
     }
 
     getIPMenu() {
         let menu = this.getInProcessInspection(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "IP");
     }
 
     getGTMenu() {
         let menu = this.getGageTool(this.vari[0], true).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "GT");
     }
 
     getDMMenu() {
         let menu = this.getDocumentManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "DM");
     }
 
     getFMEMenu() {
         let menu = this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "FME");
     }
 
     getCHMenu() {
         let menu = this.getComplaintHandling(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "CH");
     }
 
     getCAMenu() {
         let menu = this.getCorrectiveAction(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "CA");
     }
 
     getAMMenu() {
         let menu = this.getAuditManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "AM");
     }
 
     getRSKMenu() {
         let menu = this.getRiskManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "RSK");
     }
 
     getCMMenu() {
         let menu = this.getChangeManagement(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu);
+        return this.buildFavoritesMenu(menu, "CM");
     }
 
     getMasterDataManagement(lang) {
@@ -6803,6 +6827,12 @@ export default class AppComponent extends BaseComponentController implements OnI
             $('body').removeClass("page-sidebar-closed");
         }
     }
+
+    navigateToSelectedFavoriteMenu(favoriteMenu: favoriteItemType) {
+        this.updateOpenItems(favoriteMenu, favoriteMenu.accessType);
+        this.updateDocumentTitle(favoriteMenu);
+        this.navigateTo(favoriteMenu.url, favoriteMenu.accessType);
+    }
 }
 
 // Exported to used from transfer module
@@ -6814,4 +6844,18 @@ export function getSFEMenuList(parentScope) {
 
 export interface GSetupModuleExt extends GSetupModule {
     keepCheckboxEnabled?: boolean;
+}
+
+interface favoriteItemType {
+    checkBoxVisible?: boolean
+    keyId?: number;
+    markedFavorite?: boolean
+    moduleName?: string
+    moduleAccess?: string;
+    name?: string;
+    parentId?: number;
+    accessType?: string;
+    isAMIAccess?: boolean;
+    parentName?: string;
+    url?: string;
 }
