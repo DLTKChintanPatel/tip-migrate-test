@@ -160,6 +160,7 @@ import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
+import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 
@@ -259,6 +260,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     lowerLevelCommentsTextElement: TipQaUiElement;
     lowerLevelAttachSettings: TipAttachmentSettings;
     workOrderAttachSettings: TipAttachmentSettings;
+    woChangeCommentsAttachSettings: TipAttachmentSettings;
+    mfgChangeCommentsAttachSettings: TipAttachmentSettings;
+    mfgPlanCommentsAttachSettings: TipAttachmentSettings;
     skillLevelResultsAttachSettings: TipAttachmentSettings;
     dataSegmentResultsAttachSettings: TipAttachmentSettings;
     witnessCommentAttachSettings: TipAttachmentSettings;
@@ -477,20 +481,32 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     customeDataWarningMessage: string;
     lang: any;
     woNotes: string;
+    woChangeComments: string;
+    mfgChangeComments: string;
+    mfgPlanComments: string;
+    manufacturingPlan: GManufacturingPlan = {};
     skipLowerLevelValidation: boolean;
     isTcLowerGridFirstLoad: boolean;
     fractionDigits: number = 4;
+    highestChangeEvent: number;
+    workOrderStatus: string;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
+    @ViewChild('woChangeCommentsContainer') woChangeCommentsContainerComponet: DxHtmlEditorComponent;
+    @ViewChild('mfgChangeCommentsContainer') mfgChangeCommentsContainerComponet: DxHtmlEditorComponent;
+    @ViewChild('mfgPlanCommentsContainer') mfgPlanCommentsContainerComponet: DxHtmlEditorComponent;
     @ViewChild('actionItemHtmlEditor') actionItemTextEditorComponent: DxHtmlEditorComponent;
     @ViewChild('resolutionTextHtmlEditor') resolutionTextEditorComponent: DxHtmlEditorComponent;
     @ViewChild('actionItemHistTextHtmlEditor') actionItemHistTextEditorComponent: DxHtmlEditorComponent;
     @ViewChild('resolutionHistTextHtmlEditor') resolutionHistTextEditorComponent: DxHtmlEditorComponent;
 
     @ViewChild('workOrderAttachment') workOrderAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('woChangeCommentsAttachment') woChangeCommentsAttachComponent: TipAttachmentBarComponent;
+    @ViewChild('mfgChangeCommentsAttachment') mfgChangeCommentsAttachComponent: TipAttachmentBarComponent;
+    @ViewChild('mfgPlanCommentsAttachment') mfgPlanCommentsAttachComponent: TipAttachmentBarComponent;
     @ViewChild('skillLevelResultAttachment') skillLevelResultAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('dataSegmentResultAttachment') dataSegmentResultAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('operationNoteAttachment') operationNoteAttachmentComponent: TipAttachmentBarComponent;
@@ -924,7 +940,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
         this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
         this.refreshSfeOperationQuickGrid();
-
+        this.setEditorConfigSfeComments();
     }
 
     activate(): void {
@@ -944,10 +960,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         this.planNumber = 0;
         this.planRevision = 0;
+        this.initSfeComments();
+        this.clearSfeCommentsAttachGrp();     
+        this.manufacturingPlan = {};
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
         this.routeCode = '';
         this.routeNumber = null;
+        this.highestChangeEvent = 0;
+        this.workOrderStatus = '';
     }
 
     shopDataModalOnScroll(): void {
@@ -1308,16 +1329,35 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.woChangeCommentsAttachSettings = this.getReadonlyAttachSettingsG();
+        this.mfgChangeCommentsAttachSettings = this.getReadonlyAttachSettingsG();
+        this.mfgPlanCommentsAttachSettings = this.getReadonlyAttachSettingsG();
 
         this.setupAttachBars(this.skillLevelResultsAttachSettings);
         this.setupAttachBars(this.witnessCommentAttachSettings);
         this.setupAttachBars(this.witnessHistCommentAttachSettings);
         this.setupAttachBars(this.workOrderAttachSettings);
+        this.setupAttachBars(this.woChangeCommentsAttachSettings);
+        this.setupAttachBars(this.mfgChangeCommentsAttachSettings);
+        this.setupAttachBars(this.mfgPlanCommentsAttachSettings);
         this.setupAttachBars(this.domain.operationAttachSettings);
         this.setupAttachBars(this.lowerLevelAttachSettings);
         this.initViewOverrideAttach();
     }
 
+    getReadonlyAttachSettingsG() {
+        return {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
 
     setQEValue(item: string) {
         this.QEValue = item;
@@ -11332,6 +11372,27 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         setHtmlConfigToComponent(this.resolutionHistTextEditorComponent, editorConfig);
     }
 
+    setEditorConfigSfeComments(): void  {
+        setHtmlConfigToComponent(this.woChangeCommentsContainerComponet, this.getEditorConfigSfeComments());
+        setHtmlConfigToComponent(this.mfgChangeCommentsContainerComponet, this.getEditorConfigSfeComments());
+        setHtmlConfigToComponent(this.mfgPlanCommentsContainerComponet, this.getEditorConfigSfeComments());
+    }
+
+    getEditorConfigSfeComments()  {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 95;
+        editorConfig.toolbar = null;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            if (quillInstane) {
+                removeFontOnPasteFromHtml(quillInstane);
+            }
+        };
+        editorConfig.readOnly = true;
+        return editorConfig;
+    }
+
     customElementInit(elementId: number): void {
         this.customDataLoadStatus.set('shopData_' + elementId as string, false);
     }
@@ -13079,5 +13140,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getOpStepKey(opStep: ShopFloorWorkOrderStep): string {
         return opStep.operationCode + " " + opStep.stepOrder + " " + opStep.stepOrderSub;
+    }
+
+    isOrderCloseVerificationButtonHidden(): boolean {
+        return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
     }
 }

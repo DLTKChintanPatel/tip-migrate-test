@@ -446,7 +446,13 @@ public class NonconformanceReportService {
 
         return response;
     }
-    
+
+    private boolean is5WhySelectedInAnyTab(NcType ncType) {
+        return ncType.getTypePrePopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) || ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue())
+                || ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) || ncType.getTypePurchPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue())
+                || ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue());
+    }
+
     private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
@@ -590,7 +596,7 @@ public class NonconformanceReportService {
 //            ncProcessReport.setShowCreatePre("F");
 //        }
         JRBeanCollectionDataSource nc5WhyPopUpDataSource = null;
-        if(request.isIncludePopUpInformation()) {
+        if(request.isIncludePopUpInformation() && is5WhySelectedInAnyTab(ncType)) {
             List<WhyPopUpDTO> nc5WhyPopUpData = new ArrayList<>();
             List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
 
@@ -1841,6 +1847,12 @@ public class NonconformanceReportService {
                  addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
              }
 
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue())) {
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                 addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
+             }
+
 //            letter.setNcSubAssayList(null);
             dispositionData.add(letter);
         }
@@ -1923,7 +1935,7 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue()) {
             NcGenericPop7 ncGenericPop7 = popupData.getNcGenericPop7List().get(0);
             GDllCodes siteCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 7L, ncGenericPop7.getSiteCode());
-            GDllCodes inspectionCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 8L, ncGenericPop7.getSiteCode());
+            GDllCodes inspectionCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 8L, ncGenericPop7.getInspectionCode());
             popupData.getNcGenericPop7List().get(0).setSiteCodeDesc(!isNull(siteCode) ? siteCode.getCodeDesc() : null);
             popupData.getNcGenericPop7List().get(0).setInspectionCodeDesc(!isNull(inspectionCode) ? inspectionCode.getCodeDesc() : null);
             letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
@@ -1941,6 +1953,8 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
             letter.setPopupId(popupId);
             letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
+        } else if( popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()) {
+            letter.setNcPdPopupList(popupData.getNcPdPopupList());
         }
     }
 
@@ -2165,6 +2179,8 @@ public class NonconformanceReportService {
             letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue()){
             letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()){
+            letter.setNcPdPopups(popupData.getNcPdPopupList());
         }
     }
 

@@ -81,6 +81,7 @@ import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
+import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -359,7 +360,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
-			this.showCaLinkedDocuments();
 		});
 
 		this.subscribeToEventQueueService(this.caTypeDomain, "CUSTOM_DATE_TIME_MODIFIED", () => {
@@ -440,7 +440,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 								this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 								this.initUISortingOptions();
 								this.loadCAIdentificationData();
-								this.showCaLinkedDocuments();
 							}
 						}
 					}
@@ -460,10 +459,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			if (this.caData && this.caData.caResults && this.caData.caResults.canumber.includes("NEW")) {
 				this.caData.message = null;
 			}
-
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
-			this.showCaLinkedDocuments();
 		}
 	}
 
@@ -774,6 +771,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateViews() {
 		$log.info('updateViews');
+		this.showCaLinkedDocuments();
 		super.formatDatesUX(this.caRecord);
 		this.populateCodes(this.lookUpUIElementById != null && Object.keys(this.lookUpUIElementById).length > 0);
 		if (this.caRecord) {
@@ -1567,15 +1565,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.savedDataWarningMsgs.length) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            if (key == 'customerDueDate') {
-                this.warningMessage = this.getVariMessage("CUSTOMER_DUE_DATE_HAS_NOT_BEEN_ENTERED_DO_YOU_WISH_TO_CONTINUE");
-            } else if (key == 'dateSubmitToCust') {
-                this.warningMessage = this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_HAS_NOT_BEEN_ENTERED_DO_YOU_WISH_TO_CONTINUE");
-            } else {
-                this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
-            }
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+			let notFoundFieldLabels: string[] = [];
+            this.savedDataWarningMsgs.forEach(key => {
+                notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+            });
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else {
@@ -1595,10 +1590,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	clickWarningYes() {
-        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
-        if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
-        }
+        this.savedDataWarningMsgs = [];
         this.showNextWarningMessage();
     }
 

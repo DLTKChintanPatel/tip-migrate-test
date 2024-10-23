@@ -317,7 +317,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
 
         this.RiResultControllerFunctionalities();
-        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        this.elementComponentList.changes.subscribe(() => {
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        });
 
         if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 

@@ -87,7 +87,7 @@
 				</textElement>
 				<text><![CDATA[Comments]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="70" y="0" width="480" height="20" uuid="43fe8868-b527-498e-9cf9-fce32257bf91">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
