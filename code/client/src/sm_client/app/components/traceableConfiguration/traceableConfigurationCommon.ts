@@ -219,7 +219,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                                 resolve( true );
                             } );
                         } else {
-                            //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             setTimeout(() => {}, 0);
                             // reject( self.warningMessage );

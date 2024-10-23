@@ -6,7 +6,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcCreateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateResponseDTO.model';
 import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
@@ -26,6 +25,11 @@ import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { Observable } from 'rxjs';
 import { TcFilterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterRequestDTO.model';
 import { TcFilterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterResponseDTO.model';
+import { ShopFloorExecutionComponent } from '../../shopFloorExecution/shopFloorExecution.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+
+type TcComponent = TcDetail | ShopFloorExecutionComponent;
+
 @Injectable({
     providedIn: 'root' 
 })
@@ -1873,8 +1877,8 @@ export class TcDetailService {
         return columns;
     }
 
-    updateTcDetailData ( resultList, thisScope, associatedWorkOrder?:any, doNotCleartcLowerLevelList?:any ) {
-        if (!associatedWorkOrder) {
+    updateTcDetailData ( resultList, thisScope: TcComponent, associatedWorkOrder?:any, doNotCleartcLowerLevelList?:any ) {
+        if (!associatedWorkOrder && thisScope instanceof ShopFloorExecutionComponent) {
             associatedWorkOrder = thisScope.domain.selectedWorkOrderData;
         }
         if (!doNotCleartcLowerLevelList) {
@@ -1927,7 +1931,9 @@ export class TcDetailService {
         }
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
         thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList);
-        thisScope.domain.tcLowerLevelListGridDataSource?.refreshMapSource();
+        if (thisScope instanceof TcDetail) {
+            thisScope.domain.tcLowerLevelListGridDataSource?.refreshMapSource();
+        }
     }
 
     convertRow ( row, isDeleted, isModified, isInserted ) {
@@ -2144,7 +2150,7 @@ export class TcDetailService {
         }
     }
 
-    checkSnChars (row, oldLlSerialNumber, thisScope) {
+    checkSnChars (row, oldLlSerialNumber, thisScope: TcComponent) {
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let activateSnSpecialChars = false;
         let promise;
@@ -2166,20 +2172,12 @@ export class TcDetailService {
             if (activateSnSpecialChars) {
                 let regExp = thisScope.regexFromCommaList(businessUnitObj.specialCharacters);
                 if (regExp.test(row.llSerialNumber)) {
-                    thisScope.warningMessageOk = () => {
-                        thisScope.warningMessageOk = null;
-                        let grid = thisScope.tcLowerLevelGrid.getGridInstance();
-                        let rowIndex = grid.getRowIndexByKey(row.id);
-                        if (rowIndex != -1) {
-                            row.llSerialNumber = oldLlSerialNumber;
-                            grid.editRow(rowIndex);
-                            grid.focus(grid.getCellElement(rowIndex, 'llSerialNumber'));
-                        }
-                    };
                     let warntext = thisScope.vari[0].INVALID_SPECIAL_CHARS_IN_SN;
                     thisScope.warningMessage = warntext.replace( "%1%", businessUnitObj.specialCharacters );
-                    
-                    thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+                    thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        row.llSerialNumber = oldLlSerialNumber;
+                        thisScope.tcLowerLevelGrid.setFocusAndEditCell(row.id, "llSerialNumber");
+                    });
                 }
             }
         });
@@ -2220,7 +2218,7 @@ export class TcDetailService {
         return true;
     }
 
-    rowUpdating ( e, thisScope, columns?: any ) {
+    rowUpdating ( e, thisScope: TcComponent ) {
         $log.info( 'rowUpdating:e', e );
         
 
@@ -2491,15 +2489,19 @@ export class TcDetailService {
                         if ( data.isValid ) {
                           
                             e.newData.partDesc = data.partDesc;
-                            thisScope.isFailedLowerLevelValidation = false;
+                            if (thisScope instanceof TcDetail) {
+                                thisScope.isFailedLowerLevelValidation = false;
+                            }
                             d.resolve();
                         } else {
                             let errors = JSON.parse( data.invalidFieldMessage );
                             let warnings = JSON.parse( data.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
-                                                        if ( errors || inValidSnPnCombination ) {
+                            if ( errors || inValidSnPnCombination ) {
                                 e.component.cancelEditData();
-                                thisScope.domain.isRowUpdated = false;
+                                if (thisScope instanceof TcDetail) {
+                                    thisScope.domain.isRowUpdated = false;
+                                }
                                 d.reject();
                             } else {
                                 d.resolve();
@@ -2584,7 +2586,7 @@ export class TcDetailService {
         return rtn;
     }
 
-    handleErrorAndWarnings ( errorString, warningString, inValidSnPnCombination, e, failedRow, thisScope ) {
+    handleErrorAndWarnings ( errorString, warningString, inValidSnPnCombination, e, failedRow, thisScope: TcComponent ) {
         let rowData = e ? e.oldData : failedRow;
         let invalidFields = "";
         let invalidFieldsArray = [];
@@ -2608,8 +2610,9 @@ export class TcDetailService {
             }, this );
             thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
             thisScope.warningMessage = message;
-            //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowData.id, "llSerialNumber");
+            });
         } else if ( errorString ) {
             Object.keys( errorString ).some( function ( key, index, _arr ) {
                 switch ( key ) {
@@ -2675,19 +2678,19 @@ export class TcDetailService {
         }
         if (warningStringShelf) {
             thisScope.warningMessageYesNo = warningStringShelf;
-           
+            thisScope.focusId = "shelfLifeExpiration";
             showModal('#warningMessageYesNoModal')
         }
         if (warningStringShelfWip) {
             thisScope.warningMessageYesNo = warningStringShelfWip;
-           
+            thisScope.focusId = "shelfLifeWipExpiration";
             showModal('#warningMessageYesNoModal');
         }
         if ( invalidFields.length > 0 ) {
             thisScope.warningMessage = lang['FOLLOWING_FIELDS_ARE_INVALID'] + invalidFields;
-           
-            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
-           
+            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowData.id, this.getFieldMap().get(invalidFieldsArray[0]));
+            });
             this.showFailedCellRed( invalidFieldsArray, rowData, thisScope );
         } else if ( warningString && !inValidSnPnCombination ) {
             Object.keys( warningString ).some( function ( key, index, _arr ) {
@@ -2736,26 +2739,26 @@ export class TcDetailService {
             thisScope.warningMessageYesNo = "";
             if (warningStringSnPnCombo) {
                 thisScope.warningMessageYesNo = warningStringSnPnCombo;
+                thisScope.focusId = "llSerialNumber";
             }
             if ( notFoundFields.length > 0) {
                 if (thisScope.warningMessageYesNo.length) {
                     thisScope.warningMessageYesNo += "\n";
                 }
                 thisScope.warningMessageYesNo += lang['FOLLOWING_FIELDS_ARE_NOT_FOUND'].replace( "%1%", notFoundFields );
-
+                thisScope.focusId = this.getFieldMap().get(notFoundFieldsArray[0]);
                 this.showFailedCellYellow( notFoundFieldsArray, rowData, thisScope );
             }
             if (thisScope.warningMessageYesNo.length) {
                 if (notFoundFields.length == 0) {
                     thisScope.warningMessageYesNo = thisScope.warningMessageYesNo + "\n" + lang['DO_YOU_WISH_TO_CONTINUE'];
                 }
-                
                 showModal('#warningMessageYesNoModal')
             }
         }
     }
 
-    showFailedCellRed ( invalidFieldArrayList, rowData, thisScope ) {
+    showFailedCellRed ( invalidFieldArrayList, rowData, thisScope: TcComponent ) {
         let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
         let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
         thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
@@ -2767,7 +2770,7 @@ export class TcDetailService {
         }
     }
 
-    showFailedCellYellow ( notFoundFieldArrayList, rowData, thisScope ) {
+    showFailedCellYellow ( notFoundFieldArrayList, rowData, thisScope: TcComponent ) {
         let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
         let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
         thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
@@ -2790,17 +2793,19 @@ export class TcDetailService {
         fieldMap.set( "PN", "llPartNumber" );
         fieldMap.set( "SERIAL_NUMBER", "llSerialNumber" );
         fieldMap.set( "INVENTORY_ITEM_NUMBER", "inventoryItemNumber" );
+        fieldMap.set( "SHELF_LIFE_EXPIRATION_DATE", "shelfLifeExpiration" );
+        fieldMap.set( "SHELF_LIFE_WIP_EXPIRATION_DATE", "shelfLifeWipExpiration" );
         return fieldMap;
     }
 
-    commitRowChangesForValidate ( thisScope, skipDupRowValidation ) {
+    commitRowChangesForValidate ( tcLowerLevelGrid: GridComponent, skipDupRowValidation ) {
         skipDupRowValidation = true; //Skip duplicate sn/pn check on row change.
-        return thisScope.getGridInstance().saveEditData().then( ()=>{
+        return tcLowerLevelGrid.getGridInstance().saveEditData().then( ()=>{
             skipDupRowValidation = false;
         } );
     }
 
-    validateChanges ( validateAll, thisScope ) {
+    validateChanges ( thisScope: TcComponent ) {
         let deferred = ($).Deferred(); //mob 7/15/16 #32909
 
         this.waitForAutoPopulatedData = () =>{
@@ -2808,88 +2813,63 @@ export class TcDetailService {
                 setTimeout( this.waitForAutoPopulatedData, 500 );
             } else {
                 let cont = true;
-                //check if TraceBy match given info
-                cont = true;
-                if ( cont && ( validateAll ) ) { //|| this.isUlTextRevised || this.isUlAttachmentRevised)){
-                    cont = this.matchSnPartNumFromLlToUl( thisScope );
-                }
-                if ( cont ) {
-                    let rows = [];
-                    thisScope.domain.tcLowerLevelList.forEach( function ( element ) {
-                        if ( (element.isInserted || element.isModified || validateAll) && !thisScope.canIgnoreLowerLevel(element.llComponentType) ) {
-                            let row = lodash.cloneDeep(element);
-                            row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
-                            row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
-                            row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
-                            row.dateConfirmed = typeof row.dateConfirmed != 'string' ? dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
-                            row.dateModified = typeof row.dateModified != 'string' ? dateToFrmtDate(row.dateModified) : row.dateModified;
-                            row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
-                            row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
-                            row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
-                            rows.push(row);
-                        }
-                    }, this );
-                    //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
-                    let qryParms = { "lowerConfigurationList": rows };
-                    qryParms = this.mergeWithCommonData( qryParms );
-                    this.validateLowerLevel( qryParms ).subscribe( result =>{
-                        $log.info( "validateLowerLevel", result );
-                        if ( result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false ) {
-                            cont = false;
-                            let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
-                            let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
-                            let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
-                            let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
-                                                        let failedRow = thisScope.domain.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
+                let rows = [];
+                thisScope.domain.tcLowerLevelList.forEach( function ( element ) {
+                    if ( (element.isInserted || element.isModified) && !thisScope.canIgnoreLowerLevel(element.llComponentType) ) {
+                        let row = lodash.cloneDeep(element);
+                        row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
+                        row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
+                        row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
+                        row.dateConfirmed = typeof row.dateConfirmed != 'string' ? dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
+                        row.dateModified = typeof row.dateModified != 'string' ? dateToFrmtDate(row.dateModified) : row.dateModified;
+                        row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                        row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
+                        row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+                        rows.push(row);
+                    }
+                }, this );
+                //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
+                let qryParms = { "lowerConfigurationList": rows };
+                qryParms = this.mergeWithCommonData( qryParms );
+                this.validateLowerLevel( qryParms ).subscribe( result =>{
+                    $log.info( "validateLowerLevel", result );
+                    if ( result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false ) {
+                        cont = false;
+                        let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
+                        let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
+                        let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
+                        let failedRow = thisScope.domain.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
+                        if (thisScope instanceof TcDetail) {
                             thisScope.failedRow = failedRow;
-                            this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
-                            thisScope.isApplyClicked = false;
-                        } else {
-                            //TODO - get snsetup object
-                            if ( result.llCheckRows ) {
-                                result.llCheckRows.forEach( row =>{
-                                    cont = this.checkDupCount( row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope );
-                                } );
-                            }
                         }
-
-                        if ( cont && ( result.message ) && ( result.messageType == "ERROR" ) ) {
-                            cont = false;
-                            let warningMessage = "Cannot Complete this Configuration: " + result.message;
-                            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
+                        if (thisScope instanceof TcDetail) {
                             thisScope.isApplyClicked = false;
                         }
+                    } else {
+                        //TODO - get snsetup object
+                        if ( result.llCheckRows ) {
+                            result.llCheckRows.forEach( row =>{
+                                cont = this.checkDupCount( row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope );
+                            } );
+                        }
+                    }
 
-                        deferred.resolve( cont );
-                    } );
-                } else {
+                    if ( cont && ( result.message ) && ( result.messageType == "ERROR" ) ) {
+                        cont = false;
+                        let warningMessage = "Cannot Complete this Configuration: " + result.message;
+                        thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (thisScope instanceof TcDetail) {
+                            thisScope.isApplyClicked = false;
+                        }
+                    }
+
                     deferred.resolve( cont );
-                }
+                    } );
             }
         };
         this.waitForAutoPopulatedData();
         return deferred.promise();
-    }
-
-    matchSnPartNumFromLlToUl ( thisScope ) {
-        // $log.info('matchSnPartNumFromLlToUl',  this.store);
-        let found = false;
-        let itemFound:any = {};
-        thisScope.mapSource._array.forEach( function ( element ) {
-            if ( thisScope.snUpperLevel.ulSerialNumber == element.llSerialNumber && thisScope.snUpperLevel.lPartNumber == element.llPartNumber ) {
-                found = true;
-                itemFound = element;
-            }
-        }, this );
-        if ( found ) {
-            thisScope.warningMessage = "You cannot have the upper level serial number and part number as a lower level serial number and part number.";
-            //    this.successCheck = "F";
-            thisScope.tcLowerLevelGrid.getGridInstance().selectRows( itemFound.id, false );
-    
-            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
-            thisScope.isApplyClicked = false;
-        }
-        return !found;
     }
 
     //Merge in the work order, business unit and master business unit.
@@ -2913,7 +2893,7 @@ export class TcDetailService {
     }
 
     //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
-    checkDupCount ( dupCheckCount, rowdata, thisScope ) {
+    checkDupCount ( dupCheckCount, rowdata, thisScope: TcComponent ) {
         let cont = true;
        
         let dups = thisScope.domain.tcLowerLevelList.filter( ( el ) =>{
@@ -2963,9 +2943,13 @@ export class TcDetailService {
                 grid.saveEditData();
                 grid.refresh();
             }
-            
-            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
-            thisScope.isApplyClicked = false;
+           
+            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowdata.id,  "llSerialNumber");
+            });
+            if (thisScope instanceof TcDetail) {
+                thisScope.isApplyClicked = false;
+            }
 
             // thisScope.curEditRow = key;
             cont = false;
