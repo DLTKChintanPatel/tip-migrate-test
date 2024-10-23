@@ -1365,7 +1365,8 @@ public class AuditDAO extends BaseDAO{
                 "    AM_RECORD.TOTAL_POSSIBLE,\n" +
                 "    AM_RECORD.TOTAL_WEIGHTED, \n" +
                 "    AM_RECORD.TOTAL_POS_WEIGHTED,\n" +
-                "    G_PROJECT.PROJECT_DESC");
+                "    G_PROJECT.PROJECT_DESC, \n" +
+                "    AM_RECORD.R_STATUS");
 
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -1692,7 +1693,8 @@ public class AuditDAO extends BaseDAO{
             audit.setTotalWeighted((BigDecimal) item[46]);
             audit.setTotalPosWeighted((BigDecimal) item[47]);
             audit.setProjectDesc((String) item[48]);
-            int i = 48;
+            audit.setRStatus((String) item[49]);
+            int i = 49;
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {

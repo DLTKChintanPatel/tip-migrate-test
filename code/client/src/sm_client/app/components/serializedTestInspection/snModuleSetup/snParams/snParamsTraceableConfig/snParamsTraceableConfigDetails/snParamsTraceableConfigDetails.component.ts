@@ -116,8 +116,7 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
                 super.cleanup();
                 $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
-                    if ((this.domain.dataChanged && ! transitionInfo.goingToState.includes("snparams")) 
-                        ||  transitionInfo.goingToState.includes("snparamsuiconfig")) {
+                    if(!this.allowStateChange(transitionInfo.goingToState)) {
                         doLogout = false;
                         let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

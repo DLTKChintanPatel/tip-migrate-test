@@ -25,6 +25,8 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
+import { prepareSingularMessage } from '../../utils/tipUtils';
+import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -344,8 +346,13 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = this.valueChanged.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentbarWithTextareaSegmentModified.bind(this);
         }
+    }
+
+    attachmentbarWithTextareaSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
+        element.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.valueChanged();
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
@@ -472,7 +479,13 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoText( dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "RI" ).then( data => {
+                                    let params: MemoRequestDTO = {
+                                        "businessUnit": this.userData.businessUnit,
+                                        "moduleType":   isFromOtherModule ? moduleName : "RI",
+                                        "rStatus":      'A',
+                                        "mtsn":         dataFromDb[i].textMtsn
+                                    };
+                                    this.receivingInspectionService.getMemoText(params).subscribe(data => {
                                         let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
@@ -1577,7 +1590,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                     this.receivingInspectionService.updateRiIdentificationRecord(params).subscribe(data => {
                         if (data.message) {
                             this.performNextStep = this.saveChanges;
-                            this.handleValidationErrors(data.message, true);
+                            this.handleValidationErrors(data.message, true, true);
                             preventCancelChanges = true;
                             resolve([]);
                         } else {
@@ -1597,6 +1610,13 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                     });
                 });
                 Promises.push(promise);
+            } else if(this.domain.isResultsTabEdited) {
+                let promise = new Promise((resolve, reject) => {
+                    this.saveCustomElementsData().then(() => {
+                        resolve([]);
+                    });
+                });
+                Promises.push(promise);
             }
             Promise.all(Promises).then(results => {
                 if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
@@ -1612,7 +1632,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
     }
         // Validation part
 
-    handleValidationErrors(message, isFromRiIdentificationSave?: any) {
+    handleValidationErrors(message, isFromRiIdentificationSave?: any, lookUpValidation?: boolean) {
         let errors;
         let isJson = true;
         try {
@@ -1685,12 +1705,52 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
-                    //ngular.element('#riconfirmmodal').modal('show');
-                    this.showNextWarningMessage();
+                    if (lookUpValidation) {
+                        this.showNextWarningMessageForLookUp();
+                    } else {
+                        this.showNextWarningMessage();
+                    }
                 }
             }
             if (!isFromRiIdentificationSave) {
                 this.domain.dispatchEvent('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
+            }
+        }
+    }
+
+    showNextWarningMessageForLookUp() {
+        if (this.domain.savedDataConfirmMsgs.length > 0) {
+            this.domain.focusId = this.domain.savedDataConfirmMsgs[0][0];
+            let notFoundFieldLabels: string[] = [];
+            this.domain.savedDataConfirmMsgs.forEach(field => {
+                let key = field[0];
+                let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
+                let label = this.generateMessageUsingMultipleKeys(dkey);
+                notFoundFieldLabels.push(label);
+            });
+            this.confirmMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
+                        this.domain.savedDataConfirmMsgs.forEach(field => {
+                            this.domain.modifiedRiIdentRec.userAcceptedWarnings.push(field[0]);
+                        });
+                    }
+                    this.domain.savedDataConfirmMsgs = [];
+                    this.showNextWarningMessageForLookUp();
+                } else {
+                    this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                    this.doFocus();
+                }
+            });
+        } else {
+        //angular.element('#riconfirmmodal').modal('hide');
+            this.domain.focusId = "";
+            if (this.performNextStep) {
+                if (objectIsEmpty(this.domain.performNextStepParams)) {
+                    this.domain.performNextStepParams = [];
+                }
+                this.performNextStep(...this.domain.performNextStepParams);
             }
         }
     }
