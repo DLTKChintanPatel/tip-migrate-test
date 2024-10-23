@@ -207,9 +207,7 @@
     aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
+            <div class="modal-body" style="white-space:pre-wrap;">{{warningMessage}}</div>
             <div class="modal-footer">
                 <button id='chProductComplaintButton15' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYesValidation()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>

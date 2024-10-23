@@ -86,7 +86,7 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
             case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingToInvalidState(transitionInfo)) {
+                if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
@@ -104,13 +104,5 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
                 break;
         }
         return doLogout;
-    }
-
-    checkGoingToInvalidState(transitionInfo: StateTransitionInfo): boolean {
-        let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.snparams") || goingToState.includes("app.snparamsuiconfig")) {
-            return true;
-        }
-        return false;
     }
 }
