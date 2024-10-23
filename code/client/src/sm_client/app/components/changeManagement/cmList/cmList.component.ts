@@ -90,6 +90,12 @@ export class CmListComponent extends ChangemanagementCommonController implements
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
         });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
     }
 
     ngOnDestroy(): void {
@@ -316,7 +322,10 @@ export class CmListComponent extends ChangemanagementCommonController implements
                 }
                 this.domain.selectedCmListRow = this.domain.currentGridResults[this.domain.currentCmRecordIndex];
                 this.setCmDataInScreen(data);
-                this.navigateToIdentification();
+                if(!this.domain.isRecordRefreshing) {
+                    this.navigateToIdentification();
+                }
+                this.domain.isRecordRefreshing = false;
             }
         });
     }

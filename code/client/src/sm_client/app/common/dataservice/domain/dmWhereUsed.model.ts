@@ -17,4 +17,5 @@ export interface DmWhereUsed extends DomainBase {
     paramTypeCode?: string;
     attachBarName?: string;
     seqSuppNum?: string;
+    whereUsedModule?: string;
 }

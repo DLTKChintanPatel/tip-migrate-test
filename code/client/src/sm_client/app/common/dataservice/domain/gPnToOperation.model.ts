@@ -15,6 +15,7 @@ export interface GPnToOperation extends DomainBase {
     processDefault?: string;
     applyToDpm?: string;
     businessUnit?: string;
+    revision?: number;
     isNew?: boolean;
     isModified?: boolean;
 }

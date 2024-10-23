@@ -22,6 +22,7 @@ import { SaveAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/sa
 import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/createOrUpdateAuditRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
+import { AllCombineAttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -157,6 +158,10 @@ export class AuditResultService {
         return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+    }
+
     getAuditResultGridColumns(lang, thisScope, auditCriteriaAndDetails): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -198,6 +203,8 @@ export class AuditResultService {
                 "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.score',
+                "editCellTemplate": 'scoreEditTemplate',
+                "cellTemplate": 'scoreViewTemplate',
                 "caption":   lang.SCORE
             },
             {

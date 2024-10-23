@@ -29,6 +29,7 @@ import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -163,6 +164,10 @@ export class ipInspectResultService {
         return this.angularDataService.saveLabelData(params).pipe(
             map(response => response.body)
         );
+    }
+
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
     }
 
     getDispositionListColumns ( lang, self) {
@@ -807,6 +812,12 @@ export class ipInspectResultService {
             map(response => response.body)
         );
     }
+
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+         return this.angularDataService.getLinkedNCCount(params).pipe(
+             map(response => response.body)
+         );
+     }
 
 }
 

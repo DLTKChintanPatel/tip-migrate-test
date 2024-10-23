@@ -94,6 +94,13 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             this.changeSelectedRow();
         });
 
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED',  () => {
+            this.refreshData();   
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
+
         super.recordLockCheck();
     }
 
@@ -157,7 +164,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             "enabled":  false,
             "pageSize": 5
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         gridConfig.columnAutoWidth = true;

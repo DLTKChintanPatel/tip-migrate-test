@@ -50,7 +50,7 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -757,6 +757,12 @@ public class QueryService {
             specialRequests.add(querySpec);
             criteria.add(colName);
             return varCnt;
+        }
+
+        if(colName.startsWith("OFFLINE_NC_COUNT_FILTER")) {
+            Map<String, Boolean> offLineFilter = dto.getOfflineNonDbFilter();
+            offLineFilter.put("OFFLINE_NC_COUNT_FILTER", "T".equals(crit.getCriteriaValue().get(0)));
+            template = " 1=1 ";
         }
 
         // add join(s) if needed

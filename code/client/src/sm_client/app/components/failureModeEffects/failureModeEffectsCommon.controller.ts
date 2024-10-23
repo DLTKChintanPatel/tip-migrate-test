@@ -32,6 +32,7 @@ import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
 import { FmeCustomData } from '../../common/dataservice/domain/fmeCustomData.model';
 import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
+import { prepareSingularMessage } from '../../utils/tipUtils';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -78,6 +79,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             this.domain.userHasEditAccess = false;
             this.tipSharedService.uiRouter.stateService.go('error', { "data": this.getVariMessage('NOT_AUTHORIZED') });
         }
+    }
+
+    onInit(): void {
+        super.onInit();
+        this.subscribeForRecordLockNotification();
     }
 
     drilldownAssignedTo() {
@@ -129,6 +135,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         if (this.domain.doNotCheckRecordLockStatus) {
             this.domain.doNotCheckRecordLockStatus = false;
             return Promise.resolve(null);
@@ -142,12 +149,12 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         };
         return firstValueFrom(this.failureModeEffectsService.recordLockStatus(params))
             .then(data => {
-                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
             });
     }
 
-    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -157,6 +164,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
             this.resetRecordLockInformation();
+            if(previouslock) {
+                this.refreshSelectedRecord();
+            }
         }
     }
 
@@ -279,8 +289,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.dispatchEvent(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY);
     }
 
-    showMessageBox(message: string, option: string) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option: string, preserveSpaces?: boolean) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     getSubscriptionTokenForCurrentFmeRecord(fmesn?: number) {
@@ -683,15 +693,19 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     prepareWarningMessage(notFoundFields: string[]) {
         let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
+        let fmePoIndex = notFoundFields.indexOf('fmePo');
+        if (fmePoIndex > -1) {
+            notFoundFields.splice(fmePoIndex, 1);
+            notFoundFieldLabels.push('PO Number');
+            notFoundFieldLabels.push('Line Number');
+            notFoundFieldLabels.push('Release Number');
+        }
         notFoundFields.forEach(key => {
-            if (key == 'fmePo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
         return warningMessage;
     }
     
@@ -705,7 +719,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
@@ -1172,5 +1186,27 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 break;
         }
         return doLogout;
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let params: FailureModeEffectsRequestDTO = {
+            "businessUnit": self.userData.businessUnit,
+            "fmesn":        this.domain.fmeData.fmeRecord.fmesn,
+        };
+        this.failureModeEffectsService.getFmeData( params )
+            .subscribe(data => {
+                if ( data.message ) {
+                    this.showWarningMessage(data.message);
+                } else if ( data.fmeRecord ) {
+                    this.setFmeDataInScreen(data);
+                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+            });
     }
 }

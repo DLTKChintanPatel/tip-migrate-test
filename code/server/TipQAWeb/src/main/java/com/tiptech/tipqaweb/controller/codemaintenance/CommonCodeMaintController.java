@@ -246,6 +246,8 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
@@ -433,6 +435,7 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
+import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -443,7 +446,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -468,6 +471,9 @@ public class CommonCodeMaintController {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    private TipPopupMapUtilService tipPopupMapUtilService;
 
     
     @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
@@ -6114,6 +6120,54 @@ public class CommonCodeMaintController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = commonCodeMaintService.save5WhyPopupData(request);
             }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getTipPopupData", method = RequestMethod.PUT)
+    public TipPopupRequestResponseDTO getTipPopupData(@RequestBody TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {};
+        try{
+            if ("CH".equals(request.getModuleName()) || "NC".equals(request.getModuleName()) || "CA".equals(request.getModuleName())) {
+                menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = commonCodeMaintService.getTipPopupData(request);
+            } else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveTipPopupData", method = RequestMethod.PUT)
+    public BaseDTO save5WhyPopupData(@RequestBody TipPopupRequestResponseDTO request) {
+        BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {};
+        try{
+            if ("CH".equals(request.getModuleType()) || "NC".equals(request.getModuleType()) || "CA".equals(request.getModuleType())) {
+                menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = commonCodeMaintService.saveTipPopupData(request);
+            } else{
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception ex) {

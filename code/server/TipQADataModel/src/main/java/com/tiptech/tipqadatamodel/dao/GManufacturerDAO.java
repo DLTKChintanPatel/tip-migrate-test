@@ -175,7 +175,7 @@ public class GManufacturerDAO extends BaseDAO{
             }
         }
 
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnits);
         
         if(!StringHelper.isNullorEmpty(request.getrStatus())){

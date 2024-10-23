@@ -7,6 +7,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { NcTypeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeSaveRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -31,5 +32,9 @@ export class NcTypeSetupService {
     deleteNcType(params: NcTypeRequestDTO) {
         return this.angularDataService.deleteNcType(params)
             .pipe(map(response => response.body));
+    }
+
+    getPopupCodeSetupData(params: BaseDTO) {
+        return this.angularDataService.getPopupCodeSetupData(params).pipe(map(response => response.body));
     }
 }

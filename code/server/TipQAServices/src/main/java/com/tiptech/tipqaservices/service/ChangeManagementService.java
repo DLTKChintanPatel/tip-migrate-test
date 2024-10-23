@@ -3,7 +3,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -144,7 +143,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -534,9 +533,7 @@ public class ChangeManagementService {
             if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())) {
                 fails.put("changeDisposition", "V");
             }
-            if ("T".equals(cmTypeHist.getReqDmNumber()) && cmRecord.getDmNum() == null) {
-                fails.put("dmNum", "V");
-            }
+
         }
         if ("T".equals(cmTypeHist.getReqReasonForChange()) && (cmRecord.getReasonChangeMtsn() == 0)) {
             fails.put("reasonForChangeComment", "V");
@@ -1124,7 +1121,8 @@ public class ChangeManagementService {
                 EnumTypes.CM_RECORD_STATUS.WCL,
                 EnumTypes.CM_RECORD_STATUS.CLS
         };
-        int indexOfCurrentStatus = ArrayUtils.indexOf(statusArray, currentCmStatus);
+        int indexOfCurrentStatus =  Arrays.asList(statusArray).indexOf(currentCmStatus);
+
         if(indexOfCurrentStatus < statusArray.length - 1) {
             nextStatus = statusArray[indexOfCurrentStatus + 1];
         }

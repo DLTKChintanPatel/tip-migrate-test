@@ -298,6 +298,16 @@
                 <comment>Route number of the work order. Will be used to match plan.</comment>
             </column>
         </property>
+        <property name="changeCommentsMtsn" type="java.lang.Long">
+            <column name="CHANGE_COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Stores the mapping to Change Comments from SFE Work Instruction.</comment>
+            </column>
+        </property>
+        <property name="attachGrpChangeComments" type="java.lang.Long">
+            <column name="ATTACH_GRP_CHANGE_COMMENTS" precision="10" scale="0">
+                <comment>Stores the mapping to Change Comments Attachment Files from SFE Work Instruction.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

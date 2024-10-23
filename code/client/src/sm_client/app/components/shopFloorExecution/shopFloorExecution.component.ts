@@ -130,7 +130,7 @@ import { UpperLowerPartRevResponseDTO } from '../../common/dataservice/dto/upper
 import { UpperLowerPartRevRequestDTO } from '../../common/dataservice/dto/upperLowerPartRevRequestDTO.model';
 import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
 import { TraceableCustomData } from '../../common/dataservice/domain/traceableCustomData.model';
-import { getToFixedOrIntegerValue } from '../../utils/tipUtils';
+import { getAdditionalDmWhereUsedData, getToFixedOrIntegerValue } from '../../utils/tipUtils';
 import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { SFEWitnessTransRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransRequestDTO.model';
 import { SFEWitnessTransSaveRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model';
@@ -160,6 +160,7 @@ import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
+import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
 
 
 @Component({
@@ -258,6 +259,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     lowerLevelCommentsTextElement: TipQaUiElement;
     lowerLevelAttachSettings: TipAttachmentSettings;
     workOrderAttachSettings: TipAttachmentSettings;
+    woChangeCommentsAttachSettings: TipAttachmentSettings;
+    mfgChangeCommentsAttachSettings: TipAttachmentSettings;
+    mfgPlanCommentsAttachSettings: TipAttachmentSettings;
     skillLevelResultsAttachSettings: TipAttachmentSettings;
     dataSegmentResultsAttachSettings: TipAttachmentSettings;
     witnessCommentAttachSettings: TipAttachmentSettings;
@@ -476,20 +480,32 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     customeDataWarningMessage: string;
     lang: any;
     woNotes: string;
+    woChangeComments: string;
+    mfgChangeComments: string;
+    mfgPlanComments: string;
+    manufacturingPlan: GManufacturingPlan = {};
     skipLowerLevelValidation: boolean;
     isTcLowerGridFirstLoad: boolean;
     fractionDigits: number = 4;
+    highestChangeEvent: number;
+    workOrderStatus: string;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
+    @ViewChild('woChangeCommentsContainer') woChangeCommentsContainerComponet: DxHtmlEditorComponent;
+    @ViewChild('mfgChangeCommentsContainer') mfgChangeCommentsContainerComponet: DxHtmlEditorComponent;
+    @ViewChild('mfgPlanCommentsContainer') mfgPlanCommentsContainerComponet: DxHtmlEditorComponent;
     @ViewChild('actionItemHtmlEditor') actionItemTextEditorComponent: DxHtmlEditorComponent;
     @ViewChild('resolutionTextHtmlEditor') resolutionTextEditorComponent: DxHtmlEditorComponent;
     @ViewChild('actionItemHistTextHtmlEditor') actionItemHistTextEditorComponent: DxHtmlEditorComponent;
     @ViewChild('resolutionHistTextHtmlEditor') resolutionHistTextEditorComponent: DxHtmlEditorComponent;
 
     @ViewChild('workOrderAttachment') workOrderAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('woChangeCommentsAttachment') woChangeCommentsAttachComponent: TipAttachmentBarComponent;
+    @ViewChild('mfgChangeCommentsAttachment') mfgChangeCommentsAttachComponent: TipAttachmentBarComponent;
+    @ViewChild('mfgPlanCommentsAttachment') mfgPlanCommentsAttachComponent: TipAttachmentBarComponent;
     @ViewChild('skillLevelResultAttachment') skillLevelResultAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('dataSegmentResultAttachment') dataSegmentResultAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('operationNoteAttachment') operationNoteAttachmentComponent: TipAttachmentBarComponent;
@@ -923,7 +939,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
         this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
         this.refreshSfeOperationQuickGrid();
-
+        this.setEditorConfigSfeComments();
     }
 
     activate(): void {
@@ -943,10 +959,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         this.planNumber = 0;
         this.planRevision = 0;
+        this.initSfeComments();
+        this.clearSfeCommentsAttachGrp();     
+        this.manufacturingPlan = {};
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
         this.routeCode = '';
         this.routeNumber = null;
+        this.highestChangeEvent = 0;
+        this.workOrderStatus = '';
     }
 
     shopDataModalOnScroll(): void {
@@ -1307,16 +1328,35 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.woChangeCommentsAttachSettings = this.getReadonlyAttachSettingsG();
+        this.mfgChangeCommentsAttachSettings = this.getReadonlyAttachSettingsG();
+        this.mfgPlanCommentsAttachSettings = this.getReadonlyAttachSettingsG();
 
         this.setupAttachBars(this.skillLevelResultsAttachSettings);
         this.setupAttachBars(this.witnessCommentAttachSettings);
         this.setupAttachBars(this.witnessHistCommentAttachSettings);
         this.setupAttachBars(this.workOrderAttachSettings);
+        this.setupAttachBars(this.woChangeCommentsAttachSettings);
+        this.setupAttachBars(this.mfgChangeCommentsAttachSettings);
+        this.setupAttachBars(this.mfgPlanCommentsAttachSettings);
         this.setupAttachBars(this.domain.operationAttachSettings);
         this.setupAttachBars(this.lowerLevelAttachSettings);
         this.initViewOverrideAttach();
     }
 
+    getReadonlyAttachSettingsG() {
+        return {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
 
     setQEValue(item: string) {
         this.QEValue = item;
@@ -2231,6 +2271,36 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
+    revisionValidationCheckAndAction(): boolean {
+        let firstFailedIndex: any = undefined;
+        if ( this.snSetup.activateRevDiffCheck == "T" ) {
+            let listOfFailedPartNumber: string[] = [];
+            let index = 0;
+            this.domain.tcLowerLevelList.forEach( ( element ) => {
+                if ( element.allowRevDifference == "F" ) {
+                    let llDesignRevision = isNullOrEmptyString(element.llDesignRevision) ? null : element.llDesignRevision;
+                    let llPartRevision = isNullOrEmptyString(element.llPartRevision) ? null : element.llPartRevision;
+                    if (llDesignRevision != llPartRevision) {
+                        listOfFailedPartNumber.push( element.llPartNumber );
+                        if(firstFailedIndex == undefined) {
+                            firstFailedIndex = index;
+                        }
+                    }
+                }
+                index++;
+            } );
+            if ( listOfFailedPartNumber.length > 0 ) {
+                let warningMessage: string = this.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
+                warningMessage = warningMessage.replace( "%1%", listOfFailedPartNumber.toString() );
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
+                    this.tcLowerLevelGrid.getGridInstance().selectRowsByIndexes([firstFailedIndex]);
+                });
+                return false;
+            }
+        }
+        return true;
+    }
+
     applyInventoryItemNumber(inventoryItem: TCMInventoryListFindFormRecordDTO, fromTransact?: boolean): void {
         for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
             this.handleLotCodeChange(row, fromTransact ? row.lotCode : inventoryItem.lotCode);
@@ -2801,7 +2871,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "mode" : 'standard',
             "showScrollbar": 'always',
         }
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.keyExpr = 'stepSn';
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -5017,6 +5086,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     }
+                } else if (e.dataField == 'llDesignRevision') {
+                    e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.llDesignRevision = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
+                } else if (e.dataField == 'llPartRevision') {
+                    e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.llPartRevision = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
                 } else {
                     e.editorOptions.onValueChanged = (args) => {
                         if (!isNullOrUndefined(e.dataField)) {
@@ -5049,6 +5134,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             if (e.data.softwareVersion) {
                 e.data.softwareVersion = e.data.softwareVersion ? e.data.softwareVersion.toUpperCase() : null;
+            }
+            if(e.data.llDesignRevision) {
+                e.data.llDesignRevision = e.data.llDesignRevision ? e.data.llDesignRevision.toUpperCase() : null;
+            }
+            if(e.data.llPartRevision) {
+                e.data.llPartRevision = e.data.llPartRevision ? e.data.llPartRevision.toUpperCase() : null;
             }
         };
         gridConfig.onEditorPrepared = (e) => {
@@ -5261,6 +5352,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     clickApplyChanges(fromTransactMaterial: boolean = false): void {
+        if(!this.revisionValidationCheckAndAction()) {
+            return;
+        }
         this.prepareIssuedQuantityChanges().then(success => {
             if (!success) {
                 return;
@@ -7128,7 +7222,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
-                if (!this.isValidInventoryStatusForPositiveTransactionType()) {
+                if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && 
+                    !this.isValidInventoryStatusForPositiveTransactionType()) {
                     return;
                 }
                 let remainingContainerQty = (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty;
@@ -11266,6 +11361,27 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         setHtmlConfigToComponent(this.resolutionHistTextEditorComponent, editorConfig);
     }
 
+    setEditorConfigSfeComments(): void  {
+        setHtmlConfigToComponent(this.woChangeCommentsContainerComponet, this.getEditorConfigSfeComments());
+        setHtmlConfigToComponent(this.mfgChangeCommentsContainerComponet, this.getEditorConfigSfeComments());
+        setHtmlConfigToComponent(this.mfgPlanCommentsContainerComponet, this.getEditorConfigSfeComments());
+    }
+
+    getEditorConfigSfeComments()  {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 95;
+        editorConfig.toolbar = null;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            if (quillInstane) {
+                removeFontOnPasteFromHtml(quillInstane);
+            }
+        };
+        editorConfig.readOnly = true;
+        return editorConfig;
+    }
+
     customElementInit(elementId: number): void {
         this.customDataLoadStatus.set('shopData_' + elementId as string, false);
     }
@@ -12383,13 +12499,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else if (this.selectedActionItem.actionItemNumber == 0) {
-                    this.updateDmWhereUsedListFromActionItemsTab();
                     this.setActionItemRecord(data.actionItem);
                     this.actionItemResultList.push(data.actionItem);
                     this.actionItemRecordsList.push(data.actionItem);
                     this.domain.workOrderActionItemList.push(data.actionItem);
                     this.currentActionItemIndex = this.actionItemResultList.length - 1;
                     this.addRedBorderToShopDataButton();
+                    this.updateDmWhereUsedListFromActionItemsTab();
                 } else {
                     this.updateDmWhereUsedListFromActionItemsTab();
                     this.updateActionItemLists(data.actionItem);
@@ -12923,20 +13039,32 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.operationNoteAttachmentComponent.settings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
         this.operationNoteAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
         this.operationNoteAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
-        this.operationNoteAttachmentComponent.settings.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        this.operationNoteAttachmentComponent.settings.operationCode = this.getOpStepKey(this.domain.currentOperationInfo.woOperationStepRecord);
+        this.operationNoteAttachmentComponent.settings.whereUsedModule = "WO";
+        this.operationNoteAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+            null, "Operation Notes", this.domain.selectedWorkOrderData.workOrder);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.operationNoteAttachmentComponent]);
     }
 
     updateDmWhereUsedListFromActionItemsTab(): void {
         this.actionItemAttachmentComponent.settings.prevAttachGrp = this.actionItemAttachmentComponent.settings.attachmentGrp;
         this.actionItemAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.actionItemAttachmentGrp;
-        this.actionItemAttachmentComponent.settings.operationCode = this.selectedActionItem.operationCode;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionItemAttachmentComponent]);
+        this.actionItemAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
+        this.actionItemAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
+        this.actionItemAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
+        this.actionItemAttachmentComponent.settings.whereUsedModule = "WO";
+        this.actionItemAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+            this.selectedActionItem.actionItemNumber, "Action Item", this.domain.selectedWorkOrderData.workOrder);
 
         this.resolutionAttachmentComponent.settings.prevAttachGrp = this.resolutionAttachmentComponent.settings.attachmentGrp;
         this.resolutionAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.resolutionAttachmentGrp;
-        this.resolutionAttachmentComponent.settings.operationCode = this.selectedActionItem.operationCode;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resolutionAttachmentComponent]);
+        this.resolutionAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
+        this.resolutionAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
+        this.resolutionAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
+        this.resolutionAttachmentComponent.settings.whereUsedModule = "WO";
+        this.resolutionAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+            this.selectedActionItem.actionItemNumber, "Resolution", this.domain.selectedWorkOrderData.workOrder);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionItemAttachmentComponent, this.resolutionAttachmentComponent]);
     }
 
     updateDmWhereUsedListFromGroupNotesModal(row: OperationStepBatchDTO): void {
@@ -12997,5 +13125,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         }
         return isValid;
+    }
+
+    getOpStepKey(opStep: ShopFloorWorkOrderStep): string {
+        return opStep.operationCode + " " + opStep.stepOrder + " " + opStep.stepOrderSub;
+    }
+
+    isOrderCloseVerificationButtonHidden(): boolean {
+        return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
     }
 }

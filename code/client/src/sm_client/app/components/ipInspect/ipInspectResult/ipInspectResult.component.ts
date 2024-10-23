@@ -40,11 +40,11 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpTraceableHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { Enums } from '../../common/enums-angular';
+import { Enums, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
@@ -53,6 +53,10 @@ import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDT
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -278,6 +282,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     traceHistoryMemoText: string;
     moduleTypeForStandardRemark: string;
     inspectorRemarkFirstLoad: boolean;
+    linkedNCExist: boolean;
+    acceptedIpTransactPkList: number[];
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(element);
@@ -288,7 +294,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     self: IpInspectResultComponent;
-    
+
     @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
 
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
@@ -305,9 +311,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
-        
+
     }
-    
+
     ngOnInit(): void {
         this.self = this;
         this.ipInspectResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_RESULT_TRACEABLE_CONTAINER;
@@ -350,7 +356,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.selectedCriteria = [];
         this.openNcList = [];
         this.hasSelected = false;
-        this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails?.ipRec?.inspStatus == 'C' 
+        this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails?.ipRec?.inspStatus == 'C'
             && this.domain.inspectDetails?.ipPwadmin?.editClosedSerial === 'T');
         this.ipInspectResultGridData = [];
         this.ipInspectResultNonTracegridCanEdit = false;
@@ -370,6 +376,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.faiPartTypes = [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ];
         this.faiFaiTypes = [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ];
         this.saveFai = false;
+        this.acceptedIpTransactPkList = [];
 
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_CHANGED', () => {
             this.unlockIP( false );
@@ -383,7 +390,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_CANCEL', () => {
             this.resetToOrig();
         });
-        
+
         this.instructionRemarksEdited = () => {
             this.updateInstructionRemarks();
         };
@@ -401,13 +408,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.initGrids();
             this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
-            
-            if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
-                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
+
+            if (this.tipSharedService.uiRouter.globals.params.ncsn > 0
+                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")
                 && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
                 this.openIpNcHist();
-            }  
-        });        
+            }
+        });
     }
 
     ngAfterViewChecked(): void {
@@ -479,7 +486,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' 
+            'allowUpdating': (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C'
                 && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
             'allowDeleting': false,
             'allowAdding':   false,
@@ -516,7 +523,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.childNcsn) {
-                        let params: any = { 
+                        let params: any = {
                             "ncsn": rowData.childNcsn,
                             "stateToReturn": this.stateInfoService.getCurrentState()
                         };
@@ -1165,11 +1172,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     AcceptAllTraceable () {
         $log.info( "AcceptAllTraceable" );
-        for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
-            if (this.ipInspectResultGridData[i].mrpStatus == "O") {
-                let qty = this.ipInspectResultGridData[i].quantity;
-                this.ipInspectResultGridData[i].mrpStatus = "A";
+        for(let ipInspectResult of this.ipInspectResultGridData) {
+            if (ipInspectResult.mrpStatus == "O") {
+                let qty = ipInspectResult.quantity;
+                ipInspectResult.mrpStatus = "A";
                 this.domain.inspectDetails.ipRec.qtyAccepted += qty;
+                this.acceptedIpTransactPkList.push(ipInspectResult.ipTransactPk);
             }
         }
         this.calculateOpenQuantity();
@@ -1309,8 +1317,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let failedcriteriaCodes: string[] = [];
 
         for (var i = 0; i < specificCriteriaList.length; i++) {
-            if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" 
-            && specificCriteriaList[i].critIs100PctRequired == "T" 
+            if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V"
+            && specificCriteriaList[i].critIs100PctRequired == "T"
             && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.inspectionData.ipRec.lotQty) {
                 failedcriteriaCodes.push(specificCriteriaList[i].critCode);
             }
@@ -1511,6 +1519,19 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         }
 
+        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
+            let isValid = true;
+            for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
+                if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
+                    isValid = false;
+                    break;
+                }
+            }
+            if(!isValid) {
+                this.warningMessage = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                ok = false;
+            }
+        }
         return ok;
     }
 
@@ -1560,10 +1581,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                     this.modalNo = () => null;
                                     this.continueWithOpenUnlinkedNc();
                                 };
+                                this.modalNo = this.resetTraceableIpQuantitiesAndActionCode;
                                 showModal(this.warningMessageYesNo.nativeElement);
                             } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
                                 this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_NO_SERIAL.replace( "%1%", openNcnumberumberList );
                                 showModal(this.ipWarningMessageResult.nativeElement);
+                                this.resetTraceableIpQuantitiesAndActionCode();
                             } else {
                                 this.checkOpenNc();
                             }
@@ -1592,7 +1615,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
         let serialList = [];
         serialList = this.ipInspectResultGridData.map(item => item.serialNum);
-        
+
         let params = {
             "partNumber":   this.inspectionData.ipRec.partNumber,
             "serialList": serialList,
@@ -1633,11 +1656,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                         this.modalNo = () => null;
                                         this.continueWithOpenNc();
                                     };
+                                    this.modalNo = this.resetTraceableIpQuantitiesAndActionCode;
                                     showModal(this.warningMessageYesNo.nativeElement);
                                 } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
                                     this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList ).replace( "%2%", serialList );
                                     showModal(this.ipWarningMessageResult.nativeElement);
-
+                                    this.resetTraceableIpQuantitiesAndActionCode();
                                 } else {
                                     this.inspectionCompletion();
                                 }
@@ -1680,6 +1704,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     let warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            } else {
+                let warningMessage = this.getVariMessage("CANNOT_CLOSE_IP_AS_QTY_NC_IS_GREATER_THAN_ZERO");
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                this.resetTraceableIpQuantitiesAndActionCode();
             }
         });
     }
@@ -1923,9 +1951,20 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.saveFai = false;
     }
 
-    faiCompletionOK () {
+    async faiCompletionOK (): Promise<void> {
         // validate
         if ( this.faiValidate() ) {
+            this.linkedNCExist = false;
+            if ( this.faiComplete ) {
+                if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0 ) {
+                    await this.getLinkedNCCount().then(() => {});
+                }
+            }
+
+            if (this.linkedNCExist) {
+                return;
+            }
+
             hideModal(this.faiCompletionModal.nativeElement);
             // save
             this.saveFai = true;
@@ -1943,13 +1982,34 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 return false;
             }
         }
-        if ( this.faiFaiType == "P" && !this.faiPartialReason ) {
-            this.warningMessage = this.vari[0].PARTIALREASON_REQUIRED;
+        if ( !this.faiPartialReason ) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
             this.focusId = "faiPartialReason";
             showModal(this.ipWarningMessageResult.nativeElement);
             return false;
         }
         return true;
+    }
+
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
+            "modLinkFrom":  "IP",
+            "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
+            "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+        };
+        return firstValueFrom(this.ipInspectResultService.getLinkedNCCount( params )).then( data =>{
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.linkedNcCount > 0 ){
+                    this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                    this.focusId = "faiComplete";
+                    this.linkedNCExist = true;
+                    showModal(this.ipWarningMessageResult.nativeElement);
+                }
+            }
+        } );
     }
 
     saveCompletion () {
@@ -2030,7 +2090,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 });
                             }
                             if (data.operationStepComplete != true) {
-                                this.domain.externalDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                             } else {
                                 this.tipSharedService.appDomain.dispatchEvent("REFRESH_CURRENT_DATA");
                             }
@@ -2402,8 +2462,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     doDownload () {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
-            name: 'ip/downloadCSV', 
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST",
+            name: 'ip/downloadCSV',
             fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
         });
     }
@@ -2493,7 +2553,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             let criteriaHasNoChildNcsn = lodash.isUndefined( c.childNcsn ) || c.childNcsn == null || c.childNcsn <= 0;
             //return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
-            if (c.failQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) 
+            if (c.failQty > 0 && (criteriaHasNoChildNcsn || serialAvailable)
                 && (c.isMeasurementFailed || (c.measurementType == 'A' && c.attribute == 'FAIL'))) {
                 failedCriteriaTemp.push(c);
             }
@@ -2563,7 +2623,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     promptForNcCreation ( saveMode ) {
         $log.info( 'IpInspectionDetailController::promptForNcCreation()' );
         this.createNcPromptGridConfiguration = this.getCreateNcPromptGridConfiguration();
-        this.saveMode = saveMode; 
+        this.saveMode = saveMode;
         showModal(this.createNcPrompt.nativeElement);
     }
 
@@ -2618,7 +2678,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let unUsed = this.failedCriteria.filter( row =>{
             return row.consumed === false;
         } );
-      
+
         this.criteriaSelectGridData = unUsed;
         if ( this.traceableRecord && this.criteriaSelectGridData && this.criteriaSelectGridData.length > 1 ) {
             showModal(this.ipCriteriaSelectModal.nativeElement);
@@ -2704,7 +2764,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             this.hasSelected = e.selectedRowsData.length > 0;
@@ -2994,7 +3054,49 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
     }
 
-    createNC ( uniqueCriteriaList, instructionsList?, isSerialNumValidated? ) {
+    async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        criteriaList.forEach(criterion => {           
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if(this.inspectionData.ipTypeObj.critInstToNc === 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.attachmentGrp ? criterion.attachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "IP"
+                };
+                attachListToCombine.push(attachment);
+            }
+            if(this.inspectionData.ipTypeObj.critRmrkToNc === 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "IP"
+                }
+                attachListToCombine.push(attachment);
+            }
+            let list: CombineAttachmentRequestDTO = {
+                attachListToCombine: attachListToCombine,
+                destBusinessUnit:    criterion.businessUnit,
+                destModuleType:      "NC"
+            }
+            allAttachListToCombine.push(list);
+        });
+        if(allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.ipInspectResultService.getCombinedAttachmentGrp(params));
+            let combinedAttachGrpList = data.combinedAttachmentGrpList;
+            for ( let i = 0; i < criteriaList.length; i++) {
+                listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+            }
+            return Promise.resolve();
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    async createNC ( uniqueCriteriaList, instructionsList?, isSerialNumValidated? ) {
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
         //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
         // if (this.traceableRecord && this.allCriteriaUsed && this.allCriteriaProcessed) {
@@ -3109,6 +3211,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 "serials":         serials_
             } );
         } );
+
+        await this.createInstResultCombinedAttachmentGrp(defects, uniqueCriteriaList);
+
         const nonconformanceListDto: NonconformanceListDto = {
             "ncsn":                this.ncsn ? this.ncsn : 0,
             "modLinkSn":           this.inspectionData.ipRec.ipsn,
@@ -3131,7 +3236,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "drawingRev":          this.inspectionData.ipRec.drawingRev,
             "transactionList":     this.getSelectedMrbSerials(),
             "ncQty":               0,
-            "inspectionQty":       0
+            "inspectionQty":       this.inspectionData.ipRec.lotQty
         };
         if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
@@ -3358,7 +3463,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     setTccData() {
-        
+
     }
 
     createTcForNonTraceableIp () {
@@ -3599,7 +3704,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     noTcBomWarningResponse () {
         hideModal(this.noTcBomWarningMessYesNo.nativeElement);
         hideModal(this.sfeSnCreateConfigModal.nativeElement);
-        
+
     }
 
     singleTcBomWarningResponse () {
@@ -4108,13 +4213,21 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     validateSerialNumForNC(mrbSerials, uniqueCriteriaList, instructionsList) {
         let failedSerials = [];
-        mrbSerials.forEach(serial => {
-            // TWJ-4901 issue is one or the other serial numbers when trace by is lot could be null or blank string
-            let index = this.selectedCriteria.findIndex(row => ((row.serialNumber === serial.serialNum) || ((row.serialNumber == null || row.serialNumber == "") && (serial.serialNum == null || serial.serialNum == ""))));
-            if (index < 0) {
-                failedSerials.push(serial.serialNum);
-            }
-        });
+        let checkCriteriaForSerialNumbers = [];
+        if(this.inspectionData.ipTypeObj.requireSerialMeasurements === "T") {
+            checkCriteriaForSerialNumbers = this.selectedCriteria.filter(criteria => {
+                return criteria.measurementType === "V";
+            })
+        }
+        if(checkCriteriaForSerialNumbers.length > 0) {
+            mrbSerials.forEach(serial => {
+                // TWJ-4901 issue is one or the other serial numbers when trace by is lot could be null or blank string
+                let index = checkCriteriaForSerialNumbers.findIndex(row => ((row.serialNumber === serial.serialNum) || ((row.serialNumber == null || row.serialNumber == "") && (serial.serialNum == null || serial.serialNum == ""))));
+                if (index < 0) {
+                    failedSerials.push(serial.serialNum);
+                }
+            });
+        }
         if (failedSerials.length > 0) {
             let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
             warningMessage += "\n";
@@ -4205,5 +4318,17 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
         dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow.ipsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+    }
+
+    resetTraceableIpQuantitiesAndActionCode(): void {
+        let currentOpenQuantity: number = 0;
+        this.ipInspectResultGridData.forEach(item => {
+            if(this.acceptedIpTransactPkList.includes(item.ipTransactPk)) {
+                item.mrpStatus = 'O';
+                currentOpenQuantity = currentOpenQuantity + item.quantity;
+                this.domain.inspectDetails.ipRec.qtyAccepted -= item.quantity;
+            }
+        });
+        this.calculateOpenQuantity();
     }
 }
