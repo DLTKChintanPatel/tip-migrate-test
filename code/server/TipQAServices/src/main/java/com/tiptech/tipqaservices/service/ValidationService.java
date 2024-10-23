@@ -838,7 +838,7 @@ public class ValidationService {
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(buList, value, partNumber);
+            List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(buList, value, partNumber, null);
             resultPair.isSuccessful = !workOrders.isEmpty();
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "work order", value);
@@ -2269,6 +2269,10 @@ public class ValidationService {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
         boolean isTraceableCodeValid = receivingDAO.validateTraceableCode(lotCode, buList, partNumber);
         if(!isTraceableCodeValid) {
+            List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(buList, null, partNumber, lotCode);
+            if (!workOrders.isEmpty()) {
+                return traceableCodeValidationResult;
+            }
             traceableCodeValidationResult.setIsSuccessful(false);
             switch(snSetUpLotCodeValidationType) {
                 case NullAllow:
