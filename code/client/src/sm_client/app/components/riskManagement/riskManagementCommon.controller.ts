@@ -36,6 +36,7 @@ import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStat
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RskCustomDataGetResponseDTO } from "../../common/dataservice/dto/rskCustomDataGetResponseDTO.model";
 import { RskCustomData } from "../../common/dataservice/domain/rskCustomData.model";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class RiskManagementCommonController extends BaseComponentController {
     rsksn: number;
@@ -417,8 +418,8 @@ export class RiskManagementCommonController extends BaseComponentController {
         return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
     }
 
-    showMessageBox(message: string, option: any) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option: any, preserveSpaces?: boolean) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     makeScreenViewOnly(): void {
@@ -1062,7 +1063,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 return Promise.resolve(false);
             });
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
@@ -1086,16 +1087,20 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     prepareWarningMessage(notFoundFields: string[]): string {
-        let warningMessage: string = '';
+        let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
+        let rskPoIndex = notFoundFields.indexOf('rskPo');
+        if (rskPoIndex > -1) {
+            notFoundFields.splice(rskPoIndex, 1);
+            notFoundFieldLabels.push('PO Number');
+            notFoundFieldLabels.push('Line Number');
+            notFoundFieldLabels.push('Release Number');
+        }
         notFoundFields.forEach(key => {
-            if (key == 'rskPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
         return warningMessage;
     }
 

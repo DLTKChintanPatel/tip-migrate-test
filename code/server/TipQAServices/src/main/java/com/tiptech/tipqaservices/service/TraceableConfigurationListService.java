@@ -3467,7 +3467,9 @@ public class TraceableConfigurationListService {
             if(!isNullorEmpty(req.getItemConfigRequired()) && "T".equals(req.getItemConfigRequired())) {
                 //updateRelation item master
                 item.setConfigurationRequired("T");
-                itemDAO.saveOrUpdateItemMaster(item, false);
+                item.setDateModified(dateUtils.getCurrentUTCDate());
+                item.setWhoModified(userInfo.getLoginId());
+                itemDAO.saveOrUpdateItemMasterWithAudit(item, null);
             } else if(!isNullorEmpty(req.getItemConfigRequired()) && "F".equals(req.getItemConfigRequired())) {
                 //return no action needed atm
             } else {
@@ -6332,6 +6334,7 @@ public class TraceableConfigurationListService {
         outboundCreateReq.setTransactionDate(relatedData.getRequestDTO().getTransactionDate());
         outboundCreateReq.setLineNumber(relatedData.getMatchingLowerLevels().get(0).getLlComponentBomConfigId());
         outboundCreateReq.setHostMrpType(relatedData.getTransactHostMrpType());
+        outboundCreateReq.setTransactedBy(relatedData.getRequestDTO().getTransactedBy());
         shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
     }
 

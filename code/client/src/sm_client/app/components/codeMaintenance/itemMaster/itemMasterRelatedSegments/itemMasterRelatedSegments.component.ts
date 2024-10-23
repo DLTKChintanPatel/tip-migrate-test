@@ -41,7 +41,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     allRelatedSegmentList: ItemMasterRelSegmentDTO[];
     relatedSegmentList: ItemMasterRelSegmentDTO[];
     itemMasterRecord: GetItemMasterQueryResponseObject;
-
+    isSavingRelatedSegments: boolean;
     isScreenReadOnly: boolean;
     active: boolean;
     deleteReactivateEnabled: boolean;
@@ -80,6 +80,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
 
         this.subscribeToEventQueueService(this.domain, "SAVE_RELATED_SEGMENTS", () => {
+            this.isSavingRelatedSegments = true;
             this.saveRelatedSegments();
         });
         this.subscribeToEventQueueService(this.domain, "UPDATE_DOMAIN_OBJ", () => {
@@ -113,7 +114,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
-        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
+        if (!isObjectNullOrEmpty(this.itemMasterRecord) &&  !this.isSavingRelatedSegments) {
             this.loadRelatedSegmentsData();
         } else {
             this.allRelatedSegmentList = [];
@@ -529,6 +530,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
             } else {
                 this.updateSegmentGridData(data);
             }
+            this.isSavingRelatedSegments = false;
         });
     }
 

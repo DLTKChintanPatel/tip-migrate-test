@@ -1621,7 +1621,7 @@ $screen-md-min: 992px !default;
         margin-left: 0 !important;
         margin-right: 45px !important; }
       .page-sidebar-closed .page-content-wrapper .page-content {
-        margin-left: 45px !important; }
+        margin-left: 0px !important; }
       .page-sidebar-closed .page-content-wrapper .no-margin {
         margin-left: 0px !important; }
       .page-sidebar-closed.page-sidebar-hide .page-content-wrapper .page-content {
@@ -2021,7 +2021,8 @@ $screen-md-min: 992px !default;
     height: auto !important; }
   /* Sidebar Closed */
   .page-sidebar-closed .page-sidebar {
-    width: 45px !important; }
+    width: 45px !important;
+    display: none !important; }
     .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed {
       /* sidebar */
       /* width: 45px !important; */
@@ -5496,6 +5497,17 @@ ngx-dropzone-label {
   }
 }
 
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../fonts/Roboto/Roboto-Regular.woff2') format('woff2'),
+}
+
+@font-face {
+  font-family: 'Roboto Slab';
+  src: url('../../fonts/Roboto_Slab/RobotoSlab-Regular.woff2') format('woff2'),
+}
+
+
 .red-border-for-tab {
   border-color: #f44336 !important;
   border-width: thick;
@@ -5504,7 +5516,7 @@ ngx-dropzone-label {
   color: white !important;
   font-weight: 600;
   font-size: 32px;
-  font-family: 'Robota Slab';
+  font-family: 'Roboto Slab';
   vertical-align: middle;
   display: inline-block;
   margin-top: -5px;
@@ -5515,7 +5527,7 @@ ngx-dropzone-label {
   height: 59px;
   font-size: 20px;
   font-weight: 400;
-  font-family: 'Robota';
+  font-family: 'Roboto';
   text-align: center;
   background-color: white !important;
   color: #03294B;
@@ -5557,4 +5569,19 @@ ngx-dropzone-label {
   font-size: 10px !important;
   margin-left: 8px;
   margin-right: 8px;
+}
+
+.sfe-clear-refresh-button {
+  display: inline-block;
+  margin-left: 10px;
+  margin-bottom: 5px;
+}
+
+.sfe-comments-editor {
+  background-color: #eeeeee;
+  height: 95px;
+}
+
+.sfe-comments-editor .dx-htmleditor-content p {
+  margin: 0px !important;
 }

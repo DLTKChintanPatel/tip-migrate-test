@@ -130,6 +130,8 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
@@ -1722,7 +1724,7 @@ public class ManufacturingPlanService {
         return changeRecord;
     }
     
-    public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(SaveUpdateManufacturingPlanRequestDTO request) throws SQLException, InvalidParameterException, IOException {
+    public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(SaveUpdateManufacturingPlanRequestDTO request) throws InvalidParameterException, IOException {
         SaveUpdateManufacturingPlanResponseDTO response = new SaveUpdateManufacturingPlanResponseDTO();
         GManufacturingPlan manufacturinPlan = request.getManufacturingPlan();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
@@ -1730,6 +1732,7 @@ public class ManufacturingPlanService {
             String errorMessage = manufacturingPlanValidationCheck(request, businessUnitList);
             if(isNullorEmpty(errorMessage)) {
                 List<Object> additionalObjectsToSave = new ArrayList();
+                GItemMasterExt gItemMasterExtToSave = null;
                 if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
                     manufacturinPlan.setPlanNumber(manufacturingPlanDAO.getNextManufacturingPlanNumber(userInfo.getBusinessUnit()));
                     manufacturinPlan.setAuditRevision(1);
@@ -1747,7 +1750,7 @@ public class ManufacturingPlanService {
                     if(!isNullorEmpty(request.getPlanningApprovalType()) || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
                         itemMasterExt.setManufacturingPlanRequired("T");
                         itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
-                        additionalObjectsToSave.add(itemMasterExt);
+                        gItemMasterExtToSave = itemMasterExt;
                     }
                     manufacturinPlan.setPlanningApprovalType(itemMasterExt.getPlanningApprovalType());
       
@@ -1796,6 +1799,15 @@ public class ManufacturingPlanService {
                 manufacturinPlan.setDateModified(dateUtils.getCurrentUTCDate());
 
                 manufacturingPlanDAO.saveOrUpdateManufacturingPlan(manufacturinPlan, additionalObjectsToSave);
+                if (gItemMasterExtToSave != null) {
+                    GItemMaster gItemMaster = itemDAO.getItemMasterActiveInactive(gItemMasterExtToSave.getPartNumber(),
+                            List.of(gItemMasterExtToSave.getBusinessUnit()));
+                    if (gItemMaster != null) {
+                        gItemMaster.setWhoModified(userInfo.getLoginId());
+                        gItemMaster.setDateModified(dateUtils.getCurrentUTCDate());
+                        itemDAO.saveOrUpdateItemMasterWithAudit(gItemMaster, gItemMasterExtToSave);
+                    }
+                }
                 response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturinPlan.getPlanNumber(), manufacturinPlan.getBusinessUnit(), businessUnitList));
             } else {
                 response.setMessage(errorMessage);
@@ -1901,6 +1913,14 @@ public class ManufacturingPlanService {
             manufacturinPlanList.subList(max, manufacturinPlanList.size()).clear();
         }
         response.setManufacturingPlanList(manufacturinPlanList);
+        return response;
+    }
+
+    public ManufacturingPlanResponseDTO getManufacturingPlan(ManufacturingPlanRequestDTO request) throws Throwable {
+        ManufacturingPlanResponseDTO response = new ManufacturingPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        response.setgManufacturingPlan(gManufacturingPlan);
         return response;
     }
     
