@@ -330,6 +330,9 @@ public class ManufacturingPlanService {
     @Autowired
     private NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
         List<String> businessUnits;
@@ -2005,6 +2008,11 @@ public class ManufacturingPlanService {
                     manufacturingPlanToCancel.getPlanRevision());
             
             if(specificInstructionToDelete != null && specificInstructionToDelete.size() > 0) {
+                for(SnSpecInstructions specificInstruction: specificInstructionToDelete) {
+                    if(!isNull(specificInstruction.getAttachmentGrp()) && specificInstruction.getAttachmentGrp() > 0) {
+                        dmDocumentService.deleteDmWhereUsed(specificInstruction.getAttachmentGrp(), "SN", specificInstruction.getBusinessUnit());
+                    }
+                }
                 objectsToDelete.addAll(specificInstructionToDelete);
             }
 
@@ -3136,6 +3144,9 @@ public class ManufacturingPlanService {
 
                             List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrderSpecific(request.getItemValue(), null, null, businessUnitList, changeEventNum);
                             for(SnSpecInstructions instruction : instructionList) {
+                                if(!isNull(instruction.getAttachmentGrp()) && instruction.getAttachmentGrp() > 0) {
+                                    dmDocumentService.deleteDmWhereUsed(instruction.getAttachmentGrp(), "SN", instruction.getBusinessUnit());
+                                }
                                 manufacturingPlanDAO.revertGInstruction(
                                         instruction.getSpecInstSn(),
                                         changeEventNum,
