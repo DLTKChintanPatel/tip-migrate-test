@@ -7,6 +7,7 @@ import {SupplierCommAdminDomain} from './supplierCommAdmin.domain';
 import {SupplierCommAdminCommonController} from "./supplierCommAdminCommon.controller";
 import {SupplierCommunicationSaveRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
 import {SupplierCommunicationDuplicateCheckRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'supplier-comm-admin',
@@ -43,6 +44,7 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
         this.domain.resetCommAdminMemoData();
         this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
         this.domain.letterSetupQmData.businessUnit = this.userData.businessUnit;
+        this.domain.recordEdited = true;
         this.navToTab("header");
     }
 
@@ -95,22 +97,26 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
             this.domain.commAdminMemoData.updateIntroText || this.domain.commAdminMemoData.updateTrendsText ||
             this.domain.commAdminMemoData.updateGoalsText || this.domain.commAdminMemoData.updateCloseText;
         if (changesMade) {
-            if (this.domain.newRecord) {
-                this.domain.currentSelectedRecord.configName = this.domain.currentSelectedRecord.configName.toUpperCase();
-                this.domain.letterSetupQmData.configName = this.domain.currentSelectedRecord.configName;
-                let typeParams: SupplierCommunicationDuplicateCheckRequestDTO = {
-                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                    "configName": this.domain.currentSelectedRecord.configName
-                };
-                this.supplierCommAdminService.checkForDuplicateLetterType(typeParams).subscribe(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.processSaveLetterType();
-                    }
-                });
+            if (isNullOrEmpty(this.domain.currentSelectedRecord.configName)) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_LETTER_SETUP_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.processSaveLetterType();
+                if (this.domain.newRecord) {
+                    this.domain.currentSelectedRecord.configName = this.domain.currentSelectedRecord.configName.toUpperCase();
+                    this.domain.letterSetupQmData.configName = this.domain.currentSelectedRecord.configName;
+                    let typeParams: SupplierCommunicationDuplicateCheckRequestDTO = {
+                        "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                        "configName": this.domain.currentSelectedRecord.configName
+                    };
+                    this.supplierCommAdminService.checkForDuplicateLetterType(typeParams).subscribe(data => {
+                        if (data.message) {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.processSaveLetterType();
+                        }
+                    });
+                } else {
+                    this.processSaveLetterType();
+                }
             }
         }
     }

@@ -12258,3 +12258,4 @@ WORK_ORDER_CHANGE_EVENT_COMMENTS=Work Order Change Event Comments
 MAJOR_MINOR~=Major/Minor ~
 MAJOR_MINOR=Major / Minor
 ENABLE_EMAIL_AGENT=Enable Email Agent
+PLEASE_ENTER_A_LETTER_SETUP_TYPE=Please enter a Letter Setup Type before continuing
