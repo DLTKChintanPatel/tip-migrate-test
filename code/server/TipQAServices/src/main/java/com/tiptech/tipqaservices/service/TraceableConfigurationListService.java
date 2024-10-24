@@ -1170,11 +1170,11 @@ public class TraceableConfigurationListService {
                     }
                 }
                 /*
-                !(deltek && isNullorEmpty(serialList.get(i) && lot ase) condition was added under issue #### because for lot traced workorder where there is no serial number, this validation was being performed
+                !(deltek && isNullorEmpty(serialList.get(i) && lot ase) condition was added under issue 2123456 because for lot traced workorder where there is no serial number, this validation was being performed
                 and was preventing the creation of Lot traced traceable configuration. We have added this condition so that if a Lot traced work order is being fetched from costpoint that has no serial number,
                 this validation will be skipped.
                  */
-                if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation() && !("DELTEK".equals(hostMrpType) && isNullorEmpty(serialList.get(i)) && !isNullorEmpty(requestDTO.getLotCode()))) {
+                if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation() && !(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) && isNullorEmpty(serialList.get(i)) && !isNullorEmpty(requestDTO.getLotCode()))) {
                     boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
                     if(!isSerialNumberValid) {
                         invalidSerialList.add(serialList.get(i));
