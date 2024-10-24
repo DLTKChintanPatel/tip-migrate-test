@@ -66,6 +66,7 @@ public class FmeTaskPlanHist extends DomainBase {
 //    private long daysRequired;
     private Long taskSequence;
     private Long escsn;
+    private String reasonDateExtended;
 
     public Long getEscsn() {
         return escsn;
@@ -401,5 +402,13 @@ public class FmeTaskPlanHist extends DomainBase {
 
     public void setLastEscDate(Date lastEscDate) {
         this.lastEscDate = lastEscDate;
+    }
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
     }
 }
