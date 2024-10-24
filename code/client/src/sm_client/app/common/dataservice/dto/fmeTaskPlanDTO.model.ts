@@ -5,4 +5,5 @@ export interface FmeTaskPlanDTO extends FmeTaskPlan {
     existInDb?: string;
     index?: number;
     caStatus?: string;
+    isDateExtendedUpdated?: boolean;
 }

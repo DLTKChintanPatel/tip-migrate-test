@@ -596,8 +596,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         let index = -1;
         for (let i = 0;i < this.caTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.caTaskPlanGridData[i].tpsn)) {
-                if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+					index = i;	
                 }
             } else {
                 let ncTaskPlanPk = this.caTaskPlanGridData[i].tpsn;

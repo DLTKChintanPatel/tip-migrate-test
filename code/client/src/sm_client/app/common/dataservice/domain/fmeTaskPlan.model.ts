@@ -39,4 +39,5 @@ export interface FmeTaskPlan extends DomainBase {
     lastEscDate?: string;
     taskSequence?: number;
     escsn?: number;
+    reasonDateExtended?: string;
 }

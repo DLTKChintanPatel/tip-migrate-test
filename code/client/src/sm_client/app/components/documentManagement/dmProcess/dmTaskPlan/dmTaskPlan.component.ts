@@ -590,8 +590,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let index = -1;
         for (let i = 0;i < this.dmTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.dmTaskPlanGridData[i].tpsn)) {
-                if (this.dmTaskPlanGridData[i].dateExtended && !!this.dmTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+                    index = i;
                 }
             } else {
                 let tpsn = this.dmTaskPlanGridData[i].tpsn; 
