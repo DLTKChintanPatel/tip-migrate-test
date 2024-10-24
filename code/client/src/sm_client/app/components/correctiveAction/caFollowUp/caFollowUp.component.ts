@@ -1033,6 +1033,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			this.warningMessage = this.warningMessage + "";
             return false;
         }
+
+        if (this.caData.caTypes.frcCmpltFlwPop == 'T' && !this.checkPopupDataCompletedForFollowUp()) {
+            return false;
+        }
         return true;
     }
 
@@ -1881,5 +1885,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.caRecord.popupCompleteFlw = 'T';
             this.saveDatatoDB();
         }
+    }
+
+    checkPopupDataCompletedForFollowUp(): boolean {
+        if(this.caRecord.popupCompleteFlw == 'T') {
+            return true;
+        }
+        return false;
     }
 }
