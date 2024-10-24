@@ -14,7 +14,7 @@ BEGIN
 END;
 GO
 
--- Procedure to add program / program code to the Fast Find Tab
+-- Procedure to add program code to the Fast Find Tab
 CREATE PROCEDURE addProgramCodeToFastFindTab
     @qFieldId INT,                            
     @qFieldGroupingKey NVARCHAR(50),           
