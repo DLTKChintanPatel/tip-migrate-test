@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -331,7 +332,7 @@ public class ManufacturingPlanService {
     private NotificationTemplateService notificationTemplateService;
 
     @Autowired
-    private DMDocumentService dmDocumentService;
+    private DMDocumentDAO dmDocumentDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -2007,12 +2008,8 @@ public class ManufacturingPlanService {
                     manufacturingPlanToCancel.getPlanNumber(),
                     manufacturingPlanToCancel.getPlanRevision());
             
+            deleteDmWhereUsedFromInstructions(specificInstructionToDelete);
             if(specificInstructionToDelete != null && specificInstructionToDelete.size() > 0) {
-                for(SnSpecInstructions specificInstruction: specificInstructionToDelete) {
-                    if(!isNull(specificInstruction.getAttachmentGrp()) && specificInstruction.getAttachmentGrp() > 0) {
-                        dmDocumentService.deleteDmWhereUsed(specificInstruction.getAttachmentGrp(), "SN", specificInstruction.getBusinessUnit());
-                    }
-                }
                 objectsToDelete.addAll(specificInstructionToDelete);
             }
 
@@ -3143,10 +3140,8 @@ public class ManufacturingPlanService {
 
 
                             List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrderSpecific(request.getItemValue(), null, null, businessUnitList, changeEventNum);
+                            deleteDmWhereUsedFromInstructions(instructionList);
                             for(SnSpecInstructions instruction : instructionList) {
-                                if(!isNull(instruction.getAttachmentGrp()) && instruction.getAttachmentGrp() > 0) {
-                                    dmDocumentService.deleteDmWhereUsed(instruction.getAttachmentGrp(), "SN", instruction.getBusinessUnit());
-                                }
                                 manufacturingPlanDAO.revertGInstruction(
                                         instruction.getSpecInstSn(),
                                         changeEventNum,
@@ -5564,6 +5559,16 @@ public class ManufacturingPlanService {
         }
 
         return snSpecInstructionsListOfNonPlan;
+    }
+
+    private void deleteDmWhereUsedFromInstructions(List<SnSpecInstructions> specificInstructionList) {
+        if(!isNull(specificInstructionList) && !specificInstructionList.isEmpty()) {
+            for(SnSpecInstructions specificInstruction: specificInstructionList) {
+                if(!isNull(specificInstruction.getAttachmentGrp()) && specificInstruction.getAttachmentGrp() > 0) {
+                    dmDocumentDAO.deleteDmWhereUsed(specificInstruction.getAttachmentGrp(), "SN", specificInstruction.getBusinessUnit());
+                }
+            }
+        }
     }
 }
 

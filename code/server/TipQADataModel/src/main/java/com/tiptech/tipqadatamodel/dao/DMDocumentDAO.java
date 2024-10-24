@@ -3427,6 +3427,11 @@ public class DMDocumentDAO extends BaseDAO {
         return queryList(DmWhereUsed.class, conditions);
     }
 
+    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmWhereUsedList(atSn, attachmentGrp, moduleType, businessUnit, session);
+    }
+
     public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit,
                                                 Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3448,6 +3453,15 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", req.getModuleType()));
         conditions.add(new QueryCondition(ConditionType.EQ, "seqSuppNum", req.getPrevSeqSuppNum()));
         return queryList(DmWhereUsed.class, conditions, session);
+    }
+
+    public void deleteDmWhereUsed(long attachGrp, String moduleType, String businessUnit) {
+        if(attachGrp > 0) {
+            List<DmWhereUsed> dmWhereUsedList = getDmWhereUsedList(0, attachGrp, moduleType, businessUnit);
+            if(!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
+                deleteObjects(dmWhereUsedList);
+            }
+        }
     }
 
     public List<GDmItemMasterRel> getDmItemMasterRelByPn(String partNumber, String businessUnit) {

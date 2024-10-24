@@ -4079,30 +4079,6 @@ public class DMDocumentService {
         return response;
     }
 
-    public void deleteDmWhereUsed (long attachGrp, String moduleType, String businessUnit) {
-        if (attachGrp > 0) {
-            Session session = sessionFactory.openSession();
-            Transaction transaction = null;
-            try {
-                transaction = session.beginTransaction();
-                List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, attachGrp, moduleType, businessUnit, session);
-                if(!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
-                    for (DmWhereUsed dmWhereUsed : dmWhereUsedList) {
-                        dmDocumentDAO.deleteObject(dmWhereUsed);
-                    }
-                }
-                transaction.commit();
-            } catch (Exception e) {
-                if (transaction != null) {
-                    transaction.rollback();
-                }
-                e.printStackTrace();
-            } finally {
-                session.close();
-            }
-        }
-    }
-
     public BaseDTO applyDmWhereUsedChanges(DmWhereUsedChangeRequestDTO req) {
         BaseDTO response = new BaseDTO();
         List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(req);
