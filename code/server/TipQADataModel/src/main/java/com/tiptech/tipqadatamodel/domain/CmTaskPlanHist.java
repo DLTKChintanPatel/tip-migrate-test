@@ -62,6 +62,7 @@ public class CmTaskPlanHist extends DomainBase {
     private long daysRequired;
     private long cmTaskPlanPk;
     private long cmTaskPlanHistPk;
+    private String reasonDateExtended;
 
     public long getTpsn() {
         return tpsn;
@@ -367,4 +368,11 @@ public class CmTaskPlanHist extends DomainBase {
         this.cmTaskPlanHistPk = cmTaskPlanHistPk;
     }
 
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 }

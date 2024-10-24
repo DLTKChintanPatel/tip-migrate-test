@@ -44,6 +44,8 @@ public class RskTaskPlanHist extends DomainBase {
     private String owner;
     private Long taskPlanMtsn;
     private String reEvalRequired;
+    private String reasonDateExtended;
+
 
     public String getOwner() {
         return owner;
@@ -339,5 +341,13 @@ public class RskTaskPlanHist extends DomainBase {
 
     public void setReEvalRequired(String reEvalRequired) {
         this.reEvalRequired = reEvalRequired;
+    }
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
     }
 }
