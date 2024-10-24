@@ -22,7 +22,7 @@ import lodash from "lodash";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -217,6 +217,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.stateParams.reverse) {
             this.handleReverse();
         }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+        });
     }
 
     ngOnDestroy(): void {
@@ -894,8 +898,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"
                     && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED"
-                    && !this.IsJsonString(data.message) &&
-                    data.message != "OPERATION_COMPLETED"
+                    && !this.IsJsonString(data.message)
+                    && data.message != "OPERATION_COMPLETED"
+                    && data.message != "COMPLETE_LINKED_FAI_FROM_IP" &&
+                    data.message != "COMPLETE_LINKED_FAI_FROM_RI"
                 ) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -913,7 +919,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED") {
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED" 
+                        || data.message == "COMPLETE_LINKED_FAI_FROM_IP" || data.message == "COMPLETE_LINKED_FAI_FROM_RI") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     this.domain.failedLinkedRecMessage = "";
@@ -1217,7 +1224,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.setScreenViewOnly();
                 } else if (!this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
+                        if (!this.domain.userHasEditAccess || !this.screenPerm ||
+                                !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
                                 this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
@@ -1841,7 +1849,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
@@ -2140,45 +2148,56 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
             });
         }else{
-            this.openPopupView(popupVal);
+            if(this.ncType.typeClsPopup){
+                this.openPopupView(popupVal);
+            }else{
+                this.openPopupView(this.ncType.typePurchPopup);
+            }
         }
     }
 
-    openPopupView(popupVal: number): void{
+    openPopupView(popupVal: number): void {
         if (popupVal === 67) {
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
-            let lineNumber = this.ncLineItem.lineNumber;
+            let lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal) == -1 ? null : this.ncLineItem.lineNumber;
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
                 additionalParams.modalWidth = "1500px";
+            } else if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
+                this.populateDropdownDataForNcClosurePop4(additionalParams);
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                additionalParams = {"modalWidth": "1200px"};
-                lineNumber = null;
+                additionalParams = {"modalWidth": "1330px"};
                 this.populateDropDownDataForNcGenericPopup1(additionalParams);
-            } 
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
+            }  else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+                this.populateDropDownDataForNcPredisp9(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_CLS_POPUP_1) {
+                additionalParams = {"modalWidth": "1300px"};
+            } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+                this.populateDropDownDataForNcCustInterface(additionalParams);
+            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
+                this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
+            }
+            this.openNcPopup(popupVal, !this.isPopupEditable(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
-    isPopupViewOnly(): boolean {
-        return this.ncRecord.ncStatus != 'WCL'
-        || this.objectIsNullOrEmpty(this.ncLineItem)
-        || this.isStatusViewOnly ;
+    isPopupEditable(): boolean {
+        return !this.isStatusViewOnly && !this.isScreenViewOnly && !isObjectNullOrEmpty(this.ncRecord) && !isObjectNullOrEmpty(this.ncLineItem);
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeClsPopup
-                || !this.ncLineItem
-                || !this.ncLineItem?.ncLetter
-                || ( this.ncRecord?.ncStatus != 'WCL' && !this.domain.userHasEditAccess)
-                || this.isFromNcUIConfig
-                || !this.domain.relatedNcTypeAllowsEdit
-                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);
+        return !(this.ncType?.typeClsPopup ||
+            (!this.ncType?.typeClsPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'D'))
+            || !this.ncLineItem
+            || !this.ncLineItem?.ncLetter
+            || this.isFromNcUIConfig
+            || !this.domain.relatedNcTypeAllowsEdit
+            || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.ncRecord?.ncStatus != 'WCL' && this.isStatusViewOnly);
     }
 
     popupDataOkclicked(): void {

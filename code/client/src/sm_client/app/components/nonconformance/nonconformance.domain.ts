@@ -34,7 +34,7 @@ import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContact
 import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
-    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED";
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
 
 export type CreateTcModalRecord = {
     updateOption?: string;
@@ -187,6 +187,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     isHistoryModalOpen: boolean;
     popupOkClickedData: popupOkClickType;
     defaultContacts: SupplierContactDTO[];
+    isRecordRefreshing: boolean = false;
 
 
     constructor () {

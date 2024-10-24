@@ -988,11 +988,11 @@ public class TraceableConfigurationListService {
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         SnSetupDTO snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
-        TcCreateResponseDTO responseDTO = createTraceableConfiguration(requestDTO, false, snSetup.getSubstWorkOrder(), null);
+        TcCreateResponseDTO responseDTO = createTraceableConfiguration(requestDTO, false, snSetup.getSubstWorkOrder(), null, null);
         return responseDTO;
     }
 
-    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface, String substWO, AgentInfoDTO agentInfo) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface, String substWO, AgentInfoDTO agentInfo, String hostMrpType) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
         List<String> buList = new ArrayList();
@@ -1010,7 +1010,7 @@ public class TraceableConfigurationListService {
 
         //Validate Traceable Configuration
         if(!requestDTO.isIsLotCode()){
-            boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
+            boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList, hostMrpType);
             if(!isValid) {
                 return responseDTO;
             }
@@ -1148,7 +1148,7 @@ public class TraceableConfigurationListService {
 
     }
 
-    private boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetupDTO snSetup, List<String> buList) throws SQLException {
+    private boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetupDTO snSetup, List<String> buList, String hostMrpType) throws SQLException {
         boolean isSuccessful = true;
         if(isSuccessful && !"O".equals(snSetup.getOperationValidate()) && !requestDTO.isSkipOperationCodeValidation()) {
             GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), buList);
@@ -1169,7 +1169,12 @@ public class TraceableConfigurationListService {
                         }
                     }
                 }
-                if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation()) {
+                /*
+                !(deltek && isNullorEmpty(serialList.get(i) && lot ase) condition was added under issue 2123456 because for lot traced workorder where there is no serial number, this validation was being performed
+                and was preventing the creation of Lot traced traceable configuration. We have added this condition so that if a Lot traced work order is being fetched from costpoint that has no serial number,
+                this validation will be skipped.
+                 */
+                if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation() && !(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) && isNullorEmpty(serialList.get(i)) && !isNullorEmpty(requestDTO.getLotCode()))) {
                     boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
                     if(!isSerialNumberValid) {
                         invalidSerialList.add(serialList.get(i));
@@ -3467,7 +3472,9 @@ public class TraceableConfigurationListService {
             if(!isNullorEmpty(req.getItemConfigRequired()) && "T".equals(req.getItemConfigRequired())) {
                 //updateRelation item master
                 item.setConfigurationRequired("T");
-                itemDAO.saveOrUpdateItemMaster(item, false);
+                item.setDateModified(dateUtils.getCurrentUTCDate());
+                item.setWhoModified(userInfo.getLoginId());
+                itemDAO.saveOrUpdateItemMasterWithAudit(item, null);
             } else if(!isNullorEmpty(req.getItemConfigRequired()) && "F".equals(req.getItemConfigRequired())) {
                 //return no action needed atm
             } else {
@@ -6332,6 +6339,7 @@ public class TraceableConfigurationListService {
         outboundCreateReq.setTransactionDate(relatedData.getRequestDTO().getTransactionDate());
         outboundCreateReq.setLineNumber(relatedData.getMatchingLowerLevels().get(0).getLlComponentBomConfigId());
         outboundCreateReq.setHostMrpType(relatedData.getTransactHostMrpType());
+        outboundCreateReq.setTransactedBy(relatedData.getRequestDTO().getTransactedBy());
         shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
     }
 

@@ -343,7 +343,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(")\n");
         sb.append(")\n");
         sb.append(")\n");
-        sb.append("             AS OPEN_NC_COUNT \n");
+        sb.append("             AS OPEN_NC_COUNT, \n");
+        sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS \n" );
 
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -725,6 +727,10 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setOpenNcCount(( item[index] != null ) ? new BigDecimal( ( (Number) item[index]).toString() ) : BigDecimal.ZERO);
             index++;
+            dto.setChangeCommentsMtsn(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
+            index++;
+            dto.setAttachGrpChangeComments(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
+
             response.add( dto );
         }
         return response;
@@ -1782,7 +1788,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " FROM G_SERIAL_ASSIGN \n" );
         sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
         sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
-        sb.append( ") WO_SERIAL_COUNT  \n" );
+        sb.append( ") WO_SERIAL_COUNT,  \n" );
+        sb.append( " G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER \n");
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1898,6 +1905,7 @@ public class ShopFloorDAO extends BaseDAO {
             } else {
                 dto.setWoSerialCount(item[47] == null ? 0L : ((Integer) item[47]).longValue());
             }
+            dto.setTraceBySerialNumber(("T".equals(item[48]) || dto.getWoSerialCount() > 0 )? "T" : "F");
             response.add( dto );
         }
 

@@ -16,4 +16,5 @@ export class GAltItem {
     whoModified?: string;
     dateModified?: string;
     hostMrpType?: string;
+    revision?: number;
 }

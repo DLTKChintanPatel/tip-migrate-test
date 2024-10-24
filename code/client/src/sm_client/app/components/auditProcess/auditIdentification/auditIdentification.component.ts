@@ -66,8 +66,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { map } from 'rxjs/operators';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
+import { AuditListComponent } from '../auditList/auditList.component';
+import { Subscription } from 'rxjs';
 
 type SetParamsType = {
     supplier?: string,
@@ -235,6 +237,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+
+    
     
     constructor(private auditIdentificationService: AuditIdentificationService, 
             public auditProcessService: AuditProcessService,
@@ -387,7 +391,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             setTimeout(() => {
             this.setAuditIdentificationReadOnlyWhenApproved();
             }, 0);
-        }
+        }  
     }
 
     reflectChangesInAmTypeRecord() {
@@ -458,7 +462,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 this.unlockAudit(false);
                 this.domain.stateToReturn = null;
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 return true;
             case "tip:download":
@@ -1807,7 +1811,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.lookUpUIElementById.get("supplier").isReadOnly = true;
                 this.lookUpUIElementById.get("vname").isReadOnly = true;
                 this.lookUpUIElementById.get("location").isReadOnly = true;
-                this.lookUpUIElementById.get("project").isReadOnly = true;
             }
         }
     }
@@ -3131,12 +3134,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    showNextWarningMessage() {
-        if (this.savedDataWarningMsgs.length) {
+    showNextWarningMessage(): boolean {
+        if (this.savedDataWarningMsgs.length > 0) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][key]);
+            let notFoundFieldLabels: string[] = [];
+            this.savedDataWarningMsgs.forEach(key => {
+                notFoundFieldLabels.push(this.vari[0][key]);
+            });
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
             showModal('#warningMessYesNoAmIdent');
             return false;
         } else {
@@ -3155,11 +3161,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     clickWarningYes() {
-        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
-        if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
-        }
-
+        this.savedDataWarningMsgs = [];
         hideModal('#warningMessYesNoAmIdent');
         this.showNextWarningMessage();
     }

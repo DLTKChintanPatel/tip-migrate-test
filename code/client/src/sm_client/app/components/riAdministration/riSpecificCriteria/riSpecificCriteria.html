@@ -28,9 +28,9 @@
             </div>
         </div>
         <div class="row margin-btn-rows">
-            <div style="width: 35%;"class="col-md-3 col-sm-3 has-feedback">
+            <div class="col-md-6 col-sm-6 has-feedback">
                 <label>{{ vari[0].PART_NUMBER}}</label>
-                <input id="partNumber" list="partNumberMRUList" type="text" [(ngModel)]="domain.record.partNumber" class="form-control" [disabled]="!domain.isNewRecord()" name="partNumber"
+                <input id="partNumber" list="partNumberMRUList" type="text" [(ngModel)]="domain.record.partNumber" class="form-control" [readOnly]="!domain.isNewRecord()" name="partNumber"
                 capitalize="true" name="partNumber" autocomplete="off" maxlength="50" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:0')" >
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>

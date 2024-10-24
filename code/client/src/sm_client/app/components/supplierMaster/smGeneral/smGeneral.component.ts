@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import lodash, { isNull } from "lodash";
 import $log from 'hlog';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -77,6 +77,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     stateName: string;
     smLineItem: any;
     smRecord: any;
+    assetManagementArray: TipQaUiElement[] = [];
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
@@ -323,6 +324,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     updateSMGeneral(): void {
         if(this.isFromSupplierCategoryUIConfig) {
             console.log('updateSMGeneral');
+            this.updateCustomElementValidations();
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate = this.lookUpUIElementById.get('supplierType').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.parentVNumberValidate = this.lookUpUIElementById.get('parentSupplierID').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockParentVNumberFld = this.lookUpUIElementById.get('parentSupplierID').isLocked ? 'T' : 'F';
@@ -545,18 +547,14 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "isValidationIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
                 "helpdoc_key":             "SUPPLIER_TYPE"
             },
+        
             {
-                "id":             "supplierLimitedToToolManufacturing",
-                "elementType":    "checkbox",
-                "displayLabelID": "SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "supplierLimitedToToolManufacturing",
-                "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "SUPPLIER_LIMITED_TO_TOOL"
+                "id": "assetManagement",
+                "elementType": "checkboxgroup",
+                "displayLabelID": "ASSET_MANAGEMENT",
+                "isVisible": true,
+                "dataSource": this.smRecord,
+               "checkBoxGroupOptions": this.assetManagementArray,
             },
             {
                 "id":             "mrp_Status",
@@ -639,6 +637,35 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
     }
 
+    getAssetManagementArray(): TipQaUiElement[] {
+        return [
+            {
+                "id": "calibrationSupplier",
+                "displayLabelID":'CALIBRATION_SUPPLIER',
+                "bindValue": 'calibrationSupplier',
+                "drawRedBorder": false,
+                "isReadOnly": this.isFromSupplierCategoryUIConfig,
+                "ngChangeEvent": this.changeCalibrationSupplier.bind(this),
+            },
+            {
+                "id": "suppressEscalationEmail",
+                "displayLabelID":'SUPPRESS_ESCALATION_EMAIL',
+                "bindValue": 'suppressEscalationEmail',
+                "isReadOnly": this.isFromSupplierCategoryUIConfig,
+                "drawRedBorder": false,
+                "ngChangeEvent": this.dataModified.bind(this),
+            },
+            {
+                "id": "supplierLimitedToToolManufacturing",
+                "displayLabelID":'ASSET_MANUFACTURER',
+                "bindValue": 'supplierLimitedToToolManufacturing',
+                "drawRedBorder": false,
+                "isReadOnly": this.isFromSupplierCategoryUIConfig,
+                "ngChangeEvent": this.dataModified.bind(this),
+            },
+        ];
+    }
+
     loadSMGeneralData(): void {
         $log.info("loadSMGeneralData");
         this.bindDataToScreen();
@@ -699,6 +726,16 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         return this.getNewUILayout(params);
     }
 
+    changeCalibrationSupplier() {
+        if (this.smRecord?.calibrationSupplier !== 'T') {
+            this.smRecord.suppressEscalationEmail = 'F';
+        }
+        if (this.lookUpUIElementById) {
+            this.enableDisableField();
+        }
+        this.dataModified();
+    }
+
     saveDataForGeneral(): void {
         if (this.domain.isCreating || (this.domain.srSetup.srCategory == this.smLineItem.srCategory)) {
             this.saveData();
@@ -745,6 +782,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     "subtierType":              this.smRecord.subtierType,
                     "appliesToFracas":          this.smRecord.appliesToFracas,
                     "toolMfgOnly":              this.smRecord.toolMfgOnly,
+                    "suppressEscalationEmail":  this.smRecord.suppressEscalationEmail,
+                    "calibrationSupplier":      this.smRecord.calibrationSupplier,
                     "isSmUpdating":             this.domain.isCreating ? "F" : "T",
                     "isSmCreating":             this.domain.isCreating ? "T" : "F",
                     "isCommentsRevised":        this.smRecord.isCommentsRevised,
@@ -859,22 +898,20 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     /**Validate required fields */
     validateRequiredField(): boolean {
         let isValid: boolean = true;
-        if (this.lookUpUIElementById.get("supplier").isRequired && !this.smRecord.supplier) {
-            isValid = isValid ? false : isValid;
-        }
 
-        if (this.lookUpUIElementById.get("supplierName").isRequired && !this.smRecord.supplierName) {
-            isValid = isValid ? false : isValid;
-        }
+        this.criticalView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
 
-        if (this.lookUpUIElementById.get("subtierType").isRequired && !this.smRecord.subtierType) {
-            isValid = false;
-        }
+        this.quantityView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
 
-        if (this.lookUpUIElementById.get("srCategory").isRequired && !this.smRecord.srCategory) {
-            isValid = false;
-        }
+        this.standardView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
 
+        
         if (!isValid) {
             this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
         }
@@ -928,8 +965,21 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
     }
 
+    populateCheckboxGroupViewArray() {
+        this.assetManagementArray = this.getAssetManagementArray();
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            this.assetManagementArray.forEach(element => {
+                if(element) {
+                    element.localizationService = this.supplierCategoryDomain.localizationService;
+                    element.labelEditEnabled = this.userData.isWebAdmin;
+                }
+            });
+        }
+    }
+
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(): Promise<any> {
+       this.populateCheckboxGroupViewArray();
         let srCategory: string = this.isFromSupplierCategoryUIConfig ?
             lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
         let typeRev: number = this.isFromSupplierCategoryUIConfig ?
@@ -1015,6 +1065,11 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (smType) {
             this.lookUpUIElementById.get("parentSupplierID").isReadOnly = smType.lockParentVNumberFld === 'T';
             this.lookUpUIElementById.get("srCategory").isReadOnly = this.domain.isCreating;
+        }
+        if (this.smRecord?.calibrationSupplier === 'T') {
+            this.lookUpUIElementById.get("suppressEscalationEmail").isReadOnly = false;
+        } else {
+            this.lookUpUIElementById.get("suppressEscalationEmail").isReadOnly = true;
         }
     }
 
@@ -1332,6 +1387,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.previousYearPOTotal = data.prevsYrPoTotalAmt;
         this.smRecord.paymentYearToDate = data.pymntYrToDateAmt;
         this.smRecord.supplierLimitedToToolManufacturing = data.toolMfgOnly;
+        this.smRecord.calibrationSupplier = data.calibrationSupplier;
+        this.smRecord.suppressEscalationEmail = data.suppressEscalationEmail;
         this.smRecord.attachmentGrp = data.attachmentGrp;
         this.smLineItem.vtype = data.vtype;
         this.smRecord.supplierMtsn = data.supplierMtsn;
@@ -1381,6 +1438,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.subtierType = 'P';
         this.smRecord.appliesToFracas = 'F';
         this.smRecord.supplierLimitedToToolManufacturing = 'F';
+        this.smRecord.calibrationSupplier = 'F'
+        this.smRecord.suppressEscalationEmail = 'F';
         this.smRecord.isSmUpdating = 'F';
         this.smRecord.isSmCreating = 'T';
         this.smRecord.isCommentsRevised = 'F';
@@ -1403,6 +1462,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.appliesToFracas = 'F';
         this.smRecord.fromHost = 'F';
         this.smRecord.toolMfgOnly = 'F';
+        this.smRecord.suppressEscalationEmail = 'F';
+        this.smRecord.calibrationSupplier = 'F';
         this.smRecord.supplierStatus = 'U';
         this.tempCurrSiteCode = this.domain.getCurrentSiteCode();
 

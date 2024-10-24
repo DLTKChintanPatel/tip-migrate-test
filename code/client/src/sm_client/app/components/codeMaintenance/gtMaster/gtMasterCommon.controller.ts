@@ -37,7 +37,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
@@ -347,21 +347,24 @@ export class GtMasterCommonController extends BaseComponentController  {
         return elementDisplayId;
     }
 
-    showNextWarningMessage() {
-        if (this.savedDataWarningMsgs.length) {
+    showNextWarningMessage(): boolean {
+        if (this.savedDataWarningMsgs.length > 0) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            let displayId = key;
-            let lookUpElement = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
-            if (lookUpElement) {
-                let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
-                displayId = this.vari[0][fieldLabelKey];
-            } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
-                displayId = this.vari[0][this.domain.lookUpField[displayId]];
-            }
-            this.warningMessage = this.warningMessage.replace("%1%", displayId);
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            let notFoundFieldLabels: string[] = [];
+            this.savedDataWarningMsgs.forEach(key => {
+                let displayId = key;
+                let lookUpElement = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
+                if (lookUpElement) {
+                    let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
+                    displayId = this.vari[0][fieldLabelKey];
+                } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
+                    displayId = this.vari[0][this.domain.lookUpField[displayId]];
+                }
+                notFoundFieldLabels.push(displayId);
+            });
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else {
@@ -916,7 +919,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     checkRecordLockStatus(toolNum: string) {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedbyOther) ? true : false;
         this.domain.lockedByOther = false;
+        this.domain.wasRecordLockedbyOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -946,6 +951,9 @@ export class GtMasterCommonController extends BaseComponentController  {
                         this.updateLockStatus(toolNum, false);
                     }
                 } else {
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                     this.updateLockStatus(0, false);
                 }
                 return data;
@@ -1168,11 +1176,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     clickWarningYes() {
-        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
-        if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
-        }
-
+        this.savedDataWarningMsgs = [];
         hideModal('#warningMessYesNoGtIdent');
         this.showNextWarningMessage();
     }
@@ -1293,5 +1297,28 @@ export class GtMasterCommonController extends BaseComponentController  {
             dmAttachmentBarComponents.push(this.domain.toolLimitationAttachment);
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let request: GtMasterRequestDTO = {
+            "toolNum":      this.domain.gtMaster.toolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.gtMasterService.getGTMasterRecord(request)
+            .subscribe(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.gtMaster = data;
+                    this.domain.currentSelectedRecord = data;
+                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+            });
+
     }
 }

@@ -1680,13 +1680,13 @@ public class ReceivingInspectionService {
                     groupOrd = sorted.get(key);
                     Set<String> clauses = new HashSet<>();
                     List<String> poClauses = null;
-                    if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+                    if(!isNullorEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
                         poClauses = purchasingDetailDAO.getClauseCodesWithHeader(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
                     }
                     if(poClauses != null) {
                         clauses.addAll(poClauses);
                     }
-                    if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+                    if(!isNullorEmpty(riRecord.getPartGroup())) {
                         List<String> pgrpClauses = purchasingDetailDAO.getPgrpClauseCodes(session, buList, riRecord.getPartGroup());
                         if(pgrpClauses != null) {
                             clauses.addAll(pgrpClauses);
@@ -1703,7 +1703,7 @@ public class ReceivingInspectionService {
                     }
                     break;
                 case "pgrpOrd":
-                    if(critReq.getPartGroup() == null) {
+                    if(isNullorEmpty(critReq.getPartGroup())) {
                         break;
                     }
                     groupOrd = sorted.get(key);
@@ -1714,7 +1714,7 @@ public class ReceivingInspectionService {
                     }
                     break;
                 case "commOrd":
-                    if(critReq.getCommodity() == null) {
+                    if(isNullorEmpty(critReq.getCommodity())) {
                         break;
                     }
                     groupOrd = sorted.get(key);
@@ -2260,11 +2260,8 @@ public class ReceivingInspectionService {
         if(!"O".equals(riRecord.getIitype())
                 || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiLoc()))) {
             validationType = ValidationType.fromString(riSetup.getLocationValidate());
-            if( StringUtils.isNotEmpty(req.getLocation())) {
-                riRecord.setLocation(req.getLocation());
-            }
             resultPair = validationService.validateLocation(
-                    session, riRecord.getLocation(), businessUnit, validationType,
+                    session, req.getLocation(), businessUnit, validationType,
                     EnumTypes.MODULE_NAME.RI, "F", null);
             addThisFailure(fails, resultPair, validationType, "location", warningsAccepted);
         }
@@ -2348,7 +2345,7 @@ public class ReceivingInspectionService {
             errSet.add(riSetup.getSrStatusPrevent3());
         }
 
-        if(!"O".equals(riRecord.getIitype()) && (warnSet.size() > 0 || errSet.size() > 0)) {
+        if((warnSet.size() > 0 || errSet.size() > 0)) {
                 FindSupplierRequestDTO supReqDTO = new FindSupplierRequestDTO();
                 supReqDTO.setBusinessUnit(riRecord.getBusinessUnit());
                 supReqDTO.setSupplier(riRecord.getSupplier());
@@ -3082,7 +3079,8 @@ public class ReceivingInspectionService {
                 }
             } else {
                 receiverResult = new RiResult();
-                RiResult riResult = riResultDAO.getRiResult(businessUnit, riRecord.getRisn(), dto.getCritCode(), dto.getCritSn(), dto.getCritType());
+                RiResult riResult = riResultDAO.getRiResult(businessUnit, riRecord.getRisn(), dto.getCritCode(),
+                        isNull(dto.getCritSn()) ? 0L : dto.getCritSn(), dto.getCritType());
                 if(riResult == null) {
                     isNewCriteria = true;
                 }
@@ -3435,7 +3433,7 @@ public class ReceivingInspectionService {
         BigDecimal lotQty = !isNull(riRecord.getLotQty()) ? riRecord.getLotQty() : BigDecimal.ZERO;
         Long numberRowsPerPiece = !isNull(critList.get(0).getNumberRowsPerPiece()) ? critList.get(0).getNumberRowsPerPiece() : 1;
 
-        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
+        if(!isNull(riRecord.getLotQty()) && BigDecimal.valueOf(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
             validationType = ValidationType.Validation;
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);

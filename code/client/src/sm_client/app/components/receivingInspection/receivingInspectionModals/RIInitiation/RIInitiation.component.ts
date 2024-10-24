@@ -1,4 +1,3 @@
-// LINT_TAG 6963E040D67BE591BF767CFDDF0B87C25D4A8F642ADD94FF684A7335AFFB42E7
 'use strict';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import $log from 'hlog';
@@ -23,7 +22,6 @@ import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppl
 import { RIInitiationService } from './RIInitiation.service';
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
-import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
 import { map } from 'rxjs/operators';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
@@ -84,11 +82,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
     @ViewChild(RISerialNumber) set riSerialModalInit(e: RISerialNumber) {
         this.riSerialNumberModal.componentSetter(e);
-    }
-    
-    riTraceabilityModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
-    @ViewChild(RiTraceableElementSelect) set riTraceabilityModalInit(e: RiTraceableElementSelect) {
-        this.riTraceabilityModal.componentSetter(e);
     }
 
     programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
@@ -158,7 +151,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
                 this.performNextStep = this.saveInitializationData;
-                this.handleValidationErrors(data.message);
+                this.handleValidationErrors(data.message, false, true);
             } else {
                 this.saveInitializationData();
             }
@@ -809,7 +802,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             if (uniqueTraceableElementList.length > 0) {
                 this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
                     if (confirm) {
-                        this.riTraceabilityModal.loadComponent().then(element =>{
+                        this.domain.traceableElementSelectModal.loadComponent().then(element =>{
                             element.openTraceableElementSelectModal(this, uniqueTraceableElementList);
                         });
                     }

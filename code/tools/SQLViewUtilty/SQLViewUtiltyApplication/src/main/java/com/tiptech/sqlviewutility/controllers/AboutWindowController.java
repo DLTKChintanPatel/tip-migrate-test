@@ -26,13 +26,13 @@ public class AboutWindowController {
         this.scaleValue = Settings.SCALE_VALUE;
         mainAnchorPane = new AnchorPane();
         mainAnchorPane.setMaxSize(530.0 * scaleValue, 550.0 * scaleValue);
-        mainAnchorPane.setMinSize(530.0 * scaleValue, 550.0 * scaleValue);
+        mainAnchorPane.setMinSize(430.0 * scaleValue, 450.0 * scaleValue);
         mainAnchorPane.setStyle("-fx-background-color: WHITE");
 
-        Image image = new Image("/images/default.png");
+        Image image = new Image("/images/default.jpg");
         tipDefaultImage = new ImageView(image);
         tipDefaultImage.setPreserveRatio(true);
-        tipDefaultImage.setFitWidth(550.0 * scaleValue);
+        tipDefaultImage.setFitWidth(530.0 * scaleValue);
         AnchorPane.setTopAnchor(tipDefaultImage, 20.0 * scaleValue);
         AnchorPane.setRightAnchor(tipDefaultImage, 0.0 * scaleValue);
         AnchorPane.setLeftAnchor(tipDefaultImage, 0.0 * scaleValue);
@@ -42,7 +42,7 @@ public class AboutWindowController {
         Text text2 = new Text("\n\n" + ABOUT_INFO.NOTICE_HEADER.getValue());
         text2.setStyle("-fx-font-weight: bold");
         Text text3 = new Text(ABOUT_INFO.NOTICE_INFO.getValue());
-        AnchorPane.setTopAnchor(aboutTextFlow, 230.0 * scaleValue);
+        AnchorPane.setTopAnchor(aboutTextFlow, 130.0 * scaleValue);
         AnchorPane.setRightAnchor(aboutTextFlow, 20.0 * scaleValue);
         AnchorPane.setLeftAnchor(aboutTextFlow, 20.0 * scaleValue);
         AnchorPane.setBottomAnchor(aboutTextFlow, 20.0 * scaleValue);
@@ -57,7 +57,7 @@ public class AboutWindowController {
         aboutModalStage = new Stage();
         Scene scene = new Scene(mainAnchorPane);
         aboutModalStage.setScene(scene);
-        Image icon = new Image("/images/TIPQA.png");
+        Image icon = new Image("/images/DeltekTip.png");
         aboutModalStage.getIcons().add(icon);
         aboutModalStage.setTitle("About TIPQA");
     }

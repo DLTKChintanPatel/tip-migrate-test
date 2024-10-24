@@ -64,7 +64,7 @@ public class MainMenu extends JFrame {
 
     private void createGui() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        URL iconURL = getClass().getResource("/Images/TIPQA.png");
+        URL iconURL = getClass().getResource("/Images/DeltekTip.png");
         if(iconURL != null) {
             ImageIcon icon = new ImageIcon(iconURL);
             setIconImage(icon.getImage());
