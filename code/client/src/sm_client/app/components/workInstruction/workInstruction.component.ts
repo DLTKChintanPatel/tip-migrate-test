@@ -28,6 +28,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { isNullOrEmpty } from '../../utils/objectUtils';
 
 @Component({
 	selector: 'work-instruction',
@@ -536,7 +537,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.initChangeEvent();
+                    if (this.domain.workInstructions.header.planNumber == 0 && isNullOrEmpty(this.domain.planningApprovalType)) {
+                        showModal("#planApprovalTypeSelectModal");
+                    } else {
+                        this.initChangeEvent();
+                    }
                 }
             });
     }
@@ -1182,6 +1187,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     isCommentsSaveCancelButtonDisabled(): boolean {
         return this.isChangeCommentsDisabled() || !this.isChangeCommentsEdited;
+    }
+
+    changeEventPlanApprovalOk(): void {
+        this.domain.workInstructions.selectedWo.woPlanningApprovalType = this.domain.planningApprovalTypeForChangeEvent;
+        this.domain.planningApprovalType = this.domain.planningApprovalTypeForChangeEvent;
+        this.initChangeEvent();
     }
 }
 
