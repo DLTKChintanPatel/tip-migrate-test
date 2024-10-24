@@ -19,6 +19,7 @@ public class LicenseRequestDTO extends BaseDTO {
     private String qaVersion;
     private boolean isLogout;
     private boolean isSupplierRestricted;
+    private String denyOverMaxCnt;
 
     public String getClient() {
         return client;
@@ -74,7 +75,15 @@ public class LicenseRequestDTO extends BaseDTO {
     public void setIsSupplierRestricted(boolean isSupplierRestricted) {
         this.isSupplierRestricted = isSupplierRestricted;
     }
-    
+
+    public String getDenyOverMaxCnt() {
+        return denyOverMaxCnt;
+    }
+
+    public void setDenyOverMaxCnt(String denyOverMaxCnt) {
+        this.denyOverMaxCnt = denyOverMaxCnt;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

@@ -122,7 +122,7 @@ public class LicenseService {
         //   Supplier restricted users that can log into SQM
         if (!moduleId.equals(EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString())) { 
             licenseInfo.setUserCount(licenseDAO.getUserCount(moduleIdFrom));
-            if (licenseInfo.isUserCountExceeded(moduleId)) {  //Error
+            if ("T".equals(licenseRequestDTO.getDenyOverMaxCnt()) && licenseInfo.isUserCountExceeded(moduleId)) {  //Error
                 licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 resp = String.format("User Count Exceeded");
                 licenseResponseDTO.setMessage(resp);
