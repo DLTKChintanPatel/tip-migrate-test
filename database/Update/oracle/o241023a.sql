@@ -9,7 +9,7 @@
 
 SET DEFINE OFF;
 
--- Create the procedure to add program / program code to the Fast Find Tab
+-- Create the procedure to add program code to the Fast Find Tab
 CREATE OR REPLACE PROCEDURE addProgramCodeToFastFindTab (
     qFieldId                IN  NUMBER,
     qFieldGroupingKey       IN  NVARCHAR2,
