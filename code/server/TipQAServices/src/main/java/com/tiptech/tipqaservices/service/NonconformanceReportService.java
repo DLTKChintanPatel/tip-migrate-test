@@ -2119,7 +2119,6 @@ public class NonconformanceReportService {
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber(), nclineCls.getBusinessUnit()));
                  addPurPopupDataNcClosureLetter(letter, popupData, ncType.getTypePurchPopup());
              }
-
             closureData.add(letter);
         }
         if(printIfNoData && closureData.isEmpty()) {
@@ -2181,6 +2180,12 @@ public class NonconformanceReportService {
             letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()){
             letter.setNcPdPopups(popupData.getNcPdPopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue()){
+            if (popupData.getNcDisPopupList().size() == 0) {
+                letter.setNcDisPopupDataList(new ArrayList<>(Collections.singletonList(new NcDisPopup())));
+            } else {
+                letter.setNcDisPopupDataList(popupData.getNcDisPopupList());
+            }
         }
     }
 
