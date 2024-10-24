@@ -12259,3 +12259,4 @@ MAJOR_MINOR~=Major/Minor ~
 MAJOR_MINOR=Major / Minor
 ENABLE_EMAIL_AGENT=Enable Email Agent
 W_O_NOTES=Work Order Notes
+PLEASE_ENTER_A_LETTER_SETUP_TYPE=Please enter a Letter Setup Type before continuing
