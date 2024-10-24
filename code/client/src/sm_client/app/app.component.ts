@@ -1709,10 +1709,11 @@ export default class AppComponent extends BaseComponentController implements OnI
                 (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckOut" && (this.userData.gtData.gtAccessMap['GTfrmCheckOutCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferOutEmp233'] != 'N' ))) {
                 console.log("You have permission to launch the selected link!");
                 let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] ? this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType : "";
+                this.selectedFavorite.accessType = accessType
                 if((this.userData.moduleId !== clickedItem.moduleName) && (this.userData.moduleId === "SFE" || clickedItem.moduleName === "SFE")) {
                     this.switchApplication(true);
                 } else {
-                    this.navigateToSelectedFavoriteMenu(clickedItem);
+                    this.navigateToSelectedFavoriteMenu(this.selectedFavorite);
                 }
                 return true;
             } else {
