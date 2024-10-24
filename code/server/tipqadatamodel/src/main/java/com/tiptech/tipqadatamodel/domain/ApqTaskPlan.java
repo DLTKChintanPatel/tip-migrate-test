@@ -73,6 +73,7 @@ public class ApqTaskPlan extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateApproved;
+    private String reasonDateExtended;
 
     public String getRiskAssessmentReq() {
         return riskAssessmentReq;
@@ -448,5 +449,13 @@ public class ApqTaskPlan extends DomainBase {
 
     public void setDateApproved(Date dateApproved) {
         this.dateApproved = dateApproved;
+    }
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
     }
 }

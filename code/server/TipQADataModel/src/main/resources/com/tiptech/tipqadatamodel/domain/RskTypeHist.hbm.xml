@@ -1346,6 +1346,14 @@
                 <comment>The parameter indicates whether a Re-Evaluation is required for Risk Priority Extra.</comment>
             </column>
         </property>
+        <property name="requireCommentOnDateExtended" type="string">
+            <column length="1" name="REQUIRE_COMMENT_ON_DATE_EXTENDED" default="'F'" not-null="true">
+                <comment>
+                    When "Require comment on Date Extended" is set True(T), the Application shall provide a prompt modal
+                    when the user enters a date extended or modifies an existing date and saves the row.
+                </comment>
+            </column>
+        </property>
     </class>
 
     <database-object>
