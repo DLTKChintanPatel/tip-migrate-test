@@ -902,8 +902,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let index = -1;
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.ncTaskPlanGridData[i].ncTaskPlanPk)) {
-                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+                    index = i;
                 }
             } else {
                 let ncTaskPlanPk = this.ncTaskPlanGridData[i].ncTaskPlanPk;

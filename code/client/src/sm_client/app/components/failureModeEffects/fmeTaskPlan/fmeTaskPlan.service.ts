@@ -5,6 +5,7 @@ import { FmeTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/
 import { FmeTaskPlanSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { FmeSaveMemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model";
+import { viewMoreViewLessFeature } from "src/sm_client/app/utils/tipUtils";
 
 type ValueLabelObj = {
     value?: number | string,
@@ -309,7 +310,20 @@ export class FmeTaskPlanService {
                         "alignment": 'center',
                         "dataField": 'dateExtended',
                         "caption":   lang.DATE_EXTENDED,
-                        "dataType":  "date"
+                        "dataType":  "date",
+                        "setCellValue": function (rowData, value, currentRowData) {
+                            rowData.isDateExtendedUpdated = true;
+                            this.defaultSetCellValue(rowData, value, currentRowData);
+                        }
+                    },
+                    {
+                        "alignment":    'left',
+                        "dataField":    'reasonDateExtended',
+                        "caption":      lang.DATE_EXTENDED,
+                        "allowEditing": false,
+                        "cellTemplate": function(container, options) {
+                            viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                        }
                     },
                 ]
             },

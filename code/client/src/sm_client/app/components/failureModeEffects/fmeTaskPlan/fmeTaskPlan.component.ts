@@ -12,13 +12,13 @@ import { FmeTypeDomain } from "../fmeAdministration/moduleSetup/fmeType/fmeType.
 import { GridComponent, gridSaveEditData } from "../../tipBasicComponents/grid/grid.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DetectionControlFindFormComponent } from '../../common/findFormAngular/detectionControlFindForm/detectionControlFindForm.component';
 import { PreventionControlFindFormComponent } from '../../common/findFormAngular/preventionControlFindForm/preventionControlFindForm.component';
 import { FailureModeFindFormComponent, FailureModeFindFormEvent } from '../../common/findFormAngular/failureModeFindForm/failureModeFindForm.component';
-import { dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { DetectionControlListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/detectionControlListRequestDTO.model';
 import { PreventionControlListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/preventionControlListRequestDTO.model';
@@ -37,7 +37,7 @@ import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { FmeTypeHist } from 'src/sm_client/app/common/dataservice/domain/fmeTypeHist.model';
 import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 
 @Component({
@@ -73,6 +73,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
     
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
+    reasonDateExtended: any;
+    dateExtendedRecordIndex: number;
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
     } 
@@ -951,7 +953,58 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
     }
 
+    dateExtendedValidation(): boolean {
+        let isDateExtendedUpdated = false;
+        let index = -1;
+        for (let i = 0;i < this.fmeTaskPlanGridData.length;i++) {
+            if (isNullOrUndefined(this.fmeTaskPlanGridData[i].fmeTaskPlanPk)) {
+                if (this.fmeTaskPlanGridData[i].dateExtended && this.fmeTaskPlanGridData[i].isDateExtendedUpdated) {
+                    isDateExtendedUpdated = true;
+                    index = i;
+                }
+            } else {
+                let fmeTaskPlanPk = this.fmeTaskPlanGridData[i].fmeTaskPlanPk;
+                index = this.originalFmeTaskPlanGridData.findIndex(taskPlan => taskPlan.fmeTaskPlanPk == fmeTaskPlanPk);
+                if (index == -1 || !this.fmeTaskPlanGridData[index].isDateExtendedUpdated) {
+                    continue;
+                }
+                let dateExtendedValue = this.originalFmeTaskPlanGridData[index].dateExtended ? dateToFrmtDate(new Date(this.originalFmeTaskPlanGridData[index].dateExtended)) : null;
+                let updatedDateExtendedValue = this.fmeTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.fmeTaskPlanGridData[i].dateExtended)) : null;
+                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
+                    isDateExtendedUpdated = true;
+                    break;
+                }   
+            }
+        }
+        if (isDateExtendedUpdated) {
+            this.dateExtendedRecordIndex = index;
+            this.reasonDateExtended = '';
+            showModal('#reasonDateExtendedModal');
+            return false;
+        }
+        return true;
+    }
+
+    reasonDateExtendedModalOkClicked(): void {
+        if (this.reasonDateExtended.trim() == '') {
+            this.reasonDateExtendedCancel();
+        } else {
+            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            hideModal('#reasonDateExtendedModal');
+            this.saveTaskPlans();
+        }
+    }
+
+    reasonDateExtendedCancel(): void {
+        this.warningMessage = this.getVariMessage("REASON_DATE_EXTENDED_REQUIRED_MESSAGE");
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
     saveTaskPlans() {
+        if (!this.dateExtendedValidation()) {
+            return;
+        }
         let request: FmeTaskPlanSaveRequestDTO = {
             "fmesn":              this.fmeRecord.fmesn,
             "loginId":            this.userData.loginId,
@@ -1080,7 +1133,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "caRequired":   "F",
             "tpsn":         0,
             "revision":     0,
-            "escsn":        1
+            "escsn":        1,
+            "reasonDateExtended": ''
         };
 
         nullFields.forEach(field => {
