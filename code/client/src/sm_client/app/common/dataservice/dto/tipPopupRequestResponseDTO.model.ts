@@ -16,6 +16,7 @@ import { CaGenericPop1 } from '../domain/caGenericPop1.model';
 import { NcCustInterfacePopup2 } from '../domain/ncCustInterfacePopup2.model';
 import { NcGenericPop13 } from '../domain/ncGenericPop13.model';
 import { NcWorkCenterPopup } from '../domain/ncWorkCenterPopup.model';
+import { NcGenericPop7 } from '../domain/ncGenericPop7.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
@@ -38,4 +39,5 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncCustInterfacePopup2List?: NcCustInterfacePopup2[];
     ncGenericPop13List?: NcGenericPop13[];
     ncWorkCenterPopupList?: NcWorkCenterPopup[];
+    ncGenericPop7List?: NcGenericPop7[];
 }
