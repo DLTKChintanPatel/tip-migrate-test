@@ -137,27 +137,43 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                     element.openPopup5Why(params);
                  });
             } else {
-                this.loadPopupCodeSetupData().then(() => {
+                this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(typePopup)).then(() => {
                     this.openTipPopup(typePopup);
                 });
             }
         }
     }
 
+    isPopupSetupDataNeeded(popupId: number) {
+        return [
+            TIP_POPUP_IDS.CA_CONCLUSION_POPUP
+        ].includes(popupId);
+    }
+
     openTipPopup(popupId: number): void {
         this.tipPopupComponent.loadComponent().then((element) => {
-            let params : any = {
+            let params: any = {
                 popupId:            popupId,
                 screenIsViewOnly:   true,
                 isPreview:          true,
+                additionalParams:   this.prepareAdditionalParamsForPopup(popupId)
             }
-            let additionalParams: PopupAdditionalParamsType = {};
-            if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
-                this.populateadditionalParamsForCaConclusionPopup(additionalParams);
-            }
-            params.additionalParams = additionalParams;
             element.openTipPopup(params);
          });
+    }
+
+    prepareAdditionalParamsForPopup(popupId: number) {
+        let additionalParams: PopupAdditionalParamsType = {};
+
+        if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            this.populateadditionalParamsForCaConclusionPopup(additionalParams);
+        } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
+            additionalParams.modalWidth = "1100px";
+        } else if (popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
+            additionalParams.modalWidth = "1700px";
+        }
+
+        return additionalParams;
     }
 
     clickCa6mPopUpOkFunction () {
@@ -370,8 +386,8 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         this.flwPopUps = data.gDllFormsList.filter((rec) => rec.appliesToFlw === 'T' || rec.dllFormSn == 0);
     }
 
-    loadPopupCodeSetupData(): Promise<void> {
-        if(!isNullOrUndefined(this.popupCodeSetupData)) {
+    loadPopupCodeSetupData(isPopupSetupDataNeeded: boolean): Promise<void> {
+        if(!isNullOrUndefined(this.popupCodeSetupData) || !isPopupSetupDataNeeded) {
             return Promise.resolve();
         }
         return new Promise((resolve) => {

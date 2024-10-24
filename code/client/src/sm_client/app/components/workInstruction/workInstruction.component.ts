@@ -1,7 +1,7 @@
 // LINT_TAG C26A6298D518A65B1F765E9D1C6FB9F62D7F7BEDB907030A1828CE2396BB33C7
 'use strict';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
@@ -11,7 +11,6 @@ import { RouteCodeFindFormComponent } from "../common/findFormAngular/routeCodeF
 import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
 import { MassUpdateRouteController } from './workInstructionModals/massUpdateRoute/massUpdateRoute.component';
 import { MassUpdateWorkOrderController } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.component';
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
@@ -22,16 +21,19 @@ import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/da
 import { WorkInstChangeEventResponseDTO } from "src/sm_client/app/common/dataservice/dto/WorkInstChangeEventResponseDTO.model";
 import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import lodash from 'lodash';
+import lodash, { cloneDeep } from 'lodash';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from '../../utils/observableUtils';
-
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
 	selector: 'work-instruction',
     templateUrl: './workInstruction.html'
   })
-export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy{
+export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
     workOrderMRUValues: any;
     routeCodeMRUValues: any;
@@ -51,6 +53,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     travelerReportGridConfig: any;
     travelerReportGridHelper: GridHelper;
     printOneReportForEachSerial: boolean;
+    isChangeCommentsEdited: boolean;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
@@ -58,10 +61,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent : TipDownloadFileComponent;
     @ViewChild(MassUpdateRouteController) massUpdateRouteComponent : MassUpdateRouteController;
     @ViewChild(MassUpdateWorkOrderController) massUpdateWorkOrderComponent : MassUpdateWorkOrderController;
-    @ViewChild('travelerReportGrid') travelerReportGrid : GridComponent
+    @ViewChild('travelerReportGrid') travelerReportGrid : GridComponent;
+    @ViewChild("changeCommentsContainer") changeCommentsContainerComponent: DxHtmlEditorComponent;
+    @ViewChild('changeCommentsAttachment') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild(TipZoomMemoFormComponent) changeCommentsZoomMemoForm: TipZoomMemoFormComponent;
 
-    displayDetail: boolean;
-    
     constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
         super( 'workInstruction', domain, tipSharedService );
     }
@@ -69,6 +73,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
+    }
+
+    ngAfterViewInit(): void {
+        this.initChangeCommentsAttachBar();
+        this.setChangeCommentsEditorConfig();
     }
 
     ngOnDestroy(): void {
@@ -86,10 +95,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.partNumberMRUValues = [];
         this.planApprovalTypes = [];
         this.travelerReportSelectedSteps = [];
-
-        if (this.displayDetail == null) {
-            this.displayDetail = false;
-        }
 
         if ( !this.domain.workInstructions ) {
             this.domain.workInstructions = {
@@ -340,7 +345,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
     }
 
-    openPartNumberFindForm (routeCode, pnData) {
+    openPartNumberFindForm (routeCode?: string, pnData?: GItemMaster) {
         if ( this.domain.workInstructions.queryType == 'routing' ) {
             this.pnData = {};
             if (routeCode) {
@@ -398,8 +403,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         };
         this.queryData = [];
         this.dataObject = {};
-        // this.domain.workInstructions = {};
-        // this.domain.workInstructions.header = {};
 
         this.domain.workInstructions.queryType = type;
         this.domain.workInstructions.header = header;
@@ -408,12 +411,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.populateHeaderForWorkOrderType();
             this.domain.workInstructions.header.manufacturingPlanRequired = this.domain.workInstructions.selectedWo.manufacturingPlanRequired;
             this.domain.workInstructions.header.planApprovalStatus = this.domain.workInstructions.selectedWo.planApprovalStatus;
-            // this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
-        } else {
-            // this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
-            if (this.domain.workInstructions.selectedRouting) {
-                this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
-            }
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+        } else if (this.domain.workInstructions.selectedRouting) {
+            this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
         }
         header.businessUnit = this.userData.businessUnit;
         if (type == "routing") {
@@ -521,10 +522,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             } );
     }
 
-    toggleHeader() {
-        this.displayDetail = !this.displayDetail;
-    }
-
     changeEventDisabled() {
         let disabled = true;
         if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
@@ -579,6 +576,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         }
                         this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
@@ -637,6 +636,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
                     this.domain.workInstructions.selectedWo = data.workOrder;
+                    this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                    this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
@@ -684,6 +685,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     if (data.workOrder) {
                         this.domain.workInstructions.selectedWo = data.workOrder;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
@@ -1081,10 +1084,104 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.domain.workInstructions.header.changeEventNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
         this.domain.workInstructions.header.holdStepOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrder);
         this.domain.workInstructions.header.holdStepOrderSub = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrderSub);
+        this.populateChangeComments();
     }
 
     planApprovalTypeDisabled() {
         return this.cancelChangeEventDisabled() || this.domain.sfeSetup.sfePwAdmin.alwEditApprType == 'F';
+    }
+
+    openZoomMemoFormChangeComments(): void {
+        let zoomElement: ZoomElementDataType = {
+            "id":            "changeCommentsText",
+            "isReadOnly":    this.isChangeCommentsDisabled(),
+            "dataSource":    this.domain.workInstructions.header,
+            "bindValue":     "changeCommentsText",
+            "ngChangeEvent": this.updateChangeComments.bind(this)
+        };
+        this.changeCommentsZoomMemoForm.openZoomMemoForm(zoomElement);
+    }
+
+    initChangeCommentsAttachBar(): void {
+        let attachGrp: number = this.domain.workInstructions.header.attachGrpChangeComments;
+        this.domain.changeCommentsAttachSettings = {
+            "isViewOnly":          this.isChangeCommentsDisabled(),
+            "moduleType":          'G',
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       attachGrp ? attachGrp : 0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.domain.changeCommentsAttachSettings);
+    }
+
+    setChangeCommentsEditorConfig(): void {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 70;
+        editorConfig.toolbar = null;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateChangeComments();
+                }
+            });
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.changeCommentsContainerComponent, editorConfig);
+    }
+
+    saveChangeComments(): void {
+        if (this.isChangeCommentsEdited) {
+            this.copyWorOrder(this.domain.workInstructions.header, this.domain.workInstructions.selectedWo)
+            let params: any = {
+                "businessUnit": this.userData.businessUnit,
+                "qryResult":    this.domain.workInstructions.selectedWo
+            };
+            this.angularDataService.workOrderChangeCommentsSaveOrUpdate( params ).pipe(map(res => res.body))
+                .subscribe( data => {
+                    if ( data && data.message ) {
+                        this.warningMessage = data.message;
+                        showModal( '#generalWorkInstructionWarningModal' );
+                    } else {
+                        this.isChangeCommentsEdited = false;
+                        this.domain.workInstructions.selectedWo = data.workOrder;
+                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                        this.setHeader();
+                        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                    }
+                } );
+        }
+    }
+
+    cancelChangeComments(): void {
+        this.copyWorOrder(this.domain.workInstructions.selectedWo, this.domain.workInstructions.header);
+        this.initChangeCommentsAttachBar();
+        this.isChangeCommentsEdited = false;
+    }
+
+    copyWorOrder(fromWo: any, toWo: any) {
+        toWo.changeCommentsText = fromWo.changeCommentsText ? cloneDeep(fromWo.changeCommentsText) : '';
+        toWo.changeCommentsMtsn = fromWo.changeCommentsMtsn ? cloneDeep(fromWo.changeCommentsMtsn) : 0;
+        toWo.attachGrpChangeComments = fromWo.attachGrpChangeComments ? cloneDeep(fromWo.attachGrpChangeComments) : 0;
+    }
+
+    updateChangeComments(): void {
+        this.isChangeCommentsEdited = true;
+    }
+
+    saveChangeCommentsAttachments(attachmentGrp: number): void {
+        this.domain.workInstructions.header.attachGrpChangeComments = attachmentGrp ? attachmentGrp : 0;
+        this.isChangeCommentsEdited = true;
+    }
+
+    isCommentsSaveCancelButtonDisabled(): boolean {
+        return this.isChangeCommentsDisabled() || !this.isChangeCommentsEdited;
     }
 }
 

@@ -126,6 +126,7 @@ class CaTypeCommonController extends BaseComponentController {
         item.editUnitEffOnFlwTabValue =  item.editUnitEffOnFlwTab == 'T' ? true : false;
         item.editPopupWoReverseFlwValue =  item.editPopupWoReverseFlw == 'T' ? true : false;
         item.caTypeExt.editOwnerWoReverseValue =  item.caTypeExt.editOwnerWoReverse == 'T' ? true : false;
+        item.editPopupWoReverseIdValue = item.editPopupWoReverseId == 'T' ? true : false;
 
         // item.forceCaSummary = item.forceCaSummary == 'T' ? true : false;
         // item.forceCaDateIdentified = item.forceCaDateIdentified == 'T' ? true : false;
@@ -198,6 +199,7 @@ class CaTypeCommonController extends BaseComponentController {
         item.editUnitEffOnFlwTab =  item.editUnitEffOnFlwTabValue == true ? 'T' : 'F';
         item.editPopupWoReverseFlw =  item.editPopupWoReverseFlwValue == true ? 'T' : 'F';
         item.caTypeExt.editOwnerWoReverse =  item.caTypeExt.editOwnerWoReverseValue == true ? 'T' : 'F';
+        item.editPopupWoReverseId = item.editPopupWoReverseIdValue == true ? 'T' : 'F';
 
         // item.forceCaDateIdentified = item.forceCaDateIdentified == true ? 'T' : 'F';
         // item.forceDateActionDue = item.forceDateActionDue == true ? 'T' : 'F';

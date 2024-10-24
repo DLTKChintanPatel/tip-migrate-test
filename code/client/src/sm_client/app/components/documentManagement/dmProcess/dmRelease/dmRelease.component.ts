@@ -104,6 +104,10 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.vari = this.angularDataService.returnLanguage();
             this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
+        });
 	}
 	
 	ngOnDestroy(): void {

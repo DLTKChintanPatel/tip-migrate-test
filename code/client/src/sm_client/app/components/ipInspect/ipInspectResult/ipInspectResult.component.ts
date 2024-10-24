@@ -54,6 +54,9 @@ import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -2087,7 +2090,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 });
                             }
                             if (data.operationStepComplete != true) {
-                                this.domain.externalDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                             } else {
                                 this.tipSharedService.appDomain.dispatchEvent("REFRESH_CURRENT_DATA");
                             }
@@ -3051,7 +3054,49 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
     }
 
-    createNC ( uniqueCriteriaList, instructionsList?, isSerialNumValidated? ) {
+    async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        criteriaList.forEach(criterion => {           
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if(this.inspectionData.ipTypeObj.critInstToNc === 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.attachmentGrp ? criterion.attachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "IP"
+                };
+                attachListToCombine.push(attachment);
+            }
+            if(this.inspectionData.ipTypeObj.critRmrkToNc === 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "IP"
+                }
+                attachListToCombine.push(attachment);
+            }
+            let list: CombineAttachmentRequestDTO = {
+                attachListToCombine: attachListToCombine,
+                destBusinessUnit:    criterion.businessUnit,
+                destModuleType:      "NC"
+            }
+            allAttachListToCombine.push(list);
+        });
+        if(allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.ipInspectResultService.getCombinedAttachmentGrp(params));
+            let combinedAttachGrpList = data.combinedAttachmentGrpList;
+            for ( let i = 0; i < criteriaList.length; i++) {
+                listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+            }
+            return Promise.resolve();
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    async createNC ( uniqueCriteriaList, instructionsList?, isSerialNumValidated? ) {
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
         //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
         // if (this.traceableRecord && this.allCriteriaUsed && this.allCriteriaProcessed) {
@@ -3166,6 +3211,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 "serials":         serials_
             } );
         } );
+
+        await this.createInstResultCombinedAttachmentGrp(defects, uniqueCriteriaList);
+
         const nonconformanceListDto: NonconformanceListDto = {
             "ncsn":                this.ncsn ? this.ncsn : 0,
             "modLinkSn":           this.inspectionData.ipRec.ipsn,

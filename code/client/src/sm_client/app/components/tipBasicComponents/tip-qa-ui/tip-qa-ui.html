@@ -773,6 +773,28 @@
 	</div>
 </div>
 
+<div *ngIf="element.elementType == 'checkboxgroup' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="row form-inline">
+		<div class="col-sm-12"  [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<div style="border: 1px solid rgb(229,229,229);border-radius: 4px;padding: 1px;text-align: left;">
+				<span *ngFor="let option of element.checkBoxGroupOptions">
+					<div>
+						<input id="{{element.id}}" type="checkbox" [(ngModel)]="element.dataSource[option.bindValue]" [readonly]="option.isReadOnly" 
+							[disabled]="option.isReadOnly || option.isDisabled" 
+							(ngModelChange)="option.ngChangeEvent && option.ngChangeEvent($event, option); option.ngClickEvent && option.ngClickEvent($event, option);" 
+							tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(option.displayLabelID, option.helpdoc_key, option.helpdoc_key)"/>
+						<tip-qa-ui-label [element]="option" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
+							[ngClass]="{'tipui-checkbox-label-required':option.isRequired}" siblingSelectorToNegate="#{{option.id}}" 
+							extraSpace="{{option.isRequired ? 12: 0}}">
+						</tip-qa-ui-label>
+					</div>
+				</span>
+			</div>	 
+		</div>
+	</div>
+</div>
+						
 <!-- input: Tri State Check Box
 	Extra button/icons:
 		ValidationSetup - UI Config

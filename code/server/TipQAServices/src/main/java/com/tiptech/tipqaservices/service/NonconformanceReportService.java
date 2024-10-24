@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -55,15 +56,15 @@ import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.NcClsPopup;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
+import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
+import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup2;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
-import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
-import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPdPopup;
-import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -74,6 +75,8 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop7;
+import com.tiptech.tipqadatamodel.domain.GDllCodes;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -89,12 +92,16 @@ import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
@@ -179,6 +186,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -304,7 +312,13 @@ public class NonconformanceReportService {
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
 
-    
+    @Autowired
+    private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private GDllCodesDAO gDllCodesDAO;
+
+
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -432,7 +446,13 @@ public class NonconformanceReportService {
 
         return response;
     }
-    
+
+    private boolean is5WhySelectedInAnyTab(NcType ncType) {
+        return ncType.getTypePrePopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) || ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue())
+                || ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) || ncType.getTypePurchPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue())
+                || ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue());
+    }
+
     private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
@@ -570,13 +590,13 @@ public class NonconformanceReportService {
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
         fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), ncType,
-                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintPrePop()));
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintPrePop()), request.getReqiuredLineInPre());
          // OT - 39335 - Commented code 
 //        if(ncPredispData.isEmpty()) {
 //            ncProcessReport.setShowCreatePre("F");
 //        }
         JRBeanCollectionDataSource nc5WhyPopUpDataSource = null;
-        if(request.isIncludePopUpInformation()) {
+        if(request.isIncludePopUpInformation() && is5WhySelectedInAnyTab(ncType)) {
             List<WhyPopUpDTO> nc5WhyPopUpData = new ArrayList<>();
             List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
 
@@ -603,7 +623,7 @@ public class NonconformanceReportService {
                 ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()),
                 "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(),
                 reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(),
-                request.isIncludePopUpInformation(), ncType
+                request.isIncludePopUpInformation(), ncType, request.getReqiuredLineInDisp()
         );
         JRBeanCollectionDataSource ncDispositionDataSource = null;
 
@@ -621,7 +641,7 @@ public class NonconformanceReportService {
         ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
         fillNcCauseCaFromUI(session, ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()),
                 attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(),
-                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()), ncType
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()), ncType, request.getReqiuredLineInCaCo()
         );
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowCauseCa()) && "F".equals(ncProcessReport.getShowBlankWca())) || ncCauseCa.isEmpty()) {
@@ -654,7 +674,7 @@ public class NonconformanceReportService {
         fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()),
                 attachmentList, ncType.getNcTypePk(), request.isCustomerReportable(),
                 request.isIncludePopUpInformation() && "T".equals(ncType.getPrintClsPop()),
-                ncType, request.isIncludePopUpInformation()
+                ncType, request.isIncludePopUpInformation(), request.getReqiuredLineInCls()
         );
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowClosure()) && "F".equals(ncProcessReport.getShowBlankWcl())) || approvalRows.isEmpty()) {
@@ -1190,8 +1210,9 @@ public class NonconformanceReportService {
         return !isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0;
     }
     
-    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk, boolean customerReportable, NcType ncType
-    ,boolean shouldIncludePopup) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy,
+                                             List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk,
+                                             boolean customerReportable, NcType ncType, boolean shouldIncludePopup, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1346,18 +1367,29 @@ public class NonconformanceReportService {
             }
 
             if(shouldIncludePopup) {
-                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
-                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit()));
-                addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
-            }
-
-            if (shouldPopupInfoIncludeInReport(shouldIncludePopup, ncType.getTypePrePopup())) {
-                letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypePrePopup(),
-                                                                ncRecord.getNcsn(),1L, ncLine.getNcLetter()));
-                letter.setPopupId(ncType.getTypeDisPopup());
+                letter.setPopupId(ncType.getTypePrePopup());
+                if (ncType.getTypePrePopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
+                    List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypePrePopup()
+                            ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                    if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
+                        letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
+                    }
+                } else {
+                    TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(ncType.getTypePrePopup()
+                            ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit());
+                    if (isLineNumValidForDiscAndCaco(requiredLine)) {
+                        tipPopupRequestDTO.setLineNumber(requiredLine);
+                    }
+                    TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+                    addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
+                }
             }
             createPreDispData.add(letter);
         }
+    }
+
+    private boolean isLineNumValidForDiscAndCaco(Long lineNum) {
+        return lineNum != -1 && lineNum != -2;
     }
 
     public boolean shouldPopupInfoIncludeInReport(boolean reportShouldPrint, Long PopupID) {
@@ -1367,11 +1399,9 @@ public class NonconformanceReportService {
     private void addPopupDataToNcLetter(NcCreatePreDispPrintDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
         if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue()) {
             letter.setNcPredispPopup2List(popupData.getNcPopupList());
-        } 
-        else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()) {
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()) {
             letter.setNcPredispPopup1List(popupData.getNcPopupList());
-        }
-        else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_4.getValue()) {
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_4.getValue()) {
             letter.setNcPredispPopup4List(popupData.getNcPopupList());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_7.getValue()) {
             letter.setNcPredispPopup7List(popupData.getNcPredispPopup7List());
@@ -1381,13 +1411,34 @@ public class NonconformanceReportService {
             letter.setNcGenericPop6List(popupData.getNcGenericPop6List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue()) {
             letter.setNcGenPopup1List(getNcGenPop1DataForReport(popupData));
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+            updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
+            letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
+            letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), true);
+            letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue()){
+            letter.setNcGenericPop13List(popupData.getNcGenericPop13List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue()) {
+            populateLineLetterFieldForNcCust1Report(popupData.getNcCustInterfacePopupList());
+            letter.setNcCustInterfacePopupList(popupData.getNcCustInterfacePopupList());
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue()){
+            letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue()){
+            letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
+            letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_7.getValue()) {
+            letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
+            letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
         }
     }
     
      private void fillNcCauseCaFromUI(Session session, ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord,
                                       List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList,
                                       long ncTypePk, boolean customerReportable, boolean shouldIncludePopUpInfoInReport,
-                                      NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+                                      NcType ncType, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(session, ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1422,22 +1473,12 @@ public class NonconformanceReportService {
                      memoService.getMemoText(session, new MemoRequestDTO("NC", "A", isNull(ncLineC.getCorrectMtsn()) ? 0 : ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit(), false).getText());
              letter.setDescriptionText1(utilService.removeImageTagFromHtml(descriptionText1));
              letter.setDescriptionText2(utilService.removeImageTagFromHtml(descriptionText2));
-             if (shouldPopupInfoIncludeInReport(shouldIncludePopUpInfoInReport, ncType.getTypeCaPopup())) {
-                 letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypePrePopup(),
-                         ncRecord.getNcsn(),1L, ncLineC.getNcLetter()));
-                 letter.setPopupId(ncType.getTypeDisPopup());
-             }
              if(shouldIncludePopUpInfoInReport) {
-                letter.setIncludePopUpInformation(true);
+                 letter.setIncludePopUpInformation(true);
                  letter.setPopupId(ncType.getTypeCaPopup());
-                 if(ncType.getTypeCaPopup() != null && ncType.getTypeCaPopup() == 32) {
-                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
-                             ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit()));
-                     letter.setNcGenericPop6List(popupData.getNcGenericPop6List());
-                     addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
-                 } else if(ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue())) {
+                 if(ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue())) {
                      List<NcCaPopup> ncCaPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()
-                             , ncRecord.getNcsn(), ncLineC.getNcLetter(), true)).getNcCaPopupList();
+                             , ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncLineC.getBusinessUnit())).getNcCaPopupList();
                      List<NcCaPopupPrintReportDTO> ncCaPopupPrintList = new ArrayList<>();
                      for (NcCaPopup ncCaPopup : ncCaPopupList) {
                          NcCaPopupPrintReportDTO ncCaPopupPrint = new NcCaPopupPrintReportDTO();
@@ -1448,11 +1489,34 @@ public class NonconformanceReportService {
                          letter.setNcCaPopupDataList(ncCaPopupPrintList);
                      }
                  } else if(ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue())) {
-                     List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = this.fetchNcConclusionPopupRecordForReport(ncRecord.getNcsn(), ncLineC.getNcLetter(), 0L);
+                     List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = this.fetchNcConclusionPopupRecordForReport(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), ncLineC.getNcLetter(), 0L);
                      if(!ListUtils.isListNullOrEmpty(ncConclusionPopupReportDTOList)) {
                          letter.setNcConclusionPopupList(ncConclusionPopupReportDTOList);
                      }
+                 } else if (ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
+                     List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypeCaPopup()
+                             ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                     if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
+                         letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
+                     }
                  } else if(ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue())) {
+                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
+                             ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                     addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
+                 } else if(!isNull(ncType.getTypeCaPopup()) && checkPopupId(ncType.getTypeCaPopup())) {
+                     TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(
+                             ncType.getTypeCaPopup(),
+                             ncRecord.getNcsn(),
+                             ncLineC.getNcLetter(),
+                             true,
+                             ncRecord.getBusinessUnit()
+                     );
+                     if (isLineNumValidForDiscAndCaco(requiredLine)) {
+                         tipPopupRequestDTO.setLineNumber(requiredLine);
+                     }
+                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+                     addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
+                 }else if(ncType.getTypeCaPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue())){
                      TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeCaPopup()
                              ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true, ncRecord.getBusinessUnit()));
                      addPopupDataToNcCauseCaLetter(letter, popupData, ncType.getTypeCaPopup());
@@ -1484,23 +1548,52 @@ public class NonconformanceReportService {
             createPreDispData.add(letter);
         }
      }
+    public boolean checkPopupId(Long popupID) {
+        List<Long> popupIdList = List.of(
+                EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_2.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue(),
+		        EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue(),
+		        EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue()
+        );
+        return popupIdList.contains(popupID);
+    }
 
     private void addPopupDataToNcCauseCaLetter(NcCauseCaPrintDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
         if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_2.getValue()) {
             letter.setNcGenericPop6List(popupData.getNcGenericPop6List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue()) {
             letter.setNcGenPopup1List(getNcGenPop1DataForReport(popupData));
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+            updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
+            letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
+            letter.setPopupId(popupId);
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue()){
+            letter.setNcGenericPop13List(popupData.getNcGenericPop13List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue()) {
+            populateLineLetterFieldForNcCust1Report(popupData.getNcCustInterfacePopupList());
+            letter.setNcCustInterfacePopupList(popupData.getNcCustInterfacePopupList());
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue()){
+            letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
         }
+    }
+
+    private void populateLineLetterFieldForNcCust1Report(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
+        ncCustInterfacePopupList.stream().forEach(item -> item.setLineAndLetter(item.getNcLetter()+item.getLineNumber()));
     }
      
      private void fillApprovalData(List<String> attachments, Nonconform ncRecord) throws SQLException{ //NOPMD
          //attachments
         if(!isNull(ncRecord.getAttachGrpAppr())  && (ncRecord.getAttachGrpAppr() > 0)){
             attachments.addAll(reportService.getAttachmentFileNameList(ncRecord.getAttachGrpAppr(), ncRecord.getBusinessUnit(), "A","NC"));
-       }
+        }
      }
      
-     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk, boolean customerReportable, boolean includePopup, NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy,
+                                            List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy,
+                                            List<Long> attachmentList, long ncTypePk, boolean customerReportable,
+                                            boolean includePopup, NcType ncType, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1647,13 +1740,16 @@ public class NonconformanceReportService {
              }
              boolean reportShouldPrint = includePopup && "T".equals(ncType.getPrintDisPop());
 
-             if(reportShouldPrint && ncType.getTypeDisPopup() != 24) {
-                 List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
-                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
+             if(reportShouldPrint && validateDisPopupId(ncType.getTypeDisPopup())) {
+                 List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(
+                         ncType.getTypeDisPopup(),
+                         ncRecord.getNcsn(),
+                         ncLineD.getNcLetter(),
+                         true,
+                         ncLineD.getLineNumber(),
+                         ncLineD.getBusinessUnit()
+                         )).getNcDisPopupList();
                  List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
-                 if (ncDisPopupList == null) {
-                     ncDisPopupList = new ArrayList<>();
-                 }
                  for (NcDisPopup ncDisPopup : ncDisPopupList) {
                      NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
                      ncDisPopup.setLetterAndLine(letter.getLetter());
@@ -1672,18 +1768,21 @@ public class NonconformanceReportService {
              if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue())) {
                  letter.setIncludePopUpInformation(true);
                  letter.setPopupId(ncType.getTypeDisPopup());
-                 List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = this.fetchNcConclusionPopupRecordForReport(ncRecord.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber());
+                 List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = this.fetchNcConclusionPopupRecordForReport(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber());
                  if(!ListUtils.isListNullOrEmpty(ncConclusionPopupReportDTOList)) {
                      letter.setNcConclusionPopupList(ncConclusionPopupReportDTOList);
                  }
              }
 
-             if (shouldPopupInfoIncludeInReport(reportShouldPrint, ncType.getTypeDisPopup())) {
-                    letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
-                            ncRecord.getNcsn(), ncLineD.getLineNumber(), ncLineD.getNcLetter()));
-                    letter.setPopupId(ncType.getTypeDisPopup());
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
+                 letter.setIncludePopUpInformation(true);
+                 letter.setPopupId(ncType.getTypeDisPopup());
+                 List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber(), ncRecord.getBusinessUnit()));
+                 if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
+                     letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
+                 }
              }
-
 
              if(includePopup && ((ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 67) || (ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 67))) {
                  NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncLineD.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncLineD.getBusinessUnit());
@@ -1709,28 +1808,46 @@ public class NonconformanceReportService {
                  letter.setIncludePopUpInformation(true);
              }
 
-             if(includePopup  && ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 32) {
+             if(reportShouldPrint && ncType.getTypeDisPopup() != null && checkPopupId(ncType.getTypeDisPopup())) {
+                 TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(
+                         ncType.getTypeDisPopup(),
+                         ncRecord.getNcsn(),
+                         ncLineD.getNcLetter(),
+                         true,
+                         ncRecord.getBusinessUnit()
+                 );
+                 if (validateLineNumber(requiredLine)) {
+                     tipPopupRequestDTO.setLineNumber(ncLineD.getLineNumber());
+                 }
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+                 addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
+             }
+
+             if(includePopup && "T".equals(ncType.getPrintPurPop()) && ncType.getTypePurchPopup() != null){
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePurchPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber(), ncLineD.getBusinessUnit()));
+                 addPurPopupDataNcDispositionLetter(letter, popupData, ncType.getTypePurchPopup());
+             }
+
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue())) {
                  TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()));
                  addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
-                 letter.setIncludePopUpInformation(true);
              }
 
-             if(includePopup && "T".equals(ncType.getPrintPurPop())){
-                 if(ncType.getTypePurchPopup() != null && ncType.getTypePurchPopup() == 23){
-                     List<NcPdPopup> ncPdPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePurchPopup()
-                             ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcPdPopupList();
-                     if(!ListUtils.isListNullOrEmpty(ncPdPopupList)){
-                         ncPdPopupList.stream().map(ncPdPopup -> {
-                             ncPdPopup.setLetterAndLine(ncPdPopup.getNcLetter()+ncPdPopup.getLineNumber());
-                             return ncPdPopup;
-                         }).collect(Collectors.toList());
-                     }
-                     letter.setNcPdPopupList(ncPdPopupList);
-                 }
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue())){
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                 addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
              }
 
-             if(includePopup && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue())) {
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue())) {
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                 addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
+             }
+
+             if(reportShouldPrint && ncType.getTypeDisPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue())) {
                  TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncRecord.getBusinessUnit()));
                  addPopupDataToNcDispositionLetter(letter, popupData, ncType.getTypeDisPopup());
@@ -1752,10 +1869,25 @@ public class NonconformanceReportService {
         }
     }
 
-    public  List<NcMarineLocationPopup> populateMarineLocationPopupReportData(Long popupId, Long ncsn, long lineNumber, String ncLetter) {
+    private boolean validateLineNumber(Long lineNum) {
+        return lineNum != -1;
+    }
+
+    public void updateReportDateAndRadioFields(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        HashMap<String, String> propertyMap = buildPropertyMap();
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        for (NcMarineLocationPopup ncMarineLocationPopup: ncMarineLocationPopupList) {
+            ncMarineLocationPopup.setAftForwardFrameValForReport(propertyMap.get(ncMarineLocationPopup.getAftForwardFrame()));
+            ncMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(ncMarineLocationPopup.getAboveBelowDeckLevel()));
+            ncMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(ncMarineLocationPopup.getPortCentStarbFrame()));
+            ncMarineLocationPopup.setDateModifiedForReport(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncMarineLocationPopup.getDateModified(), buTimeZoneId)));
+        }
+    }
+
+    public  List<NcMarineLocationPopup> populateMarineLocationPopupReportData(Long popupId, Long ncsn, long lineNumber, String ncLetter, String businessUnit) {
         HashMap<String, String> propertyMap = buildPropertyMap();
         List<NcMarineLocationPopup> ncMarineLocationPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(popupId
-                , ncsn, ncLetter, true, lineNumber)).getNcMarineLocationPopupList();
+                , ncsn, ncLetter, true, lineNumber, businessUnit)).getNcMarineLocationPopupList();
         for (NcMarineLocationPopup ncMarineLocationPopup: ncMarineLocationPopupList) {
             ncMarineLocationPopup.setAftForwardFrameValForReport(propertyMap.get(ncMarineLocationPopup.getAftForwardFrame()));
             ncMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(ncMarineLocationPopup.getAboveBelowDeckLevel()));
@@ -1793,6 +1925,36 @@ public class NonconformanceReportService {
             letter.setNcGenericPop6List(popupData.getNcGenericPop6List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue()) {
             letter.setNcGenPopup1List(getNcGenPop1DataForReport(popupData));
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+            updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
+            letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
+            letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), false);
+            letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue()) {
+            NcGenericPop7 ncGenericPop7 = popupData.getNcGenericPop7List().get(0);
+            GDllCodes siteCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 7L, ncGenericPop7.getSiteCode());
+            GDllCodes inspectionCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 8L, ncGenericPop7.getInspectionCode());
+            popupData.getNcGenericPop7List().get(0).setSiteCodeDesc(!isNull(siteCode) ? siteCode.getCodeDesc() : null);
+            popupData.getNcGenericPop7List().get(0).setInspectionCodeDesc(!isNull(inspectionCode) ? inspectionCode.getCodeDesc() : null);
+            letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue()){
+            letter.setNcGenericPop13List(popupData.getNcGenericPop13List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue()) {
+            populateLineLetterFieldForNcCust1Report(popupData.getNcCustInterfacePopupList());
+            letter.setNcCustInterfacePopupList(popupData.getNcCustInterfacePopupList());
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue()) {
+            letter.setPopupId(popupId);
+            letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
+        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue()) {
+            letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
+            letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
+            letter.setPopupId(popupId);
+            letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
+        } else if( popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()) {
+            letter.setNcPdPopupList(popupData.getNcPdPopupList());
         }
     }
 
@@ -1815,7 +1977,9 @@ public class NonconformanceReportService {
         return map;
     }
     
-    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, long ncTypePk, boolean customerReportable, boolean isIncludePopUpInformation, NcType ncType, boolean printPopUpInformation) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters,
+                                         boolean printIfNoData, List<Long> attachmentList, long ncTypePk, boolean customerReportable,
+                                         boolean isIncludePopUpInformation, NcType ncType, boolean printPopUpInformation, Long requiredLine) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1898,28 +2062,44 @@ public class NonconformanceReportService {
              }
              if (shouldPopupInfoIncludeInReport(isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop()), ncType.getTypeClsPopup())) {
                  letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
-                         ncRecord.getNcsn(), nclineCls.getLineNumber(), nclineCls.getNcLetter()));
+                         ncRecord.getNcsn(), nclineCls.getLineNumber(), nclineCls.getNcLetter(), nclineCls.getBusinessUnit()));
                  letter.setPopupId(ncType.getTypeDisPopup());
              }
 
              if(isIncludePopUpInformation  && "T".equals(ncType.getPrintClsPop())) {
                  letter.setIncludePopUpInformation(true);
                  letter.setPopupId(ncType.getTypeClsPopup());
-                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeClsPopup()
-                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, ncRecord.getBusinessUnit()));
-                 addPopupDataToNcClosureLetter(letter, popupData, ncType.getTypeClsPopup());
 
                  if(ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue())) {
-                     List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = this.fetchNcConclusionPopupRecordForReport(ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getLineNumber());
+                     List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = this.fetchNcConclusionPopupRecordForReport(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getLineNumber());
                      if(!ListUtils.isListNullOrEmpty(ncConclusionPopupReportDTOList)) {
                          letter.setNcConclusionPopupList(ncConclusionPopupReportDTOList);
                      }
+                 } else if (ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue())) {
+                     List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOS = nonconformanceService.getNcGenericPopup5DataForReport(new TipPopupRequestDTO(ncType.getTypeClsPopup()
+                             ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, ncRecord.getBusinessUnit()));
+                     if(!ListUtils.isListNullOrEmpty(ncGenericPop5ReportDTOS)) {
+                         letter.setNcGenericPop5ReportDTOList(ncGenericPop5ReportDTOS);
+                     }
+                 } else {
+                     TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO(
+                             ncType.getTypeClsPopup(),
+                             ncRecord.getNcsn(),
+                             nclineCls.getNcLetter(),
+                             true,
+                             ncRecord.getBusinessUnit()
+                     );
+                     if (validateLineNumber(requiredLine)) {
+                        tipPopupRequestDTO.setLineNumber(nclineCls.getLineNumber());
+                     }
+                     TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+                     addPopupDataToNcClosureLetter(letter, popupData, ncType.getTypeClsPopup());
                  }
              }
 
              if (isIncludePopUpInformation  && ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue())) {
                  List<NcClsPopup> ncClsPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue()
-                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber())).getNcConcProdPemitPopupList();
+                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber(), nclineCls.getBusinessUnit())).getNcConcProdPemitPopupList();
                  List<NcConProdPopupPrintReportDTO> ncConProdPopupPrintReportList = new ArrayList<>();
                  for (NcClsPopup ncClsPopup : ncClsPopupList) {
                      NcConProdPopupPrintReportDTO ncConProdPopupPrint = new NcConProdPopupPrintReportDTO();
@@ -1934,23 +2114,11 @@ public class NonconformanceReportService {
                  letter.setNcConProdPopupDataList(ncConProdPopupPrintReportList);
                  letter.setPopupId(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue());
              }
-             if(printPopUpInformation && "T".equals(ncType.getPrintPurPop())){
-                 if(ncType.getTypePurchPopup() != null && ncType.getTypePurchPopup() == 23){
-                     List<NcPdPopup> ncPdPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePurchPopup()
-                             ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber())).getNcPdPopupList();
-
-                     if(!ListUtils.isListNullOrEmpty(ncPdPopupList)){
-                         ncPdPopupList.stream().map(ncPdPopup -> {
-                             ncPdPopup.setLetterAndLine(ncPdPopup.getNcLetter()+ncPdPopup.getLineNumber());
-                             return ncPdPopup;
-                         }).collect(Collectors.toList());
-                     }
-
-
-                     letter.setNcPdPopups(ncPdPopupList);
-                 }
+             if(printPopUpInformation && "T".equals(ncType.getPrintPurPop()) && ncType.getTypePurchPopup() != null){
+                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePurchPopup()
+                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber(), nclineCls.getBusinessUnit()));
+                 addPurPopupDataNcClosureLetter(letter, popupData, ncType.getTypePurchPopup());
              }
-
             closureData.add(letter);
         }
         if(printIfNoData && closureData.isEmpty()) {
@@ -1961,11 +2129,82 @@ public class NonconformanceReportService {
     
     }
 
+    private void addPurPopupDataNcDispositionLetter(NcDispositionReportDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
+        if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()){
+            List<NcPdPopup> ncPdPopupList = popupData.getNcPdPopupList();
+            if(!ListUtils.isListNullOrEmpty(ncPdPopupList)){
+                ncPdPopupList.stream().map(ncPdPopup -> {
+                    ncPdPopup.setLetterAndLine(ncPdPopup.getNcLetter()+ncPdPopup.getLineNumber());
+                    return ncPdPopup;
+                }).collect(Collectors.toList());
+            }
+            letter.setNcPdPopupList(ncPdPopupList);
+        }
+    }
+
+    private void addPurPopupDataNcClosureLetter(NcClosureReportDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
+        if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()){
+            List<NcPdPopup> ncPdPopupList = popupData.getNcPdPopupList();
+            if(!ListUtils.isListNullOrEmpty(ncPdPopupList)){
+                ncPdPopupList.stream().map(ncPdPopup -> {
+                    ncPdPopup.setLetterAndLine(ncPdPopup.getNcLetter()+ncPdPopup.getLineNumber());
+                    return ncPdPopup;
+                }).collect(Collectors.toList());
+            }
+            letter.setNcPdPopups(ncPdPopupList);
+        }
+    }
+
+
+
     private void addPopupDataToNcClosureLetter(NcClosureReportDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
         if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_2.getValue()) {
             letter.setNcGenericPop6List(popupData.getNcGenericPop6List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_1.getValue()) {
             letter.setNcGenPopup1List(getNcGenPop1DataForReport(popupData));
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+            updateReportDateAndRadioFields(popupData.getNcMarineLocationPopupList());
+            letter.setNcMarineLocationPopupList(popupData.getNcMarineLocationPopupList());
+            letter.setPopupId(popupId);
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            filterNcPredispPop9ListForSpecificScreen(popupData.getNcGenericPop10List(), false);
+            letter.setNcPredispPop9List(popupData.getNcGenericPop10List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue()) {
+            letter.setNcClsPopup1List(getNcClsPop1DataForReport(popupData));
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue()) {
+            populateLineLetterFieldForNcCust1Report(popupData.getNcCustInterfacePopupList());
+            letter.setNcCustInterfacePopupList(popupData.getNcCustInterfacePopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue()) {
+            letter.setNcCustInterfacePopup2List(this.getNcCustInterfacePopup2DataForReport(popupData));
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue()){
+            letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()){
+            letter.setNcPdPopups(popupData.getNcPdPopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue()){
+            if (popupData.getNcDisPopupList().size() == 0) {
+                letter.setNcDisPopupDataList(new ArrayList<>(Collections.singletonList(new NcDisPopup())));
+            } else {
+                letter.setNcDisPopupDataList(popupData.getNcDisPopupList());
+            }
+        }
+    }
+
+    void filterNcPredispPop9ListForSpecificScreen(List<NcGenericPop10> ncGenericPop10List, boolean isFromDiscrepancy) {
+        for (Iterator<NcGenericPop10> iterator = ncGenericPop10List.iterator(); iterator.hasNext(); ) {
+            NcGenericPop10 ncGenericPop10 = iterator.next();
+            if ((isFromDiscrepancy && ncGenericPop10.getLineNumber() > 0) || (!isFromDiscrepancy && ncGenericPop10.getLineNumber() == 0)) {
+                iterator.remove();
+            }
+        }
+    }
+
+    boolean addLineNumberToTipPopupRequestDTO(long popupId) {
+        if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
+            return true;
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP_1.getValue()) {
+            return true;
+        } else {
+            return false;
         }
     }
     
@@ -3321,10 +3560,10 @@ public class NonconformanceReportService {
         return csvFileGenerateService.generateCSV(fileName, header, entries);
     }
 
-    private List<NcConclusionPopupReportDTO> fetchNcConclusionPopupRecordForReport(long ncSn, String letter, Long line) {
+    private List<NcConclusionPopupReportDTO> fetchNcConclusionPopupRecordForReport(String businessUnit, long ncSn, String letter, Long line) {
         List<NcConclusionPopupReportDTO> ncConclusionPopupList = new ArrayList<>();
         List<NcConclusionPopup> popupRecordList = commonCodeMaintService.getTipPopupData(
-                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), ncSn, letter, true, line)
+                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), ncSn, letter, true, line, businessUnit)
         ).getNcConclusionPopupList();
         if(!ListUtils.isListNullOrEmpty(popupRecordList)) {
             for(NcConclusionPopup popupRecord: popupRecordList) {
@@ -3361,5 +3600,37 @@ public class NonconformanceReportService {
             ncGenPop1PrintReportList.add(ncGenPop1PrintReport);
         }
         return ncGenPop1PrintReportList;
+    }
+
+    private List<NcClsPopup1ReportDTO> getNcClsPop1DataForReport(TipPopupRequestResponseDTO popupData) {
+        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
+        List<NcClsPopup> ncClsPopup1List = popupData.getNcClsPopup1List();
+        List<NcClsPopup1ReportDTO> ncClsPopup1ListForReport = new ArrayList<>();
+        for (NcClsPopup ncClsPopup : ncClsPopup1List) {
+            NcClsPopup1ReportDTO ncClsPop1PrintReport = new NcClsPopup1ReportDTO();
+            BeanUtils.copyProperties(ncClsPopup, ncClsPop1PrintReport);
+            ncClsPop1PrintReport.setInspDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getInspDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setMfgDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getMfgDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setLicDate(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(ncClsPopup.getLicDate(), buTimeZoneId)));
+            ncClsPop1PrintReport.setNcLetterAndLineNumber(ncClsPopup.getNcLetter() + ncClsPopup.getLineNumber());
+            ncClsPopup1ListForReport.add(ncClsPop1PrintReport);
+        }
+        return ncClsPopup1ListForReport;
+    }
+
+    private List<NcCustInterfacePopup2ReportDTO> getNcCustInterfacePopup2DataForReport(TipPopupRequestResponseDTO popupData) {
+        List<NcCustInterfacePopup2ReportDTO> reportDTOList = new ArrayList<>();
+        if(ListUtils.isListNullOrEmpty(popupData.getNcCustInterfacePopup2List())) {
+            reportDTOList.add(new NcCustInterfacePopup2ReportDTO());
+        } else {
+            for (NcCustInterfacePopup2 popupRecord : popupData.getNcCustInterfacePopup2List()) {
+                NcCustInterfacePopup2ReportDTO reportDTO = new NcCustInterfacePopup2ReportDTO();
+                BeanUtils.copyProperties(popupRecord, reportDTO);
+                Date dateModified = dateUtils.convertToBuTimeZone(popupRecord.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                reportDTO.setDateModified(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
+                reportDTOList.add(reportDTO);
+            }
+        }
+        return reportDTOList;
     }
 }

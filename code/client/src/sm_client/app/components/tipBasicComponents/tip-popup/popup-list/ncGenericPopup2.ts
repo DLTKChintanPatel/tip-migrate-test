@@ -32,6 +32,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "isVisible":            true,       
                 "cssClassLabel":        "col-sm-12",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssStyleParent":       {'padding-right': '30px'}
             },
             {
                 "id":                   "ncGen2DateDefectDiscovered",
@@ -47,7 +48,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "min":                  "1900-01-01",
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-180px form-control",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div padding-right-none padding-left-none form-inline"
             },
             {
                 "id":                   "ncGen2DiscoveryOper",
@@ -74,7 +75,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "bindValue":            "drawAttach1",
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
-                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div no-padding form-inline",
                 "maxlength":            15,
             },
             {
@@ -105,7 +106,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div no-padding form-inline",
                 "maxlength":            15,
             },
             {
@@ -149,7 +150,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div no-padding form-inline",
                 "maxlength":            15,
             },
             {
@@ -181,7 +182,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
                 "cssStyleTipQaUiLabel": {'display': 'block', 'width': '125px', 'margin-left': '-8px'},
-                "abcd":                 2,
                 "maxlength":            4,
             },
             {
@@ -195,7 +195,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-3 tip-pop-up-parent-div no-padding form-inline",
                 "maxlength":            15,
             },
             {

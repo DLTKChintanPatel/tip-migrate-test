@@ -133,8 +133,11 @@ public class GProcessCodesDAO extends BaseDAO {
                     break;
             }
         }
-        GProcessCodes gProcessCode = querySingle(session, GProcessCodes.class, conditions);
-        return gProcessCode;
+        List<GProcessCodes> gProcessCodesList = queryList(GProcessCodes.class, conditions, session);
+        if (gProcessCodesList.isEmpty()) {
+            return null;
+        }
+        return gProcessCodesList.get(0);
     }
 
     public GProcessCodes getActiveProcessCode(String processCode, List<String> businessUnitList, MODULE_NAME moduleName){

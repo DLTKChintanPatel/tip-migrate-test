@@ -2425,6 +2425,25 @@ public class WorkOrderService {
         return response;
     }
 
+    public WorkInstChangeEventResponseDTO workOrderChangeCommentsSaveOrUpdate(WorkInstChangeEventRequestDTO req) throws Exception {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+        WorkOrderQueryResult qryResult = req.getQryResult();
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
+        workOrder.setChangeCommentsMtsn(memoService.saveMemo("G", qryResult.getBusinessUnit(), qryResult.getChangeCommentsText(), qryResult.getChangeCommentsMtsn()));
+        workOrder.setAttachGrpChangeComments(qryResult.getAttachGrpChangeComments());
+        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrderDAO.saveGWorkOrders(workOrder);
+        qryResult.setChangeCommentsMtsn(workOrder.getChangeCommentsMtsn());
+        qryResult.setAttachGrpChangeComments(workOrder.getAttachGrpChangeComments());
+        qryResult.setWorkOrderRevision(workOrder.getWorkOrderRevision());
+        qryResult.setDateModifiedRouting(workOrder.getDateModifiedRouting());
+        qryResult.setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
+        response.setWorkOrder(qryResult);
+        return response;
+    }
+
     private List<GWorkOrderOperationSteps> getChangeList(List<GWorkOrderOperationSteps> opSteps, long changeEvent) {
         List<GWorkOrderOperationSteps> res = new ArrayList<>();
         for (GWorkOrderOperationSteps item : opSteps) {

@@ -26,7 +26,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
@@ -36,8 +36,8 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { CaStdLines } from "src/sm_client/app/common/dataservice/domain/caStdLines.model";
 import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
-import { isNullOrUndefined } from '../../../utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TIP_POPUP_IDS } from '../../common/enums-angular';
 
 @Component({
 	selector: 'ca-follow-up',
@@ -178,6 +178,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
 			this.setLanguageFromUiConfiguration();
 		});
+
+        this.subscribeToEventQueueService(this.domain, "TIP_POPUP_OK_CLICKED", () => {
+            this.tipPopupOkClicked();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.activate();
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1015,9 +1024,17 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.lookUpUIElementById.get("pcaEffectivityVerified").drawRedBorder = true;
         }
 
+        if(isNullOrUndefinedOrOnlySpaces(this.warningMessage) && this.caData.caTypes.frcCmpltFlwPop == 'T' && this.caRecord.popupCompleteFlw != 'T') {
+            this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
+        }
+
         if ( this.warningMessage ) {
 			this.displayErrorMessage( this.warningMessage);
 			this.warningMessage = this.warningMessage + "";
+            return false;
+        }
+
+        if (this.caData.caTypes.frcCmpltFlwPop == 'T' && !this.checkPopupDataCompletedForFollowUp()) {
             return false;
         }
         return true;
@@ -1059,7 +1076,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	}
 
 	getIsStatusViewOnly(): boolean {
-		return this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
+		return this.isStatusViewOnly || objectIsEmpty(this.caRecord);
 	}
 
 	displayErrorMessage ( message: string ): void {
@@ -1135,9 +1152,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     async saveData(cleanup: boolean = false ): Promise<void>{
         this.comingfromProcess = false;
         this.validateRequiredFields().then((result: boolean) => {
-            if(result){
-                return this.saveDatatoDB(cleanup);
-            }else{
+            if(result) {
+                return this.saveDatatoDB(cleanup).then(() => {
+                    this.checkAutoDisplayPopup(this, 'WFL', this.caType.frcDsplyFlwPop);
+                });
+            } else {
                 return Promise.resolve();
             }
         })   
@@ -1742,9 +1761,24 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.ca6mPopUpFindForm.loadComponent().then((element) => {
                     element.openCa6mPopUp(params);
                  });
+            } else {
+                this.openCaPopup(
+                    this.caData.caTypes.typeFlwPopup,
+                    !this.isPopupEditable("WFL", this.caData.caTypes.editPopupWoReverseFlw),
+                    this.caRecord,
+                    this.caData.caTypes.frcCmpltFlwPop == 'T',
+                    this.caData.caTypes.typeFlwPopup == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP ? " " : null
+                );
             }
         }
-     }
+    }
+
+    allowEditPopup(): boolean {
+        return !this.getIsStatusViewOnly()
+            && (this.caRecord.caStatus == 'WFL'
+                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRev == 'T')
+                || (this.caRecord.caStatus == 'CLS' && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRevCls == 'T'));
+    }
 
 	 cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );
@@ -1780,7 +1814,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
@@ -1825,12 +1859,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     shouldDisablePopUpDetailsButton() {
-        return this.caData?.caTypes?.typeFlwPopup == null || (this.caData?.caTypes?.typeFlwPopup != null && this.caData?.caTypes?.typeFlwPopup == 0)
-        || !this.caRecord || this.caRecord?.caStatus !== 'WCA';
+        return isNullOrUndefined(this.caRecord) || !(this.caData?.caTypes?.typeFlwPopup != null && this.caData?.caTypes?.typeFlwPopup > 0);
     }
 
     shouldHidePopUpDetailsButton() {
-        return this.isStatusViewOnly;
+        return this.isFromCaUIConfig;
     }
 
     shouldHideAddDataSegmentButton() {
@@ -1845,5 +1878,19 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             null, "Follow Up Comments", this.domain.getCaRecord().casn);   
             TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
         }
+    }
+
+    tipPopupOkClicked() {
+        if(this.caData.caTypes.frcCmpltFlwPop == 'T' && this.caRecord.caStatus == 'WFL') {
+            this.caRecord.popupCompleteFlw = 'T';
+            this.saveDatatoDB();
+        }
+    }
+
+    checkPopupDataCompletedForFollowUp(): boolean {
+        if(this.caRecord.popupCompleteFlw == 'T') {
+            return true;
+        }
+        return false;
     }
 }

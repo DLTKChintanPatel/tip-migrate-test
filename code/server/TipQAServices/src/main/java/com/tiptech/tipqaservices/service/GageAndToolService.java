@@ -2546,22 +2546,44 @@ public class GageAndToolService {
                 }
             }
         }
-
         gtMaster.setEscCalibLoginid(null);
-        Date escCalibDate = assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
-        if (!isNull(escCalibDate)) {
-            gtMaster.setEscCalibDate(escCalibDate);
+        Boolean setEscalationDate = shouldSetEscalationDate(request.getSupplierScreenInfo().getSupplier(), request.getBusinessUnit(), trasnactionType);
+        if (setEscalationDate) {
+            Date escCalibDate = assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
+            if (!isNull(escCalibDate)) {
+                gtMaster.setEscCalibDate(escCalibDate);
+            }
         }
-        gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+
+        if(setEscalationDate) {
+            gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+        }
         if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()) {
             for(GtPreventMaintenance gtPmRecord : gtPreventMaintenance) {
-                gtPmRecord.setEscPmDate(assetManagementService.getEscPmDate(gtPmRecord.getBusinessUnit(), gtPmRecord, gtType));
+                if(setEscalationDate) {
+                    gtPmRecord.setEscPmDate(assetManagementService.getEscPmDate(gtPmRecord.getBusinessUnit(), gtPmRecord, gtType));
+                }
                 gtPmRecord.setEscPmLoginid(null);
                 gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPmRecord, false);
             }
         }
 
         toolDAO.saveGtMaster(gtMaster);
+    }
+
+    /**
+     * If transaction Type is "Out To Supplier"
+     * and
+     * "Suppress Escalation Email" parameter of that supplier is checked,
+     * then do not set escalation date.
+     * Otherwise, set date.
+     */
+    private Boolean shouldSetEscalationDate(String supplier, String businessUnit, Enum transactionType){
+        if(transactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER)) {
+            GVendor gVendor = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
+            return gVendor.getSuppressEscalationEmail().equalsIgnoreCase("F");
+        }
+        return true;
     }
 
     private void sendEmailNotificationForCheckOutToCust(GtMaster gtMaster, GtPreventMaintenance preventMaintenance, SaveGtTransactionOutRequestDTO request, List<String> businessUnits, GtTypeExt gtTypeExt) throws Exception{
@@ -6483,7 +6505,7 @@ public class GageAndToolService {
             return;
         }
 
-        long gtsn = !isNull(gtMaster.getCalGtsn()) ? gtMaster.getCalGtsn() : gtMaster.getPmGtsn();
+        long gtsn = !isNull(gtMaster.getCalGtsn()) ? gtMaster.getCalGtsn().longValue() : (!isNull(gtMaster.getPmGtsn()) ? gtMaster.getPmGtsn().longValue() : 0);
 
         DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
         List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();

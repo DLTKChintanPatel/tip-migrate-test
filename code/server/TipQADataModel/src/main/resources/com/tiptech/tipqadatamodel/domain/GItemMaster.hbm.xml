@@ -391,6 +391,11 @@
         <comment>AS9102 Rev C part type</comment>
       </column>
     </property>
+    <property name="revision" type="long">
+      <column name="REVISION" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
@@ -470,6 +475,20 @@
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_G_ITEM_MASTER_PART_NUMBER_COUNTRY_PROPRIETARY" ON "G_ITEM_MASTER" ("PART_NUMBER", "BUSINESS_UNIT", "COUNTRY_CODE", "PROPRIETARY")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_G_ITEM_MASTER_PROPRIETARY" ON "G_ITEM_MASTER" ("PROPRIETARY")
+    </create>
+    <drop></drop>
   </database-object>
 
 </hibernate-mapping>

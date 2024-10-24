@@ -156,7 +156,8 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "  DM_DOCUMENT.RELEASE_NUM, \n" );
             sql.append( "  DM_DOCUMENT.DMRSN_SECONDARY, \n" );
             sql.append( "  DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY \n" );
+            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+            sql.append( "  DM_DOCUMENT.BUSINESS_UNIT \n" );
         }
 
         if(!StringHelper.isNullorEmpty(extraSelects)) {
@@ -202,7 +203,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.RELEASE_NUM, \n" );
         sql.append( "       DM_DOCUMENT.DMRSN_SECONDARY, \n" );
         sql.append( "       DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY \n" );
+        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+        sql.append( "       DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -267,6 +269,7 @@ public class DMDocumentDAO extends BaseDAO {
             document.setPoLine(item[16] != null ? ((BigDecimal)item[16]).longValueExact() : null);
             document.setPoNumber(StringHelper.getStringValueFromQueryResult(item[17]));
             document.setReleaseNum(item[18] != null ? ((BigDecimal)item[18]).longValueExact() : null);
+            document.setBusinessUnit((String) item[22]);
             response.add( document );
         }
 
@@ -3424,6 +3427,11 @@ public class DMDocumentDAO extends BaseDAO {
         return queryList(DmWhereUsed.class, conditions);
     }
 
+    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmWhereUsedList(atSn, attachmentGrp, moduleType, businessUnit, session);
+    }
+
     public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit,
                                                 Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3445,6 +3453,15 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", req.getModuleType()));
         conditions.add(new QueryCondition(ConditionType.EQ, "seqSuppNum", req.getPrevSeqSuppNum()));
         return queryList(DmWhereUsed.class, conditions, session);
+    }
+
+    public void deleteDmWhereUsed(long attachGrp, String moduleType, String businessUnit) {
+        if(attachGrp > 0) {
+            List<DmWhereUsed> dmWhereUsedList = getDmWhereUsedList(0, attachGrp, moduleType, businessUnit);
+            if(!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
+                deleteObjects(dmWhereUsedList);
+            }
+        }
     }
 
     public List<GDmItemMasterRel> getDmItemMasterRelByPn(String partNumber, String businessUnit) {

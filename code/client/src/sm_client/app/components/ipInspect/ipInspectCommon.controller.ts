@@ -53,6 +53,7 @@ import { PartCriticalityFindFormEvent } from "../common/findFormAngular/partCrit
 import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { GProcessCodeResponseDTO } from "../../common/dataservice/dto/gProcessCodeResponseDTO.model";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -491,7 +492,9 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn) {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedByOther) ? true : false;
         this.domain.lockedByOther = false;
+        this.domain.wasRecordLockedByOther = false
         this.domain.recordLockStatusMessage = "";
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -521,6 +524,10 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
                     this.updateLockStatus(0, false);
                 }
                 return data;
@@ -720,7 +727,7 @@ export class IpInspectCommonController extends BaseComponentController {
             });
         }
     }
-    handleValidationErrors ( message ) {
+    handleValidationErrors ( message, lookUpValidate?: boolean, isFromIpIdent?: boolean ) {
         let errors;
         let isJson = true;
         var self = this;
@@ -785,7 +792,11 @@ export class IpInspectCommonController extends BaseComponentController {
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (!lodash.isEqual(this.domain.savedDataWarningMsgs, [] )) {
-                    this.showNextWarningMessage();
+                    if (lookUpValidate) {
+                        this.showNextWarningMessageForLookup(isFromIpIdent);
+                    } else {
+                        this.showNextWarningMessage();
+                    }
                 }
             }
         }
@@ -809,6 +820,39 @@ export class IpInspectCommonController extends BaseComponentController {
     }
     setIpInspectMessage ( val ) {
         this.domain.ipInspectMessage = val;
+    }
+
+    showNextWarningMessageForLookup (isFromIpIdent?: boolean) {
+        if ( this.domain.savedDataWarningMsgs.length > 0 ) {
+            this.ynSelect = "lookUpWarn";
+            this.domain.focusId = this.domain.savedDataWarningMsgs[0][0];
+            let notFoundFieldLabels: string[] = [];
+            this.domain.savedDataWarningMsgs.forEach(field => {
+                let key = field[0];
+                let dkey = this.getLookupObj().get(key).displayLabelID;
+                if (!dkey) {
+                    dkey = key;
+                }
+                notFoundFieldLabels.push(this.getVariMessage(dkey));
+            });
+            this.setIpInspectYesNoMessage(prepareSingularMessage(notFoundFieldLabels, this.vari));
+            this.tipSharedService.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.clickWarningYes(isFromIpIdent);
+                } else {
+                    this.clickWarningNo();
+                }
+            });
+            return false;
+        } else {
+            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            if (isFromIpIdent) {
+                this.domain.dispatchEvent('IP_RECORD_SAVE');
+            } else {
+                this.saveFunc();
+            }
+            return true;
+        }
     }
 
     showNextWarningMessage () {
@@ -1017,8 +1061,11 @@ export class IpInspectCommonController extends BaseComponentController {
                 let goingTo = transitionInfo.goingToState;
                 $log.info( "goingtostate=", goingTo );
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
+                    if(!this.domain.wasRecordLockedByOther) {
+                        this.domain.wasRecordLockedByOther = this.domain.lockedByOther;
+                    }
                     this.unlockIP( false );
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("IP" + this.domain.inspectDetails.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 break;
@@ -1159,7 +1206,7 @@ export class IpInspectCommonController extends BaseComponentController {
         value = Number(value);
         return Number(value.toFixed(precision));
     }
-    requireTextValidation(ipType, rows) {
+    requireTextValidation(ipType: IpType, rows: InspectionSaveCritDTO[]) {
         //Require Text to be entered in results feild
         return new Promise(( resolve, reject ) => {
             let failedCriterias = "";
@@ -1659,7 +1706,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                 }
                             } else {
                                 this.setLookupObj( this.lookUpCreateElementById );
-                                this.handleValidationErrors( data.message );
+                                this.handleValidationErrors( data.message, true );
                             }
                         } else {
                             this.domain.ipDto.userAcceptedWarnings = [];
@@ -1779,7 +1826,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    clickWarningYes () {
+    clickWarningYes (isFromIpIdent?: boolean) {
         switch ( this.ynSelect ) {
             case "firstIP":
                 this.domain.setFlagChange( false );
@@ -1805,6 +1852,13 @@ export class IpInspectCommonController extends BaseComponentController {
             case "traceableWarn":
                 this.domain.ipDto.userAcceptedWarnings.push("TRACEABLE_WARNING");
                 this.continueSaveNewIpRecord();
+                break;
+            case "lookUpWarn":
+                this.domain.savedDataWarningMsgs.forEach(field => {
+                    this.domain.ipDto.userAcceptedWarnings.push(field[0]);
+                });
+                this.domain.savedDataWarningMsgs = [];
+                this.showNextWarningMessageForLookup(isFromIpIdent);
                 break;
             default: {
                 var self = this;
@@ -1921,6 +1975,12 @@ export class IpInspectCommonController extends BaseComponentController {
         let dataGrid = this.domain.ipTraceGrid.getGridInstance();
         this.ipTraceGridData.push( {} );
         dataGrid.refresh();
+        setTimeout(() => {
+            const newRowIndex = this.ipTraceGridData.length - 1;
+            dataGrid.selectRowsByIndexes([newRowIndex]);
+            dataGrid.option('focusedRowIndex', newRowIndex);
+            dataGrid.focus(dataGrid.getCellElement(newRowIndex, 0));
+        }, 100);
     }
 
     removeTraceRow () {
@@ -3272,9 +3332,11 @@ export class IpInspectCommonController extends BaseComponentController {
             workOrder: this.newRec.workOrder
         };
 
-        this.domain.operationFindForm.loadComponent().then(element => {
-            element.showFindForm();
-        });
+        setTimeout(() => {
+            this.domain.operationFindForm.loadComponent().then(element => {
+                element.showFindForm();
+            });
+        }, 0);
     }
 
     selectOperationFind ( rowData ) {
@@ -3557,10 +3619,12 @@ export class IpInspectCommonController extends BaseComponentController {
         let workOrder = this.newRec.workOrder;
         let operationCode = stepOrderFromOpCodeField ? null :  this.newRec.operationCode;
 
-        this.domain.stepOrderFindForm.loadComponent().then(element => {
-            this.findFormLoaded.stepOrder = true;
-            element.showFindForm(workOrder, operationCode, apliesToFilter);
-        })
+        setTimeout(() => {
+            this.domain.stepOrderFindForm.loadComponent().then(element => {
+                this.findFormLoaded.stepOrder = true;
+                element.showFindForm(workOrder, operationCode, apliesToFilter);
+            });
+        }, 0);
     }
 
     operationCodeChanged() {
@@ -3946,9 +4010,15 @@ export class IpInspectCommonController extends BaseComponentController {
         };
         return firstValueFrom(this.ipInspectService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
             if (data) {
-                this.newRec.operationCode = data.operationCode;
-                this.newRec.stepOrder = data.stepOrder;
-                this.newRec.stepOrderSub = data.stepOrderSub;
+                if ( data.operationCode != null && data.operationCode !== "") {
+                    this.newRec.operationCode = data.operationCode;
+                }
+                if ( data.stepOrder != 0 ) {
+                    this.newRec.stepOrder = data.stepOrder;
+                }
+                if ( data.stepOrderSub != 0 ) {
+                    this.newRec.stepOrderSub = data.stepOrderSub;
+                }
                 if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
                     this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
                 } else if (this.newRec && this.newRec.lotQty && data.stepQty && (this.newRec.lotQty > data.stepQty)) {

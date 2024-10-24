@@ -9,4 +9,7 @@ export interface GItemMasterIntControl {
     lifeLimited?: string;
     lifeLimit?: number;
     lifeLimitWarnAt?: number;
+    whoModified?: string;
+    dateModified?: string;
+    revision?: number;
 }

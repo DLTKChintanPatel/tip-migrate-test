@@ -3,7 +3,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
 import { TipQaUiElement, TipQaUiElementId } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
@@ -12,15 +12,25 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
-import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { WorkCenterListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model';
+import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
+import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from '../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 
 @Component({
     selector: 'tip-popup',
@@ -30,6 +40,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() moduleType: any;
     @Output() onOkClicked = new EventEmitter<popupOkClickType>();
+    @Output() onCancelClicked = new EventEmitter<void>();
     angularDataService: AngularDataService;
     userData: any;
     name: string;
@@ -52,13 +63,20 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     tabTitlePrefix: string = 'tabTitle';
     activeClassName: string = 'active';
     activeTabIndex: number = 0;
+    auditModalButtonText: string;
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    defectCodeFindForm = new LazyLoadedChildHelper<DefectCodeFindFormComponent>();
+    causeCodeFindForm = new LazyLoadedChildHelper<CauseCodeFindFormComponent>();
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     additionalParams: PopupAdditionalParamsType;
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     moduleSn: any;
     dropDownStaticValues: any[];
+    isDataSaveEnabled: boolean;
+    logInIdFoRespForDefect: number;
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -68,17 +86,36 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
         this.factoryFindForm.componentSetter(element);
     }
+    @ViewChild(LoginIdFindFormComponent)  set loginIdFindFormInit(element:   LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
+    @ViewChild(DefectCodeFindFormComponent) set defectCodeFindFormInit(element: DefectCodeFindFormComponent) {
+        this.defectCodeFindForm.componentSetter(element);
+    }
+    @ViewChild(CauseCodeFindFormComponent) set causeCodeFindFormInit(element: CauseCodeFindFormComponent) {
+        this.causeCodeFindForm.componentSetter(element);
+    }
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
+    }
 
     auditGridContainer: string;
 	auditGridGenericName: string;
 	auditGridConfig: TipGridConfig<any>;
 	@ViewChild('popupAuditTrailGrid') auditDataGrid: GridComponent;
+    selectedFieldForFindForm: string;
+    selectedFieldDesc: string;
+
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
 
     constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
         this.name = 'tipPopup';
     }
-    
+
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
         this.screenIsViewOnly = false;
@@ -90,7 +127,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     setInitialData() {
-        this.currentPopupInfo = { 
+        this.currentPopupInfo = {
             "elements": [],
             "popupId": 0,
             "popupTitle": "",
@@ -105,28 +142,40 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     clickPopupOkFunction() {
-        if (this.isPreview || !this.dataEdited) {
-            hideModal('#tipPopupModal');
-        } else {
-            let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
-            this.tipPopupService.saveTipPopupData(params).subscribe(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
+        this.validatePopupDataBeforeSaving().then((isPopupValid) => {
+            if(isPopupValid) {
+                if(this.isDataSaveEnabled) {
+                    if (this.isPreview || !this.dataEdited) {
+                        hideModal('#tipPopupModal');
+                    } else {
+                        let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
+                        this.tipPopupService.saveTipPopupData(params).subscribe(data => {
+                            if (data.message) {
+                                this.showWarningMessage(data.message);
+                            } else {
+                                hideModal('#tipPopupModal');
+                            }
+                        });
+                    }
+                    if(!(this.screenIsViewOnly || this.isPreview) && this.allRequiredFieldsPopulatedForPopup(this.currentPopupInfo.elements)) {
+                        this.onOkClicked.emit({record: this.record, letter: this.letter});
+                    }
                 } else {
-                    hideModal('#tipPopupModal');
+                    let warningMessage = this.getVariMessage('COULD_NOT_CHNG_POP_INFO');
+                    this.showWarningMessage(warningMessage);
                 }
-            });
-        }
-        if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
-            this.onOkClicked.emit({record: this.record, letter: this.letter});
-        }
+            }
+        });
     }
 
-    allRequiredFieldsPopulatedForPopup() : boolean {
+    allRequiredFieldsPopulatedForPopup(elements: TipQaUiElement[]) : boolean {
         let requiredFieldsPopulated = true;
-        this.currentPopupInfo.elements.forEach(element => {
+        elements.forEach(element => {
             if (element.isRequired && isNullOrEmpty(this.currentPopupData[element.bindValue])) {
                 requiredFieldsPopulated = false;
+            }
+            if (lodash.size(element.subElements) > 0) {
+                requiredFieldsPopulated = requiredFieldsPopulated && this.allRequiredFieldsPopulatedForPopup(element.subElements);
             }
         });
         return requiredFieldsPopulated;
@@ -144,8 +193,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         return popupParams;
     }
 
-    showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxService.show(this.lang[msg] ? this.lang[msg] : msg, MESSAGE_DIALOG_BOX.OK);
+    showWarningMessage(msg: string) {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData(fromAuditTrail: boolean): Promise<string> {
@@ -156,17 +205,18 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 let params: TipPopupRequestDTO = {
                     "moduleSn": this.moduleSn,
                     "popupId": this.popupId,
-                    "businessUnit": this.record.businessUnit, 
+                    "businessUnit": this.record.businessUnit,
                     "letter": this.letter,
                     "moduleName": this.moduleType,
-                    "fromAuditTrail": fromAuditTrail, 
+                    "fromAuditTrail": fromAuditTrail,
                     "rStatus": "A",
                     "lineNumber": this.lineNumber
                 };
                 return this.tipPopupService.getTipPopupData(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
-                    } else {
+                    } 
+                    if (!data.message || data.messageType === 'info') {                        
                         if(fromAuditTrail) {
                             this.currentPopupHistDataList = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model] : [];
                         } else {
@@ -180,6 +230,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                                     this.dataModified();
                                 }
                             }
+                            this.isDataSaveEnabled = this.canSavePopupData();
                         }
                     }
                     resolve('');
@@ -205,9 +256,17 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
             });
         } else {
-            this.currentPopupInfo.elements.forEach(element => {
+            let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+            popupElements.forEach(element => {
                 if (element.elementType.toLowerCase().includes('dropdown')) {
                     this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
+                }
+                if (element.subElements) {
+                    element.subElements.forEach(subElement => {
+                        if(subElement.elementType.toLowerCase().includes('dropdown')){
+                            this.currentPopupData[subElement.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+subElement.dropdownselection,[]);
+                        }                     
+                    })
                 }
             });
         }
@@ -252,24 +311,42 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(this.isPreview) {
             return Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
-            if(this.currentPopupData.revision === 0) {
-                this.currentPopupData.revision = null;
-            }
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
         } else if( this.popupId === TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP) {
             this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
             this.currentPopupData.lineNumber = this.lineNumber;
+            Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
+            this.currentPopupData.lineNumber = this.lineNumber;
+            this.currentPopupData.ncLetter = this.letter;
+            Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
+        } else if(this.popupId === TIP_POPUP_IDS.CA_GENERIC_POPUP_2) {
+            this.currentPopupData.caLetter = this.letter;
+            Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+            this.currentPopupData.ncPn = this.additionalParams.recordProperties.get("ncPn");
+            this.currentPopupData.poLine = null;
+            Promise.resolve();
+        } else if(this.popupId === TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
+            return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
+                return this.fetchTextFromMtsn(this.moduleType, "extentText", "extentMtsn", false);
+            });
+        } else if(this.popupId === TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
+            this.currentPopupData.serialNumber = this.additionalParams.parentNcSerialNum;
+            this.currentPopupData.defectCode = this.additionalParams.parentNcDefectCode;
+            this.currentPopupData.defectCodeDesc = this.additionalParams.parentNcDefectCodeDesc;
+        } else if(this.popupId === TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
             Promise.resolve();
         } else {
             return Promise.resolve();
         }
     }
 
-    openTipPopup(params: {
-        popupId: number, screenIsViewOnly: boolean, letter?: string, record?: any,
-        isPreview?: boolean, isRequired?: boolean, additionalParams?: PopupAdditionalParamsType,
-        moduleSn?: number, lineNumber?: number
-    }) {
+    async openTipPopup(params: TipPopupParamsType) {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
@@ -282,13 +359,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.lineNumber = params.lineNumber;
         this.currentPopupInfo = this.tipPopupService.getPopupView(this);
         this.dataEdited = false;
+        this.isDataSaveEnabled = true;
 
-        this.getPopupData(false).then(() => {
-            return this.preparePopupSpecificData();
-        }).then(() => {
-            this.populateDropDownValues();
-            this.updateViews();
-        });
+        await this.getPopupData(false);
+        await this.preparePopupSpecificData();
+        this.populateDropDownValues();
+        this.updateViews();
 
         this.tipPopupService.validatePopupData(this).then(() => {
             setTimeout(() => {
@@ -298,7 +374,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             	}
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
-                    if (this.popupId ==TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 ) {
+                    if (this.popupId == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || this.popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
                         document.getElementById("tipPopupModalBody").classList.add("no-padding");
                     }
                 } else {
@@ -311,6 +387,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     clickPopupCancelFunction() {
         this.dataEdited = false;
         this.activeTabTitle?.classList.remove('active');
+        this.isDataSaveEnabled = true;
+        this.onCancelClicked.emit();
     }
 
     clickAudit() {
@@ -320,18 +398,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }).then(() => {
             this.currentPopupHistInfo = this.tipPopupService.getPopupView(this, true);
             this.updateViews(true);
-            this.auditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_CONTAINER;
-		    this.auditGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME;
-            this.auditGridConfig = this.prepareAuditTrailGridConfig();
-
-            setTimeout(() => {
-                showModal('#tipPopupAuditModal');
-                if (this.additionalParams && this.additionalParams.modalWidth) {
-                    document.getElementById("tipPopupAuditModalDialog").style.width = this.additionalParams.modalWidth;
-                } else {
-                    document.getElementById("tipPopupAuditModalDialog").style.width = "1000px";
-                }
-            }, 0);
+            this.setAuditTrailModalSettingsAndOpenAuditTrail(this.currentPopupHistInfo);
         });
     }
 
@@ -365,7 +432,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData.workCenter = selectedRow[0].workCenter;
         } else if ('wcCode' in this.currentPopupData) {
             this.currentPopupData.wcCode = selectedRow[0].workCenter;
-        } else if('workCenterResp' in this.currentPopupData) {
+        } else if('workCenterResp' in this.currentPopupData || this.popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             this.currentPopupData.workCenterResp = selectedRow[0].workCenter;
         }
         this.dataModified();
@@ -378,6 +445,25 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             };
             element.showFindForm(findFormParams);
         });
+    }
+
+    openLoginIdFindForm(loginIdFromRespForDefect : number): void{
+        this.loginIdFindForm.loadComponent().then(element => {
+            this.logInIdFoRespForDefect = loginIdFromRespForDefect;
+            element.showFindForm();
+        })
+    }
+
+    
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
+        if(this.logInIdFoRespForDefect == 1){
+            this.currentPopupData.respForDefect1 = rows[0].loginId;
+        }else{
+            this.currentPopupData.respForDefect2 = rows[0].loginId;
+        }
+        
+        this.dataModified();
     }
 
     locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
@@ -400,11 +486,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let updatedElements = [];
         elements.forEach((element) => {
             if(!isNullOrEmpty(element.subElements)) {
-                if(element.elementType === 'tippopuptabgroup') {
-                    updatedElements.push(...this.extractSubElements(element.subElements));
-                } else {
-                    updatedElements.push(...element.subElements);
-                }
+                updatedElements.push(...this.extractSubElements(element.subElements));
             } else {
                 updatedElements.push(element);
             }
@@ -412,11 +494,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         return updatedElements;
     }
 
-    prepareAuditTrailGridConfig(): TipGridConfig<any> {
+    prepareAuditTrailGridConfig(popupInfo: TipPopupUiElement): TipGridConfig<any> {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditGridContainer);
 
-        gridConfig.columns = this.currentPopupHistInfo.getAuditGridColumns(this.lang);
+        gridConfig.columns = popupInfo.getAuditGridColumns(this.lang);
 		gridConfig.height = 500;
         gridConfig.scrolling = {
             "mode": "standard"
@@ -428,6 +510,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
             e.component.endUpdate();
+            this.currentPopupHistData = e.component.getSelectedRowsData()[0];
         };
 
         gridConfig.onRowClick = (e: RowClickEvent) => {
@@ -444,7 +527,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     auditRecordChanged(record: any): Promise<void> {
         this.currentPopupHistData = record;
         this.copyCommonDataFromOrigToHist();
-        if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
+
+        if(isObjectNullOrEmpty(this.currentPopupHistData)) {
+            return Promise.resolve();
+        }
+
+        if (this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+            return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
+        } else if (this.popupId === TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
         } else {
             return Promise.resolve();
@@ -460,6 +550,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.currentPopupInfo.elements.forEach(element => {
             if (element.elementType.toLowerCase().includes('dropdown')) {
                 this.currentPopupHistData[element.dropdownselection + ""] = lodash.cloneDeep(this.currentPopupData[element.dropdownselection + ""]);
+            }
+            if (element.subElements) {
+                element.subElements.forEach(subElement => {
+                    if(subElement.elementType.toLowerCase().includes('dropdown')){
+                        this.currentPopupHistData[subElement.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+subElement.dropdownselection,[]);
+                    }                     
+                })
             }
         });
     }
@@ -509,6 +606,387 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.currentPopupData['qualDateFailure'] = yesterday;
         }
     }
+
+    canSavePopupData(): boolean {
+        if(this.popupId === TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
+            return !(this.lineNumber > 0 && this.currentPopupData.lineNumber == 0 && !isNullOrEmptyString(this.currentPopupData.ncLetter));
+        } else {
+            return true;
+        }
+    }
+
+    getVariMessage(keyFori18nTranslation: string) {
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
+        if (this.lang[translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.lang[translatedi18nPropertyValue];
+        }
+        return translatedi18nPropertyValue;
+    }
+
+    validatePopupDataBeforeSaving(): Promise<boolean> {
+        if(this.tipSharedService.stateInfoService.getCurrentState() == "app.nctypesetup.nctypesetuppopup") {
+            return Promise.resolve(true);
+        }
+
+        if(this.popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
+            return this.validateCaConclusionPopupDataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            return this.validatePredisp13PopupDataBeforeSaving();
+        }  else if(this.popupId == TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
+            return this.validateNcFailureLevelPopupDataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_WORK_CENTER_POPUP){
+            return this.validateNcWorkCenterPopupDataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7 && this.isRequired) {
+            return this.validateNcDisPopup7DataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_1){
+            return this.validateNcGenericPopup1DataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_7){
+            return this.validateNcPredsipPopup7DataBeforeSaving();
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    validatePredisp13PopupDataBeforeSaving() :  Promise<boolean> {
+        if(isNullOrUndefined(this.currentPopupData["departmentResp"])){
+            let errorMessage = this.getVariMessage("VALIDATETE_DEPARTMENT_BELIEVED_RESPONSIBLE").replace('%s%',this.currentPopupData["ncLetter"] );
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
+
+        return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["respForDefect1"], 1).then(validateOption1 => {
+            if (validateOption1) {
+                return this.validateLoginIdforPredisPopup13Option(this.currentPopupData["respForDefect2"], 2).then(validateOption2 => {
+                    if (validateOption2) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                });
+            } else {
+                return false;
+            }
+        });
+    }
+
+    validateLoginIdforPredisPopup13Option(optionLoginId: string, optionId: number): Promise<boolean> {
+        if (isNullOrEmptyString(optionLoginId)) {
+            return Promise.resolve(true);
+        } else {
+            let params: FindFormLoginIdRequestDTO = {
+                "loginId":      optionLoginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
+                data = data.body;
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    return this.showWarningMessage(warningMessage).then(() => {
+                        return false; 
+                    });
+                } else {
+                    if (!data.loginIdList || data.loginIdList.length == 0) {
+                        let warningMessage = this.lang['ENTER_VALID_RESPONSIBLE_FOR_DEFECT'].replace('%s%', ''+optionId);
+                        return this.showWarningMessage(warningMessage).then(() => {
+                            return false; 
+                        });
+                    } else {
+                        return Promise.resolve(true);
+                    }
+                }
+            });
+        }
+    }
+    
+    validateNcFailureLevelPopupDataBeforeSaving(): Promise<boolean> {
+        if(this.isRequired && this.currentPopupData.compLvlFaultCorrected == 'O') {
+            let errorMessage = this.getVariMessage("IF_THE_POPUP_SET_MUST_COMPLETE_THEN_THE_FAULT_CORRECTED_MUST_BE_SET_TO_YES_OR_NO");
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
+        //validate Sub-Assembly Level Failure fields
+        let isValidationFailed = false;
+        let dataExistCount: number = 0;
+        let subLvlvalidationFieldList: string[] = ["subLvlDefectCode", "subLvlCauseCode", "subLvlPartNumber", "subLvlSerialNum", "subLvlFailureDesc"];
+        subLvlvalidationFieldList.forEach(subLvlField => {
+            if (!isNullOrEmptyZeroAsNotNull(this.currentPopupData[subLvlField])) {
+                dataExistCount++;
+            }
+        });
+        if (dataExistCount > 0 && subLvlvalidationFieldList.length != dataExistCount) {
+            isValidationFailed = true;
+            let errorMessage = this.getVariMessage("SUB_ASSEMBLY_LEVEL_FAILURE_NO_DATA_MESSAGE");
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        } else if (!isNullOrEmptyZeroAsNotNull(this.currentPopupData['compLvlDefectCode']) && isNullOrEmptyZeroAsNotNull(this.currentPopupData['compLvlPartNumber'])) {
+            //validate Component Level Failure Fields
+            let defectCodeLabel = this.getVariMessage("DEFECT_CODE");
+            let partNumberLabel = this.getVariMessage("PART_NUMBER");
+            let errorMessage = this.getVariMessage("COMPONENT_LEVEL_FAILURE_NO_DATA_MESSAGE");
+            errorMessage = errorMessage.replace("%1%", defectCodeLabel);
+            errorMessage = errorMessage.replace("%2%", partNumberLabel);
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    validateNcWorkCenterPopupDataBeforeSaving() : Promise<boolean>{
+        let workCenterResp = this.currentPopupData["workCenterResp"];
+        if(isNullOrEmpty(workCenterResp)){
+            if (this.isRequired) {
+                let warningMessage = this.lang['RESP_WORK_CENTER_NEEDS_TO_BE_POPULATED'];
+                return this.showWarningMessage(warningMessage).then(() => {
+                    return false;
+                });
+            } else {
+                return Promise.resolve(true);
+            }
+        }
+        else {
+            let params : FindFormWorkCenterRequestDTO = {
+                "workCenter" : workCenterResp, 
+                "rStatus" : 'A', 
+                "businessUnit" : this.userData.businessUnit
+            };
+            return firstValueFrom(this.angularDataService.findWorkCenterList(params)).then(data => {
+                data = data.body;
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    return this.showWarningMessage(warningMessage).then(() => {
+                        return false; 
+                    });
+                } else {
+                    if (!data.workCenterList || data.workCenterList.length == 0) {
+                        let warningMessage = this.lang['ENTER_A_VALID_RESPONSIBLE_WORK_CENTER'];
+                        return this.showWarningMessage(warningMessage).then(() => {
+                            return false; 
+                        });
+                    } else {
+                        return Promise.resolve(true);
+                    }
+                }
+            });
+        }
+    }
+
+    validateCaConclusionPopupDataBeforeSaving(): Promise<boolean> {
+        if(!this.isRequired) {
+            return Promise.resolve(true);
+        }
+
+        let emptyCodeList = [];
+        if (isNullOrUndefined(this.currentPopupData["validationRequired"])) {
+            emptyCodeList.push(this.getVariMessage("VALIDATION_REQUIRED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["verified"])) {
+            emptyCodeList.push(this.getVariMessage("VERIFIED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["caEffectivityRequired"])) {
+            emptyCodeList.push(this.getVariMessage("CA_EFFECTIVITY_REQUIRED"));
+        }
+        if (isNullOrUndefined(this.currentPopupData["adverseEffectOnDevice"])) {
+            emptyCodeList.push(this.getVariMessage("ADVERSE_EFFECT_ON_DEVICE"));
+        }
+
+        if(emptyCodeList.length == 0) {
+            return Promise.resolve(true);
+        } else {
+            let errorMessage = this.getVariMessage("NO_CODE_POPULATED_FOR_POPUP").replace('%1%', emptyCodeList.join(", "));
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
+    }
+
+    validateNcDisPopup7DataBeforeSaving(): Promise<boolean> {
+        if(!this.isRequired) {
+            return Promise.resolve(true);
+        }
+
+        let emptyCodeList = [];
+        if (isNullOrUndefined(this.currentPopupData["supplierResp"])) {
+            emptyCodeList.push(this.getVariMessage("SUPPLIER_RESP_DEF_REQ"));
+        }
+
+        if(emptyCodeList.length == 0) {
+            return Promise.resolve(true);
+        } else {
+            let errorMessage = this.getVariMessage("NO_CODE_POPULATED_FOR_POPUP").replace('%1%', emptyCodeList.join(", "));
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
+    }
+
+    drilldown() {
+        if(this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
+            this.showInfoDrilldownFrom(this.currentPopupData["whoModified"], this.getVariMessage("REVISED_BY"), INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
+    }
+
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
+        if(!isNullOrUndefinedOrOnlySpaces(fieldData) && type != null) {
+            this.infoDrillDownComponent.loadComponent().then(element => {
+                let params: InfoDrilldownRequestDTO = {
+                    "drilldownValue":  fieldData,
+                    "drilldownValue2": fieldData2,
+                    "businessUnit":    this.userData.businessUnit,
+                    "drilldownType":   type
+                };
+                element.showInfoDrilldown(caption, params);
+            })
+        }
+    }
+
+    openPartNumberFindForm(selectedFieldForFindForm: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.partNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        })
+    }
+
+    partNumberFindFormClickOK(selectedRow: PartNumberFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].partNumber;
+        
+        this.dataModified();
+    }
+
+    openDefectCodeFindForm(selectedFieldForFindForm: string, selectedFieldDesc: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.selectedFieldDesc = selectedFieldDesc;
+        this.defectCodeFindForm.loadComponent().then(element => {
+            element.showFindForm(false, {"moduleType": this.moduleType});
+        })
+    }
+
+    defectCodeFindFormClickOK(selectedRow: DefectCodeFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].defectCode;
+        this.currentPopupData[this.selectedFieldDesc] = selectedRow[0].defLongDesc;
+
+        this.dataModified();
+    }
+
+    openCauseCodeFindForm(selectedFieldForFindForm: string, selectedFieldDesc: string) {
+        this.selectedFieldForFindForm = selectedFieldForFindForm
+        this.selectedFieldDesc = selectedFieldDesc;
+        this.causeCodeFindForm.loadComponent().then(element => {
+            element.showFindForm(this.moduleType, false);
+        })
+    }
+
+    causeCodeFindFormGridClickOK(selectedRow: CauseCodeFindFormEvent) {
+        this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].causeCode;
+        this.currentPopupData[this.selectedFieldDesc] = selectedRow[0].causeLongDesc;
+
+        this.dataModified();
+    }
+
+    setAuditTrailModalSettingsAndOpenAuditTrail(popupInfo: TipPopupUiElement): void {
+        this.auditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_CONTAINER;
+        this.auditGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME;
+        this.auditGridConfig = this.prepareAuditTrailGridConfig(popupInfo);
+        this.setAuditModalOkButtonText();
+
+        setTimeout(() => {
+            showModal('#tipPopupAuditModal');
+            if (this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+                document.getElementById("tipPopupAuditModalDialog").style.width = "1200px";
+            } else if (this.additionalParams && this.additionalParams.modalWidth) {
+                document.getElementById("tipPopupAuditModalDialog").style.width = this.additionalParams.modalWidth;
+            } else {
+                document.getElementById("tipPopupAuditModalDialog").style.width = "1000px";
+            }
+        }, 0);
+    }
+
+    showSupplierPartGrid(): void {
+        this.currentPopupHistDataList = this.currentPopupData.supplierPoList;
+        this.additionalParams.showFieldsAboveAuditGrid = true;
+        this.setAuditTrailModalSettingsAndOpenAuditTrail(this.currentPopupInfo);
+    }
+
+    auditGridOkClicked(): void {
+        if(this.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+            this.currentPopupData.supplier = this.currentPopupHistData.supplier;
+            this.currentPopupData.poNumber = this.currentPopupHistData.poNumber;
+            this.currentPopupData.poLine = this.currentPopupHistData.poLine;
+            this.dataModified();
+        }
+    }
+
+    setAuditModalOkButtonText(): void {
+        if(this.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
+            this.auditModalButtonText = this.getVariMessage("APPLY");
+        } else {
+            this.auditModalButtonText = this.getVariMessage("OK");
+        }
+    }
+
+    toggleRedBorder(): void {
+        if(this.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7 && this.isRequired) {
+            let newRequiredFieldIds: TipQaUiElementId[] = ["ncDisPop9SiteCode", "ncDisPop9Supplier", "ncDisPop9PONumber", "ncDisPop9POLineNum"];
+            this.currentPopupInfo.elements.forEach((element) => {
+                if(newRequiredFieldIds.includes(element.id)) {
+                    element.isRequired = this.currentPopupData.supplierResp == "T";
+                }
+            });
+            this.dataModified();
+        }
+        this.updateViews();
+    }
+
+    validateNcGenericPopup1DataBeforeSaving() {
+        if(!this.isRequired) {
+            return Promise.resolve(true);
+        }
+        if(isNullOrUndefined(this.currentPopupData["techIdTest"])){
+            let errorMessage = this.getVariMessage("TEST_TECH_STAMP_NOT_POPULATED").replace('%s%',this.currentPopupData["ncLetter"] );
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    validateNcPredsipPopup7DataBeforeSaving() {
+        if(!this.isRequired) {
+            return Promise.resolve(true);
+        }
+
+        let doesEmptyRequiredFieldExists: boolean = false;
+        if (isNullOrEmptyZeroAsNotNull(this.currentPopupData["inspectionType"])) {
+            doesEmptyRequiredFieldExists = true;
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["workCenter"])) {
+            doesEmptyRequiredFieldExists = true;
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["escapeType"])) {
+            doesEmptyRequiredFieldExists = true;
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["shopResp"])) {
+            doesEmptyRequiredFieldExists = true;
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["respForDefect"])) {
+            doesEmptyRequiredFieldExists = true;
+        } else if(isNullOrEmptyZeroAsNotNull(this.currentPopupData["comOrMil"])) {
+            doesEmptyRequiredFieldExists = true;
+        }
+
+        if(!doesEmptyRequiredFieldExists) {
+            return Promise.resolve(true);
+        } else {
+            let errorMessage = this.getVariMessage("REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP").replace('%s%', this.letter);
+            return this.showWarningMessage(errorMessage).then(() => {
+                return false;
+            });
+        }
+    }
 }
 
 export type TipPopupUiElement = {
@@ -534,4 +1012,21 @@ export type PopupAdditionalParamsType = {
     popupCodeSetupData?: PopupSetupResponseDTO;
     modalWidth?: string;
     dropDownData?: any;
+    parentNcSerialNum?: string;
+    parentNcDefectCode?: string;
+    parentNcDefectCodeDesc?: string;
+    showFieldsAboveAuditGrid?: boolean;
+    recordProperties?: Map<string, any>;
+}
+
+export type TipPopupParamsType = {
+    popupId: number;
+    screenIsViewOnly: boolean; 
+    letter?: string; 
+    record?: any;
+    isPreview?: boolean; 
+    isRequired?: boolean; 
+    moduleSn?: number; 
+    lineNumber?: number;
+    additionalParams?: PopupAdditionalParamsType;
 }

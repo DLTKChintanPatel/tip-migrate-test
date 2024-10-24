@@ -1,6 +1,6 @@
 import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
-import {isNullOrEmpty} from "./objectUtils";
+import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { dateToFrmtDate } from "./dateUtils";
@@ -208,5 +208,57 @@ export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[
         }
     });
     return params;
+}
+
+export function viewMoreViewLessFeature (container: any, options: any, columnName: string, maxLength: number) {
+    // Function to update the content in the grid based on the state
+    const updateContent = () => {
+        let content = options.data[columnName];
+        if (isNullOrUndefined(content)) {
+            content = '';
+        }
+        const rowData = options.data;
+        container.innerHTML = '';
+        const isExpanded = rowData.isExpanded;
+        const displayText = isExpanded ? content : content.slice(0, maxLength);
+        const textElement = document.createElement('span');
+        textElement.style.whiteSpace = 'pre-wrap';
+        textElement.textContent = displayText;
+        container.append(textElement);
+
+        if (content.length > maxLength) {
+            const toggleLink = document.createElement('a');
+            toggleLink.style.marginLeft = '5px';
+            toggleLink.style.setProperty("color", "#000000", "important");
+            toggleLink.style.textDecoration = 'underline';
+            toggleLink.innerText = isExpanded ? 'View Less' : 'View More';
+            toggleLink.href = '#';
+            toggleLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                rowData.isExpanded = !rowData.isExpanded;
+                updateContent();
+            });
+            container.append(toggleLink);
+        }
+    };
+
+    updateContent();
+}
+
+export function prepareSingularMessage(notFoundFieldLabels: string[], vari: any): string {
+    let warningMessage = '';
+    if (notFoundFieldLabels.length > 1) {
+        let fieldList = '';
+        notFoundFieldLabels.forEach(fieldLabel => {
+            fieldList += "\t\t" + fieldLabel + '\n';
+        });
+        fieldList += '\n';
+        let multiFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        warningMessage = multiFieldMessage.replace("%1%", fieldList);
+    } else {
+        let singleFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        warningMessage = singleFieldMessage.replace("%1%", notFoundFieldLabels[0]);
+    }
+    return warningMessage;
 }
 
