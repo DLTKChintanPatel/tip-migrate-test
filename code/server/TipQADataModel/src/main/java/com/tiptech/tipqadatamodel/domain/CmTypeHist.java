@@ -55,6 +55,7 @@ public class CmTypeHist extends DomainBase {
     private String notifiTempltTaskCompleted;
     private String notifiTempltReassigned;
     private String sendEmailReassigned;
+    private String requireCommentOnDateExtended;
 
     //comments
     private Long commentsMtsn;
@@ -1037,5 +1038,13 @@ public class CmTypeHist extends DomainBase {
 
     public void setFlowOverChangeDescription(String flowOverChangeDescription) {
         this.flowOverChangeDescription = flowOverChangeDescription;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
