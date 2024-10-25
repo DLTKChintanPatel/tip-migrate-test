@@ -4,10 +4,6 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { Enums } from "../../common/enums-angular";
 
-export interface reasonDateExtendedModalClosedEvent {
-    reason: string;
-    okClicked: boolean;
-}
 
 @Component({
     selector: 'tip-task-plan-common',
@@ -16,7 +12,7 @@ export interface reasonDateExtendedModalClosedEvent {
 export class TipTaskPlanCommonComponent {
     vari?: any;
     reasonDateExtended = model<string>('');
-    onReasonDateExtendedModalClosed = output<reasonDateExtendedModalClosedEvent>();
+    onReasonDateExtendedModalClosed = output<ReasonDateExtendedModalClosedEvent>();
 
     constructor(public tipSharedService: TipSharedService) {
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -36,8 +32,7 @@ export class TipTaskPlanCommonComponent {
     }
 
     reasonDateExtendedCancel(): void {
-        const warningMessage = this.getVariMessage('REASON_DATE_EXTENDED_REQUIRED_MESSAGE');
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.showOkWarningMessage('REASON_DATE_EXTENDED_REQUIRED_MESSAGE').then(() => {
             this.emitModlaClosedEvent('', false);
         });        
     }
@@ -57,4 +52,13 @@ export class TipTaskPlanCommonComponent {
     getVariMessage(message: string): string {
         return getVariMessage(this.vari, message);
     }
+
+    showOkWarningMessage(message: string): Promise<string> {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), new Enums().MESSAGE_DIALOG_BOX.OK);
+    }
+}
+
+export type ReasonDateExtendedModalClosedEvent = {
+    reason?: string;
+    okClicked?: boolean;
 }
