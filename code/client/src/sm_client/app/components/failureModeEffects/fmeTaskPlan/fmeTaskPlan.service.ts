@@ -319,7 +319,7 @@ export class FmeTaskPlanService {
                     {
                         "alignment":    'left',
                         "dataField":    'reasonDateExtended',
-                        "caption":      lang.DATE_EXTENDED,
+                        "caption":      lang.REASON_DATE_EXTENDED,
                         "allowEditing": false,
                         "cellTemplate": function(container, options) {
                             viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
