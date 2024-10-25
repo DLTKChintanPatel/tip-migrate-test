@@ -163,6 +163,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     ngOnInit(): void {
         super.onInit();
+        this.autoSelectedRowOnPrevent = false;
 
         this.subscribeToEventQueueService( this.domain, "APQ_RECORD_CHANGED", () => {
             if (this.isModified) {
