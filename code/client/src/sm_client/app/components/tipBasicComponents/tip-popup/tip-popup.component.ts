@@ -328,7 +328,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
             this.currentPopupData.ncPn = this.additionalParams.recordProperties.get("ncPn");
-            this.currentPopupData.poLine = null;
+            this.toggleRedBorder();
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
@@ -936,7 +936,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             let newRequiredFieldIds: TipQaUiElementId[] = ["ncDisPop9SiteCode", "ncDisPop9Supplier", "ncDisPop9PONumber", "ncDisPop9POLineNum"];
             this.currentPopupInfo.elements.forEach((element) => {
                 if(newRequiredFieldIds.includes(element.id)) {
-                    element.isRequired = this.currentPopupData.supplierResp == "T";
+                    element.drawRedBorder = this.currentPopupData.supplierResp == "T";
                 }
             });
             this.dataModified();
