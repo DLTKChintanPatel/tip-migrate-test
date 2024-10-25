@@ -39,7 +39,7 @@ import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 
 @Component({
     selector: 'fme-task-plan',
@@ -993,8 +993,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         return true;
     }
 
-    reasonDateExtendedModalOkClicked(reasonDateExtended: string): void {
-        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtended;
+    reasonDateExtendedModalOkClicked(reasonDateExtended: ReasonDateExtendedModalClosedEvent): void {
+        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtended.reason;
         this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
         this.saveTaskPlans();
     }

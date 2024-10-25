@@ -4,7 +4,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { Enums } from "../../common/enums-angular";
 
-export interface reasonDateExtendedModalClosedEvent {
+export interface ReasonDateExtendedModalClosedEvent {
     reason: string;
     okClicked: boolean;
 }
@@ -16,7 +16,7 @@ export interface reasonDateExtendedModalClosedEvent {
 export class TipTaskPlanCommonComponent {
     vari?: any;
     reasonDateExtended = model<string>('');
-    onReasonDateExtendedModalClosed = output<reasonDateExtendedModalClosedEvent>();
+    onReasonDateExtendedModalClosed = output<ReasonDateExtendedModalClosedEvent>();
 
     constructor(public tipSharedService: TipSharedService) {
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
