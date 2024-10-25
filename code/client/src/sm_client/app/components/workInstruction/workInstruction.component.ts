@@ -26,8 +26,9 @@ import { map } from 'rxjs/operators';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 
 @Component({
 	selector: 'work-instruction',
@@ -1152,6 +1153,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.isChangeCommentsEdited = false;
                         this.domain.workInstructions.selectedWo = data.workOrder;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                        this.updateDmWhereUsedList();
                         this.setHeader();
                         this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
                     }
@@ -1182,6 +1184,20 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     isCommentsSaveCancelButtonDisabled(): boolean {
         return this.isChangeCommentsDisabled() || !this.isChangeCommentsEdited;
+    }
+
+    updateDmWhereUsedList(): void {
+        let selectedWo: any = this.domain.workInstructions.selectedWo;
+        let settings: TipAttachmentSettings = this.changeCommentsAttachmentComponent.settings;
+
+        settings.prevAttachGrp = settings.attachmentGrp;
+        settings.attachmentGrp = selectedWo.attachGrpChangeComments;
+
+        settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(
+            "WO", selectedWo.partNumber, null, "W/O Change Comments", selectedWo.workOrder
+        );
+
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.changeCommentsAttachmentComponent]);
     }
 }
 
