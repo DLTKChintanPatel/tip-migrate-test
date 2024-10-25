@@ -328,6 +328,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
             this.currentPopupData.ncPn = this.additionalParams.recordProperties.get("ncPn");
+            this.toggleRedBorder();
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
