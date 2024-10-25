@@ -11,6 +11,8 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { viewMoreViewLessFeature } from "src/sm_client/app/utils/tipUtils";
+import { ApqTaskPlanComponent } from "./apqTaskPlan.component";
 @Injectable({
     providedIn: "root"
 })
@@ -97,7 +99,9 @@ export class ApqTaskPlanService {
         return columns;
     }
 
-    getApqTaskPlanGridColumns ( lang, apqType: ApqTypeHist ) {
+    getApqTaskPlanGridColumns (self: ApqTaskPlanComponent, apqType: ApqTypeHist) {
+        const lang = self.vari[0];
+
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -192,7 +196,20 @@ export class ApqTaskPlanService {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
                 "caption":   lang.DATE_EXTENDED,
-                "dataType":  "date"
+                "dataType":  "date",
+                "setCellValue": function (rowData, value, currentRowData) {
+                    self.isModified = true;
+                    this.defaultSetCellValue(rowData, value, currentRowData);
+                }
+            },
+            {
+                "alignment":    'left',
+                "dataField":    'reasonDateExtended',
+                "caption":      lang.REASON_DATE_EXTENDED,
+                "allowEditing": false,
+                cellTemplate: (container, options) => {
+                    viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                }
             },
             {
                 "alignment": 'center',

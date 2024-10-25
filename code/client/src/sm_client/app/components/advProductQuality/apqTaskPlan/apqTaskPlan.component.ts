@@ -45,6 +45,9 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
+import { TipTaskPlanCommonComponent, reasonDateExtendedModalClosedEvent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
+import { element } from "angular";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -110,6 +113,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
     taskPlanGridDataCopy: ApqTaskPlanDTO[];  
+    updateDateExtendedReasonFunc?: (event: reasonDateExtendedModalClosedEvent) => Promise<void>;
+    autoSelectedRowOnPrevent: boolean = false;
     zoomDataSource: any = {
         "taskDescText": ""
     };
@@ -130,6 +135,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild('taskDescriptionAttachmentComponent') taskDescriptionAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('taskResultAttachmentComponent') taskResultAttachmentComponent: TipAttachmentBarComponent;
+
+    taskPlanCommonComponent = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonComponentInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommonComponent.componentSetter(element);
+    }
     
     constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
@@ -156,7 +166,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         this.subscribeToEventQueueService( this.domain, "APQ_RECORD_CHANGED", () => {
             if (this.isModified) {
-                this.saveTaskPlans().then( () => {
+                this.triggerTaskPlanSave().then( () => {
                     this.isModified = false;
                     this.initializeScreen(true);
                 });
@@ -251,7 +261,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 			module: "APQ",
 			container: this.apqTaskCodeGridContainer,
 			gridCanEdit: this.gridCanEdit,
-			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this.vari[0], this.domain.apqData.apqType),
+			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this, this.domain.apqData.apqType),
 			taskPlanGridDataName: "apqTaskPlanGridData",
 			taskPlanGridName: "apqTaskPlanGrid",
 			gridHelper: this.apqTaskPlanGridHelper,
@@ -329,18 +339,18 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
                 console.log("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
-                if ( ( this.selectedApqTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
+                if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
                     this.selectedApqTaskPlanRowIndex = currentRow;
-                    if (this.isModified) {
-                        this.isModified = false;
+                    if (this.isModified && !this.autoSelectedRowOnPrevent) {
                         e.component.saveEditData().then( () => {
-                            this.saveTaskPlans().then( () => {
+                            this.triggerTaskPlanSave().then( () => {
                                 console.log("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
                                 e.component.selectRowsByIndexes([currentRow]);
                                 this.updateViews();
                             });
                         } );
                     } else {
+                        this.autoSelectedRowOnPrevent = false;
                         this.updateViews();
                     }
                 }
@@ -350,7 +360,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             $log.info( 'onRowRemoved', e );
             e.component.saveEditData();
             this.isModified = true;
-            this.saveTaskPlans(  );
+            this.triggerTaskPlanSave();
         };
 
         gridConfig.onRowPrepared = ( e ) => {
@@ -542,7 +552,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.selectedApqTaskPlanRowIndex != -1) {
             dataGrid.selectRows([this.apqTaskPlanGridData[this.selectedApqTaskPlanRowIndex]], false);
         }
-        this.saveTaskPlans();
+        this.triggerTaskPlanSave();
     }
 
     isOkToCompleteTask(row: ApqTaskPlanDTO) {
@@ -564,7 +574,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (row && this.isOkToCompleteTask(row)) {
             row.taskReopening = row.taskComplete;
             row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-            this.saveTaskPlans();
+            this.triggerTaskPlanSave();
         }
     }
 
@@ -578,7 +588,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 row.approvedBy = "";
                 row.dateApproved = null;
             }
-            this.saveTaskPlans();
+            this.triggerTaskPlanSave();
         }
     }
 
@@ -597,13 +607,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    saveTaskPlans(fromInsertTask?: boolean, isSaveButtonClicked: boolean = false) {
+    triggerTaskPlanSave(isSaveButtonClicked: boolean = false): Promise<void> {
         let errorMsg = "";
-        let validationMsg = "";
         let failedRowData = null;
-        let validateAssignedToDueDateWpflag = false;
-        this.apqTaskPlanGridData.forEach(row => {
-            if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
+        let updatedDateExtendedIndex = -1;
+
+        this.apqTaskPlanGridData.forEach((row, index) => {
+            if(this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
@@ -611,47 +621,89 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 if (!failedRowData) {
                     failedRowData = row;
                 }
+            } 
+            
+            const requireDateExtendedReason = (!listNullOrEmpty(this.taskPlanGridDataCopy) && this.taskPlanGridDataCopy.length >= index - 1)
+                                                ? !lodash.isEqual(this.taskPlanGridDataCopy[index].dateExtended, row.dateExtended)
+                                                : !isNullOrEmpty(row.dateExtended);
+
+            if(updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
+                    updatedDateExtendedIndex = index;
             }
-          
         });
         
-        if (errorMsg.length > 0 ) {
+        if(!isNullOrEmpty(errorMsg)) {
             errorMsg = errorMsg.slice(2);
             let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
-            return this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.isModified = false;
-                let dataGrid = this.apqTaskPlanGrid.getGridInstance();
-                let index = dataGrid.getRowIndexByKey(failedRowData);
-                dataGrid.focus(dataGrid.getCellElement(index, 'dateActionDue'));
-                dataGrid.editCell(index, "dateActionDue");
-                return false;
+            this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.refocusGridRow(failedRowData, 'dateActionDue', true);                
+            });
+        } else if(this.domain.getApqType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
+            this.updateDateExtendedReasonFunc = this.curriedSaveTaskPlans(isSaveButtonClicked, updatedDateExtendedIndex);
+            this.taskPlanCommonComponent.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();
             });
         } else {
-            this.populateManualCompletionTaskCompleteFlag();
-            return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
-                let request: ApqTaskPlanSaveRequestDTO = {
-                    "apqsn":              this.apqRecord.apqsn,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "recordBusinessUnit": this.apqRecord.businessUnit,
-                    "apqTaskPlans":       this.apqTaskPlanGridData,
-                };
-                this.formatDatesToStringTaskPlan(request.apqTaskPlans);
-                return firstValueFrom(this.apqTaskPlanService.saveApqTaskPlans(request)).then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return false
-                    } else {
-                        this.forceLoadApqTaskRelatedMemo = true;
-                        this.isModified = false;
-                        this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
-                        this.updateDmWhereUsedList();
-                        this.prepareApqTaskPlanGridData(isSaveButtonClicked);
-                        this.setCurrentSelectedTask(this.apqTaskPlanGridData);
-                        return true;
-                    }
-                });
+            return this.saveTaskPlans(isSaveButtonClicked);
+        }
+
+        return Promise.resolve();
+    }
+
+    curriedSaveTaskPlans(isSaveButtonClicked: boolean = false, dateExtendedUpdatedRowIndex: number = 0): (event: reasonDateExtendedModalClosedEvent) => Promise<void> {
+        return function ({ reason, okClicked }: reasonDateExtendedModalClosedEvent): Promise<void> {
+            if(dateExtendedUpdatedRowIndex != -1) {
+                if(okClicked) {
+                    this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
+                    this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].requireDateExtendedReason = false;
+                } else {
+                    this.refocusGridRow(this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex], '', false);
+                    return Promise.resolve();
+                }             
+            }
+
+            return this.saveTaskPlans(isSaveButtonClicked);
+        }
+    }
+
+    saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<void> {
+        this.populateManualCompletionTaskCompleteFlag();
+        return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
+            let request: ApqTaskPlanSaveRequestDTO = {
+                "apqsn":              this.apqRecord.apqsn,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "recordBusinessUnit": this.apqRecord.businessUnit,
+                "apqTaskPlans":       this.apqTaskPlanGridData,
+            };
+            this.formatDatesToStringTaskPlan(request.apqTaskPlans);
+            return firstValueFrom(this.apqTaskPlanService.saveApqTaskPlans(request)).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.forceLoadApqTaskRelatedMemo = true;
+                    this.isModified = false;
+                    this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                    this.updateDmWhereUsedList();
+                    this.prepareApqTaskPlanGridData(isSaveButtonClicked);
+                    this.setCurrentSelectedTask(this.apqTaskPlanGridData);
+                }
             });
+        });
+    }
+
+    refocusGridRow(focusedRowData: ApqTaskPlanDTO, focusedCellKey: string, shouldEditCell: boolean = false): void {
+        this.autoSelectedRowOnPrevent = true;
+
+        let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+        let index = dataGrid.getRowIndexByKey(focusedRowData);
+        dataGrid.selectRowsByIndexes([index]);
+
+        if(!isNullOrEmpty(focusedCellKey)) {
+            dataGrid.focus(dataGrid.getCellElement(index, focusedCellKey));
+        }
+        if(shouldEditCell) {
+            dataGrid.editCell(index, focusedCellKey);
         }
     }
 
@@ -880,7 +932,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     saveButtonClick() {
         let dataGrid = this.apqTaskCodeGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans(false, true);
+            this.triggerTaskPlanSave(true);
         });
     }
 
@@ -989,7 +1041,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             });
             this.apqTaskPlanGridData.push(taskObject);
         }
-        this.saveTaskPlans(true);
+        this.triggerTaskPlanSave();
     }
 
     findLastSequenceNumber() {
