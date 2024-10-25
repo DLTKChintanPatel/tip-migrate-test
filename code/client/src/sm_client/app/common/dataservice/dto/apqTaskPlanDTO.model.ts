@@ -6,4 +6,5 @@ export interface ApqTaskPlanDTO extends ApqTaskPlan {
     index?: number;
     taskPlanText?: string;
     taskResultText?: string;
+    isExpanded?: boolean;
 }
