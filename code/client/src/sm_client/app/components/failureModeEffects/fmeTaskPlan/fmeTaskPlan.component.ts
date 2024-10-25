@@ -39,6 +39,7 @@ import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 
 @Component({
     selector: 'fme-task-plan',
@@ -97,6 +98,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
+    }
+
+    taskPlanCommon = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommon.componentSetter(element);
     }
 
     constructor(public fmeTaskPlanService: FmeTaskPlanService, 
@@ -979,26 +985,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         if (isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.reasonDateExtended = '';
-            showModal('#reasonDateExtendedModal');
+            this.taskPlanCommon.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();   
+            });
             return false;
         }
         return true;
     }
 
-    reasonDateExtendedModalOkClicked(): void {
-        if (this.reasonDateExtended.trim() == '') {
-            this.reasonDateExtendedCancel();
-        } else {
-            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
-            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-            hideModal('#reasonDateExtendedModal');
-            this.saveTaskPlans();
-        }
-    }
-
-    reasonDateExtendedCancel(): void {
-        this.warningMessage = this.getVariMessage("REASON_DATE_EXTENDED_REQUIRED_MESSAGE");
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    reasonDateExtendedModalOkClicked(reasonDateExtended: string): void {
+        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtended;
+        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+        this.saveTaskPlans();
     }
 
     saveTaskPlans() {
