@@ -1935,7 +1935,7 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue()) {
             NcGenericPop7 ncGenericPop7 = popupData.getNcGenericPop7List().get(0);
             GDllCodes siteCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 7L, ncGenericPop7.getSiteCode());
-            GDllCodes inspectionCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 8L, ncGenericPop7.getSiteCode());
+            GDllCodes inspectionCode = gDllCodesDAO.getGDllCodesByCodeId(ncGenericPop7.getBusinessUnit(), 8L, ncGenericPop7.getInspectionCode());
             popupData.getNcGenericPop7List().get(0).setSiteCodeDesc(!isNull(siteCode) ? siteCode.getCodeDesc() : null);
             popupData.getNcGenericPop7List().get(0).setInspectionCodeDesc(!isNull(inspectionCode) ? inspectionCode.getCodeDesc() : null);
             letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
@@ -2119,7 +2119,6 @@ public class NonconformanceReportService {
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber(), nclineCls.getBusinessUnit()));
                  addPurPopupDataNcClosureLetter(letter, popupData, ncType.getTypePurchPopup());
              }
-
             closureData.add(letter);
         }
         if(printIfNoData && closureData.isEmpty()) {
@@ -2181,6 +2180,12 @@ public class NonconformanceReportService {
             letter.setNcWorkCenterPopupList(popupData.getNcWorkCenterPopupList());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PURCHASING_POPUP_1.getValue()){
             letter.setNcPdPopups(popupData.getNcPdPopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue()){
+            if (popupData.getNcDisPopupList().size() == 0) {
+                letter.setNcDisPopupDataList(new ArrayList<>(Collections.singletonList(new NcDisPopup())));
+            } else {
+                letter.setNcDisPopupDataList(popupData.getNcDisPopupList());
+            }
         }
     }
 
