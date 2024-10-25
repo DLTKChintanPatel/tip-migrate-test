@@ -13,11 +13,12 @@ import { PreventionControlFindFormModule } from "../../common/findFormAngular/pr
 import { FailureModeFindFormModule } from "../../common/findFormAngular/failureModeFindForm/failureModeFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxTextBoxModule } from "devextreme-angular";
+import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
     imports: [
         CommonModule, 
-        FormsModule,
+        FormsModule,    
         UIRouterModule.forChild({
             states: [fmeTaskPlanState]
         }),
@@ -30,6 +31,7 @@ import { DxTextBoxModule } from "devextreme-angular";
         FailureModeFindFormModule,
         ReassigneeFindFormModule,
         DxTextBoxModule,
+        TipTaskPlanCommonModule
     ],
     declarations: [FmeTaskPlanComponent]
 })
