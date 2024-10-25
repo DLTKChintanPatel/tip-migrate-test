@@ -1585,7 +1585,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     process(): void {
-        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, null, this.ncType.typeDisPopup)) {
+        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, this.ncType.typeDisPopup == TIP_POPUP_IDS.NC_DISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null, this.ncType.typeDisPopup)) {
             return;
         }
         if (!this.useDispositionManager) {
@@ -6520,7 +6520,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             
             
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
+            this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
@@ -6533,8 +6533,18 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
     }
 
-    isPopupViewOnly() {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWd === 'F' && this.ncRecord.ncStatus != 'WD');
+    canEditPopup(): boolean {
+        return !this.isStatusViewOnly
+            && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
+    }
+
+    canEditPopupInStatus(status: string): boolean {
+        return status === 'WD';
+    }
+
+    canEditPopupWithoutrevesing(status: string): boolean {
+        return this.ncType.editPopupWoReverseWd === 'T' 
+            && this.doesPwAdminAllowEditWithoutRevese(status);
     }
 
     popupDataOkclicked(): void {

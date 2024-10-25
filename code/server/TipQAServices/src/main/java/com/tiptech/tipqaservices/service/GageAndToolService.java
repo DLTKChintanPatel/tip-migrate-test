@@ -4682,19 +4682,21 @@ public class GageAndToolService {
     }
 
     private List<GtCriteriaDTO> removeExistingGtCriteria ( List<GtCriteriaDTO> newList, List<GtCalResult> existingList ) {
-        List<GtCriteriaDTO> cleanList = newList;
         if ( isNull( newList ) || isNull( existingList ) ) {
-            return cleanList;
+            return newList;
         }
-        //remove criteria that already exists for pm
-        for(GtCriteriaDTO crit : newList){
-            for(GtCalResult exist : existingList){
+
+        for(Iterator<GtCriteriaDTO> it = newList.iterator(); it.hasNext(); ) {
+            GtCriteriaDTO crit = it.next();
+            for(Iterator<GtCalResult> it2 = existingList.iterator(); it2.hasNext(); ) {
+                GtCalResult exist = it2.next();
                 if((crit.getCritCode()).equals(exist.getCritCode())){
-                    cleanList.remove(crit);
+                    it.remove();
                 }
             }
         }
-        return cleanList;
+
+        return newList;
     }
 
     private List<GtCriteriaDTO> removeDuplicates ( List<GtCriteriaDTO> duplicateList ) {

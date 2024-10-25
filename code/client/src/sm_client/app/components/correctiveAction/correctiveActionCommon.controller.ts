@@ -1737,9 +1737,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
 	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
-		    || (!['CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T' 
+		    || (this.caRecord?.caStatus == 'CLS' && editPopupWoReverseProperty === 'T' 
 			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
-		    || (this.caRecord?.caStatus !== 'CLS' && editPopupWoReverseProperty === 'T'
+		    || (!['NEW','CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T'
 			    && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
     }
 
@@ -1783,7 +1783,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             additionalParams.modalWidth = "1100px";
         } else if (popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
-            additionalParams.modalWidth = "1500px";
+            additionalParams.modalWidth = "1700px";
         }
 
         return additionalParams;
