@@ -1192,9 +1192,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
         settings.prevAttachGrp = settings.attachmentGrp;
         settings.attachmentGrp = selectedWo.attachGrpChangeComments;
+        settings.whereUsedModule = "WO";
 
         settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(
-            "WO", selectedWo.partNumber, null, "W/O Change Comments", selectedWo.workOrder
+            null, selectedWo.partNumber, null, "W/O Change Comments", selectedWo.workOrder
         );
 
         TipAttachmentBarComponent.updateDmWhereUsedList([this.changeCommentsAttachmentComponent]);
