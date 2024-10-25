@@ -1585,7 +1585,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     process(): void {
-        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, null, this.ncType.typeDisPopup)) {
+        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, this.ncType.typeDisPopup == TIP_POPUP_IDS.NC_DISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null, this.ncType.typeDisPopup)) {
             return;
         }
         if (!this.useDispositionManager) {
