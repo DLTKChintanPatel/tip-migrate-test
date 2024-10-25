@@ -3940,7 +3940,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
                 this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedDefectCode);
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
+            this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
@@ -3965,8 +3965,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         };
     }
 
-    isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWpd === 'F' && (this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW' && this.ncRecord.ncStatus != 'SPR'));
+    canEditPopup(): boolean {
+        return !this.isStatusViewOnly 
+            && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
+    }
+
+    canEditPopupInStatus(status: string): boolean {
+        return status === 'NEW' || status === 'SPR' || status === 'WPD';
+    }
+
+    canEditPopupWithoutrevesing(status: string): boolean {
+        return this.ncType.editPopupWoReverseWpd === 'T' 
+            && this.doesPwAdminAllowEditWithoutRevese(status);
     }
 
     initializePopup75AndLoadData(): void {

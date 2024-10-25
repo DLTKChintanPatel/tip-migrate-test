@@ -3332,9 +3332,11 @@ export class IpInspectCommonController extends BaseComponentController {
             workOrder: this.newRec.workOrder
         };
 
-        this.domain.operationFindForm.loadComponent().then(element => {
-            element.showFindForm();
-        });
+        setTimeout(() => {
+            this.domain.operationFindForm.loadComponent().then(element => {
+                element.showFindForm();
+            });
+        }, 0);
     }
 
     selectOperationFind ( rowData ) {
@@ -3617,10 +3619,12 @@ export class IpInspectCommonController extends BaseComponentController {
         let workOrder = this.newRec.workOrder;
         let operationCode = stepOrderFromOpCodeField ? null :  this.newRec.operationCode;
 
-        this.domain.stepOrderFindForm.loadComponent().then(element => {
-            this.findFormLoaded.stepOrder = true;
-            element.showFindForm(workOrder, operationCode, apliesToFilter);
-        })
+        setTimeout(() => {
+            this.domain.stepOrderFindForm.loadComponent().then(element => {
+                this.findFormLoaded.stepOrder = true;
+                element.showFindForm(workOrder, operationCode, apliesToFilter);
+            });
+        }, 0);
     }
 
     operationCodeChanged() {
