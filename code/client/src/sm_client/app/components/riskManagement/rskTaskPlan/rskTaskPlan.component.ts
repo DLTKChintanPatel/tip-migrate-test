@@ -34,6 +34,8 @@ import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { RskTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -72,6 +74,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     thisContext: RskTaskPlanComponent = this;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
+    dateExtendedRecordIndex: number;
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -81,6 +84,10 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
+    }
+    taskPlanCommon = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommon.componentSetter(element);
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild('rskTaskPlanGrid') rskTaskPlanGrid: GridComponent;
@@ -864,6 +871,45 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         }
 
         return true;
+    }
+
+    dateExtendedValidation(): boolean {
+        let isDateExtendedUpdated = false;
+        let index = -1;
+        for (let i = 0;i < this.rskTaskPlanGridData.length;i++) {
+            if (isNullOrUndefined(this.rskTaskPlanGridData[i].rskTaskPlanPk)) {
+                if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].isDateExtendedUpdated) {
+                    isDateExtendedUpdated = true;
+                    index = i;
+                }
+            } else {
+                let rskTaskPlanPk = this.rskTaskPlanGridData[i].rskTaskPlanPk;
+                index = this.originalRskTaskPlanGridData.findIndex(taskPlan => taskPlan.rskTaskPlanPk == rskTaskPlanPk);
+                if (index == -1 || !this.rskTaskPlanGridData[index].isDateExtendedUpdated) {
+                    continue;
+                }
+                let dateExtendedValue = this.originalRskTaskPlanGridData[index].dateExtended ? dateToFrmtDate(new Date(this.originalRskTaskPlanGridData[index].dateExtended)) : null;
+                let updatedDateExtendedValue = this.rskTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.rskTaskPlanGridData[i].dateExtended)) : null;
+                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
+                    isDateExtendedUpdated = true;
+                    break;
+                }   
+            }
+        }
+        if (isDateExtendedUpdated) {
+            this.dateExtendedRecordIndex = index;
+            this.taskPlanCommon.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();   
+            });
+            return false;
+        }
+        return true;
+    }
+
+    reasonDateExtendedModalOkClicked(reasonDateExtended: ReasonDateExtendedModalClosedEvent): void {
+        this.rskTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtended.reason;
+        this.rskTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+        this.saveTaskPlans();
     }
 
     saveTaskPlans(): Promise<boolean> {

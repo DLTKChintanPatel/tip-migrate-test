@@ -37,4 +37,5 @@ export interface RskTaskPlan extends DomainBase {
     taskPlanMtsn?: number;
     isTaskPlanTextRevised?: string;
     reEvalRequired?: string;
+    reasonDateExtended?: string;
 }
