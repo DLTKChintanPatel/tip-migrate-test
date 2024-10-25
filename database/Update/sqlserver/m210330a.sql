@@ -40,7 +40,7 @@ Begin
 	BEGIN
 		IF NOT EXISTS (SELECT * FROM NC_PWADMIN_EXT WHERE NC_PWADMIN_PK = @NcPwadminPk)
 		BEGIN	
-			INSERT INTO NC_PWADMIN_EXT VALUES(@NcPwadminPk, @BusinessUnit, @SecurityGroup, 'T');
+			INSERT INTO NC_PWADMIN_EXT (NC_PWADMIN_PK, BUSINESS_UNIT, SECURITY_GROUP, ALLOW_MODIFY_NC_WORKFLOW) VALUES(@NcPwadminPk, @BusinessUnit, @SecurityGroup, 'T');
 		END;
 		FETCH NEXT FROM @NcPwadminCursor
 		INTO @NcPwadminPk, @BusinessUnit, @SecurityGroup;
