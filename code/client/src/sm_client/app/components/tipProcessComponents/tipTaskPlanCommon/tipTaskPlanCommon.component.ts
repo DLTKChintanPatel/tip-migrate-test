@@ -31,25 +31,27 @@ export class TipTaskPlanCommonComponent {
             this.reasonDateExtendedCancel();
         } else {
             hideModal('#reasonDateExtendedModal');
-            this.onReasonDateExtendedModalClosed.emit({
-                reason: this.reasonDateExtended(), 
-                okClicked: true
-            });
-            this.reasonDateExtended.set('');
+            this.emitModlaClosedEvent(this.reasonDateExtended(), true);
         }
     }
 
     reasonDateExtendedCancel(): void {
-        this.reasonDateExtended.set('');
-
         const warningMessage = this.getVariMessage('REASON_DATE_EXTENDED_REQUIRED_MESSAGE');
         this.tipSharedService.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.onReasonDateExtendedModalClosed.emit({
-                reason: '', 
-                okClicked: false,
-            });
+            this.emitModlaClosedEvent('', false);
+        });        
+    }
+
+    emitModlaClosedEvent(reason: string, okClicked: boolean): void {
+        this.cleanUp();
+        this.onReasonDateExtendedModalClosed.emit({
+            reason: reason, 
+            okClicked: okClicked,
         });
-        
+    }
+
+    cleanUp(): void {
+        this.reasonDateExtended.set('');
     }
 
     getVariMessage(message: string): string {
