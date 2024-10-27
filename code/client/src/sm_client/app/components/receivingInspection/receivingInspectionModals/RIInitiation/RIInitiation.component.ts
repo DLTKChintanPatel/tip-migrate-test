@@ -27,6 +27,7 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -87,6 +88,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
         this.programCodeFindForm.componentSetter(e);
+    }
+
+    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindForm.componentSetter(element);
     }
     
     constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
@@ -477,7 +483,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
                 "reinspect":     this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
                 "faiIncomplete": 'F',
-                "programCode":   this.domain.currentSelectedRI.programCode
+                "programCode":   this.domain.currentSelectedRI.programCode,
+                "wdsProject":    this.domain.currentSelectedRI.wdsProject,
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -662,6 +669,20 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "bindValue":      "programCode",
                 "ngClickEvent":   this.openProgramFindForm.bind(this),
                 "helpdoc_key":    "PROGRAM_CODE"
+            },
+            {
+                "id":             "wdsProjectInitiation",
+                "elementType":    "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly,
+                "isRequired":     this.domain.riSetup.projectValidate == 'V',
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['project'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      20,
+                "bindValue":      "wdsProject",
+                "ngClickEvent":   this.openProjectFindForm.bind(this),
+                "helpdoc_key":    "PROJECT"
             },
         ];
     }
@@ -954,6 +975,35 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
         this.inspectionParams.programCode = rowData[0].programCode;
+    }
+
+    openProjectFindForm() {
+        this.projectFindForm.loadComponent().then(element=>{
+            element.showFindForm();
+        })
+    }
+
+    projectFindFormGridClickOK(rowData: ProjectFindFormEvent) {
+        this.inspectionParams.wdsProject = rowData[0].project;
+    }
+
+    extraInspectParams(): any {
+        return {
+            "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
+            "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
+            "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
+            "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
+            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
+        }
+    }
+
+    updateIdentificationTabFieldsAndHideModal(): void {
+        let keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
+            "supplier", "siteCode", "programCode", "wdsProject"];
+        keys.forEach(key => {
+            this.domain.modifiedRiIdentRec.riRecord[key] = this.inspectionParams[key];
+        });
+        this.hideModal();
     }
 }
 
