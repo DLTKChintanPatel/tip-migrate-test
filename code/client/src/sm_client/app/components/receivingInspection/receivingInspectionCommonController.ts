@@ -937,16 +937,18 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 $log.info("leavingState=", transitionInfo.leavingState);
-                if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
-                    doLogout = false;
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.openSaveCancelWarningModal();
-                } else {
-                    if (this.name != 'receivingInspection') {
-                        this.unlockRecord(this.domain.currentSelectedRI.risn);
-                        this.domain.lockedByOther = false;
-                        if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
-                            this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);
+                if(!this.domain.isInitiationStarted) {
+                    if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.openSaveCancelWarningModal();
+                    } else {
+                        if (this.name != 'receivingInspection') {
+                            this.unlockRecord(this.domain.currentSelectedRI.risn);
+                            this.domain.lockedByOther = false;
+                            if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
+                                this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);
+                            }
                         }
                     }
                 }
@@ -1551,9 +1553,11 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         }
     }
 
-    showEditClosedCommentModalAndSaveChanges() {
+    showEditClosedCommentModalAndInitiateAndSaveChanges() {
         if(this.getInspStatus() == 'C') {
             this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
+        } else if(this.domain.isInitiationStarted) {
+            this.domain.dispatchEvent('START_RI_INITIATION');
         } else {
             this.saveChanges();
         }
@@ -1746,7 +1750,11 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
-            if (this.performNextStep) {
+            if(this.domain.isInitiationCompleting) {
+                this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
+            } else if(this.domain.isInitiationStarted) {
+                this.loadCriteriaBeforeInitiation();
+            } else if (this.performNextStep) {
                 if (objectIsEmpty(this.domain.performNextStepParams)) {
                     this.domain.performNextStepParams = [];
                 }
@@ -1792,7 +1800,11 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
-            if (this.performNextStep) {
+            if(this.domain.isInitiationCompleting) {
+                this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
+            } else if(this.domain.isInitiationStarted) {
+                this.loadCriteriaBeforeInitiation();
+            } else if (this.performNextStep) {
                 if (objectIsEmpty(this.domain.performNextStepParams)) {
                     this.domain.performNextStepParams = [];
                 }
@@ -1902,6 +1914,10 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
+    }
+
+    loadCriteriaBeforeInitiation(): void {
+        this.domain.dispatchEvent("LOAD_CRITERIA_BEFORE_INITIATE");
     }
 }
 

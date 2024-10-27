@@ -136,11 +136,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             promise = this.manufacturerChanged();
         }
         promise.then(() => {
-            this.validateInitialization();
+            this.validateInitialization(false);
         });
     }
 
-    validateInitialization(): void {
+    validateInitialization(validateRiIdentification?: boolean): void {
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDate(item.dateTransact);
@@ -148,18 +148,28 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         });
         let params: RICriteriaRequestDTO = {
             ...this.inspectionParams,
+            ...this.extraInspectParams(),
             "serialList":           serialList,
-            "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-            "userAcceptedWarnings": this.domain.modifiedRiIdentRec.userAcceptedWarnings
+            "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
+            "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
+            "validateRiIdentification": validateRiIdentification
         };
         this.riInitiationService.validateInitialization(params).subscribe(data => {
+            this.domain.isInitiationCompleting = this.domain.isInitiationStarted;
+            this.domain.isInitiationStarted = true;
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
-                this.performNextStep = this.saveInitializationData;
+                this.valueChanged();
                 this.handleValidationErrors(data.message, false, true);
             } else {
-                this.saveInitializationData();
+                if(this.domain.isInitiationCompleting) {
+                    this.performNextStep = this.saveInitializationData;
+                    this.saveInitializationData();
+                } else {
+                    this.valueChanged();
+                    this.loadCriteriaBeforeInitiation();
+                }
             }
         });
     }
@@ -923,7 +933,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     setOriginalTransactListIfEscapeButtonClicked(modalId) {
         $("#" + modalId).on("hide.bs.modal", () => {
             if (!this.okOrCancelClickedInInitiationModal) {
-                this.domain.cancelChanges();
+                if(!this.domain.isInitiationStarted) {
+                    this.domain.cancelChanges();
+                }
                 this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
             }
             $("#" + modalId).off('hide.bs.modal');
