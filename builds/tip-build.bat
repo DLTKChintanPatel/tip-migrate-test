@@ -3,6 +3,41 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd TIP\code\client
 
+echo Starting license key update process...
+
+REM Check if license key environment variable exists
+if "%DXBuildKey%"=="" (
+    echo ERROR: License key environment variable is not set!
+    exit /b 1
+)
+
+set "licenseFile=%~dp0src\sm_client\devextreme-license.ts"
+
+if not exist "!licenseFile!" (
+    echo ERROR: License file does not exist at: !licenseFile!
+    exit /b 1
+)
+
+REM Create temp file for content
+set "tempFile=%TEMP%\license.tmp"
+(
+    echo // Auto-generated license file - DO NOT MODIFY
+    echo export const licenseKey = '%licenseKey%';
+) > "!tempFile!"
+
+copy /Y "!tempFile!" "!licenseFile!" > nul
+if errorlevel 1 (
+    echo ERROR: Failed to write license file
+    del "!tempFile!"
+    exit /b 1
+)
+
+REM Clean up
+del "!tempFile!"
+
+echo Successfully updated license file at: !licenseFile!
+type "!licenseFile!"
+
 call npm install --force
 
 REM Make backups of files that need to change for production build. 
