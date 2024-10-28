@@ -3294,4 +3294,33 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.loadCustomElements();
        
     }
+
+    openPopup(popupVal: number): void{
+        let additionalParams =   {"modalWidth" : "1500px"}
+        this.openAmPopup(popupVal, !this.canEditPopup(), this.domain.amRecord, (this.domain.getAmType()?.popupComplete == 'T') ? true : false, additionalParams);
+    }
+
+    canEditPopup(): boolean {
+        return !this.isRecordViewOnly;
+    }
+
+    // canEditPopupInStatus(status: string): boolean {
+    //     return status === 'WD';
+    // }
+
+    // canEditPopupWithoutrevesing(status: string): boolean {
+    //     return this.ncType.editPopupWoReverseWd === 'T' 
+    //         && this.doesPwAdminAllowEditWithoutRevese(status);
+    // }
+
+    
+    popupDataOkclicked(): void {
+        // if (this.isPopupRequired()) {
+        //     let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
+        //     updatedNcLine.isLetterUpdating = "T";
+        //     updatedNcLine.popupComplete = 'T';
+        //     this.saveData();
+        // }
+    }
+
 }

@@ -35,6 +35,7 @@ import { AuditListComponent } from './auditList/auditList.component';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -69,6 +70,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
+    }
+    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
     }
     
     @ViewChild(AuditListComponent, { static: false }) auditListComponent: AuditListComponent;
@@ -915,7 +919,16 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             this.isSubscribed = false;
             console.log('setupNavigation finished', navAction);
         }
-    }  
+    } 
+    
+    ncPopuDataClickOk(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
+    }
+
+    ncPopupDataClickCancel() : void {
+        this.domain.dispatchEvent("POP_UP_DATA_CANCEL_CLICKED");
+    }
    
     
 }

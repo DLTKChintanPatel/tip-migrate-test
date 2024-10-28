@@ -82,6 +82,9 @@
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
                             <div class="col-xs-12">
+                                <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(0)"
+                                [ngClass]="{'required-button': domain.getAmType()?.popupComplete == 'T'}"
+                                [hidden]="domain.getAmType()?.typeCostPopup === 0">{{vari[0].POP_UP_DETAILS}}</button>
                                 <button id='auditResultButton3' class="btn btn-md btn-sm btn-primary pull-right" [disabled]="!canGoSupplier()" (click)="gotoSupplierStatus()"> {{ vari[0].SUPPLIER_STATUS }}</button>
                             </div>
                             <div style="clear: both;"></div>
