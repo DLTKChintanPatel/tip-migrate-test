@@ -1506,6 +1506,8 @@ public class ReceivingDAO extends BaseDAO {
 
         List<SelectDTO> selects = qOptions.getSelects();
 
+        RiSetupResponseDTO riSetup = getRiSetup(buList.get(0));
+
         StringBuilder sql = new StringBuilder(6144);
         sql.append("SELECT DISTINCT RI_RECORD.RECEIVER_NUM, \n");  //  0
         sql.append("  RI_RECORD.RISN, \n");
@@ -1630,7 +1632,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("LEFT JOIN RI_MASTER ON (RI_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER) \n");
         sql.append("    AND (RI_MASTER.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
         sql.append("    AND (RI_MASTER.R_STATUS = 'A') \n");
-        sql.append("    AND  (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) \n");
+        if(riSetup.getRiSetup().getIgnorePartRev().equals("T")){
+            sql.append("    AND ( (RI_MASTER.PART_REVISION = '").append(defRevVal).append("')) \n");
+        } else{
+            sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) ) \n");
+        }
+        //sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) \n");
+        //sql.append("      OR (RI_MASTER.PART_REVISION = '").append(defRevVal).append("')) \n");
         sql.append("    AND ( (RI_MASTER.MANUFACTURER = RI_RECORD.MANUFACTURER) \n");
         sql.append("      OR (RI_MASTER.MANUFACTURER = '").append(defVal).append("')) \n");
         sql.append("    AND ( (RI_MASTER.SUPPLIER = RI_RECORD.SUPPLIER)\n");
