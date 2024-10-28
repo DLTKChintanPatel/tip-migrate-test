@@ -572,7 +572,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "SASY_INVT_ABBRV, " +
                 "RM_INVT_ABBRV, " +
                 "CS_INVT_ABBRV, " +
-                "WO_PRIORITY FROM ");
+                "HOST_ORDER_PRIORITY_NO FROM ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!isNull(workOrder)) {
