@@ -2940,11 +2940,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     if (data.isCreateApprovalGroup) {
                         this.isCreateApprovalGroup = true;
+                        const supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, 
+                            this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
                             approvalOnly: false,
                             selectionModeMultiple: false,
-                            supplierRestObj: this.domain.supplierRestrictionObj
+                            supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {
                             element.showPersonApprovalFindForm(false);

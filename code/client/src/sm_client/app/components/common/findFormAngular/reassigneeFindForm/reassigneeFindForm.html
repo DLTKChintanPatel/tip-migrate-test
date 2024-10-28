@@ -6,16 +6,16 @@
                 <h5 class="modal-title text-center">{{lang.DOCUMENT_REASSIGNMENT}}</h5>
             </div>
             <div class="modal-body">
-                <div *ngIf="userData.restrictSupplier && loadContacts()">
+                <div *ngIf="userData.restrictSupplier">
                     <div class="row">
                         <div class="col-sm-4 "> 
                             <label attr.title="{{lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
-                            <!-- <select id='reassigneeFindFormDropdown1'  ng-options="who.id as who.name for who in defaultContacts"></select> -->
-                            <select id='reassigneeFindFormDropdown2' class="form-control" [(ngModel)]="newWhoResp">
-                                <option *ngFor="let option of defaultContacts" [value]="option.id" [selected]="option.id == newWhoResp" > {{option.name}} </option>
-                            </select>
+                            <input type="text" class="form-control" id="newWhoRespName" [(ngModel)]="newWhoRespName" readonly>
+                            <span (click)="findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -85,14 +85,14 @@
                 <div class="row ">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.COMMODITY_CODE }}" class="fixed-length">
-                            <input id='reassigneeFindForm3' type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="commCode"> {{ lang.COMMODITY_CODE }}
+                            <input id='reassigneeFindForm3' type="radio" [(ngModel)]="searchBy" [disabled]="restrictedUser()" value="commCode"> {{ lang.COMMODITY_CODE }}
                         </label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5 ">
                         <label attr.title="{{lang.END_USE_PART_MODEL_NUM }}" class="fixed-length">
-                            <input id='reassigneeFindForm4' type="radio" [(ngModel)]="searchBy" [disabled]="personAndApprovalOnlyFindForm" value="endUsePartOrModelNum"> {{
+                            <input id='reassigneeFindForm4' type="radio" [(ngModel)]="searchBy" [disabled]="restrictedUser()" value="endUsePartOrModelNum"> {{
                             lang.END_USE_PART_MODEL_NUM }}
                         </label>
                     </div>
