@@ -4,10 +4,6 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { Enums } from "../../common/enums-angular";
 
-export interface ReasonDateExtendedModalClosedEvent {
-    reason: string;
-    okClicked: boolean;
-}
 
 @Component({
     selector: 'tip-task-plan-common',
@@ -31,28 +27,38 @@ export class TipTaskPlanCommonComponent {
             this.reasonDateExtendedCancel();
         } else {
             hideModal('#reasonDateExtendedModal');
-            this.onReasonDateExtendedModalClosed.emit({
-                reason: this.reasonDateExtended(), 
-                okClicked: true
-            });
-            this.reasonDateExtended.set('');
+            this.emitModlaClosedEvent(this.reasonDateExtended(), true);
         }
     }
 
     reasonDateExtendedCancel(): void {
-        this.reasonDateExtended.set('');
+        this.showOkWarningMessage('REASON_DATE_EXTENDED_REQUIRED_MESSAGE').then(() => {
+            this.emitModlaClosedEvent('', false);
+        });        
+    }
 
-        const warningMessage = this.getVariMessage('REASON_DATE_EXTENDED_REQUIRED_MESSAGE');
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.onReasonDateExtendedModalClosed.emit({
-                reason: '', 
-                okClicked: false,
-            });
+    emitModlaClosedEvent(reason: string, okClicked: boolean): void {
+        this.cleanUp();
+        this.onReasonDateExtendedModalClosed.emit({
+            reason: reason, 
+            okClicked: okClicked,
         });
-        
+    }
+
+    cleanUp(): void {
+        this.reasonDateExtended.set('');
     }
 
     getVariMessage(message: string): string {
         return getVariMessage(this.vari, message);
     }
+
+    showOkWarningMessage(message: string): Promise<string> {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), new Enums().MESSAGE_DIALOG_BOX.OK);
+    }
+}
+
+export type ReasonDateExtendedModalClosedEvent = {
+    reason?: string;
+    okClicked?: boolean;
 }
