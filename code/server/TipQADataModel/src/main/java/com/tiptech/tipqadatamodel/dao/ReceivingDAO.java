@@ -1630,8 +1630,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("LEFT JOIN RI_MASTER ON (RI_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER) \n");
         sql.append("    AND (RI_MASTER.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
         sql.append("    AND (RI_MASTER.R_STATUS = 'A') \n");
-        sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) \n");
-        sql.append("      OR (RI_MASTER.PART_REVISION = '").append(defRevVal).append("')) \n");
+        sql.append("    AND  (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) \n");
         sql.append("    AND ( (RI_MASTER.MANUFACTURER = RI_RECORD.MANUFACTURER) \n");
         sql.append("      OR (RI_MASTER.MANUFACTURER = '").append(defVal).append("')) \n");
         sql.append("    AND ( (RI_MASTER.SUPPLIER = RI_RECORD.SUPPLIER)\n");
