@@ -11,7 +11,7 @@ if "%DXBuildKey%"=="" (
     exit /b 1
 )
 
-set "licenseFile=%~dp0src\sm_client\devextreme-license.ts"
+set "licenseFile=%~dp0%system.teamcity.build.checkoutDir%\src\sm_client\devextreme-license.ts"
 
 if not exist "!licenseFile!" (
     echo ERROR: License file does not exist at: !licenseFile!
