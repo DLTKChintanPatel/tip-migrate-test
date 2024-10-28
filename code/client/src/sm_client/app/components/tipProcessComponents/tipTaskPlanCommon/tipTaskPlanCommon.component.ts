@@ -14,30 +14,31 @@ export class TipTaskPlanCommonComponent {
     reasonDateExtended = model<string>('');
     onReasonDateExtendedModalClosed = output<ReasonDateExtendedModalClosedEvent>();
 
-    constructor(public tipSharedService: TipSharedService) {
+    constructor (public tipSharedService: TipSharedService) {
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
 	}
 
-    showReasonDateExtendedCommentModal(): void {
+    showReasonDateExtendedCommentModal (): void {
         showModal('#reasonDateExtendedModal');
     }
 
-    reasonDateExtendedModalOkClicked(): void {
+    reasonDateExtendedModalOkClicked (): void {        
+        hideModal('#reasonDateExtendedModal');
+        
         if (this.reasonDateExtended().trim() == '') {
             this.reasonDateExtendedCancel();
         } else {
-            hideModal('#reasonDateExtendedModal');
             this.emitModlaClosedEvent(this.reasonDateExtended(), true);
         }
     }
 
-    reasonDateExtendedCancel(): void {
-        this.showOkWarningMessage('REASON_DATE_EXTENDED_REQUIRED_MESSAGE').then(() => {
+    reasonDateExtendedCancel (): void {
+        this.showPreventWarningMessage('REASON_DATE_EXTENDED_REQUIRED_MESSAGE').then(() => {
             this.emitModlaClosedEvent('', false);
         });        
     }
 
-    emitModlaClosedEvent(reason: string, okClicked: boolean): void {
+    emitModlaClosedEvent (reason: string, okClicked: boolean): void {
         this.cleanUp();
         this.onReasonDateExtendedModalClosed.emit({
             reason: reason, 
@@ -45,15 +46,15 @@ export class TipTaskPlanCommonComponent {
         });
     }
 
-    cleanUp(): void {
+    cleanUp (): void {
         this.reasonDateExtended.set('');
     }
 
-    getVariMessage(message: string): string {
+    getVariMessage (message: string): string {
         return getVariMessage(this.vari, message);
     }
 
-    showOkWarningMessage(message: string): Promise<string> {
+    showPreventWarningMessage (message: string): Promise<string> {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), new Enums().MESSAGE_DIALOG_BOX.OK);
     }
 }
