@@ -182,7 +182,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 return false;
             }
         } else {
-            if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planNumber) {
+            if (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.planNumber || this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
                 return true;
             } else {
                 return false;
@@ -526,8 +526,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeEventDisabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
             disabled = false;
         }
         return disabled;
@@ -549,8 +548,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     cancelChangeEventDisabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
             disabled = false;
         }
         return disabled;
@@ -626,6 +624,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 this.domain.workInstructions.specificInstructionsHeaderText = "";
                 return Promise.resolve();
             }
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -659,8 +659,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     cancelEventEnabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
             disabled = false;
         }
         return disabled;
@@ -705,8 +704,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeReportEnabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.changeEventNum > 0)) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.changeEventNum > 0)) {
             disabled = false;
         }
         return disabled;
@@ -1205,10 +1203,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
         TipAttachmentBarComponent.updateDmWhereUsedList([this.changeCommentsAttachmentComponent]);
     }
-     
+
     changeEventPlanApprovalOk(): void {
         this.domain.workInstructions.selectedWo.woPlanningApprovalType = this.domain.planningApprovalTypeForChangeEvent;
         this.domain.planningApprovalType = this.domain.planningApprovalTypeForChangeEvent;
+        this.domain.workInstructions.disallowApprove = false;
         this.initChangeEvent();
     }
 }
