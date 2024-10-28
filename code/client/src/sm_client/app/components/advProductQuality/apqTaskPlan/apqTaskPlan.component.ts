@@ -15,7 +15,7 @@ import { AdvProductQualityCommonController } from "../advProductQualityCommon.co
 import { ApqTaskPlanService } from "./apqTaskPlan.svc";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { compareDateWithoutTime, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
@@ -113,8 +113,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
     taskPlanGridDataCopy: ApqTaskPlanDTO[];  
-    updateDateExtendedReasonFunc?: (event: reasonDateExtendedModalClosedEvent) => Promise<void>;
-    autoSelectedRowOnPrevent: boolean = false;
+    updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: reasonDateExtendedModalClosedEvent) => Promise<boolean>;
+    
     zoomDataSource: any = {
         "taskDescText": ""
     };
@@ -163,7 +163,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     ngOnInit(): void {
         super.onInit();
-        this.autoSelectedRowOnPrevent = false;
 
         this.subscribeToEventQueueService( this.domain, "APQ_RECORD_CHANGED", () => {
             if (this.isModified) {
@@ -342,16 +341,17 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 console.log("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
                     this.selectedApqTaskPlanRowIndex = currentRow;
-                    if (this.isModified && !this.autoSelectedRowOnPrevent) {
+                    if (this.isModified) {
                         e.component.saveEditData().then( () => {
-                            this.triggerTaskPlanSave().then( () => {
-                                console.log("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
-                                e.component.selectRowsByIndexes([currentRow]);
-                                this.updateViews();
+                            this.triggerTaskPlanSave().then( (isSaved) => {
+                                if (isSaved) {
+                                    console.log("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
+                                    e.component.selectRowsByIndexes([currentRow]);
+                                    this.updateViews();
+                                }
                             });
                         } );
                     } else {
-                        this.autoSelectedRowOnPrevent = false;
                         this.updateViews();
                     }
                 }
@@ -608,13 +608,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    triggerTaskPlanSave(isSaveButtonClicked: boolean = false): Promise<void> {
+    triggerTaskPlanSave(isSaveButtonClicked: boolean = false): Promise<boolean> {
         let errorMsg = "";
         let failedRowData = null;
         let updatedDateExtendedIndex = -1;
 
         this.apqTaskPlanGridData.forEach((row, index) => {
-            if(this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
+            if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
@@ -625,22 +625,22 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             } 
             
             const requireDateExtendedReason = (!listNullOrEmpty(this.taskPlanGridDataCopy) && this.taskPlanGridDataCopy.length >= index - 1)
-                                                ? !lodash.isEqual(this.taskPlanGridDataCopy[index].dateExtended, row.dateExtended)
+                                                ? (compareDateWithoutTime(this.taskPlanGridDataCopy[index].dateExtended, row.dateExtended) != 0)
                                                 : !isNullOrEmpty(row.dateExtended);
 
-            if(updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
+            if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
                     updatedDateExtendedIndex = index;
             }
         });
         
-        if(!isNullOrEmpty(errorMsg)) {
+        if (!isNullOrEmpty(errorMsg)) {
             errorMsg = errorMsg.slice(2);
             let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
             this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.refocusGridRow(failedRowData, 'dateActionDue', true);                
             });
-        } else if(this.domain.getApqType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
-            this.updateDateExtendedReasonFunc = this.curriedSaveTaskPlans(isSaveButtonClicked, updatedDateExtendedIndex);
+        } else if (this.domain.getApqType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
+            this.updateDateExtendedReasonFunc = this.saveTaskPlansOnDateExtendedReasonInsertion.bind(this, isSaveButtonClicked, updatedDateExtendedIndex);
             this.taskPlanCommonComponent.loadComponent().then((element) => {
                 element.showReasonDateExtendedCommentModal();
             });
@@ -648,26 +648,25 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             return this.saveTaskPlans(isSaveButtonClicked);
         }
 
-        return Promise.resolve();
+        return Promise.resolve(false);
     }
 
-    curriedSaveTaskPlans(isSaveButtonClicked: boolean = false, dateExtendedUpdatedRowIndex: number = 0): (event: reasonDateExtendedModalClosedEvent) => Promise<void> {
-        return function ({ reason, okClicked }: reasonDateExtendedModalClosedEvent): Promise<void> {
-            if(dateExtendedUpdatedRowIndex != -1) {
-                if(okClicked) {
-                    this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
-                    this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].requireDateExtendedReason = false;
-                } else {
-                    this.refocusGridRow(this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex], '', false);
-                    return Promise.resolve();
-                }             
-            }
-
-            return this.saveTaskPlans(isSaveButtonClicked);
+    saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false, 
+            dateExtendedUpdatedRowIndex: number = 0, event: reasonDateExtendedModalClosedEvent): Promise<boolean> {
+        const {okClicked, reason} = event;
+        if (dateExtendedUpdatedRowIndex != -1) {
+            if(okClicked) {
+                this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
+            } else {
+                this.refocusGridRow(this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex], '', false);
+                return Promise.resolve(false);
+            }             
         }
+
+        return this.saveTaskPlans(isSaveButtonClicked);
     }
 
-    saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<void> {
+    saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<boolean> {
         this.populateManualCompletionTaskCompleteFlag();
         return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             let request: ApqTaskPlanSaveRequestDTO = {
@@ -681,6 +680,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             return firstValueFrom(this.apqTaskPlanService.saveApqTaskPlans(request)).then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false
                 } else {
                     this.forceLoadApqTaskRelatedMemo = true;
                     this.isModified = false;
@@ -688,23 +688,23 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateDmWhereUsedList();
                     this.prepareApqTaskPlanGridData(isSaveButtonClicked);
                     this.setCurrentSelectedTask(this.apqTaskPlanGridData);
+                    return true;
                 }
             });
         });
     }
 
     refocusGridRow(focusedRowData: ApqTaskPlanDTO, focusedCellKey: string, shouldEditCell: boolean = false): void {
-        this.autoSelectedRowOnPrevent = true;
-
         let dataGrid = this.apqTaskPlanGrid.getGridInstance();
         let index = dataGrid.getRowIndexByKey(focusedRowData);
+        this.selectedApqTaskPlanRowIndex = index;
         dataGrid.selectRowsByIndexes([index]);
 
         if(!isNullOrEmpty(focusedCellKey)) {
             dataGrid.focus(dataGrid.getCellElement(index, focusedCellKey));
-        }
-        if(shouldEditCell) {
-            dataGrid.editCell(index, focusedCellKey);
+            if(shouldEditCell) {
+                dataGrid.editCell(index, focusedCellKey);
+            }
         }
     }
 
