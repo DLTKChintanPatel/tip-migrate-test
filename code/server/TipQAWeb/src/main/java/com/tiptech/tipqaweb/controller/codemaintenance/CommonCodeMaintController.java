@@ -6136,7 +6136,7 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {};
         try{
-            if ("CH".equals(request.getModuleName()) || "NC".equals(request.getModuleName()) || "CA".equals(request.getModuleName())) {
+            if ("CH".equals(request.getModuleName()) || "NC".equals(request.getModuleName()) || "CA".equals(request.getModuleName()) || "AM".equals(request.getModuleName())) {
                 menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
             } else {
                 throw new IllegalStateException("Module not supported");
@@ -6160,7 +6160,7 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {};
         try{
-            if ("CH".equals(request.getModuleType()) || "NC".equals(request.getModuleType()) || "CA".equals(request.getModuleType())) {
+            if ("CH".equals(request.getModuleType()) || "NC".equals(request.getModuleType()) || "CA".equals(request.getModuleType()) || "AM".equals(request.getModuleType())) {
                 menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
             } else {
                 throw new IllegalStateException("Module not supported");
