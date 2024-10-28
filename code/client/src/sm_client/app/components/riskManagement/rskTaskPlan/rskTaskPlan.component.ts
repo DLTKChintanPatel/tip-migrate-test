@@ -873,10 +873,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         return true;
     }
 
-    dateExtendedValidation(): boolean {
+    dateExtendedValidation(): Promise<boolean> {
+        if (this.domain.rskData.rskType.requireCommentOnDateExtended == 'F' ) {
+            return Promise.resolve(true);
+        }
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0;i < this.rskTaskPlanGridData.length;i++) {
+        for (let i = 0; i < this.rskTaskPlanGridData.length; i++) {
             if (isNullOrUndefined(this.rskTaskPlanGridData[i].rskTaskPlanPk)) {
                 if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
@@ -901,48 +904,58 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             this.taskPlanCommon.loadComponent().then((element) => {
                 element.showReasonDateExtendedCommentModal();   
             });
-            return false;
+            return Promise.resolve(false);
         }
-        return true;
+        return Promise.resolve(true);
     }
 
-    reasonDateExtendedModalOkClicked(reasonDateExtended: ReasonDateExtendedModalClosedEvent): void {
-        this.rskTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtended.reason;
-        this.rskTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-        this.saveTaskPlans();
+    reasonDateExtendedModalClosed (reasonDateExtendedModalClosedEvent: ReasonDateExtendedModalClosedEvent): void {
+        if (reasonDateExtendedModalClosedEvent.okClicked) {
+            this.rskTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtendedModalClosedEvent.reason;
+            this.rskTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            this.saveTaskPlans();
+        } else {
+            this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[this.dateExtendedRecordIndex])
+            this.selectedRskTaskPlanRowIndex = this.dateExtendedRecordIndex;
+            this.isModified = true;
+        }
     }
 
     saveTaskPlans(): Promise<boolean> {
         return this.validateDateActionDue().then(success => {
             if (success) {
-                let request: RskTaskPlanSaveRequestDTO = {
-                    "rsksn":              this.rskRecord.rsksn,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "recordBusinessUnit": this.rskRecord.businessUnit,
-                    "rskTaskPlans":       this.rskTaskPlanGridData,
-                };
-
-                return firstValueFrom(this.rskTaskPlanService.saveRskTaskPlans(request)).then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-                        return false;
+                return this.dateExtendedValidation().then(res => {
+                    if (res) {
+                        let request: RskTaskPlanSaveRequestDTO = {
+                            "rsksn":              this.rskRecord.rsksn,
+                            "loginId":            this.userData.loginId,
+                            "businessUnit":       this.userData.businessUnit,
+                            "recordBusinessUnit": this.rskRecord.businessUnit,
+                            "rskTaskPlans":       this.rskTaskPlanGridData,
+                        };
+        
+                        return firstValueFrom(this.rskTaskPlanService.saveRskTaskPlans(request)).then(data => {
+                            if (data.message) {
+                                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                                return false;
+                            } else {
+                                this.forceLoadRskTaskRelatedMemo = true;
+                                this.isModified = false;
+                                this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length,
+                                    ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
+                                this.resequence();
+                                this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
+                                this.originalRskTaskPlanGridData = lodash.cloneDeep(this.rskTaskPlanGridData);
+                                return true;
+                            }
+                        });
                     } else {
-                        this.forceLoadRskTaskRelatedMemo = true;
-                        this.isModified = false;
-                        this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length,
-                            ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
-                        this.resequence();
-                        this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
-                        this.originalRskTaskPlanGridData = lodash.cloneDeep(this.rskTaskPlanGridData);
-                        return true;
+                        return false;
                     }
-                });
-            } else {
-                return false;
+                })
             }
         });
-    }
+}
 
     saveButtonClick(): void {
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
