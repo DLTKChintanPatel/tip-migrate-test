@@ -1,2 +1,1 @@
-export const licenseKey = '';
-
+export const licenseKey = process.env.DEVEXTREME_LICENSE_KEY || '';
