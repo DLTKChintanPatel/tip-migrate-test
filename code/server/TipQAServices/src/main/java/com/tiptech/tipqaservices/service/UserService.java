@@ -239,11 +239,7 @@ public class UserService {
         if("T".equals(gSetup.getRestrictAccess()) && !loginId.equals(gSetup.getRestrictAccessId())) {
             userLoginResponseDTO.setLoginId(loginId);
             AcIds allowedId = businessUnitDAO.getAcIds(gSetup.getRestrictAccessId());
-            String errorMessage = "Users other than "
-                    + allowedId.getLoginid()
-                    +"[" +allowedId.getFirstname()
-                    +" "+allowedId.getLastname()+"] "
-                    +"are restricted access to the application. Refer \"Global Product Parameters\" setup.";
+            String errorMessage = "Access to the Application is currently restricted. Please contact your Systems Administrator if access is required.";
             userLoginResponseDTO.setMessage(errorMessage); //TODO
             return userLoginResponseDTO;
         }
