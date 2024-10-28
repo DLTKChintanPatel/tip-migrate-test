@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
+import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -182,6 +184,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -311,6 +314,9 @@ public class AccessControlService {
 
     @Autowired
     private RiskManagementService riskManagementService;
+
+    @Autowired
+    private FindPersonOrApprGrpDAO findPersonOrApprGrpDAO;
 
 
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
@@ -1898,24 +1904,25 @@ public class AccessControlService {
         }
 
         if (isLoginId) {
-            boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
-            if (isWhoRespSupplierRestricted) {
-                List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidSupplierRel(request.getSupplier(), request.getSiteCode(), request.getLoginId(),
-                        request.getBusinessUnit(), request.getActivateSupplierBySiteCode());
-                isValidLoginId = (!isNull(supplierRelList) && supplierRelList.size() > 0);
-            }
+            isValidLoginId = isLoginIdValid(request, request.getLoginId());
         }
 
         if (isCcLoginId) {
-            boolean isCcLoginSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getCcLoginId(), request.getBusinessUnit());
-            if (isCcLoginSupplierRestricted) {
-                List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidSupplierRel(request.getSupplier(), request.getSiteCode(), request.getCcLoginId(),
-                        request.getBusinessUnit(), request.getActivateSupplierBySiteCode());
-                isValidCcLoginId = (!isNull(supplierRelList) && supplierRelList.size() > 0);
-            }
+            isValidCcLoginId = isLoginIdValid(request, request.getCcLoginId());
         }
 
         return isValidLoginId && isValidCcLoginId;
+    }
+
+    public boolean isLoginIdValid(PortalRequestDTO request, String loginId) {
+        boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(loginId, request.getBusinessUnit());
+        if (isWhoRespSupplierRestricted) {
+            FindAssigneeRequestDTO findAssigneeRequestDTO = new FindAssigneeRequestDTO(request.getBusinessUnit(), request.getSupplier(),
+                    request.getSiteCode(), userInfo.getSiteCodesBySupplierNum(), request.getActivateSupplierBySiteCode());
+            List<Object[]> personList = findPersonOrApprGrpDAO.findAssigneeBySupplier(findAssigneeRequestDTO);
+            return personList.stream().anyMatch(person -> person[3].toString().equals(loginId));
+        }
+        return true;
     }
 
     public boolean validateDmDocumentReassignmentUser(PortalRequestDTO request) {
