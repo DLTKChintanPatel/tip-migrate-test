@@ -156,7 +156,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "validateRiIdentification": validateRiIdentification
         };
         this.riInitiationService.validateInitialization(params).subscribe(data => {
-            this.domain.isInitiationCompleting = this.domain.isInitiationStarted;
             this.domain.isInitiationStarted = true;
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
