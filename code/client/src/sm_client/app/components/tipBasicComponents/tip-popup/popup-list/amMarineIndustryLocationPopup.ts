@@ -4,7 +4,7 @@ import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const amMarineIndustryLocationPopup: TipPopupUiElement = {
     "popupId":      0,
-    "popupTitle":   "CA_MARINE_LOCATION_POPUP_TITLE",
+    "popupTitle":   "AM_MARINE_LOCATION_POPUP_TITLE",
     "model":        "amMarineLocationPopupList",
     "moduleType":   "AM",
     "auditTrail":   false,
@@ -13,25 +13,25 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
     prepareElements(self: TipPopupComponent) {
         this.elements = [
             {
-                "id":                   "amLine",
+                "id":                   "sequence",
                 "elementType":          "tippopupgroup",
                 "isVisible":            true,
                 "subElements":          [
                                             {
-                                                "id":                   "amLine",
+                                                "id":                   "sequence",
                                                 "elementType":          "tippopupinput",
-                                                "displayLabelID":       "LINE",
+                                                "displayLabelID":       "SEQUENCE_NUMBER",
                                                 "isVisible":            true,
                                                 "drawRedBorder":        false,
                                                 "isReadOnly":           true,
                                                 "dataSource":           self.currentPopupData,
                                                 "dataSourceName":       "currentPopupData",
-                                                "bindValue":            "caLetter",
+                                                "bindValue":            "amsn",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            2,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-1   form-control",
-                                                "cssClassLabel":        "col-sm-3 no-padding",
-                                                "cssClassParent":       "col-sm-2   form-inline"
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-2   form-control",
+                                                "cssClassLabel":        "col-sm-5 no-padding",
+                                                "cssClassParent":       "col-sm-3   form-inline"
                                             
                                             },
                                             {

@@ -4124,6 +4124,7 @@ public class AuditService {
             amMarineLocationPopup.setAboveBelowDeckLevel("N");
             amMarineLocationPopup.setWhoModified(userInfo.getLoginId());
             amMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            amMarineLocationPopup.setBusinessUnit(userInfo.getBusinessUnit());
         }
     }
 

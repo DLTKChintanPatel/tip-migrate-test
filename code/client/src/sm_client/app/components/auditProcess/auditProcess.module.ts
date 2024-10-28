@@ -13,6 +13,7 @@ import { TipDownloadFileModule } from './../tipBasicComponents/tip-download-file
 import { OfflineAuditModule } from "./offlineAudit/offlineAudit.module";
 import { AuditResultModule } from "./auditResult/auditResult.module";
 import { FormsModule } from "@angular/forms";
+import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
 
 @NgModule({
     imports: [
@@ -29,7 +30,8 @@ import { FormsModule } from "@angular/forms";
         AuditListModule,
         AuditIdentificationModule,
         AuditResultModule,
-        OfflineAuditModule
+        OfflineAuditModule,
+        TipPopupModule
     ],
     declarations: [AuditProcessComponent]
 })
