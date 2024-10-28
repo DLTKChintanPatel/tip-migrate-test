@@ -238,7 +238,6 @@ public class UserService {
         //If login is restricted to a single loginid
         if("T".equals(gSetup.getRestrictAccess()) && !loginId.equals(gSetup.getRestrictAccessId())) {
             userLoginResponseDTO.setLoginId(loginId);
-            AcIds allowedId = businessUnitDAO.getAcIds(gSetup.getRestrictAccessId());
             String errorMessage = "Access to the Application is currently restricted. Please contact your Systems Administrator if access is required.";
             userLoginResponseDTO.setMessage(errorMessage); //TODO
             return userLoginResponseDTO;
