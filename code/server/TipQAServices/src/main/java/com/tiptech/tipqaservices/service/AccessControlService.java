@@ -70,8 +70,6 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
-import com.tiptech.tipqadatamodel.domain.SprIdentification;
-import com.tiptech.tipqadatamodel.domain.SprIdentificationHist;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
@@ -184,7 +182,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
