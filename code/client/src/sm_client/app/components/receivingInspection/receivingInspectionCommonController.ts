@@ -1699,6 +1699,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
+                this.domain.isInitiationCompleting = this.domain.isInitiationCompleting ? false : this.domain.isInitiationCompleting;
                 // angular.element('#riinspwarningmodal').modal('show');
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                     if(res == this.enums.MESSAGE_DIALOG_BOX.OK){

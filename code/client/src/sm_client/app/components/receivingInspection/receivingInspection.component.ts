@@ -1915,6 +1915,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     startInitiation(): void {
+        this.domain.isInitiationCompleting = this.domain.isInitiationStarted;
         this.domain.riInitiationModal.loadComponent().then((element)=>{
             element.validateInitialization(true);
         });
