@@ -48,6 +48,10 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private Long selectedSourceInspection;
 
     private String programCode;
+    private boolean validateRiIdentification;
+    private String wdsProject;
+    private String contract;
+    private String partCriticalityCode;
 
     public RICriteriaRequestDTO() {
     }
@@ -311,4 +315,35 @@ public class RICriteriaRequestDTO extends RequestDTO {
         return "RICriteriaRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", initialize=" + initialize + ", preview=" + preview + ", partRevision=" + partRevision + ", manufacturer=" + manufacturer + ", factoryCode=" + factoryCode + ", location=" + location + ", supplier=" + supplier + ", siteCode=" + siteCode + ", iitype=" + iitype + ", reinspect=" + reinspect + ", faiIncomplete=" + faiIncomplete + ", serialList=" + serialList + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partGroup=" + partGroup + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", commRefNum=" + commRefNum + ", partFamily=" + partFamily + ", lotQty=" + lotQty + ", customerNumber=" + customerNumber + ", warehouse=" + warehouse + ", inspOrigin=" + inspOrigin + ", userAcceptedWarnings=" + userAcceptedWarnings + ", riSubTierAssociations=" + riSubTierAssociations + '}';
     }
 
+    public boolean isValidateRiIdentification() {
+        return validateRiIdentification;
+    }
+
+    public void setValidateRiIdentification(boolean validateRiIdentification) {
+        this.validateRiIdentification = validateRiIdentification;
+    }
+
+    public String getWdsProject() {
+        return wdsProject;
+    }
+
+    public void setWdsProject(String wdsProject) {
+        this.wdsProject = wdsProject;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
+    }
 }
