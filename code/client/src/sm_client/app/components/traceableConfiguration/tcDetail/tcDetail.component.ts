@@ -4,15 +4,11 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { TcDetailService } from './tcDetail.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
-import { LowerLevelResponseDTOExtended, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
+import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
-
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -49,7 +45,7 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
-import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { EditorPreparingEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
@@ -57,6 +53,7 @@ import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
+import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
 
 @Component({
 	selector: 'tc-detail',
@@ -72,7 +69,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     lowerLevelWorkOrderEditingStart: boolean;
     defaultAllSelectedEdit: boolean;
     isFailedLowerLevelValidation: boolean;
-    originalCurrentLowerRecord: LowerLevelResponseDTOExtended;
+    originalCurrentLowerRecord: TcLowerLevel;
     UlCompleteDefer: any;
     tcLowerAuditGridGenericName: string;
     tcLowerAuditGridContainer: string;
@@ -88,8 +85,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     snUpperLevelFilter: any = {};
     oldSnUpperLevelFilter: any;
     snUpperLevel: any = {};
-    tcLowerLevelList: LowerLevelResponseDTOExtended[];
-    tcOldLowerLevelList: LowerLevelResponseDTOExtended[];
+    tcLowerLevelList: TcLowerLevel[];
+    tcOldLowerLevelList: TcLowerLevel[];
     tcModifiedLowerLevelList: any[];
     isUpperLevelCommentsChange: boolean;
     otherFilter: any;
@@ -114,8 +111,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     llPartNumberChanged: boolean;
     uidLowerEnabled: boolean;
     uidUpperEnabled: boolean;
-    targetRow: any;
-    failedRow: any;
+    targetRow: TcLowerLevel;
+    failedRow: TcLowerLevel;
     skipDupRowValidation: boolean;
     isFromUIConfig: boolean;
     stateName: string;
@@ -146,7 +143,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     currentLowerRecord: any;
     lowerRowData: any;
     currentRecordIndex: number;
-    currentLowerRecordOrig: LowerLevelResponseDTO;
+    currentLowerRecordOrig: TcLowerLevel;
     lowerGridResults: any;
     customEditField: any;
     oldDataForCancel: any;
@@ -216,7 +213,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     onlyRequiredVal: any;
     currentLowerIndex: number;
     tcLowerLevelListGridHelper: GridHelper;
-    //tcLowerLevelListGridDataSource: TipGridDataSource<LowerLevelResponseDTOExtended>;
     deviceApprovalListGridGenericName: string;
     deviceApprovalListGridContainer: string;
     recordSaved: any;
@@ -1316,7 +1312,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             element.isReadOnly = this.isLowerCommentReadOnly();
         };
 
-        gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
+        gridConfig.onEditorPreparing = (e: EditorPreparingEvent<TcLowerLevel, number>) => {
             //$log.info('onEditorPreparing', e);
             const superOnValueChanged = e.editorOptions.onValueChanged;
             e.editorOptions.onValueChanged = function (args) {
@@ -1370,6 +1366,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         e.row.data.isModified = true;
                         this.lockIfUnlocked();
                     };
+                } else if (["shelfLifeExpiration", "shelfLifeWipExpiration"].includes(e.dataField)) {
+                    e.editorOptions.onValueChanged = (args) => {
+                        this.checkAndClearQaConfirmedFields(args.value);
+                        e.setValue(args.value);
+                    }
                 }
             }
         };
@@ -1424,7 +1425,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.onRowUpdating = ( e ) => {
+        gridConfig.onRowUpdating = (e: RowUpdatingEvent<TcLowerLevel, number>) => {
             $log.info( 'onRowUpdating', e );
             if ( this.newData && this.newData.rowId && this.newData.data && lodash.isEqual( this.newData.rowId, e.oldData.id ) && lodash.isEqual( this.newData.data, e.newData ) && !this.isApplyClicked) {
                 e.cancel = true;
@@ -2123,7 +2124,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return ( ( this.domain.snPwadmin && this.domain.snPwadmin.allowChangeNontraceFields == 'T' ) && this.userCanEditLower );
     }
 
-    getSelectedRow () {
+    getSelectedRow (): TcLowerLevel {
         let rows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
         return rows[0];
     }
@@ -3533,7 +3534,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return TipAttachmentBarComponent.saveAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
             return this.tcLowerLevelGrid.getGridInstance().saveEditData().then(() => {
                 this.isApplyClicked = true;
-                return this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation).then(() => {
+                return this.tcDetailService.commitRowChangesForValidate(this).then(() => {
                     this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
                     this.lowerEditingStart = false;
                     this.lowerLevelPartNumberEditingStart = false;
@@ -6481,11 +6482,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         options.setValue(e.value);
     }
 
-    shelfLifeExpirationValueChanged(e, options){
-        this.checkAndClearQaConfirmedFields(options.data);
-        options.setValue(e.value);
-    }
-
     workOrderValueChanged(e, options){
         this.checkAndClearQaConfirmedFields(options.data);
         options.setValue(e.value ? e.value.toUpperCase() : '');
@@ -6510,11 +6506,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     storedUidValueChanged(e, options){
-        this.checkAndClearQaConfirmedFields(options.data);
-        options.setValue(e.value);
-    }
-
-    shelfLifeWipExpirationValueChanged(e, options){
         this.checkAndClearQaConfirmedFields(options.data);
         options.setValue(e.value);
     }

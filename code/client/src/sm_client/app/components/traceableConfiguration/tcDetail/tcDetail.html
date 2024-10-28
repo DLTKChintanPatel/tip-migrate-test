@@ -321,10 +321,6 @@
                         {templateName: 'receiverNumberViewTemplate', template: receiverNumberViewTemplate}, 
                         {templateName: 'workOrderEditTemplate', template: workOrderEditTemplate},
                         {templateName: 'workOrderViewTemplate', template: workOrderViewTemplate}, 
-                        {templateName: 'shelfLifeWipExpirationEditTemplate', template: shelfLifeWipExpirationEditTemplate},
-                        {templateName: 'shelfLifeWipExpirationViewTemplate', template: shelfLifeWipExpirationViewTemplate}, 
-                        {templateName: 'shelfLifeExpirationEditTemplate', template: shelfLifeExpirationEditTemplate},
-                        {templateName: 'shelfLifeExpirationViewTemplate', template: shelfLifeExpirationViewTemplate}, 
                         {templateName: 'containerEditTemplate', template: containerEditTemplate},
                         {templateName: 'containerViewTemplate', template: containerViewTemplate}, 
                         {templateName: 'inventoryItemNumberEditTemplate', template: inventoryItemNumberEditTemplate},
@@ -1515,37 +1511,6 @@
         <dx-text-box
             [value]="options.data.container" [maxLength]="20"
             (onValueChanged)="containerValueChanged($event, options)"
-        ></dx-text-box>
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeExpirationEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.shelfLifeExpiration" [maxLength]="20"
-            (onValueChanged)="shelfLifeExpirationValueChanged($event, options)"
-        ></dx-text-box>
-    </div>
-</ng-template>
-
-
-<ng-template #shelfLifeWipExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeWipExpirationEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.shelfLifeWipExpiration" [maxLength]="20"
-            (onValueChanged)="shelfLifeWipExpirationValueChanged($event, options)"
         ></dx-text-box>
     </div>
 </ng-template>

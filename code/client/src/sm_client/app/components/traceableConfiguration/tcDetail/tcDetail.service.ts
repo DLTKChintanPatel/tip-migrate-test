@@ -19,14 +19,21 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpInspectResultComponent } from '../../ipInspect/ipInspectResult/ipInspectResult.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { EditorPreparingEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { TcDetail } from './tcDetail.component';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { Observable } from 'rxjs';
 import { TcFilterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterRequestDTO.model';
 import { TcFilterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterResponseDTO.model';
 import { ShopFloorExecutionComponent } from '../../shopFloorExecution/shopFloorExecution.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
+import { TraceableConfigurationPickListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationPickListRequestDTO.model';
+import { TcFilterItemResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterItemResponseDTO.model';
+import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
+import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
+import { UlLlDupCheckResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ulLlDupCheckResponseDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import moment from 'moment';
 
 type TcComponent = TcDetail | ShopFloorExecutionComponent;
 
@@ -108,7 +115,7 @@ export class TcDetailService {
        return this.angularDataService.completeTraceableConfigureation(params).pipe(map(response => response.body));
     }
 
-    checkLowerLevelRowInputs ( qryParms ) {
+    checkLowerLevelRowInputs ( qryParms: TraceableConfigurationPickListRequestDTO ) {
          $log.info('checkLowerLevelRowInputs()', qryParms);
       
         return this.angularDataService.checkLowerLevelRowInputs(qryParms).pipe(map(response => response.body));
@@ -916,15 +923,12 @@ export class TcDetailService {
                 "caption":      lang['ECP_NUMBER']
             },
 
-            //TODO add datafield
             {
                 "alignment":    'center',
                 "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
                 "caption":      lang['SHELF_LIFE_EXPIRATION'],
-                "editCellTemplate": 'shelfLifeExpirationEditTemplate',
-                "cellTemplate": "shelfLifeExpirationViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -932,8 +936,11 @@ export class TcDetailService {
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang['SHELF_LIFE_WIP_EXPIRATION'],
-                "editCellTemplate": 'shelfLifeWipExpirationEditTemplate',
-                "cellTemplate": "shelfLifeWipExpirationViewTemplate",
+                "setCellValue": function (rowData, value, currentRowData) {
+                    let dateObj = new Date(value);
+                    let formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
+                    this.defaultSetCellValue(rowData, formattedDateTime, currentRowData);
+                }
             },
             {
                 "alignment":    'center',
@@ -1877,7 +1884,8 @@ export class TcDetailService {
         return columns;
     }
 
-    updateTcDetailData ( resultList, thisScope: TcComponent, associatedWorkOrder?:any, doNotCleartcLowerLevelList?:any ) {
+    updateTcDetailData(resultList: TcFilterItemResponseDTO[], thisScope: TcComponent, associatedWorkOrder?: SfeWorkOrderDTO, 
+        doNotCleartcLowerLevelList?: boolean): void {
         if (!associatedWorkOrder && thisScope instanceof ShopFloorExecutionComponent) {
             associatedWorkOrder = thisScope.domain.selectedWorkOrderData;
         }
@@ -1886,7 +1894,7 @@ export class TcDetailService {
                 thisScope.domain.tcLowerLevelList.pop();
             }
         }
-        let tcLowerLevelListForResultList = [];
+        let tcLowerLevelListForResultList: TcLowerLevel[] = [];
         for ( let item of resultList ) {
             if ( item.snUpperLevel.rstatus !== 'A' ) {
                 console.log( `HAS NON A R STATUS: ${JSON.stringify( item.snUpperLevel )}` );
@@ -1898,7 +1906,7 @@ export class TcDetailService {
                     "ulPartNumber":          item.snUpperLevel.ulPartNumber,
                     "partDescription":       item.snUpperLevel.partDescription,
                     "ulQuantity":            item.snUpperLevel.ulQuantity,
-                    "isConfigComplete":      item.snUpperLevel.isConfigComplete,
+                    "isConfigComplete":      item.snUpperLevel.isConfigComplete as TipBooleanType,
                     "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber,
                     "ulWorkOrder":           item.snUpperLevel.workOrder
                 };
@@ -2150,7 +2158,7 @@ export class TcDetailService {
         }
     }
 
-    checkSnChars (row, oldLlSerialNumber, thisScope: TcComponent) {
+    checkSnChars(row: TcLowerLevel, oldLlSerialNumber: string, thisScope: TcComponent): Promise<void> {
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let activateSnSpecialChars = false;
         let promise;
@@ -2211,14 +2219,7 @@ export class TcDetailService {
         }
     }
 
-    needValidations ( e, snSetupObj ) {
-        if ( snSetupObj.validateConfigAfterChange == "F" ) {
-            return false;
-        }
-        return true;
-    }
-
-    rowUpdating ( e, thisScope: TcComponent ) {
+    rowUpdating(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): void {
         $log.info( 'rowUpdating:e', e );
         
 
@@ -2337,15 +2338,15 @@ export class TcDetailService {
             ( e.newData.allowRevDifference || e.newData.allowRevDifference === "" && e.oldData.allowRevDifference !== "" ) ||
             ( e.newData.drawingRev || e.newData.drawingRev === "" && e.oldData.drawingRev !== "" ) ||
             ( e.newData.drawingNumber || e.newData.drawingNumber === "" && e.oldData.drawingNumber !== "" ) ||
-            ( e.newData.llQuantity || e.newData.llQuantity === "" && e.oldData.llQuantity !== "" ) ||
+            ( e.newData.llQuantity || isNullOrEmpty(e.newData.llQuantity) && !isNullOrEmpty(e.oldData.llQuantity) ) ||
             ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) ||
             ( e.newData.llQtyType || e.newData.llQtyType === "" && e.oldData.llQtyType !== "" ) ||
-            ( e.newData.totalQuantity || e.newData.totalQuantity === "" && e.oldData.totalQuantity !== "" ) ||
+            ( e.newData.totalQuantity || isNullOrEmpty(e.newData.totalQuantity) && !isNullOrEmpty(e.oldData.totalQuantity) ) ||
             ( e.newData.softwareVersion || e.newData.softwareVersion === "" && e.oldData.softwareVersion !== "" ) ||
             ( e.newData.llCustCode || e.newData.llCustCode === "" && e.oldData.llCustCode !== "" ) ||
             ( e.newData.buildComment || e.newData.buildComment === "" && e.oldData.buildComment !== "" ) ||
             ( e.newData.supplier || e.newData.supplier === "" && e.oldData.supplier !== "" ) ||
-            ( e.newData.faiNumber || e.newData.faiNumber === "" && e.oldData.faiNumber !== "" ) ||
+            ( e.newData.faiNumber || isNullOrEmpty(e.newData.faiNumber) && !isNullOrEmpty(e.oldData.faiNumber) ) ||
             ( e.newData.ecpNumber || e.newData.ecpNumber === "" && e.oldData.ecpNumber !== "" ) ||
             ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ||
             ( e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration == null && e.oldData.shelfLifeExpiration != null ) ||
@@ -2453,24 +2454,24 @@ export class TcDetailService {
                     e.newData.isModified = true;
                 }
             }
-            if (e.newData.stepOrder || e.newData.stepOrder === "" && e.oldData.stepOrder !== "") {
+            if (e.newData.stepOrder || isNullOrEmpty(e.newData.stepOrder) && !isNullOrEmpty(e.oldData.stepOrder)) {
                 if (!e.oldData.isInserted) {
                     e.newData.isModified = true;
                 }
             }
-            if (e.newData.stepOrderSub || e.newData.stepOrderSub === "" && e.oldData.stepOrderSub !== "") {
-                if (!e.oldData.isInserted) {
-                    e.newData.isModified = true;
-                }
-            }
-
-            if (e.newData.cureStepOrder || e.newData.cureStepOrder === "" && e.oldData.cureStepOrder !== "") {
+            if (e.newData.stepOrderSub || isNullOrEmpty(e.newData.stepOrderSub) && !isNullOrEmpty(e.oldData.stepOrderSub)) {
                 if (!e.oldData.isInserted) {
                     e.newData.isModified = true;
                 }
             }
 
-            if (e.newData.cureSubStepOrder || e.newData.cureSubStepOrder === "" && e.oldData.cureSubStepOrder !== "") {
+            if (e.newData.cureStepOrder || isNullOrEmpty(e.newData.cureStepOrder) && !isNullOrEmpty(e.oldData.cureStepOrder)) {
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+
+            if (e.newData.cureSubStepOrder || isNullOrEmpty(e.newData.cureSubStepOrder) && !isNullOrEmpty(e.oldData.cureSubStepOrder)) {
                 if (!e.oldData.isInserted) {
                     e.newData.isModified = true;
                 }
@@ -2506,7 +2507,7 @@ export class TcDetailService {
                             } else {
                                 d.resolve();
                             }
-                            this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e, null, thisScope );
+                            this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e.oldData, thisScope );
                        
                         }
                     } );
@@ -2554,7 +2555,7 @@ export class TcDetailService {
     }
 
     validateLowerLevelRowInputs ( e ) {
-        let qryParms: any = {};
+        let qryParms: TraceableConfigurationPickListRequestDTO = {};
         qryParms.id = e.oldData.id;
         qryParms.partNumber = e.newData.llPartNumber != undefined ? e.newData.llPartNumber : e.oldData.llPartNumber;
         qryParms.serialNumber = e.newData.llSerialNumber != undefined ? e.newData.llSerialNumber : e.oldData.llSerialNumber;
@@ -2586,12 +2587,11 @@ export class TcDetailService {
         return rtn;
     }
 
-    handleErrorAndWarnings ( errorString, warningString, inValidSnPnCombination, e, failedRow, thisScope: TcComponent ) {
-        let rowData = e ? e.oldData : failedRow;
+    handleErrorAndWarnings(errorString, warningString, inValidSnPnCombination, rowData: TcLowerLevel, thisScope: TcComponent): void {
         let invalidFields = "";
-        let invalidFieldsArray = [];
+        let invalidFieldsArray: string[] = [];
         let notFoundFields = "";
-        let notFoundFieldsArray = [];
+        let notFoundFieldsArray: string[] = [];
         let lang = thisScope.vari[0];
         let warningStringShelf = "";
         let warningStringShelfWip = "";
@@ -2758,7 +2758,7 @@ export class TcDetailService {
         }
     }
 
-    showFailedCellRed ( invalidFieldArrayList, rowData, thisScope: TcComponent ) {
+    showFailedCellRed(invalidFieldArrayList: string[], rowData: TcLowerLevel, thisScope: TcComponent): void {
         let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
         let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
         thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
@@ -2770,7 +2770,7 @@ export class TcDetailService {
         }
     }
 
-    showFailedCellYellow ( notFoundFieldArrayList, rowData, thisScope: TcComponent ) {
+    showFailedCellYellow(notFoundFieldArrayList: string[], rowData: TcLowerLevel, thisScope: TcComponent): void {
         let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
         let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
         thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
@@ -2798,14 +2798,14 @@ export class TcDetailService {
         return fieldMap;
     }
 
-    commitRowChangesForValidate ( tcLowerLevelGrid: GridComponent, skipDupRowValidation ) {
-        skipDupRowValidation = true; //Skip duplicate sn/pn check on row change.
-        return tcLowerLevelGrid.getGridInstance().saveEditData().then( ()=>{
-            skipDupRowValidation = false;
-        } );
+    commitRowChangesForValidate(thisScope: TcComponent): Promise<void> {
+        thisScope.skipDupRowValidation = true; //Skip duplicate sn/pn check on row change.
+        return thisScope.tcLowerLevelGrid.getGridInstance().saveEditData().then(()=> {
+            thisScope.skipDupRowValidation = false;
+        });
     }
 
-    validateChanges ( thisScope: TcComponent ) {
+    validateChanges(thisScope: TcComponent) {
         let deferred = ($).Deferred(); //mob 7/15/16 #32909
 
         this.waitForAutoPopulatedData = () =>{
@@ -2814,7 +2814,7 @@ export class TcDetailService {
             } else {
                 let cont = true;
                 let rows = [];
-                thisScope.domain.tcLowerLevelList.forEach( function ( element ) {
+                thisScope.domain.tcLowerLevelList.forEach( element => {
                     if ( (element.isInserted || element.isModified) && !thisScope.canIgnoreLowerLevel(element.llComponentType) ) {
                         let row = lodash.cloneDeep(element);
                         row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
@@ -2842,7 +2842,7 @@ export class TcDetailService {
                         if (thisScope instanceof TcDetail) {
                             thisScope.failedRow = failedRow;
                         }
-                        this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
+                        this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, failedRow, thisScope );
                         if (thisScope instanceof TcDetail) {
                             thisScope.isApplyClicked = false;
                         }
@@ -2893,7 +2893,7 @@ export class TcDetailService {
     }
 
     //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
-    checkDupCount ( dupCheckCount, rowdata, thisScope: TcComponent ) {
+    checkDupCount(dupCheckCount: UlLlDupCheckResponseDTO, rowdata: TcLowerLevel, thisScope: TcComponent): boolean {
         let cont = true;
        
         let dups = thisScope.domain.tcLowerLevelList.filter( ( el ) =>{
