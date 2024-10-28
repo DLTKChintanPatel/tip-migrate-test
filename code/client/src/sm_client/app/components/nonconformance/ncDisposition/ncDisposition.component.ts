@@ -1514,13 +1514,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     openTaskPlanning(): void {
         $log.info('openTaskPlanning');
-        
-        this.saveData().then(() => {
+        if(this.domain.isNcUpdating) {
+            this.saveData().then(() => {
+                if (!this.taskTemplateModalOpened) {
+                    this.moveToTaskPlan();
+                }
+            }).catch(() => {});
+        } else {
             if (!this.taskTemplateModalOpened) {
                 this.moveToTaskPlan();
             }
-        }).catch(() => {
-        });
+        }
     }
 
     moveToTaskPlan(): void {
