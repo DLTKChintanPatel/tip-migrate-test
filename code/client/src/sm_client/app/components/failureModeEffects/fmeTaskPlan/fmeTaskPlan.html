@@ -158,4 +158,4 @@
 <tip-failure-mode-find-form [lang]="vari[0]" *ngIf="failureModeFindForm.componentLoaded" (onOkClicked)="failureModeFindFormGridClickOK($event)"></tip-failure-mode-find-form>
 <tip-linked-ca-creation-prompt [vari]="vari" *ngIf="linkedCaCreationPrompt.componentLoaded" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this" ></tip-reassignee-find-form>
-<tip-task-plan-common *ngIf="taskPlanCommon.componentLoaded" (reasonDateExtendedModalOkClick)="reasonDateExtendedModalOkClicked($event)"></tip-task-plan-common>
+<tip-task-plan-common *ngIf="taskPlanCommon.componentLoaded" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>

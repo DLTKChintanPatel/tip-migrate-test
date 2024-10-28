@@ -39,7 +39,7 @@ import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 
 @Component({
     selector: 'fme-task-plan',
@@ -993,15 +993,20 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         return true;
     }
 
-    reasonDateExtendedModalOkClicked(reasonDateExtended: string): void {
-        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtended;
-        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-        this.saveTaskPlans();
+    reasonDateExtendedModalClosed(reasonDateExtendedModalEvent: ReasonDateExtendedModalClosedEvent): void {
+        if (reasonDateExtendedModalEvent.okClicked) {
+            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtendedModalEvent.reason;
+            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            this.saveTaskPlans();
+        } else {
+            this.focusCellByTaskPlan("dateExtended", this.fmeTaskPlanGridData[this.dateExtendedRecordIndex]);
+            this.selectedFmeTaskPlanRowIndex = this.dateExtendedRecordIndex;
+        }
     }
 
     saveTaskPlans() {
-        if (!this.dateExtendedValidation()) {
-            return;
+        if (this.domain.fmeData.fmeType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
+            return Promise.resolve(false);
         }
         let request: FmeTaskPlanSaveRequestDTO = {
             "fmesn":              this.fmeRecord.fmesn,
