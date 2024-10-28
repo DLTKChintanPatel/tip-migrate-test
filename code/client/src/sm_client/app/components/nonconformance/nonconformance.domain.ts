@@ -58,7 +58,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     currentNcRecordIndex: number;
     currentGridResults: NcSQMListDTO[]; 
     selectedListRow: NcSQMListDTO;
-    pwAdmin: NcPwadmin;
+    pwAdmin: NcPwadmin = {};
     processEnabled: boolean;
     reassignEnabled: boolean;
     lockedNcsn: number;
@@ -250,7 +250,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentNcRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
-        this.pwAdmin = {};
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
