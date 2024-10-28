@@ -688,7 +688,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isRequired":     this.domain.riSetup.projectValidate == 'V',
                 "drawRedBorder":  this.domain.drawRedBorderRiIdent['project'],
                 "dataSource":     this.inspectionParams,
-                "maxlength":      20,
+                "maxlength":      50,
                 "bindValue":      "wdsProject",
                 "ngClickEvent":   this.openProjectFindForm.bind(this),
                 "helpdoc_key":    "PROJECT"
