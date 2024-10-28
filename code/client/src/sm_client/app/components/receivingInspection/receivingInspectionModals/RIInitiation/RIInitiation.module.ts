@@ -12,6 +12,7 @@ import { RIInitiation } from "./RIInitiation.component";
 import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";
+import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFindForm/projectFindForm.module";
 
 @NgModule({
   imports: [
@@ -27,7 +28,7 @@ import { ProgramFindFormModule } from "../../../common/findFormAngular/programFi
     RISerialNumberModule,
     TipAttributeDirectivesModule,
     ProgramFindFormModule,
-
+    ProjectFindFormModule,
 ],
   declarations: [RIInitiation],
   
