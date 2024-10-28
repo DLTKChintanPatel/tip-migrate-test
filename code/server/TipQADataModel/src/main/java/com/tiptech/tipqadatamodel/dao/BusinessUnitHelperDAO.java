@@ -2139,7 +2139,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOSAP.getValue(), conn, creationDate);
 
         String[] agentType= 
-        {"ReceiverOut" , "MaterialTransactions", "Operation"};
+        {"ReceiverOut" , "MaterialTransactions", "Operation", "VendorApproval"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");

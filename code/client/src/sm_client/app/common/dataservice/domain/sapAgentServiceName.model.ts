@@ -19,5 +19,5 @@ export interface SAPAgentServiceName {
     receiverOut?: string;
     operationOut?: string;
     materialTransaction?: string;
-
+    vendorApproval?: string;
 }

@@ -1403,6 +1403,41 @@
                 </div>
             </div>
         </div>
+        <div *ngIf="queryData.agentType == 'VendorApproval'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].SUPPLIER_APPROVALS}}">{{vari[0].SUPPLIER_APPROVALS}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input id='options71' type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.vendorApproval" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
+                                    <input id='options72' type="text" style="text-align:left;" [readOnly]="true" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.vendorAllowableCompanyCodes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PURCHASING_ORGANIZATION}}">{{vari[0].SAP_ALLOWABLE_PURCHASING_ORGANIZATION}}</label>
+                                    <input id='options73' type="text" style="text-align:left;" [readOnly]="true" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.vendorPurchasingOrganization" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="row" *ngIf="queryData.mrpType == 'D365'">
         <div class="col-md-12">

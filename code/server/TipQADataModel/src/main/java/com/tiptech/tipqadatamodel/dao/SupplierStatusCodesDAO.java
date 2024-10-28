@@ -296,13 +296,17 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         sb.append(" SELECT s.* \n")
             .append(" FROM G_HOST_VENDOR_STATUS s, G_VENDOR g\n")
             .append(" WHERE S.V_NUMBER = g.V_NUMBER AND s.BUSINESS_UNIT = g.BUSINESS_UNIT\n")
-            .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' AND s.HOST_ORGANIZATION in :hostOrganization\n")
-//            .append(" GROUP BY s.TRANS_ID, s.V_NUMBER, s.V_STATUS\n" )
-            .append(" ORDER BY s.TRANS_ID");
+            .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' \n");
+        if(hostOrganization != null) {
+            sb.append(" AND s.HOST_ORGANIZATION in :hostOrganization \n");
+        }
+        sb.append(" ORDER BY s.TRANS_ID");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString(), GHostVendorStatus.class);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameterList("hostOrganization", hostOrganizationList);
+        if(hostOrganization != null) {
+            query.setParameterList("hostOrganization", hostOrganizationList);
+        }
         List<GHostVendorStatus> response = query.list();
         for(GHostVendorStatus status: response) {
             session.detach(status);

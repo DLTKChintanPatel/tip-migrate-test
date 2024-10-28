@@ -325,6 +325,10 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                     if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
                         this.getActiveDirectoryAttributesList();
                     }
+
+                    if (this.queryData.mrpType == 'SAP' && this.queryData.agentType == 'Vendor') {
+                        this.setVendorOptionsToVendorApprovalAgent(this.queryData.interfaceOptions);
+                    }
                 }
             });
     }

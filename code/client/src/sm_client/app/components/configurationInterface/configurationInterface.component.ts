@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { objectIsEmpty } from "../../utils/objectUtils";
-import { ConfigurationInterfaceDomain } from "./configurationInterface.domain";
+import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
 import $log from 'hlog';
@@ -65,5 +65,16 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
         return true;
     }
     
+    getAgentText(agents: ExtAgentInfoDTO): string {
+        if (agents.agentType === 'MaterialTransactions') {
+            return 'Material Transactions';
+        } else if (agents?.agentType == 'Contract') {
+            return 'Project';
+        } else if (agents.mrpType === 'SAP' && agents.agentType === 'VendorApproval') {
+            return 'Supplier Approvals';
+        } else {
+            return agents.agentType;
+        }
+    }
 }
 
