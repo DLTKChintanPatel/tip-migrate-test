@@ -22,11 +22,12 @@ export class TipTaskPlanCommonComponent {
         showModal('#reasonDateExtendedModal');
     }
 
-    reasonDateExtendedModalOkClicked(): void {
+    reasonDateExtendedModalOkClicked(): void {        
+        hideModal('#reasonDateExtendedModal');
+        
         if (this.reasonDateExtended().trim() == '') {
             this.reasonDateExtendedCancel();
         } else {
-            hideModal('#reasonDateExtendedModal');
             this.emitModlaClosedEvent(this.reasonDateExtended(), true);
         }
     }
