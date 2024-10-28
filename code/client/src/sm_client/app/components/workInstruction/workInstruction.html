@@ -107,19 +107,16 @@
                                         {{vari[0].MASS_UPDATE}}
                                     </button>
                                     <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" 
-                                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
-                                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (click)="changeEvent()">
+                                        *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo" (click)="changeEvent()">
                                         {{vari[0].CHANGE_EVENT}}
                                     </button>
                                     <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()"
-                                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
-                                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (mousedown)="cancelChangeEvent()"
+                                        *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo" (mousedown)="cancelChangeEvent()"
                                         attr.title="{{vari[0].CANCEL_CHANGE_EVENT}}">
                                         {{vari[0].CANCEL_CHANGE_EVENT}}
                                     </button>
                                     <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()"
-                                        *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
-                                        domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')">
+                                        *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo">
                                         {{vari[0].CHANGE_REPORT}}
                                     </button>
                                     <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
@@ -264,7 +261,7 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 <div class="col-sm-6 has-feedback">
-                    <label>{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                    <label>{{vari[0].PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE}}</label>
                     <span>
                         <select [(ngModel)]="domain.planningApprovalTypeForChangeEvent" class="form-control input" id="planApprovalTypeChangedList">
                             <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
