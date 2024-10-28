@@ -121,6 +121,10 @@ public class InterfaceSAPService extends InterfaceERPService {
                 break;
             case MATERIAL_TRANSACTIONS:
                 agentUrl = sapAgentServiceName.materialTransaction + "?sap-client=%SAP_CLIENT_ID%";
+                break;
+            case VENDOR_APPROVAL:
+                agentUrl = sapAgentServiceName.vendorApproval;
+                break;
             default:
                 break;
         }

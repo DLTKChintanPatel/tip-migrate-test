@@ -7,8 +7,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
@@ -59,6 +61,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    private SupplierStatusCodesDAO supplierStatusCodesDAO;
 
     private  ObjectMapper objectMapper = new ObjectMapper();
 
@@ -370,6 +375,25 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return gHostTransJSONObject;
     }
 
+//    private JsonNode prepareJSONForVendorApproval(
+//            GHostVendorStatus gHostVendorStatus, List<String> companyCodes, List<String> purchasingOrganizations
+//    ) {
+//        ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
+//        gHostTransJSONObject.put("QaOrderNumber", convertToString(gHostTrans.getQaOrderNumber()));
+//        gHostTransJSONObject.put("HostOrderNumber", convertToString(gHostTrans.getQaOrderNumber()));
+//        gHostTransJSONObject.put("QtyAccepted", convertToString(gHostTrans.getQtyAccepted()));
+//        gHostTransJSONObject.put("QtyRejected", convertToString(gHostTrans.getQtyRejected()));
+//        gHostTransJSONObject.put("QtyScrap", convertToString(gHostTrans.getQtyScrap()));
+//        gHostTransJSONObject.put("QtyMrb", convertToString(gHostTrans.getQtyMrb()));
+//        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
+//        Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+//        gHostTransJSONObject.put("DateCompleted", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
+//        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "PersonnelId", gHostTrans.getPersonnelId(), null);
+//        gHostTransJSONObject.put("Warehouse", convertToString(gHostTrans.getHostOrganization()));
+//        gHostTransJSONObject.put("StepOrder", convertToString(gHostTrans.getStepOrder()));
+//        return gHostTransJSONObject;
+//    }
+
     @Override
     public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
@@ -410,6 +434,65 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         } finally {
             agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Operation Out", logDTO);
+        }
+        return true;
+    }
+
+    public Boolean processAgentVendorApproval(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        try {
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Supplier Approvals Agent");
+
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR_APPROVAL, sapOptions.sapAgentServiceNames, agentInfo);
+            String interfaceTimeZoneInfo = getInterfaceTimeZoneId(agentInfo);
+
+            AgentInfoDTO vendorAgentInfo = interfaceDAO.getAgentInfo(agentInfo.getBusinessUnit(), "SAP", "Vendor",
+                    "SAPTOQA");
+            SAPOptions vendorSapOptions = vendorAgentInfo.getInterfaceOptions().sapOptions;
+            if(isNullorEmpty(vendorSapOptions.vendorAllowableCompanyCodes)) {
+                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Vendor agent Error: 'Company Code' is Empty");
+                //return false;
+            }
+            if(isNullorEmpty(vendorSapOptions.vendorPurchasingOrganization)) {
+                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Vendor agent Error: 'Purchasing Organizations' is Empty");
+                //return false;
+            }
+
+            List<GHostVendorStatus> vendorApprovalList = supplierStatusCodesDAO
+                    .getVendorApprovalRecords(agentInfo.getBusinessUnit(), null);
+            for(GHostVendorStatus gHostVendorStatus : vendorApprovalList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
+                ObjectNode gHostVendorStatusJSONObject = objectMapper.createObjectNode();
+                gHostVendorStatusJSONObject.put("V_Number", gHostVendorStatus.getVNumber());
+                gHostVendorStatusJSONObject.put("V_Status", gHostVendorStatus.getVStatus());
+//                gHostVendorStatusJSONObject.put("Ekorg", convertToString(gHostTrans.getQtyAccepted()));
+//                gHostVendorStatusJSONObject.put("Bukrs", convertToString(gHostTrans.getQtyAccepted()));
+                //JsonNode gHostVendorStatusJSONObject = prepareJSONForVendorApproval(gHostVendorStatus, List<String> companyCodes);
+                logger.debug("Supplier Approval Record :");
+                logger.debug(gHostVendorStatusJSONObject.toString());
+                agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Supplier Approval Record \n" + gHostVendorStatusJSONObject.toString(), logDTO.getLogs());
+                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostVendorStatusJSONObject, logDTO);
+                if ("N".equals(responseStatus.getLeft())) {
+                    break;
+                }
+                gHostVendorStatus.setTranstat(responseStatus.getLeft());
+                gHostVendorStatus.setErrorMsg(responseStatus.getRight());
+                supplierStatusCodesDAO.updateGHostVendorStatus(gHostVendorStatus);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentVendorApproval", logDTO);
+        } finally {
+            agentLog.pushAgentLog(logDTO.getLogs(), true);
+            completeAgentLogForAgent("Supplier Approval", logDTO);
         }
         return true;
     }
@@ -693,7 +776,22 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     restService.addHeader(COOKIE_KEY, cookie);
                 }
             }
-        } catch (Exception ex) {
+        } catch (HttpStatusCodeException ex) {
+            if (ex.getStatusCode() == HttpStatus.NOT_IMPLEMENTED) {
+                httpHeaders = ex.getResponseHeaders();
+                if (httpHeaders != null) {
+                    String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
+                    restService.removeHeader(CSRF_TOKEN_KEY);
+                    restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
+                    List<String> cookies = httpHeaders.get("set-cookie");
+                    if(cookies != null) {
+                        for (String cookie : cookies) {
+                            restService.addHeader(COOKIE_KEY, cookie);
+                        }
+                    }
+                    return;
+                }
+            }
             logger.error("Error: InterfaceTipQaToSAPService.addRequestHeadersForOutboundAgent", ex);
             throw new Exception(EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg());
         }
