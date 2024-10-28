@@ -15,6 +15,7 @@ set "licenseFile=%~dp0src\sm_client\devextreme-license.ts"
 
 if not exist "!licenseFile!" (
     echo ERROR: License file does not exist at: !licenseFile!
+	echo Current directory is: %CD%
     exit /b 1
 )
 
