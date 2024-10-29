@@ -1227,6 +1227,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (!listNullOrEmpty(data.contactList)) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {

@@ -2,6 +2,7 @@ import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -17,8 +18,9 @@ export function getVariMessage(vari, keyFori18nTranslation) {
     return translatedi18nPropertyValue;
 }
 
-export function getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
-    let supplierParamObj: any = {};
+export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean, 
+    includeInternalContact: boolean, forceCloseWhenNoData: boolean): SupplierRestrictOptions {
+    let supplierParamObj: SupplierRestrictOptions = {};
     if (!supplierRestricted) {
         return supplierParamObj;
     }

@@ -1399,30 +1399,26 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncType = this.domain.getNcType();
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
             this.getDefaultContacts().then(() => {
-                if (this.userData.restrictSupplier && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_CONTACT_FOR_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.lockNc(this.domain.ncData.ncsn).then(data => {
-                        if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                            this.reassignmentSupplier = this.ncRecord.ncSupplier;
-                            this.reassignmentSiteCode = this.ncRecord.siteCode;
-                            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
-                            this.reassignFindFormSettings = {
-                                fromModule: "NC",
-                                parentType: this.ncType,
-                                showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T',
-                                supplierRestObj
-                            }
-        
-                            this.reassignFindForm.loadComponent()
-                                .then(element => {
-                                    element.openReassignModal(false, supplierRestObj);
-                                })
-                        } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                            this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.lockNc(this.domain.ncData.ncsn).then(data => {
+                    if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                        this.reassignmentSupplier = this.ncRecord.ncSupplier;
+                        this.reassignmentSiteCode = this.ncRecord.siteCode;
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
+                        this.reassignFindFormSettings = {
+                            fromModule: "NC",
+                            parentType: this.ncType,
+                            showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T',
+                            supplierRestObj
                         }
-                    });
-                }
+    
+                        this.reassignFindForm.loadComponent()
+                            .then(element => {
+                                element.openReassignModal(false, supplierRestObj);
+                            })
+                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                        this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
             });
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_NC_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3285,6 +3281,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (!listNullOrEmpty(data.contactList)) {
                         if (isNullOrEmpty(this.domain.defaultContacts)) {
                             this.domain.defaultContacts = [];
