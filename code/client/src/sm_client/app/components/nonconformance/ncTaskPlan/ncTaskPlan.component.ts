@@ -36,6 +36,8 @@ import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/
 import { ValueChangedEvent } from "devextreme/ui/number_box";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 @Component({
     selector: 'nc-task-plan',
@@ -67,6 +69,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
+    }
+
+    taskPlanCommonComponent = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonComponentInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommonComponent.componentSetter(element);
     }
 
 	fromState: string;
@@ -124,7 +131,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
     taskPlanGridDataCopy: NcTaskPlanExtended[];
-    reasonDateExtended: string;
     dateExtendedRecordIndex: number;
     hideLoadPanel: boolean;
     cleanUp: boolean;
@@ -921,27 +927,22 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         if (isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
-            this.reasonDateExtended = '';
-            showModal('#reasonDateExtendedModal');
+
+            this.taskPlanCommonComponent.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();
+            });
+
             return false;
         }
         return true;
     }
 
-    reasonDateExtendedModalOkClicked() {
-        if (this.reasonDateExtended.trim() == '') {
-            this.reasonDateExtendedCancel();
-        } else {
-            this.ncTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+    reasonDateExtendedModalClosed({ okClicked, reason }: ReasonDateExtendedModalClosedEvent) {
+        if (okClicked) {
+            this.ncTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.ncTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-            hideModal('#reasonDateExtendedModal');
             this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, false, false, false, true, this.isSaveButtonClicked);
         }
-    }
-
-    reasonDateExtendedCancel() {
-        this.warningMessage = this.vari[0].REASON_DATE_EXTENDED_REQUIRED_MESSAGE;
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false,
@@ -966,10 +967,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             ncLettersList = null;
             lineNumbers = null;
         } else if (this.ncType.applyTaskPlanToEntireNc == 'T') {
-            if (this.ncRecord.ncStatus == 'NEW' || this.ncRecord.ncStatus == 'WPD' || this.ncRecord.ncStatus == 'SPR' || (this.ncType.activateDis == 'F' && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'))) {
-                ncLettersList = [ this.currentLetter, this.ncDomainData.nclines[0].ncLetter ],
+            if (this.isDiscrepencyTabStatus(this.ncRecord.ncStatus) || (this.ncType.activateDis == 'F' && this.isClosureTabStatus(this.ncRecord.ncStatus))) {
+                ncLettersList = [ this.currentLetter, this.ncDomainData.nclines[0].ncLetter ];
                 lineNumbers = [ this.lineNumber, 1 ];
-            } else if (this.ncRecord.ncStatus == 'WD' || (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'))) {
+            } else if (this.ncRecord.ncStatus == 'WD' || (this.ncType.activateDis == 'T' && this.isClosureTabStatus(this.ncRecord.ncStatus))) {
                 ncLettersList = [ this.currentLetter, this.ncDomainData.nclinesD[0].ncLetter ];
                 lineNumbers = [ this.lineNumber, this.ncDomainData.nclinesD[0].lineNumber ];
             }
@@ -1032,6 +1033,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 });
             }
         });
+    }
+
+    isDiscrepencyTabStatus(status: string): boolean {
+        return status == 'NEW' || status == 'WPD' || status == 'SPR';
+    }
+
+    isClosureTabStatus(status: string): boolean {
+        return status == 'WCL' || status == 'CLS';
     }
 
     decideRowEditOrNot(ncTaskPlans: NcTaskPlanExtended[], isSortGridData: boolean = false): NcTaskPlanExtended[] {
