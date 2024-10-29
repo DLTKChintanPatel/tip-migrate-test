@@ -230,6 +230,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.userAcceptedWarnings = [];
 
         this.firstLoad = true;
+        if(this.domain.isInitiationCompleting) {
+            this.domain.clearRiInitiateFlags();
+        }
         this.setEditingStatus()
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
@@ -242,7 +245,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         this.canEditCriteriaGridAndResults = false;
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
-        if (!objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
+        if (!objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria && !this.domain.isInitiationStarted) {
             this.setEditingStatus();
             this.loadData();
         }
@@ -320,6 +323,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = this.domain.RICriteriaListData[0] ?? {};
             this.domain.selectedCriteriaIndex = 0;
             this.currentModifiedRICriteriaPKList = [];
+            if(this.domain.isInitiationCanceled) {
+                this.domain.RICriteriaListData = [];
+                this.dataGrid.getGridInstance().refresh();
+            }
             this.changeSelectedRow();
             this.loadInspectionData();
         });
@@ -491,6 +498,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.setEditingStatus();
         }
         this.setMeasurementFailed();
+        this.riCriteriaGridDataSource.refreshMapSource();
         this.loadAuxillaryData().then(() => {
             this.domain.previewCriteria = false;
             this.domain.initiationCriteria = false;
@@ -1126,7 +1134,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
 
         if (!this.canEditCriteriaGridAndResults) {
-            if (this.domain.getFlagChange()) {
+            if (this.domain.getFlagChange() && !this.domain.isInitiationStarted) {
                 // This case will never arise but just to be safe we added it if data was edited by any means.
                 this.domain.cancelChanges();
                 if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
