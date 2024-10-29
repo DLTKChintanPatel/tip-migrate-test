@@ -727,7 +727,7 @@ public class TCMInventoryMasterService {
         List<TcmTransaction> tcmTransactionOutList =
                 temperatureControlledMaterialDAO.getTcmOutTransactionListByInventoryNumber(reqInventory.getInventoryItemNumber(),
                         Arrays.asList(reqInventory.getBusinessUnit()));
-        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && isNullorEmpty(req.getReasonForAdjustmentText())) {
+        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && (isNullorEmpty(inventory.getReasonForAdjustment()) && isNullorEmpty(req.getReasonForAdjustmentText()))) {
             inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
         } else {
             inventory.setRemainingContainerQty(reqInventory.getRemainingContainerQty());
