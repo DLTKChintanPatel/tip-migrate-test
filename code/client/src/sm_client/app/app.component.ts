@@ -6768,8 +6768,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         window.location.replace("login.html");
     }
 
-    openApplicationHelp() {
-
+    openResourceCenter() {
         let url = "https://education.deltek.com/web/tip-technologies/";
         window.open(url);
     }
