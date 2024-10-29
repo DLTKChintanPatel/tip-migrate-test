@@ -653,7 +653,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false, 
             dateExtendedUpdatedRowIndex: number = 0, event: ReasonDateExtendedModalClosedEvent): Promise<boolean> {
-        const {okClicked, reason} = event;
+        const { okClicked, reason } = event;
         if (dateExtendedUpdatedRowIndex != -1) {
             if(okClicked) {
                 this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
