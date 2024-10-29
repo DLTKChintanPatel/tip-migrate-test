@@ -11,6 +11,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CaTaskPlanComponent } from "./caTaskPlan.component";
 import { CaTaskPlanState } from "./caTaskPlan.state";
+import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 @NgModule({
     imports: [
         CommonModule,
@@ -23,6 +24,7 @@ import { CaTaskPlanState } from "./caTaskPlan.state";
         DxTextBoxModule,
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
+        TipTaskPlanCommonModule,
         UIRouterModule.forChild({
           states: [
             CaTaskPlanState
