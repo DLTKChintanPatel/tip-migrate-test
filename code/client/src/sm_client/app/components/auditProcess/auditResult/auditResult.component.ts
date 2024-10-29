@@ -2730,6 +2730,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     showModal('#warningMessAm');
                 } else {
+                    this.domain.defaultContacts = [];
                     if ( data.contactList.length > 0 ) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if ( data.contactList[1] ) {
