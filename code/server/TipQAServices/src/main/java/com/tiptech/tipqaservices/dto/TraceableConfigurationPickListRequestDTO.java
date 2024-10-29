@@ -4,8 +4,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -31,11 +29,12 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateWorkOrder;
     private boolean validateSerialNumber;
     private boolean validatePartNumber;
+    private boolean validateInventoryItemNumber;
     private Integer id;
     private String llSupplyType;
 
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeExpiration;
 
     @JsonSerialize(using=UTCDateSerializer.class)
@@ -235,6 +234,14 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
 
     public void setLlSupplyType(String llSupplyType) {
         this.llSupplyType = llSupplyType;
+    }
+
+    public boolean isValidateInventoryItemNumber() {
+        return validateInventoryItemNumber;
+    }
+
+    public void setValidateInventoryItemNumber(boolean validateInventoryItemNumber) {
+        this.validateInventoryItemNumber = validateInventoryItemNumber;
     }
 
     @Override

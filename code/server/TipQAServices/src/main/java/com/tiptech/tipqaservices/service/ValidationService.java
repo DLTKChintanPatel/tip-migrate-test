@@ -445,32 +445,25 @@ public class ValidationService {
 
     private ResultAndMessage validateLLPartNumber(String aPartNumber, String businessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(!aValidationType.equals(ValidationType.Off)) {
-            if(isNull(aPartNumber) && !aValidationType.equals(ValidationType.NullAllow)) {
-                resultPair.setMessage("NOT_VALID_VALUE");
+        if (!commonValidate(aPartNumber, aValidationType)) {
+            GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnit);
+            boolean isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
+            if(!isSuccessful) {
                 resultPair.setIsSuccessful(false);
-            } else {
-                GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnit);
-                boolean isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
-                if(!isSuccessful) {
-                    resultPair.setIsSuccessful(false);
-                    switch(aValidationType) {
-                        case NullAllow:
-                        case Validation:
-                            resultPair.message = "NOT_VALID_VALUE";
-                            break;
-                        case Lookup:
-                            resultPair.message = "NOT_FOUND";
-                            break;
-                        default:
-                            break;
-                    }
-                } else {
-                    resultPair.setIsSuccessful(true);
+                switch(aValidationType) {
+                    case NullAllow:
+                    case Validation:
+                        resultPair.message = "NOT_VALID_VALUE";
+                        break;
+                    case Lookup:
+                        resultPair.message = "NOT_FOUND";
+                        break;
+                    default:
+                        break;
                 }
+            } else {
+                resultPair.setIsSuccessful(true);
             }
-        } else {
-            resultPair.setIsSuccessful(true);
         }
         return resultPair;
     }
@@ -2247,20 +2240,8 @@ public class ValidationService {
     
     private ResultAndMessage validateLotCode(String lotCode, ValidationType snSetUpLotCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage lotCodeValidationResult = new ResultAndMessage();
-
-        if(!snSetUpLotCodeValidationType.equals(ValidationType.Off)) {
-
-            if(isNull(lotCode) && !snSetUpLotCodeValidationType.equals(ValidationType.NullAllow)) {
-                lotCodeValidationResult.setMessage(String.format(REQUIRED, "Lot Code"));
-                lotCodeValidationResult.setIsSuccessful(false);
-            } else {
-                lotCodeValidationResult = validateTraceableCode(lotCode, snSetUpLotCodeValidationType, buList, partNumber);
-//                if (lotCodeValidationResult.isIsSuccessful()) {
-//                    lotCodeValidationResult = validateTraceablePart(lotCode, partNumber, snSetUpLotCodeValidationType, businessUnit);
-//                }
-            }
-        } else {
-            lotCodeValidationResult.setIsSuccessful(true);
+        if (!commonValidate(lotCode, snSetUpLotCodeValidationType)) {
+            lotCodeValidationResult = validateTraceableCode(lotCode, snSetUpLotCodeValidationType, buList, partNumber);
         }
         return lotCodeValidationResult;
     }
@@ -2291,117 +2272,70 @@ public class ValidationService {
 
     private ResultAndMessage validateHeatCode(String heatCode, ValidationType snSetUpHeatCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
-        if(!snSetUpHeatCodeValidationType.equals(ValidationType.Off)) {
-            if(isNull(heatCode) && !snSetUpHeatCodeValidationType.equals(ValidationType.NullAllow)) {
-                traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
+        if (!commonValidate(heatCode, snSetUpHeatCodeValidationType)) {
+            boolean isTraceableCodeValid = receivingDAO.validateHeatCode(heatCode, buList, partNumber);
+            if(!isTraceableCodeValid) {
                 traceableCodeValidationResult.setIsSuccessful(false);
-            } else {
-                boolean isTraceableCodeValid = receivingDAO.validateHeatCode(heatCode, buList, partNumber);
-                if(!isTraceableCodeValid) {
-                    traceableCodeValidationResult.setIsSuccessful(false);
-                    switch(snSetUpHeatCodeValidationType) {
-                        case NullAllow:
-                        case Validation:
-                            traceableCodeValidationResult.message = "NOT_VALID_VALUE";
-                            break;
-                        case Lookup:
-                            traceableCodeValidationResult.message = "NOT_FOUND";
-                            break;
-                        default:
-                            break;
-                    }
+                switch(snSetUpHeatCodeValidationType) {
+                    case NullAllow:
+                    case Validation:
+                        traceableCodeValidationResult.message = "NOT_VALID_VALUE";
+                        break;
+                    case Lookup:
+                        traceableCodeValidationResult.message = "NOT_FOUND";
+                        break;
+                    default:
+                        break;
                 }
             }
-        } else {
-            traceableCodeValidationResult.setIsSuccessful(true);
         }
         return traceableCodeValidationResult;
     }
 
     private ResultAndMessage validateTraceCode(String traceCode, ValidationType snSetUpTraceCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
-        if(!snSetUpTraceCodeValidationType.equals(ValidationType.Off)) {
-            if(isNull(traceCode) && !snSetUpTraceCodeValidationType.equals(ValidationType.NullAllow)) {
-                traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
+        if (!commonValidate(traceCode, snSetUpTraceCodeValidationType)) {
+            boolean isTraceableCodeValid = receivingDAO.validateTraceCode(traceCode, buList, partNumber);
+            if(!isTraceableCodeValid) {
                 traceableCodeValidationResult.setIsSuccessful(false);
-            } else {
-                boolean isTraceableCodeValid = receivingDAO.validateTraceCode(traceCode, buList, partNumber);
-                if(!isTraceableCodeValid) {
-                    traceableCodeValidationResult.setIsSuccessful(false);
-                    switch(snSetUpTraceCodeValidationType) {
-                        case NullAllow:
-                        case Validation:
-                            traceableCodeValidationResult.message = "NOT_VALID_VALUE";
-                            break;
-                        case Lookup:
-                            traceableCodeValidationResult.message = "NOT_FOUND";
-                            break;
-                        default:
-                            break;
-                    }
+                switch(snSetUpTraceCodeValidationType) {
+                    case NullAllow:
+                    case Validation:
+                        traceableCodeValidationResult.message = "NOT_VALID_VALUE";
+                        break;
+                    case Lookup:
+                        traceableCodeValidationResult.message = "NOT_FOUND";
+                        break;
+                    default:
+                        break;
                 }
             }
-        } else {
-            traceableCodeValidationResult.setIsSuccessful(true);
         }
         return traceableCodeValidationResult;
     }
 
     private ResultAndMessage validateDateCode(String dateCode, ValidationType snSetUpDateCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
-        if(!snSetUpDateCodeValidationType.equals(ValidationType.Off)) {
-            if(isNull(dateCode) && !snSetUpDateCodeValidationType.equals(ValidationType.NullAllow)) {
-                traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
+        if (!commonValidate(dateCode, snSetUpDateCodeValidationType)) {
+            boolean isTraceableCodeValid = receivingDAO.validateDateCode(dateCode, buList, partNumber);
+            if(!isTraceableCodeValid) {
                 traceableCodeValidationResult.setIsSuccessful(false);
-            } else {
-                boolean isTraceableCodeValid = receivingDAO.validateDateCode(dateCode, buList, partNumber);
-                if(!isTraceableCodeValid) {
-                    traceableCodeValidationResult.setIsSuccessful(false);
-                    switch(snSetUpDateCodeValidationType) {
-                        case NullAllow:
-                        case Validation:
-                            traceableCodeValidationResult.message = "NOT_VALID_VALUE";
-                            break;
-                        case Lookup:
-                            traceableCodeValidationResult.message = "NOT_FOUND";
-                            break;
-                        default:
-                            break;
-                    }
+                switch(snSetUpDateCodeValidationType) {
+                    case NullAllow:
+                    case Validation:
+                        traceableCodeValidationResult.message = "NOT_VALID_VALUE";
+                        break;
+                    case Lookup:
+                        traceableCodeValidationResult.message = "NOT_FOUND";
+                        break;
+                    default:
+                        break;
                 }
             }
-        } else {
-            traceableCodeValidationResult.setIsSuccessful(true);
         }
         return traceableCodeValidationResult;
     }
 
-    /**
-     * Validates the traceable part and lot information to ensure the
-     * combination is valid.
-     *
-     * @param lotCode
-     * @param partNumber
-     * @param snSetUpLotCodeValidationType
-     * @param businessUnit
-     * @return
-     */
-//    private ResultAndMessage validateTraceablePart(String lotCode, String partNumber, ValidationType snSetUpLotCodeValidationType, String businessUnit) {
-//        ResultAndMessage traceablePartValidationResult = new ResultAndMessage();
-//        boolean isTraceablePartValid = receivingDAO.validateTraceablePart(lotCode, partNumber, businessUnit);
-//        if (!isTraceablePartValid) {
-//            traceablePartValidationResult.setIsSuccessful(false);
-//            switch (snSetUpLotCodeValidationType) {
-//                case Validation:
-//                case Lookup:
-//                    traceablePartValidationResult.message = String.format(NO_RI_MATCH, "Lot Code", lotCode);
-//                break;
-//                default:
-//                    break;
-//            }
-//        }
-//        return traceablePartValidationResult;
-//    }
     /**
      * This method validates the non-blank (Not null and not empty) values
      * provided for the partNumber, and serial number inputs. // * @param
@@ -2417,7 +2351,6 @@ public class ValidationService {
 
         if (StringHelper.areEqual(requestDTO.getLlSupplyType(), "Bulk")) {
             LowerLevelRowValidationResponseDTO responseDTO = new LowerLevelRowValidationResponseDTO();
-            responseDTO = new LowerLevelRowValidationResponseDTO();
             responseDTO.setIsValid(true);
             return responseDTO;
         }
@@ -2439,6 +2372,7 @@ public class ValidationService {
         boolean isValidateHeatCode = requestDTO.isValidateHeatCode();
         boolean isValidateReceiverNumber = requestDTO.isValidateReceiverNumber();
         boolean isValidateWorkOrder = requestDTO.isValidateWorkOrder();
+        boolean isValidateInventoryItemNumber = requestDTO.isValidateInventoryItemNumber();
         String businessUnit = requestDTO.getBusinessUnit();
         String masterBusinessUnit = requestDTO.getMasterBusinessUnit();
         Date shelfLifeExpiration = requestDTO.getShelfLifeExpiration();
@@ -2455,11 +2389,9 @@ public class ValidationService {
             boolean isTraceCodeValid = !isValidateTraceCode;
             boolean isReceiverNumberValid = !isValidateReceiverNumber;
             boolean isWorkOrderValid = !isValidateWorkOrder;
-            boolean isInventoryValid = true;
+            boolean isInventoryValid = !isValidateInventoryItemNumber;
             boolean isShelfLifeExpirValid = true;
             boolean isShelfLifeWipExpirValid = true;
-
-//            boolean hasError = false;
 
             StringBuilder debugMessage = new StringBuilder(300);
             debugMessage.append("Received the inputs : \n PartNumber = ").append(partNumber);
@@ -2475,7 +2407,6 @@ public class ValidationService {
             GItemMasterExt gItemMasterExt;
             gItemMasterExt = itemDAO.getItemMasterExt(partNumber, businessUnits);
             String traceBySerialNumber = gItemMaster != null ? gItemMaster.getTraceBySerialNumber() : "";
-//            String traceByLotCode = gItemMaster != null ? gItemMaster.getTraceByLotCode() : "";
 
             SnSetupDTO snSetup = snSetUpDAO.getSnSetup(businessUnit);
             ValidationType lotCodeValidationType = ValidationType.fromString(snSetup.getLotCodeValidate());
@@ -2486,13 +2417,13 @@ public class ValidationService {
             ValidationType receiverNumberValidationType = ValidationType.fromString(snSetup.getReceiverValidate());
             ValidationType workOrderValidationType = ValidationType.fromString(snSetup.getLowerWorkOrderValidate());
             ValidationType inventoryValidationType = ValidationType.fromString(snSetup.getInventoryItemNumberValidate());
+            ValidationType llSnValidationType = ValidationType.fromString(snSetup.getCnfgLSnValidate());
 
             ValidationType shelfLifeExpirValidationType = ValidationType.fromString(snSetup.getShelfLifeExpireValidate());
             ValidationType shelfLifeWipExpirValidationType = ValidationType.fromString(snSetup.getShelfLifeWipExpireValidate());
             
             debugMessage = new StringBuilder(300);
             debugMessage.append(" traceBySerialNumber = ").append(traceBySerialNumber);
-//            debugMessage.append("\n traceByLotCode = ").append(traceByLotCode);
             debugMessage.append("\n snSetUpPartNumberValidationType = ").append(snSetUpPartNumberValidationType);
             logger.debug(debugMessage.toString());
             
@@ -2524,7 +2455,7 @@ public class ValidationService {
                 }
             }
 
-            if ( !isNull(gItemMaster) &&  ("T").equals(gItemMasterExt.getTraceByInventoryItemNumber())) {
+            if (isValidateInventoryItemNumber) {
                 ResultAndMessage inResultAndMessage = validateInventoryItemNumber(inventoryItemNumber, relatedBusinessUnits, inventoryValidationType, partNumber);
                 isInventoryValid = inResultAndMessage.isIsSuccessful();
                 if(!isInventoryValid) {
@@ -2541,59 +2472,29 @@ public class ValidationService {
                         setValueinInvalidAndNotFoundFieldHashMaps("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL", invalidFieldResultMap, requestDTO.getId());
                     }
                 }
-            } else {
-                isInventoryValid = true;
             }
 
-
-            if (!isNull(snSetup) && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
-                if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
-                    isSerialNumberValid = true;
-                } else {
-                    if (isNullorEmpty(serialNumber) && ("F".equals(traceBySerialNumber) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
-                        isSerialNumberValid = true;
-                    } else if(!isValidateSerialNumber && ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
-                        isSerialNumberValid = true;
-                    } else if (!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()) {
-                        isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, relatedBusinessUnits, snSetup.getSnUniqueOrSnPn());
-                        if (!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")) {
-                            Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, relatedBusinessUnits);
-                            if (riRecords != null && riRecords.size() > 0) {
-                                isSerialNumberValid = true;
-                            } else {
-                                isSerialNumberValid = false;
-                            }
-                        }
-                    } else {
-                        isSerialNumberValid = false;
+            isValidateSerialNumber &= "F".equals(snSetup.getAllowSuppressExtParts()) || isNull(gItemMaster) || "F".equals(gItemMaster.getExternallyManaged());
+            if (isValidateSerialNumber) {
+                isSerialNumberValid = commonValidate(serialNumber, llSnValidationType);
+                if (!isSerialNumberValid && !isNullorEmpty(partNumber)) {
+                    isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, relatedBusinessUnits, snSetup.getSnUniqueOrSnPn());
+                    if (!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")) {
+                        Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, relatedBusinessUnits);
+                        isSerialNumberValid = !riRecords.isEmpty();
                     }
-                    if (!isSerialNumberValid) {
-                        if (ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
-                            setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
-                        } else if (ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
-                            setValueinInvalidAndNotFoundFieldHashMaps("SN_PN_COMBO", notFoundFieldResultMap, requestDTO.getId());
-                        } else {
-                            setValueinInvalidAndNotFoundFieldHashMaps("SN", notFoundFieldResultMap, requestDTO.getId());
-                        }
-                        if (!isNull(serialNumber) && !serialNumber.isEmpty()
-                            && !ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
-                            notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
-                        }
+                }
+                if (!isSerialNumberValid) {
+                    if (ValidationType.Lookup.equals(llSnValidationType)) {
+                        setValueinInvalidAndNotFoundFieldHashMaps("SN_PN_COMBO", notFoundFieldResultMap, requestDTO.getId());
+                    } else if (!isNullorEmpty(serialNumber)) {
+                        notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
+                    } else {
+                        setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
                     }
                 }
             }
 
-//            if (serialNumber != null && !serialNumber.isEmpty()) {
-//                
-//                if(!isSerialNumberValid) {
-//                    Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
-//                    if(riRecords != null && riRecords.size() > 0) {
-//                        isSerialNumberValid = true;
-//                    }
-//                }
-//            } else if ("T".equals(traceBySerialNumber)) {
-//                  isSerialNumberValid = false;
-//            }
             if(isValidateLotCode) {
                 ResultAndMessage lotCodeResultAndMessage = validateLotCode(lotCode, lotCodeValidationType, relatedBusinessUnits, partNumber);
                 isLotCodeValid = lotCodeResultAndMessage.isIsSuccessful();
@@ -2666,43 +2567,17 @@ public class ValidationService {
                 }
             }
 
-            /* String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
-             * if((!("P".equals(invokeTraceControlFlag))) &&
-             * !("M".equals(invokeTraceControlFlag))) { isPartNumberValid =
-             * isSerialNumberValid = isLotCodeValid = true;
-            } */
-//            StringBuilder warningMessage = new StringBuilder(300);
-//            if (!(isPartNumberValid && isSerialNumberValid && isLotCodeValid)) {
-//                /* Validation failed for one of the inputs */
-//                warningMessage.append("The following lower level record inputs are invalid. Please correct them :");
-//                if(!isPartNumberValid) {
-//                    warningMessage.append("\n")
-//                            .append("Part Number = ")
-//                            .append((partNumber != null && !partNumber.isEmpty())? partNumber : "<Needs a user input>");
-//                }
-//                if(!isSerialNumberValid) {
-//                    warningMessage.append("\n")
-//                            .append("Serial Number = ")
-//                            .append((serialNumber != null && !serialNumber.isEmpty())? serialNumber : "<Needs a user input>");
-//                }
-//                if(!isLotCodeValid) {
-//                    warningMessage.append("\n")
-//                            .append("Lot Code = ")
-//                            .append((lotCode != null && !lotCode.isEmpty())? lotCode : "<Needs a user input>");
-//                }
-//            }
             responseDTO = new LowerLevelRowValidationResponseDTO();
             responseDTO.setIsValid(isPartNumberValid && isSerialNumberValid && isHeatCodeValid && isTraceCodeValid 
                     && isLotCodeValid && isDateCodeValid && isWorkOrderValid && isReceiverNumberValid && isShelfLifeExpirValid 
                     && isShelfLifeWipExpirValid && isInventoryValid);
-//            responseDTO.setMessage(warningMessage.toString());
-            if(invalidFieldResultMap.size() > 0) {
+            if(!invalidFieldResultMap.isEmpty()) {
                 responseDTO.setInvalidFieldMessage(new ObjectMapper().writeValueAsString(invalidFieldResultMap));
             }
-            if(notFoundFieldResultMap.size() > 0) {
+            if(!notFoundFieldResultMap.isEmpty()) {
                 responseDTO.setNotFoundFieldMessage(new ObjectMapper().writeValueAsString(notFoundFieldResultMap));
             }
-            if(notValidSnPnCombination.size() > 0) {
+            if(!notValidSnPnCombination.isEmpty()) {
                 responseDTO.setNotValidSnPnCombination(new ObjectMapper().writeValueAsString(notValidSnPnCombination));
             }
 
@@ -2735,112 +2610,6 @@ public class ValidationService {
             listOfRowId.add(rowId);
             invalidOrNotFoundFieldResultMap.put(key, listOfRowId);
         }
-    }
-
-    /**
-     * This method validates the lower level serial number using the serial
-     * number, part number and BU data provided.
-     *
-     * @param lowerLevelConfigRecord
-     * @param businessUnit
-     * @param masterBusinessUnit
-     * @return an ResultAndMessage Object
-     */
-    public ResultAndMessage validateLLSerialNumber(
-            LowerConfigurationDTO lowerLevelConfigRecord,
-            String businessUnit,
-            String masterBusinessUnit) {
-
-        String partNumber = lowerLevelConfigRecord.getLlPartNumber();
-        String serialNumber = lowerLevelConfigRecord.getLlSerialNumber();
-
-        StringBuilder debugMessage = new StringBuilder(300);
-        debugMessage.append("Received the inputs :");
-        debugMessage.append("\n businessUnit = ").append(businessUnit);
-        debugMessage.append("\n masterBusinessUnit = ").append(masterBusinessUnit);
-        debugMessage.append("\n LowerConfigurationDTO = ").append(lowerLevelConfigRecord);
-        logger.debug(debugMessage.toString());
-
-        ResultAndMessage resultPair = new ResultAndMessage();
-
-        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(businessUnit);
-        ValidationType snSetUpLowerSerialValidationType = ValidationType.fromString(snSetup.getCnfgLSnValidate());
-        String SnUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
-
-        boolean isTraceBySerial = "T".equals(lowerLevelConfigRecord.getTraceBySerialNumber());
-
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-        GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
-        boolean isLowerPartExternallyManaged = ((gItemMaster != null) && ("T".equals(gItemMaster.getExternallyManaged())));
-
-        if(!(isLowerPartExternallyManaged && "T".equals(snSetup.getAllowSuppressExtParts()))
-                && isTraceBySerial || !isNull(serialNumber)) {
-            boolean gSerialAssignHasRecords = false;
-
-            if(!snSetUpLowerSerialValidationType.equals(ValidationType.Off) && !(isNull(serialNumber) && (snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow)))) {
-                gSerialAssignHasRecords = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, SnUniqueOrSnPn);
-            }
-            if(!gSerialAssignHasRecords) {
-                resultPair.setIsSuccessful(false);
-
-                if("F".equals(snSetup.getUseSnFromRi())) {
-                    if((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
-                        if("S".equals(SnUniqueOrSnPn)) {
-                            resultPair.setMessage(String.format(REQUIRED, "Serial Number"));
-                        } else {
-                            resultPair.setMessage(String.format(REQUIRED, "Serial Number / Part Number Combination"));
-                        }
-                    } else {
-                        if(snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
-                            if("S".equals(SnUniqueOrSnPn)) {
-                                resultPair.setMessage(String.format(NOT_FOUND, "Serial Number", serialNumber));
-                            } else {
-                                StringBuilder message = new StringBuilder(100);
-                                message.append(serialNumber);
-                                message.append(" / ");
-                                message.append(partNumber);
-                                resultPair.setMessage(String.format(NOT_FOUND, "Serial Number / Part Number Combination", message));
-                            }
-                        }
-                    }
-                } else {
-                    Collection<RiRecord> queryResult = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
-
-                    if(queryResult != null && queryResult.isEmpty()) {
-                        if((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
-                            if("S".equals(SnUniqueOrSnPn)) {
-                                resultPair.setMessage(String.format(REQUIRED, "Serial Number"));
-                            } else {
-                                resultPair.setMessage(String.format(REQUIRED, "Serial Number / Part Number Combination"));
-                            }
-                        } else {
-                            if(snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
-                                if("S".equals(SnUniqueOrSnPn)) {
-                                    resultPair.setMessage(String.format(NOT_FOUND, "Serial Number", serialNumber));
-                                } else {
-                                    StringBuilder message = new StringBuilder(100);
-                                    message.append(serialNumber);
-                                    message.append(" / ");
-                                    message.append(partNumber);
-                                    resultPair.setMessage(String.format(NOT_FOUND, "Serial Number / Part Number Combination", message));
-                                }
-                            }
-                        }
-                    } else {
-                        resultPair.setIsSuccessful(true);
-                    }
-                }
-            }
-        }
-        if(!resultPair.isIsSuccessful()) {
-            String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
-            if(!("P".equals(invokeTraceControlFlag))
-                    || ("M".equals(invokeTraceControlFlag))) {
-                resultPair.setIsSuccessful(true);
-                resultPair.setMessage("");
-            }
-        }
-        return resultPair;
     }
 
     /**
