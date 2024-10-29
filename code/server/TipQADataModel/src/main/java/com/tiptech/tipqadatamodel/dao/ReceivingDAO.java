@@ -1637,8 +1637,6 @@ public class ReceivingDAO extends BaseDAO {
         } else{
             sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) ) \n");
         }
-        //sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) \n");
-        //sql.append("      OR (RI_MASTER.PART_REVISION = '").append(defRevVal).append("')) \n");
         sql.append("    AND ( (RI_MASTER.MANUFACTURER = RI_RECORD.MANUFACTURER) \n");
         sql.append("      OR (RI_MASTER.MANUFACTURER = '").append(defVal).append("')) \n");
         sql.append("    AND ( (RI_MASTER.SUPPLIER = RI_RECORD.SUPPLIER)\n");
