@@ -16,11 +16,13 @@
 	<field name="desChgReq" class="java.lang.String"/>
 	<field name="WOReq" class="java.lang.String"/>
 	<field name="letterAndLine" class="java.lang.String"/>
+	<field name="engOrder" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="206" splitType="Stretch">
+		<band height="246" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement x="10" y="25" width="30" height="30" uuid="dc9f3f61-2e60-4c6c-89ae-5d000ea485be"/>
 				<textElement>
@@ -66,7 +68,7 @@
 				<textFieldExpression><![CDATA[$F{WONumber}]]></textFieldExpression>
 			</textField>
 			<frame>
-				<reportElement x="54" y="174" width="400" height="32" uuid="ffee3c7e-0cf3-45a9-b242-f2a55cf3d147"/>
+				<reportElement x="54" y="212" width="400" height="32" uuid="ffee3c7e-0cf3-45a9-b242-f2a55cf3d147"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -108,7 +110,7 @@
 				</textField>
 			</frame>
 			<staticText>
-				<reportElement x="67" y="158" width="50" height="20" uuid="f56c070c-b482-46d8-853b-c9347ce3ad02"/>
+				<reportElement x="67" y="196" width="50" height="20" uuid="f56c070c-b482-46d8-853b-c9347ce3ad02"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
@@ -155,6 +157,17 @@
 				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[Nc Disposition Popup(1)]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="70" y="148" width="88" height="30" uuid="fa16bab0-634c-4377-9c97-ecb4589c04e2"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Eng Order]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="167" y="148" width="163" height="30" uuid="5109aed2-e2ed-4528-90d8-753f6d6bf342"/>
+				<textFieldExpression><![CDATA[$F{engOrder}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
