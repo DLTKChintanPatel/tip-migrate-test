@@ -91,7 +91,7 @@ import { OpCodeSpecificSerializedGroupCreateInfoDTO } from '../../common/dataser
 import { GWorkOrderOperationSteps } from '../../common/dataservice/domain/gWorkOrderOperationSteps.model';
 import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
 import { GOperation } from '../../common/dataservice/domain/gOperation.model';
-import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
+import dxDataGrid, { Column, ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { WoBOMRequestDTO } from '../../common/dataservice/dto/woBOMRequestDTO.model';
 import { SnBomLower } from '../../common/dataservice/domain/snBomLower.model';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
@@ -161,6 +161,7 @@ import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 
 @Component({
@@ -5019,7 +5020,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         this.handleLlSerialNumberChange(e.row.data, value);
-                        e.row.data.llSerialNumber = value;
+                        e.setValue(value);
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
@@ -5028,7 +5029,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         this.handleLotCodeChange(e.row.data, value);
-                        e.row.data.lotCode = value;
+                        e.setValue(value);
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
@@ -5036,7 +5037,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.dateCode = value;
+                        e.setValue(value);
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
@@ -5044,7 +5045,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.heatCode = value;
+                        e.setValue(value);
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
@@ -5052,7 +5053,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.receiverNumber = value;
+                        e.setValue(value);
                         this.evaluateReceiver(e.row.data);
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
@@ -5102,6 +5103,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
+                } else if(["traceCode", "workOrder"].includes(e.dataField)) {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.setValue(args.value);
+                        this.traceabilityEdited = true;
+                    }
                 } else {
                     e.editorOptions.onValueChanged = (args) => {
                         if (!isNullOrUndefined(e.dataField)) {
@@ -6595,6 +6601,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clearInventoryItemNumber(): void {
         this.domain.submitData.invItemNumber = '';
     }
+
+    inventoryItemNumberChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        options.setValue(e.value?.toUpperCase());
+    }
+        
 
     openItemNumberFindForm(idx: number): void {
         this.selectedTab = 'mtffrtraceability';
