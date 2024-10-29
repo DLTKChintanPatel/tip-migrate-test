@@ -969,7 +969,11 @@ public class InterfaceDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("agentStatusPk", agentStatusPk);
         query.setParameter("agentStatus", agentStatus);
-        query.setParameter("nextStartTime", nextStartTime, TemporalType.DATE);
+        if(Objects.isNull(nextStartTime)) {
+            query.setParameter("nextStartTime", nextStartTime);
+        } else {
+            query.setParameter("nextStartTime", nextStartTime, TemporalType.TIMESTAMP);
+        }
         query.executeUpdate();
         return true;
     }
