@@ -499,6 +499,12 @@ export class ReceivingInspectionListService {
         },
         {
             "alignment": 'center',
+            "dataField": 'customerName',
+            "dataType":  'string',
+            "caption":   lang["CUSTOMER_NAME"]
+        },
+        {
+            "alignment": 'center',
             "dataField": 'hostOrganization',
             "dataType":  'string',
             "caption":   lang["HOST_ORGANIZATION"]
