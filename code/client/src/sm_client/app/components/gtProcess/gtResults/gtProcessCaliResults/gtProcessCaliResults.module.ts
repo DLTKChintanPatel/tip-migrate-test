@@ -13,7 +13,7 @@ import { AssetNumberFindFormModule } from "../../../common/findFormAngular/asset
 import { StandardTextFindFormModule } from "../../../common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { GtProcessCaliResultsComponent } from "./gtProcessCaliResults.component";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
@@ -40,6 +40,7 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
         AssetNumberFindFormModule,
         StandardTextFindFormModule,
         LinkedNcCreationPromptModule,
+        DxTextBoxModule
     ],
     declarations: [GtProcessCaliResultsComponent]
 })
