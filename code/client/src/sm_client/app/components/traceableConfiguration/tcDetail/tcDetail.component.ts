@@ -1351,7 +1351,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         this.handleLlSerialNumberChange(e.row.data, value);
-                        e.row.data.llSerialNumber = value;
+                        e.setValue(value);
                         self.getWorkOrderForPNSN(e.row.data.llPartNumber, value, e.row.rowIndex);
                         this.domain.isRowUpdated = true;
                         e.row.data.isModified = true;
@@ -1361,7 +1361,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         this.handleLotCodeChange(e.row.data, value);
-                        e.row.data.lotCode = value;
+                        e.setValue(value);
                         this.domain.isRowUpdated = true;
                         e.row.data.isModified = true;
                         this.lockIfUnlocked();
@@ -6485,7 +6485,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     workOrderValueChanged(e, options){
         this.checkAndClearQaConfirmedFields(options.data);
         options.setValue(e.value ? e.value.toUpperCase() : '');
-        this.domain.currentLowerRecord.workOrder = (e.value ? e.value : '');
     }
 
     workOrderFocusOut(e, options){
@@ -6494,7 +6493,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     receiverNumberValueChanged(e, options){
         this.checkAndClearQaConfirmedFields(options.data);
-        options.data.receiverNumber = (e.value ? e.value.toUpperCase() : '');
+        options.setValue(e.value?.toUpperCase());
         this.evaluateReceiver(options.data);
     }
 

@@ -1284,6 +1284,12 @@ export class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
+                "dataField":    'receiverNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang["RECEIVER_NUMBER"]
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": userCanEdit,
                 "caption":      lang["WORK_ORDER"]

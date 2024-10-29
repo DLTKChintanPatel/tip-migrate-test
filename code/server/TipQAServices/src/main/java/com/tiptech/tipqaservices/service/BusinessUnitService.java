@@ -383,7 +383,8 @@ public class BusinessUnitService {
             List<String> res = businessUnitDao.getChildBusinessUnits(session, businessUnit);
             bus.addAll(res);
             String parent = bu.getParentBu();
-            if(StringUtils.isNotEmpty(parent) ) { 
+            if(StringUtils.isNotEmpty(parent) ) {
+                bus.add(parent);
                 res = businessUnitDao.getChildBusinessUnits(session, parent);
                 bus.addAll(res);
             }

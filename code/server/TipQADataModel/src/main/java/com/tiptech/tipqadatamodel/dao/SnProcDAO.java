@@ -531,17 +531,24 @@ public class SnProcDAO extends BaseDAO {
             String partNumber,
             String businessUnit,
             String snSetUpSnUniqueOrSnPn ) {
+        return gSerialAssignExists( serialNum, partNumber, List.of(businessUnit), snSetUpSnUniqueOrSnPn);
+    }
 
+    public boolean gSerialAssignExists (
+            String serialNum,
+            String partNumber,
+            List<String> buList,
+            String snSetUpSnUniqueOrSnPn ) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 200 );
         sql.append( " SELECT G_SERIAL_ASSIGN_PK FROM G_SERIAL_ASSIGN " );
-        sql.append( " WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT = :BUSINESS_UNIT " );
+        sql.append( " WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT IN (:buList) " );
 //        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
         sql.append( " AND PART_NUMBER = :PART_NUMBER" );
 //        }
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "SERIALNUM", serialNum );
-        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "buList", buList );
 //        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
         query.setParameter( "PART_NUMBER", partNumber );
 //        }
