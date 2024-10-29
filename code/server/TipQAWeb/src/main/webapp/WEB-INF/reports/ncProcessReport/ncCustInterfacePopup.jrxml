@@ -33,7 +33,7 @@
 		<band height="490" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="235" y="37" width="80" height="20" uuid="9c56b66e-dbb6-4e5d-be22-6c0afa438a8b">
+				<reportElement stretchType="ElementGroupHeight" x="225" y="37" width="155" height="20" uuid="9c56b66e-dbb6-4e5d-be22-6c0afa438a8b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
@@ -50,7 +50,7 @@
 				<text><![CDATA[Line]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="148" y="37" width="82" height="20" uuid="b7ac2307-e63e-4c90-a285-1e8935092634">
+				<reportElement stretchType="ElementGroupHeight" x="138" y="37" width="82" height="20" uuid="b7ac2307-e63e-4c90-a285-1e8935092634">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -60,7 +60,7 @@
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="425" y="37" width="46" height="20" uuid="b8cb240f-313a-4086-a15d-aaeaf06b3a20">
+				<reportElement stretchType="ElementGroupHeight" x="390" y="37" width="71" height="20" uuid="b8cb240f-313a-4086-a15d-aaeaf06b3a20">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -71,7 +71,7 @@
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="484" y="37" width="76" height="20" uuid="db322c46-232b-4400-be3c-d82519eb2fdb">
+				<reportElement stretchType="ElementGroupHeight" x="474" y="37" width="76" height="20" uuid="db322c46-232b-4400-be3c-d82519eb2fdb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
