@@ -421,7 +421,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.isApproval = isApproval ? isApproval : false;
-        this.supplierRestObj = supplierRestObj;
+        this.supplierRestObj = supplierRestObj ?? this.supplierRestObj;
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
             case "NC_APPROVALS_NO_DEFAULT":
@@ -860,11 +860,11 @@ export class ReassigneeFindFormComponent implements OnInit {
 
     clearFields() {
         this.newWhoResp = "";
+        this.newWhoRespName = "";
         this.ccLoginId = "";
         this.reassignComntText = "";
         this.isNewAssigneeValid = false;
         this.errorShow = false;
-        this.isFromCC = false;
         this.initializeValues();
     }
 
@@ -948,7 +948,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
         this.isApproval = isApproval ? isApproval : false;
-        this.supplierRestObj = supplierRestObj;
+        this.supplierRestObj = supplierRestObj ?? this.supplierRestObj;
         this.clearFields();
         this.findAssignee(false);
         this.parentType = this.parentType ? lodash.cloneDeep(this.parentType) : {};
