@@ -167,6 +167,9 @@ public class RiRecord  extends DomainBase implements Cloneable {
     private Long editReversalMtsn;
     private String receiptNum;
 
+    //Non DB fields
+    private String customerName;
+
     public Long getEditReversalMtsn() {
         return editReversalMtsn;
     }
@@ -1058,6 +1061,14 @@ public class RiRecord  extends DomainBase implements Cloneable {
 
     public void setReceiptNum(String receiptNum) {
         this.receiptNum = receiptNum;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
     @Override
