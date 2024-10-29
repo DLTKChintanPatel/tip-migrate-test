@@ -97,14 +97,14 @@
     <div class="header-menu detail-wrapper collapse">
         <div class="row mt-1">
             <div class="col-sm-6" *ngIf="sfePwadmin?.allowViewWorkOrderNotes == 'T'">
-                <label >{{vari[0].WO_NOTES}}:</label>
-                <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
+                <label >{{vari[0].W_O_NOTES}}:</label>
+                <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(vari[0].W_O_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
                 <tip-attachment-bar #workOrderAttachment
                     class="dropdown"
                     [vari]="vari"
                     [(settings)]="workOrderAttachSettings"
                     (saveAttachmentGrp)="saveAttachments($event)"
-                    (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:5')"
+                    (focus)="helpModalListener(vari[0].W_O_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:5')"
                 ></tip-attachment-bar>
             </div>
             <div class="col-sm-6">
