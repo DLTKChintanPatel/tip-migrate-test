@@ -1113,8 +1113,12 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevelList;
     }
 
-    @Transactional
     public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber, long ulsn) {
+        return getUlLlDupCount(serialNumber, List.of(businessUnit), partNumber, ulsn);
+    }
+
+    @Transactional
+    public BigDecimal getUlLlDupCount(String serialNumber, List<String> buList, String partNumber, long ulsn) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT COUNT(*) AS QTY ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L  ");
@@ -1122,7 +1126,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("  AND (U.ULSN = L.LL_ULSN)  ");
         sb.append("  AND (U.UL_REV = L.UL_REV)  ");
         sb.append("  AND (U.BUSINESS_UNIT = L.BUSINESS_UNIT)  ");
-        sb.append("  AND (U.BUSINESS_UNIT = :businessUnit)  ");
+        sb.append("  AND (U.BUSINESS_UNIT IN (:buList))  ");
         sb.append("  AND (U.R_STATUS = 'A')  ");
         sb.append("  AND (LL_PART_NUMBER = :llPartNumber) ");
         sb.append("  AND (U.ULSN <> :ulsn) ");
@@ -1130,7 +1134,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("llSerialNumber", serialNumber);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("buList", buList);
         query.setParameter("llPartNumber", partNumber);
         query.setParameter("ulsn", ulsn);
 //        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
