@@ -12,7 +12,7 @@
                             <label attr.title="{{lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
-                            <input type="text" class="form-control" id="newWhoRespName" [(ngModel)]="newWhoRespName" readonly>
+                            <input type="text" class="form-control" id="newWhoRespName" [(ngModel)]="newWhoRespName" style="background-color: white;" readonly>
                             <span (click)="findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
