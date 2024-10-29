@@ -90,7 +90,6 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                 .then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                        this.domain.activeSelectedRevision = this.domain.currentSelectedRecord.revision;
                         this.domain.currentSelectedRecord.revision = maxRevision + 1;
                         this.startNewSetup();
                     }
@@ -101,13 +100,11 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.domain.isRevisionNew = true;
-            this.domain.activeSelectedRevision = maxRevision;
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.domain.isRevisionNew = true;
-            this.domain.activeSelectedRevision = maxRevision;
             this.startNewSetup();
         }
     }
