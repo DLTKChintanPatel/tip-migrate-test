@@ -419,6 +419,7 @@ public class TraceableConfigurationController {
                         lowerLevelInputsCheckRequest.setShelfLifeExpiration(lowerRec.getShelfLifeExpiration());
                         lowerLevelInputsCheckRequest.setShelfLifeWipExpiration(lowerRec.getShelfLifeWipExpiration());
                         lowerLevelInputsCheckRequest.setInventoryItemNumber(lowerRec.getInventoryItemNumber());
+                        lowerLevelInputsCheckRequest.setValidateInventoryItemNumber(lowerRec.isValidateInventoryItemNumber());
 
 //                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                         //Part Number validation.
