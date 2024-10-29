@@ -1960,6 +1960,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage("VIEW_PERSON_APPR_GRP"), MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if ( lodash.size(data.contactList) > 0 ) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if ( data.contactList[1] ) {
