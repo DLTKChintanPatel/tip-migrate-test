@@ -69,12 +69,7 @@ export class RskTypeListService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'requireCommentOnDateExtended',
-                "caption":   lang["REQUIRE_COMMENT_ON_DATE_EXTENDED"]
-            },
+            }
         ];
         return columns;
     }
