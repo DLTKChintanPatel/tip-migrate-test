@@ -2915,6 +2915,7 @@ import { CombineAttachmentResponseDTO } from './dto/combineAttachmentResponseDTO
 import { ManufacturingPlanResponseDTO } from './dto/manufacturingPlanResponseDTO.model';
 import { ManufacturingPlanRequestDTO } from './dto/manufacturingPlanRequestDTO.model';
 import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
+import { isNullOrUndefined } from '../../utils/objectUtils';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -10491,12 +10492,13 @@ export class AngularDataService {
         return this.doPut<SFEToolUsageResponseDTO>('sf/shopRecordTools', params);
     }
 
-    validateToolNumber(toolNum: string, gageValidate: string) {
+    validateToolNumber(toolNum: string, gageValidate: string, allowInactiveRecords?: boolean) {
         const params: ToolNumberEnteredValidateRequestDTO = {
             "toolNum": toolNum,
             "gageValidate": gageValidate,
             "businessUnit": this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "allowInactiveRecords": !isNullOrUndefined(allowInactiveRecords) ? allowInactiveRecords : true
         };
         return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
     }

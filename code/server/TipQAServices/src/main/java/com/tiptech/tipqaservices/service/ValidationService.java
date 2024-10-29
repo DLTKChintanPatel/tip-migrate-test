@@ -905,13 +905,20 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateToolNumber(String value, String aBusinessUnit, ValidationType aValidationType) {
+            return validateToolNumber(value, aBusinessUnit, aValidationType, true);
+    }
+
+    public ResultAndMessage validateToolNumber(String value, String aBusinessUnit, ValidationType aValidationType, Boolean allowInactiveRecords) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GtMaster toolRecord = toolDAO.getToolNumber(value, aBusinessUnit);
-            resultPair.isSuccessful = (!isNull(toolRecord) && value.equals(toolRecord.getToolNum()) && !"I".equals(toolRecord.getRStatus()));
+            resultPair.isSuccessful = (!isNull(toolRecord) && value.equals(toolRecord.getToolNum()));
+            if(allowInactiveRecords == false) {
+                resultPair.isSuccessful = (resultPair.isSuccessful && !"I".equals(toolRecord.getRStatus()));
+            }
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Tool Number", value);
             }
@@ -998,7 +1005,7 @@ public class ValidationService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
             ValidationType gageValidate = ValidationType.fromString(req.getGageValidate());
-            ResultAndMessage rep = validateToolNumber(req.getToolNum(), req.getBusinessUnit(), gageValidate);
+            ResultAndMessage rep = validateToolNumber(req.getToolNum(), req.getBusinessUnit(), gageValidate, req.getAllowInactiveRecords());
             if(rep.isSuccessful == false) {
                 message.append(rep.message);
                 if("L".equals(req.getGageValidate())) {
