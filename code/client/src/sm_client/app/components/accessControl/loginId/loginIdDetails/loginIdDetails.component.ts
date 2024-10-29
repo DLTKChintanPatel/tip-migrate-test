@@ -643,11 +643,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         return gridConfig;
     }
 
-    textBoxValueChange(e: any) {
-        let key = e.element.id;
-        if(lodash.get(this.domain.currentSelectedLoginIdDetail,key) != e.value) {
-            this.loginIdDataChenged();
-        }
+    textBoxValueChange() {
+        this.loginIdDataChenged();
 
     }
 
