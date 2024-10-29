@@ -1249,6 +1249,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.showNcApprovalsWarning();
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
