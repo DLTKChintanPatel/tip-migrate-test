@@ -39,7 +39,7 @@
                 <span class="required" [hidden]="!assetNumberRequired()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" [disabled]="disableFldBasedOnCondition()" capitalize="true" maxlength="50"
+                <input id="toolNumInput" [disabled]="disableFldBasedOnCondition() || (record.inventoryStatus && record.inventoryStatus == 'OUT')" capitalize="true" maxlength="50"
                        (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': assetNumberRequired()}" 
                        type="text" [(ngModel)]="record.toolNum" (blur)="findStorageLocationOnBlur(true)"
                        style="width:80%" name="toolNumInput" autocomplete="off" list="storageLocMRUList"
@@ -47,7 +47,7 @@
                 <datalist id="storageLocMRUList">
                     <option *ngFor="let mruData of storageLocMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
-                <span [hidden]="disableFldBasedOnCondition()"
+                <span [hidden]="disableFldBasedOnCondition() || (record.inventoryStatus && record.inventoryStatus == 'OUT')"
                 (click)="openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
