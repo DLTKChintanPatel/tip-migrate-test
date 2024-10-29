@@ -86,7 +86,7 @@
 				<textFieldExpression><![CDATA[$F{frameNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="3" y="74" width="67" height="20" uuid="87b23be7-f906-4009-8049-52e881f73a18">
+				<reportElement stretchType="ElementGroupHeight" x="3" y="77" width="67" height="20" uuid="87b23be7-f906-4009-8049-52e881f73a18">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -96,31 +96,31 @@
 				<text><![CDATA[Longitudinal as L-]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="80" y="74" width="90" height="20" uuid="737febb8-7f12-4416-a5a1-5107ab0c433b">
+				<reportElement stretchType="ElementGroupHeight" x="80" y="77" width="90" height="20" uuid="737febb8-7f12-4416-a5a1-5107ab0c433b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{longitudinal}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="316" y="74" width="154" height="20" uuid="b48b9dac-4626-40ed-b00d-ceb75b77f995">
+				<reportElement stretchType="ElementGroupHeight" x="343" y="77" width="147" height="20" uuid="b48b9dac-4626-40ed-b00d-ceb75b77f995">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Port or Stand or Cent Location]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="470" y="74" width="80" height="20" uuid="5fc8fdb8-95ea-434c-8f04-6de94b438823">
+				<reportElement stretchType="ElementGroupHeight" x="492" y="77" width="43" height="20" uuid="5fc8fdb8-95ea-434c-8f04-6de94b438823">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{portCentStarbFrameValForReport}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="182" y="74" width="56" height="20" uuid="6c16d2db-7b22-4f31-8f75-589969492814">
+				<reportElement stretchType="ElementGroupHeight" x="182" y="77" width="56" height="20" uuid="6c16d2db-7b22-4f31-8f75-589969492814">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -131,7 +131,7 @@
 				<text><![CDATA[Dimension]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="240" y="74" width="70" height="20" uuid="29e1121e-ca23-4de6-b85f-9d8cf574cfdb">
+				<reportElement stretchType="ElementGroupHeight" x="240" y="77" width="99" height="20" uuid="29e1121e-ca23-4de6-b85f-9d8cf574cfdb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -139,7 +139,7 @@
 				<textFieldExpression><![CDATA[$F{longitudinalDimension}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="3" y="98" width="67" height="20" uuid="7603ef7e-d8bf-4634-a3b6-62cd53a3cd9d">
+				<reportElement stretchType="ElementGroupHeight" x="3" y="105" width="67" height="20" uuid="7603ef7e-d8bf-4634-a3b6-62cd53a3cd9d">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -149,14 +149,14 @@
 				<text><![CDATA[Dimension]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="80" y="98" width="102" height="20" uuid="f5971321-3c47-4cd0-a4ba-9d92b1aef2dc">
+				<reportElement stretchType="ElementGroupHeight" x="80" y="105" width="102" height="20" uuid="f5971321-3c47-4cd0-a4ba-9d92b1aef2dc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{deckDimension}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="187" y="98" width="123" height="20" uuid="07f9956d-6f95-48ef-9312-b814bc7744e5">
+				<reportElement stretchType="ElementGroupHeight" x="187" y="105" width="123" height="20" uuid="07f9956d-6f95-48ef-9312-b814bc7744e5">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -166,14 +166,14 @@
 				<text><![CDATA[above Below Deck Level]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="316" y="98" width="40" height="20" uuid="ff49f350-e765-4b60-8474-75cbd9394778">
+				<reportElement stretchType="ElementGroupHeight" x="311" y="105" width="31" height="20" uuid="ff49f350-e765-4b60-8474-75cbd9394778">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{aboveBelowDeckLevelValForReport}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="361" y="97" width="72" height="20" uuid="f74f6d9b-4fd6-4f72-8ac1-08aa422c0f5e">
+				<reportElement stretchType="ElementGroupHeight" x="351" y="104" width="59" height="20" uuid="f74f6d9b-4fd6-4f72-8ac1-08aa422c0f5e">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -184,7 +184,7 @@
 				<text><![CDATA[Deck Level]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="433" y="97" width="117" height="20" uuid="7028bf16-b813-4f55-9dbb-8f45770e4bfa">
+				<reportElement stretchType="ElementGroupHeight" x="412" y="104" width="142" height="20" uuid="7028bf16-b813-4f55-9dbb-8f45770e4bfa">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -244,7 +244,7 @@
 				<textFieldExpression><![CDATA[$F{caLetter}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="0" y="121" width="76" height="20" uuid="07f3301e-8d1d-4f8b-bb02-6eb68145e44f">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="133" width="76" height="20" uuid="07f3301e-8d1d-4f8b-bb02-6eb68145e44f">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -254,7 +254,7 @@
 				<text><![CDATA[Compartments]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="8" y="144" width="517" height="106" uuid="0617ce27-2974-4f9f-895a-555c89793944">
+				<reportElement stretchType="ElementGroupHeight" x="8" y="156" width="517" height="106" uuid="0617ce27-2974-4f9f-895a-555c89793944">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -267,7 +267,7 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="83" y="162" width="76" height="20" uuid="601d0247-949d-4599-9e2f-ec246f443141">
+				<reportElement stretchType="ElementGroupHeight" x="83" y="174" width="76" height="20" uuid="601d0247-949d-4599-9e2f-ec246f443141">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -277,14 +277,14 @@
 				<text><![CDATA[Compartment]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="160" y="162" width="105" height="20" uuid="28c2cd0d-4878-4850-b8d8-b6aa93ee50f5">
+				<reportElement stretchType="ElementGroupHeight" x="160" y="174" width="105" height="20" uuid="28c2cd0d-4878-4850-b8d8-b6aa93ee50f5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{compartment1}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="284" y="162" width="72" height="20" uuid="fb422bb2-fb1a-4120-9350-e0aa68610d79">
+				<reportElement stretchType="ElementGroupHeight" x="284" y="174" width="72" height="20" uuid="fb422bb2-fb1a-4120-9350-e0aa68610d79">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -295,7 +295,7 @@
 				<text><![CDATA[Compartment]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="358" y="162" width="102" height="20" uuid="cc52cce6-301c-491f-b794-6c75a6c02859">
+				<reportElement stretchType="ElementGroupHeight" x="358" y="174" width="102" height="20" uuid="cc52cce6-301c-491f-b794-6c75a6c02859">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -303,7 +303,7 @@
 				<textFieldExpression><![CDATA[$F{compartment4}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="358" y="187" width="102" height="20" uuid="a6df47ef-da94-4852-b2dc-79acee1f0114">
+				<reportElement stretchType="ElementGroupHeight" x="358" y="199" width="102" height="20" uuid="a6df47ef-da94-4852-b2dc-79acee1f0114">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -311,7 +311,7 @@
 				<textFieldExpression><![CDATA[$F{compartment5}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="284" y="187" width="72" height="20" uuid="85f9e6e0-d0e3-462f-af32-72a592e1416f">
+				<reportElement stretchType="ElementGroupHeight" x="284" y="199" width="72" height="20" uuid="85f9e6e0-d0e3-462f-af32-72a592e1416f">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -322,14 +322,14 @@
 				<text><![CDATA[Compartment]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="160" y="187" width="105" height="20" uuid="36a18d82-47f9-4830-ac97-e065c127468c">
+				<reportElement stretchType="ElementGroupHeight" x="160" y="199" width="105" height="20" uuid="36a18d82-47f9-4830-ac97-e065c127468c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{compartment2}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="83" y="187" width="76" height="20" uuid="ab718f74-b86c-4b92-b1cc-a62bd12c6e45">
+				<reportElement stretchType="ElementGroupHeight" x="83" y="199" width="76" height="20" uuid="ab718f74-b86c-4b92-b1cc-a62bd12c6e45">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -339,7 +339,7 @@
 				<text><![CDATA[Compartment]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="84" y="212" width="76" height="20" uuid="c4d200a9-3ef0-4706-85f4-0808d13084ff">
+				<reportElement stretchType="ElementGroupHeight" x="84" y="224" width="76" height="20" uuid="c4d200a9-3ef0-4706-85f4-0808d13084ff">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -349,14 +349,14 @@
 				<text><![CDATA[Compartment]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="161" y="212" width="105" height="20" uuid="3a3415ac-c13a-43b2-97e7-7fe7765298ae">
+				<reportElement stretchType="ElementGroupHeight" x="161" y="224" width="105" height="20" uuid="3a3415ac-c13a-43b2-97e7-7fe7765298ae">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{compartment3}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="285" y="212" width="72" height="20" uuid="76adc9a2-7d02-498d-abea-0e00bbb9ed03">
+				<reportElement stretchType="ElementGroupHeight" x="285" y="224" width="72" height="20" uuid="76adc9a2-7d02-498d-abea-0e00bbb9ed03">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -367,7 +367,7 @@
 				<text><![CDATA[Compartment]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="359" y="212" width="102" height="20" uuid="dfca1d76-2098-4df9-9a11-8fc1ce384002">
+				<reportElement stretchType="ElementGroupHeight" x="359" y="224" width="102" height="20" uuid="dfca1d76-2098-4df9-9a11-8fc1ce384002">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -375,7 +375,7 @@
 				<textFieldExpression><![CDATA[$F{compartment6}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="9" y="259" width="136" height="20" uuid="6536d825-e4d5-45a5-a1f6-d6bfbbe0e816">
+				<reportElement stretchType="ElementGroupHeight" x="9" y="271" width="136" height="20" uuid="6536d825-e4d5-45a5-a1f6-d6bfbbe0e816">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -385,7 +385,7 @@
 				<text><![CDATA[Location Comments]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="9" y="276" width="541" height="84" uuid="20f86300-dfd0-4115-a346-d3864fa6d1d8">
+				<reportElement stretchType="ElementGroupHeight" x="9" y="288" width="541" height="84" uuid="20f86300-dfd0-4115-a346-d3864fa6d1d8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle" markup="html"/>

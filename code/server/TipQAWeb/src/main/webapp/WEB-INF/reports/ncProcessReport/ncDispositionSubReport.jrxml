@@ -375,7 +375,7 @@
 				<subreportExpression><![CDATA["ncDisPopup4.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="25">
+		<band height="25" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 21)]]></printWhenExpression>
 			<subreport>
