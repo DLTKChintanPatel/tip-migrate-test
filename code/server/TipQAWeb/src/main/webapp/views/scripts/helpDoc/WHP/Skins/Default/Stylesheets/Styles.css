@@ -113,13 +113,10 @@ body
 	position: absolute;
 	top: 50%;
 	margin-left: 20px;
-	/*background:  url('Images/TipTechLogo.png') no-repeat center center;*/
-	/*-pie-background:  url('Skins/Default/Stylesheets/Images/TipTechLogo.png') no-repeat center center;*/
 	background-repeat: no-repeat;
 	background-position: center center;
 	display: block;
 	alt-text: Logo;
-	/*width: 100px;*/
 	height: 43px;
 	margin-top: -21px;
 }
