@@ -48,7 +48,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
-import { TipTaskPlanCommonComponent, reasonDateExtendedModalClosedEvent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
+import { TipTaskPlanCommonComponent, ReasonDateExtendedModalClosedEvent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
@@ -95,7 +95,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     thisContext: CmTaskPlanComponent = this;
     navigatingBackToProcessing: boolean;
     taskPlanGridDataCopy: CmTaskPlanDTO[];
-    updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: reasonDateExtendedModalClosedEvent) => Promise<boolean>;
+    updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     dmTaskCodeFindForm = new LazyLoadedChildHelper<DmTaskCodeFindFormComponent>();
@@ -476,7 +476,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false, 
-        dateExtendedUpdatedRowIndex: number = 0, event: reasonDateExtendedModalClosedEvent): Promise<boolean> {
+        dateExtendedUpdatedRowIndex: number = 0, event: ReasonDateExtendedModalClosedEvent): Promise<boolean> {
     const {okClicked, reason} = event;
     if (dateExtendedUpdatedRowIndex != -1) {
         if(okClicked) {
