@@ -1723,6 +1723,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
