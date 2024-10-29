@@ -713,6 +713,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "dataSource": this,
             "bindValue":  "lowerLevelComments"
         };
+
+        this.woNotes = "";
     }
 
 
@@ -1665,7 +1667,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (rowData.witnessCommentMtsn > 0) {
                     this.domain.parentScope.witnessHistComments = data.text;
                 } else {
-                    this.domain.parentScope.woNotes = data.text;
+                    this.domain.parentScope.woNotes = isNullOrUndefined(data.text) ? "" : data.text;
                 }
             });
     }
