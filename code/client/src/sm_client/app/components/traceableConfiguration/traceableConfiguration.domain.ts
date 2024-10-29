@@ -1,30 +1,22 @@
 // LINT_TAG 40557E5B27EF075DCDC833D188FFEFC266A10D2548C26826A4E43DA4C35A68D2
 'use strict';
 import { ElementRef, Injectable } from '@angular/core';
-import $log from 'hlog';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
-import { LowerLevelResponseDTO } from '../../common/dataservice/dto/lowerLevelResponseDTO.model';
 import { SnUpperLevelDTO } from '../../common/dataservice/dto/snUpperLevelDTO.model';
 import { TraceableIndenturedListsResponseDTO } from '../../common/dataservice/dto/traceableIndenturedListsResponseDTO.model';
 import { TraceableIndenturedTreeView } from '../../common/dataservice/dto/traceableIndenturedTreeView.model';
 import { TraceableIndenturedViewResponseDTO } from '../../common/dataservice/dto/traceableIndenturedViewResponseDTO.model';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import {MemoResponseDTO} from "../../common/dataservice/dto/memoResponseDTO.model";
 import { TcIndentureGridDTO } from './tcManageIndenture/tcManageIndenture.component';
+import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
-
-export interface LowerLevelResponseDTOExtended extends LowerLevelResponseDTO {
-    id?:number;
-    traceByModified?: any,
-    validateSerialNumber?:any
-}
 
 export type TcIndentureGridDTOTypeKeys = 'useLifeLimited'|'hoursLifeLimited';
 
@@ -50,7 +42,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     partNumberList: any[];
     snPwadmin: SnPwadmin;
     partList: any[];
-    tcLowerLevelListGridDataSource: TipGridDataSource<LowerLevelResponseDTOExtended>;
+    tcLowerLevelListGridDataSource: TipGridDataSource<TcLowerLevel>;
     snUpperLevel: SnUpperLevelDTO;
     lockedSn: number;
     currentGridResults: SnUpperLevelDTO[];
@@ -102,11 +94,11 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     recordLockStatusMessage: string;
     upperLevelCustomElementIds: any;
     uiLayout: any;
-    currentLowerRecord: LowerLevelResponseDTOExtended;
+    currentLowerRecord: TcLowerLevel;
     currentLowerIndex: number;
-    lowerGridResults: LowerLevelResponseDTOExtended[];
-    tcLowerLevelList: LowerLevelResponseDTOExtended[];
-    tcLowerLevelListCopy: LowerLevelResponseDTOExtended[];
+    lowerGridResults: TcLowerLevel[];
+    tcLowerLevelList: TcLowerLevel[];
+    tcLowerLevelListCopy: TcLowerLevel[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     massEntryLowerLevelList: any[];

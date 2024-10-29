@@ -16,7 +16,7 @@ import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullO
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { GROUP_MANAGEMENT_VALIDATION, QEBase, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, SfeTcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended } from './shopFloorExecution.types';
+import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, TcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended } from './shopFloorExecution.types';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent, WorkOrderFindFormListEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -91,7 +91,7 @@ import { OpCodeSpecificSerializedGroupCreateInfoDTO } from '../../common/dataser
 import { GWorkOrderOperationSteps } from '../../common/dataservice/domain/gWorkOrderOperationSteps.model';
 import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
 import { GOperation } from '../../common/dataservice/domain/gOperation.model';
-import dxDataGrid, { Column, ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import dxDataGrid, { Column, ColumnEditCellTemplateData, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { WoBOMRequestDTO } from '../../common/dataservice/dto/woBOMRequestDTO.model';
 import { SnBomLower } from '../../common/dataservice/domain/snBomLower.model';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
@@ -356,9 +356,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     currentSetWorkingQuantityParams: SetWorkingQuantityParam;
     isFromSetQuantity: boolean;
     setWorkingQtyBatchRow: OperationStepBatchDTO;
-    //tcLowerLevelList: SfeTcLowerLevel[];
-    tcOldLowerLevelList: SfeTcLowerLevel[];
-    tcModifiedLowerLevelList: SfeTcLowerLevel[];
+    tcOldLowerLevelList: TcLowerLevel[];
+    tcModifiedLowerLevelList: TcLowerLevel[];
     isGroupAttRevised: boolean;
     isGroupTextRevised: boolean;
     serialGroupStepSelectGridData: GWorkOrderOperationSteps[];
@@ -428,24 +427,23 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     openingRecordTraceabilityModal: boolean;
     tcLowerLevelConfigGenericName: string;
     snUpperLevelMap: Map<number, number>;
-    tcLowerLevelGridConfig: TipGridConfig<SfeTcLowerLevel>;
+    tcLowerLevelGridConfig: TipGridConfig<TcLowerLevel>;
     lowerLevelCustomElementIds: TipQaUiElementId[];
     lowerLevelComments: string;
     witnessHistGridData: SfeWitnessTrans[];
     witnessHistConfig: TipGridConfig<SfeWitnessTrans>;
     lowerRecordReturned: boolean;
-    evaluatedLowerRecord: SfeTcLowerLevel;
+    evaluatedLowerRecord: TcLowerLevel;
     lowerLevelView: TipQaUiElement[];
     requiredCustomElementWarningMessage: string;
     oldIssuedQuantity: number;
     llSerialNumberChanged: boolean;
     llPartNumberChanged: boolean;
     oldLlSerialNumber: string;
-    newData: {data?: SfeTcLowerLevel, rowId?: number};
     configurationComplete: boolean;
     warningMessageYesNo: string;
     massDataEntry: boolean;
-    oldSelectedLower: SfeTcLowerLevel;
+    oldSelectedLower: TcLowerLevel;
     includeBatchData: boolean;
     includeInstructions: boolean;
     includeTimeCharges: boolean;
@@ -4740,7 +4738,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.tcModifiedLowerLevelList = [];
                 this.domain.tcLowerLevelList = [];
                 this.mapSource = {};
-                this.newData = {};
                 this.tcDetailService.updateTcDetailData(data.itemList, this);
                 this.addCustomElementDataToLowerLevelRecords();
                 this.addCustomElementColumnsToLowerLevelGrid();
@@ -4794,7 +4791,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }, 100);
     }
 
-    checkIfTraceableInformationIsSame(lowerRecordA: SfeTcLowerLevel, lowerRecordB: SfeTcLowerLevel): boolean {
+    checkIfTraceableInformationIsSame(lowerRecordA: TcLowerLevel, lowerRecordB: TcLowerLevel): boolean {
         let proipertiesToCheck = [ "lotCode",
             //"llSerialNumber",
             "inventoryItemNumber", ];
@@ -4807,11 +4804,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return strA == strB || (isNullOrEmptyString(strA) && isNullOrEmptyString(strB));
     }
 
-    shouldTreatInventoryAsSingleItem(record: SfeTcLowerLevel): boolean {
+    shouldTreatInventoryAsSingleItem(record: TcLowerLevel): boolean {
         return record.traceByInventoryItemNumber == "T" && record.treatInventoryAsSingleItem == "T";
     }
 
-    checkIfSelectedLowerLevelReocrdsAreAllowedToBeSelected(selectedRows: SfeTcLowerLevel[], selectedRowKeys: number[]) {
+    checkIfSelectedLowerLevelReocrdsAreAllowedToBeSelected(selectedRows: TcLowerLevel[], selectedRowKeys: number[]) {
         let allowedSelectedRows = [];
         let deniedSelectedRowsKeys = [];
         if (!objectIsEmpty(selectedRows)) {
@@ -4837,7 +4834,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
     }
 
-    getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<SfeTcLowerLevel> {
+    getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<TcLowerLevel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
         this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tcLowerLevelGridContainer,
             this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
@@ -5151,7 +5148,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.onEditorPrepared = (e) => {
             this.tcDetailService.onEditorPrepared(e);
         };
-        gridConfig.onRowUpdating = (e) => {
+        gridConfig.onRowUpdating = (e: RowUpdatingEvent<TcLowerLevel, number>) => {
             $log.info('onRowUpdating', e);
             let tempData = lodash.cloneDeep(e.oldData);
             let keys = Object.keys(e.newData);
@@ -5168,8 +5165,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     }
                 }
 
-                this.newData.data = lodash.cloneDeep(e.newData);
-                this.newData.rowId = lodash.cloneDeep(e.oldData.id);
                 this.tcDetailService.rowUpdating(e, this);
                 this.traceabilityEdited = true;
                 this.performSnUpperLevelRevValidation();
@@ -5198,7 +5193,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         gridConfig.onRowUpdated = (e) => {
-            let rowdata: SfeTcLowerLevel = {};
+            let rowdata: TcLowerLevel = {};
             e.component.byKey(e.key).then(result => {
                 rowdata = result;
                 let promise1:Promise<any> = Promise.resolve([]);
@@ -5271,7 +5266,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    getSelectedRow(): SfeTcLowerLevel {
+    getSelectedRow(): TcLowerLevel {
         let rows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
         return rows[0];
     }
@@ -5355,6 +5350,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             selectedRowData.receiverNumber = "";
             this.clearTraceability(selectedRowData, true);
         }
+        this.tcLowerLevelGrid.setFocusAndEditCell(selectedRowData.id, this.focusId);
     }
 
     clickApplyChanges(fromTransactMaterial: boolean = false): void {
@@ -5381,7 +5377,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 for (let row of this.domain.tcLowerLevelList) {
                     row.validateSerialNumber = row.traceBySerialNumber == 'T';
                 }
-                this.tcDetailService.validateChanges(false, this).then(result => { //mob 7/15/16 #32909
+                this.tcDetailService.validateChanges(this).then(result => { //mob 7/15/16 #32909
                     if (result) {
                         this.recordTraceabilityIsApplyClicked = false;
                         if (!this.massDataEntry) {
@@ -5481,7 +5477,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.filterChange();
     }
 
-    loadLowerLevelCommentAttachments(lowerLevelData: SfeTcLowerLevel): void {
+    loadLowerLevelCommentAttachments(lowerLevelData: TcLowerLevel): void {
         if (lowerLevelData) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             let upperLevelTextReqDto: any = {
@@ -6778,7 +6774,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    getTotalIssuedQuantity(lowerRecord: SfeTcLowerLevel): number {
+    getTotalIssuedQuantity(lowerRecord: TcLowerLevel): number {
         let qty = 0;
         for (let row of this.domain.tcLowerLevelList) {
             if (row.llUlsn == lowerRecord.llUlsn && row.llPartNumber == lowerRecord.llPartNumber && row.componentId == lowerRecord.componentId) {
@@ -6788,7 +6784,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return Number(qty.toFixed(4));
     }
 
-    getTotalIssuedQuantityForLl (lowerRecord: SfeTcLowerLevel): number {
+    getTotalIssuedQuantityForLl (lowerRecord: TcLowerLevel): number {
         let qty = 0;
         for (let row of this.getSimilarLowerRecords(lowerRecord)) {
             qty += row.issuedQuantity ? row.issuedQuantity : 0;
@@ -6796,7 +6792,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return qty;
     }
 
-    getBlankLowerRecordIfAvailable(lowerRecord: SfeTcLowerLevel): SfeTcLowerLevel {
+    getBlankLowerRecordIfAvailable(lowerRecord: TcLowerLevel): TcLowerLevel {
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             return lowerRecord;
         }
@@ -6809,7 +6805,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return lowerRecord;
     }
 
-    hasBlankLowerRecord(lowerRecord: SfeTcLowerLevel): boolean {
+    hasBlankLowerRecord(lowerRecord: TcLowerLevel): boolean {
         let records = this.getSimilarLowerRecords(lowerRecord);
         for (let record of records) {
             if (!record.issuedQuantity) {
@@ -6819,7 +6815,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return false;
     }
 
-    getSimilarLowerRecords(lowerRecord: SfeTcLowerLevel): SfeTcLowerLevel[] {
+    getSimilarLowerRecords(lowerRecord: TcLowerLevel): TcLowerLevel[] {
         return this.domain.tcLowerLevelList.filter(row => {
             return row.llUlsn == lowerRecord.llUlsn &&
                 row.llPartNumber == lowerRecord.llPartNumber && // removed part revision filter since now part revision will also be set from transact material
@@ -6831,7 +6827,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    getWorkOrderDataForLowerRecord(lowerRecord: SfeTcLowerLevel): ShopFloorWorkOrderItem {
+    getWorkOrderDataForLowerRecord(lowerRecord: TcLowerLevel): ShopFloorWorkOrderItem {
         let lowerRecordWorkOrder = this.tcWorkOrderMap.get(lowerRecord.ulWorkOrder);
         if (!lowerRecordWorkOrder && lowerRecord.ulWorkOrder == this.domain.selectedWorkOrderData.workOrder) {
             lowerRecordWorkOrder = this.domain.selectedWorkOrderData;
@@ -6839,7 +6835,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return lowerRecordWorkOrder;
     }
 
-    updateTransaction(lowerRecord: SfeTcLowerLevel, insertPickList: boolean = true): void {
+    updateTransaction(lowerRecord: TcLowerLevel, insertPickList: boolean = true): void {
         let lowerRecordWorkOrder: ShopFloorWorkOrderItem = this.getWorkOrderDataForLowerRecord(lowerRecord);
         if (!this.currentSelectedTransactionModalRecord || this.suppressMatAllocToHost) {
             let pramasForWorkOrder: UpdateGWorkOrdersPickListRequestDTO = {
@@ -6913,7 +6909,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    createTransactOutBoundRecord(lowerRecord: SfeTcLowerLevel): void {
+    createTransactOutBoundRecord(lowerRecord: TcLowerLevel): void {
         let lowerRecordWorkOrder = this.getWorkOrderDataForLowerRecord(lowerRecord);
         let transactionMaterialList = [];
         transactionMaterialList.push(this.currentSelectedTransactionModalRecord);
@@ -6991,8 +6987,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.clearTransactionPromptField();
     }
 
-    getBlankLowerRecords(): SfeTcLowerLevel[] {
-        let rows: SfeTcLowerLevel[] = [];
+    getBlankLowerRecords(): TcLowerLevel[] {
+        let rows: TcLowerLevel[] = [];
         for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
             row = this.getBlankLowerRecordIfAvailable(row);
             if (rows.indexOf(row) == -1) {
@@ -7002,7 +6998,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return rows;
     }
 
-    deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord: SfeTcLowerLevel): void {
+    deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord: TcLowerLevel): void {
         let similarRows = this.getSimilarLowerRecords(lowerRecord);
         let similarBlankLowerRecords = similarRows.filter(x =>  (x.lotCode == null || x.lotCode == '')
             && (x.llSerialNumber == null || x.llSerialNumber == ''));
@@ -7036,7 +7032,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return id;
     }
 
-    actuallyCalculateTransaction(lowerRecord: SfeTcLowerLevel, forIssuedQuantity: boolean, applyRowChanges: boolean): void {
+    actuallyCalculateTransaction(lowerRecord: TcLowerLevel, forIssuedQuantity: boolean, applyRowChanges: boolean): void {
         let issuedQuantity = lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0;
 
         let findBlankRowMatchingLowerLevel =() => this.domain.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
@@ -7098,8 +7094,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             lowerRecord.isModified = true;
             this.unconfirmLowerLevel(lowerRecord);
             this.traceabilityEdited = true;
-            this.skipDupRowValidation = true;
-            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation);
+            this.tcDetailService.commitRowChangesForValidate(this);
             if (this.currentSelectedTransactionModalRecord) {
                 this.currentSelectedTransactionModalRecord.transactionQuantity = this.currentSelectedTransactionModalRecord.transactionQuantity + this.transactMaterialPartQuantity;
             }
@@ -7152,10 +7147,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             this.transactCompleted = true;
             this.traceabilityEdited = true;
-            this.skipDupRowValidation = true;
             if (!forIssuedQuantity) {
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
-                this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation);
+                this.tcDetailService.commitRowChangesForValidate(this);
                 this.updateTransaction(lowerRecord);
                 if (applyRowChanges) {
                     this.clickApplyChanges(true);
@@ -7172,7 +7166,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         //this.clearTransactionPromptField();
     }
 
-    updateLowerRecordTransactionRelatedField(lowerRecord: SfeTcLowerLevel, addCurrentTransaction: boolean): void {
+    updateLowerRecordTransactionRelatedField(lowerRecord: TcLowerLevel, addCurrentTransaction: boolean): void {
         if (this.savedInventoryItemData) {
             this.handleLotCodeChange(lowerRecord, this.savedInventoryItemData.lotCode);
             lowerRecord.lotCode = this.savedInventoryItemData.lotCode;
@@ -8080,9 +8074,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             setTimeout(() => {
                 this.tcLowerLevelGrid.getGridInstance().saveEditData().then(() => {
                     this.recordTraceabilityIsApplyClicked = true;
-                    this.skipDupRowValidation = true;
                     this.traceabilityEdited = false;
-                    this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation);
+                    this.tcDetailService.commitRowChangesForValidate(this);
                 });
             }, 0);
         });
@@ -11115,7 +11108,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return !(this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0);
     }
 
-    unconfirmLowerLevel(lowerLevel: SfeTcLowerLevel): void {
+    unconfirmLowerLevel(lowerLevel: TcLowerLevel): void {
         lowerLevel.qaConfirmed = 'F';
         lowerLevel.whoQaConfirmed = null;
         lowerLevel.dateQaConfirmed = null;
@@ -11733,7 +11726,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.traceabilityEdited = true;
     }
 
-    evaluateReceiver(lowerRecord: SfeTcLowerLevel): void {
+    evaluateReceiver(lowerRecord: TcLowerLevel): void {
         this.lowerRecordReturned = false;
         this.evaluatedLowerRecord = lowerRecord;
         if (this.evaluatedLowerRecord.traceBySerialNumber == 'F' && this.evaluatedLowerRecord.traceByLotCode == 'F'
@@ -11793,7 +11786,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }, 0);
     }
 
-    isTraceabilityReadOnly(data: SfeTcLowerLevel): boolean {
+    isTraceabilityReadOnly(data: TcLowerLevel): boolean {
         return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
                 (data.traceByLotCode == 'T' && data.lotCode) ||
                 (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber != null;
@@ -12106,7 +12099,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    getUpdatedCustomElementData(lowerLevel: SfeTcLowerLevel): Map<number, TraceableCustomData> {
+    getUpdatedCustomElementData(lowerLevel: TcLowerLevel): Map<number, TraceableCustomData> {
         if (!lowerLevel.customElementDataMap) {
             lowerLevel.customElementDataMap = new Map<number, TraceableCustomData>();
         }
