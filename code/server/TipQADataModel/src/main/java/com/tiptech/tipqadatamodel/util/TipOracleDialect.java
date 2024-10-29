@@ -47,4 +47,33 @@ public class TipOracleDialect extends OracleDialect {
                 jdbcTypeRegistry
         );
     }
+
+    @Override
+    public String columnType(int sqlTypeCode) {
+
+        switch (sqlTypeCode) {
+            case Types.INTEGER:
+            case Types.BIGINT:
+            case Types.DECIMAL:
+            case Types.DOUBLE:
+            case Types.TINYINT:
+            case Types.SMALLINT:
+            case Types.FLOAT:
+            case Types.NUMERIC:
+            case Types.BOOLEAN:
+            case Types.REAL:
+                return "number($p,$s)";
+            case Types.CHAR:
+            case Types.NCHAR:
+            case Types.NVARCHAR:
+            case Types.VARCHAR:
+                return "VARCHAR2($l)";
+            case Types.DATE:
+            case Types.TIMESTAMP:
+            case Types.TIME:
+                return "DATE";
+            default:
+                return super.columnType(sqlTypeCode);
+        }
+    }
 }
