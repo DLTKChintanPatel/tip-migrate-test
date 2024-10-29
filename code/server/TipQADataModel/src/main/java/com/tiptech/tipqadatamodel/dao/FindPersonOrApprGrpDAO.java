@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +24,9 @@ import static java.util.Objects.isNull;
 public class FindPersonOrApprGrpDAO extends BaseDAO{
     
     final static org.apache.logging.log4j.Logger logger = LogManager.getLogger(FindPersonOrApprGrpDAO.class);
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email, String approvalGroup) throws Exception{
         if (businessUnit == null){
@@ -173,6 +177,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
     }
 
     public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(Session session, String approvalGroup, String module, String businessUnit, Boolean receiveEmail, Boolean useAsPrimary, boolean appliesToApprovals) {
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(businessUnit);
+        return getApprovalGroupToLogins(session, approvalGroup, module, businessUnitList, receiveEmail, useAsPrimary, appliesToApprovals);
+    }
+    
+    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(Session session, String approvalGroup, String module, List<String> businessUnitList, Boolean receiveEmail, Boolean useAsPrimary, boolean appliesToApprovals) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP, ");
@@ -182,7 +191,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(" INNER JOIN AC_IDS ON AC_IDS.LOGINID = G_APPR_GROUPS_TO_LOGIN_REL.LOGINID");
         sql.append(" WHERE (G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP = :APPROVAL_GROUP) ");
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :APPLIES_TO_MODULE) ");
-        sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST)) ");
 
         if (receiveEmail && !isNullorEmpty(module) && !"APQ".equals(module) && !"FME".equals(module)) {
             sql.append(" AND (AC_IDS.RECEIVE_").append(module).append("_EMAIL = 'T') ");
@@ -202,7 +211,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
         query.setParameter("APPROVAL_GROUP", approvalGroup);
         query.setParameter("APPLIES_TO_MODULE", module);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("BUSINESS_UNIT_LIST", businessUnitList);
 
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
