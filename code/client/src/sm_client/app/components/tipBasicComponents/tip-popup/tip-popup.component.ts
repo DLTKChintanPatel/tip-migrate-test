@@ -828,7 +828,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     drilldown() {
-        if(this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
+        if (this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2 || this.popupId === TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
             this.showInfoDrilldownFrom(this.currentPopupData["whoModified"], this.getVariMessage("REVISED_BY"), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }

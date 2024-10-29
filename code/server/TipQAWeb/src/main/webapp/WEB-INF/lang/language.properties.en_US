@@ -12260,3 +12260,4 @@ MAJOR_MINOR=Major / Minor
 ENABLE_EMAIL_AGENT=Enable Email Agent
 W_O_NOTES=Work Order Notes
 PLEASE_ENTER_A_LETTER_SETUP_TYPE=Please enter a Letter Setup Type before continuing
+NC_CUSTOMER_INTERFACE_POPUP=Popup ID 63 - NC Customer Interface Popup
