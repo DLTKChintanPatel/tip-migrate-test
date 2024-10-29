@@ -6570,7 +6570,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupRequired() {
-        return (this.ncType?.frcCmpltDisPop == 'T' && this.ncRecord?.ncStatus == 'WD');
+        return (this.ncType?.frcCmpltDisPop == 'T');
     }
 
     getAllAttachments() {
