@@ -132,25 +132,25 @@
             </column>
         </property>
         <property name="forceCustNcNum" type="string">
-            <column length="1" name="FORCE_CUST_NC_NUM" not-null="true" default="F">
+            <column length="1" name="FORCE_CUST_NC_NUM" not-null="true" default="'F'">
                 <comment>Force Customer NC Number. When checked (T) True, the user is required to enter text into the
                     Customer NC Number field when creating a Nonconformance.</comment>
             </column>
         </property>
         <property name="forceSalesOrderNum" type="string">
-            <column length="1" name="FORCE_SALES_ORDER_NUM" not-null="true" default="F">
+            <column length="1" name="FORCE_SALES_ORDER_NUM" not-null="true" default="'F'">
                 <comment>Force Sales Order Number. When checked (T) True, the user is required to enter text into the
                     Sales Order Number field when creating a Nonconformance.</comment>
             </column>
         </property>
         <property name="forceSalesOrderLineNum" type="string">
-            <column length="1" name="FORCE_SALES_ORDER_LINE_NUM" not-null="true" default="F">
+            <column length="1" name="FORCE_SALES_ORDER_LINE_NUM" not-null="true" default="'F'">
                 <comment>Force Sales Order Line Number. When checked (T) True, the user is required to enter text into the
                     Sales Order Line Number field when creating a Nonconformance.</comment>
             </column>
         </property>
         <property name="forceEndItemSn" type="string">
-            <column length="1" name="FORCE_END_ITEM_SN" not-null="true" default="F">
+            <column length="1" name="FORCE_END_ITEM_SN" not-null="true" default="'F'">
                 <comment>Force End item Serial Number. When checked (T) True, the user is required to enter text into the
                     End Item Serial Number field when creating a Nonconformance.</comment>
             </column>

@@ -182,14 +182,14 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "NC_GENERIC_POP13_PK" ON "NC_GENERIC_POP13" ("NC_GENERIC_POP13")
+            CREATE UNIQUE INDEX "NC_GENERIC_POP13_PK" ON "NC_GENERIC_POP13" ("NC_GENERIC_POP13_PK")
         </create>
         <drop></drop>
     </database-object>
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "NCGENERICPOP13001" ON "NC_GENERIC_POP13" (NCSN, NC_LETTER, BUSINESS_UNIT)
+            CREATE UNIQUE INDEX "NCGENERICPOP13001" ON "NC_GENERIC_POP13" ("NCSN", "NC_LETTER", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>
