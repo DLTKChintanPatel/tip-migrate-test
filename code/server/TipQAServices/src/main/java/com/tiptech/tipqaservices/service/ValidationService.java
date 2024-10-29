@@ -911,7 +911,7 @@ public class ValidationService {
             resultPair.isSuccessful = true;
         } else {
             GtMaster toolRecord = toolDAO.getToolNumber(value, aBusinessUnit);
-            resultPair.isSuccessful = (!isNull(toolRecord) && value.equals(toolRecord.getToolNum()));
+            resultPair.isSuccessful = (!isNull(toolRecord) && value.equals(toolRecord.getToolNum()) && !"I".equals(toolRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Tool Number", value);
             }
