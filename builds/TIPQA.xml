@@ -2,7 +2,7 @@
     <shortName>TIP</shortName>
     <fullName>TIPWEB</fullName>
     <version>10.0.0-TIP.17</version>
-    <splashImage>build_root/tiplogomain.png</splashImage>
+    <splashImage>build_root/DeltekTipLogo.png</splashImage>
     <componentList>
         <component>
             <name>TIPWEB</name>

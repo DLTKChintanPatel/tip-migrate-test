@@ -5,6 +5,8 @@ export interface FindAssigneeRequestDTO {
     isSearchByApprGrp?: boolean;
     isSearchByCommCode?: boolean;
     isSearchByEndUsePartModelNumber?: boolean;
+    searchBySupplier?: boolean;
+    searchByCustomerContact?: boolean;
     businessUnit?: string;
     loginId?: string;
     apprGrp?: string;
