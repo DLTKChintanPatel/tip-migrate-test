@@ -45,7 +45,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
-import { TipTaskPlanCommonComponent, reasonDateExtendedModalClosedEvent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
+import { TipTaskPlanCommonComponent, ReasonDateExtendedModalClosedEvent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
 import { element } from "angular";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
@@ -113,7 +113,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
     taskPlanGridDataCopy: ApqTaskPlanDTO[];  
-    updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: reasonDateExtendedModalClosedEvent) => Promise<boolean>;
+    updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     zoomDataSource: any = {
         "taskDescText": ""
@@ -652,7 +652,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false, 
-            dateExtendedUpdatedRowIndex: number = 0, event: reasonDateExtendedModalClosedEvent): Promise<boolean> {
+            dateExtendedUpdatedRowIndex: number = 0, event: ReasonDateExtendedModalClosedEvent): Promise<boolean> {
         const {okClicked, reason} = event;
         if (dateExtendedUpdatedRowIndex != -1) {
             if(okClicked) {
