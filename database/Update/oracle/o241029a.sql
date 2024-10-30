@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 10/28/2024
+   date: 10/29/2024
    versions: 10.19
    issue: 2059249
    desc:  script to add indexes
