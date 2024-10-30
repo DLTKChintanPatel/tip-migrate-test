@@ -1,9 +1,7 @@
-// LINT_TAG 127FF7A8DA18F1B1794EE488924C753A5DEACC9307ED189507E4CD3CFBCF5C81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import BaseComponentController from '../../baseComponent.controller';
 import { DocumentViewerQueryService } from './tcList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
@@ -23,6 +21,7 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
+import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
 
 @Component({
 	selector: 'tc-list',
@@ -712,7 +711,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         });
     }
 
-    getTcLowerLevelListForUpperLevel(ulsn) {
+    getTcLowerLevelListForUpperLevel(ulsn: number): TcLowerLevel[] {
         let index = this.domain.tcDetailListForUpperLevel.findIndex(row => row.snUpperLevel.ulsn == ulsn);
         if (index > -1) {
             return this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList ? this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList : [];

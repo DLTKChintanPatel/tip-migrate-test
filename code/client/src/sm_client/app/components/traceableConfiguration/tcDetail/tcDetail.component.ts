@@ -1,4 +1,3 @@
-// LINT_TAG C095F2B2325A0EFCB9612DE07E05A91848D84D4DE3A7E6FF03569A27F7969472
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3310,12 +3309,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    getValidationList () {
+    getValidationList (): TcLowerLevel[] {
         if (!this.massDataEntry) {
             return this.domain.tcLowerLevelList;
         }
         let rows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
-        let allRows = [];
+        let allRows: TcLowerLevel[] = [];
         let ulsnMap = new Map();
         for (let row of rows) {
             if (!ulsnMap.has(row.llUlsn)) {
@@ -3326,8 +3325,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return allRows;
     }
 
-    getValidationListForUpperLevel (snUpperLevel) {
-        let list = [];
+    getValidationListForUpperLevel (snUpperLevel: SnUpperLevelDTO): TcLowerLevel[] {
+        let list: TcLowerLevel[] = [];
         for (let item of this.domain.tcLowerLevelList) {
             if (item.llUlsn == snUpperLevel.ulsn) {
                 list.push(item);
