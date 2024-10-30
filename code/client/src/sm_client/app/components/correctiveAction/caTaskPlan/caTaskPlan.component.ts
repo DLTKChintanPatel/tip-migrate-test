@@ -292,6 +292,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             "store":    this.caTaskPlanGridData.slice(),
             "paginate": false
         });
+		this.firstLoad = true;
 	}
 
 	initAttachmentBars() {
@@ -386,6 +387,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.followUpTextChanged = false;
                 }
             }
+			
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
 			if (dataGrid) {
 				let filter = dataGrid.getCombinedFilter();
@@ -401,8 +403,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                         .then((items) => {
                             $log.info('My filtered datasource', items);
                             this.currentGridResults = items;
+							let currentRowIndex = -1;
+							if (this.caRowData) {
+								currentRowIndex = this.currentGridResults.findIndex(rec => rec.tpsn == this.caRowData.tpsn && rec.businessUnit == this.caRowData.businessUnit);
+							}
+							this.selectedRowIndex = currentRowIndex == -1 ? 0 : currentRowIndex;
                             if (!this.firstLoad) {
-                                this.selectedRowIndex = 0;
 								this.caRowData = lodash.cloneDeep(this.currentGridResults[this.selectedRowIndex]);
                                 dataGrid.selectRows([this.caRowData], false);
 								this.updateViews();
@@ -422,14 +428,22 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onCellClick = (e) => {
 			$log.info('onCellClick ', e);
 			if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
+				this.caRowData = e.key;
 				e.component.selectRows(e.key, false);
 			}
 		};
+		gridConfig.onRowClick = ( e ) => {
+            console.log( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+				this.caRowData = e.data;
+            }
+        };
 		gridConfig.onEditingStart = (e) => {
 			$log.info('onEditingStart', e);
 			let currentRow = e.component.getRowIndexByKey(e.key);
 
 			if (this.selectedRowIndex !== currentRow) {
+				this.caRowData = e.key;
 				e.component.selectRows(e.key, false);
 			}
 			if(this.caRecord.caStatus === 'WA'){
@@ -556,6 +570,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		$log.info("updateViews");
 		let row = this.getSelectedRow();
 		if (row) {
+			this.caRowData = row;
 			this.updateMemoText(row);
 			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
 			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
