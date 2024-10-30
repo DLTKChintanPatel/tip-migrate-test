@@ -1573,6 +1573,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.doFocus();
                     });
                 } else {
+                    this.domain.defaultContacts = [];
                     if (!listNullOrEmpty(data.contactList)) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
