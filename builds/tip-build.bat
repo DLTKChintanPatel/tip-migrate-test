@@ -4,7 +4,7 @@ Echo "TeamCity SQM Build version : " %DATE%
 cd TIP\code\client
 
 echo Starting license key update process...
-
+echo %DXBuildKey%
 
 if "%DXBuildKey%"=="" (
     echo ERROR: License key environment variable is not set!
