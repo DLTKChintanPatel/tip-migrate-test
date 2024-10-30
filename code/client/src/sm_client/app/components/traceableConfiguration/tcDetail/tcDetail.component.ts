@@ -69,7 +69,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     defaultAllSelectedEdit: boolean;
     isFailedLowerLevelValidation: boolean;
     originalCurrentLowerRecord: TcLowerLevel;
-    UlCompleteDefer: any;
     tcLowerAuditGridGenericName: string;
     tcLowerAuditGridContainer: string;
     tcLowerLevelConfigGenericName: string;
@@ -166,8 +165,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     filterLockedUpperLevels: any[];
     failedOpCodeList: any[];
     warningMessage: string;
-    modalYesEvent: any;
-    modalNoEvent: any;
     modifyTcRecord: any = {};
     itemMasterRec: any = {};
     partSelectWarnMessage: string;
@@ -280,7 +277,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      @ViewChild('devicesNotApproved', { static: false }) devicesNotApproved: ElementRef;
      @ViewChild('forcePasswordModal', { static: false }) forcePasswordModal: ElementRef;
      @ViewChild('lowerAuditModal', { static: false }) lowerAuditModal: ElementRef;
-     @ViewChild('continueMessageTcDetail', { static: false }) continueMessageTcDetail: ElementRef;
      @ViewChild('tcModifyKeyDataModal', { static: false }) tcModifyKeyDataModal: ElementRef;
      @ViewChild('tcCreateModal', { static: false }) tcCreateModal: ElementRef;
      @ViewChild('bomPartRevModal', { static: false }) bomPartRevModal: ElementRef;
@@ -328,7 +324,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.isTcDetailFromChange = false;
        
        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-       this.UlCompleteDefer = [];
        this.haveChangesBeenMade = false;
        this.rowConfirmationChanged = false;
        this.domain.deviceApprovalForCompletion = false;
@@ -574,7 +569,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
     ngAfterViewInit(): void {
         this.domain.processReport = this.processReportModal;
-        this.domain.continueMessageTcDetail = this.continueMessageTcDetail;
         this.domain.stockRoomLocation = this.stockRoomLocationField;
         this.domain.shelfLifeUpdateModal = this.shelfLifeUpdateModal;
         this.initAuditAttachmentBars();
@@ -3170,7 +3164,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if (!this.massDataEntry) {
                 this.validateCustomElementRequiredFields(false, false, false, true).then(result => {
                     if (result) {
-                        this.completeValidations(self, self.snUpperLevel, false, true).then( e => {
+                        this.completeValidations(self, self.snUpperLevel, false, true).then(success => {
+                            if (!success) {
+                                return;
+                            }
                             console.log( self.snUpperLevel );
                             let params = {
                                 "snUpperLevel": self.snUpperLevel,
@@ -3287,28 +3284,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return Promise.all(promises);
     }
 
-    handleUlValLlConfigsCompFail ( records, resolve ) {
-        if ( this.domain.snSetup.validateLowerLevelComplete == "M" ) {
-            this.warningMessage = this.vari[0].ONE_OR_MORE_LL_TC_IS_NOT_COMPLETED;
-            this.warningMessage = this.warningMessage.replace( "%1%", records );
-            this.modalYesEvent = this.llCompleteContinue;
-            this.modalNoEvent = this.llCompleteCancel;
-          
-            ($(this.continueMessageTcDetail.nativeElement) as any).modal('show');
-            //defer continue message click
-            this.UlCompleteDefer.llCompleteDefer = $.Deferred();
-            this.UlCompleteDefer.llCompleteDefer.done( e => {
-                resolve( true );
-            } );
-        } else {
-            this.warningMessage = this.vari[0].TC_LL_TC_NOT_COMPLETED;
-            this.warningMessage = this.warningMessage.replace( "%1%", records );
-           
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-          
-        }
-    }
-
     getValidationList (): TcLowerLevel[] {
         if (!this.massDataEntry) {
             return this.domain.tcLowerLevelList;
@@ -3357,39 +3332,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
         }
         return upperLevels;
-    }
-
-    llCompleteContinue () {
-       
-        hideModal('#continueMessageTcDetail');
-        this.UlCompleteDefer.llCompleteDefer.resolve( true );
-    }
-    llCompleteCancel () {
-        hideModal('#continueMessageTcDetail');
-    }
-    llInvokeTraceContinue () {
-        hideModal('#continueMessageTcDetail');
-        this.UlCompleteDefer.llInvokeTraceDefer.resolve( true );
-    }
-    llInvokeTraceCancel () {
-        hideModal('#continueMessageTcDetail');
-    }
-    llSoftwareReqContinue () {
-        hideModal('#continueMessageTcDetail');
-        this.UlCompleteDefer.llSoftwareReqDefer.resolve( true );
-    }
-    llSoftwareReqCancel () {
-        hideModal('#continueMessageTcDetail');
-    }
-
-    modelContinue () {
-        this.modalYesEvent();
-        this.modalYesEvent = null;
-    }
-
-    modelCancel () {
-        this.modalNoEvent();
-        this.modalNoEvent = null;
     }
 
     checkSnUpperLevelFilterChange () {

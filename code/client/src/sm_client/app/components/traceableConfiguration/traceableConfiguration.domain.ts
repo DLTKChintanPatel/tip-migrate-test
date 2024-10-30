@@ -15,6 +15,7 @@ import {MemoResponseDTO} from "../../common/dataservice/dto/memoResponseDTO.mode
 import { TcIndentureGridDTO } from './tcManageIndenture/tcManageIndenture.component';
 import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 import { TcGetResponseDTO } from '../../common/dataservice/dto/tcGetResponseDTO.model';
+import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
 
@@ -63,7 +64,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     userData: any;
     isShopFloorTc: boolean;
     reportTypeList: any[];
-    snSetup: any = {
+    snSetup: SnSetupDTO = {
         "snsetupSn": 0
     };
     externalDomain: any;
@@ -106,7 +107,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     massEntrycurrentLowerRecord: any;
     massEntrycurrentLowerIndex: number;
     processReport: ElementRef;
-    continueMessageTcDetail: ElementRef;
     shelfLifeUpdateModal: ElementRef;
     stockRoomLocation: ElementRef;
     manageIndenturedSelectedRow: TraceableIndenturedTreeView;

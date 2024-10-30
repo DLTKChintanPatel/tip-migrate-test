@@ -13,6 +13,8 @@ import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequest
 import { StockRoomValidationRequestDTO } from "../../common/dataservice/dto/stockRoomValidationRequestDTO.model";
 import { ToolNumLookUpRequestDTO } from "../../common/dataservice/dto/toolNumLookUpRequestDTO.model";
 import { TcCheckUlValidationRequestDTO } from "../../common/dataservice/dto/tcCheckUlValidationRequestDTO.model";
+import { Observable } from "rxjs";
+import { TcCheckUlValidationResponseDTO } from "../../common/dataservice/dto/tcCheckUlValidationResponseDTO.model";
 
 @Injectable({
     providedIn: 'root' 
@@ -20,7 +22,7 @@ import { TcCheckUlValidationRequestDTO } from "../../common/dataservice/dto/tcCh
 export class TraceableConfigurationService {
     constructor ( public angularDataService: AngularDataService ){}
 
-    tcUlCompletionValidation ( params: TcCheckUlValidationRequestDTO ) {
+    tcUlCompletionValidation ( params: TcCheckUlValidationRequestDTO ): Observable<TcCheckUlValidationResponseDTO> {
         return this.angularDataService.tcUlCompletionValidation(params).pipe(map(response => response.body));
     }
 
