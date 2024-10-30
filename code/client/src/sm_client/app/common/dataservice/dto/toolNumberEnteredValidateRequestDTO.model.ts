@@ -4,5 +4,5 @@ export interface ToolNumberEnteredValidateRequestDTO extends UserLoginResponseDT
     toolNum?: string;
     skillsToEmpList?: GSkillsToEmp[];
     gageValidate?: string;
-    allowInactiveRecords?: boolean;
+    preventInactiveRecords?: boolean;
 }
