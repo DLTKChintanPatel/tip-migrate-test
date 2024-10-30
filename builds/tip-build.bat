@@ -6,6 +6,8 @@ cd TIP\code\client
 echo Starting license key update process...
 
 REM Check if license key environment variable exists
+echo %DXBuildKey%
+
 if "%DXBuildKey%"=="" (
     echo ERROR: License key environment variable is not set!
     exit /b 1
