@@ -6,7 +6,7 @@ import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const ncCustInterfacePopup: TipPopupUiElement = {
     "popupId":      TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP,
-    "popupTitle":   "NC_CUST_INTERFACE_POPUP",
+    "popupTitle":   "NC_CUSTOMER_INTERFACE_POPUP",
     "model":        "ncCustInterfacePopupList",
     "moduleType":   "NC",
     "auditTrail":   false,
