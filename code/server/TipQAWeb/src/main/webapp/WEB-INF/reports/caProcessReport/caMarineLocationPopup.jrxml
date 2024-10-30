@@ -385,7 +385,7 @@
 				<text><![CDATA[Location Comments]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="9" y="288" width="541" height="84" uuid="20f86300-dfd0-4115-a346-d3864fa6d1d8">
+				<reportElement stretchType="ElementGroupHeight" x="9" y="288" width="491" height="84" uuid="20f86300-dfd0-4115-a346-d3864fa6d1d8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle" markup="html"/>
