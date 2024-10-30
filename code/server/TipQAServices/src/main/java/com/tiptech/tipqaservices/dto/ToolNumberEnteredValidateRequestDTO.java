@@ -7,7 +7,7 @@ public class ToolNumberEnteredValidateRequestDTO extends UserLoginResponseDTO{
     private String toolNum;
     private List<GSkillsToEmp> skillsToEmpList;
     private String gageValidate;
-    private Boolean allowInactiveRecords;
+    private Boolean preventInactiveRecords;
 
     public String getToolNum() {
         return toolNum;
@@ -33,12 +33,12 @@ public class ToolNumberEnteredValidateRequestDTO extends UserLoginResponseDTO{
         this.gageValidate = gageValidate;
     }
 
-    public Boolean getAllowInactiveRecords() {
-        return allowInactiveRecords;
+    public Boolean getPreventInactiveRecords() {
+        return preventInactiveRecords;
     }
 
-    public void setAllowInactiveRecords(Boolean allowInactiveRecords) {
-        this.allowInactiveRecords = allowInactiveRecords;
+    public void setPreventInactiveRecords(Boolean preventInactiveRecords) {
+        this.preventInactiveRecords = preventInactiveRecords;
     }
 
     @Override

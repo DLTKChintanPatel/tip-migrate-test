@@ -10492,13 +10492,13 @@ export class AngularDataService {
         return this.doPut<SFEToolUsageResponseDTO>('sf/shopRecordTools', params);
     }
 
-    validateToolNumber(toolNum: string, gageValidate: string, allowInactiveRecords?: boolean) {
+    validateToolNumber(toolNum: string, gageValidate: string, preventInactiveRecords?: boolean) {
         const params: ToolNumberEnteredValidateRequestDTO = {
             "toolNum": toolNum,
             "gageValidate": gageValidate,
             "businessUnit": this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
-            "allowInactiveRecords": !isNullOrUndefined(allowInactiveRecords) ? allowInactiveRecords : true
+            "preventInactiveRecords": preventInactiveRecords
         };
         return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
     }
