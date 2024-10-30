@@ -4047,13 +4047,17 @@ public class NonconformanceService {
             nonconformanceDAO.saveOrUpdateObjects(saveOrUpdateList);
 
            if(isNewNc) {
+               List<Long> modLinkTransactSns = new ArrayList<>();
                for(NcSerialMaster serial: saveOrUpdateList) {
                    if(serial != null && serial.getModLinkFrom() != null && serial.getModLinkFrom().equals("IP")) {
-                       IpTransact ipTransact = transactionDAO.getIpTransact(serial.getBusinessUnit(), serial.getModLinkTransactSn());
-                       ipTransact.setChildNcsn(ncsn);
-                       transactionDAO.saveIpTransact(ipTransact);
+                       modLinkTransactSns.add(serial.getModLinkTransactSn());
                    }
                }
+               List<IpTransact> ipTransacts = transactionDAO.getIpTransactList(businessUnit, modLinkTransactSns);
+               for(IpTransact ipTransact : ipTransacts) {
+                   ipTransact.setChildNcsn(ncsn);
+               }
+               transactionDAO.saveOrUpdateObjects(ipTransacts);
            }
 
 
