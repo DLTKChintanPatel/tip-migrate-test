@@ -6768,15 +6768,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         window.location.replace("login.html");
     }
 
-    openApplicationHelp() {
-        let helpDocRoot = "../../tipqa-help";
-        if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
-            helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
-        }
-        if (!environment.production) {
-            helpDocRoot = environment.nonProductionHelpDocRoot;
-        }
-        window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
+    openResourceCenter() {
+        let url = "https://education.deltek.com/web/tip-technologies/";
+        window.open(url);
     }
 
     getSFELoadURL() {

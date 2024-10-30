@@ -578,25 +578,6 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
 
-    public List<AcIdSupplierRel> getAcidSupplierRel(String supplier, String siteCode, String loginId, String businessUnit, Boolean siteCodeEnabled) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<AcIdSupplierRel> criteria = builder.createQuery(AcIdSupplierRel.class);
-        Root<AcIdSupplierRel> acIdSupplierRelRoot = criteria.from(AcIdSupplierRel.class);
-
-        List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(acIdSupplierRelRoot.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(acIdSupplierRelRoot.get("loginid"), loginId));
-        predicates.add(builder.equal(acIdSupplierRelRoot.get("supplierNumber"), supplier));
-        if (siteCodeEnabled) {
-            predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
-        }
-        criteria.select(acIdSupplierRelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<AcIdSupplierRel> acIdSupplierRelList = session.createQuery(criteria).getResultList();
-
-        return acIdSupplierRelList;
-    }
-
     public List<AcIdSupplierRel> getAcidDmSupplierRel(String loginId, String businessUnit, Boolean siteCodeEnabled, Long dmsn) {
         StringBuilder sql = new StringBuilder();
 
