@@ -1,1 +1,1 @@
-export const licenseKey = process.env.DXBuildKey || '';
+export const licenseKey = '';
