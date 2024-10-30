@@ -2915,7 +2915,6 @@ import { CombineAttachmentResponseDTO } from './dto/combineAttachmentResponseDTO
 import { ManufacturingPlanResponseDTO } from './dto/manufacturingPlanResponseDTO.model';
 import { ManufacturingPlanRequestDTO } from './dto/manufacturingPlanRequestDTO.model';
 import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
-import { isNullOrUndefined } from '../../utils/objectUtils';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
