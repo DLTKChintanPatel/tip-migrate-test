@@ -316,6 +316,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                     this.warningMessage = data.message;
                     this.showWarningMessage(this.warningMessage);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
