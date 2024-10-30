@@ -3209,6 +3209,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.addedNewLine = false;
                 this.saveData().then(() => {
                     this.addLetter();
+                    if (this.addedNewLine) {
+                        this.checkAutoDisplayPopup();
+                    }
                 }).catch(() => {
                 });
             } else {
@@ -3224,6 +3227,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!listNullOrEmpty(this.ncData.nclinesD)) {
             this.saveData().then(() => {
                 this.addLetter();
+                if (this.addedNewLine) {
+                    this.checkAutoDisplayPopup();
+                }
             }).catch(() => {
             });
         } else {
@@ -6571,7 +6577,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupRequired() {
-        return (this.ncType?.frcCmpltDisPop == 'T' && this.ncRecord?.ncStatus == 'WD');
+        return (this.ncType?.frcCmpltDisPop == 'T');
     }
 
     getAllAttachments() {
