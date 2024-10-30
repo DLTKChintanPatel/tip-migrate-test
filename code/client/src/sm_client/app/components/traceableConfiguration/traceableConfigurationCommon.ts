@@ -1,4 +1,3 @@
-// LINT_TAG C21268CAF099B46D9C7F170FE2FB48B388B20B11F00DD2CEB388F4EB91DBE07
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,6 +10,10 @@ import BaseComponentController from '../baseComponent.controller';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 import { isValueInList } from '../../utils/listUtils';
+import { TcDetail } from './tcDetail/tcDetail.component';
+import { TcList } from './tcList/tcList.component';
+import { SnUpperLevelDTO } from '../../common/dataservice/dto/snUpperLevelDTO.model';
+import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
@@ -103,15 +106,15 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         }
     }
 
-    completeValidations (self, snUpperLevel, massComplete, singleComplete) {
+    completeValidations (self: TcDetail | TcList, snUpperLevel: SnUpperLevelDTO, massComplete: boolean, singleComplete: boolean) {
         let deferred = $.Deferred();
         let failSilent = !singleComplete;
-        let list = [];
-        if (singleComplete) {
+        let list: TcLowerLevel[] = [];
+        if (singleComplete && self instanceof TcDetail) {
             list = self.getValidationList();
-        } else if (!massComplete) {
+        } else if (!massComplete && self instanceof TcDetail) {
             list = self.getValidationListForUpperLevel(snUpperLevel);
-        } else {
+        } else if (self instanceof TcList) {
             list = self.getTcLowerLevelListForUpperLevel(snUpperLevel.ulsn);
         }
 
@@ -147,11 +150,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         return deferred.promise();
     }
 
-    ulValInvokeTrace ( self, list, failSilent ) {
+    ulValInvokeTrace ( self: TcDetail | TcList, list: TcLowerLevel[], failSilent: boolean ) {
         //Invoke Traceability Control in Configuration Management
-        return new Promise( ( resolve, reject ) => {
+        return new Promise( resolve => {
             if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
-                var traceByList = [];
+                let traceByList: string[] = [];
                 list.forEach( ( element ) => {
                     if (!element.alterOperation) {
                         if ( element.llSupplyType == 'Bulk' ) {
@@ -201,7 +204,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 } );
 
                 if ( traceByList.length > 0 ) {
-                    if (!failSilent) {
+                    if (!failSilent && self instanceof TcDetail) {
                         self.warningMessage = self.domain.snSetup.invokeTraceControl == "M" ?  self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD_YES_NO : self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD;
                         self.warningMessage += '\n\n';
                         for (let item of traceByList) {
@@ -235,12 +238,12 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         } );
     }
 
-    ulValQaCOnfirmation ( self, list, failSilent ) {
+    ulValQaCOnfirmation ( self: TcDetail | TcList, list: TcLowerLevel[], failSilent: boolean ) {
         //Enable Lower Level QA Confirmation
-        return new Promise( function ( resolve, reject ) {
-            var lowerQaConfList = [];
+        return new Promise( resolve => {
+            let lowerQaConfList: string[] = [];
             if ( self.domain.snSetup.enableLowerQaConfirm == "T" ) {
-                list.forEach( function ( element ) {
+                list.forEach( element => {
                     if (element.alterOperation) {
                         return;
                     }
@@ -268,12 +271,12 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         } );
     }
 
-    ulValRevDiffernce ( self, list, failSilent ) {
+    ulValRevDiffernce ( self: TcDetail | TcList, list: TcLowerLevel[], failSilent: boolean ) {
         //Allow Revision Difference
-        return new Promise( function ( resolve, reject ) {
+        return new Promise( resolve => {
             if ( self.domain.snSetup.activateRevDiffCheck == "T" ) {
-                let elementList = [];
-                list.forEach( function ( element ) {
+                let elementList: string[] = [];
+                list.forEach( element => {
                     if (element.alterOperation) {
                         return;
                     }
@@ -306,11 +309,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         } );
     }
 
-    ulValSoftwareReq ( self, list, failSilent ) {
+    ulValSoftwareReq ( self: TcDetail | TcList, list: TcLowerLevel[], failSilent: boolean ) {
         //softwareReqired
-        return new Promise( function ( resolve, reject ) {
-            var softwareList = [];
-            list.forEach( function ( element ) {
+        return new Promise( resolve => {
+            let softwareList: string[] = [];
+            list.forEach( element => {
                 if (element.alterOperation) {
                     return;
                 }
@@ -322,7 +325,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 }
             } );
             if ( softwareList.length > 0 ) {
-                if (!failSilent) {
+                if (!failSilent && self instanceof TcDetail) {
                     self.warningMessage = self.vari[0].TC_SOFTWARE_NAME_AND_VERSION_REQUIRED;
                     self.modalYesEvent = self.llSoftwareReqContinue;
                     self.modalNoEvent = self.llSoftwareReqCancel;
@@ -343,11 +346,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
     //tcUlCompletionValidation
 
-    ulValLlConfigsComp ( self, snUpperLevel, failSilent ) {
+    ulValLlConfigsComp ( self: TcDetail | TcList, snUpperLevel: SnUpperLevelDTO, failSilent: boolean ) {
         //All lower level configurations are complete
-        return new Promise( function ( resolve, reject ) {
+        return new Promise( resolve => {
             if ( self.domain.snSetup.validateLowerLevelComplete == "M" || self.domain.snSetup.validateLowerLevelComplete == "P" ) {
-                if (!self.massDataEntry && !failSilent) {
+                if (!self.massDataEntry && !failSilent && self instanceof TcDetail) {
                     let params = {
                         "ulsn":         snUpperLevel.ulsn,
                         "businessUnit": self.userData.businessUnit,

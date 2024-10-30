@@ -1,4 +1,3 @@
-// LINT_TAG 40557E5B27EF075DCDC833D188FFEFC266A10D2548C26826A4E43DA4C35A68D2
 'use strict';
 import { ElementRef, Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
@@ -15,6 +14,7 @@ import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumbe
 import {MemoResponseDTO} from "../../common/dataservice/dto/memoResponseDTO.model";
 import { TcIndentureGridDTO } from './tcManageIndenture/tcManageIndenture.component';
 import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
+import { TcGetResponseDTO } from '../../common/dataservice/dto/tcGetResponseDTO.model';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
 
@@ -79,7 +79,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     gridSettings: any;
     qfQuery: any;
     tipDownloadFileComponent: TipDownloadFileComponent;
-    tcDetailListForUpperLevel: any;
+    tcDetailListForUpperLevel: TcGetResponseDTO[];
     deviceApprovalForCompletion: boolean;
     isNewRow: boolean;
     upperLevelComments: string;
