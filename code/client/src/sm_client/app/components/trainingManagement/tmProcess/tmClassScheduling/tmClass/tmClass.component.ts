@@ -7,7 +7,7 @@ import { TmClassSchedulingDomain, TmTrainingClassRecord } from '../tmClassSchedu
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassService } from './tmClass.service';
-import { DOMAIN_EVENT_TYPES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DOMAIN_EVENT_TYPES, Enums, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -544,7 +544,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     clearData(): void {
         this.showMessageBox('CLEARING_THE_FORM_WILL_ABANDON_YOUR_CHANGES_ARE_YOU_SURE_YOU_WANT_TO_CLEAR_THE_FORM', MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
-                this.record = {};
+                this.record = this.domain.getNewRecord(this.userData);
                 this.prevClassPurposeAttachGrp = this.record.attachmentGrp;
                 this.prevInstructorAttachGrp = this.record.attachmentGrp2;
                 this.record.revision = this.domain.originalRecord.revision;
@@ -678,5 +678,21 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 break;
         }
         return true;
+    }
+    checkValidInstructorId() {
+        let params = {
+            "personnelId":    this.record.instructorId,
+            "businessUnit":   this.userData.businessUnit,
+        };
+        this.angularDataService.findPersonnelIdList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus('tmClass7'));
+            } else if(!data.personnelIdList || data.personnelIdList.length == 0) {
+                let warningMessage = this.getVariMessage('PLEASE_ENTER_A_VALID_INSTRUCTOR_ID');
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus('tmClass7'));
+                
+            }
+        });
     }
 }
