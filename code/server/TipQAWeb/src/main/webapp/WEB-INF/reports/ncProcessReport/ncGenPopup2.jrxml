@@ -144,7 +144,7 @@
 				<text><![CDATA[Work Center]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="355" y="42" width="57" height="20" uuid="39796963-c058-49ed-8271-5a2f521cf30a">
+				<reportElement x="345" y="42" width="88" height="20" uuid="39796963-c058-49ed-8271-5a2f521cf30a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -154,7 +154,7 @@
 				<text><![CDATA[Discovery Oper]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="345" y="61" width="67" height="20" uuid="0c1c2694-fa31-4703-ac23-f6576ec7c733">
+				<reportElement x="335" y="61" width="98" height="20" uuid="0c1c2694-fa31-4703-ac23-f6576ec7c733">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -164,7 +164,7 @@
 				<text><![CDATA[Drawing Revision]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="335" y="80" width="77" height="20" uuid="8150e10a-46fc-4b4d-ad5d-0a4d584d5aa5">
+				<reportElement x="325" y="80" width="108" height="20" uuid="8150e10a-46fc-4b4d-ad5d-0a4d584d5aa5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -216,7 +216,7 @@
 				<textFieldExpression><![CDATA[$F{drawAttach1}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="423" y="42" width="107" height="20" uuid="475de941-1832-4c73-9430-8a86bd3e5c12">
+				<reportElement x="443" y="42" width="97" height="20" uuid="475de941-1832-4c73-9430-8a86bd3e5c12">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -224,7 +224,7 @@
 				<textFieldExpression><![CDATA[$F{discoveryOp}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="423" y="61" width="107" height="20" uuid="73e9ed0a-da87-434d-911c-4c321e945614">
+				<reportElement x="443" y="61" width="97" height="20" uuid="73e9ed0a-da87-434d-911c-4c321e945614">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -232,7 +232,7 @@
 				<textFieldExpression><![CDATA[$F{drawingRev}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="423" y="80" width="107" height="20" uuid="702ca0f4-a192-4a6e-af58-4cf91bc4316d">
+				<reportElement x="443" y="80" width="97" height="20" uuid="702ca0f4-a192-4a6e-af58-4cf91bc4316d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>

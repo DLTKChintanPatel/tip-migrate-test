@@ -39,7 +39,7 @@
         <button id='receivingInspectionButton3' class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>
     </div>
     <div id="previewCriteriaButtton">
-        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
+        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W' || domain.isInitiationStarted" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
@@ -58,7 +58,7 @@
         <button id='receivingInspectionButton10' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button id='receivingInspectionButton11' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button id='receivingInspectionButton12' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndSaveChanges()"><i
+        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndInitiateAndSaveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
         <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
