@@ -16,6 +16,7 @@ import { TcIndentureGridDTO } from './tcManageIndenture/tcManageIndenture.compon
 import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 import { TcGetResponseDTO } from '../../common/dataservice/dto/tcGetResponseDTO.model';
 import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
 
@@ -111,10 +112,9 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     stockRoomLocation: ElementRef;
     manageIndenturedSelectedRow: TraceableIndenturedTreeView;
     prevComboFilterAppliedOnLowerLevelGrid: boolean;
-
-
-
+    tcLowerLevelGrid: GridComponent;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    
     constructor () {
         super();
         this.menuAccessKey = 'SNfrmSnConfiguration5';
