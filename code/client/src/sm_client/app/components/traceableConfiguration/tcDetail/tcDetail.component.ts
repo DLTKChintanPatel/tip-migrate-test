@@ -568,6 +568,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.tcLowerLevelGrid = this.tcLowerLevelGrid;
         this.domain.processReport = this.processReportModal;
         this.domain.stockRoomLocation = this.stockRoomLocationField;
         this.domain.shelfLifeUpdateModal = this.shelfLifeUpdateModal;
@@ -3164,7 +3165,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if (!this.massDataEntry) {
                 this.validateCustomElementRequiredFields(false, false, false, true).then(result => {
                     if (result) {
-                        this.completeValidations(self, self.snUpperLevel, false, true).then(success => {
+                        this.completeValidations(self.snUpperLevel, false, true).then(success => {
                             if (!success) {
                                 return;
                             }
@@ -3222,7 +3223,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             } else {
                 this.getRealSelectedUpperLevels(true).then(results => {
                     let promises = results.map((upperLevel: any) => {
-                        return this.completeValidations(self, upperLevel.snUpperLevel, false, false).then(success => {
+                        return this.completeValidations(upperLevel.snUpperLevel, false, false).then(success => {
                             upperLevel.validated = success;
                             return upperLevel;
                         });
@@ -3282,32 +3283,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
         });
         return Promise.all(promises);
-    }
-
-    getValidationList (): TcLowerLevel[] {
-        if (!this.massDataEntry) {
-            return this.domain.tcLowerLevelList;
-        }
-        let rows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
-        let allRows: TcLowerLevel[] = [];
-        let ulsnMap = new Map();
-        for (let row of rows) {
-            if (!ulsnMap.has(row.llUlsn)) {
-                ulsnMap.set(row.llUlsn, true);
-                allRows = allRows.concat(this.domain.tcLowerLevelList.filter(item => item.llUlsn == row.llUlsn));
-            }
-        }
-        return allRows;
-    }
-
-    getValidationListForUpperLevel (snUpperLevel: SnUpperLevelDTO): TcLowerLevel[] {
-        let list: TcLowerLevel[] = [];
-        for (let item of this.domain.tcLowerLevelList) {
-            if (item.llUlsn == snUpperLevel.ulsn) {
-                list.push(item);
-            }
-        }
-        return list;
     }
 
     getSelectedUpperLevels ( self?:any ) {

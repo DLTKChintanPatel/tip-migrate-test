@@ -651,7 +651,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
             this.getLowerLevelListForMassCompleteTc(listToComplete).then(() => {
                 listToComplete.forEach(record => {
-                    validationPromises.push(this.completeValidations(this, record, true, false).then( e => {
+                    validationPromises.push(this.completeValidations(record, true, false).then( e => {
                         if (e) {
                             tcToCompleteList.push(record);
                         } else {
@@ -709,15 +709,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 this.domain.tcDetailListForUpperLevel = data.tcDetailListForUpperLevel;
             }
         });
-    }
-
-    getTcLowerLevelListForUpperLevel(ulsn: number): TcLowerLevel[] {
-        let index = this.domain.tcDetailListForUpperLevel.findIndex(row => row.snUpperLevel.ulsn == ulsn);
-        if (index > -1) {
-            return this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList ? this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList : [];
-        } else {
-            return [];
-        }
     }
 
     clearPassFailColumn() {
