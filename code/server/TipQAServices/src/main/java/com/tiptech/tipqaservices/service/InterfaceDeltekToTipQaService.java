@@ -760,6 +760,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setSasyInvtAbbrv(Objects.toString(queryResult[29], null));
         stgWorkOrder.setRmInvtAbbrv(Objects.toString(queryResult[30], null));
         stgWorkOrder.setCsInvtAbbrv(Objects.toString(queryResult[31], null));
+        stgWorkOrder.setHostWorkOrderPriority(queryResult[32] == null? null: ((Number)queryResult[32]).longValue());
     }
 
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent

@@ -278,7 +278,7 @@ public class MainWindowController {
         costpointViewsVersionLabel.setMinWidth(290);
         costpointViewsVersionLabel.setPrefSize(165 * scaleValue, 35 * scaleValue);
         costpointViewsVersionLabel.setVisible(false);
-        costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.8");
+        costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.9");
 
         oracleViewsVersionLabel = new Label();
         oracleViewsVersionLabel.setAlignment(Pos.CENTER_LEFT);
