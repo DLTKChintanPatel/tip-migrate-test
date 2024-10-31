@@ -37,6 +37,7 @@ import { CaStdLines } from "src/sm_client/app/common/dataservice/domain/caStdLin
 import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TIP_POPUP_IDS } from '../../common/enums-angular';
 
 @Component({
 	selector: 'ca-follow-up',
@@ -1032,6 +1033,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			this.warningMessage = this.warningMessage + "";
             return false;
         }
+
+        if (this.caData.caTypes.frcCmpltFlwPop == 'T' && !this.checkPopupDataCompletedForFollowUp()) {
+            return false;
+        }
         return true;
     }
 
@@ -1729,6 +1734,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
+                    this.domain.defaultContacts = [];
 					if (!listNullOrEmpty(data.contactList)) {
 						this.domain.defaultContacts[0] = data.contactList[0];
 						if (data.contactList[1]) {
@@ -1761,7 +1767,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     this.caData.caTypes.typeFlwPopup,
                     !this.isPopupEditable("WFL", this.caData.caTypes.editPopupWoReverseFlw),
                     this.caRecord,
-                    this.caData.caTypes.frcCmpltFlwPop == 'T'
+                    this.caData.caTypes.frcCmpltFlwPop == 'T',
+                    this.caData.caTypes.typeFlwPopup == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP ? " " : null
                 );
             }
         }
@@ -1879,5 +1886,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.caRecord.popupCompleteFlw = 'T';
             this.saveDatatoDB();
         }
+    }
+
+    checkPopupDataCompletedForFollowUp(): boolean {
+        if(this.caRecord.popupCompleteFlw == 'T') {
+            return true;
+        }
+        return false;
     }
 }
