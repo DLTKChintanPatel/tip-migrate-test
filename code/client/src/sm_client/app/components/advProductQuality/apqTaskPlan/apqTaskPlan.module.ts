@@ -11,6 +11,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ApqTaskPlanComponent } from "./apqTaskPlan.component";
 import { apqTaskPlanState } from "./apqTaskPlan.state";
+import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
     imports: [
@@ -25,6 +26,7 @@ import { apqTaskPlanState } from "./apqTaskPlan.state";
         DxNumberBoxModule,
         TipAttachmentBarModule,
         DmTaskCodeFindFormModule,
+        TipTaskPlanCommonModule,
         UIRouterModule.forChild({
           states: [
             apqTaskPlanState
