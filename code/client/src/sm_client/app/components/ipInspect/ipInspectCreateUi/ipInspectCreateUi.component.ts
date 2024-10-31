@@ -154,10 +154,10 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                             let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
-                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allDefaultElements, allDefaultElements);
+                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                             }
                             if (uiLayoutObj.adminDrawerView) {
-                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allDefaultElements, allDefaultElements);
+                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                             }
                         }
                     } else {
@@ -647,6 +647,20 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "drawRedBorder":     false,
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "customerNumber",
+                "ngClickEventName":  "openCustomerFind",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "customerName",
+                "maxlength":         80,
+                "elementType":       "mixedcasesearchableinputnouserentry",
+                "displayLabelID":    "CUSTOMER_NAME",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "customerName",
                 "ngClickEventName":  "openCustomerFind",
                 "ngChangeEventName": "valChanged"
             },

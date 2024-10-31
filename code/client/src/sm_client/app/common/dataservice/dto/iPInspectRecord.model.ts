@@ -54,6 +54,7 @@ export interface IPInspectRecord {
     salesOrderNumber?: string;
     salesOrderLineNumber?: string;
     customerNumber?: string;
+    customerName?: string;
     hostOrganization?: string;
     typeCode?: string;
     isSerialized?: string;
