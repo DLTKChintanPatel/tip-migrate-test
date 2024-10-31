@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -62,6 +63,7 @@ import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
@@ -318,6 +320,8 @@ public class NotificationTemplateService {
     public GEmailMsgWeb createEmailMsgWeb(GNotificationTemplate template, String recipient, String rtype,
                                           String primaryLogins, String ccLogins, String email1, String email2,
                                           String cc1, String cc2, Date today, boolean escalation) {
+        template.setContentText(replaceNonBreakingSpaces(template.getContentText()));
+
         GEmailMsgWeb emailMsg = new GEmailMsgWeb();
         if(recipient.length() > 30) {
             recipient = recipient.substring(0, 27) + "...";
@@ -351,6 +355,8 @@ public class NotificationTemplateService {
 
     public GEmailMsgWeb createEmailMsgWeb(GNotificationTemplate template, AcIds toUser, List<String> emailAddresses,
                                           Date today, boolean escalation) {
+        template.setContentText(replaceNonBreakingSpaces(template.getContentText()));
+
         GEmailMsgWeb emailMsg = new GEmailMsgWeb();
         emailMsg.setRecipientCode(toUser.getLoginid());
         emailMsg.setRecipientType("U");
@@ -642,6 +648,247 @@ public class NotificationTemplateService {
         }
         return res;
     }
+
+    @Transactional
+    public boolean writeEmailRecordForMfgPlan(ManufacturingPlanDTO manufacturingPlanDTO, String templateDescription, String toId, boolean forApprovalRow) throws Exception {
+        boolean res = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForMfgPlan(session, manufacturingPlanDTO, templateDescription, toId, forApprovalRow);
+
+            tx.commit();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return res;
+    }
+
+    @Transactional
+    public boolean writeEmailRecordForWorkOrder(GWorkOrders workOrders, ManufacturingPlanDTO manufacturingPlanDTO, String templateDescription, String toId, boolean forApprovalRow) throws Exception {
+        boolean res = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForWorkOrder(session, workOrders, manufacturingPlanDTO, templateDescription, toId, forApprovalRow);
+
+            tx.commit();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return res;
+    }
+
+    public boolean writeEmailRecordForMfgPlan(Session session, ManufacturingPlanDTO manufacturingPlanDTO, String templateDescription, String toId, boolean forApprovalRow) throws Exception {
+        boolean result = false;
+        if (manufacturingPlanDTO != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = "Default Mfg. Plan Template";
+            }
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(manufacturingPlanDTO.getBusinessUnit());
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, manufacturingPlanDTO.getBusinessUnit(), "CRONS", "EMAIL",
+                    "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "PLAN_APPR_TYPE_MFG", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate.setBusinessUnit(manufacturingPlanDTO.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("PLAN_APPR_TYPE_MFG");
+                notificationTemplate.setSubject("TIPQA Alert");
+                notificationTemplate.setDescription("Template Not Found");
+            }
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+
+            approvalGroupLogins(session, toId, manufacturingPlanDTO.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
+                    nameByLogin, 0, false, MODULE_NAME.SFE, forApprovalRow);
+
+
+
+            ccLogins.removeAll(primaryLogins);
+
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
+            }
+
+            result = sendMfgPlanEmail(notificationTemplate, templateDescription, false, manufacturingPlanDTO, emailOptions,
+                     primaryLogins, ccLogins, emailByLogin, nameByLogin, toId);
+
+        }
+        return result;
+    }
+
+    public boolean writeEmailRecordForWorkOrder(Session session, GWorkOrders workOrder, ManufacturingPlanDTO manufacturingPlanDTO, String templateDescription, String toId, boolean forApprovalRow) throws Exception {
+        boolean result = false;
+        if (workOrder != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = "Default Work Order Template";
+            }
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(workOrder.getBusinessUnit());
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, workOrder.getBusinessUnit(), "CRONS", "EMAIL",
+                    "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "PLAN_APPR_TYPE_WO", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate.setBusinessUnit(workOrder.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("PLAN_APPR_TYPE_WO");
+                notificationTemplate.setSubject("TIPQA Alert");
+                notificationTemplate.setDescription("Template Not Found");
+            }
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+
+            approvalGroupLogins(session, toId, workOrder.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
+                    nameByLogin, 0, false, MODULE_NAME.SFE, forApprovalRow);
+
+
+
+            ccLogins.removeAll(primaryLogins);
+
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
+            }
+
+            result = sendWorkOrderEmail(notificationTemplate, templateDescription, false, workOrder, manufacturingPlanDTO,
+                    emailOptions, primaryLogins, ccLogins, emailByLogin, nameByLogin, toId);
+
+        }
+        return result;
+    }
+
+    private boolean sendWorkOrderEmail(GNotificationTemplate notificationTemplate,
+                                     String templateDescription, boolean escalation, GWorkOrders workOrder, ManufacturingPlanDTO manufacturingPlanDTO,
+                                     TEmailOptions emailOptions, Set<String> primaryLogins, Set<String> ccLogins, Map<String,
+            String> emailByLogin, Map<String, String> nameByLogin, String respApprGrp) throws Exception {
+        logger.debug(nameByLogin);
+        if (!primaryLogins.isEmpty()) {
+            String rtype = "U";
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            approvalGroupLogins(null, respApprGrp, workOrder.getBusinessUnit(), assignedToLogin, new HashSet<>(), assignedToEmailByLogin, assignedNameByLogin, 0, false, MODULE_NAME.SFE);
+
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
+
+            populateTemplateFieldsForWorkOrder(notificationTemplate, workOrder, manufacturingPlanDTO, emailOptions, formattedWhoResp, respApprGrp);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("SFE", primaryLogins, true, escalation, workOrder.getBusinessUnit(), workOrder.getWhoModifiedRouting(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("SFE", ccLogins, false, escalation, workOrder.getBusinessUnit(), workOrder.getWhoModifiedRouting(), rtype, notificationTemplate, emailByLogin);
+
+            return sendCommonRecordEmail(notificationTemplate, templateDescription,
+                    primaryLogins, ccLogins, emailByLogin,
+                    "Work Order", respApprGrp, rtype, workOrder.getPlanNumber()+"",
+                    emailOptions, escalation);
+        } else {
+            return true;
+        }
+    }
+
+
+
+    private boolean sendMfgPlanEmail(GNotificationTemplate notificationTemplate,
+                                String templateDescription, boolean escalation, ManufacturingPlanDTO manufacturingPlanDTO,
+                                TEmailOptions emailOptions, Set<String> primaryLogins, Set<String> ccLogins, Map<String,
+                                String> emailByLogin, Map<String, String> nameByLogin, String respApprGrp) throws Exception {
+        logger.debug(nameByLogin);
+        if (!primaryLogins.isEmpty()) {
+            String rtype = "U";
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            approvalGroupLogins(null, respApprGrp, manufacturingPlanDTO.getBusinessUnit(), assignedToLogin, new HashSet<>(), assignedToEmailByLogin, assignedNameByLogin, 0, false, MODULE_NAME.SFE);
+
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
+
+            populateTemplateFieldsForMfgPlan(notificationTemplate, manufacturingPlanDTO, emailOptions, formattedWhoResp, respApprGrp);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("SFE", primaryLogins, true, escalation, manufacturingPlanDTO.getBusinessUnit(), manufacturingPlanDTO.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("SFE", ccLogins, false, escalation, manufacturingPlanDTO.getBusinessUnit(), manufacturingPlanDTO.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+
+            return sendCommonRecordEmail(notificationTemplate, templateDescription,
+                    primaryLogins, ccLogins, emailByLogin,
+                    "Manufacturing Plan", respApprGrp, rtype, manufacturingPlanDTO.getPlanNumber()+"",
+                    emailOptions, escalation);
+        } else {
+            return true;
+        }
+    }
+
 
     public void sendSingleTaskPlanEmailForNc(Nonconform ncRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
         try {
@@ -6335,5 +6582,99 @@ public class NotificationTemplateService {
             text = text.replaceAll("<p>","<br>");
         }
         return text;
+    }
+
+    public void populateTemplateFieldsForMfgPlan(GNotificationTemplate template, ManufacturingPlanDTO manufacturingPlanDTO,
+                                             TEmailOptions emailOptions, String formattedWhoResp, String respApprGrp) {
+        if (template != null) {
+            template.setContentText(populateFieldsForMfgPlan(template.getContentText(), manufacturingPlanDTO, false,
+                    formattedWhoResp, respApprGrp));
+            template.setSubject(populateFieldsForMfgPlan(template.getSubject(), manufacturingPlanDTO, true,
+                    formattedWhoResp, respApprGrp));
+            // to handle default notifications
+            if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+                template.setFromEmail(emailOptions.smtpUserName);
+            }
+        }
+    }
+
+    public void populateTemplateFieldsForWorkOrder(GNotificationTemplate template, GWorkOrders workOrder, ManufacturingPlanDTO manufacturingPlanDTO,
+                                                 TEmailOptions emailOptions, String formattedWhoResp, String respApprGrp) {
+        if (template != null) {
+            template.setContentText(populateFieldsForWorkOrder(template.getContentText(), workOrder, manufacturingPlanDTO, false,
+                    formattedWhoResp, respApprGrp));
+            template.setSubject(populateFieldsForWorkOrder(template.getSubject(), workOrder, manufacturingPlanDTO, true,
+                    formattedWhoResp, respApprGrp));
+            // to handle default notifications
+            if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+                template.setFromEmail(emailOptions.smtpUserName);
+            }
+        }
+    }
+
+    private String populateFieldsForMfgPlan(String text, ManufacturingPlanDTO manufacturingPlanDTO, boolean forSubject,
+                                            String whoRespFormatted, String respApprGrp) {
+        text = text.replace(generateKeyForFields(forSubject, "Plan Number"), "" + manufacturingPlanDTO.getPlanNumber());
+        text = text.replace(generateKeyForFields(forSubject, "Plan Revision"), "" + manufacturingPlanDTO.getPlanRevision());
+        text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(manufacturingPlanDTO.getPartNumber()));
+        text = text.replace(generateKeyForFields(forSubject, "Part Description"), sanitizeString(manufacturingPlanDTO.getPartDesc()));
+        text = text.replace(generateKeyForFields(forSubject, "Part Revision"), sanitizeString(manufacturingPlanDTO.getPartRevision()));
+        text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(manufacturingPlanDTO.getBusinessUnit()));
+        text = text.replace(generateKeyForFields(forSubject, "Routing Number"), "" + manufacturingPlanDTO.getRouteNumber());
+        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(manufacturingPlanDTO.getMrpRouteRev()));
+        text = text.replace(generateKeyForFields(forSubject, "Alternate"), sanitizeString(manufacturingPlanDTO.getAlternate()));
+        String changeComments = memoService.getMemoText(new MemoRequestDTO("G", "A", manufacturingPlanDTO.getChangeCommentsMtsn() ),manufacturingPlanDTO.getBusinessUnit()).getText();
+        text = text.replace(generateKeyForFields(forSubject, "Change Comments"), sanitizeString(changeComments));
+        text = text.replace(generateKeyForFields(forSubject, "Planning Approval Type"), sanitizeString(manufacturingPlanDTO.getPlanningApprovalType()));
+        text = text.replace(generateKeyForFields(forSubject, "Planning Type"), sanitizeString(manufacturingPlanDTO.getPlanningType()));
+        text = text.replace(generateKeyForFields(forSubject, "Planner"), sanitizeString(manufacturingPlanDTO.getPartPlanner()));
+        text = text.replace(generateKeyForFields(forSubject, "Part Group"), sanitizeString(manufacturingPlanDTO.getPartGroup()));
+        text = text.replace(generateKeyForFields(forSubject, "Product Group"), sanitizeString(manufacturingPlanDTO.getProdGroup()));
+        text = text.replace(generateKeyForFields(forSubject, "Commodity Code"), sanitizeString(manufacturingPlanDTO.getCommRefNum()));
+        text = text.replace(generateKeyForFields(forSubject, "End Use / Part Model"), sanitizeString(manufacturingPlanDTO.getModelNumber()));
+        if (!forSubject) {
+            String respForApproval = respApprGrp + " (" + whoRespFormatted + ") ";
+            text = text.replace(generateKeyForFields("Responsible for Approval"),
+                    StringUtils.isNotEmpty(whoRespFormatted) ? respForApproval : getLoginIdDetailsString(
+                            manufacturingPlanDTO.getWhoModified()));
+        }
+        return text;
+    }
+
+    private String populateFieldsForWorkOrder(String text, GWorkOrders workOrder, ManufacturingPlanDTO manufacturingPlanDTO, boolean forSubject,
+                                            String whoRespFormatted, String respApprGrp) {
+        text = text.replace(generateKeyForFields(forSubject, "Work Order"), workOrder.getWorkOrder());
+        text = text.replace(generateKeyForFields(forSubject, "Work Order Qty"), "" + workOrder.getOrderQty());
+        text = text.replace(generateKeyForFields(forSubject, "Change Event Number"), "" + workOrder.getChangeEventNum());
+        text = text.replace(generateKeyForFields(forSubject, "Plan Number"), "" + workOrder.getPlanNumber());
+        text = text.replace(generateKeyForFields(forSubject, "Plan Revision"), "" + workOrder.getPlanRevision());
+        text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(manufacturingPlanDTO.getPartNumber()));
+        text = text.replace(generateKeyForFields(forSubject, "Part Description"), sanitizeString(manufacturingPlanDTO.getPartDesc()));
+        text = text.replace(generateKeyForFields(forSubject, "Part Revision"), sanitizeString(manufacturingPlanDTO.getPartRevision()));
+        text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(workOrder.getBusinessUnit()));
+        text = text.replace(generateKeyForFields(forSubject, "Routing Number"), "" + workOrder.getRouteNumber());
+        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(workOrder.getMrpRouteRev()));
+        text = text.replace(generateKeyForFields(forSubject, "Alternate"), sanitizeString(workOrder.getAlternate()));
+        String changeComments = memoService.getMemoText(new MemoRequestDTO("G", "A", manufacturingPlanDTO.getChangeCommentsMtsn() ), manufacturingPlanDTO.getBusinessUnit()).getText();
+        text = text.replace(generateKeyForFields(forSubject, "Change Comments"), sanitizeString(changeComments));
+        text = text.replace(generateKeyForFields(forSubject, "Planning Approval Type"), sanitizeString(workOrder.getPlanningApprovalType()));
+        text = text.replace(generateKeyForFields(forSubject, "Planning Type"), sanitizeString(manufacturingPlanDTO.getPlanningType()));
+        text = text.replace(generateKeyForFields(forSubject, "Planner"), sanitizeString(manufacturingPlanDTO.getPartPlanner()));
+        text = text.replace(generateKeyForFields(forSubject, "Part Group"), sanitizeString(manufacturingPlanDTO.getPartGroup()));
+        text = text.replace(generateKeyForFields(forSubject, "Product Group"), sanitizeString(manufacturingPlanDTO.getProdGroup()));
+        text = text.replace(generateKeyForFields(forSubject, "Commodity Code"), sanitizeString(manufacturingPlanDTO.getCommRefNum()));
+        text = text.replace(generateKeyForFields(forSubject, "End Use / Part Model"), sanitizeString(manufacturingPlanDTO.getModelNumber()));
+        if (!forSubject) {
+            String respForApproval = respApprGrp + " (" + whoRespFormatted + ") ";
+            text = text.replace(generateKeyForFields("Responsible for Approval"),
+                    StringUtils.isNotEmpty(whoRespFormatted) ? respForApproval : getLoginIdDetailsString(
+                            manufacturingPlanDTO.getWhoModified()));
+        }
+        return text;
+    }
+
+    public String replaceNonBreakingSpaces(String contentText) {
+        contentText = contentText.replaceAll("\u00A0", " ");
+        return contentText;
     }
 }

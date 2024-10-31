@@ -25,24 +25,43 @@
         <div class="page-header-inner ng-scope" *ngIf="userData">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
-                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler" (click)="sideBarToggle()">
+                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler header-icon" (click)="sideBarToggle()">
                     <span class="glyphicon glyphicon-menu-hamburger" title="{{vari?.[0]?.MAIN_MENU}}" ></span>
                 </a>
-
-                <a uiSref="app.documentviewer.documentviewerquery">
+                <span >
+                    <img  src="images/workflow.png" title="Workflow"/>
+                </span>
+            
+                 <div class="dropdown module-dropdown">
+                    <div  data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
+                        id="dropdownAnchor">
+                        <a >{{tabWorkFlow == 'TIPQA' ? 'TIPQA' : 'TIPSFE' }}
+                            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer"><i class="glyphicon glyphicon-chevron-down workflow-dropdown-arrow"></i></span>
+                        </a>
+                  </div>
+                <ul class="dropdown-menu" *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
+                    <li [hidden]="tabWorkFlow === 'TIPQA'">
+                        <a (click)="switchApplication()">TIPQA</a>
+                    </li>
+                    <li [hidden]="tabWorkFlow === 'SFE'">
+                        <a (click)="switchApplication()">TIPSFE</a>
+                    </li>
+                 </ul>
+                </div>
+                <a uiSref="app.documentviewer.documentviewerquery" class="header-icon">
                     <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari?.[0]?.DOCUMENT_VIEWER}}" ></span>
                 </a>
-                <a   data-toggle="modal" (click)="showBusinessUnitInfo()">
+                <a   data-toggle="modal" (click)="showBusinessUnitInfo()" class="header-icon">
                     <span class="glyphicon glyphicon-info-sign" title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}" style="color: white;" ></span>
                 </a>
-                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" >
+                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" class="header-icon" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vari?.[0]?.DASHBOARD}}"> </span>
                 </a>
                 <!-- <a uiSref="app.transfer({'workFlow': tabWorkFlow})" target="_blank"> -->
-                <a (click)="launchNewTab()">
+                <a (click)="launchNewTab()" class="header-icon">
                     <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
-                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'">
+                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'" class="header-icon">
                     <span class="glyphicon glyphicon-time" title="{{vari?.[0]?.CLOCK_ON_OFF}}"></span>
                 </a>
             </div>
@@ -61,25 +80,6 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
-                <span class="logo-title"><b>{{vari?.[0]?.WORKFLOW_SELECT}}</b></span>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <a (click)="switchApplication('TIPQA')" >
-                    <img *ngIf="userData.moduleId == 'TIPQA'" src="images/logo_mine.png" alt="logo" class="logo-default" />
-                    <span class="logo-title" title="{{vari?.[0]?.QUALITY_MANAGEMENT_SOLUTION}}">
-                        <b>TIPQA</b></span>
-                </a>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <a (click)="switchApplication('SFE')" >
-                    <img *ngIf="userData.moduleId == 'SFE'" src="images/logo_mine.png" alt="logo" class="logo-default" />
-                    <span class="logo-title" title="{{vari?.[0]?.SHOP_FLOOR_EXECUTION}}">
-                        <b>TIPSFE</b></span>
-                </a>
-                <span *ngIf="companyName"><b>| {{companyName}}</b></span>
-                <a class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span></span>
-                </a>
-            </span>
             <!-- END RESPONSIVE MENU TOGGLER -->
             <!-- BEGIN TOP NAVIGATION MENU -->
             <div class="top-menu" id="topNavMenu">
@@ -87,15 +87,19 @@
                     <!-- BEGIN NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <div class="header-user-info">{{userData.firstName}} {{userData.lastName}} | {{userData.vendorName}} - {{userData.restrictSupplier}}
-                            | {{userData.businessUnit}}</div>
+                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
+                            <span *ngIf="(userData.firstName != null && userData.firstName != '') || (userData.lastName != null && userData.lastName != '')">
+                                | {{userData.firstName}} {{userData.lastName}}</span> 
+                            <span *ngIf="userData.restrictSupplier">| {{userData.vendorName}} - {{userData.restrictSupplier}}</span>
+                            </div>
                     </li>
                     <!-- END NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-user">
+                       
                         <a  class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
                             id="dropdownAnchor">
-                            <i class="icon-settings icon-dark"></i>
+                            <i class="glyphicon glyphicon-chevron-down arrow-down"></i>
                             <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
                             <span class="username username-hide-on-mobile"> Nick </span>
                             <i class="fa fa-angle-down"></i-->
@@ -106,10 +110,7 @@
                                 <a   (click)="openAboutModal()">{{vari?.[0]?.ABOUT}}</a>
                             </li>
                             <li>
-                                <a   (click)="openApplicationHelp()">{{vari?.[0]?.APPLICATION_HELP}}</a>
-                            </li>
-                            <li>
-                                <a data-toggle="modal" (click)="initiateChangeBU()">{{vari?.[0]?.CHANGE_BUSINESS_UNIT}}</a>
+                                <a   (click)="openResourceCenter()">{{vari?.[0]?.RESOURCE_CENTER}}</a>
                             </li>
 
                             <li>
@@ -149,7 +150,7 @@
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
-        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar" *ngIf="userData">
+        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed;" id="stickySidebar" *ngIf="userData">
             <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" >
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
@@ -496,12 +497,6 @@
         </div>
     </div>
 
-    <div class="page-footer navbar-fixed-bottom ng-scope">
-        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. &copy; 2023 TIP Technologies, Inc. </div>
-        <div class="scroll-to-top">
-            <i class="icon-arrow-up"></i>
-        </div>
-    </div>
 </div>
 
 <!-- Manage Favorites model -->
@@ -588,21 +583,6 @@
             </div>
             <div class="modal-footer">
                 <button id='appButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}" ><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Permission warning model -->
-<div class="modal2" id="warningMessageWorkflowSwitch" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='appButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}" (click)="switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}</div></button>
-                <button id='appButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.NO : ''}}"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.NO : '' }}</div></button>
             </div>
         </div>
     </div>

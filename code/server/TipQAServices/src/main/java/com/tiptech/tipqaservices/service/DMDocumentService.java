@@ -1374,7 +1374,7 @@ public class DMDocumentService {
             
             response.setDmDocument(saveDocument);
             if("OBS".equals(req.getDmStatus())) {
-                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
+                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), dmDocument.getDmStatus(), saveDocument.getDmStatus(),
                                saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(),
                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
             }
@@ -4036,6 +4036,9 @@ public class DMDocumentService {
     public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req, Session session) throws SQLException {
         BaseDTO response = new BaseDTO();
         for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
+            if (isNullorEmpty(dto.getWhereUsedModule())) {
+                dto.setWhereUsedModule(dto.getModuleType());
+            }
             List<AttachmentResponseDTO> currentDmAttachList;
             if (dto.getAttachmentGrp() > 0) {
                 AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",

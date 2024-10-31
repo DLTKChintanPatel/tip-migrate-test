@@ -400,7 +400,6 @@ public class GRouteCodeDAO extends BaseDAO{
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append("TOP(:maxRecordCount) ");
         }
-        sql.append(" '' EMPTY1, '' EMPTY2, ");
         sql.append("rc.ROUTE_CODE, ");
         sql.append("rc.ROUTE_DESC, ");
         sql.append("rc.ROUTE_REV, ");

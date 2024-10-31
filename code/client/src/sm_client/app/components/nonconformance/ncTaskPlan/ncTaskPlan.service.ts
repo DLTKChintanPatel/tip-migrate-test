@@ -13,7 +13,7 @@ import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/nc
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { ExtendedNonconform } from "../nonconformanceCommon.controller";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 
 @Injectable({
     providedIn: "root"
@@ -155,10 +155,23 @@ export class NcTaskPlanService {
                 "dataType":     "date"
             },
             {
+                "alignment":    'left',
+                "dataField":    'reasonDateExtended',
+                "caption":      lang['REASON_DATE_EXTENDED'],
+                "allowEditing": false,
+                cellTemplate: (container, options) => {
+                    viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                }
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang["DATE_EXTENDED"],
-                "dataType":     "date"
+                "dataType":     "date",
+                "setCellValue": function (rowData, value, currentRowData) {
+                    rowData.isDateExtendedUpdated = true;
+                    this.defaultSetCellValue(rowData, value, currentRowData);
+                }
             },
             {
                 "alignment":    'center',

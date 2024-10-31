@@ -218,6 +218,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.subscribeToEventQueueService(this.domain, "DATA_SEGMENT_ELEMENT_MODIFIED", () => {
             this.dataModified();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.resetMemoTextFlags();
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngAfterViewInit(): void {
@@ -1152,6 +1157,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if ( data.contactList.length > 0 ) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if ( data.contactList[1] ) {
@@ -1284,7 +1290,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     } else {
                         this.updateMemosTextForLetter();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     break;
                 case "tip:download":

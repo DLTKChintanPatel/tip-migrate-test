@@ -21,6 +21,7 @@ import { GVendorResultDTO } from "src/sm_client/app/common/dataservice/dto/gVend
 import { SmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 
 @Component({
     templateUrl: './smCurrentRating.html',
@@ -144,6 +145,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
     updateSMCurrentRating(): void {
         console.log('updateSMCurrentRating');
+        this.updateCustomElementValidations();
         // this.removeSrCategoryFromAdminDrawerView();
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
         let ratingSummary = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary, true);
@@ -759,58 +761,62 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     saveData(acceptWarning?: boolean): void {
-        let smRecordParms: SmCreateOrUpdateRequestDTO = {
-            "srCategory":               this.orignalSmRecord.srCategory,
-            "vnumber":                  this.orignalSmRecord.vnumber,
-            "vname":                    this.orignalSmRecord.vname,
-            "vstatus":                  this.orignalSmRecord.vstatus,
-            "mrp_Status":               this.orignalSmRecord.mrp_Status,
-            "parentVNumber":            this.orignalSmRecord.parentVNumber,
-            "poYrToDateAmt":            this.orignalSmRecord.poYrToDateAmt,
-            "prevsYrPoTotalAmt":        this.orignalSmRecord.prevsYrPoTotalAmt,
-            "subtierType":              this.orignalSmRecord.subtierType,
-            "appliesToFracas":          this.orignalSmRecord.appliesToFracas,
-            "toolMfgOnly":              this.orignalSmRecord.toolMfgOnly,
-            "isSmUpdating":             "T",
-            "isSmCreating":             "F",
-            "isCommentsRevised":        "F",
-            "supplierMtsn":             this.orignalSmRecord.supplierMtsn ? this.orignalSmRecord.supplierMtsn : 0,
-            "attachmentGrp":            this.orignalSmRecord.attachmentGrp ? this.orignalSmRecord.attachmentGrp : 0,
-            "vtype":                    this.orignalSmRecord.vtype,
-            "pymntYrToDateAmt":         this.orignalSmRecord.paymentYearToDate,
-            "businessUnit":             this.orignalSmRecord.businessUnit,
-            "fromHost":                 this.orignalSmRecord.fromHost,
-            "rstatus":                  this.orignalSmRecord.rstatus,
-            "supplierStatus":           this.orignalSmRecord.supplierStatus,
-            "comments":                 this.orignalSmRecord.comments,
-            "vpercentGoal":             this.orignalSmRecord.vpercentGoal,
-            "vnumberGoal":              this.orignalSmRecord.vnumberGoal,
-            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
-            "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode,
-            "acceptWarning":            acceptWarning
-        };
+        if (this.validateRequiredField()) {
+            let smRecordParms: SmCreateOrUpdateRequestDTO = {
+                "srCategory":               this.orignalSmRecord.srCategory,
+                "vnumber":                  this.orignalSmRecord.vnumber,
+                "vname":                    this.orignalSmRecord.vname,
+                "vstatus":                  this.orignalSmRecord.vstatus,
+                "mrp_Status":               this.orignalSmRecord.mrp_Status,
+                "parentVNumber":            this.orignalSmRecord.parentVNumber,
+                "poYrToDateAmt":            this.orignalSmRecord.poYrToDateAmt,
+                "prevsYrPoTotalAmt":        this.orignalSmRecord.prevsYrPoTotalAmt,
+                "subtierType":              this.orignalSmRecord.subtierType,
+                "appliesToFracas":          this.orignalSmRecord.appliesToFracas,
+                "toolMfgOnly":              this.orignalSmRecord.toolMfgOnly,
+                "isSmUpdating":             "T",
+                "isSmCreating":             "F",
+                "isCommentsRevised":        "F",
+                "supplierMtsn":             this.orignalSmRecord.supplierMtsn ? this.orignalSmRecord.supplierMtsn : 0,
+                "attachmentGrp":            this.orignalSmRecord.attachmentGrp ? this.orignalSmRecord.attachmentGrp : 0,
+                "vtype":                    this.orignalSmRecord.vtype,
+                "pymntYrToDateAmt":         this.orignalSmRecord.paymentYearToDate,
+                "businessUnit":             this.orignalSmRecord.businessUnit,
+                "fromHost":                 this.orignalSmRecord.fromHost,
+                "rstatus":                  this.orignalSmRecord.rstatus,
+                "supplierStatus":           this.orignalSmRecord.supplierStatus,
+                "comments":                 this.orignalSmRecord.comments,
+                "vpercentGoal":             this.orignalSmRecord.vpercentGoal,
+                "vnumberGoal":              this.orignalSmRecord.vnumberGoal,
+                "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
+                "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode,
+                "acceptWarning":            acceptWarning,
+                "calibrationSupplier":      this.orignalSmRecord.calibrationSupplier,
+                "suppressEscalationEmail":  this.orignalSmRecord.suppressEscalationEmail
+            };
 
-        this.smCurrentRatingService.saveSmGeneral(smRecordParms)
-            .subscribe(data => {
-                $log.info('Received: ', data);
-                let message = data.message;
-                if (message) {
-                    if (data.validationFailed) {
-                        this.handleValidationErrors(message);
+            this.smCurrentRatingService.saveSmGeneral(smRecordParms)
+                .subscribe(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (data.validationFailed) {
+                            this.handleValidationErrors(message);
+                        } else {
+                            this.showMessageBox(message, "Ok");
+                        }
                     } else {
-                        this.showMessageBox(message, "Ok");
+                        let params1 = {
+                            "supplier": this.domain.currentSupplierNumber,
+                            "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+                        };
+                        this.saveCustomElementsData(params1, true).then(() => {
+                            this.loadCurrentRatings();
+                            this.domain.dataEdited = false;
+                        });
                     }
-                } else {
-                    let params1 = {
-                        "supplier": this.domain.currentSupplierNumber,
-                        "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
-                    };
-                    this.saveCustomElementsData(params1, true).then(() => {
-                        this.loadCurrentRatings();
-                        this.domain.dataEdited = false;
-                    });
-                }
-            });
+                });
+        }
     }
 
     handleValidationErrors(message: string): Record<string, string> {
@@ -897,5 +903,29 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 break;
         }
         return true;
+    }
+
+    /**Validate required fields */
+    validateRequiredField(): boolean {
+        let isValid: boolean = true;
+
+        this.criticalView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        this.ratingGoals.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        this.ratingSummary.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        
+        if (!isValid) {
+            this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
+        }
+
+        return isValid;
     }
 }

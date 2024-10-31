@@ -96,8 +96,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                     this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
                     if (this.domain.snParamsGridData.length > 0) {
                         this.domain.currentSnParamsRecordIndex = 0;
-                        this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+                        this.setRecord(this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex]);
                         this.changeSelectedRow();
                     }
                     this.gridDataSource.refreshMapSource();
@@ -134,8 +133,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                     this.navigateToValidationPage();
                 } else {
                     this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                    this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+                    this.setRecord(this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex]);
                     this.changeSelectedRow();
                 }
             }

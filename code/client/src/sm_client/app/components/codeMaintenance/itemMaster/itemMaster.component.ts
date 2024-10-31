@@ -44,6 +44,8 @@ import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {map} from "rxjs/operators";
+import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
 
 
 @Component({
@@ -79,6 +81,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
     @ViewChild("itemHoldHtmlEditor") itemHoldHtmlEditorComponent: DxHtmlEditorComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
@@ -321,6 +328,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
                 let gItemMaster = lodash.cloneDeep(this.domain.modifiedItemMasterRecord);
                 gItemMaster.dateModified = dateToFrmtDate(gItemMaster.dateModified);
+                if (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)) {
+                    gItemMaster.partNumber = gItemMaster.partNumber?.trim();
+                }
                 let params: SaveItemMasterRequestDTO = {
                     "gItemMaster": gItemMaster,
                     "isCreating": (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)),
@@ -618,7 +628,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.domain.dispatchEvent('ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER");
             });
-        } 
+        }
 
         return error;
     }
@@ -905,12 +915,12 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             error = true;
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_MECHANICAL_LIFE_MINUTES_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("roomLifeMinutes");
-             }); 
+             });
         }  else if(Number.isNaN(handlingLifeMinutes) || handlingLifeMinutes < 0 ) {
             error = true;
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_HANDLING_LIFE_MINUTES_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("handlingLifeMinutes");
-             }); 
+             });
         } else if( handlingLifeMinutes > roomLifeMinutes) {
             error = true;
             let warningMessage = this.getVariMessage("HANDLING_LIFE_VALUE_CANNOT_BE_GREATER_THAN_MECHANICAL_LIFE_VALUE");
@@ -918,10 +928,23 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             warningMessage = warningMessage.replace("%2%", roomLifeMinutes.toString());
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("handlingLifeMinutes");
-             }); 
+             });
         }
        return error;
     }
 
-
+    showAuditTrails(): void {
+        let customDataParams: AuditTrailCustomDataParams = {
+            moduleFk: this.uiConfig.acItemMasterUiConfigPk,
+            moduleRev: this.uiConfig.uiConfigRev,
+            moduleSn: this.domain.currentSelectedRecord.gitemMasterPk,
+            filterConditions: (elementData: ImCustomData, selectedAuditRecord: any) => {
+                return true;
+            }
+        }
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail("IM", this.domain.currentSelectedRecord.partNumber,
+                this.domain.currentSelectedRecord.businessUnit, customDataParams);
+        });
+    }
 }
