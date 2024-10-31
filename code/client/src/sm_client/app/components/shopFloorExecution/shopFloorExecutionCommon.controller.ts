@@ -8653,7 +8653,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    validateToolNumber(toolNum: string, toolUsage: SFEToolUsageDTO[], gageValidate: string): Promise<ValidateToolNumberPromiseType> {
+    validateToolNumber(toolNum: string, toolUsage: SFEToolUsageDTO[], gageValidate: string, preventInactiveRecords?: boolean): Promise<ValidateToolNumberPromiseType> {
         return new Promise(resolve => {
             let validation: ValidateToolNumberPromiseType = {};
             const dupExits = toolUsage.some(row => {
@@ -8667,16 +8667,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 validation.toolNumDesc = "";
                 resolve(validation);
             } else {
-                this.doToolValidation(toolNum, gageValidate).then(result => {
+                this.doToolValidation(toolNum, gageValidate, preventInactiveRecords).then(result => {
                     resolve(result);
                 });
             }
         });
     }
 
-    doToolValidation(toolNum: string, gageValidate: string): Promise<ValidateToolNumberPromiseType> {
+    doToolValidation(toolNum: string, gageValidate: string, preventInactiveRecords?: boolean): Promise<ValidateToolNumberPromiseType> {
         //call server to validate tool and skill.
-        return firstValueFrom(this.shopFloorExecutionService.validateToolNumber(toolNum, gageValidate)).then(result => {
+        return firstValueFrom(this.shopFloorExecutionService.validateToolNumber(toolNum, gageValidate, preventInactiveRecords)).then(result => {
             return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
         });
     }

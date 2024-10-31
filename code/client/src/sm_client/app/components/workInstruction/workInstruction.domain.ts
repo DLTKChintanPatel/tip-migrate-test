@@ -75,6 +75,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     routeListGridData: RoutingListDTO[];
     auditTrailRouteRev: number | null;
     maxRouteRev: number | null;
+    planningApprovalTypeForChangeEvent: string;
 
     // 4619
     serialNumbers: any;
