@@ -651,6 +651,20 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "ngChangeEventName": "valChanged"
             },
             {
+                "id":                "customerName",
+                "maxlength":         80,
+                "elementType":       "mixedcasesearchableinputnouserentry",
+                "displayLabelID":    "CUSTOMER_NAME",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "customerName",
+                "ngClickEventName":  "openCustomerFind",
+                "ngChangeEventName": "valChanged"
+            },
+            {
                 "id":                "fracasIdentifier",
                 "maxlength":         15,
                 "elementType":       "searchableinput",

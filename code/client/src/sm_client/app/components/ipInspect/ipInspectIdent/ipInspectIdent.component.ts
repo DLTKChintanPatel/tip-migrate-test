@@ -494,7 +494,22 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
-            }
+            },
+            {
+                "id":                "customerName",
+                "maxlength":         80,
+                "elementType":       "mixedcasesearchableinputnouserentry",
+                "displayLabelID":    "CUSTOMER_NAME",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "customerName",
+                "ngClickEvent":      this.openCustomerFind.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "helpdoc_key":       "CUSTOMER_NAME"
+            },
         ];
 
         this.criticalView = [
