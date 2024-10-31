@@ -71,7 +71,7 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
         } else if (agents?.agentType == 'Contract') {
             return 'Project';
         } else if (agents.mrpType === 'SAP' && agents.agentType === 'VendorApproval') {
-            return 'Supplier Approvals';
+            return 'Vendor Approval';
         } else {
             return agents.agentType;
         }

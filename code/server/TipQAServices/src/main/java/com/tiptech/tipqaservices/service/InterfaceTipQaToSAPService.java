@@ -441,29 +441,19 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     public Boolean processAgentVendorApproval(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
-        long logId = interfaceAgentLogDTO.getLogId();
+        boolean isConnectionSuccess = true;
         try {
-            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Supplier Approvals Agent");
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Approval Agent");
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR_APPROVAL, sapOptions.sapAgentServiceNames, agentInfo);
-            String interfaceTimeZoneInfo = getInterfaceTimeZoneId(agentInfo);
 
             AgentInfoDTO vendorAgentInfo = interfaceDAO.getAgentInfo(agentInfo.getBusinessUnit(), "SAP", "Vendor",
                     "SAPTOQA");
             SAPOptions vendorSapOptions = vendorAgentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(vendorSapOptions.vendorAllowableCompanyCodes)) {
-                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Company Code' is Empty");
-                //return false;
-            }
-            if(isNullorEmpty(vendorSapOptions.vendorPurchasingOrganization)) {
-                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Purchasing Organizations' is Empty");
-                //return false;
-            }
-
+            String [] companyCodeList = vendorSapOptions.vendorAllowableCompanyCodes.split(";");
+            String [] purchasingOrganizationList = vendorSapOptions.vendorPurchasingOrganization.split(";");
             List<GHostVendorStatus> vendorApprovalList = supplierStatusCodesDAO
                     .getVendorApprovalRecords(agentInfo.getBusinessUnit(), null);
             for(GHostVendorStatus gHostVendorStatus : vendorApprovalList) {
@@ -473,27 +463,54 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 ObjectNode gHostVendorStatusJSONObject = objectMapper.createObjectNode();
                 gHostVendorStatusJSONObject.put("V_Number", gHostVendorStatus.getVNumber());
                 gHostVendorStatusJSONObject.put("V_Status", gHostVendorStatus.getVStatus());
-//                gHostVendorStatusJSONObject.put("Ekorg", convertToString(gHostTrans.getQtyAccepted()));
-//                gHostVendorStatusJSONObject.put("Bukrs", convertToString(gHostTrans.getQtyAccepted()));
-                //JsonNode gHostVendorStatusJSONObject = prepareJSONForVendorApproval(gHostVendorStatus, List<String> companyCodes);
-                logger.debug("Supplier Approval Record :");
-                logger.debug(gHostVendorStatusJSONObject.toString());
-                agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Supplier Approval Record \n" + gHostVendorStatusJSONObject.toString(), logDTO.getLogs());
-                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostVendorStatusJSONObject, logDTO);
-                if ("N".equals(responseStatus.getLeft())) {
+                if (companyCodeList.length > 0) {
+                    for(String companyCode: companyCodeList) {
+                        gHostVendorStatusJSONObject.put("Bukrs", companyCode);
+                        isConnectionSuccess = processSingleVendorApprovalRecord(gHostVendorStatus, restService, url, gHostVendorStatusJSONObject, logDTO);
+                        if (!isConnectionSuccess) {
+                            break;
+                        }
+                    }
+                } else if (purchasingOrganizationList.length > 0) {
+                    for(String purchasingOrganization: purchasingOrganizationList) {
+                        gHostVendorStatusJSONObject.put("Ekorg", purchasingOrganization);
+                        isConnectionSuccess = processSingleVendorApprovalRecord(gHostVendorStatus, restService, url, gHostVendorStatusJSONObject, logDTO);
+                        if (!isConnectionSuccess) {
+                            break;
+                        }
+                    }
+                } else{
+                    isConnectionSuccess = processSingleVendorApprovalRecord(gHostVendorStatus, restService, url, gHostVendorStatusJSONObject, logDTO);
+                }
+                if (!isConnectionSuccess) {
                     break;
                 }
-                gHostVendorStatus.setTranstat(responseStatus.getLeft());
-                gHostVendorStatus.setErrorMsg(responseStatus.getRight());
-                supplierStatusCodesDAO.updateGHostVendorStatus(gHostVendorStatus);
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentVendorApproval", logDTO);
         } finally {
             agentLog.pushAgentLog(logDTO.getLogs(), true);
-            completeAgentLogForAgent("Supplier Approval", logDTO);
+            completeAgentLogForAgent("Vendor Approval", logDTO);
         }
+        return true;
+    }
+
+    private boolean processSingleVendorApprovalRecord(GHostVendorStatus gHostVendorStatus, InterfaceRestService restService, String url,
+                                                   JsonNode jsonNode, InterfaceAgentLogDTO logDTO) throws Exception {
+        AgentInfoDTO agentInfo = logDTO.getAgentInfo();
+        long logId = logDTO.getLogId();
+        logger.debug("Vendor Approval Record :");
+        logger.debug(jsonNode.toString());
+        agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Vendor Approval Record \n" + jsonNode.toString(), logDTO.getLogs());
+        Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, jsonNode, logDTO);
+        if ("N".equals(responseStatus.getLeft())) {
+            return false;
+        }
+
+        gHostVendorStatus.setTranstat(responseStatus.getLeft());
+        gHostVendorStatus.setErrorMsg(responseStatus.getRight());
+        supplierStatusCodesDAO.updateGHostVendorStatus(gHostVendorStatus);
         return true;
     }
 
@@ -767,33 +784,34 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         try {
             ResponseEntity<String> responseEntity = restService.get(url);
             httpHeaders = responseEntity.getHeaders();
-            String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
-            restService.removeHeader(CSRF_TOKEN_KEY);
-            restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
-            List<String> cookies = httpHeaders.get("set-cookie");
-            if(cookies != null) {
-                for (String cookie : cookies) {
-                    restService.addHeader(COOKIE_KEY, cookie);
-                }
-            }
+            processResponseHeaders(restService, httpHeaders);
         } catch (HttpStatusCodeException ex) {
             if (ex.getStatusCode() == HttpStatus.NOT_IMPLEMENTED) {
                 httpHeaders = ex.getResponseHeaders();
                 if (httpHeaders != null) {
-                    String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
-                    restService.removeHeader(CSRF_TOKEN_KEY);
-                    restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
-                    List<String> cookies = httpHeaders.get("set-cookie");
-                    if(cookies != null) {
-                        for (String cookie : cookies) {
-                            restService.addHeader(COOKIE_KEY, cookie);
-                        }
-                    }
+                    processResponseHeaders(restService, httpHeaders);
                     return;
                 }
             }
             logger.error("Error: InterfaceTipQaToSAPService.addRequestHeadersForOutboundAgent", ex);
             throw new Exception(EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg());
+        } catch (Exception ex) {
+            logger.error("Error: InterfaceTipQaToSAPService.addRequestHeadersForOutboundAgent", ex);
+            throw new Exception(EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg());
+        }
+    }
+
+    private void processResponseHeaders(InterfaceRestService restService, HttpHeaders httpHeaders) {
+        String CSRF_TOKEN_KEY = "x-csrf-token";
+        String COOKIE_KEY = "Cookie";
+        String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
+        restService.removeHeader(CSRF_TOKEN_KEY);
+        restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
+        List<String> cookies = httpHeaders.get("set-cookie");
+        if(cookies != null) {
+            for (String cookie : cookies) {
+                restService.addHeader(COOKIE_KEY, cookie);
+            }
         }
     }
 }
