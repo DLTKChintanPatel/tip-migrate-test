@@ -16,7 +16,7 @@ DECLARE
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
-  filename := 'o241028a';
+  filename := 'o200106a';
   res := update_begin_step(filename, '10.19');
   if res = 1 then
     Begin
