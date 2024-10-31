@@ -385,7 +385,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setRecordAndRefresh() {
         if (this.currentCaTaskPlanTemplateRelationGridData && this.currentCaTaskPlanTemplateRelationGridData.length > 0) {
-            this.selectedRelationIndex = this.caTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
+            this.selectedRelationIndex = this.currentCaTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
             if (this.selectedRelationIndex < this.currentCaTaskPlanTemplateRelationGridData.length) {
                 this.setRelationRecord(this.currentCaTaskPlanTemplateRelationGridData[this.selectedRelationIndex]);
             } else if (this.selectedRelationIndex > 0) {

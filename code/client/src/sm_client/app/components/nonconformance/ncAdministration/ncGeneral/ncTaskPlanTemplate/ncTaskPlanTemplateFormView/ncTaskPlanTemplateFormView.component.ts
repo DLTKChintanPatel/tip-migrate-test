@@ -114,6 +114,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.recordChanged(this.domain.getNewRecord(this.userData));
             this.currentNcTaskPlanTemplateRelationGridData = [];
             this.ncTaskPlanTemplateRelationGridData = [];
+            this.gridDataSource.refreshMapSource();
             this.selectedRelation = null;
             this.selectedRelationIndex = -1;
             this.setMemoAndAttachment();
@@ -215,7 +216,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         return this.selectedRelationIndex;
     }
     setCurrentGridResults(gridData: TaskPlanTemplateLowerDTO[]) {
-        this.currentNcTaskPlanTemplateRelationGridData = gridData;
+        this.currentNcTaskPlanTemplateRelationGridData = lodash.cloneDeep(gridData);
     }
     setCurrentSelectedRecord(record: TaskPlanTemplateLowerDTO) {
         this.selectedRelation = record;
@@ -377,12 +378,14 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.ncTaskPlanTemplateRelationGridData = lodash.cloneDeep(this.domain.ncTaskPlanTemplateRelationList);
                 this.currentNcTaskPlanTemplateRelationGridData = lodash.cloneDeep(this.domain.ncTaskPlanTemplateRelationList);
                 this.setRecordAndRefresh();
+                this.gridDataSource.refreshMapSource();
             }
         });
     }
 
     setRecordAndRefresh() {
         if (this.currentNcTaskPlanTemplateRelationGridData && this.currentNcTaskPlanTemplateRelationGridData.length > 0) {
+            this.selectedRelationIndex = this.currentNcTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
             if (this.selectedRelationIndex < this.currentNcTaskPlanTemplateRelationGridData.length) {
                 this.setRelationRecord(this.currentNcTaskPlanTemplateRelationGridData[this.selectedRelationIndex]);
             } else if (this.selectedRelationIndex > 0) {
@@ -390,7 +393,6 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             } else {
                 this.setRelationRecord(this.currentNcTaskPlanTemplateRelationGridData[0]);
             }
-            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         } else {
             this.selectedRelation = {};
         }
@@ -534,6 +536,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
         this.dataGrid.getGridInstance().refresh();
+        this.gridDataSource.refreshMapSource();
     }
 
     rowCancelChanges() {
@@ -550,7 +553,6 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                             this.selectedRelationIndex = this.currentNcTaskPlanTemplateRelationGridData.length-1;
                             this.setRelationRecord(this.currentNcTaskPlanTemplateRelationGridData[this.selectedRelationIndex]);
                         }
-                        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
                     }
                 } else {
                     this.selectedRelation = lodash.cloneDeep(this.selectedRelationCopy);
@@ -589,6 +591,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.selectedRelation = record;
             this.selectedRelationIndex = this.currentNcTaskPlanTemplateRelationGridData ? this.currentNcTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == record.templateLlsn) : -1;
             this.setMemoAndAttachment();
+            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
     }
 
@@ -613,7 +616,6 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.currentNcTaskPlanTemplateRelationGridData = lodash.cloneDeep(this.ncTaskPlanTemplateRelationGridData);
             if (this.currentNcTaskPlanTemplateRelationGridData && this.currentNcTaskPlanTemplateRelationGridData.length > 0) {
                 this.setRelationRecord(this.currentNcTaskPlanTemplateRelationGridData[0]);
-                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
             }
         }
         this.domain.relationDataEdited = false;
