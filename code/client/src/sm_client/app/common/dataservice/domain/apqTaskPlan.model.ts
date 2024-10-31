@@ -47,4 +47,5 @@ export interface ApqTaskPlan extends DomainBase {
     approvalRequired?: string;
     approvedBy?: string;
     dateApproved?: string;
+    reasonDateExtended?: string;
 }

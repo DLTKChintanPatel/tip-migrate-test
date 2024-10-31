@@ -477,9 +477,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false, 
         dateExtendedUpdatedRowIndex: number = 0, event: ReasonDateExtendedModalClosedEvent): Promise<boolean> {
-    const {okClicked, reason} = event;
+    const { okClicked, reason } = event;
     if (dateExtendedUpdatedRowIndex != -1) {
-        if(okClicked) {
+        if (okClicked) {
             this.cmTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
         } else {
             this.refocusGridRow(this.cmTaskPlanGridData[dateExtendedUpdatedRowIndex], '', false);
