@@ -2121,11 +2121,15 @@ public class DMDocumentService {
                         }
                     }
                     boolean sendEmailAllowed = false;
-
+                    Long numberOfAvailableRows = -1L * (long) approvalList.size();
                     for(DmAppr tempGrp : approvalList){
                         DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
                                 tempGrp.getDocRev(), Arrays.asList(tempGrp.getBusinessUnit()));
                         if(isNull(existAppr)){
+                            if(!numberOfAvailableRows.equals(0L)) {
+                                tempGrp.setAsmntOrder(numberOfAvailableRows);
+                                numberOfAvailableRows = numberOfAvailableRows + 1L;
+                            }
                            dmApprDAO.saveOrUpdate(tempGrp);
                            if(isParallelEmailAllowed(dmType) && sendEmailAllowed) { // skipping sending email for first record since code already existed to send email to the first record
                                notificationTemplateService.writeEmailRecordForDm(dmDocument,
@@ -2136,7 +2140,7 @@ public class DMDocumentService {
                         }
                           
                     }
-                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(Arrays.asList(dmDocument.getBusinessUnit()), dmDocument.getDmsn());
+                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(dmDocument.getDmsn(), Arrays.asList(dmDocument.getBusinessUnit()));
                     if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group
                         dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
                     }
