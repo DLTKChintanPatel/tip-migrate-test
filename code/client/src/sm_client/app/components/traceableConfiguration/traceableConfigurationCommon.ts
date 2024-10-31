@@ -257,7 +257,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
                         if ( this.domain.snSetup.invokeTraceControl == "M" ) {
                             this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                                if (res ==  this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     resolve(true);
                                 } else {
                                     this.domain.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
@@ -344,7 +344,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         //softwareReqired
         return new Promise( resolve => {
             let softwareList: string[] = [];
-            let cellToFocus: TipPair<number, string>;
+            let failedRowKey: number;
             list.forEach( element => {
                 if (element.alterOperation || element.llSupplyType == 'Bulk' ) {
                     return;
@@ -352,13 +352,15 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 if ( element.softwareRequired == "T" && 
                     (isNullOrEmptyString(element.softwareCscName) || isNullOrEmptyString(element.softwareVersion))) {
                     softwareList.push( element.llPartNumber );
-                    cellToFocus = cellToFocus ?? {left: element.id, right: "inventoryItemNumber"};
+                    failedRowKey = failedRowKey ?? element.id;
                 }
             } );
             if ( softwareList.length > 0 ) {
                 if (!failSilent) {
-                    this.showMessageBox("TC_SOFTWARE_NAME_AND_VERSION_REQUIRED", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.domain.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
+                    this.warningMessage = this.vari[0].TC_SOFTWARE_NAME_AND_VERSION_REQUIRED;
+                    this.warningMessage = this.warningMessage.replace("%1%", softwareList.toString());
+                    this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.domain.tcLowerLevelGrid?.getGridInstance().selectRows([failedRowKey], false);
                     });
                 }
                 resolve( false );
@@ -389,7 +391,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                             this.warningMessage = this.vari[0].ONE_OR_MORE_LL_TC_IS_NOT_COMPLETED;
                             this.warningMessage = this.warningMessage.replace( "%1%", data.records.toString() );
                             this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                                resolve(res ==  this.enums.MESSAGE_DIALOG_BOX.YES);
+                                resolve(res == this.enums.MESSAGE_DIALOG_BOX.YES);
                             });
                         } else {
                             this.warningMessage = this.vari[0].TC_LL_TC_NOT_COMPLETED;
