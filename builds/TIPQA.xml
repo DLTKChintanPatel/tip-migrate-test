@@ -2,7 +2,7 @@
     <shortName>TIP</shortName>
     <fullName>TIPWEB</fullName>
     <version>10.0.0-TIP.17</version>
-    <splashImage>build_root/tiplogomain.png</splashImage>
+    <splashImage>build_root/DeltekTipLogo.png</splashImage>
     <componentList>
         <component>
             <name>TIPWEB</name>
@@ -298,7 +298,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/DB-Updater.bat</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
                 <shortcut>
@@ -326,7 +326,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/SQLViewUtility.bat</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
                 <shortcut>
@@ -354,7 +354,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/CleanDB-Tool.bat</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
                 <shortcut>
@@ -390,7 +390,7 @@
                             <runInTerminal>0</runInTerminal>
                             <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
                             <windowsExecArgs></windowsExecArgs>
-                            <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                            <windowsIcon>${installdir}/icon/DeltekTip.ico</windowsIcon>
                             <windowsPath>${installdir}</windowsPath>
                         </shortcut>
                     </shortcutList>
@@ -432,7 +432,7 @@
                             <origin>build_root/DB-Updater.bat</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>build_root/icon/TIPQA.ico</origin>
+                            <origin>build_root/icon/DeltekTip.ico</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>build_root/SQLViewUtility.jar</origin>
@@ -506,7 +506,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/icon/DeltekTip.ico</windowsIcon>
                     <windowsPath>${installdir}/</windowsPath>
                 </startMenuShortcut>
             </startMenuShortcutList>
@@ -2350,8 +2350,8 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <substitutionList>
                 <substitution>
                     <pattern>port="8080" protocol="HTTP/1.1"</pattern>
-                    <value>port="${sslPort}" protocol="com.tiptech.cryptoutility.CustomHttp11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
-					sslEnabledProtocols="TLSv1.2" ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256"</value>
+                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" sslImplementationName="com.tiptech.cryptoutility.CustomOpenSSLImplementation" maxThreads="150" scheme="https" secure="true" clientAuth="false" SSLEnabled="true"
+					sslEnabledProtocols="TLSv1.2"</value>
                 </substitution>
                 <substitution>
                     <pattern>connectionTimeout="20000"</pattern>
@@ -2360,6 +2360,14 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 <substitution>
                     <pattern>redirectPort="8443"</pattern>
                     <value></value>
+                </substitution>
+                   <substitution>
+                    <pattern>&lt;SSLHostConfig/&gt;</pattern>
+                    <value>&lt;SSLHostConfig  ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256" sslProtocol="TLS" &gt; &lt;Certificate
+                        certificateKeystoreFile="${sslKeyStorePath}"
+                        certificateKeystorePassword="${keyStorePassword}"
+                        certificateKeystoreType="${keystoreType}"
+                 /&gt;&lt;/SSLHostConfig&gt; </value>
                 </substitution>
             </substitutionList>
         </substitute>
@@ -2712,10 +2720,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                                 </compareValues>
                             </ruleList>
                             <substitutionList>
-                                <substitution>
-                                    <pattern>org.apache.coyote.http11.Http11NioProtocol</pattern>
-                                    <value>com.tiptech.cryptoutility.CustomHttp11NioProtocol</value>
-                                </substitution>
                                 <substitution>
                                     <pattern>keystorePass="[^"]+"</pattern>
                                     <value>keystorePass="${keyStorePassword}"</value>
@@ -3252,14 +3256,14 @@ The installer found Java at = ${javaw_executable}</text>
     <enableRollback>1</enableRollback>
     <enableTimestamp>1</enableTimestamp>
     <height>450</height>
-    <productDisplayIcon>build_root/icon/TIPQA.ico</productDisplayIcon>
+    <productDisplayIcon>build_root/icon/DeltekTip.ico</productDisplayIcon>
     <requireInstallationByRootUser>1</requireInstallationByRootUser>
     <saveRelativePaths>1</saveRelativePaths>
     <vendor>TIP Technologies, Inc.</vendor>
     <width>550</width>
     <windows64bitMode>1</windows64bitMode>
-    <windowsExecutableIcon>build_root/icon/TIPQA.ico</windowsExecutableIcon>
-    <windowsUninstallerExecutableIcon>build_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
+    <windowsExecutableIcon>build_root/icon/DeltekTip.ico</windowsExecutableIcon>
+    <windowsUninstallerExecutableIcon>build_root/icon/DeltekTip.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
             <progressText>How to Launch TIP</progressText>
@@ -4445,36 +4449,10 @@ No will abort this installation process.</text>
         <parameterGroup>
             <name>doNotUseLocalSystem</name>
             <title>Configure Windows Service</title>
-            <explanation>Note: Valid Service Account is Required</explanation>
+            <explanation>Note: Valid Service Account is Required. In case of Domain Account add your Account Name as: DomainName\AccountName or AccountName@Domain.com. In case of Local Account add your Account Name as: ComputerName\AccountName</explanation>
             <value>1</value>
             <default></default>
             <parameterList>
-                <choiceParameter>
-                    <name>accountType</name>
-                    <title>Choose Account Type</title>
-                    <description></description>
-                    <explanation>Select your Service Account Type</explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>0</allowEmptyValue>
-                    <displayType>radiobuttons</displayType>
-                    <ordering>default</ordering>
-                    <width>20</width>
-                    <optionList>
-                        <option>
-                            <description></description>
-                            <image></image>
-                            <text>Domain Account</text>
-                            <value>domain</value>
-                        </option>
-                        <option>
-                            <description></description>
-                            <image></image>
-                            <text>Local Account</text>
-                            <value>local</value>
-                        </option>
-                    </optionList>
-                </choiceParameter>
                 <stringParameter>
                     <name>serviceUsername</name>
                     <description>Service Account Username</description>
@@ -4504,33 +4482,17 @@ No will abort this installation process.</text>
                 </compareValues>
             </ruleList>
             <validationActionList>
-                <if>
-                    <actionList>
-                        <runProgram>
-                            <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
-                            <program>net</program>
-                            <programArguments>use \\${domainName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                    </actionList>
-                    <conditionRuleList>
-                        <compareText>
-                            <logic>equals</logic>
-                            <text>domain</text>
-                            <value>${accountType}</value>
-                        </compareText>
-                    </conditionRuleList>
-                    <elseActionList>
-                        <runProgram>
-                            <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
-                            <program>net</program>
-                            <programArguments>use \\${computerName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                    </elseActionList>
-                </if>
+                <throwError>
+                    <text>Incorrect Username or Password</text>
+                    <ruleList>
+                        <userTest>
+                            <logic>valid_password</logic>
+                            <negate>1</negate>
+                            <password>${servicePassword}</password>
+                            <username>${serviceUsername}</username>
+                        </userTest>
+                    </ruleList>
+                </throwError>
             </validationActionList>
         </parameterGroup>
         <booleanParameter>

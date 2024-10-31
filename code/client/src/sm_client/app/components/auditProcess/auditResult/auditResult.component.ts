@@ -61,6 +61,9 @@ import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/datas
 import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -235,7 +238,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
-        this.isRecordViewOnly = this.params.isAuditViewOnly ? true : false;
         if (!this.domain.isAuditReadOnly) {
             this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
         } else if (this.params) {
@@ -262,7 +264,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (this.fromState && !this.fromState.startsWith("/audit")) {
             this.setHeaderInfo(this.domain.getSelectedListRow());
         }
-        this.gridCanEdit = this.params.isAuditViewOnly ? false : true;
+        this.gridCanEdit = this.params?.isAuditViewOnly ? false : true;
+        this.isRecordViewOnly = this.params?.isAuditViewOnly ? true : false;
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -340,11 +343,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.initUISortingOptions();
 
         //If auditTypeCode is present in parameter that means, User is in UI config mode so we do not need to load data
-        if (!this.params.auditTypeCode) {
-            this.offlineStatus(this.params);
-            this.loadCriteria(this.params);
-        } else {
-            this.loadUILayoutResult(this.params.auditTypeCode, this.params.typeRev);
+        if (this.params) {
+            if (!this.params.auditTypeCode) {
+                this.offlineStatus(this.params);
+                this.loadCriteria(this.params);
+            } else {
+                this.loadUILayoutResult(this.params.auditTypeCode, this.params.typeRev);
+            }
         }
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
@@ -1342,6 +1347,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.loadUILayoutResult(data.auditRecord.auditType, data.auditRecord.auditTypeRev);
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.domain.amRecord = this.auditCriteriaAndDetails.auditRecord;
+                    this.domain.selectedListRow = this.domain.amRecord;
+                    this.setHeaderInfo(this.domain.amRecord);
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
                     
@@ -1819,7 +1826,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     return false;
                 }
                 this.unlockAudit();
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.uiDataSource.amsn + this.userData.businessUnit, this);
                 break;
             case "tip:download":
@@ -2187,7 +2194,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
                 if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
                     this.auditCriteriaGridData[i].amResult.caRequired = "T";
-                    if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
+                    if (this.auditCriteriaGridData[i].amResult.caNumber == null || this.auditCriteriaGridData[i].amResult.caNumber === "") {
                         isCaRequired = true;
                         break;
                     }
@@ -2474,7 +2481,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     generateLinkedCA() {
         this.loadCustomElementsforCA().then(() => {
             this.loadCustomElementsDataforCA().then(() => {
-                this.saveCustomElementsAttachment().then(() => {
+                this.saveCustomElementsAttachment().then(async () => {
                     let dataGridCaType = this.caTypeListGridComponent.getGridInstance();
                     let selectedRowCaType = dataGridCaType.getSelectedRowsData();
                     if (selectedRowCaType && selectedRowCaType.length > 0) {
@@ -2553,7 +2560,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
                         let params: CreateLinkedCAFromAMRequestDTO = {
                             "caRecordDataInfo": caRecordDataInfo,
-                            "calineList":       this.generateCalineDList(),
+                            "calineList":       await this.generateCalineDList(),
                             "amResultList":     amResultList,
                             "customElementsData": null
                         };
@@ -2595,7 +2602,48 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         return firstLetter + secondLetter;
     }
 
-    generateCalineDList() {
+    async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+
+        for (let i = 0;i < criteriaList.length;i++) {
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
+                let attachment = {
+                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0,
+                    businessUnit:   criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
+                    moduleType:     "AM"
+                };
+                attachListToCombine.push(attachment);
+
+                attachment = {
+                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.resultAttachmentGrp : 0,
+                    businessUnit:   criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
+                    moduleType:     "AM"
+                }
+                attachListToCombine.push(attachment);
+                let list: CombineAttachmentRequestDTO = {
+                    attachListToCombine: attachListToCombine,
+                    destBusinessUnit:    criteriaList[i].amResult? criteriaList[i].amResult.businessUnit : "",
+                    destModuleType:      "CA"
+                }
+                allAttachListToCombine.push(list);
+            }
+
+        }
+
+        if (allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.auditResultService.getCombinedAttachmentGrp(params));
+            let combinedAttachGrpList = data.combinedAttachmentGrpList;
+            for ( let i = 0; i < criteriaList.length; i++) {
+                listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+            }
+        }
+    }
+
+    async generateCalineDList() {
         let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
 
@@ -2657,6 +2705,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             caLineDList.push(caLineObject);
         }
 
+        await this.createInstResultCombinedAttachmentGrp(caLineDList, selectedCriterias);
+
         return caLineDList;
     }
 
@@ -2680,6 +2730,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     showModal('#warningMessAm');
                 } else {
+                    this.domain.defaultContacts = [];
                     if ( data.contactList.length > 0 ) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if ( data.contactList[1] ) {

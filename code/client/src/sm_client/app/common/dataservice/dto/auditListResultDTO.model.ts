@@ -47,4 +47,5 @@ export interface AuditListResultDTO {
     totalWeighted?: number;
     totalPosWeighted?: number;
     projectDesc?: string;
+    RStatus?: string;
 }

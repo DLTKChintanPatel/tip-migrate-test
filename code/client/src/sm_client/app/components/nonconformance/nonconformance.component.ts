@@ -9,7 +9,7 @@ import NonconformanceService from './nonconformance.service';
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
@@ -41,7 +41,7 @@ import { NonconformSplitLetterRequestDTO } from '../../common/dataservice/dto/no
 import { NcKeyDataDTO } from '../../common/dataservice/dto/ncKeyDataDTO.model';
 import Query from "devextreme/data/query"
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { NcTypeSetupDomain } from './ncAdministration/ncTypeSetup/ncTypeSetup.domain';
 import { StepOrderFindFormComponent, StepOrderFindFormEventType } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
 import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from '../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component';
@@ -61,7 +61,7 @@ import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../t
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, REQUIRED_LINE_NUM_FOR_TIP_POPUP } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
@@ -69,6 +69,8 @@ import { copyLinkToClipboard } from '../../utils/clipboardUtils';
 import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -96,7 +98,7 @@ type SplitLetterDataType = {
     defectLocation?: string;
     onlyLetter?: string;
 }
-type NcAuditTrailCustomDataParam = {screenName: string, tableName: string, auditTrailIndex: number, selectedAuditRecord: any}
+
 @Component({
 	selector: 'nonconformance',
 	templateUrl: './nonconformance.html'
@@ -124,7 +126,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	keyDataModified: boolean = false;
 	keyDataModifiedRow: NcKeyDataDTO = null;
 	keyDataSavedRow: NcKeyDataDTO = null;
-	auditCustomElementDataListByAuditIndex: Map<number, NcCustomData[]> = new Map();
 	subscriptionIdentifiers: any = [];
 	includePopUpInfoDisable: boolean = false;
 	printRelAttachDisable: boolean = false;
@@ -133,8 +134,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	reportTypeList: string[] = [];
 	reportTypeDisable: boolean = false;
 	processReport: ProcessReportType;
-	auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
-    auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
     ncProcessReport: NcProcessReport;
     showSqlDisable: boolean;
     doExtendChecks: boolean;
@@ -201,6 +200,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     failedOpCodeList: any[];
     @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
     incompleteOpCodeGridId: string;
+    
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -240,6 +240,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.domain.popup5WhyComponent.componentSetter(element);
+    }
+    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -341,6 +344,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
+        this.loadPopupCodeSetupData();
+        this.loadManufacturerList();
     }
 
     ngOnDestroy(): void {
@@ -359,200 +364,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     initModals(): void {
         ($('#workflowModal').find('.modal-content') as any).resizable({"minWidth": 400, "handles": 'e'});
-    }
-
-	populateDataSegmentsForAudit(param: NcAuditTrailCustomDataParam): void {
-        param.screenName = this.getScreenNameByTableNameForAudit(param.tableName);
-        let selectedAuditRecord = param.selectedAuditRecord;
-        let elementIdList = [];
-        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName.get(param.screenName)) {
-            elementIdList = this.auditCustomElementListByScreenName.get(param.screenName).map(element => element.elementId);
-        }
-
-        this.loadAuditCustomElementsData(param).then(() => {
-            let customElementsData: NcCustomData[] = [];
-            elementIdList.forEach(elementId => {
-                let maxDataSegmentDocRevision = Math.max.apply(Math, this.auditCustomElementDataListByAuditIndex.get(param.auditTrailIndex).map(element => {
-                    return (
-                        element.elementId != elementId ||
-                        element.docRevision > selectedAuditRecord.revision ||
-                        (element.ncLetter ? element.ncLetter != selectedAuditRecord.ncLetter : false) ||
-                        (element.lineNumber ? element.lineNumber != selectedAuditRecord.lineNumber : false)
-                    ) ? -1 : element.docRevision;
-                }));
-
-                if (maxDataSegmentDocRevision && maxDataSegmentDocRevision != -1) {
-                    let segmentListByCurrentElementId: NcCustomData[] = this.auditCustomElementDataListByAuditIndex.get(param.auditTrailIndex).filter(element => {
-                        return (
-                            element.elementId == elementId &&
-                            element.docRevision == maxDataSegmentDocRevision &&
-                            (element.ncLetter ? element.ncLetter == selectedAuditRecord.ncLetter : true) &&
-                            (element.lineNumber ? element.lineNumber == selectedAuditRecord.lineNumber : true)
-                        );
-                    });
-
-                    let maxDataSegmentRevision = Math.max.apply(Math, segmentListByCurrentElementId.map(element => element.revision));
-                    segmentListByCurrentElementId = segmentListByCurrentElementId.filter(element => element.revision == maxDataSegmentRevision);
-
-                    if (!listNullOrEmpty(segmentListByCurrentElementId)) {
-                        customElementsData.push(segmentListByCurrentElementId[0]);
-                    }
-                }
-            });
-
-            this.auditCustomElementDataObj = {};
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditCustomElementListByAuditIndex.get(param.auditTrailIndex));
-            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex).then(() => {              
-                    this.updateAuditDataSegmentDatasource(param.auditTrailIndex);
-                    this.auditTrailComponent.loadComponent().then(element => {
-                        element.showAuditDataSegment(this.auditCustomElementListByAuditIndex);
-                    });      
-            });
-        });
-    }
-
-    updateAuditDataSegmentDatasource(index) {
-        this.auditCustomElementListByAuditIndex.get(index).forEach((values) => {
-                values.dataSource = this.auditCustomElementDataObj;
-        });
-    }
-
-    loadAuditCustomElements(): Promise<boolean> {
-        let params: CustomElementGetRequestDTO = {
-            "moduleFk":     this.domain.ncType.ncTypePk,
-            "moduleRev":    this.domain.ncType.typeRev,
-            "moduleSn":     this.domain.headerInfo.ncsn,
-            "businessUnit": this.domain.ncData.businessUnit,
-            "moduleName":   "NC"
-        };
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return firstValueFrom(this.nonconformanceService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-					return false;
-                } else {
-                    if (!listNullOrEmpty(data.elements)) {
-                        for (let i = 0; i < data.elements.length; i++) {
-                            data.elements[i].isCustomElement = true;
-							
-                            let elementToView: TipQaUiElement = this.prepareElementToDisplay(data.elements[i], true, true);
-                            if (!this.auditCustomElementListByScreenName.has(data.elements[i].screenName)) {
-                                this.auditCustomElementListByScreenName.set(data.elements[i].screenName, []);
-                            }
-                            this.auditCustomElementListByScreenName.get(data.elements[i].screenName).push(elementToView);
-                        }
-                    }
-					return true;
-                }
-            });
-        } else {
-            return Promise.resolve(true);
-        }
-    }
-
-    loadAuditCustomElementsData(param: NcAuditTrailCustomDataParam): Promise<boolean> {
-        let elementIdList = [];
-        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName.get(param.screenName)) {
-            elementIdList = this.auditCustomElementListByScreenName.get(param.screenName).map(element => element.elementId);
-            this.auditCustomElementListByAuditIndex.set(param.auditTrailIndex, lodash.cloneDeep(this.auditCustomElementListByScreenName.get(param.screenName)));
-        }
-
-        if (param.selectedAuditRecord && param.selectedAuditRecord.ncsn && !listNullOrEmpty(elementIdList)) {
-            let requestParams = {
-                "elementId":    elementIdList,
-                "screenName":   param.screenName,
-                "ncsn":         param.selectedAuditRecord.ncsn,
-                "businessUnit": param.selectedAuditRecord.businessUnit
-            };
-            return firstValueFrom(this.nonconformanceService.getSavedCustomElementAuditDataForNc(requestParams)).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-					return false;
-                } else {
-                    if (data.customElementsData) {
-                        for (let i = 0; i < data.customElementsData.length; ++i) {
-                            if (isNullOrUndefined(data.customElementsData[i].docRevision)) {
-                                data.customElementsData[i].docRevision = 0;
-                            }
-                        }
-                        this.auditCustomElementDataListByAuditIndex.set(param.auditTrailIndex, data.customElementsData);
-                    } else {
-                        this.auditCustomElementDataListByAuditIndex.set(param.auditTrailIndex, []);
-                    }
-					return true;
-                }
-            });
-        } else {
-            this.auditCustomElementDataListByAuditIndex.set(param.auditTrailIndex, []);
-            return Promise.resolve(true);
-        }
-    }
-
-    assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): Promise<void> {
-        const allPromises: Promise<any>[] = [];
-        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {  
-            for (let i = 0; i < dataFromDb.length; i++) {
-                for (let j = 0; j < this.auditCustomElementListByAuditIndex.get(auditTrailIndex).length; j++) {
-                    if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementId) {
-                        switch (this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementType) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
-                            case 'receiverInterface':
-                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = dataFromDb[i].textValue;
-                                break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
-                                if (dataFromDb[i].textMtsn) {
-                                    const promise = this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.auditCustomElementDataObj[dataFromDb[i].elementId] = data.text;
-                                    });
-                                    allPromises.push(promise);
-                                } else {
-                                    this.auditCustomElementDataObj[dataFromDb[i].elementId] = "";
-                                }
-                                if (dataFromDb[i].attachmentGrp && this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].attachmentSettings) {
-                                    this.copyAttachmentFromSourceModuleToDestModule("NC", dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
-                                        "NC", this.userData.businessUnit).then(data => {
-                                        this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].attachmentSettings.attachmentGrp = data;
-                                    });
-                                }
-                                break;
-                            case 'number':
-                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
-                                break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
-                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
-                                break;
-                            case 'timeControlled':
-                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.auditCustomElementDataObj[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
-                                this.auditCustomElementDataObj[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                }
-            }
-        }
-        return Promise.all(allPromises).then(() => {});
-    }
-
-    getScreenNameByTableNameForAudit(tableName: string): string {
-		let nameMap = {
-			"NonconformHist":	"ncIdentification",
-			"NclineHist": 		"ncDiscrepancy",
-			"NclineDHist": 		"ncDisposition",
-			"NclineCHist": 		"ncCauseCorrectiveAction",
-			"NclineClsHist": 	"ncClosure"
-		}
-		return lodash.get(nameMap, tableName, "");
     }
 
     setReassignButton(): void {
@@ -735,12 +546,24 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
+    populateLineNumReqParams (params: NcReportRequestDTO) {
+        params.reqiuredLineInCaCo = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeCaPopup));
+        params.reqiuredLineInPre = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typePrePopup));
+        params.reqiuredLineInDisp = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeDisPopup));
+        params.reqiuredLineInCls = this.handleNullValue(this.getLineIfPopupDisplaysMultiTabs(this.domain.ncType.typeClsPopup));
+    }
+
+    handleNullValue(value) {
+        return isNull(value) ? REQUIRED_LINE_NUM_FOR_TIP_POPUP.DEFAULT_VALUE : value;
+    }
+
     prepParamsForReport(): NcReportRequestDTO {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
+        this.populateLineNumReqParams(params);
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
             if (this.domain.headerInfo.ncsn) {
@@ -865,7 +688,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
-        //this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
         this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
@@ -1403,30 +1226,26 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncType = this.domain.getNcType();
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
             this.getDefaultContacts().then(() => {
-                if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_CONTACT_FOR_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.lockNc(this.domain.ncData.ncsn).then(data => {
-                        if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                            this.reassignmentSupplier = this.ncRecord.ncSupplier;
-                            this.reassignmentSiteCode = this.ncRecord.siteCode;
-                            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
-                            this.reassignFindFormSettings = {
-                                fromModule: "NC",
-                                parentType: this.ncType,
-                                showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T',
-                                supplierRestObj
-                            }
-        
-                            this.reassignFindForm.loadComponent()
-                                .then(element => {
-                                    element.openReassignModal(false, supplierRestObj);
-                                })
-                        } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                            this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.lockNc(this.domain.ncData.ncsn).then(data => {
+                    if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                        this.reassignmentSupplier = this.ncRecord.ncSupplier;
+                        this.reassignmentSiteCode = this.ncRecord.siteCode;
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
+                        this.reassignFindFormSettings = {
+                            fromModule: "NC",
+                            parentType: this.ncType,
+                            showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T',
+                            supplierRestObj
                         }
-                    });
-                }
+    
+                        this.reassignFindForm.loadComponent()
+                            .then(element => {
+                                element.openReassignModal(false, supplierRestObj);
+                            })
+                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                        this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
             });
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_NC_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2530,14 +2349,18 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showNcAuditTrails(): void {
-        this.auditCustomElementListByScreenName.clear();
-        this.auditCustomElementListByAuditIndex.clear();
-        this.loadAuditCustomElements().then(() => {
-            this.auditTrailComponent.loadComponent()
-                .then(element => {
-                    element.showAuditTrail("NC", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
-            });
-        });    
+        let customDataParams: AuditTrailCustomDataParams = {
+            moduleFk: this.domain.ncType.ncTypePk,
+            moduleRev: this.domain.ncType.typeRev,
+            moduleSn: this.domain.headerInfo.ncsn,
+            filterConditions: (elementData: NcCustomData, selectedAuditRecord: any) => {
+                return (!elementData.ncLetter || elementData.ncLetter == selectedAuditRecord.ncLetter) && 
+                    (!elementData.ncLine || elementData.ncLine == selectedAuditRecord.lineNumber);
+            }
+        }
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail("NC", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit, customDataParams);
+        }); 
     }
 
     canViewDiscrepancy(): boolean {
@@ -3297,13 +3120,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (!listNullOrEmpty(data.contactList)) {
-                        if (isNullOrEmpty(this.defaultContacts)) {
-                            this.defaultContacts = [];
+                        if (isNullOrEmpty(this.domain.defaultContacts)) {
+                            this.domain.defaultContacts = [];
                         }
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -3401,5 +3225,51 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return;
         }
         this.checkClockOn();
+    }
+
+    ncPopuDataClickOk(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
+    }
+
+    ncPopupDataClickCancel() : void {
+        this.domain.dispatchEvent("POP_UP_DATA_CANCEL_CLICKED");
+    }
+
+    loadPopupCodeSetupData(): void {
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.nonconformanceService.getPopupCodeSetupData(params)
+            .subscribe(data => {
+                $log.info('popupCodeSetupData: ', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.popupCodeSetupData = data;
+                }
+            });
+    }
+
+    loadManufacturerList(): void {
+        let params = {
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.angularDataService.findManufacturerList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.manufactuerList = data.gManufacturerList;
+                }
+            });
+    }
+
+    shouldWoBeVisibleInHeader() {
+        return !isNullOrEmpty(this.domain.headerInfo.workOrder); 
+    }
+
+    shouldRecNumBeVisibleInHeader() {
+        return !isNullOrEmpty(this.domain.headerInfo.ncRecNum);
     }
 }

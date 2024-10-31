@@ -759,6 +759,12 @@ public class QueryService {
             return varCnt;
         }
 
+        if(colName.startsWith("OFFLINE_NC_COUNT_FILTER")) {
+            Map<String, Boolean> offLineFilter = dto.getOfflineNonDbFilter();
+            offLineFilter.put("OFFLINE_NC_COUNT_FILTER", "T".equals(crit.getCriteriaValue().get(0)));
+            template = " 1=1 ";
+        }
+
         // add join(s) if needed
         String[] parts = colName.split("[.]");
         if(parts[0].startsWith("LOWER(")) {

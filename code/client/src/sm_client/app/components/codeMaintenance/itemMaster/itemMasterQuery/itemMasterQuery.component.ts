@@ -34,10 +34,6 @@ import {
 import {
     DataSegmentFindFormComponent
 } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {
-    GetItemMasterUiConfigRequestDTO
-} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
-import {AcItemMasterUiConfig} from "../../../../common/dataservice/domain/acItemMasterUiConfig.model";
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
 import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
@@ -62,9 +58,9 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     domain: ItemMasterDomain;
     itemMasterQueryService: ItemMasterQueryService;
 
-    isFromUIConfig: boolean;
     cureTypeArray: cureType[];
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
+    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
     handlingEnter: boolean;
     itemMasterdata: GetItemMasterQueryResponseDTO;
 
@@ -99,7 +95,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group TWJ-8949
     acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
 
-    uiConfig: AcItemMasterUiConfig;
     isScreenReadOnly: boolean;
     receiving: boolean;
     stateInfoService: StateInfoService;
@@ -174,7 +169,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     ngOnInit(): void {
         super.onInit();
 
-        this.isFromUIConfig = this.stateInfoService.getCurrentState().includes('uiconfig');
         this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
         });
@@ -213,7 +207,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }
         this.initUISortingOptions();
         if (!this.isFromUIConfig) {
-            this.getUiConfig();
+            this.uiConfigPromise.then(() => this.loadUILayoutForItemMasterQuery());
         }
     }
 
@@ -288,24 +282,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 this.showWarningMessage(this.warningMessage);
             }
         });
-    }
-
-    getUiConfig(): void {
-        let params: GetItemMasterUiConfigRequestDTO = {
-            "securityGroup": this.userData.primarySecurityGroup
-        };
-        this.itemMasterQueryService.getItemMasterUiConfig(params).subscribe(data => {
-            if (data.itemMasterUiConfig) {
-                this.uiConfig = data.itemMasterUiConfig;
-            } else {
-                this.installMock();
-            }
-            this.loadUILayoutForItemMasterQuery();
-        });
-    }
-
-    installMock(): void {
-        this.uiConfig = {};
     }
 
     initializeVariables(): void {
@@ -416,6 +392,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.queryData.availableForMtbfReporting = undefined;
         this.domain.queryData.usingChildren = false;
         this.domain.queryData.segmentName = null;
+        this.domain.queryData.partType = "";
     }
 
     handleEnterKey(): void {
@@ -1336,6 +1313,24 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
+            },
+            {
+                "id": "partType",
+                "elementType": "dropdown",
+                "displayLabelID": "AS9102_PART_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "partType",
+                "dropdownselection": this.partTypeArray,
+                "ngEnterEvent": this.handleEnterKey.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
             },
         ];
         this.durationView = [{

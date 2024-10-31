@@ -87,8 +87,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.metadata.ClassMetadata;
-import org.hibernate.metamodel.model.domain.spi.JpaMetamodelImplementor;
 import org.hibernate.metamodel.spi.MetamodelImplementor;
 import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.hibernate.query.NativeQuery;
@@ -219,7 +217,6 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private RiPoLineItemClauseDAO riPoLineItemClauseDAO;
-
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
@@ -2731,15 +2728,13 @@ public class InterfaceToTipQaDataService {
                     itemMaster.setReceivingOpportunityCount(1L);
 
                     try {
-                        itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
-                        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
-                        if (gItemMasterExt == null) {
+                        GItemMasterExt gItemMasterExt = null;
+                        if (newRecord) {
                             gItemMasterExt = getDefaultItemMasterExt();
                             gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
                             gItemMasterExt.setBusinessUnit(businessUnit);
-                            gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
-                            itemDAO.saveOrUpdate(gItemMasterExt);
                         }
+                        itemDAO.saveOrUpdateItemMasterWithAudit(itemMaster, gItemMasterExt);
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
@@ -4565,7 +4560,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
-                    GWorkOrderType baseWorkOrderType = workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList);
+                    GWorkOrderType baseWorkOrderType = !isNull(baseWorkOrder) ? workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList) : null;
                     partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
 
                     if(!isNullorEmpty(transTmp.getLotCode())
@@ -4775,7 +4770,7 @@ public class InterfaceToTipQaDataService {
             String workOrder = isNull(inventory) ? null : inventory.getWorkOrder();
             TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromStgSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
             SnSetupDTO snSetup = snSetupDAO.getSnSetup(traceableReqDto.getBusinessUnit());
-            traceableConfigListService.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder(), agentInfo);
+            traceableConfigListService.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder(), agentInfo, transTmp.getHostMrpType());
             hasCreatedTraceableConfig = true;
         } catch (Exception e) {
             agentLog.addNextAgentLog(agentInfo, logId,
@@ -9211,6 +9206,7 @@ public class InterfaceToTipQaDataService {
                 ipCriteria.setValidateAlphanumVal("F");
                 ipCriteria.setConfigurationReportable("F");
                 riCriteria.setPreloadQtyType("1");
+                updateSpecificCriteriaPercentQty(stgSpecificCriteria);
 
                 if (stgSpecificCriteria.getAppliesToIp().equals("T")) {
                     List<IpCriteria> ipCriteriaList = inspectionDAO.getIpCriteriaForGenericIntf(
@@ -9317,6 +9313,12 @@ stgSpecificCriteria.getSiteCode() : null,
             completeAgentLogForAgent("Specific Criteria", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private void updateSpecificCriteriaPercentQty(StgSpecificCriteria stgSpecificCriteria) {
+        if( isNull(stgSpecificCriteria.getPercentQty()) && ("%".equals(stgSpecificCriteria.getPlanCode()) || "F".equals(stgSpecificCriteria.getPlanCode()))) {
+            stgSpecificCriteria.setPercentQty(100L);
+        }
     }
 
     private SaveIpCriteriaRequestDTO prepareSaveIpCriteriaRequestDTO(boolean isNew, IpCriteria ipCriteria) {
@@ -10968,9 +10970,9 @@ stgSpecificCriteria.getSiteCode() : null,
 
                 altItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 altItem.setDateModified(dateUtils.getCurrentUTCDate());
-
+                altItem.setRevision(altItem.getRevision() + 1);
                 try {
-                    itemDAO.saveOrUpdate(altItem);
+                    itemDAO.saveOrUpdateWithAudit(List.of(altItem), newRecord, GAltItemAudit.class);
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();

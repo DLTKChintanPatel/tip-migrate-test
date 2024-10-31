@@ -90,7 +90,7 @@
       </column>
     </property>
     <property name="hours" type="big_decimal">
-      <column name="HOURS" precision="10">
+      <column name="HOURS" precision="10" scale="2">
         <comment>Custom Popup Field</comment>
       </column>
     </property>

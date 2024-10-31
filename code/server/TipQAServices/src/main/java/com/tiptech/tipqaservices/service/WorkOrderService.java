@@ -1096,7 +1096,7 @@ public class WorkOrderService {
                         }
                         op.setRouteRev(workOrderNew.getRouteRev());
                         op.setWhoModifiedStep(userInfo.getLoginId());
-                        op.setDateModifiedStep(now);
+                        op.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                         if(null != op.getAltOperation() && "Y".equals(op.getAltOperation())){
                             op.setOperationStatus("A");
                         }else if(isNullorEmpty(op.getOperationStatus())) {
@@ -2425,6 +2425,25 @@ public class WorkOrderService {
         return response;
     }
 
+    public WorkInstChangeEventResponseDTO workOrderChangeCommentsSaveOrUpdate(WorkInstChangeEventRequestDTO req) throws Exception {
+        WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
+        WorkOrderQueryResult qryResult = req.getQryResult();
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
+        workOrder.setChangeCommentsMtsn(memoService.saveMemo("G", qryResult.getBusinessUnit(), qryResult.getChangeCommentsText(), qryResult.getChangeCommentsMtsn()));
+        workOrder.setAttachGrpChangeComments(qryResult.getAttachGrpChangeComments());
+        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrderDAO.saveGWorkOrders(workOrder);
+        qryResult.setChangeCommentsMtsn(workOrder.getChangeCommentsMtsn());
+        qryResult.setAttachGrpChangeComments(workOrder.getAttachGrpChangeComments());
+        qryResult.setWorkOrderRevision(workOrder.getWorkOrderRevision());
+        qryResult.setDateModifiedRouting(workOrder.getDateModifiedRouting());
+        qryResult.setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
+        response.setWorkOrder(qryResult);
+        return response;
+    }
+
     private List<GWorkOrderOperationSteps> getChangeList(List<GWorkOrderOperationSteps> opSteps, long changeEvent) {
         List<GWorkOrderOperationSteps> res = new ArrayList<>();
         for (GWorkOrderOperationSteps item : opSteps) {
@@ -2739,6 +2758,7 @@ public class WorkOrderService {
             copiedSnSpecInstruction.setMrpRouteRev(workOrderNew.getMrpRouteRev());
             copiedSnSpecInstruction.setRouteCode(null);
             copiedSnSpecInstruction.setRouteNumber(null);
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);
             newInstructionSnAndBu.add(getInstructionKey(copiedSnSpecInstruction));
             oldInstructionSns.add(instruction);
             newInstructionList.add(copiedSnSpecInstruction);
@@ -3435,6 +3455,7 @@ public class WorkOrderService {
             if(!instruction.getBusinessUnit().equals(workOrder.getBusinessUnit())) {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, workOrder.getBusinessUnit());
             }
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, instruction.getBusinessUnit().equals(workOrder.getBusinessUnit()));
             instructionsList.add(instruction);
 
             if (dataSegments.size() > 0) {

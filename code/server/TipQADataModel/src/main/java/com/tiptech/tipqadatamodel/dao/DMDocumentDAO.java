@@ -156,7 +156,8 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "  DM_DOCUMENT.RELEASE_NUM, \n" );
             sql.append( "  DM_DOCUMENT.DMRSN_SECONDARY, \n" );
             sql.append( "  DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY \n" );
+            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+            sql.append( "  DM_DOCUMENT.BUSINESS_UNIT \n" );
         }
 
         if(!StringHelper.isNullorEmpty(extraSelects)) {
@@ -202,7 +203,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.RELEASE_NUM, \n" );
         sql.append( "       DM_DOCUMENT.DMRSN_SECONDARY, \n" );
         sql.append( "       DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY \n" );
+        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+        sql.append( "       DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -267,6 +269,7 @@ public class DMDocumentDAO extends BaseDAO {
             document.setPoLine(item[16] != null ? ((BigDecimal)item[16]).longValueExact() : null);
             document.setPoNumber(StringHelper.getStringValueFromQueryResult(item[17]));
             document.setReleaseNum(item[18] != null ? ((BigDecimal)item[18]).longValueExact() : null);
+            document.setBusinessUnit((String) item[22]);
             response.add( document );
         }
 
@@ -2203,9 +2206,14 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        List<DmAging> resList = queryList(DmAging.class, conditions, session);
+
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "actionDate"));
+
+        List<DmAging> resList = queryList(DmAging.class, conditions, orderConditions, session);
         if ( resList == null ) {
             resList = new ArrayList<>();
         }
@@ -3419,6 +3427,11 @@ public class DMDocumentDAO extends BaseDAO {
         return queryList(DmWhereUsed.class, conditions);
     }
 
+    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmWhereUsedList(atSn, attachmentGrp, moduleType, businessUnit, session);
+    }
+
     public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit,
                                                 Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3442,6 +3455,15 @@ public class DMDocumentDAO extends BaseDAO {
         return queryList(DmWhereUsed.class, conditions, session);
     }
 
+    public void deleteDmWhereUsed(long attachGrp, String moduleType, String businessUnit) {
+        if(attachGrp > 0) {
+            List<DmWhereUsed> dmWhereUsedList = getDmWhereUsedList(0, attachGrp, moduleType, businessUnit);
+            if(!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
+                deleteObjects(dmWhereUsedList);
+            }
+        }
+    }
+
     public List<GDmItemMasterRel> getDmItemMasterRelByPn(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3463,12 +3485,14 @@ public class DMDocumentDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
 
         sql.append("WITH FilteredParts AS (\n");
-        sql.append("    SELECT DISTINCT PART_NUMBER \n");
-        sql.append("    FROM SR_PART_NUMBER_STATUS\n");
+        sql.append("    SELECT DISTINCT pns.PART_NUMBER\n");
+        sql.append("    FROM SR_PART_NUMBER_STATUS pns\n");
+        sql.append("    INNER JOIN SR_VALID_STATUS vs ON vs.SUPPLIER_STATUS = pns.SUPPLIER_STATUS\n");
+        sql.append("        AND vs.BUSINESS_UNIt = pns.BUSINESS_UNIT\n");
         sql.append("    WHERE SUPPLIER_NUMBER = :supplier\n");
-        sql.append("    AND SITE_CODE = :siteCode\n");
-        sql.append("    AND BUSINESS_UNIT = :businessUnit\n");
-        sql.append("    AND SUPPLIER_STATUS <> 'D'\n");
+        sql.append("    AND pns.SITE_CODE = :siteCode\n");
+        sql.append("    AND pns.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND vs.STATUS_CODE <> 'D'\n");
         sql.append(")\n");
         sql.append("SELECT DISTINCT vr.DMSN\n");
         sql.append("FROM G_DM_VENDOR_REL vr\n");

@@ -2737,14 +2737,10 @@ public class CriteriaDAO extends BaseDAO{
         if(!exists || ipProcessToCritPk == null || ipProcessToCritPk == 0) {
             //check warehouse if no pk
             if (!isNullorEmpty(warehouse)) {
-                //            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
-                //            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
-                //            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
-                //
-                //            predicates.add(warehousePredicate);
-                predicates.add(builder.equal(root.get("warehouse"), warehouse));
-            } else {
-                predicates.add(builder.isNull(root.get("warehouse")));
+                Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+                Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+                Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+                predicates.add(warehousePredicate);
             }
         }
 

@@ -65,6 +65,7 @@ public class GTaskPlanDTO {
     private long attachGrpTaskResult;
     private String isTaskResultTextRevised;
     private String header;
+    private String reasonDateExtended;
 
     public int getIndex() {
         return index;
@@ -350,5 +351,12 @@ public class GTaskPlanDTO {
     public String toString() {
         return "GTaskPlanDTO{" + "index=" + index + ", isExistInDb=" + isExistInDb + ", resultsText=" + resultsText + ", taskPlanText=" + taskPlanText + ", taskPlanType=" + taskPlanType + ", tpsn=" + tpsn + ", businessUnit=" + businessUnit + ", parentTpsn=" + parentTpsn + ", sn=" + sn + ", moduleType=" + moduleType + ", taskCode=" + taskCode + ", taskDesc=" + taskDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", assignTo=" + assignTo + ", daysRequired=" + daysRequired + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", dateVerified=" + dateVerified + ", verifiedBy=" + verifiedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", escsn=" + escsn + ", taskSequence=" + taskSequence + ", taskResultMtsn=" + taskResultMtsn + ", attachGrpTaskResult=" + attachGrpTaskResult + ", isTaskResultTextRevised=" + isTaskResultTextRevised + ", header=" + header + '}';
     }
-    
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 }

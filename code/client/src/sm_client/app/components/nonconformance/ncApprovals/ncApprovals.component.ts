@@ -127,6 +127,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		config({
 			forceIsoDateParsing: false,
 		})
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1202,7 +1206,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
@@ -1245,10 +1249,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.showNcApprovalsWarning();
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }

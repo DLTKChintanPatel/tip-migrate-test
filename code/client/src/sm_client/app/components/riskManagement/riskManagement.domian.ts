@@ -13,7 +13,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { RskProcessQueryParams } from "./rskList/rskList.component";
 
-export type RskDomainEvents = "CREATE_RSK" | "SAVE_RSK" | "RSK_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY" | "PROCESS_TO_NEXT_STATUS";
+export type RskDomainEvents = "CREATE_RSK" | "SAVE_RSK" | "RSK_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY" | "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 
 export type RskDateTypeKeys = 'rskDateCreat'|'dateModified'|'dueDate'|'rskExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
 
@@ -91,6 +91,8 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     potentialAreasOfImpactList: RskPotAreaOfImpact[];
     showDetailed: boolean;
     topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
+    allowNavigatingtoIdentification: boolean = false;
     constructor () {
         super();
         this.userData = {};

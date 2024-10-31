@@ -289,7 +289,9 @@ public class SupplierMasterDAO extends BaseDAO{
         if(StringHelper.stringListHasSubstring(qOptions.getCriteria(),"SR_COMMODITY_STATUS")) {
             sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n"); //72
         }
-        
+        sql.append(", G_VENDOR.CALIBRATION_SUPPLIER \n"); //73
+        sql.append(", G_VENDOR.SUPPRESS_ESCALATION_EMAIL \n"); //74
+
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -490,6 +492,12 @@ public class SupplierMasterDAO extends BaseDAO{
                 supplier.setCommodityCode((String) item[startIndexForAdditionalFields]);
                 startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
             }
+
+            supplier.setCalibrationSupplier((String) item[startIndexForAdditionalFields]);
+            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
+
+            supplier.setSuppressEscalationEmail((String) item[startIndexForAdditionalFields]);
+            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
@@ -1376,16 +1384,21 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
         sql.append("INNER JOIN G_VENDOR G_VENDOR ON S.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER \n");
         sql.append("     AND S.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND G_VENDOR.R_STATUS = 'A' \n");
+        sql.append("INNER JOIN SR_VALID_STATUS SVS ON SVS.SUPPLIER_STATUS = S.SUPPLIER_STATUS \n");
+        sql.append("     AND SVS.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
         sql.append("WHERE S.BUSINESS_UNIT = :businessUnit  \n");
         sql.append("     AND S.PART_NUMBER in ( :partNumberList )  \n");
-        sql.append("     AND S.SUPPLIER_STATUS != 'D'  \n");
+        sql.append("     AND SVS.STATUS_CODE != 'D'  \n");
         sql.append("     AND S.SR_PART_NUMBER_STATUS_PK NOT IN ( \n");
         sql.append("SELECT SR_PART_NUMBER_STATUS_PK \n");
         sql.append("FROM ( \n");
-        sql.append("SELECT * FROM SR_PART_NUMBER_STATUS S1 \n");
+        sql.append("SELECT S1.SR_PART_NUMBER_STATUS_PK, S1.SUPPLIER_NUMBER, S1.SITE_CODE, S1.BUSINESS_UNIT \n");
+        sql.append("FROM SR_PART_NUMBER_STATUS S1 \n");
+        sql.append("INNER JOIN SR_VALID_STATUS SVS1 ON SVS1.SUPPLIER_STATUS = S1.SUPPLIER_STATUS \n");
+        sql.append("     AND SVS1.BUSINESS_UNIT = S1.BUSINESS_UNIT \n");
         sql.append("WHERE S1.BUSINESS_UNIT = :businessUnit  \n");
         sql.append("     AND S1.PART_NUMBER in ( :partNumberList )  \n");
-        sql.append("     AND S1.SUPPLIER_STATUS != 'D'  \n");
+        sql.append("     AND SVS1.STATUS_CODE != 'D'  \n");
         sql.append(" ) S2 \n");
         sql.append("INNER JOIN G_DM_VENDOR_REL G_DM_VENDOR_REL ON S2.SUPPLIER_NUMBER = G_DM_VENDOR_REL.SUPPLIER \n");
         sql.append("     AND S2.SITE_CODE = G_DM_VENDOR_REL.SITE_CODE  \n");

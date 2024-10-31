@@ -89,6 +89,7 @@ export interface ItemMasterDTO {
     allowDupLlForAQty?: string;
     allowDupLlForQty?: number;
     receivingOpportunityCount?: number;
+    revision?: number;
     shelfLifeWarningDays?: number;
     shelfLifeDaysWip?: number;
     temperatureControlledItem?: string;

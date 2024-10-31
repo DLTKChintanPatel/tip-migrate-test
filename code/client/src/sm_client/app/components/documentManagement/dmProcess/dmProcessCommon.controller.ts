@@ -40,7 +40,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { getRestrictSupplierParamInfoObj } from 'src/sm_client/app/utils/tipUtils';
+import { getRestrictSupplierParamInfoObj, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 export type AttachmentUploadDTO = {
@@ -237,6 +237,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -687,6 +688,7 @@ export class DmProcessCommonController extends BaseComponentController {
     refreshSelectedRecord(): void {
         
         let self = this;
+        this.domain.isRecordRefreshing = true;
 
         let request: DmRecordGetRequestDTO = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
@@ -706,8 +708,8 @@ export class DmProcessCommonController extends BaseComponentController {
                         this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
                     }
                     self.domain.setDmData(data);
-
                     this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
 
                     if(this.isDifferentBusinessUnit()) {
                         this.domain.setScreenViewOnly(true);
@@ -829,7 +831,7 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    handleValidationErrors(message: string, validationFailed?: boolean, validateOwnerAuthor?: string[]): void  {
+    handleValidationErrors(message: string, validationFailed?: boolean, validateOwnerAuthor?: string[], lookUpValidations?: boolean): void  {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
@@ -894,9 +896,45 @@ export class DmProcessCommonController extends BaseComponentController {
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
-                    this.showNextWarningMessage(savedDataWarningMsgs);
+                    if (lookUpValidations) {
+                        this.showNextWarningMessageForLookUp(savedDataWarningMsgs);
+                    } else {
+                        this.showNextWarningMessage(savedDataWarningMsgs);
+                    }
                 }
             }
+        }
+    }
+
+    showNextWarningMessageForLookUp(savedDataWarningMsgs: string[]): void {
+        if (savedDataWarningMsgs.length > 0) {
+            let fieldName = savedDataWarningMsgs[0];
+            let notFoundFieldLabels: string[] = [];
+            savedDataWarningMsgs.forEach(fieldName => {
+                let label = '';
+                if (this.lookUpUIElementById) {
+                    label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
+                } else {
+                    label = this.getDisplayLabel(fieldName);
+                }
+                notFoundFieldLabels.push(this.vari[0][label]);
+            });
+            let errorMsg = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        savedDataWarningMsgs = [];
+                        this.showNextWarningMessageForLookUp(savedDataWarningMsgs);
+                    } else {
+                        this.focusId = fieldName;
+                        if (this.warningClickOk != null) {
+                            this.warningClickOk();
+                        }
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData();
         }
     }
 

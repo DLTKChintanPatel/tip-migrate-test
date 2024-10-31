@@ -66,7 +66,6 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
             component.instance.option(key, editorConfig[key]);
         }
     }
-    component.instance.format("toolbar.font", "Open Sans");
     component.instance.repaint();
 }
 
@@ -97,4 +96,93 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
         })
         return delta;
     })
+}
+
+
+
+export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
+    let editorConfig = {
+        license_key: 'gpl',
+        branding: false,
+        base_url: 'assets/tinymce', // Root for resources
+        suffix: '.min',
+        readonly: false,
+        browser_spellcheck: false,
+        content_css: [
+            'assets/global/css/tinymceCustom.css',
+            'assets/global/css/bootstrap.css',
+            'assets/global/css/devExTheme.css'
+        ],
+        menubar: false,
+        plugins: [
+            'advlist', 'autolink', 'link', 'image', 'lists', 
+            'searchreplace', 'fullscreen', 'media'
+          ],
+        toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
+            'bullist numlist outdent indent | link image media fullscreen',
+        image_title: true,
+        automatic_uploads: true,
+        file_picker_types: 'image',
+        file_picker_callback: (cb, value, meta) => {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/*');
+            //event listeners
+            input.addEventListener('change', (e) => {
+            const file = (e.target as HTMLInputElement).files[0];
+
+            const reader = new FileReader();
+            reader.addEventListener('load', () => {
+            //handle data processing with a blob
+            const id = 'blobid' + (new Date()).getTime();
+            const blobCache =  self.tinyMceEditor.editor.editorUpload.blobCache;
+            let base64;
+            if (typeof reader.result === 'string') {
+                base64 = reader.result.split(',')[1];
+              } else {
+                base64 = "";
+                console.error('FileReader result is not a string.');
+              }
+            const blobInfo = blobCache.create(id, file, base64);
+            blobCache.add(blobInfo);
+        
+            cb(blobInfo.blobUri(), { title: file.name });
+            });
+            reader.readAsDataURL(file);
+            });
+        
+            input.click();
+        },
+        setup: (editor) => {
+            editor.on('change', (event) => {
+                if (self.tinymceFirstLoad) {
+                   self.tinymceFirstLoad = false;
+                } else {
+                    self.updateSpecificInstructionText();
+                }
+            });
+
+            editor.on('click', (event) => {
+                if (event.target.type === 'checkbox') {
+                    setTimeout(() => {
+                        const checkboxElement = event.target;
+
+                        checkboxElement.checked = !checkboxElement.checked;
+                        checkboxElement.dispatchEvent(new Event('change'));
+                    }, 300);
+                    self.updateSpecificInstructionText();
+                }
+            });
+        },
+        init_instance_callback: (editor) => {
+            self.tinyMceLoaded = true;
+            
+            self.tinyMceEditor.editor.off('blur');
+        },
+        content_style: 'body { padding: 10px; font-family: "Open Sans", sans-serif; overflow-x: auto;}'
+    };
+    if (isReadOnly) {
+        editorConfig.readonly = true;
+    }
+    return editorConfig;
 }

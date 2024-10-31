@@ -36,6 +36,7 @@ import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStat
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RskCustomDataGetResponseDTO } from "../../common/dataservice/dto/rskCustomDataGetResponseDTO.model";
 import { RskCustomData } from "../../common/dataservice/domain/rskCustomData.model";
+import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class RiskManagementCommonController extends BaseComponentController {
     rsksn: number;
@@ -315,6 +316,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                     this.warningMessage = data.message;
                     this.showWarningMessage(this.warningMessage);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -327,6 +329,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -337,12 +340,12 @@ export class RiskManagementCommonController extends BaseComponentController {
         return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params))
             .then(result => result.body)
             .then(data => {
-                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
             });
     }
 
-    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -351,6 +354,9 @@ export class RiskManagementCommonController extends BaseComponentController {
         } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
+            if(previouslock) {
+                this.refreshSelectedRecord();
+            }
             this.resetRecordLockInformation();
         }
     }
@@ -413,8 +419,8 @@ export class RiskManagementCommonController extends BaseComponentController {
         return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
     }
 
-    showMessageBox(message: string, option: any) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    showMessageBox(message: string, option: any, preserveSpaces?: boolean) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option, undefined, undefined, preserveSpaces);
     }
 
     makeScreenViewOnly(): void {
@@ -924,6 +930,9 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     saveDataCompleted(rskData: RskData, rskListRow: RskListResultDTO, insertNewRecord: boolean, unlock: boolean = true): void {
         this.resetEditFlags();
+        if (unlock) {
+            this.unlockRsk(this.domain.getRskRecord().rsksn, true);
+        }
         if (!objectIsEmpty(rskData)) {
             this.setRskDataInScreen(rskData);
         }
@@ -932,9 +941,6 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.insertRecordIntoGrid(rskListRow);
             }
             this.updateSelectedListRow(rskListRow);
-        }
-        if (unlock) {
-            this.unlockRsk(this.domain.getRskRecord().rsksn, true);
         }
     }
 
@@ -1058,7 +1064,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 return Promise.resolve(false);
             });
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
@@ -1082,16 +1088,20 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     prepareWarningMessage(notFoundFields: string[]): string {
-        let warningMessage: string = '';
+        let warningMessage = '';
+        let notFoundFieldLabels: string[] = [];
         this.focusId = notFoundFields[0];
+        let rskPoIndex = notFoundFields.indexOf('rskPo');
+        if (rskPoIndex > -1) {
+            notFoundFields.splice(rskPoIndex, 1);
+            notFoundFieldLabels.push('PO Number');
+            notFoundFieldLabels.push('Line Number');
+            notFoundFieldLabels.push('Release Number');
+        }
         notFoundFields.forEach(key => {
-            if (key == 'rskPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
+            notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
         return warningMessage;
     }
 
@@ -1240,5 +1250,30 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(drilldownValue, caption, drilldownType ?? INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let request: RiskManagementRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "rsksn":        this.domain.rskData.rskRecord.rsksn,
+        };
+
+        this.riskManagementService.getRskData(request)
+            .subscribe(data => {
+                if ( data.message ) {
+                    this.showWarningMessage(data.message);
+                } else if ( data.rskRecord ) {
+                    this.setRskDataInScreen(data);
+                    this.getPotentialAreasOfImpactList();
+                    this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+            });
+
     }
 }
