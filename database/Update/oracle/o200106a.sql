@@ -12,6 +12,7 @@ set serveroutput on;
 
 DECLARE 
   filename varchar(10);
+	correctScriptNameExists NUMBER;
   res NUMBER;
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
@@ -30,13 +31,16 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-		BEGIN
-			Execute Immediate
-			'UPDATE SQL_UPDATE SET UPDATE_FILENAME=''o200107b'' WHERE UPDATE_FILENAME=''m200107b''';
-		EXCEPTION
-			WHEN table_not_exists THEN
-			NULL;
-		END;
+		SELECT COUNT(*) INTO correctScriptNameExists FROM SQL_UPDATE WHERE UPDATE_FILENAME = 'o200107b';
+		IF correctScriptNameExists = 0 THEN
+      BEGIN
+			  Execute Immediate
+			  'UPDATE SQL_UPDATE SET UPDATE_FILENAME=''o200107b'' WHERE UPDATE_FILENAME=''m200107b''';
+		  EXCEPTION
+			  WHEN table_not_exists THEN
+			  NULL;
+		  END;
+    END IF;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
