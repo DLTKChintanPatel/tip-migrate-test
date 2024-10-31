@@ -392,7 +392,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             } else {
                 this.setRelationRecord(this.currentCaTaskPlanTemplateRelationGridData[0]);
             }
-            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         } else {
             this.selectedRelation = {};
         }
@@ -547,7 +546,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                             this.selectedRelationIndex = this.currentCaTaskPlanTemplateRelationGridData.length-1;
                             this.setRelationRecord(this.currentCaTaskPlanTemplateRelationGridData[this.selectedRelationIndex]);
                         }
-                        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
                     }
                 } else {
                     this.selectedRelation = lodash.cloneDeep(this.selectedRelationCopy);
@@ -611,7 +609,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             this.currentCaTaskPlanTemplateRelationGridData = lodash.cloneDeep(this.caTaskPlanTemplateRelationGridData);
             if (this.currentCaTaskPlanTemplateRelationGridData && this.currentCaTaskPlanTemplateRelationGridData.length > 0) {
                 this.setRelationRecord(this.currentCaTaskPlanTemplateRelationGridData[0]);
-                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
             }
             this.gridDataSource.refreshMapSource();
         }
