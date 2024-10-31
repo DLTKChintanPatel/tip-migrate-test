@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -9,7 +9,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
 import lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
@@ -17,7 +17,8 @@ import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumber
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import {  showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { LoginIdFindFormEvent } from '../loginIdFindForm/loginIdFindForm.component';
+import { FindAssigneeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findAssigneeRequestDTO.model';
+import { SupplierContactDTO } from 'src/sm_client/app/common/dataservice/dto/supplierContactDTO.model';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -26,12 +27,10 @@ import { LoginIdFindFormEvent } from '../loginIdFindForm/loginIdFindForm.compone
 
 export class ReassigneeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Input() personOnlyFindForm: boolean;
     @Input() fromModuleScreen: string;
-    @Input() viewApprovalGroupOnly: boolean;
     @Input() forceCloseOperationWhenNoData: boolean;
     @Input() parentScope: any;
-    @Input() supplierRestObj: any;
+    @Input() supplierRestObj: SupplierRestrictOptions;
     @Input() approvalOnly: boolean;
     @Input() showCCLoginFld: boolean;
     @Input() parentType: any;
@@ -60,32 +59,25 @@ export class ReassigneeFindFormComponent implements OnInit {
     enums: Enums;
     isFromCC: boolean;
     isApproval: boolean;
-    selectionModeMultiple: any;
     isNewAssigneeValid: boolean;
     errorShow: boolean;
     showReassignCommentRequired: boolean;
-    defaultContacts: any[];
     newWhoResp: string;
     appGroup: GApprGroups;
-    assigneeRowData: {};
-    assigneeListGridData: any;
     ccLoginId: string;
     reassignComntText: string;
     warningMessage: string;
-    selectContact: any;
     moduleName: string;
     funcModule: string;
     reassignParams: ReassignParams;
     errorShow2: boolean;
-    supplier: string;
-    siteCode: string;
     includeInternalContact: boolean;
     disablePrimary: boolean;
-    contactList: any[];
+    contactList: SupplierContactDTO[];
     disableSecondary: boolean;
-    personAndApprovalOnlyFindForm: boolean;
     vari: any;
     openedReassignModal: boolean = false;
+    newWhoRespName: string;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.assigneeFindForm = {}
@@ -239,13 +231,13 @@ export class ReassigneeFindFormComponent implements OnInit {
             apprGroup = this.assigneeFindForm.apprGrp.toUpperCase();
         }
 
-        let params = {
-            "isSearchByPerson":                this.searchBy == 'person' ? true : false,
-            "isSearchByApprGrp":               this.searchBy == 'apprGroup' ? true : false,
-            "isSearchByCommCode":              this.searchBy == 'commCode' ? true : false,
-            "isSearchByEndUsePartModelNumber": this.searchBy == 'endUsePartOrModelNum' ? true : false,
-            "searchBySupplier":                this.searchBy == 'supplier' ? true : false,
-            "searchByCustomerContact":         this.searchBy == 'customerContact' ? true : false,
+        let params: FindAssigneeRequestDTO = {
+            "isSearchByPerson":                this.searchBy == 'person',
+            "isSearchByApprGrp":               this.searchBy == 'apprGroup',
+            "isSearchByCommCode":              this.searchBy == 'commCode',
+            "isSearchByEndUsePartModelNumber": this.searchBy == 'endUsePartOrModelNum',
+            "searchBySupplier":                this.searchBy == 'supplier',
+            "searchByCustomerContact":         this.searchBy == 'customerContact',
             "departmentNumber":                this.assigneeFindForm.departmentNumber,
             "loginId":                         this.assigneeFindForm.loginId,
             "apprGrp":                         apprGroup,
@@ -291,11 +283,11 @@ export class ReassigneeFindFormComponent implements OnInit {
                         return row.loginId ? true : false;
                     });
                 /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
-                } else if (this.fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
+                } else if (this.fromModuleScreen == "PLANNING_APPROVAL_TYPE" && this.userData?.businessUnitObj?.buIsMasterBu == "F") {
                     let currentBusinessUnit = this.userData.businessUnit;
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(bu => bu.businessUnit == currentBusinessUnit);
                     //this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);
-                } else if (this.viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
+                } else if (this.approvalOnly || this.searchBy === 'apprGroup') {
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(function (row) {
                         return row.apprGrp ? true : false;
                     });
@@ -425,11 +417,11 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
 
-    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
+    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: SupplierRestrictOptions, isApproval?: boolean): void {
         this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.includeInternalContact = false;
         this.isApproval = isApproval ? isApproval : false;
+        this.supplierRestObj = supplierRestObj ?? this.supplierRestObj;
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
             case "NC_APPROVALS_NO_DEFAULT":
@@ -452,44 +444,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         if (this.fromModuleScreen.startsWith("QB-")) {
             this.funcModule = this.fromModuleScreen.substring(3, this.fromModuleScreen.length);
         }
-        this.searchBy = "person";
-        this.forceCloseOperationWhenNoData = false;
-        this.personOnlyFindForm =  this.userData.restrictSupplier ? true : false;
-        this.hideSearchOn = false;
-        this.viewApprovalGroupOnly = this.approvalOnly;
-        this.supplier = "";
-        this.siteCode = "";
-        this.includeInternalContact = false;
-        if (supplierRestObj) {
-            this.assigneeFindForm.supplier = supplierRestObj.supplier;
-            this.assigneeFindForm.siteCode = supplierRestObj.siteCode;
-            this.assigneeFindForm.includeInternalContact = supplierRestObj.includeInternalContact;
-            this.forceCloseOperationWhenNoData = supplierRestObj.forceCloseOperationWhenNoData;
-        }
-        this.assigneeFindForm.supplier = this.supplier ? this.supplier : '';
-        this.assigneeFindForm.siteCode = this.siteCode ? this.siteCode : '';
-        this.assigneeFindForm.approvalsSupplierNumber = this.userData.restrictSupplier ? this.assigneeFindForm.supplier : '';
-        this.assigneeFindForm.approvalsSiteCode = this.userData.restrictSupplier ? this.assigneeFindForm.siteCode : '';
-        this.contactList = [];
-        if (this.userData.restrictSupplier ) {
-            this.searchBy = "supplier";
-            if (this.emptySupplier()) {
-                this.searchBy = "apprGroup";
-            }
-        }
-        if (this.approvalOnly) {
-            this.searchBy = "apprGroup";
-            this.hideSearchOn = true;
-        }
-        if (this.selectionModeMultiple) {
-            if (this.selectionModeMultiple == true) {
-                multiSelect = true;
-            } else {
-                multiSelect = false;
-            }
-        } else {
-            multiSelect = false;
-        }
+        this.initializeValues();
         $log.info("openreassigneeModal: ", this.fromModuleScreen, this.approvalOnly, multiSelect);
         this.PersonApprovalFindFormComponent.showFindForm();
     }
@@ -521,15 +476,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             });
         });
     }
-
-    loadContacts() {
-        this.defaultContacts = this.parentScope? this.parentScope.domain.defaultContacts: null;
-        if (!this.newWhoResp && this.defaultContacts && this.defaultContacts.length > 0) {
-            this.newWhoResp = this.defaultContacts[0].id;
-            this.isNewAssigneeValid = true;
-        }
-        return true;
-    }
+    
     isSingleCase(value) {
         if (value == value.toUpperCase()) {
             return null;
@@ -576,10 +523,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         });
     }
 
-    clearAllAssigneeInfo(isFromCC) {
-        this.assigneeFindForm = {};
-        this.assigneeRowData = {};
-        this.assigneeListGridData = {};
+    clearAllAssigneeInfo(isFromCC: boolean): void {
         this.appGroup = null;
         this.newWhoResp = isFromCC ? this.newWhoResp : null;
     }
@@ -588,13 +532,8 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.clearAllAssigneeInfo(isFromCC);
         ($(this.reassignModel.nativeElement) as any).modal('hide');
         this.PersonApprovalFindFormComponent.showFindForm();
-        this.isFromCC = false;
-        this.hideSearchOn = false;
-        if (isFromCC) {
-            this.searchBy = "person";
-            this.hideSearchOn = true;
-            this.isFromCC = true;
-        }
+        this.isFromCC = isFromCC;
+        this.initializeValues();
     }
     validateCC() {
         let params = {
@@ -645,11 +584,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
     }
 
-    removeNewlyAddedContact(){
-        if (!isNullOrUndefined(this.defaultContacts) && this.defaultContacts.length > 0) {
-            this.defaultContacts.pop();
-        }
-    }
     reassignCmntCancelClick() {
         this.reassignComntText = "";
         this.newWhoResp = "";
@@ -666,9 +600,6 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.parentScope.cancelReassignModal();
         }
         ($(this.reassignModel.nativeElement) as any).modal('hide');
-        if(!isNullOrEmpty(this.defaultContacts)) {
-            this.removeNewlyAddedContact();
-        }
     }
     reassignCmntOkClick() {
         let modules: string[] = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
@@ -693,10 +624,6 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.getAppIds();
         } else {
             this.reassign();
-        }
-
-        if(!isNullOrEmpty(this.defaultContacts)) {
-            this.removeNewlyAddedContact();
         }
     }
 
@@ -753,13 +680,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         //         break;
         // }
     }
-
-    clearFieldsForAssigneeFindForm() {
-        this.assigneeFindForm = {};
-        this.assigneeRowData = {};
-        this.assigneeListGridData = {};
-    }
-
 
     assigneeGridClickOK() {
         let rows: AssigneeRecordDataDTO[] = this.findFormGridComponent.getSelectedRows();
@@ -903,32 +823,28 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else {
                     if (this.newWhoResp) {
+                        this.setNewWhoRespName(assigneeRowData);
                         this.isNewAssigneeValid = true;
                     }
-                    // angular.element('#findAssigneeModel').modal('hide');
-                    this.insertContactToDefaultContactList(assigneeRowData);
                     ($(this.reassignModel.nativeElement) as any).modal('show');
                     this.isFromCC = false;
                 }
-                this.clearFieldsForAssigneeFindForm();                
                 this.isFromCC = false;
             } );
         }
     }
 
-    insertContactToDefaultContactList(assigneeRowData: AssigneeRecordDataDTO): void {
-        let contact = {
-            "id": this.newWhoResp,
-            "name": this.newWhoResp,
-            "firstName": assigneeRowData.firstName,
-            "lastName": assigneeRowData.lastName
+    setNewWhoRespName(assigneeRowData: AssigneeRecordDataDTO): void {
+        this.newWhoRespName = '';
+        if (this.newWhoResp == this.newWhoResp.toUpperCase()) {
+            this.newWhoRespName = assigneeRowData.groupName ?? '';
+        } else {
+            this.newWhoRespName = assigneeRowData.firstName ? assigneeRowData.firstName + ' ' : '';
+            this.newWhoRespName += assigneeRowData.lastName ?? '';
         }
-
-        if(!this.defaultContacts){
-            this.defaultContacts = [];
+        if (!this.newWhoRespName) {
+            this.newWhoRespName = this.newWhoResp;
         }
-
-        this.defaultContacts.push(contact);
     }
 
     assigneeGridClickCancel() {
@@ -944,16 +860,16 @@ export class ReassigneeFindFormComponent implements OnInit {
 
     clearFields() {
         this.newWhoResp = "";
+        this.newWhoRespName = "";
         this.ccLoginId = "";
         this.reassignComntText = "";
         this.isNewAssigneeValid = false;
         this.errorShow = false;
-        this.isFromCC = false;
-        this.clearFieldsForAssigneeFindForm();
+        this.initializeValues();
     }
 
     emptySupplier() {
-        return isNullOrEmpty(this.supplier);
+        return isNullOrEmpty(this.assigneeFindForm.supplier);
     }
 
     restrictedUser() {
@@ -1027,42 +943,15 @@ export class ReassigneeFindFormComponent implements OnInit {
      * 
      * @param multiSelect 
      */
-    openReassignModal(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
+    openReassignModal(multiSelect?: boolean, supplierRestObj?: SupplierRestrictOptions, isApproval?: boolean) {
         this.openedReassignModal = true;
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.includeInternalContact = false;
         this.isApproval = isApproval ? isApproval : false;
+        this.supplierRestObj = supplierRestObj ?? this.supplierRestObj;
         this.clearFields();
         this.findAssignee(false);
-        this.searchBy = "person";
-        this.personAndApprovalOnlyFindForm = false;
-    if (this.userData.restrictSupplier) {
-            this.personAndApprovalOnlyFindForm =   true;
-            this.searchBy = "supplier";
-            this.defaultContacts = this.parentScope.domain.defaultContacts;
-            if (this.defaultContacts && this.defaultContacts.length > 0) {
-                this.selectContact = this.defaultContacts[0].id;
-            }
-        }
-        this.supplier = "";
-        this.siteCode = "";
-        this.includeInternalContact = false;
-        if (supplierRestObj) {
-            this.supplier = supplierRestObj.supplier;
-            this.siteCode = supplierRestObj.siteCode;
-            this.includeInternalContact = supplierRestObj.includeInternalContact;
-        }
-
-        this.assigneeFindForm.supplier = this.supplier ? this.supplier : '';
-        this.assigneeFindForm.siteCode = this.siteCode ? this.siteCode : '';
-        this.assigneeFindForm.approvalsSupplierNumber = this.parentScope.userData.restrictSupplier ? this.assigneeFindForm.supplier : '';
-        this.assigneeFindForm.approvalsSiteCode = this.parentScope.userData.restrictSupplier ? this.assigneeFindForm.siteCode : '';
-        this.contactList = [];
         this.parentType = this.parentType ? lodash.cloneDeep(this.parentType) : {};
-        if (this.userData.restrictSupplier && this.emptySupplier()) {
-            this.searchBy = "apprGroup";
-        }
         let modules = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
         if (modules.includes(this.fromModuleScreen)) {
             this.showCCLoginFld = this.showCCLoginFld ? true : false;
@@ -1200,6 +1089,35 @@ export class ReassigneeFindFormComponent implements OnInit {
     clickFindModel() {
         this.modelNumberFindFormComponent.showFindForm();
     }
+
+    initializeValues(): void {
+        this.hideSearchOn = false;
+        this.searchBy = "person";
+        this.assigneeFindForm = {};
+        this.assigneeFindForm.supplier = this.supplierRestObj?.supplier;
+        this.assigneeFindForm.siteCode =  this.supplierRestObj?.siteCode;
+        this.includeInternalContact =  this.supplierRestObj?.includeInternalContact;
+        this.forceCloseOperationWhenNoData =  this.supplierRestObj?.forceCloseOperationWhenNoData;
+        if (this.userData.restrictSupplier) {
+            this.searchBy = this.emptySupplier() ? "apprGroup" : "supplier";
+            this.assigneeFindForm.approvalsSupplierNumber = this.assigneeFindForm.supplier;
+            this.assigneeFindForm.approvalsSiteCode = this.assigneeFindForm.siteCode;
+            const defaultContacts: SupplierContactDTO[] = this.parentScope?.domain?.defaultContacts;
+            if (defaultContacts?.length && !this.newWhoResp) {
+                this.newWhoResp = defaultContacts[0].id;
+                this.newWhoRespName = defaultContacts[0].name;
+                this.isNewAssigneeValid = true;
+            }
+        }
+        if (this.approvalOnly) {
+            this.searchBy = "apprGroup";
+            this.hideSearchOn = true;
+        }
+        if (this.isFromCC) {
+            this.searchBy = "person";
+            this.hideSearchOn = true;
+        }
+    }
 }
 
 
@@ -1242,3 +1160,10 @@ export type ReassignFindFormPersonApprovalEvent = {
     approver: string;
     businessUnit: string;
 }[]
+
+export type SupplierRestrictOptions = {
+    supplier?: string;
+    siteCode?: string;
+    includeInternalContact?: boolean;
+    forceCloseOperationWhenNoData?: boolean;
+}
