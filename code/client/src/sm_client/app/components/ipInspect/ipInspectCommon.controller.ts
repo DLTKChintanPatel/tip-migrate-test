@@ -2531,6 +2531,20 @@ export class IpInspectCommonController extends BaseComponentController {
             
             },
             {
+                "id":               "customerName",
+                "maxlength":        80,
+                "elementType":      "mixedcasesearchableinputnouserentry",
+                "displayLabelID":   "CUSTOMER_NAME",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSource":       this.newRec, 
+                "bindValue":        "customerName",
+                "ngClickEvent":     this.openCustomerFind.bind(this),
+            
+            },
+            {
                 "id":             "fracasIdentifier",
                 "maxlength":      15,
                 "elementType":    "searchableinput",
@@ -4199,9 +4213,11 @@ export class IpInspectCommonController extends BaseComponentController {
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent): void {
         if (selectedRows && selectedRows.length > 0) {
             if (this.domain.eventScope == "ipCreateModal") {
-                this.newRec.customerNumber = selectedRows[0].customer;;
+                this.newRec.customerNumber = selectedRows[0].customer;
+                this.newRec.customerName = selectedRows[0].customerName;
             } else {
-                this.domain.inspectDetails.ipRec.customerNumber = selectedRows[0].customer;;
+                this.domain.inspectDetails.ipRec.customerNumber = selectedRows[0].customer;
+                this.domain.inspectDetails.ipRec.customerName = selectedRows[0].customerName;
                 this.valChanged();
             }
         }
