@@ -224,7 +224,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.currentCaTaskPlanTemplateRelationGridData = lodash.cloneDeep(gridData);
     }
     setCurrentSelectedRecord(record: CaTaskPlanTemplateLowerDTO) {
-        this.selectedRelation = lodash.cloneDeep(record);
+        this.selectedRelation = record;
     }
     setCurrentRecordIndex(index: number) {
         this.selectedRelationIndex = index;
@@ -347,7 +347,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         };
         this.currentCaTaskPlanTemplateRelationGridData.push(params);
         this.caTaskPlanTemplateRelationGridData.push(params);
-        this.selectedRelation = lodash.cloneDeep(params);
+        this.selectedRelation = params;
         this.selectedRelationIndex = this.currentCaTaskPlanTemplateRelationGridData.length - 1;
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         this.dataGrid.getGridInstance().refresh();
@@ -385,6 +385,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setRecordAndRefresh() {
         if (this.currentCaTaskPlanTemplateRelationGridData && this.currentCaTaskPlanTemplateRelationGridData.length > 0) {
+            this.selectedRelationIndex = this.caTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
             if (this.selectedRelationIndex < this.currentCaTaskPlanTemplateRelationGridData.length) {
                 this.setRelationRecord(this.currentCaTaskPlanTemplateRelationGridData[this.selectedRelationIndex]);
             } else if (this.selectedRelationIndex > 0) {
@@ -525,7 +526,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.currentCaTaskPlanTemplateRelationGridData = lodash.cloneDeep(this.domain.caTaskPlanTemplateRelationList);
         this.caTaskPlanTemplateRelationGridData = lodash.cloneDeep(this.domain.caTaskPlanTemplateRelationList);
         if (this.selectedRelation) {
-            this.selectedRelation = lodash.cloneDeep(this.currentCaTaskPlanTemplateRelationGridData.filter((item) => item.templateLlsn == this.selectedRelation.templateLlsn)[0]);
+            this.selectedRelation = this.currentCaTaskPlanTemplateRelationGridData.filter((item) => item.templateLlsn == this.selectedRelation.templateLlsn)[0];
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
         this.dataGrid.getGridInstance().refresh();
@@ -581,7 +582,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setRelationRecord(record: CaTaskPlanTemplateLowerDTO) {
         if (record) {
-            this.selectedRelation = lodash.cloneDeep(record);
+            this.selectedRelation = record;
             this.selectedRelationIndex = this.currentCaTaskPlanTemplateRelationGridData ? this.currentCaTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == record.templateLlsn) : -1;
             this.setMemoAndAttachment();
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
