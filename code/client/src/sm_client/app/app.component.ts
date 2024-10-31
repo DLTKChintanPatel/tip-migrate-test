@@ -34,6 +34,7 @@ import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
 import { BusinessUnitComponent } from './common/html/admin/businessUnit.component';
 import { UserSettingsGenericRequestDTO } from './common/dataservice/dto/userSettingsGenericRequestDTO.model';
 import { GSetupModule } from './common/dataservice/dto/gSetupModule.model';
+import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
 import  CheckBox  from "devextreme/ui/check_box";
 import { off } from 'devextreme/events';
 
@@ -1131,8 +1132,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
             // console.log("NEW User Data", result.data);
             if (result.message) {
-                // angular.element("#selectBU").modal("hide");
-                // angular.element("#buChangeFailed").modal("hide");
+                this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.angularDataService.getUser().setUserData(result);
                 this.openedModules = [];
