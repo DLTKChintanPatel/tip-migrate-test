@@ -39,6 +39,7 @@ public class NcCustInterfacePopup {
 
     //Non db field
     private String lineAndLetter;
+    private String dateModifiedForReport;
 
 
     public long getNcCustInterfacePopupPk() {
@@ -255,5 +256,13 @@ public class NcCustInterfacePopup {
 
     public void setLineAndLetter(String lineAndLetter) {
         this.lineAndLetter = lineAndLetter;
+    }
+
+    public String getDateModifiedForReport() {
+        return dateModifiedForReport;
+    }
+
+    public void setDateModifiedForReport(String dateModifiedForReport) {
+        this.dateModifiedForReport = dateModifiedForReport;
     }
 }
