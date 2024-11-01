@@ -489,6 +489,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     fractionDigits: number = 4;
     highestChangeEvent: number;
     workOrderStatus: string;
+    showShopDataModal: boolean = false;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -2120,6 +2121,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return;
         }
         if (this.shouldPreventCurrentOperationToComplete()) {
+            this.showShopDataModal = true;
             return;
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
@@ -12837,7 +12839,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     shopDataBatchCreateDisabled(): boolean {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
-        return this.domain.currentOperationInfo?.woOperationStepRecord?.stepQty <= 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
+        return this.domain.currentOperationInfo?.woOperationStepRecord?.stepQty <= 1 || this.isCustomElementEdited || this.domain.isBatchRecordEdited
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.totalBatchQty === this.orderQty
         || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
     }
@@ -13134,5 +13136,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isOrderCloseVerificationButtonHidden(): boolean {
         return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
+    }
+
+    sfeWarningMessWithGridModalOkClick() {
+        if(this.showShopDataModal) {
+            this.showShopDataModal = false;
+            this.initiateShopData();
+        }
     }
 }
