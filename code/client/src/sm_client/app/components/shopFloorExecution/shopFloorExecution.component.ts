@@ -13138,7 +13138,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
     }
 
-    sfeWarningMessWithGridModalOkClick() {
+    sfeWarningMessWithGridModalOkClick(): void {
         if(this.showShopDataModal) {
             this.showShopDataModal = false;
             this.initiateShopData();
