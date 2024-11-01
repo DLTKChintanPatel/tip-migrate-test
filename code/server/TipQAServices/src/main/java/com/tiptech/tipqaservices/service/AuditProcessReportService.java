@@ -8,14 +8,20 @@ package com.tiptech.tipqaservices.service;
 
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.domain.AmMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.AmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
@@ -85,6 +91,12 @@ public class AuditProcessReportService {
     
     @Autowired
     private AuditDAO auditDAO;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    DateUtils dateUtils;
     
     @Autowired
     private AuditService auditService;
@@ -372,6 +384,14 @@ public class AuditProcessReportService {
             }
         }
 
+        TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue()
+                ,amRecord.getAmsn(), null, true, amRecord.getBusinessUnit());
+        TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+        updateReportDateAndRadioFields(popupData.getAmMarineLocationPopupList());
+        List<AmMarineLocationPopup> amMarineLocationPopupList = popupData.getAmMarineLocationPopupList();
+        JRBeanCollectionDataSource amMarineLocationPopupDataSource = new JRBeanCollectionDataSource(amMarineLocationPopupList);
+
+
         parameters.put("reportHeader", "Audit Process Report");
         parameters.put("printedBy", userInfo.getLoginId());
 
@@ -383,6 +403,7 @@ public class AuditProcessReportService {
         parameters.put("auditDataSource", auditDataSource);
         parameters.put("auditRowsDataSource", auditRowsDataSource);
         parameters.put("auditResultDataSource", auditResultDataSource);
+        parameters.put("amMarineLocationDataSource", amMarineLocationPopupDataSource);
         if(processCodeList.size() > 0){
             parameters.put("processCodeListDataSource", processCodeListDataSource);
         }
@@ -402,6 +423,31 @@ public class AuditProcessReportService {
         logger.info("Report filling time : "+ (System.currentTimeMillis() - start));
         reportService.exportToPdf(jasperPrint, response, amRecord.getAmsn()+"_"+"AM_Process_Report.pdf");
         return response;
+    }
+
+    public void updateReportDateAndRadioFields(List<AmMarineLocationPopup> amMarineLocationPopupList) {
+        HashMap<String, String> propertyMap = buildPropertyMap();
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        for (AmMarineLocationPopup amMarineLocationPopup: amMarineLocationPopupList) {
+            amMarineLocationPopup.setAftForwardFrameValForReport(propertyMap.get(amMarineLocationPopup.getAftForwardFrame()));
+            amMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(amMarineLocationPopup.getAboveBelowDeckLevel()));
+            amMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(amMarineLocationPopup.getPortCentStarbFrame()));
+            amMarineLocationPopup.setDateModified(dateUtils.convertToBuTimeZone(amMarineLocationPopup.getDateModified(), buTimeZoneId));
+        }
+    }
+
+    public HashMap<String, String> buildPropertyMap() {
+        HashMap<String, String> valueMap = new HashMap<>();
+        valueMap.put("A", "Above");
+        valueMap.put("B", "Below");
+        valueMap.put("P", "Port");
+        valueMap.put("C", "CL");
+        valueMap.put("S", "Stbd");
+        valueMap.put("T", "Aft");
+        valueMap.put("@", "@");
+        valueMap.put("F", "Fwd");
+        valueMap.put("N", "N/A");
+        return valueMap;
     }
     
     private void fillIdentificationData(List<LabelValuePairDTO> headerContents, AmRecord amRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
