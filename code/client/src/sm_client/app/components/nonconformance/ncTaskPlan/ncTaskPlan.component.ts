@@ -36,6 +36,7 @@ import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/
 import { ValueChangedEvent } from "devextreme/ui/number_box";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
+import DataSource from "devextreme/data/data_source";
 
 @Component({
     selector: 'nc-task-plan',
@@ -64,6 +65,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     @ViewChild("ncTaskTemplateComments") ncTaskTemplateComments: DxHtmlEditorComponent;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    rowData: NcTaskPlanExtended;
 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -99,6 +101,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	resultElement: TipQaUiElement;
 	letterList: {letter: string}[];
 	ncTaskPlanGridData: NcTaskPlanExtended[];
+    currentGridResults: NcTaskPlanExtended[];
+    firstLoad: boolean;
 	ncTaskPlanGridConfig: TipGridConfig<NcTaskPlanExtended>;
     skillLevels: string[];
     skipDateActionDueValidation: boolean;
@@ -129,6 +133,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     hideLoadPanel: boolean;
     cleanUp: boolean;
     isSaveButtonClicked: boolean;
+    mapSource: DataSource;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
@@ -260,6 +265,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             });
         }
+        this.refreshMapsource();
+        this.firstLoad = true;
     }
 
 
@@ -345,6 +352,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
                 clickedCell.component.selectRows(clickedCell.key, false);
                 this.selectTask = true;
+                this.rowData = clickedCell.key;
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            console.log( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+				this.rowData = e.data;
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -377,6 +391,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes([0]);
+                this.rowData = e.component.getSelectedRowsData()[0];
             } else {
                 let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, keys[0]));
                 if (!lodash.isEqual(row, keys[0]) || this.taskPlanTextChanged || this.resultTextChanged) {
@@ -385,6 +400,37 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.resultTextChanged = false;
                 }
             }
+
+            let dataGrid = this.ncTaskPlanGrid.getGridInstance();
+			if (dataGrid) {
+				let filter = dataGrid.getCombinedFilter();
+				$log.info('filter', filter);
+				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+				this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
+				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+
+
+                if (filter || sortOptions) {
+                    this.mapSource.load()
+                        .then((items) => {
+                            $log.info('My filtered datasource', items);
+                            this.currentGridResults = items;
+							let currentRowIndex = -1;
+							if (this.rowData) {
+								currentRowIndex = this.currentGridResults.findIndex(taskPlan => taskPlan.ncTaskPlanPk == this.rowData.ncTaskPlanPk);
+							}
+							this.selectedRowIndex = currentRowIndex == -1 ? 0 : currentRowIndex;
+                            if (!this.firstLoad) {
+								this.rowData = lodash.cloneDeep(this.currentGridResults[this.selectedRowIndex]);
+                                dataGrid.selectRows([this.rowData], false);
+								this.updateViews();
+                            } else {
+                                this.firstLoad = false;
+                            }
+                        });
+                }
+			}
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -497,7 +543,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let editAccess = true;
             let clickedRow = e.data;
             let hasSkillz = clickedRow && !clickedRow.skillLevel;
-
+            this.rowData = e.key;
             this.setTaskInspectionCompleteViewOnlyValue(e.data);
 
             if (clickedRow && clickedRow.skillLevel) {
@@ -640,6 +686,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.skillLevels = result.skillLevels;
                 this.resetRevisionFlag();
                 this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
+                this.refreshMapsource();
                 this.updateViews();
             }
         });
@@ -687,6 +734,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     updateViews(): void {
         let row = this.getSelectedRow();
         if (row) {
+            this.rowData = row;
             this.updateMemoText(row);
             this.dispoTaskInsAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
             this.resultsAttachSettings.attachmentGrp = row.attachGrpResult;
@@ -1019,6 +1067,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             super.setHeaderInfo(this.ncRecord);
                         }
                         this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans, isSaveButtonClicked);
+                        this.refreshMapsource();
                         this.resetRevisionFlag();
                         this.updateDmWhereUsedList();
                         this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
@@ -1876,6 +1925,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         } else {
             selectedRow.isInspectionCompleteViewOnly = true;
         }
+    }
+
+    refreshMapsource() {
+        this.mapSource = new DataSource({
+            "store":    this.ncTaskPlanGridData.slice(),
+            "paginate": false
+        });
     }
 
 }
