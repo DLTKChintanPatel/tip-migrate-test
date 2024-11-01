@@ -2224,13 +2224,13 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
         additionalParams.dropDownData = {
-            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
+            "endCategoryList": this.domain.popupCodeSetupData?.gDllCodes
                                         .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A')
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
+            "classCodeList": this.domain.popupCodeSetupData?.gDllCodes
                                         .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A')
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "defectClassCodeList": this.domain.popupCodeSetupData.gDllCodes
+            "defectClassCodeList": this.domain.popupCodeSetupData?.gDllCodes
                                         .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A')
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };

@@ -1623,33 +1623,37 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                             this.updateAmRecordOnSave(params1.amRecord);
                             this.updateAmRecordOnComplete(params1.amRecord);
                             this.auditResultService.createOrUpdateAudit(params1).subscribe(data1 => {
-                                if (data1.message) {
-                                    this.warningMessage = this.getVariMessage(data1.message);
-                                    showModal('#warningMessAm');
-                                }
-                                this.updateDmWhereUsedListForAmRecord();
-                                this.domain.amRecord = data1.auditIdentificationData.amRecord;
-                                this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
-                                this.domain.selectedListRow = this.domain.amRecord;
-                                let auditList = this.domain.getAuditList();
-                                auditList.forEach((row) => {
-                                    if (row.amsn == this.domain.amRecord.amsn) {
-                                        row.auditStatus = "C";
-                                        return;
+                                if (data1.message == "POPUP_MUST_COMPELETE_BEFORE_COMPLETION") {
+                                    this.tipSharedService.messageDialogBoxService.show("POPUP_MUST_COMPELETE_BEFORE_COMPLETION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    if (data1.message) {
+                                        this.warningMessage = this.getVariMessage(data1.message);
+                                        showModal('#warningMessAm');
                                     }
-                                });
-                                this.setHeaderInfo(this.domain.amRecord);
-                                this.updateResultSection(this.domain.amRecord);
-                                this.applyMenuItemAccess();
-                                if (this.auditCriteriaAndDetails.amType.freqNumber && this.auditCriteriaAndDetails.amType.freqNumber > 0 &&
-                                    this.auditCriteriaAndDetails.amType.freqType) {
-                                    this.createFutureAmRecord(lodash.cloneDeep(this.domain.amRecord),
-                                        data.amAuditToCommCodeTabDTO ? lodash.cloneDeep(data.amAuditToCommCodeTabDTO) : [],
-                                        data.amAuditToPartNumTabDTO ? lodash.cloneDeep(data.amAuditToPartNumTabDTO) : [],
-                                        data.amAuditToPgrpTabDTO ? lodash.cloneDeep(data.amAuditToPgrpTabDTO) : [],
-                                        data.amAuditToProcTabDTO ? lodash.cloneDeep(data.amAuditToProcTabDTO) : []);
+                                    this.updateDmWhereUsedListForAmRecord();
+                                    this.domain.amRecord = data1.auditIdentificationData.amRecord;
+                                    this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
+                                    this.domain.selectedListRow = this.domain.amRecord;
+                                    let auditList = this.domain.getAuditList();
+                                    auditList.forEach((row) => {
+                                        if (row.amsn == this.domain.amRecord.amsn) {
+                                            row.auditStatus = "C";
+                                            return;
+                                        }
+                                    });
+                                    this.setHeaderInfo(this.domain.amRecord);
+                                    this.updateResultSection(this.domain.amRecord);
+                                    this.applyMenuItemAccess();
+                                    if (this.auditCriteriaAndDetails.amType.freqNumber && this.auditCriteriaAndDetails.amType.freqNumber > 0 &&
+                                        this.auditCriteriaAndDetails.amType.freqType) {
+                                        this.createFutureAmRecord(lodash.cloneDeep(this.domain.amRecord),
+                                            data.amAuditToCommCodeTabDTO ? lodash.cloneDeep(data.amAuditToCommCodeTabDTO) : [],
+                                            data.amAuditToPartNumTabDTO ? lodash.cloneDeep(data.amAuditToPartNumTabDTO) : [],
+                                            data.amAuditToPgrpTabDTO ? lodash.cloneDeep(data.amAuditToPgrpTabDTO) : [],
+                                            data.amAuditToProcTabDTO ? lodash.cloneDeep(data.amAuditToProcTabDTO) : []);
+                                    }
+                                    this.unlockAudit();
                                 }
-                                this.unlockAudit();
                             });
                         }
                     });
@@ -3301,7 +3305,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     canEditPopup(): boolean {
-        return !this.isRecordViewOnly;
+        return !this.isRecordViewOnly && (this.domain.amRecord.auditStatus == "S" 
+                || (this.domain.amRecord.auditStatus == "C" && this.domain.amPwadmin.alwCompleteAudit == "T"));
     }
 
     // canEditPopupInStatus(status: string): boolean {

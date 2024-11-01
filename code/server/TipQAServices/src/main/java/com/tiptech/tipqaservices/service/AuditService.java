@@ -405,6 +405,9 @@ public class AuditService {
     @Autowired
     private TipPopupMapUtilService tipPopupMapUtilService;
 
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
     }
@@ -546,6 +549,15 @@ public class AuditService {
         return response;
     }
 
+    public List<AmMarineLocationPopup> getAmMarineLocationData(AmRecord amRecord) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+        TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue()
+                ,amRecord.getAmsn(), null, true, amRecord.getBusinessUnit());
+       List<AmMarineLocationPopup> amMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(AmMarineLocationPopup.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(tipPopupRequestDTO),
+                "amsn", tipPopupRequestDTO.getModuleSn());
+        return amMarineLocationPopupList;
+    }
+
     public CreateOrUpdateAuditRequestDTO createOrUpdateAudit(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         CreateOrUpdateAuditRequestDTO request = req;
         boolean isCompleting = false;
@@ -566,6 +578,14 @@ public class AuditService {
 //                        return req;
 //                    }
                     if("C".equals(request.getAmRecord().getAuditStatus()) && !"C".equals(amRecord.getAuditStatus())){
+                        List<AmMarineLocationPopup> amMarineLocationPopupList = getAmMarineLocationData(request.getAmRecord());
+                        List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+                        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+                        if ("M".equals(amType.getTypeCostPopup()) && "T".equals(amType.getPopupComplete()) && amMarineLocationPopupList.size() == 0) {
+                            req.setMessage("POPUP_MUST_COMPELETE_BEFORE_COMPLETION");
+                            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                            return req;
+                        }
                         request.getAmRecord().setDateCompleted(dateUtils.getCurrentUTCDate());
                         isCompleting = true;
                     }
