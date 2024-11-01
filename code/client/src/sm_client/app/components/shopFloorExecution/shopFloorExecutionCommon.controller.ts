@@ -379,7 +379,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean, preventDispatchEvent?: boolean): Promise<void> {
-        if (rowData == null || rowData == undefined) {
+        if (rowData == null || rowData == undefined || isNullOrEmpty(rowData.workOrder)) {
             return;
         }
         this.domain.current.recordIndex = rowIndex;
@@ -493,9 +493,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     dontViewGroupRecords(workOrderListRow: ShopFloorWorkOrderItem): void {
         if (!this.domain.completeGroupListingData || this.domain.completeGroupListingData.length == 0) {
-            this.doesWorkOrderHaveBatch(workOrderListRow).then(res => {
-                this.populateStepsToColorForGroups();
-            });
+            // this.doesWorkOrderHaveBatch(workOrderListRow).then(res => {
+            //     this.populateStepsToColorForGroups();
+            // });
+            this.populateStepsToColorForGroups();
         } else {
             this.populateStepsToColorForGroups();
         }
