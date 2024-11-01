@@ -34,7 +34,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
             
             },
             {
-                "id":                   "ncCaMfgPurchDate",
+                "id":                   "dateRevised",
                 "elementType":          "tippopupdatetime",
                 "displayLabelID":       "DATE_REVISED",
                 "isVisible":            true,
@@ -60,6 +60,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "whoModified",
+                "maxlength":            8,
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "drilldownClickEvent":  self.drilldown.bind(self),
                 "cssClass":             "col-sm-7",
