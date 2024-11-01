@@ -34,7 +34,10 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
 
@@ -432,7 +435,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentOperation", logDTO);
         } finally {
-            agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Operation Out", logDTO);
         }
         return true;
@@ -460,57 +462,84 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
-                ObjectNode gHostVendorStatusJSONObject = objectMapper.createObjectNode();
-                gHostVendorStatusJSONObject.put("V_Number", gHostVendorStatus.getVNumber());
-                gHostVendorStatusJSONObject.put("V_Status", gHostVendorStatus.getVStatus());
-                if (companyCodeList.length > 0) {
-                    for(String companyCode: companyCodeList) {
-                        gHostVendorStatusJSONObject.put("Bukrs", companyCode);
-                        isConnectionSuccess = processSingleVendorApprovalRecord(gHostVendorStatus, restService, url, gHostVendorStatusJSONObject, logDTO);
-                        if (!isConnectionSuccess) {
-                            break;
-                        }
+                Map<String, String> responseMap = new HashMap<>();
+                List<JsonNode> gHostVendorStatusJSONObjectList = generateCompanyPurchasingOrgCombination(gHostVendorStatus, companyCodeList, purchasingOrganizationList);
+                for(JsonNode gHostVendorStatusJSONObject: gHostVendorStatusJSONObjectList) {
+                    isConnectionSuccess = processSingleVendorApprovalRecord(restService, url, gHostVendorStatusJSONObject, logDTO, responseMap);
+                    if (!isConnectionSuccess) {
+                        break;
                     }
-                } else if (purchasingOrganizationList.length > 0) {
-                    for(String purchasingOrganization: purchasingOrganizationList) {
-                        gHostVendorStatusJSONObject.put("Ekorg", purchasingOrganization);
-                        isConnectionSuccess = processSingleVendorApprovalRecord(gHostVendorStatus, restService, url, gHostVendorStatusJSONObject, logDTO);
-                        if (!isConnectionSuccess) {
-                            break;
-                        }
-                    }
-                } else{
-                    isConnectionSuccess = processSingleVendorApprovalRecord(gHostVendorStatus, restService, url, gHostVendorStatusJSONObject, logDTO);
                 }
                 if (!isConnectionSuccess) {
                     break;
                 }
+                if(responseMap.containsKey("C")) {
+                    gHostVendorStatus.setTranstat("C");
+                } else if(responseMap.containsKey("E")) {
+                    gHostVendorStatus.setTranstat("E");
+                    gHostVendorStatus.setErrorMsg(responseMap.get("E"));
+                }
+                supplierStatusCodesDAO.updateGHostVendorStatus(gHostVendorStatus);
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentVendorApproval", logDTO);
         } finally {
-            agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Vendor Approval", logDTO);
         }
         return true;
     }
 
-    private boolean processSingleVendorApprovalRecord(GHostVendorStatus gHostVendorStatus, InterfaceRestService restService, String url,
-                                                   JsonNode jsonNode, InterfaceAgentLogDTO logDTO) throws Exception {
+    private JsonNode prepareJSONForVendorApproval(GHostVendorStatus vendorStatus, String companyCode, String purchasingOrg) {
+        ObjectNode gHostVendorStatusJSONObject = objectMapper.createObjectNode();
+        gHostVendorStatusJSONObject.put("V_Number", vendorStatus.getVNumber());
+        gHostVendorStatusJSONObject.put("V_Status", vendorStatus.getVStatus());
+        if(companyCode != null) {
+            gHostVendorStatusJSONObject.put("Bukrs", companyCode);
+        }
+        if(purchasingOrg != null) {
+            gHostVendorStatusJSONObject.put("Ekorg", purchasingOrg);
+        }
+        return gHostVendorStatusJSONObject;
+    }
+
+    private List<JsonNode> generateCompanyPurchasingOrgCombination(GHostVendorStatus vendorStatus, String [] companyCodeList, String [] purchasingOrganizationList) {
+        List<JsonNode> gHostVendorStatusJSONObjectList = new ArrayList<>();
+        if (companyCodeList.length > 0 && purchasingOrganizationList.length > 0) {
+            for(String companyCode: companyCodeList) {
+                for(String purchasingOrg: purchasingOrganizationList){
+                    JsonNode gHostVendorStatusJSONObject = prepareJSONForVendorApproval(vendorStatus, companyCode, purchasingOrg);
+                    gHostVendorStatusJSONObjectList.add(gHostVendorStatusJSONObject);
+                }
+            }
+        } else if (companyCodeList.length > 0) {
+            for(String companyCode: companyCodeList) {
+                JsonNode gHostVendorStatusJSONObject = prepareJSONForVendorApproval(vendorStatus, companyCode, null);
+                gHostVendorStatusJSONObjectList.add(gHostVendorStatusJSONObject);
+            }
+        } else if (purchasingOrganizationList.length > 0) {
+            for(String purchasingOrg: purchasingOrganizationList) {
+                JsonNode gHostVendorStatusJSONObject = prepareJSONForVendorApproval(vendorStatus, null, purchasingOrg);
+                gHostVendorStatusJSONObjectList.add(gHostVendorStatusJSONObject);
+            }
+        } else{
+            JsonNode gHostVendorStatusJSONObject = prepareJSONForVendorApproval(vendorStatus, null, null);
+            gHostVendorStatusJSONObjectList.add(gHostVendorStatusJSONObject);
+        }
+        return gHostVendorStatusJSONObjectList;
+    }
+
+
+    private boolean processSingleVendorApprovalRecord(InterfaceRestService restService, String url,
+                                                   JsonNode jsonNode, InterfaceAgentLogDTO logDTO, Map<String, String> responseMap) throws Exception {
         AgentInfoDTO agentInfo = logDTO.getAgentInfo();
         long logId = logDTO.getLogId();
-        logger.debug("Vendor Approval Record :");
-        logger.debug(jsonNode.toString());
-        agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                "Vendor Approval Record \n" + jsonNode.toString(), logDTO.getLogs());
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Processing vendor approval record: " + jsonNode.toString(), logDTO.getLogs());
         Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, jsonNode, logDTO);
         if ("N".equals(responseStatus.getLeft())) {
             return false;
         }
-
-        gHostVendorStatus.setTranstat(responseStatus.getLeft());
-        gHostVendorStatus.setErrorMsg(responseStatus.getRight());
-        supplierStatusCodesDAO.updateGHostVendorStatus(gHostVendorStatus);
+        responseMap.put(responseStatus.getLeft(), responseStatus.getRight());
         return true;
     }
 
@@ -714,7 +743,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentMaterialTransactions", logDTO);
         } finally {
-            agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Material Transaction", logDTO);
         }
         return response;
