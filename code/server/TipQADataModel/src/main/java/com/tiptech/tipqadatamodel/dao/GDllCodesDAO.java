@@ -123,15 +123,16 @@ public class GDllCodesDAO extends BaseDAO {
         return response;                
     }
     
-    public List<GDllCodes> checkForDuplicateGDllCodes (long gDllCodesPk, long parentPk, String businessUnit) {
+    public List<GDllCodes> checkForDuplicateGDllCodes (Long codetypeSn, String codeId, long parentPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
         Root<GDllCodes> root = criteria.from(GDllCodes.class);
         final List<Predicate> predicates = new ArrayList<>(1);
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("GDllCodesPk"), gDllCodesPk));
-        predicates.add(builder.equal(root.get("parentPk"), gDllCodesPk));
+        predicates.add(builder.equal(root.get("codetypeSn"), codetypeSn));
+        predicates.add(builder.equal(root.get("codeId"), codeId));
+        predicates.add(builder.equal(root.get("parentPk"), parentPk));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GDllCodes> response = session.createQuery(criteria).getResultList();
         return response;                
