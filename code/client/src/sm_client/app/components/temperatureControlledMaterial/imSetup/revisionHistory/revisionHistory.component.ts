@@ -124,7 +124,6 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                 }
-                this.setRecord(this.domain.currentSelectedRecord);
                 this.changeSelectedRow();
             }
         };

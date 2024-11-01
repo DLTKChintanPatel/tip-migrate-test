@@ -1680,13 +1680,13 @@ public class ReceivingInspectionService {
                     groupOrd = sorted.get(key);
                     Set<String> clauses = new HashSet<>();
                     List<String> poClauses = null;
-                    if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+                    if(!isNullorEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
                         poClauses = purchasingDetailDAO.getClauseCodesWithHeader(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
                     }
                     if(poClauses != null) {
                         clauses.addAll(poClauses);
                     }
-                    if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+                    if(!isNullorEmpty(riRecord.getPartGroup())) {
                         List<String> pgrpClauses = purchasingDetailDAO.getPgrpClauseCodes(session, buList, riRecord.getPartGroup());
                         if(pgrpClauses != null) {
                             clauses.addAll(pgrpClauses);
@@ -1703,7 +1703,7 @@ public class ReceivingInspectionService {
                     }
                     break;
                 case "pgrpOrd":
-                    if(critReq.getPartGroup() == null) {
+                    if(isNullorEmpty(critReq.getPartGroup())) {
                         break;
                     }
                     groupOrd = sorted.get(key);
@@ -1714,7 +1714,7 @@ public class ReceivingInspectionService {
                     }
                     break;
                 case "commOrd":
-                    if(critReq.getCommodity() == null) {
+                    if(isNullorEmpty(critReq.getCommodity())) {
                         break;
                     }
                     groupOrd = sorted.get(key);
@@ -2281,6 +2281,12 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
         }
 
+        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
+            validationType = ValidationType.fromString(riSetup.getProjectValidate());
+            resultPair = validationService.validateProject(session, req.getWdsProject(), businessUnit, validationType, "F", null);
+            addThisFailure(fails, resultPair, validationType, "wdsProject", warningsAccepted);
+        }
+
         if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
             validationType = ValidationType.fromString(riSetup.getPoNumberValidate());
             String usePoLine = ("O".equals(riRecord.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
@@ -2288,6 +2294,38 @@ public class ReceivingInspectionService {
                     session, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum(), businessUnit,
                     usePoLine, validationType, isFromInterface);
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
+        }
+
+        if(req.isValidateRiIdentification()) {
+            if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
+                validationType = ValidationType.fromString(riSetup.getContractValidate());
+                resultPair = validationService.validateContract(session, req.getContract(), businessUnit, buList, validationType);
+                addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
+            }
+
+            if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
+                validationType = ValidationType.fromString(riSetup.getPartFamilyValidate());
+                resultPair = validationService.validatePartFamily(session, req.getPartFamily(), buList, validationType);
+                addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
+            }
+
+            if(!"O".equals(riRecord.getIitype())) {
+                validationType = ValidationType.fromString(riSetup.getWarehouseValidate());
+                resultPair = validationService.validateWarehouse(session, req.getWarehouse(), buList, validationType);
+                addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
+            }
+
+            if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartCritCode())) {
+                validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
+                resultPair = validationService.validatePartCriticality(req.getPartCriticalityCode(), businessUnit, validationType);
+                addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
+            }
+
+            if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartGroup())) {
+                validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
+                resultPair = validationService.validatePartGroup(req.getPartGroup(), buList, validationType);
+                addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
+            }
         }
 
         if(!"O".equals(riRecord.getIitype())) {

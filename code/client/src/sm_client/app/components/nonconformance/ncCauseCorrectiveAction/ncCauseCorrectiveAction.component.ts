@@ -1428,6 +1428,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -1689,7 +1690,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
                 lineNumber = 1;
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
+            this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
@@ -1702,8 +1703,19 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         };
     }
 
-    isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA') || !this.screenPerm;
+    canEditPopup(): boolean {
+        return !this.isStatusViewOnly 
+            && this.screenPerm
+            && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
+    }
+
+    canEditPopupInStatus(status: string): boolean {
+        return status === 'WCA';
+    }
+
+    canEditPopupWithoutrevesing(status: string): boolean {
+        return this.ncType.editPopupWoReverseWca === 'T' 
+            && this.doesPwAdminAllowEditWithoutRevese(status);
     }
 
 	getAllAttachments() {

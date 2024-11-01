@@ -85,7 +85,8 @@ export class PopupCodeSetupService {
             TIP_POPUP_IDS.NC_PREDISP_POPUP_9,
             TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP,
             TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2,
-            TIP_POPUP_IDS.NC_PREDISP_POPUP_13
+            TIP_POPUP_IDS.NC_PREDISP_POPUP_13,
+            TIP_POPUP_IDS.NC_DISP_POPUP_7
         ]
     }
 }

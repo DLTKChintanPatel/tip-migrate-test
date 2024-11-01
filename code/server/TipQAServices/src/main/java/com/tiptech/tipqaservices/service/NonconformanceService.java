@@ -4470,10 +4470,10 @@ public class NonconformanceService {
             nclineUpdate.setDetailTaskPlanReq("F");
         }
         nclineUpdate.setIsLetterDeleted("F");
-        nclineUpdate.setAttachmentGrpInvestigation(0);
-        nclineUpdate.setInvestigationMtsn(0L);
-        nclineUpdate.setIsAttachmentRevised("F");
-        nclineUpdate.setIsInvestAttachmentRevised("F");
+        nclineUpdate.setAttachmentGrpInvestigation(isNull(nclineUpdate.getAttachmentGrpInvestigation()) ? 0 : nclineUpdate.getAttachmentGrpInvestigation());
+        nclineUpdate.setInvestigationMtsn(isNull(nclineUpdate.getInvestigationMtsn()) ? 0L : nclineUpdate.getInvestigationMtsn());
+        nclineUpdate.setIsAttachmentRevised(isNull(nclineUpdate.getIsAttachmentRevised()) ? "F" : nclineUpdate.getIsAttachmentRevised());
+        nclineUpdate.setIsInvestAttachmentRevised(isNull(nclineUpdate.getIsInvestAttachmentRevised()) ? "F" : nclineUpdate.getIsInvestAttachmentRevised());
      }
 
      public ValidatePartNumberResponseDTO validatePartNumber(ValidatePartNumberRequestDTO req){
@@ -9945,10 +9945,18 @@ public class NonconformanceService {
         GDllCodes testTypecode = gDllCodesDao.getGDllCodesByCodeId(userInfo.getBusinessUnit(),
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE.getValue(), ncGenericPop5ReportDTO.getTestType());
 
-        ncGenericPop5ReportDTO.setActivity(StringUtils.concatenate(activityCode.getCodeId(), " ", activityCode.getCodeDesc()));
-        ncGenericPop5ReportDTO.setFaultCorrected(StringUtils.concatenate(faultCorrectedCode.getCodeId(), " ", faultCorrectedCode.getCodeDesc()));
-        ncGenericPop5ReportDTO.setTemperature(StringUtils.concatenate(temperatureCode.getCodeId(), " ", temperatureCode.getCodeDesc()));
-        ncGenericPop5ReportDTO.setTestType(StringUtils.concatenate(testTypecode.getCodeId(), " ", testTypecode.getCodeDesc()));
+        if(!isNull(activityCode) && !isNullorEmpty(activityCode.getCodeId())) {
+            ncGenericPop5ReportDTO.setActivity(StringUtils.concatenate(activityCode.getCodeId(), " ", activityCode.getCodeDesc()));
+        }
+        if(!isNull(faultCorrectedCode) && !isNullorEmpty(faultCorrectedCode.getCodeId())) {
+            ncGenericPop5ReportDTO.setFaultCorrected(StringUtils.concatenate(faultCorrectedCode.getCodeId(), " ", faultCorrectedCode.getCodeDesc()));
+        }
+        if(!isNull(temperatureCode) && !isNullorEmpty(temperatureCode.getCodeId())) {
+            ncGenericPop5ReportDTO.setTemperature(StringUtils.concatenate(temperatureCode.getCodeId(), " ", temperatureCode.getCodeDesc()));
+        }
+        if(!isNull(testTypecode) && !isNullorEmpty(testTypecode.getCodeId())) {
+            ncGenericPop5ReportDTO.setTestType(StringUtils.concatenate(testTypecode.getCodeId(), " ", testTypecode.getCodeDesc()));
+        }
 
         return ncGenericPop5ReportDTO;
     }
