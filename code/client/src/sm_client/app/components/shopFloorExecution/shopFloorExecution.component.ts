@@ -874,7 +874,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.shopDataModalOnScroll();
             }
         });
-        $('#qeInput').focus();
+    
+        setTimeout(() => {
+            super.doFocus("qeInput");
+        })
 
         if (this.currentStateName.includes("app.shopfloorexecution.sfeinstructions")) {
             this.domain.fromSfeInstruction = true;
