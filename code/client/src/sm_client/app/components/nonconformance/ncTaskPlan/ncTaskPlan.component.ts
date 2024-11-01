@@ -378,7 +378,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes([0]);
             } else {
-                let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, keys[0]));
+                let currentSelectedRowIndex = e.component.getRowIndexByKey( keys[0] );
+                let row: NcTaskPlanExtended = currentSelectedRowIndex != -1? this.ncTaskPlanGridData[currentSelectedRowIndex] : null;
                 if (!lodash.isEqual(row, keys[0]) || this.taskPlanTextChanged || this.resultTextChanged) {
                     e.component.selectRows([row], false);
                     this.taskPlanTextChanged = false;
@@ -397,8 +398,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
 
             if (e.currentDeselectedRowKeys[0]) {
-                let selectedRow = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, e.currentDeselectedRowKeys[0]));
-                if (selectedRow) {
+                let currentSelectedRowIndex = e.component.getRowIndexByKey( e.selectedRowsData[0] );
+                if (currentSelectedRowIndex != -1) {
+                    let selectedRow = this.ncTaskPlanGridData[currentSelectedRowIndex];
                     this.oldRow = selectedRow;
                     if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                         promise = this.saveTaskPlans(true);
@@ -1714,9 +1716,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     validateTaskSequence(e: ValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
-        if (isNullOrEmpty(e.value) || this.isDuplicateTaskPlan(options.data.taskCode, e.value)) {
-            let message = isNullOrEmpty(e.value) ? "INVALID_TASK_SEQUENCE" : "DUPLICATE_RECORD_IN_GRID";
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        if (isNullOrEmpty(e.value)) {
+            this.tipSharedService.messageDialogBoxService.show("INVALID_TASK_SEQUENCE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 let dataGrid = this.ncTaskPlanGrid.getGridInstance();
                 dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "taskSequence"));
                 dataGrid.editCell(options.rowIndex, "taskSequence");
@@ -1724,10 +1725,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             return false;
         }
         return true;
-    }
-
-    isDuplicateTaskPlan(taskCode: string, taskSequence: number): boolean {
-        return this.ncTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
     }
 
     areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {

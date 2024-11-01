@@ -1082,11 +1082,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     validateTaskSequence(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
-        if (isNullOrEmpty(e.value) || this.isDuplicateTaskPlan(options.data.taskCode, e.value)) {
+        if (isNullOrEmpty(e.value)) {
             let cellElement: HTMLElement = GridComponent.getCellElement(options);
             let rowIndex: number = options.rowIndex;
-            let message = isNullOrEmpty(e.value) ? "INVALID_TASK_SEQUENCE" : "DUPLICATE_RECORD_IN_GRID";
-            this.showMessageBox(message, MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.showMessageBox("INVALID_TASK_SEQUENCE", MESSAGE_DIALOG_BOX.OK).then(() => {
                 let dataGrid = this.cmTaskPlanGrid.getGridInstance();
                 dataGrid.focus(cellElement);
                 dataGrid.editCell(rowIndex, "taskSequence");
@@ -1094,10 +1093,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             return false;
         }
         return true;
-    }
-
-    isDuplicateTaskPlan(taskCode: string, taskSequence: number): boolean {
-        return this.cmTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
     }
 
     prepareCmTaskPlanGridData(isSaveButtonClick?: boolean): void {

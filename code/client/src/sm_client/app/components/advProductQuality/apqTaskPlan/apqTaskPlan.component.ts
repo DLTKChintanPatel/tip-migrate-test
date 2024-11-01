@@ -279,7 +279,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 }
                 this.updateViews();
             } else if (this.apqTaskPlanGridData) {
-                let index = this.apqTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
+                let index = this.apqTaskPlanGridData.findIndex(element => element.tpsn === keys[0].tpsn);
                 if (index >= 0) {
                     this.selectedApqTaskPlanRowIndex = index;
                     e.component.selectRowsByIndexes([index]);
