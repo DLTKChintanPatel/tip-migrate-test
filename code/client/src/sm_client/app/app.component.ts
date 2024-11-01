@@ -34,6 +34,7 @@ import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
 import { BusinessUnitComponent } from './common/html/admin/businessUnit.component';
 import { UserSettingsGenericRequestDTO } from './common/dataservice/dto/userSettingsGenericRequestDTO.model';
 import { GSetupModule } from './common/dataservice/dto/gSetupModule.model';
+import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
 import  CheckBox  from "devextreme/ui/check_box";
 import { off } from 'devextreme/events';
 
@@ -1135,9 +1136,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
             // console.log("NEW User Data", result.data);
             if (result.message) {
-                // angular.element("#selectBU").modal("hide");
-                // angular.element("#buChangeFailed").modal("hide");
-                this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.angularDataService.getUser().setUserData(result);
                 this.openedModules = [];
@@ -6793,15 +6792,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         window.location.replace("login.html");
     }
 
-    openApplicationHelp() {
-        let helpDocRoot = "../../tipqa-help";
-        if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
-            helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
-        }
-        if (!environment.production) {
-            helpDocRoot = environment.nonProductionHelpDocRoot;
-        }
-        window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
+    openResourceCenter() {
+        let url = "https://education.deltek.com/web/tip-technologies/";
+        window.open(url);
     }
 
     getSFELoadURL() {

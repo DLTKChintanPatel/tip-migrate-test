@@ -328,7 +328,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
             this.currentPopupData.ncPn = this.additionalParams.recordProperties.get("ncPn");
-            this.currentPopupData.poLine = null;
+            this.toggleRedBorder();
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
@@ -815,6 +815,19 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let emptyCodeList = [];
         if (isNullOrUndefined(this.currentPopupData["supplierResp"])) {
             emptyCodeList.push(this.getVariMessage("SUPPLIER_RESP_DEF_REQ"));
+        } else if (this.currentPopupData["supplierResp"] == "T"){
+             if(isNullOrUndefined(this.currentPopupData["poLine"])){
+                emptyCodeList.push(this.getVariMessage("PO_LINE_NUMBER"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["supplier"])){
+                emptyCodeList.push(this.getVariMessage("SUPPLIER_CODE"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["poNumber"])){
+                emptyCodeList.push(this.getVariMessage("PO_NUMBER"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["siteCode"])){
+                emptyCodeList.push(this.getVariMessage("SITE_CODE"));
+             }
         }
 
         if(emptyCodeList.length == 0) {
