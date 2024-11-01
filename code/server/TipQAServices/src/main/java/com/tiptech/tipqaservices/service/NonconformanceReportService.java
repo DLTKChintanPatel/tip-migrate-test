@@ -1583,7 +1583,6 @@ public class NonconformanceReportService {
     }
 
     private void populateLineLetterFieldForNcCust1Report(List<NcCustInterfacePopup> ncCustInterfacePopupList) {
-        //ncCustInterfacePopupList.stream().forEach(item -> item.setLineAndLetter(item.getNcLetter()+item.getLineNumber()));
         for(NcCustInterfacePopup ncCustInterfacePopup:ncCustInterfacePopupList) {
             ncCustInterfacePopup.setLineAndLetter(ncCustInterfacePopup.getNcLetter()+ncCustInterfacePopup.getLineNumber());
             Date dateModified = dateUtils.convertToBuTimeZone(ncCustInterfacePopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
