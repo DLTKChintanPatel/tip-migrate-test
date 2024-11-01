@@ -416,7 +416,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.sfeRowData = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : {};
             let index: number = this.domain.current.gridResults.findIndex(item => item.gworkOrderOperStepsPk == this.sfeRowData.gworkOrderOperStepsPk && this.sfeRowData.workOrder === item.workOrder);
             if (this.sfeRowData.workOrder != this.domain.selectedWorkOrderData.workOrder || this.sfeRowData.gworkOrderOperStepsPk != this.domain.selectedWorkOrderData.gworkOrderOperStepsPk) {
-                super.setSelectedWorkOrderData(this.sfeRowData, false, index >= 0 ? index : 0, false, true);
+                let preventDispatchAction = lodash.size(this.domain.current.gridData) === 1 ? false : true;
+                super.setSelectedWorkOrderData(this.sfeRowData, false, index >= 0 ? index : 0, false, preventDispatchAction);
             }
             if (e.selectedRowsData.length < 1) {
                 super.subMenuDisableAll();
