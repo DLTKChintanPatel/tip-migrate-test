@@ -27,6 +27,9 @@
 	<field name="safety" class="java.lang.String"/>
 	<field name="lineAndLetter" class="java.lang.String"/>
 	<field name="dateModifiedForReport" class="java.lang.String"/>
+	<field name="endCategoryDesc" class="java.lang.String"/>
+	<field name="classCodeDesc" class="java.lang.String"/>
+	<field name="defectClassCodeDesc" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -405,6 +408,27 @@
 				</textElement>
 				<text><![CDATA[****Note all Fields Required. Please complete required fields per contract]]></text>
 			</staticText>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement stretchType="ContainerHeight" x="304" y="274" width="246" height="20" uuid="f41c8e5f-1de3-43fc-9666-2e07305508af">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{endCategoryDesc}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement stretchType="ContainerHeight" x="304" y="299" width="246" height="20" uuid="181c4b9d-bf4b-494d-9925-0183f4c6f1af">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{classCodeDesc}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement stretchType="ContainerHeight" x="304" y="323" width="246" height="20" uuid="17d277ee-0637-40f0-a64a-a6f3118ca91f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{defectClassCodeDesc}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
