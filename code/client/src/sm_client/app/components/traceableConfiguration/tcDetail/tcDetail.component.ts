@@ -3445,6 +3445,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE ) ) {
             selectedRowData.validateSerialNumber = false;
         }
+        if (this.warningMessageYesNo.includes(this.vari[0].INVENTORY_ITEM_NUMBER)) {
+            selectedRowData.validateInventoryItemNumber = false;
+        }
         this.failedRow = null;
         this.latestSnUpperLevel = null;
         this.validateRowChanges().then(() => {

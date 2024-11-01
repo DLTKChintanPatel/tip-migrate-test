@@ -5102,7 +5102,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     };
-                } else if(["traceCode", "workOrder"].includes(e.dataField)) {
+                } else if (["traceCode", "workOrder"].includes(e.dataField)) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.setValue(args.value);
                         this.traceabilityEdited = true;
@@ -5320,6 +5320,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.warningMessageYesNo.includes(this.vari[0].RECEIVER_NUMBER)) {
             selectedRowData.validateReceiverNumber = false;
         }
+        if (this.warningMessageYesNo.includes(this.vari[0].INVENTORY_ITEM_NUMBER)) {
+            selectedRowData.validateInventoryItemNumber = false;
+        }
     }
 
     clickNoTracability(): void {
@@ -5351,6 +5354,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.warningMessageYesNo.includes(this.vari[0].RECEIVER_NUMBER)) {
             selectedRowData.receiverNumber = "";
             this.clearTraceability(selectedRowData, true);
+        }
+        if (this.warningMessageYesNo.includes(this.vari[0].INVENTORY_ITEM_NUMBER)) {
+            selectedRowData.inventoryItemNumber = "";
         }
         this.tcLowerLevelGrid.setFocusAndEditCell(selectedRowData.id, this.focusId);
     }

@@ -24,4 +24,5 @@ export interface TraceableConfigurationPickListRequestDTO extends UserLoginRespo
     shelfLifeWipExpiration?: string;
     shelfLifeExpireValidate?: boolean;
     shelfLifeWipExpireValidate?: boolean;
+    validateInventoryItemNumber?: boolean;
 }

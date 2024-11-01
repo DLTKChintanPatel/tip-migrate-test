@@ -2236,6 +2236,7 @@ export class TcDetailService {
                 e.newData.isModified = true;
             }
             e.newData.validatePartNumber = true;
+            e.newData.validateSerialNumber = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validatePartNumber = false;
@@ -2319,9 +2320,11 @@ export class TcDetailService {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
-
+            e.newData.validateInventoryItemNumber = e.oldData.traceByInventoryItemNumber == 'T';
             thisScope.skipLowerLevelValidation = false;
-        } 
+        } else {
+            e.newData.validateInventoryItemNumber = false;
+        }
 
        
         if ( ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) ||
@@ -2576,6 +2579,7 @@ export class TcDetailService {
         qryParms.validateHeatCode = e.newData.validateHeatCode;
         qryParms.validateWorkOrder = e.newData.validateWorkOrder;
         qryParms.validateReceiverNumber = e.newData.validateReceiverNumber;
+        qryParms.validateInventoryItemNumber = e.newData.validateInventoryItemNumber;
         qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeExpiration);
         qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? this.dateToFrmtDateDetailedWithoutAmPm(e.newData.shelfLifeWipExpiration) : this.dateToFrmtDateDetailedWithoutAmPm(e.oldData.shelfLifeWipExpiration);
                 // qryParms.software
