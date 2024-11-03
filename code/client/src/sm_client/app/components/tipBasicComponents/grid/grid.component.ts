@@ -305,11 +305,13 @@ export class GridComponent implements OnInit, OnChanges {
     return (e as any).cellTemplate as HTMLElement;
   }
 
-  setFocusAndEditCell(key: any, cellName: string): void {
-    let index = this.getGridInstance().getRowIndexByKey(key);
-    let cellElement = this.getGridInstance().getCellElement(index, cellName);
-    this.getGridInstance().focus(cellElement);
-    this.getGridInstance().editCell(index, cellName);
+  setFocusAndEditCell(key: any, dataField: string): void {
+    this.getGridInstance().selectRows([key], false).then( () => {
+        let index = this.getGridInstance().getRowIndexByKey(key);
+        let cellElement = this.getGridInstance().getCellElement(index, dataField);
+        this.getGridInstance().focus(cellElement);
+        this.getGridInstance().editCell(index, dataField);
+    });
   }
 }
 
