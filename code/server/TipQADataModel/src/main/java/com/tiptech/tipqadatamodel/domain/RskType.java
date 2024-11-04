@@ -265,6 +265,7 @@ public class RskType extends DomainBase {
     private String riskPriorityMedReEvalReq;
     private String riskPriorityHighReEvalReq;
     private String riskPriorityExtrReEvalReq;
+    private String requireCommentOnDateExtended;
 
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -2299,5 +2300,13 @@ public class RskType extends DomainBase {
 
     public String getRecordBusinessUnitKey() {
         return type + '-' + businessUnit;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
