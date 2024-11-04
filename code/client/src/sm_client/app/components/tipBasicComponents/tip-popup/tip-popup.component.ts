@@ -828,6 +828,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
              if(isNullOrUndefined(this.currentPopupData["siteCode"])){
                 emptyCodeList.push(this.getVariMessage("SITE_CODE"));
              }
+             if(isNullOrUndefined(this.currentPopupData["inspectionCode"])){
+                emptyCodeList.push(this.getVariMessage("INSPECTION_CODE"));
+             }
         }
 
         if(emptyCodeList.length == 0) {
@@ -946,7 +949,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     toggleRedBorder(): void {
         if(this.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7 && this.isRequired) {
-            let newRequiredFieldIds: TipQaUiElementId[] = ["ncDisPop9SiteCode", "ncDisPop9Supplier", "ncDisPop9PONumber", "ncDisPop9POLineNum"];
+            let newRequiredFieldIds: TipQaUiElementId[] = ["ncDisPop9SiteCode", "ncDisPop9Supplier", "ncDisPop9PONumber", "ncDisPop9POLineNum", "ncDisPop9InspectionCode"];
             this.currentPopupInfo.elements.forEach((element) => {
                 if(newRequiredFieldIds.includes(element.id)) {
                     element.isRequired = this.currentPopupData.supplierResp == "T";
