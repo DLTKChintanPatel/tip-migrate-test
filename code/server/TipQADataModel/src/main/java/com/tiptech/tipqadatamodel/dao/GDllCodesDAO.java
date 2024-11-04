@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDllCodes;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
@@ -124,18 +125,13 @@ public class GDllCodesDAO extends BaseDAO {
     }
     
     public List<GDllCodes> checkForDuplicateGDllCodes (Long codetypeSn, String codeId, long parentPk, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
-        Root<GDllCodes> root = criteria.from(GDllCodes.class);
-        final List<Predicate> predicates = new ArrayList<>(1);
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("codetypeSn"), codetypeSn));
-        predicates.add(builder.equal(root.get("codeId"), codeId));
-        predicates.add(builder.equal(root.get("parentPk"), parentPk));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<GDllCodes> response = session.createQuery(criteria).getResultList();
-        return response;                
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "codetypeSn", codetypeSn));
+        conditions.add(new QueryCondition(ConditionType.IN, "codeId", codeId));
+        conditions.add(new QueryCondition(ConditionType.IN, "parentPk", parentPk));
+        return queryList( GDllCodes.class, conditions );
     }
     
     public List<GDllCodeTypesDTO> getGDllCodeTypes(String businessUnit) {
