@@ -378,24 +378,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return gHostTransJSONObject;
     }
 
-//    private JsonNode prepareJSONForVendorApproval(
-//            GHostVendorStatus gHostVendorStatus, List<String> companyCodes, List<String> purchasingOrganizations
-//    ) {
-//        ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
-//        gHostTransJSONObject.put("QaOrderNumber", convertToString(gHostTrans.getQaOrderNumber()));
-//        gHostTransJSONObject.put("HostOrderNumber", convertToString(gHostTrans.getQaOrderNumber()));
-//        gHostTransJSONObject.put("QtyAccepted", convertToString(gHostTrans.getQtyAccepted()));
-//        gHostTransJSONObject.put("QtyRejected", convertToString(gHostTrans.getQtyRejected()));
-//        gHostTransJSONObject.put("QtyScrap", convertToString(gHostTrans.getQtyScrap()));
-//        gHostTransJSONObject.put("QtyMrb", convertToString(gHostTrans.getQtyMrb()));
-//        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
-//        Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-//        gHostTransJSONObject.put("DateCompleted", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
-//        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "PersonnelId", gHostTrans.getPersonnelId(), null);
-//        gHostTransJSONObject.put("Warehouse", convertToString(gHostTrans.getHostOrganization()));
-//        gHostTransJSONObject.put("StepOrder", convertToString(gHostTrans.getStepOrder()));
-//        return gHostTransJSONObject;
-//    }
 
     @Override
     public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
