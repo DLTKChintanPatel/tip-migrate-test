@@ -1,4 +1,3 @@
-// LINT_TAG 40557E5B27EF075DCDC833D188FFEFC266A10D2548C26826A4E43DA4C35A68D2
 'use strict';
 import { ElementRef, Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
@@ -15,6 +14,9 @@ import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumbe
 import {MemoResponseDTO} from "../../common/dataservice/dto/memoResponseDTO.model";
 import { TcIndentureGridDTO } from './tcManageIndenture/tcManageIndenture.component';
 import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
+import { TcGetResponseDTO } from '../../common/dataservice/dto/tcGetResponseDTO.model';
+import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
 
@@ -63,7 +65,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     userData: any;
     isShopFloorTc: boolean;
     reportTypeList: any[];
-    snSetup: any = {
+    snSetup: SnSetupDTO = {
         "snsetupSn": 0
     };
     externalDomain: any;
@@ -79,7 +81,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     gridSettings: any;
     qfQuery: any;
     tipDownloadFileComponent: TipDownloadFileComponent;
-    tcDetailListForUpperLevel: any;
+    tcDetailListForUpperLevel: TcGetResponseDTO[];
     deviceApprovalForCompletion: boolean;
     isNewRow: boolean;
     upperLevelComments: string;
@@ -106,15 +108,13 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     massEntrycurrentLowerRecord: any;
     massEntrycurrentLowerIndex: number;
     processReport: ElementRef;
-    continueMessageTcDetail: ElementRef;
     shelfLifeUpdateModal: ElementRef;
     stockRoomLocation: ElementRef;
     manageIndenturedSelectedRow: TraceableIndenturedTreeView;
     prevComboFilterAppliedOnLowerLevelGrid: boolean;
-
-
-
+    tcLowerLevelGrid: GridComponent;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    
     constructor () {
         super();
         this.menuAccessKey = 'SNfrmSnConfiguration5';
