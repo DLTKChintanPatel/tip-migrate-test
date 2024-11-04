@@ -68,6 +68,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
@@ -383,13 +384,7 @@ public class AuditProcessReportService {
                         new AttachmentRequestDTO("AM", "A", criteria.getResultAttachmentGrp(), criteria.getBusinessUnit()), request.isPrintRelatedAttachments());
             }
         }
-
-        TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue()
-                ,amRecord.getAmsn(), null, true, amRecord.getBusinessUnit());
-        TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
-        updateReportDateAndRadioFields(popupData.getAmMarineLocationPopupList());
-        List<AmMarineLocationPopup> amMarineLocationPopupList = popupData.getAmMarineLocationPopupList();
-        JRBeanCollectionDataSource amMarineLocationPopupDataSource = new JRBeanCollectionDataSource(amMarineLocationPopupList);
+        JRBeanCollectionDataSource amMarineLocationPopupDataSource = new JRBeanCollectionDataSource(populateMarineLocationData(amRecord));
 
 
         parameters.put("reportHeader", "Audit Process Report");
@@ -425,6 +420,15 @@ public class AuditProcessReportService {
         return response;
     }
 
+    public  List<AmMarineLocationPopup> populateMarineLocationData(AmRecord amRecord) {
+        TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue()
+                ,amRecord.getAmsn(), null, true, amRecord.getBusinessUnit());
+        TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+        updateReportDateAndRadioFields(popupData.getAmMarineLocationPopupList());
+        List<AmMarineLocationPopup> amMarineLocationPopupList = popupData.getAmMarineLocationPopupList();
+        return amMarineLocationPopupList;
+    }
+
     public void updateReportDateAndRadioFields(List<AmMarineLocationPopup> amMarineLocationPopupList) {
         HashMap<String, String> propertyMap = buildPropertyMap();
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
@@ -432,7 +436,8 @@ public class AuditProcessReportService {
             amMarineLocationPopup.setAftForwardFrameValForReport(propertyMap.get(amMarineLocationPopup.getAftForwardFrame()));
             amMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(amMarineLocationPopup.getAboveBelowDeckLevel()));
             amMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(amMarineLocationPopup.getPortCentStarbFrame()));
-            amMarineLocationPopup.setDateModified(dateUtils.convertToBuTimeZone(amMarineLocationPopup.getDateModified(), buTimeZoneId));
+            Date dateModified = dateUtils.convertToBuTimeZone(amMarineLocationPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+            amMarineLocationPopup.setDateModifiedForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
         }
     }
 
