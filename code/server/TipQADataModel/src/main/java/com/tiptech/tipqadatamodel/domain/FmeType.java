@@ -100,6 +100,7 @@ public class FmeType extends DomainBase {
     private String preventionControlVal;
     private String failureModeVal;
     private String usingCaTrace;
+    private String requireCommentOnDateExtended;
 
     public String getFailureModeVal() {
         return failureModeVal;
@@ -815,5 +816,13 @@ public class FmeType extends DomainBase {
 
     public String getRecordBusinessUnitKey() {
         return type + '-' + businessUnit;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
