@@ -221,7 +221,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     logger.debug(gHostTransJSONObject.toString());
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
 
-                    Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO, null);
+                    Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
                     status = responseStatus.getLeft();
                     errorMsg = responseStatus.getRight();
                     if ("N".equals(status)) {
@@ -406,7 +406,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 logger.debug(gHostTransJSONObject.toString());
                 agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
-                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO, null);
+                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
                 if ("N".equals(responseStatus.getLeft())) {
                     break;
                 }
@@ -439,7 +439,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             String [] companyCodeList = vendorSapOptions.vendorAllowableCompanyCodes.split(";");
             String [] purchasingOrganizationList = vendorSapOptions.vendorPurchasingOrganization.split(";");
             List<GHostVendorStatus> vendorApprovalList = supplierStatusCodesDAO
-                    .getVendorApprovalRecords(agentInfo.getBusinessUnit(), null);
+                    .getVendorApprovalRecords(agentInfo.getBusinessUnit());
             for(GHostVendorStatus gHostVendorStatus : vendorApprovalList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -733,7 +733,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Material TransactionRecord \n" + materialTransactionJSON.toString() , logDTO.getLogs());
 
-                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO, null);
+                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
                 String status = responseStatus.getLeft();
                 String errorMessage = responseStatus.getRight();
                 if ("N".equals(status)) {
@@ -752,6 +752,11 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             completeAgentLogForAgent("Material Transaction", logDTO);
         }
         return response;
+    }
+
+    private Pair<String, String> sendPostRequestForOutboundAgents(InterfaceRestService restService, String url, JsonNode jsonNode,
+                                                                  InterfaceAgentLogDTO logDTO) throws Exception {
+        return sendPostRequestForOutboundAgents(restService, url, jsonNode, logDTO, null);
     }
 
     private Pair<String, String> sendPostRequestForOutboundAgents(InterfaceRestService restService, String url, JsonNode jsonNode,
