@@ -51,7 +51,7 @@
             <column length="3" name="CA_STATUS"/>
         </property>
         <property name="caNumber" type="string">
-            <column length="7" name="CANUMBER"/>
+            <column length="19" name="CANUMBER"/>
         </property>
         <property name="effectivity" type="string">
             <column length="12" name="EFFECTIVITY"/>
@@ -69,7 +69,7 @@
             <column length="30" name="RESP_FOR_IMPL"/>
         </property>
         <property name="wcCode" type="string">
-            <column length="10" name="WC_CODE"/>
+            <column length="30" name="WC_CODE"/>
         </property>
     </class>
 

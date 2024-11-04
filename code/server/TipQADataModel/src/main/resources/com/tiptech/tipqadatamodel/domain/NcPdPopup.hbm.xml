@@ -139,14 +139,14 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "NC_PD_POPUP_PK" ON "NC_PD_POPUP" ("NC_PD_POPUP")
+            CREATE UNIQUE INDEX "NC_PD_POPUP_PK" ON "NC_PD_POPUP" ("NC_PD_POPUP_PK")
         </create>
         <drop></drop>
     </database-object>
 
     <database-object>
         <create>
-            CREATE INDEX "NC_PD_POPUP001" ON "NC_PD_POPUP" (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT)
+            CREATE INDEX "NC_PD_POPUP001" ON "NC_PD_POPUP" ("NCSN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

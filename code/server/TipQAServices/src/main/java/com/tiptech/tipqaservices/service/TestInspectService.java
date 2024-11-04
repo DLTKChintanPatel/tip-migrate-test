@@ -780,6 +780,17 @@ public class TestInspectService {
             errors = errors.concat("ENTER_OP_CODE_FOR_SCRAP");
         }
 
+        if (!isNullorEmpty(request.getSnSetupRecord().getDefaultOpcodeConfig())) {
+            OperationCodeResponseDTO defaultOpcodeConfig = operationCodeService.getOperationCode(
+                    request.getSnSetupRecord().getDefaultOpcodeConfig(), request.getBusinessUnit());
+            if (!isNullorEmpty(defaultOpcodeConfig.getMessage())) {
+                if (!isNullorEmpty(errors)) {
+                    errors = errors.concat(",");
+                }
+                errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_CONFIG");
+            }
+        }
+
         return errors;
     }
 

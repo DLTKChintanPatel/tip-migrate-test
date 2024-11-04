@@ -403,6 +403,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
+        licenseRequestDTO.setDenyOverMaxCnt(gSetup.getDenyOverMaxCnt());
 
         //For iFrame, pbly we can set to WEB for now
         switch(applicationId) {
