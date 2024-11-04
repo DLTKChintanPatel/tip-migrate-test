@@ -286,6 +286,10 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         } 
         return isSuccess;
     }
+
+    public List<GHostVendorStatus> getVendorApprovalRecords(String businessUnit) {
+        return getVendorApprovalRecords(businessUnit, null);
+    }
     
     public List<GHostVendorStatus> getVendorApprovalRecords(String businessUnit, String hostOrganization) {
         List<String> hostOrganizationList = new ArrayList<>();
