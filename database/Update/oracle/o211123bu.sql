@@ -12,7 +12,9 @@ DECLARE
   filename VARCHAR(10);
   res NUMBER;
   object_exists EXCEPTION;
+  column_list_indexed EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
 BEGIN
   filename := 'o211123bu';
   res := update_begin_step(filename, '10.0.0.16');
@@ -34,6 +36,7 @@ BEGIN
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
+    WHEN column_list_indexed THEN NULL;
 	END;
 	
 	

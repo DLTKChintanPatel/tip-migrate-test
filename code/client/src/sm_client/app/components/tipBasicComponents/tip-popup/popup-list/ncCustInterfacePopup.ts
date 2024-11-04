@@ -6,7 +6,7 @@ import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const ncCustInterfacePopup: TipPopupUiElement = {
     "popupId":      TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP,
-    "popupTitle":   "NC_CUST_INTERFACE_POPUP",
+    "popupTitle":   "NC_CUSTOMER_INTERFACE_POPUP",
     "model":        "ncCustInterfacePopupList",
     "moduleType":   "NC",
     "auditTrail":   false,
@@ -34,8 +34,8 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
             
             },
             {
-                "id":                   "ncCaMfgPurchDate",
-                "elementType":          "tippopupdate",
+                "id":                   "dateRevised",
+                "elementType":          "tippopupdatetime",
                 "displayLabelID":       "DATE_REVISED",
                 "isVisible":            true,
                 "drawRedBorder":        false,
@@ -51,21 +51,21 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-4  form-inline",
             },
             {
-                "id":                   "ncLine",
-                "elementType":          "tippopupinput",
+                "id":                   "revisedBy",
+                "elementType":          "tippopupinputwithicon",
                 "displayLabelID":       "REVISED_BY",
                 "isVisible":            true,
-                "drawRedBorder":        false,
                 "isReadOnly":           true,
+                "isDrilldown":          true,
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "whoModified",
-                "ngChangeEvent":        self.dataModified.bind(self),
                 "maxlength":            8,
-                "cssClass":             "col-sm-8 tip-pop-up-box-2   form-control",
-                "cssClassLabel":        "col-sm-3 no-padding",
-                "cssClassParent":       "col-sm-4  form-inline",
-                "cssStyle":             {'margin-left':'10px'}
+                "ngChangeEvent":        self.dataModified.bind(self),
+                "drilldownClickEvent":  self.drilldown.bind(self),
+                "cssClass":             "col-sm-7",
+                "cssClassLabel":        "col-sm-5",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
             },
             {
                 "id":                   "ncLine2",

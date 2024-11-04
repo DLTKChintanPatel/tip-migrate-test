@@ -221,7 +221,7 @@ public class LicenseDAO extends BaseDAO {
         return queryList(GAudit.class, conditions, session).size();
     }
     
-    public long getOverageCount(int licenseCount) {
+    public long getOverageCount(int licenseCount, String workflow) {
         /** @TODO This is an Oracle version SQL, need to plug-in MsSql version below */
         //* Couldn't figure out the common sql or hibernate/hql versions yet!
         //
@@ -238,6 +238,7 @@ public class LicenseDAO extends BaseDAO {
             sql.append("from (select convert(datetime, convert(date,DATE_HOUR)) as DAY, max(USER_COUNT) as userCount ");
         }    
         sql.append("from G_AUDIT_HOURLY_CNT where BUSINESS_UNIT = :businessUnit ");
+        sql.append("and WORKFLOW = :workflow ");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append("and DATE_HOUR >= trunc(sysdate - 30) group by trunc(DATE_HOUR)) g where g.userCount > :licenseCount");
         }else{
@@ -255,6 +256,7 @@ public class LicenseDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("licenseCount", licenseCount);
+        query.setParameter("workflow", workflow);
 
         /** @TODO For Global License, businessUnit = "!!!", for BU license we have to set the BusinessUnit here once we're ready. */
         query.setParameter("businessUnit", "!!!");          

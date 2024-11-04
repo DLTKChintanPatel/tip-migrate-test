@@ -4,8 +4,6 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -84,8 +82,8 @@ public class LowerConfigurationDTO {
     private long componentId;
     private long componentRev;
     private String qaConfirmed;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateQaConfirmed;
     private String whoQaConfirmed;
     private String drawingRev;
@@ -110,6 +108,7 @@ public class LowerConfigurationDTO {
     private boolean validateSerialNumber;
     private boolean validatePartNumber;
     private boolean validateReceiverNumber;
+    private boolean validateInventoryItemNumber;
     private int id;
     private Long stepOrder;
     private BigDecimal issuedQuantity;
@@ -119,8 +118,8 @@ public class LowerConfigurationDTO {
     private String container;
     private String inventoryItemNumber;
     private String traceByInventoryItemNumber;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeExpiration;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -812,7 +811,15 @@ public class LowerConfigurationDTO {
     public void setValidatePartNumber(boolean validatePartNumber) {
         this.validatePartNumber = validatePartNumber;
     }
-    
+
+    public boolean isValidateInventoryItemNumber() {
+        return validateInventoryItemNumber;
+    }
+
+    public void setValidateInventoryItemNumber(boolean validateInventoryItemNumber) {
+        this.validateInventoryItemNumber = validateInventoryItemNumber;
+    }
+
     public String getQaConfirmed() {
         return qaConfirmed;
     }
