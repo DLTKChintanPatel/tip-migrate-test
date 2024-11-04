@@ -398,11 +398,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
 
             if (e.currentDeselectedRowKeys[0]) {
-                let currentSelectedRowIndex = e.component.getRowIndexByKey( e.selectedRowsData[0] );
-                if (currentSelectedRowIndex != -1) {
-                    let selectedRow = this.ncTaskPlanGridData[currentSelectedRowIndex];
-                    this.oldRow = selectedRow;
-                    if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
+                let currentDeselectedRowIndex = e.component.getRowIndexByKey( e.currentDeselectedRowKeys[0] );
+                if (currentDeselectedRowIndex != -1) {
+                    let deselectedRow = this.ncTaskPlanGridData[currentDeselectedRowIndex];
+                    this.oldRow = deselectedRow;
+                    if (deselectedRow.isResultTextRevised == "T" || deselectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                         promise = this.saveTaskPlans(true);
                     }
                 }
@@ -904,8 +904,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let index = -1;
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.ncTaskPlanGridData[i].ncTaskPlanPk)) {
-                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+                    index = i;
                 }
             } else {
                 let ncTaskPlanPk = this.ncTaskPlanGridData[i].ncTaskPlanPk;
@@ -1728,7 +1729,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {
-        return taskA.taskCode === taskB.taskCode && taskA.taskSequence === taskB.taskSequence;
+        return taskA.tpsn === taskB.tpsn;
     }
 
     updateDmWhereUsedList(): void {
