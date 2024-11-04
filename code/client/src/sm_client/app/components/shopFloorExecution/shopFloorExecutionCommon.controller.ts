@@ -111,6 +111,7 @@ import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutRe
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
 import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
 import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
+import { priorStepOrdersIncomplete } from "../../utils/priorStepOrdersIncompleteUtils";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -7862,6 +7863,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     performClockOn(): void {
+        if (this.shouldPreventCurrentOperationToComplete()) {
+            return;
+        }
         this.doExtendChecks = true;
         this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
@@ -8026,6 +8030,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
 
     createBatchClicked(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
+        if(this.shouldPreventCurrentOperationToComplete()) {
+            return;
+        }
         if (this.userData.businessUnitObj.gBusinessUnitExt && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
             this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
@@ -9409,5 +9416,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     canPartiallyCompleteBatch(): boolean {
         return objectIsEmpty(this.domain.currentSelectedBatch) ? !isNullOrEmpty(this.updatePctCmplt) : 
             (this.domain.currentSelectedBatch.status == 'O' && !this.domain.batchLockedByOther);
+    }
+
+    shouldPreventCurrentOperationToComplete(): boolean {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
+            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
+            showModal("#sfeWarningMessWithGrid");
+            return true;
+        }
+        return false;
     }
 }
