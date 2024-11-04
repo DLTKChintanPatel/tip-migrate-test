@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 11/01/2024
+       date: 11/04/2024
    versions: 10.19
       issue: 2070984
        desc: Add SAP Supplier Approvals outbound agent for all existing business unit
@@ -13,7 +13,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm241101a'
+select @filename = 'm241104a'
 
 
 DECLARE @ServiceType NVARCHAR(25) = 'SAP';
