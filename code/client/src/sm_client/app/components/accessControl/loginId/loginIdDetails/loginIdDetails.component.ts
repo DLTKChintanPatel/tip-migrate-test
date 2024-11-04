@@ -643,8 +643,10 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         return gridConfig;
     }
 
-    textBoxValueChange() {
-        this.loginIdDataChenged();
+    textBoxValueChange(event: any) {
+        if (event.event) {
+            this.loginIdDataChenged();
+        }
 
     }
 
