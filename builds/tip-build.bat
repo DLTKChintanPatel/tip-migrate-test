@@ -3,6 +3,35 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd TIP\code\client
 
+echo Starting license key update process...
+echo %DXBuildKey%
+
+if "%DXBuildKey%"=="" (
+    echo ERROR: License key environment variable is not set!
+    exit /b 1
+)
+
+set "licenseFile=.\src\sm_client\devextreme-license.ts"
+
+if not exist "%licenseFile%" (
+    echo ERROR: License file does not exist at: %licenseFile%
+	echo Current directory is: %CD%
+    exit /b 1
+)
+
+(
+    echo // Auto-generated license file - DO NOT MODIFY
+    echo export const licenseKey = '%DXBuildKey%';
+) > "%licenseFile%"
+
+if errorlevel 1 (
+    echo ERROR: Failed to write license file
+    exit /b 1
+) else (
+    echo Successfully updated license file at: %licenseFile%
+    type "%licenseFile%"
+)
+
 call npm install --force
 
 REM Make backups of files that need to change for production build. 
@@ -94,7 +123,7 @@ goto :EOF
 set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
-set CostpointViewCompatibleVersion=1.8
+set CostpointViewCompatibleVersion=1.9
 set OracleViewCompatibleVersion=1.3
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
@@ -146,7 +175,7 @@ call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpoint
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\build_root\SQLViewUtility.jar
-copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV17.zip ..\..\..\builds\product\TIPQAcpupdatesV18.zip
+copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV19.zip ..\..\..\builds\product\TIPQAcpupdatesV19.zip
 
 cd ..
 cd ..
