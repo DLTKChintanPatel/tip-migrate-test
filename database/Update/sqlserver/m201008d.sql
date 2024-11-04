@@ -63,7 +63,7 @@ Begin
 		DEALLOCATE @cht;
         
         set @cnt += 1;
-        INSERT INTO Z_GLOBAL_ID VALUES ('IP_TYPE_KEY', @cnt);
+        INSERT INTO Z_GLOBAL_ID (NAME, NEXT_ID) VALUES ('IP_TYPE_KEY', @cnt);
 	END
 
 	-- ----------------------------------------------------------------------

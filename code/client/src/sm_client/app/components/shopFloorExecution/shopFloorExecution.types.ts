@@ -236,6 +236,7 @@ export interface TcLowerLevel extends Omit<LowerLevelResponseDTO, TcLowerLevelDa
     validateSerialNumber?: boolean;
     validatePartNumber?: boolean;
     validateReceiverNumber?: boolean;
+    validateInventoryItemNumber?: boolean;
     llcustText?: string;
     llcustTextLoaded?: boolean;
     isLowerLevelTextRevised?: boolean;

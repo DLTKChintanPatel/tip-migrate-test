@@ -79,7 +79,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     deletedLowerLevelList: any[];
     snLowerLevelEntry: any;
     isOperationalizedBom: boolean;
-    continueWithoutSaving: boolean;
     snUpperLevelFilter: any = {};
     oldSnUpperLevelFilter: any;
     snUpperLevel: any = {};
@@ -151,8 +150,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     isApplyClicked: boolean;
     latestSnUpperLevel: any;
     errorMessageKeyValue: string;
-    reallyContinueWithoutSaving: boolean;
-    goingToStateWithoutSaving: any;
     tcUpperLevelAuditGridConfig: TipGridConfig<any>;
     tcLowerAuditGridConfig: TipGridConfig<any>;
     deviceApprovalListGridConfig: TipGridConfig<any>;
@@ -358,8 +355,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.tcUpperLevelAuditList = [];
 
        this.deletedLowerLevelList = [];
-
-       this.continueWithoutSaving = true;
 
        this.snUpperLevelFilter = {
            "ulLotCode":        null,
@@ -2227,7 +2222,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                         } else {
                                             this.updateDmWhereUsedListForUpperLevel();
                                             this.isUpperLevelCommentsChange = true;
-                                            this.continueWithoutSaving = true;
                                             // sfeTcDetailFrom.$pristine = true;
                                             this.snUpperLevel = data.snUpperLevel;
                                             this.updateGridIndex(this.snUpperLevel);
@@ -2274,37 +2268,18 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.dataModified();
         // $("#saveSFETcDetailFrom").removeAttr("disabled");
     }
-    changeState () {
-        this.reallyContinueWithoutSaving = true;
-        this.continueWithoutSaving = true;
-        
-        if ( this.goingToStateWithoutSaving ) {
-            this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
-        }
-    }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
         $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                if ((this.tcLowerLevelGrid && this.tcLowerLevelGrid.getGridInstance() && this.tcLowerLevelGrid.getGridInstance().hasEditData() && !this.continueWithoutSaving)
+                if ((this.hasEditData() || this.isTcDetailFromChange || this.haveChangesBeenMade)
                         || (this.isFromUIConfig && this.snParamsDomain.dataChanged)) {
-                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     doLogout = false;
-                    if (this.isFromUIConfig) {
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return doLogout;
-                    } else {
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                       
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.changeState();
-                            }
-                        });
-                    }
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return doLogout;
                 }
                 if (this.snUpperLevel && this.snUpperLevel.ulsn) {
                     this.unlockRecord(this.snUpperLevel.ulsn);
@@ -2312,7 +2287,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);
                 }
                 super.cleanup();
-                return true;
+                return doLogout;
             case "tip:download":
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
                     this.lowerLevelAttachSettings.viewingDoc = false;
@@ -3360,6 +3335,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE ) ) {
             selectedRowData.validateSerialNumber = false;
+        }
+        if (this.warningMessageYesNo.includes(this.vari[0].INVENTORY_ITEM_NUMBER)) {
+            selectedRowData.validateInventoryItemNumber = false;
         }
         this.failedRow = null;
         this.latestSnUpperLevel = null;
