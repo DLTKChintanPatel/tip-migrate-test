@@ -59,7 +59,7 @@ import { CreateLinkedCAFromAMRequestDTO } from 'src/sm_client/app/common/dataser
 import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormCommonCriteriaRequestDTO.model';
 import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
@@ -3299,33 +3299,17 @@ export class AuditResultComponent extends AuditProcessCommonController implement
        
     }
 
-    openPopup(popupVal: number): void{
+    openPopup(popUpType: string): void{
         let additionalParams =   {"modalWidth" : "1500px"}
-        this.openAmPopup(popupVal, !this.canEditPopup(), this.domain.amRecord, (this.domain.getAmType()?.popupComplete == 'T') ? true : false, additionalParams);
+        let popupVal = popUpType == 'M' ? TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP : null;
+        if(popupVal) {
+            this.openAmPopup(popupVal, !this.canEditPopup(), this.domain.amRecord, (this.domain.getAmType()?.popupComplete == 'T') ? true : false, additionalParams);
+        }
     }
 
     canEditPopup(): boolean {
         return !this.isRecordViewOnly && (this.domain.amRecord.auditStatus == "S" 
                 || (this.domain.amRecord.auditStatus == "C" && this.domain.amPwadmin.alwCompleteAudit == "T"));
-    }
-
-    // canEditPopupInStatus(status: string): boolean {
-    //     return status === 'WD';
-    // }
-
-    // canEditPopupWithoutrevesing(status: string): boolean {
-    //     return this.ncType.editPopupWoReverseWd === 'T' 
-    //         && this.doesPwAdminAllowEditWithoutRevese(status);
-    // }
-
-    
-    popupDataOkclicked(): void {
-        // if (this.isPopupRequired()) {
-        //     let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
-        //     updatedNcLine.isLetterUpdating = "T";
-        //     updatedNcLine.popupComplete = 'T';
-        //     this.saveData();
-        // }
     }
 
 }

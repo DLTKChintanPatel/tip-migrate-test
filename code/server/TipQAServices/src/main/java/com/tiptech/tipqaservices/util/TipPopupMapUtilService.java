@@ -138,6 +138,12 @@ public class TipPopupMapUtilService {
         return commonCaPopupDataFetchMap;
     }
 
+    public Map<String, Object> getCommonAmPopupDataFetchMap(TipPopupRequestDTO request) {
+        Map<String, Object> commonCaPopupDataFetchMap = new HashMap<>();
+        commonCaPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+        return commonCaPopupDataFetchMap;
+    }
+
     public Map<Long, String[]> getTipPopupMenuAccessKeyList() {
         Map<Long, String[]> tipPopupMenuAccessKeyListMap = new HashMap<>();
         String[] menuAccessKeyListForNcCaPopup = {"NCtsCauseCorrect349", "NCfrmNcProcess65"};

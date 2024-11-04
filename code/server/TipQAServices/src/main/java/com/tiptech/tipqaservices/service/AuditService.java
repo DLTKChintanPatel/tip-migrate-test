@@ -4122,7 +4122,7 @@ public class AuditService {
 
     public TipPopupRequestResponseDTO getAmMarineLocationPopupData(TipPopupRequestDTO request){
         List<AmMarineLocationPopup> amMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(AmMarineLocationPopup.class,
-                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
+                tipPopupMapUtilService.getCommonAmPopupDataFetchMap(request),
                 "amsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         if (ListUtils.isListNullOrEmpty(amMarineLocationPopupList)) {
@@ -4142,8 +4142,6 @@ public class AuditService {
             amMarineLocationPopup.setAftForwardFrame("N");
             amMarineLocationPopup.setPortCentStarbFrame("N");
             amMarineLocationPopup.setAboveBelowDeckLevel("N");
-            amMarineLocationPopup.setWhoModified(userInfo.getLoginId());
-            amMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
             amMarineLocationPopup.setBusinessUnit(userInfo.getBusinessUnit());
         }
     }
@@ -4160,6 +4158,8 @@ public class AuditService {
     public BaseDTO saveAmMarineLocationPopupData(TipPopupRequestResponseDTO request) {
         List<AmMarineLocationPopup> amMarineLocationPopupList = request.getAmMarineLocationPopupList();
         for (AmMarineLocationPopup amMarineLocationPopup: amMarineLocationPopupList) {
+            amMarineLocationPopup.setWhoModified(userInfo.getLoginId());
+            amMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
             amMarineLocationPopup.setLocationCommentMtsn((memoService.saveMemo(request.getModuleType(), amMarineLocationPopup.getBusinessUnit(), amMarineLocationPopup.getCommentsText(), 0L)));
         }
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getAmMarineLocationPopupList());
