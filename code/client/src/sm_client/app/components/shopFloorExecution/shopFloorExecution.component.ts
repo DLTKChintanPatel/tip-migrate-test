@@ -489,6 +489,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     fractionDigits: number = 4;
     highestChangeEvent: number;
     workOrderStatus: string;
+    showShopDataModal: boolean = false;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -2120,6 +2121,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     shopData(groupManagementInfo?: OperationStepBatchDTO): void {
         if (this.domain.customElementsUpdated) {
             this.showSaveCancelChangesWarningMessage();
+            return;
+        }
+        if (this.shouldPreventCurrentOperationToComplete()) {
+            this.showShopDataModal = true;
             return;
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
@@ -8241,11 +8246,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     checkTraceability(): void {
-        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
-        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
-            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
-            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
-            showModal("#sfeWarningMessWithGrid");
+        if (this.shouldPreventCurrentOperationToComplete()) {
             return;
         }
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
@@ -12841,7 +12842,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     shopDataBatchCreateDisabled(): boolean {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
-        return this.domain.currentOperationInfo?.woOperationStepRecord?.stepQty <= 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
+        return this.domain.currentOperationInfo?.woOperationStepRecord?.stepQty <= 1 || this.isCustomElementEdited || this.domain.isBatchRecordEdited
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.totalBatchQty === this.orderQty
         || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
     }
@@ -13138,5 +13139,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isOrderCloseVerificationButtonHidden(): boolean {
         return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
+    }
+
+    sfeWarningMessWithGridModalOkClick(): void {
+        if(this.showShopDataModal) {
+            this.showShopDataModal = false;
+            this.initiateShopData();
+        }
     }
 }
