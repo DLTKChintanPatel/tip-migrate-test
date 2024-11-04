@@ -2104,9 +2104,11 @@ public class TCMInventoryMasterService {
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
             if (itemMasterExt != null) {
                 if (!isNull(itemMasterExt.getRoomLifeMinutes()) && !isNullorEmpty(request.getRemainingRoomMinutes())) {
-                    Long remainingRoomMinutes = Long.valueOf(request.getRemainingRoomMinutes());
-                    Long accumulatedTimeInLong = (itemMasterExt.getRoomLifeMinutes().longValue()) - remainingRoomMinutes;
-                    accumulatedTime = accumulatedTimeInLong.toString() + "minutes(" + Double.toString(Math.round((accumulatedTimeInLong/60) * 10) / 10.0) + "hours)";
+                    BigDecimal remainingRoomMinutesInBigDecimal = new BigDecimal(request.getRemainingRoomMinutes());
+                    BigDecimal remainingRoomMinutes = new BigDecimal(itemMasterExt.getRoomLifeMinutes());
+                    BigDecimal accumulatedTimeInBigDecimal = remainingRoomMinutes.subtract(remainingRoomMinutesInBigDecimal) ;
+                    accumulatedTime = accumulatedTimeInBigDecimal.toString() + " minutes(" +
+                            (accumulatedTimeInBigDecimal.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " hours)";
                 }
 
                 if (itemMasterExt.getRoomLifeMinutes() != null) {
@@ -2923,7 +2925,6 @@ public class TCMInventoryMasterService {
         }
 
         label.setShelfLifeCalcDateTypeDisplayValue(materialLabelInfo.getShelfLifeCalcDateTypeDisplayValue());
-
         labelContents.add(label);
         JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
