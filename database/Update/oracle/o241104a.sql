@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 11/01/2024
+       date: 11/04/2024
    versions: 10.19
       issue: 2070984
        desc: Add SAP Supplier Approvals outbound agent for all existing business unit
@@ -26,7 +26,7 @@ DECLARE
   type AgentNameArray IS VARRAY(1) of VARCHAR2(25 char);
   ARRAY AgentNameArray := AgentNameArray('VendorApproval');
 BEGIN
-filename := 'o241101a';
+filename := 'o241104a';
   res := update_begin_step(filename, '10.19');
   if res = 1 then
     Begin
