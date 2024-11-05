@@ -10502,17 +10502,6 @@ public class NonconformanceService {
     private String validatePopupBeforeProcess(NonconformanceStatus currentStatus, NcTypeHistDTO ncTypeHist, long ncSn, String businessUnit) {
         String validationMessage = null;
         switch (currentStatus) {
-            case NEW:
-            case SPR:
-                if(!isNull(ncTypeHist.getTypePrePopup()) && ("T".equalsIgnoreCase(ncTypeHist.getFrcCmpltIdnPop()) || "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltNewPop()))) {
-                    validateDiscrepencyPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypePrePopup());
-                }
-                break;
-            case WPD:
-                if(!isNull(ncTypeHist.getTypePrePopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltPrePop())) {
-                    validateDiscrepencyPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypePrePopup());
-                }
-                break;
             case WCA:
                 if(!isNull(ncTypeHist.getTypeCaPopup()) && "T".equalsIgnoreCase(ncTypeHist.getFrcCmpltCaPop())) {
                     validationMessage = this.validateCauseCaPopupBeforeProcess(ncSn, businessUnit, ncTypeHist.getTypeCaPopup());
@@ -10535,24 +10524,6 @@ public class NonconformanceService {
         return validationMessage;
     }
 
-    private String validateDiscrepencyPopupBeforeProcess(long ncSn, String businessUnit, long popupId) {
-        List<Ncline> lines = nonconformanceDAO.getNclines(ncSn, businessUnit);
-        Set<String> popupCodeFieldSet = new HashSet<>();
-        Set<String> letterSet = new HashSet<>();
-
-        for(Ncline line: lines) {
-            if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                Set<String> emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), 0);
-                if(!emptyFieldSet.isEmpty()) {
-                    popupCodeFieldSet.addAll(emptyFieldSet); // 0 means no line
-                    letterSet.add(line.getNcLetter());
-                }
-            }
-        }
-
-        return this.prepareMessageForMissingPopupData(popupCodeFieldSet, letterSet);
-    }
-
     private String validateCauseCaPopupBeforeProcess(long ncSn, String businessUnit, long popupId) {
         List<NclineC> ccaLines = nonconformanceDAO.getNclinesCaCo(ncSn, businessUnit);
         Set<String> popupCodeFieldSet = new HashSet<>();
@@ -10563,9 +10534,6 @@ public class NonconformanceService {
 
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
                 emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), 0);
-            }
-            else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), 0);
             }
 
             if(!emptyFieldSet.isEmpty()) {
@@ -10588,9 +10556,6 @@ public class NonconformanceService {
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
                 emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
             }
-            else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
-            }
 
             if(!emptyFieldSet.isEmpty()) {
                 popupCodeFieldSet.addAll(emptyFieldSet);
@@ -10611,9 +10576,6 @@ public class NonconformanceService {
 
             if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
                 emptyFieldSet = this.validateNcConclusionPopup(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
-            }
-            else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue()) {
-                emptyFieldSet = this.validateNcClosurePopup4Data(businessUnit, ncSn, line.getNcLetter(), line.getLineNumber());
             }
 
             if(!emptyFieldSet.isEmpty()) {
@@ -10659,34 +10621,6 @@ public class NonconformanceService {
             popupCodeFieldSet.add(PropertyUtil.getString("RESULT_CODE"));
             popupCodeFieldSet.add(PropertyUtil.getString("CONCLUSION_CODE"));
             popupCodeFieldSet.add(PropertyUtil.getString("REMEDIAL_ACTION_CODE"));
-        }
-        return popupCodeFieldSet;
-    }
-
-    private Set<String> validateNcClosurePopup4Data(String businessUnit, long ncSn, String letter, long line) {
-        Set<String> popupCodeFieldSet = new HashSet<>();
-        TipPopupRequestResponseDTO responseDTO = this.getNcGenericPopup5Data(
-                new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CLOSURE_POPUP4.getValue(), ncSn, letter, true, line, businessUnit)
-        );
-        if (!ListUtils.isListNullOrEmpty(responseDTO.getNcGenericPop5List())) {
-            List<NcGenericPop5> popupList = responseDTO.getNcGenericPop5List();
-            if (isNullorEmpty(popupList.get(0).getActivity())) {
-                popupCodeFieldSet.add(PropertyUtil.getString("ACTIVITY_CODE"));
-            }
-            if (isNullorEmpty(popupList.get(0).getTestType())) {
-                popupCodeFieldSet.add(PropertyUtil.getString("TEST_TYPE_CODE"));
-            }
-            if (isNullorEmpty(popupList.get(0).getTemperature())) {
-                popupCodeFieldSet.add(PropertyUtil.getString("TEMPERATURE_CODE"));
-            }
-            if (isNullorEmpty(popupList.get(0).getFaultCorrected())) {
-                popupCodeFieldSet.add(PropertyUtil.getString("FAULT_CORRECTED_CODE"));
-            }
-        } else {
-            popupCodeFieldSet.add(PropertyUtil.getString("ACTIVITY_CODE"));
-            popupCodeFieldSet.add(PropertyUtil.getString("TEST_TYPE_CODE"));
-            popupCodeFieldSet.add(PropertyUtil.getString("TEMPERATURE_CODE"));
-            popupCodeFieldSet.add(PropertyUtil.getString("FAULT_CORRECTED_CODE"));
         }
         return popupCodeFieldSet;
     }
