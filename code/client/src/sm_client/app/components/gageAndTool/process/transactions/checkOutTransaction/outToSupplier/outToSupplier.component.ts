@@ -16,7 +16,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
@@ -77,7 +77,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.infoDrillDownSupplierType = INFO_DRILLDOWN_TYPE.SUPPLIER;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
-            this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+            this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(this.domain.dateOfExpectedReturn) : null;
         })
     }
     ngOnDestroy(): void {
@@ -94,8 +94,8 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     setDefaultOutToSupplierInfo(): void {
         this.domain.supplierName = null;
         this.domain.outToSupplierInfo = {};
-        this.domain.outToSupplierInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToSupplierInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.transactionDate);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToSupplierInfo.poReleaseNum = 0;
     }
 

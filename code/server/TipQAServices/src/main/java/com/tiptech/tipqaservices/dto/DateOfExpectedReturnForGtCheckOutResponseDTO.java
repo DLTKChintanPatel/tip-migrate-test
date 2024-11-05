@@ -11,6 +11,9 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -18,8 +21,8 @@ import java.util.Date;
  * @author Dhaivat
  */
 public class DateOfExpectedReturnForGtCheckOutResponseDTO extends BaseDTO{
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
     private Date dateOfExpectedReturn;
 
     public Date getDateOfExpectedReturn() {
