@@ -26,10 +26,10 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	if Not exists (select * from CONDITIONAL_FIELD where ID = 'timeLapseExpirationDate' AND MODULE_TYPE = 'SN')
-	 INSERT INTO CONDITIONAL_FIELD VALUES ('timeLapseExpirationDate', 'SN', 'TIME_LAPSE_EXPIRATION_DATE', 14, 'tcmDate');
+	 INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES ('timeLapseExpirationDate', 'SN', 'TIME_LAPSE_EXPIRATION_DATE', 14, 'tcmDate');
 	 
 	if Not exists (select * from CONDITIONAL_FIELD where ID = 'timeLapseWarning' AND MODULE_TYPE = 'SN')
-     INSERT INTO CONDITIONAL_FIELD VALUES ('timeLapseWarning', 'SN', 'TIME_LAPSE_WARNING', 15, 'tcmDate');
+     INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES ('timeLapseWarning', 'SN', 'TIME_LAPSE_WARNING', 15, 'tcmDate');
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
