@@ -230,11 +230,12 @@
 				<textFieldExpression><![CDATA[$F{container}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement style="barCode" positionType="Float" stretchType="ElementGroupHeight" x="235" y="56" width="325" height="48" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd">
+				<reportElement style="barCode" positionType="Float" stretchType="ElementGroupHeight" x="260" y="56" width="325" height="48" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barHeight="65">
 					<jr:codeExpression><![CDATA[$F{inventoryItemNumber}]]></jr:codeExpression>
@@ -269,8 +270,9 @@
 				<text><![CDATA[Receiving Inspection Disposition]]></text>
 			</staticText>
 			<image>
-				<reportElement x="1" y="40" width="138" height="75" uuid="80b1dbee-40ca-4de0-b086-513ffff75632">
+				<reportElement x="1" y="40" width="100" height="75" uuid="80b1dbee-40ca-4de0-b086-513ffff75632">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<imageExpression><![CDATA[com.google.zxing.client.j2se.MatrixToImageWriter.toBufferedImage(
 new com.google.zxing.qrcode.QRCodeWriter().encode(
@@ -1021,6 +1023,30 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 					<font size="14" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{shelfLifeCalcDateTypeDisplayValue}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="120" y="32" width="150" height="24" uuid="1bbe8573-917a-4e67-943e-6bbc7e9a9953">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="false"/>
+					<paragraph leftIndent="15"/>
+				</textElement>
+				<text><![CDATA[Accumulated Time]]></text>
+			</staticText>
+			<textField textAdjust="ScaleFont">
+				<reportElement stretchType="ElementGroupHeight" x="120" y="70" width="150" height="20" uuid="bc3bacd2-cacd-4a58-a612-bcf2cf3c85ac">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{accumulatedTime}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
