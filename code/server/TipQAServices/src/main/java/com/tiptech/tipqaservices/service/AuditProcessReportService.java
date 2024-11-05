@@ -432,7 +432,9 @@ public class AuditProcessReportService {
     public void updateReportDate(List<AmMarineLocationPopup> amMarineLocationPopupList) {
         for (AmMarineLocationPopup amMarineLocationPopup: amMarineLocationPopupList) {
             Date dateModified = dateUtils.convertToBuTimeZone(amMarineLocationPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
-            amMarineLocationPopup.setDateModifiedForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
+            if (!isNull(dateModified)) {
+                amMarineLocationPopup.setDateModifiedForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
+            }
         }
     }
     

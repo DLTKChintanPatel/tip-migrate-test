@@ -4125,7 +4125,7 @@ public class AuditService {
                 tipPopupMapUtilService.getCommonAmPopupDataFetchMap(request),
                 "amsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if (ListUtils.isListNullOrEmpty(amMarineLocationPopupList)) {
+        if (ListUtils.isListNullOrEmpty(amMarineLocationPopupList) && !request.isFromReport()) {
             AmMarineLocationPopup amMarineLocationPopup = new AmMarineLocationPopup();
             setDefaultValForAaMarineLocationPopup(amMarineLocationPopup,request);
             amMarineLocationPopupList.add(amMarineLocationPopup);
