@@ -3,7 +3,7 @@ import { TIP_POPUP_IDS } from "../../../common/enums-angular"
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const amMarineIndustryLocationPopup: TipPopupUiElement = {
-    "popupId":      0,
+    "popupId":      TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP,
     "popupTitle":   "AM_MARINE_LOCATION_POPUP_TITLE",
     "model":        "amMarineLocationPopupList",
     "moduleType":   "AM",
@@ -106,7 +106,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "radioGroupOptions":    [
                                                                             {
                                                                                 "displayValue": 'Aft',
-                                                                                "displayKey": 'T'
+                                                                                "displayKey": 'A'
                                                                             },
                                                                             {
                                                                                 "displayValue": '@',

@@ -1623,7 +1623,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                             this.updateAmRecordOnSave(params1.amRecord);
                             this.updateAmRecordOnComplete(params1.amRecord);
                             this.auditResultService.createOrUpdateAudit(params1).subscribe(data1 => {
-                                if (data1.message == "POPUP_MUST_COMPELETE_BEFORE_COMPLETION") {
+                                if (data1?.message == "POPUP_MUST_COMPELETE_BEFORE_COMPLETION") {
                                     this.tipSharedService.messageDialogBoxService.show("POPUP_MUST_COMPELETE_BEFORE_COMPLETION", this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     if (data1.message) {

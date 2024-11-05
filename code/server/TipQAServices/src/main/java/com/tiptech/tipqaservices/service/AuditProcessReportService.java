@@ -424,35 +424,16 @@ public class AuditProcessReportService {
         TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue()
                 ,amRecord.getAmsn(), null, true, amRecord.getBusinessUnit());
         TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
-        updateReportDateAndRadioFields(popupData.getAmMarineLocationPopupList());
+        updateReportDate(popupData.getAmMarineLocationPopupList());
         List<AmMarineLocationPopup> amMarineLocationPopupList = popupData.getAmMarineLocationPopupList();
         return amMarineLocationPopupList;
     }
 
-    public void updateReportDateAndRadioFields(List<AmMarineLocationPopup> amMarineLocationPopupList) {
-        HashMap<String, String> propertyMap = buildPropertyMap();
-        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+    public void updateReportDate(List<AmMarineLocationPopup> amMarineLocationPopupList) {
         for (AmMarineLocationPopup amMarineLocationPopup: amMarineLocationPopupList) {
-            amMarineLocationPopup.setAftForwardFrameValForReport(propertyMap.get(amMarineLocationPopup.getAftForwardFrame()));
-            amMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(amMarineLocationPopup.getAboveBelowDeckLevel()));
-            amMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(amMarineLocationPopup.getPortCentStarbFrame()));
             Date dateModified = dateUtils.convertToBuTimeZone(amMarineLocationPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
             amMarineLocationPopup.setDateModifiedForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
         }
-    }
-
-    public HashMap<String, String> buildPropertyMap() {
-        HashMap<String, String> valueMap = new HashMap<>();
-        valueMap.put("A", "Above");
-        valueMap.put("B", "Below");
-        valueMap.put("P", "Port");
-        valueMap.put("C", "CL");
-        valueMap.put("S", "Stbd");
-        valueMap.put("T", "Aft");
-        valueMap.put("@", "@");
-        valueMap.put("F", "Fwd");
-        valueMap.put("N", "N/A");
-        return valueMap;
     }
     
     private void fillIdentificationData(List<LabelValuePairDTO> headerContents, AmRecord amRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
