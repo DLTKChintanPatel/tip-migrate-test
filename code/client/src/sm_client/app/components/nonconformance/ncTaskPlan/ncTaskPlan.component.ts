@@ -14,11 +14,11 @@ import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
 import $log from 'hlog';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import lodash, { List } from 'lodash';
+import lodash from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
-import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -221,15 +221,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.ncDomainData = this.domain.getNcData();
         this.ncPwAdmin = this.ncDomainData.ncPwadminObject;
         this.ncType = this.ncDomainData.ncTypeObject;
-        //TEST DATA
-        // this.ncType.consolidateTaskPlan = 'T';
-        // this.ncPwAdmin.allowMarkTaskComplete = 'T';
-        // this.ncPwAdmin.allowMarkInspectComplete = 'F';
-        // this.ncPwAdmin.allowRemoveTaskComplete = 'T';
-        // this.ncPwAdmin.allowTaskEditOutOfSeq = 'F'
-        //TEST DATA
-        // this.ncType.validateAssignedToDueDateWd = 'T';
-        // this.ncType.validateAssignedToDueDateWcl = 'T';
         this.ncRecord = this.ncDomainData.ncRecord;
         if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
@@ -452,36 +443,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         };
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
-            this.isRowUpdated = true;
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }
         };
-        gridConfig.onRowUpdating = (e) =>{
-            $log.info('onRowUpdating', e);
-            let oldAssignTo = e.oldData.assignTo;
-            if ((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo) {
-                let params: NcBaseDTO = {
-                    "loginId":      e.newData.assignTo,
-                    "businessUnit": this.userData.businessUnit
-                };
 
-                firstValueFrom(this.ncTaskPlanService.validateAssignToDataForNc(params)).then(data =>{
-                    if (data.message) {
-                        if (data.message.includes("INVALID")) {
-                            e.key.assignTo = oldAssignTo;
-                            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            e.cancel = Promise.resolve(true);
-                        }
-                    } else {
-                        this.skipDateActionDueValidation = true;
-                        e.cancel = Promise.resolve(false);
-                    }
-                }). catch(() => Promise.resolve(true));
-            } else {
-                e.cancel = Promise.resolve();
-            }
-        };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.row) {
@@ -489,13 +455,18 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     e.editorOptions.readOnly = true;
                 }
             }
-
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isRowUpdated) {
                     this.saveButtonClick();
                 }
             };
-
+            e.editorOptions.onValueChanged = (args: any) => {
+                if(!isNullOrUndefined(e.dataField)) {
+                    $log.info(e.dataField, ' value changed');
+                    e.row.data[e.dataField] = this.processValue(args.value);
+                    this.isRowUpdated = true;
+                }
+            };
         };
 
         gridConfig.onEditingStart = (e) =>{
@@ -522,7 +493,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 isEditable = false;
             }
             console.log("editAccess ---> clicked on date action due", editAccess);
-            if (editAccess) {
+            if((this.gridKey?.tpsn != clickedRow?.tpsn) && (this.taskPlanTextChanged || this.resultTextChanged || this.isRowUpdated)) {
+                e.cancel = true;
+            } else if(!isEditable || !editAccess) {
+                e.cancel = true;
+            } else {
                 if (this.checkNcInWaitingStatus(this.ncRecord.ncStatus) && !this.recordIsViewOnly && isEditable) {
                     if (e.column.dataField === 'inspectComplete' && e.data.inspectCompleteIsEditable) {
                         $log.info(' Before inspectComplete', e.data.inspectComplete);
@@ -545,12 +520,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         }
                     }
                 }
-            } else {
-                e.cancel = true;
-            }
-
-            if(!isEditable) {
-                e.cancel = true;
             }
         };
         gridConfig.onCellPrepared = (e) =>{
@@ -599,6 +568,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         };
 
         return gridConfig;
+    }
+
+    processValue(value: any) {
+        if(typeof value === 'boolean') {
+            return value ? 'T' : 'F';
+        } else {
+            return value;
+        }
     }
 
     loadTaskPlanGrid(isSortGridData: boolean = false): void {
@@ -1712,6 +1689,46 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     canEditAssignTo(data: NcTaskPlanExtended) {
         return data && data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit && !this.isTaskInspectionComplete(data);
+    }
+
+    assignToChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        let oldAssignTo: string = this.gridKey.assignTo;
+        if(!isNullOrUndefined(e.value) && oldAssignTo != e.value) {
+            this.validateAssignTo(e.value).then(isValid => {
+                let dataGrid = this.ncTaskPlanGrid.getGridInstance();
+                if(isValid) {
+                    options.data.assignTo = e.value;
+                    this.gridKey.assignTo = e.value;
+                    this.isRowUpdated = true;
+                    this.skipDateActionDueValidation = true;
+                    dataGrid.selectRowsByIndexes([options.rowIndex]);
+                } else {
+                    options.data.assignTo = oldAssignTo;
+                    dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "assignTo"));
+                    dataGrid.editCell(options.rowIndex, "assignTo");
+                }
+            });
+        }
+    }
+
+    validateAssignTo(newAssignTo: string): Promise<boolean> {
+        let params: NcBaseDTO = {
+            "loginId":      newAssignTo,
+            "businessUnit": this.userData.businessUnit
+        };
+        return new Promise<boolean>(resolve => {
+            this.ncTaskPlanService.validateAssignToDataForNc(params).subscribe(data => {
+                if (data.message) {
+                    if (data.message.includes("INVALID")) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            resolve(false);
+                        });
+                    }
+                } else {
+                    resolve(true);
+                }
+            });
+        });
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {

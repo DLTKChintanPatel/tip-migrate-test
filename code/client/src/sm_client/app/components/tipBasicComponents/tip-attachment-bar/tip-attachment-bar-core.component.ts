@@ -127,7 +127,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
     const fieldsToCheck: (keyof TipAttachmentSettings)[] = ["attachmentGrp", "attachmentGrpList", "businessUnit", "moduleType"];
     return (changes["refreshCount"] || Boolean(fieldsToCheck.find(field => Boolean(changes[field]))))
       && (this.moduleType != this.loadedAttachmentCoreSettings.moduleType
-        || this.businessUnit != this.loadedAttachmentCoreSettings.moduleType
+        || this.businessUnit != this.loadedAttachmentCoreSettings.businessUnit
         || this.attachmentGrpList != this.loadedAttachmentCoreSettings.attachmentGrpList
         || this.attachmentGrp != this.loadedAttachmentCoreSettings.attachmentGrp);
   }
