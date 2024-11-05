@@ -13146,5 +13146,5 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isReportDownloadButtonDisabled(): boolean {
         return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
-      }
+    }
 }
