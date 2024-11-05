@@ -349,7 +349,7 @@ export function gridDoubleClick(e) {
 		setTimeout(function () {
 			component.clickTime = 0; component.clickCount = 0;
 		}, 350);
-	} else if(component.clickCount == 2) {
+	} else if (component.clickCount == 2) {
 		// Check your click interval.
 		if (((new Date().getTime()) - component.clickTime) < 300) {
 			//Double click code
