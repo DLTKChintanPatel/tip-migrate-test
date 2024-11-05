@@ -2111,7 +2111,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].SERIAL_NUMBER}}</label>
-                                        <input id='shopFloorExecution43' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.serialNumber" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
+                                        <input id='shopFloorExecution43' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.serialNumber || ''" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
                                     </div>
                                 </div>
                             </div>
