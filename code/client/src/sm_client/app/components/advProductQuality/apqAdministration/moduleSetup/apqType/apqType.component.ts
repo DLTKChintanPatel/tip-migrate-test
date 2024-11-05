@@ -390,6 +390,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
             "scheduleAutomation":        'M',
             "nextRunDate":               null,
             "validateAssignedToDueDateWp": 'F',
+            "requireCommentOnDateExtended": 'F',
         };
     }
 
