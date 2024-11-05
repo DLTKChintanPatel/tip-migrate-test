@@ -2,7 +2,6 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
@@ -14,6 +13,8 @@ import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservic
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { ExtendedNonconform } from "../nonconformanceCommon.controller";
 import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { Observable } from "rxjs";
+import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -48,7 +49,7 @@ export class NcTaskPlanService {
         return this.angularDataService.getNcTaskPlanTemplate(request).pipe(map(result => result.body));
     }
 
-    validateAssignToDataForNc(request: NcBaseDTO) {
+    validateAssignToDataForNc(request: NcBaseDTO): Observable<ValidationAssignToDataResponseDTO> {
         return this.angularDataService.validateAssignToData(request);
     }
 
