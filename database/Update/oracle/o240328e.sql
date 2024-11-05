@@ -19,6 +19,8 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 	table_not_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+	already_not_null EXCEPTION;
+	PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 
 BEGIN
 	filename := 'o240328e';
@@ -42,6 +44,7 @@ BEGIN
 			EXCEPTION
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
+		  		WHEN already_not_null THEN NULL;
 			END;
 		
 			BEGIN
@@ -51,6 +54,7 @@ BEGIN
 			EXCEPTION
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
+		  		WHEN already_not_null THEN NULL;
 			END;
 		
 			BEGIN
@@ -60,6 +64,7 @@ BEGIN
 			EXCEPTION
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
+		  		WHEN already_not_null THEN NULL;
 			END;
 		
 			BEGIN
@@ -69,6 +74,7 @@ BEGIN
 			EXCEPTION
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
+		  		WHEN already_not_null THEN NULL;
 			END;
 			
 			-- ----------------------------------------------------------------------
