@@ -17,7 +17,7 @@ import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_c
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
@@ -33,6 +33,7 @@ import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/commo
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import { element } from 'angular';
 
 @Component({
     selector: 'tm-class',
@@ -679,6 +680,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         }
         return true;
     }
+
     checkValidInstructorId() {
         let params = {
             "personnelId":    this.record.instructorId,
@@ -686,12 +688,19 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         };
         this.angularDataService.findPersonnelIdList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus('tmClass7'));
+                this.showWarningMessage(this.lang[data.message]);
             } else if(!data.personnelIdList || data.personnelIdList.length == 0) {
-                let warningMessage = this.getVariMessage('PLEASE_ENTER_A_VALID_INSTRUCTOR_ID');
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus('tmClass7'));
-                
+                this.showWarningMessage('PLEASE_ENTER_A_VALID_INSTRUCTOR_ID', 'tmClass7');
+            }
+        });
+    }
+
+    showWarningMessage(warningMessage: string, elementId?: string) {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+            if(!isNullOrEmptyZeroAsNotNull(elementId)) {
+                setTimeout(() => {
+                    this.doFocus(elementId);
+                 }, 100);
             }
         });
     }
