@@ -84,7 +84,7 @@
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" *ngIf="!massDataEntry && !isFromUIConfig">
             <li *ngFor="let item of domain.partList"><a (click)="onGetPart(item)">PN : {{item.partNo}} &nbsp;&nbsp;&nbsp;&nbsp; Desc : {{item.partDesc}}</a></li>
         </ul>  
-        <form id="sfeTcDetailFrom" name="sfeTcDetailFrom" (keyup)="continueWithoutSaving = false"  novalidate>  
+        <form id="sfeTcDetailFrom" name="sfeTcDetailFrom"  novalidate>  
             <div *ngIf="!massDataEntry">
                 <div class="row">
                     <div class="col-sm-12">
@@ -511,22 +511,6 @@
 
 <tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
 
-
-<!--Saving Confirmation-->
-<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" attr.title="{{vari[0].SERIAL_SELECT_WARNING }} {{vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
-                {{warningMessage}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton57' class="btn btn-primary" type="button" data-dismiss="modal" (click)="changeState()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
-                <button id='tcDetailButton58' class="btn btn-primary" type="button" data-dismiss="modal"  attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <!-- Prior step incomplete warning -->
 <div class="modal2" #incompleteOpModalTcDetail id="incompleteOpModalTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
