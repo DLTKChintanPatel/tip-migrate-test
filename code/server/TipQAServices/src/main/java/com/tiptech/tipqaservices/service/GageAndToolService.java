@@ -2547,7 +2547,7 @@ public class GageAndToolService {
             }
         }
         gtMaster.setEscCalibLoginid(null);
-        Boolean setEscalationDate = shouldSetEscalationDate(request.getSupplierScreenInfo().getSupplier(), request.getBusinessUnit(), trasnactionType);
+        Boolean setEscalationDate = shouldSetEscalationDate(request.getSupplierScreenInfo(), request.getBusinessUnit(), trasnactionType);
         if (setEscalationDate) {
             Date escCalibDate = assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
             if (!isNull(escCalibDate)) {
@@ -2578,9 +2578,9 @@ public class GageAndToolService {
      * then do not set escalation date.
      * Otherwise, set date.
      */
-    private Boolean shouldSetEscalationDate(String supplier, String businessUnit, Enum transactionType){
+    private Boolean shouldSetEscalationDate(CheckOutToSupScreenInfoObj supplierScreenInfo, String businessUnit, Enum transactionType){
         if(transactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER)) {
-            GVendor gVendor = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
+            GVendor gVendor = supplierDAO.getSupplier(supplierScreenInfo.getSupplier(), businessUnit, userService.getParentBusinessUnit(businessUnit));
             return gVendor.getSuppressEscalationEmail().equalsIgnoreCase("F");
         }
         return true;
@@ -2837,6 +2837,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Date dateOfExpectedReturn = assetManagementService.calculateToolDueDate(gtTypeMain.getBusinessUnit(), null, gtTypeMain);
+        dateOfExpectedReturn = dateUtils.convertToUTCTimezone(dateOfExpectedReturn, "UTC");
         response.setDateOfExpectedReturn(dateOfExpectedReturn);
         return response;
     }

@@ -61,7 +61,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.stateChanging = false;
         this.domain.invalidPassword = true;
         this.domain.clearTab();
-        if (this.name == 'checkOutTransaction' && !this.domain.transactionDate) {
+        if (this.name == 'checkOutTransaction') {
             this.checkOutTransactionService.getCurrentDBTime().subscribe(data => {
                 if (data.message) {
                     this.domain.transactionDate = new Date();
@@ -402,7 +402,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                         this.removeTransactionFromCheckOut();
                         if (data.dateSent && data.dateOfExpectedReturn) {
                             this.domain.transactionDate = frmtDateToDate(data.dateSent);
-                            this.domain.dateOfExpectedReturn = frmtDateToDateWithoutTime(data.dateOfExpectedReturn);
+                            this.domain.dateOfExpectedReturn = frmtDateToDate(data.dateOfExpectedReturn);
                         }
                         this.resetScreenData(lodash.size(this.domain.originalTreeListData) > 0);
                     }
@@ -462,8 +462,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_DATE_OF_EXPECTED_RETURN'));
             return false;
         }
-        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateTaken);
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateOfExpectedReturn);
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailedWithoutAmPm(this.domain.outByEmployeeInfo.dateTaken);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = dateToFrmtDateDetailedWithoutAmPm(this.domain.outByEmployeeInfo.dateOfExpectedReturn);
         return true;
     }
 
@@ -725,14 +725,14 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.byTransCommentEditable = commentEditable;
 
         this.domain.outByEmployeeInfo = {};
-        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDate(this.domain.transactionDate);
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailedWithoutAmPm(this.domain.transactionDate);
         this.domain.outByEmployeeInfo.commentsText = "";
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(this.domain.dateOfExpectedReturn) : null;
 
         this.domain.outToSupplierInfo = {};
-        this.domain.outToSupplierInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
+        this.domain.outToSupplierInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.transactionDate);
         this.domain.outToSupplierInfo.commentsText = "";
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToSupplierInfo.poReleaseNum = 0;
         this.domain.supplierName = null;
 
