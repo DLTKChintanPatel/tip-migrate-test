@@ -699,18 +699,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     refocusGridRow(focusedRowData: ApqTaskPlanDTO, focusedCellKey: string, shouldEditCell: boolean = false): void {
-        let dataGrid = this.apqTaskPlanGrid.getGridInstance();
-        let index = dataGrid.getRowIndexByKey(focusedRowData);
-        this.selectedApqTaskPlanRowIndex = index;
-        dataGrid.selectRowsByIndexes([index]);
-
-        if(!isNullOrEmpty(focusedCellKey)) {
-            dataGrid.focus(dataGrid.getCellElement(index, focusedCellKey));
-            if(shouldEditCell) {
-                dataGrid.editCell(index, focusedCellKey);
-            }
-        }
         this.isGridRowForceSelected = true;
+        this.apqTaskPlanGrid.refocusGridRow(focusedRowData, focusedCellKey, shouldEditCell);
+        this.selectedApqTaskPlanRowIndex = this.apqTaskPlanGrid.getSelectedRowIndex(focusedRowData);
     }
 
     setCurrentSelectedTask(newUpdatedTaskList: ApqTaskPlanDTO[]) {
