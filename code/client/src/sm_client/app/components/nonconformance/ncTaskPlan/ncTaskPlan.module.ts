@@ -9,6 +9,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { NcTaskPlanComponent } from "./ncTaskPlan.component";
 import { NcTaskPlanState } from "./ncTaskPlan.state";
+import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
     imports: [
@@ -21,6 +22,7 @@ import { NcTaskPlanState } from "./ncTaskPlan.state";
         ReassigneeFindFormModule,
         DxTextBoxModule,
         DxNumberBoxModule,
+        TipTaskPlanCommonModule,
         UIRouterModule.forChild({
           states: [
             NcTaskPlanState
