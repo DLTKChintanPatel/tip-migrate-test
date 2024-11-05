@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <div class="col-sm-2 pull-right">
-                    <button id='shopFloorExecutionButton4' class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="!isRecordSelected() || isCurrentSelectedWorkOrderInProcessOfChangeEvent()">
+                    <button id='shopFloorExecutionButton4' class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="isReportDownloadButtonViewOnly() || isCurrentSelectedWorkOrderInProcessOfChangeEvent()">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </button>
                     <button id='shopFloorExecutionButton5' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
