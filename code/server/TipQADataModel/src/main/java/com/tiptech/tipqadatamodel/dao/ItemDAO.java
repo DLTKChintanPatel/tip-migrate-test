@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExtAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
+import com.tiptech.tipqadatamodel.domain.GPnToOperationAudit;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
@@ -4980,5 +4981,13 @@ public class ItemDAO extends BaseDAO {
                 .orderBy(builder.asc(auditRoot.get(EnumTypes.FIELD_NAME.REVISION.getValue())));
 
         return session.createQuery(criteriaQuery).getResultList();
+    }
+
+    @Transactional
+    public List<GPnToOperationAudit> getPnToOperationAuditList(String businessUnit, String partNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue(), businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, EnumTypes.FIELD_NAME.PART_NUMBER.getValue(), partNumber));
+        return queryList(GPnToOperationAudit.class, conditions);
     }
 }

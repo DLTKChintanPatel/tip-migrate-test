@@ -154,6 +154,11 @@ export class ItemMasterOpportunityCountService {
                 "dataType": "date",
                 "cssClass": 'readonly'
             },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang['REVISION']
+            }
         ];
         return columns;
     }
