@@ -643,11 +643,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             
             this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, this.isSaveButtonClicked, true);
         } else {
-			this.isSelectionForceChanged = true;
-			
-			const dataGrid = this.caTaskPlanGrid.getGridInstance();
-			const index = dataGrid.getRowIndexByKey(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
-			dataGrid.selectRowsByIndexes([index]);
+			this.isSelectionForceChanged = true;			
+			this.caTaskPlanGrid.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
 		}
     }
 

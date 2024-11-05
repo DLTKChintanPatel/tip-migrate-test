@@ -301,7 +301,7 @@ export class GridComponent implements OnInit, OnChanges {
 		return this.gridConfig.selection.mode == 'single' ? null : this.gridConfig.selection.selectAllMode ? this.gridConfig.selection.selectAllMode : 'allPages';
 	}
 
-	refocusGridRow(focusedRowData: any, focusedCellKey: string, shouldEditCell: boolean): void {
+	refocusGridRow(focusedRowData: any, focusedCellKey?: string, shouldEditCell?: boolean): void {
 		const index = this.getSelectedRowIndex(focusedRowData);
 		const gridInstance = this.getGridInstance();
 
