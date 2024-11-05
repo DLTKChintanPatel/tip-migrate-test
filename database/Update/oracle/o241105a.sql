@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
    date: 11/05/2024
-   versions: 10.18
+   versions: 10.19
    issue: 2265826
    desc: Add column CUSTOMER_NAME_VALIDATE to AM_TYPE table and columns CUSTOMER_NAME_VALIDATE, LOCK_CUSTOMER_NAME to APQ_TYPE, APQ_TYPE_HIST, 
          CA_TYPE, CA_TYPE_HIST, CM_TYPE, CM_TYPE_HIST, FME_TYPE, FME_TYPE_HIST, NC_TYPE, NC_TYPE_HIST, RSK_TYPE, RSK_TYPE_HIST tables. 
