@@ -3053,7 +3053,10 @@ public class InterfaceToTipQaDataService {
             /*Work Order BOM*/
             if (shouldProcessWoBom) {
 //                response = processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
+                long  time = System.currentTimeMillis();
                 response = processAgentBom(interfaceAgentLogDTO, true);
+                time = System.currentTimeMillis() - time;
+                System.out.println("TOTAL BOM EXECUTION TIME: " + time);
             }
 
             // Wo Operations
