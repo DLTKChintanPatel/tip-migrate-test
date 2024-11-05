@@ -4047,13 +4047,17 @@ public class NonconformanceService {
             nonconformanceDAO.saveOrUpdateObjects(saveOrUpdateList);
 
            if(isNewNc) {
+               List<Long> modLinkTransactSns = new ArrayList<>();
                for(NcSerialMaster serial: saveOrUpdateList) {
                    if(serial != null && serial.getModLinkFrom() != null && serial.getModLinkFrom().equals("IP")) {
-                       IpTransact ipTransact = transactionDAO.getIpTransact(serial.getBusinessUnit(), serial.getModLinkTransactSn());
-                       ipTransact.setChildNcsn(ncsn);
-                       transactionDAO.saveIpTransact(ipTransact);
+                       modLinkTransactSns.add(serial.getModLinkTransactSn());
                    }
                }
+               List<IpTransact> ipTransacts = transactionDAO.getIpTransactList(businessUnit, modLinkTransactSns);
+               for(IpTransact ipTransact : ipTransacts) {
+                   ipTransact.setChildNcsn(ncsn);
+               }
+               transactionDAO.saveOrUpdateObjects(ipTransacts);
            }
 
 
@@ -10103,9 +10107,10 @@ public class NonconformanceService {
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         boolean isDefaultSet = false;
-        if (ListUtils.isListNullOrEmpty(ncCustInterfacePopupList)) {
+        if (ListUtils.isListNullOrEmpty(ncCustInterfacePopupList)  && !request.isFromReport()) {
+            isDefaultSet = true;
             NcCustInterfacePopup ncCustInterfacePopup = new NcCustInterfacePopup();
-            setDefaultValForNcCustInterfacePopup(ncCustInterfacePopup, request, isDefaultSet);
+            setDefaultValForNcCustInterfacePopup(ncCustInterfacePopup, request);
             ncCustInterfacePopupList.add(ncCustInterfacePopup);
         }
         response.setNcCustInterfacePopupList(ncCustInterfacePopupList);
@@ -10113,27 +10118,25 @@ public class NonconformanceService {
         return response;
     }
 
-    private void setDefaultValForNcCustInterfacePopup(NcCustInterfacePopup ncCustInterfacePopup,TipPopupRequestDTO request, boolean isDefaultSet) {
-        ncCustInterfacePopup.setNcLetter(request.getLetter());
+    private void setDefaultValForNcCustInterfacePopup(NcCustInterfacePopup ncCustInterfacePopup,TipPopupRequestDTO request) {
         ncCustInterfacePopup.setBusinessUnit(request.getBusinessUnit());
-        if (!request.isFromReport()) {
-            ncCustInterfacePopup.setNcsn(request.getModuleSn());
-            ncCustInterfacePopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
-            ncCustInterfacePopup.setCustIntReqAffected("N/A");
-            ncCustInterfacePopup.setFieldObservable("N/A");
-            ncCustInterfacePopup.setContractMaterial("N/A");
-            ncCustInterfacePopup.setFractureCritical("N/A");
-            ncCustInterfacePopup.setWindSweftSurfaceMaterial("N/A");
-            ncCustInterfacePopup.setCoordination("N/A");
-            ncCustInterfacePopup.setAfunction("N/A");
-            ncCustInterfacePopup.setLife("N/A");
-            ncCustInterfacePopup.setSafety("N/A");
-            ncCustInterfacePopup.setInterfac("N/A");
-            isDefaultSet = populateDefaultCodesForNcCustInterfacePopup( ncCustInterfacePopup);
-        }
+        ncCustInterfacePopup.setNcLetter(request.getLetter());
+        ncCustInterfacePopup.setNcsn(request.getModuleSn());
+        ncCustInterfacePopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
+        ncCustInterfacePopup.setCustIntReqAffected("N/A");
+        ncCustInterfacePopup.setFieldObservable("N/A");
+        ncCustInterfacePopup.setContractMaterial("N/A");
+        ncCustInterfacePopup.setFractureCritical("N/A");
+        ncCustInterfacePopup.setWindSweftSurfaceMaterial("N/A");
+        ncCustInterfacePopup.setCoordination("N/A");
+        ncCustInterfacePopup.setAfunction("N/A");
+        ncCustInterfacePopup.setLife("N/A");
+        ncCustInterfacePopup.setSafety("N/A");
+        ncCustInterfacePopup.setInterfac("N/A");
+        populateDefaultCodesForNcCustInterfacePopup( ncCustInterfacePopup);
     }
 
-    private boolean populateDefaultCodesForNcCustInterfacePopup(NcCustInterfacePopup ncCustInterfacePopup) {
+    private void populateDefaultCodesForNcCustInterfacePopup(NcCustInterfacePopup ncCustInterfacePopup) {
         List<Long> codeTypeSnList = Arrays.asList(
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_END_CATEGORY.getValue(),
                 EnumTypes.G_DLL_CODE_TYPE_SN.NC_CUST_INTERFACE_POPUP_CLASS_CODE.getValue(),
@@ -10141,7 +10144,7 @@ public class NonconformanceService {
         );
         List<GDllCodes> gDllCodesForNcConclusion = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(codeTypeSnList, userInfo.getBusinessUnit());
         if(ListUtils.isListNullOrEmpty(gDllCodesForNcConclusion)) {
-            return false;
+            return;
         }
 
         for(Long codeTypeSn: codeTypeSnList) {
@@ -10159,7 +10162,6 @@ public class NonconformanceService {
                 }
             }
         }
-        return true;
     }
 
     public BaseDTO saveNcCustInterfacePopupData(TipPopupRequestResponseDTO request) {

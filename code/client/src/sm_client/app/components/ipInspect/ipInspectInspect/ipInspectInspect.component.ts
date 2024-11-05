@@ -1428,8 +1428,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
+            "businessUnit":        this.domain.selectedCriteria ? this.domain.selectedCriteria.businessUnit : "",
+            "attachmentGrp":       this.domain.selectedCriteria ? this.domain.selectedCriteria.attachmentGrp : 0,
             "viewingDoc":          false
         };
         this.resultRemarksAttachSettings = {
@@ -1439,7 +1439,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.domain.selectedCriteria ? this.domain.selectedCriteria.businessUnit : "",
             "attachmentGrp":       this.domain.selectedCriteria ? this.domain.selectedCriteria.resultAttachmentGrp : 0,
             "viewingDoc":          false
         };

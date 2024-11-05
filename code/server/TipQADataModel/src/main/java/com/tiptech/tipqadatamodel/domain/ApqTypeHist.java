@@ -87,6 +87,7 @@ public class ApqTypeHist extends DomainBase {
     private Date nextRunDate;
 
     private String validateAssignedToDueDateWp;
+    private String requireCommentOnDateExtended;
 
     public long getApqTypePk() {
         return apqTypePk;
@@ -654,5 +655,13 @@ public class ApqTypeHist extends DomainBase {
 
     public void setValidateAssignedToDueDateWp(String validateAssignedToDueDateWp) {
         this.validateAssignedToDueDateWp = validateAssignedToDueDateWp;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
