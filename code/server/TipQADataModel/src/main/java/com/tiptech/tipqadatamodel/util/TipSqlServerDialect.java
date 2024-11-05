@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import java.sql.Types;
+
 import org.hibernate.dialect.DatabaseVersion;
 import org.hibernate.dialect.SQLServerDialect;
 import org.hibernate.type.descriptor.jdbc.JdbcType;
@@ -55,6 +56,41 @@ public class TipSqlServerDialect extends SQLServerDialect {
                 scale,
                 jdbcTypeRegistry
         );
+    }
+
+
+    @Override
+    public String columnType(int sqlTypeCode) {
+
+        switch (sqlTypeCode) {
+            case Types.BLOB:
+                return "varbinary(MAX)";
+            case Types.CLOB:
+                return "nvarchar(MAX)";
+            case Types.INTEGER:
+            case Types.SMALLINT:
+            case Types.TINYINT:
+            case Types.BIGINT:
+            case Types.DECIMAL:
+            case Types.NUMERIC:
+            case Types.DOUBLE:
+            case Types.BOOLEAN:
+            case Types.REAL:
+                return "numeric($p,$s)";
+            case Types.CHAR:
+            case Types.NCHAR:
+            case Types.VARCHAR:
+            case Types.NVARCHAR:
+                return "nvarchar($l)";
+            case Types.LONGNVARCHAR:
+            case Types.LONGVARCHAR:
+                return "ntext";
+            case Types.TIMESTAMP:
+            case Types.TIME:
+                return "datetime";
+            default:
+                return super.columnType(sqlTypeCode);
+        }
     }
 
 }
