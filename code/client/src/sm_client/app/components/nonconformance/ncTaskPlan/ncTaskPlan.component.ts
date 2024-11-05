@@ -31,7 +31,6 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
@@ -209,15 +208,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.ncDomainData = this.domain.getNcData();
         this.ncPwAdmin = this.ncDomainData.ncPwadminObject;
         this.ncType = this.ncDomainData.ncTypeObject;
-        //TEST DATA
-        // this.ncType.consolidateTaskPlan = 'T';
-        // this.ncPwAdmin.allowMarkTaskComplete = 'T';
-        // this.ncPwAdmin.allowMarkInspectComplete = 'F';
-        // this.ncPwAdmin.allowRemoveTaskComplete = 'T';
-        // this.ncPwAdmin.allowTaskEditOutOfSeq = 'F'
-        //TEST DATA
-        // this.ncType.validateAssignedToDueDateWd = 'T';
-        // this.ncType.validateAssignedToDueDateWcl = 'T';
         this.ncRecord = this.ncDomainData.ncRecord;
         if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
@@ -483,7 +473,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 isEditable = false;
             }
             console.log("editAccess ---> clicked on date action due", editAccess);
-            if ((this.gridKey?.tpsn != clickedRow?.tpsn) && (this.taskPlanTextChanged || this.resultTextChanged || this.isRowUpdated)) {
+            if((this.gridKey?.tpsn != clickedRow?.tpsn) && (this.taskPlanTextChanged || this.resultTextChanged || this.isRowUpdated)) {
                 e.cancel = true;
             } else if(!isEditable || !editAccess) {
                 e.cancel = true;
@@ -1657,14 +1647,15 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let oldAssignTo: string = this.gridKey.assignTo;
         if(!isNullOrUndefined(e.value) && oldAssignTo != e.value) {
             this.validateAssignTo(e.value).then(isValid => {
+                let dataGrid = this.ncTaskPlanGrid.getGridInstance();
                 if(isValid) {
                     options.data.assignTo = e.value;
                     this.gridKey.assignTo = e.value;
                     this.isRowUpdated = true;
                     this.skipDateActionDueValidation = true;
+                    dataGrid.selectRowsByIndexes([options.rowIndex]);
                 } else {
                     options.data.assignTo = oldAssignTo;
-                    let dataGrid = this.ncTaskPlanGrid.getGridInstance();
                     dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "assignTo"));
                     dataGrid.editCell(options.rowIndex, "assignTo");
                 }
