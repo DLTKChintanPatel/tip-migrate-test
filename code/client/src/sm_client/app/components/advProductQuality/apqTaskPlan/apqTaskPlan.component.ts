@@ -113,6 +113,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
     taskPlanGridDataCopy: ApqTaskPlanDTO[];  
+    isGridRowForceSelected: boolean;
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     zoomDataSource: any = {
@@ -163,6 +164,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     ngOnInit(): void {
         super.onInit();
+
+        this.isGridRowForceSelected = false;
 
         this.subscribeToEventQueueService( this.domain, "APQ_RECORD_CHANGED", () => {
             if (this.isModified) {
@@ -341,7 +344,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 console.log("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
                     this.selectedApqTaskPlanRowIndex = currentRow;
-                    if (this.isModified) {
+                    if (this.isModified && !this.isGridRowForceSelected) {
                         e.component.saveEditData().then( () => {
                             this.triggerTaskPlanSave().then( (isSaved) => {
                                 if (isSaved) {
@@ -352,6 +355,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                             });
                         } );
                     } else {
+                        this.isGridRowForceSelected = false;
                         this.updateViews();
                     }
                 }
@@ -706,6 +710,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 dataGrid.editCell(index, focusedCellKey);
             }
         }
+        this.isGridRowForceSelected = true;
     }
 
     setCurrentSelectedTask(newUpdatedTaskList: ApqTaskPlanDTO[]) {
