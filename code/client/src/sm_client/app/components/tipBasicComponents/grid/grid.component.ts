@@ -11,7 +11,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
 
 export type TipGridDxTemplates = {
@@ -301,10 +301,29 @@ export class GridComponent implements OnInit, OnChanges {
     return this.gridConfig.selection.mode == 'single' ? null : this.gridConfig.selection.selectAllMode ? this.gridConfig.selection.selectAllMode : 'allPages';
   }
 
+	refocusGridRow (focusedRowData: any, focusedCellKey: string, shouldEditCell: boolean): void {		
+		const index = this.getSelectedRowIndex(focusedRowData);
+		const gridInstance = this.getGridInstance();
+
+		gridInstance.selectRowsByIndexes([index]);
+
+        if (!isNullOrEmpty(focusedCellKey)) {
+            gridInstance.focus(gridInstance.getCellElement(index, focusedCellKey));
+            if(shouldEditCell) {
+                gridInstance.editCell(index, focusedCellKey);
+            }
+        }
+	}
+
+	getSelectedRowIndex (focusedRowData: any): number {
+		const dataGrid = this.getGridInstance();
+		return dataGrid.getRowIndexByKey(focusedRowData);
+	}
+
   static getCellElement(e: ColumnEditCellTemplateData) {
     return (e as any).cellTemplate as HTMLElement;
-  }
-  
+  } 
+	
 }
 
 export function gridDoubleClick ( e ) {
