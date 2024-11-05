@@ -43,16 +43,6 @@ public class RiResultSaveRequestDTO extends RequestDTO {
     private Boolean isFromNC;
     private String editClosedComment;
 
-    private String editClosedComment;
-
-    public String getEditClosedComment() {
-        return editClosedComment;
-    }
-
-    public void setEditClosedComment(String editClosedComment) {
-        this.editClosedComment = editClosedComment;
-    }
-
     public RiResultSaveRequestDTO() {
     }
 
