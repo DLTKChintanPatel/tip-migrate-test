@@ -95,6 +95,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     thisContext: CmTaskPlanComponent = this;
     navigatingBackToProcessing: boolean;
     taskPlanGridDataCopy: CmTaskPlanDTO[];
+	isGridRowForceSelected: boolean;
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -140,6 +141,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.taskPlanTemplateUpper = [];
         this.cmTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordCmType = null;
+		this.isGridRowForceSelected = false;
 
         this.subscribeToEventQueueService( this.domain, "CM_RECORD_CHANGED", () => {
             if (this.isModified) {
@@ -295,7 +297,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 console.log("Selection Changed: ", currentRow, this.selectedCmTaskPlanRowIndex);
                 if ( ( this.selectedCmTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     this.selectedCmTaskPlanRowIndex = currentRow;
-                    if (this.isModified) {
+                    if (this.isModified && !this.isGridRowForceSelected) {
                         e.component.saveEditData().then( () => {
                             this.triggerTaskPlanSave().then( (isSaved) => {
                                 if (isSaved) {
@@ -307,6 +309,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                             });
                         } );
                     } else {
+						this.isGridRowForceSelected = false;
                         this.updateViews();
                     }
                 }
@@ -521,17 +524,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     refocusGridRow(focusedRowData: CmTaskPlanDTO, focusedCellKey: string, shouldEditCell: boolean = false): void {
-        let dataGrid = this.cmTaskPlanGrid.getGridInstance();
-        let index = dataGrid.getRowIndexByKey(focusedRowData);
-        this.selectedCmTaskPlanRowIndex = index;
-        dataGrid.selectRowsByIndexes([index]);
-
-        if (!isNullOrEmpty(focusedCellKey)) {
-            dataGrid.focus(dataGrid.getCellElement(index, focusedCellKey));
-            if(shouldEditCell) {
-                dataGrid.editCell(index, focusedCellKey);
-            }
-        }
+		this.isGridRowForceSelected = true;
+        this.cmTaskPlanGrid.refocusGridRow(focusedRowData, focusedCellKey, shouldEditCell);
+        this.selectedCmTaskPlanRowIndex = this.cmTaskPlanGrid.getSelectedRowIndex(focusedRowData);
     }
 
     formatTaskPlanDatesToString(taskPlanList: CmTaskPlanDTO[]): void {
