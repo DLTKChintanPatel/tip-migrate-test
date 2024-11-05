@@ -113,6 +113,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
     taskPlanGridDataCopy: ApqTaskPlanDTO[];  
+    isGridRowForceSelected: boolean;
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     zoomDataSource: any = {
@@ -163,6 +164,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     ngOnInit(): void {
         super.onInit();
+
+        this.isGridRowForceSelected = false;
 
         this.subscribeToEventQueueService( this.domain, "APQ_RECORD_CHANGED", () => {
             if (this.isModified) {
@@ -280,7 +283,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 this.selectedApqTaskPlanRowIndex = this.selectedApqTaskPlanRowIndex ? this.selectedApqTaskPlanRowIndex : 0;
-                console.log("selecting from contentReady", this.selectedApqTaskPlanRowIndex);
+                $log.info("selecting from contentReady", this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex >= 0)
                     e.component.selectRowsByIndexes([this.selectedApqTaskPlanRowIndex]);
                 else if (this.apqTaskPlanGridData && this.apqTaskPlanGridData.length > 0) {
@@ -304,7 +307,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let currentRow = e.component.getRowIndexByKey( e.key );
-            console.log("onEditingStart: ", currentRow, this.selectedApqTaskPlanRowIndex);
+            $log.info("onEditingStart: ", currentRow, this.selectedApqTaskPlanRowIndex);
             if ( this.selectedApqTaskPlanRowIndex !== currentRow ) {
                 if (this.isModified && this.isTaskPlanGridCellUpdating) {
                     // if a record modified and we select an editing cell then selection event was triggering before update completed
@@ -312,7 +315,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     // so we will select the row after update is successful
                     this.indexNeedsToBeSelectedAfterUpdate = currentRow;
                 } else {
-                    console.log("selecting from Editing Start", currentRow);
+                    $log.info("selecting from Editing Start", currentRow);
                     e.component.selectRowsByIndexes([currentRow]);
                 }
             }
@@ -323,7 +326,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 } else if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
-                    console.log("cancel edit ", e.data);
+                    $log.info("cancel edit ", e.data);
                     e.cancel = true;
                 } else if ((e.column.dataField == 'dateCompleted' && !this.isOkToCompleteTask(this.currentSelectedTask))) {
                     e.cancel = true;
@@ -338,20 +341,21 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
-                console.log("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
+                $log.info("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
                     this.selectedApqTaskPlanRowIndex = currentRow;
-                    if (this.isModified) {
+                    if (this.isModified && !this.isGridRowForceSelected) {
                         e.component.saveEditData().then( () => {
                             this.triggerTaskPlanSave().then( (isSaved) => {
                                 if (isSaved) {
-                                    console.log("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
+                                    $log.info("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
                                     e.component.selectRowsByIndexes([currentRow]);
                                     this.updateViews();
                                 }
                             });
                         } );
                     } else {
+                        this.isGridRowForceSelected = false;
                         this.updateViews();
                     }
                 }
@@ -396,7 +400,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 lodash.merge(rowNeedsToBeUpdate, e.data);
             }
             if (this.indexNeedsToBeSelectedAfterUpdate != -1) {
-                console.log("selecting from Row Updated", this.selectedApqTaskPlanRowIndex);
+                $log.info("selecting from Row Updated", this.selectedApqTaskPlanRowIndex);
                 e.component.selectRowsByIndexes([this.indexNeedsToBeSelectedAfterUpdate]);
             }
             this.indexNeedsToBeSelectedAfterUpdate = -1;
@@ -695,17 +699,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     refocusGridRow(focusedRowData: ApqTaskPlanDTO, focusedCellKey: string, shouldEditCell: boolean = false): void {
-        let dataGrid = this.apqTaskPlanGrid.getGridInstance();
-        let index = dataGrid.getRowIndexByKey(focusedRowData);
-        this.selectedApqTaskPlanRowIndex = index;
-        dataGrid.selectRowsByIndexes([index]);
-
-        if(!isNullOrEmpty(focusedCellKey)) {
-            dataGrid.focus(dataGrid.getCellElement(index, focusedCellKey));
-            if(shouldEditCell) {
-                dataGrid.editCell(index, focusedCellKey);
-            }
-        }
+        this.isGridRowForceSelected = true;
+        this.apqTaskPlanGrid.refocusGridRow(focusedRowData, focusedCellKey, shouldEditCell);
+        this.selectedApqTaskPlanRowIndex = this.apqTaskPlanGrid.getSelectedRowIndex(focusedRowData);
     }
 
     setCurrentSelectedTask(newUpdatedTaskList: ApqTaskPlanDTO[]) {

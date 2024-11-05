@@ -44,7 +44,7 @@
             <column length="20" name="PLAN_REVISION"/>
         </property>
         <property name="operationCode" type="string">
-            <column length="15" name="OPERATION_CODE"/>
+            <column length="40" name="OPERATION_CODE"/>
         </property>
         <property name="linked" type="string">
             <column length="1" name="LINKED" not-null="true">
@@ -75,7 +75,7 @@
             </column>
         </property>
         <property name="seqSuppNum" type="string">
-            <column length="30" name="SEQ_SUPP_NUM">
+            <column length="50" name="SEQ_SUPP_NUM">
                 <comment>Module Sn or Supplier Number.</comment>
             </column>
         </property>
