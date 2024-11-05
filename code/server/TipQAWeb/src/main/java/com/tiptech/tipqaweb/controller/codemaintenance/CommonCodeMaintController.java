@@ -5752,14 +5752,8 @@ public class CommonCodeMaintController {
     @RequestMapping(value = "/cm/getPopupCodeSetupData", method = RequestMethod.PUT)
     public PopupSetupResponseDTO getPopupCodeSetupData(@RequestBody BaseRequestDTO request) {
         PopupSetupResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmGDllCodesMaint953"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                response = commonCodeMaintService.getPopupCodeSetupData(request);
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+            response = commonCodeMaintService.getPopupCodeSetupData(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new PopupSetupResponseDTO();
