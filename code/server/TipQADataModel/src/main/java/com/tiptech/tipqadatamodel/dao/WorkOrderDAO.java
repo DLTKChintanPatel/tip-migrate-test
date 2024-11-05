@@ -1246,6 +1246,14 @@ public class WorkOrderDAO extends BaseDAO {
             String showBatchOp,
             Long changeEventNumber,
             QueryOptionsDTO qOptions) {
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+        List<String> workOrdersWithQuote = new ArrayList<>();
+        for (String workOrder : workOrderList) {
+            workOrdersWithQuote.add(StringHelper.stringToSQLString(workOrder));
+        }
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
         sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN, \n");
@@ -1292,25 +1300,23 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, \n");
         sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n");               // 43
         sb.append("         (SELECT ORDER_QTY\n");
-        sb.append("          FROM G_WORK_ORDERS WO \n");
+        sb.append("          FROM G_WORK_ORDERS WO " + lockString + "\n");
         sb.append("          WHERE WO.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
             sb.append("            AND ((WO.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (WO.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
             sb.append("AND (WO.BUSINESS_UNIT IN (:businessUnitList)) \n");
         }
-        sb.append("          AND WO.WORK_ORDER in :workOrderList \n");
-//        sb.append("          AND WO.PLAN_NUMBER = :planNumber \n");
-//        sb.append("          AND WO.PLAN_REVISION = :planRevision \n");
-        sb.append("          ) AS WORK_ORDER_QTY,\n");                          // 44
+        sb.append("          ) AS WORK_ORDER_QTY,\n");//44
+
         sb.append("         (SELECT SUM (QTY_ACCEPTED + QTY_SCRAP) \n");
-        sb.append("          FROM IP_RECORD \n");
+        sb.append("          FROM IP_RECORD " + lockString + "\n");
         sb.append("          WHERE OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
         sb.append("          AND WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         sb.append("          AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
@@ -1319,7 +1325,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND (INSP_STATUS = 'C') \n");
         sb.append("          AND (REINSPECT = 'F')) AS IP_COMPLETED_QTY, \n");  // 45
         sb.append("         (SELECT COUNT (*) \n");
-        sb.append("          FROM SN_TRANS_HIST \n");
+        sb.append("          FROM SN_TRANS_HIST " + lockString + "\n");
         sb.append("          WHERE SN_TRANS_HIST.OPERATION = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
         sb.append("          AND SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         sb.append("          AND SN_TRANS_HIST.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
@@ -1329,7 +1335,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND (SN_TRANS_HIST.R_STATUS = 'A') \n");
         sb.append("          AND (SN_TRANS_HIST.DEFECTNUM <> '0')) AS PREV_FAILED_COUNT, \n");  // 46
         sb.append("         (SELECT COUNT (*)\n");
-        sb.append("          FROM NONCONFORM\n");
+        sb.append("          FROM NONCONFORM" + lockString + "\n");
         sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
         sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
         sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
@@ -1340,7 +1346,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n");
         sb.append("          AND (NONCONFORM.NCNUMBER IN\n");
         sb.append("                (SELECT NCNUMBER\n");
-        sb.append("                 FROM SN_TRANS_HIST\n");
+        sb.append("                 FROM SN_TRANS_HIST" + lockString + "\n");
         sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
         sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
         sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n");
@@ -1348,7 +1354,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("                 AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB)\n");
         sb.append("              OR (NONCONFORM.NCSN IN\n");
         sb.append("                      (SELECT NCSN\n");
-        sb.append("                       FROM SN_TRANS_HIST\n");
+        sb.append("                       FROM SN_TRANS_HIST " + lockString + "\n");
         sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n");
         sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
         sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n");
@@ -1360,7 +1366,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n");
         sb.append("                   AND Nonconform.MOD_LINK_SN IN \n");
         sb.append("                            (SELECT IPSN\n");
-        sb.append("                             FROM IP_RECORD\n");
+        sb.append("                             FROM IP_RECORD" + lockString + "\n");
         sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
         sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
         sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
@@ -1368,7 +1374,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("                             AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))))\n");
         sb.append("             AS OPEN_NC_COUNT, \n"); // 47
         sb.append("         (SELECT COUNT (*)\n");
-        sb.append("          FROM NONCONFORM\n");
+        sb.append("          FROM NONCONFORM" + lockString + "\n");
         sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
         sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
         sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
@@ -1376,7 +1382,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
         sb.append("          AND (NONCONFORM.NC_STATUS = 'CLS')) AS CLOSED_NC_COUNT,\n");  // 48
         sb.append("         (SELECT COUNT (*) \n");
-        sb.append("          FROM NONCONFORM\n");
+        sb.append("          FROM NONCONFORM" + lockString + "\n");
         sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
         sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
         sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
@@ -1392,7 +1398,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED, \n" );         // 54
         sb.append("          G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM, \n" );
         sb.append("          (SELECT MIN(STEP_SN)");
-        sb.append("          FROM G_WORK_ORDER_OPERATION_STEPS A \n");
+        sb.append("          FROM G_WORK_ORDER_OPERATION_STEPS A " + lockString + "\n");
         sb.append("          WHERE A.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
         sb.append("          AND A.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
         sb.append("          AND A.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
@@ -1407,7 +1413,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS, \n");
         sb.append("          G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE, \n");
         sb.append("          G_WORK_ORDER_OPERATION_STEPS.STEP_QTY \n");      //65
-        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
+        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
         //operation extension table
@@ -1434,26 +1440,30 @@ public class WorkOrderDAO extends BaseDAO {
                 }
             }
         }
-
-        if (routeRev == 0) {
-            sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n");
+        sb.append("WHERE  ");
+        sb.append(getInClause("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER", workOrdersWithQuote));
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
+        sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n");
+        if (workOrderList.size() > 1) {
             sb.append("           (SELECT MAX(STEP_SN) \n");
-            sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 \n");
-            sb.append(" LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_1 ON G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = G_WORK_ORDERS_1.BUSINESS_UNIT ");
-            sb.append("            WHERE G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER in :workOrderList \n");
-            sb.append(" AND G_WORK_ORDER_OPERATION_STEPS_1.ROUTE_REV <= G_WORK_ORDERS_1.ROUTE_REV\n");
+            sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 " + lockString + "\n");
+            sb.append(" INNER JOIN G_WORK_ORDERS G_WORK_ORDERS_1 ON G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = G_WORK_ORDERS_1.BUSINESS_UNIT ");
+            sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER\n");
+            sb.append("WHERE  ");
+            sb.append(" G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+            sb.append("  and G_WORK_ORDER_OPERATION_STEPS_1.ROUTE_REV <= G_WORK_ORDERS_1.ROUTE_REV\n");
         } else {
-            sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n");
             sb.append("           (SELECT MAX(STEP_SN) \n");
-            sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 \n");
-            sb.append("            WHERE WORK_ORDER in :workOrderList \n");
+            sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 " + lockString + "\n");
+            sb.append("WHERE  ");
+            sb.append(getInClause("WORK_ORDER", workOrdersWithQuote));
             sb.append("            AND ROUTE_REV <= :routeRev \n");
         }
 
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
             sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:businessUnitList)\n");
         }
@@ -1464,21 +1474,22 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.CHANGE_EVENT_NUM <= :changeEventNumber \n");
         }
         sb.append("            GROUP BY GROUP_ID) \n");
-        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER in :workOrderList) \n");
+
         logger.debug("TWJ-8149: allowQueryLbu: " + allowQueryLbu);
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM " + lockString + "G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
         }
+
         logger.debug("TWJ-8149: showBatchOp: " + showBatchOp);
         if("T".equals(showBatchOp)) {
             sb.append("AND ("+ getWorkOrderOperationExtConditionForOpGroup() +") \n");
             sb.append("AND ("+ getWorkOrderOperationStepConditionForOpGroup() + ")\n");
         }
-        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
+
         if(stepOrder != 0) {
             sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder \n");
         }
@@ -1511,8 +1522,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
         query.setParameter("businessUnitList", businessUnitList);
 
-        query.setParameter("workOrderList", workOrderList);
-        if (routeRev != 0) {
+        if (workOrderList.size() <= 1) {
             query.setParameter("routeRev", routeRev);
         }
 
