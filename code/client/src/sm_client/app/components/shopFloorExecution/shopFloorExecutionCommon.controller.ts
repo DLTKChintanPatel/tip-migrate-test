@@ -9427,8 +9427,4 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         return false;
     }
-
-    isReportDownloadButtonViewOnly() {
-      return this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false;
-    }
 }
