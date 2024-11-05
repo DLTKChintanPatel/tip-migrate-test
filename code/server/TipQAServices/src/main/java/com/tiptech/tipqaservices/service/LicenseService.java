@@ -122,7 +122,7 @@ public class LicenseService {
         //   Supplier restricted users that can log into SQM
         if (!moduleId.equals(EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString())) { 
             licenseInfo.setUserCount(licenseDAO.getUserCount(moduleIdFrom));
-            if (licenseInfo.isUserCountExceeded(moduleId)) {  //Error
+            if ("T".equals(licenseRequestDTO.getDenyOverMaxCnt()) && licenseInfo.isUserCountExceeded(moduleId)) {  //Error
                 licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 resp = String.format("User Count Exceeded");
                 licenseResponseDTO.setMessage(resp);
@@ -134,9 +134,9 @@ public class LicenseService {
 
             //Get overgae count
             if("SFE".equals(moduleId)) {
-                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.sfeSeats * 1.2)));  //20% buffer
+                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.sfeSeats * 1.2), "S"));  //20% buffer
             } else {
-                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
+                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.modSeats * 1.2), "T"));  //20% buffer
             }
 
             //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer

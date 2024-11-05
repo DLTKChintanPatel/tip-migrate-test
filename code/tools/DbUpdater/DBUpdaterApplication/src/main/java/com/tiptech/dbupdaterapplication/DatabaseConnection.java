@@ -553,9 +553,6 @@ public class DatabaseConnection {
             prop.setProperty("hibernate.hikari.idleTimeout", Settings.hibernateHikariIdleTimeout);
         }
 
-        Configuration configure = new Configuration();
-        configure.addResource("hibernate.cfg.xml").configure();
-
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
          prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));

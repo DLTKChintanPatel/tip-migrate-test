@@ -3113,6 +3113,9 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </copyFile>
+				<deleteFile>
+                    <path>${warFileDumpPath}\TipQAWeb\WEB-INF\database_scripts\</path>
+                </deleteFile>
                 <copyFile>
                     <destination>${warFileDumpPath}\TipQAWeb\WEB-INF\database_scripts\</destination>
                     <origin>${installdir}\TipQAWeb\WEB-INF\database_scripts\*</origin>
