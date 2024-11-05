@@ -30,7 +30,7 @@ export class AmTypePopUpComponent extends AmTypeCommonController implements OnIn
         super.onDestroy();
     }
     
-    clickPreviewPopUp(isRequired?) {
+    clickPreviewPopUp(isRequired?: String) {
         this.tipPopupComponent.loadComponent().then((element) => {
             let params: any = {
                 popupId:            0,
