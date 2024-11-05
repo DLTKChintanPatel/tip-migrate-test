@@ -31,7 +31,7 @@ BEGIN
     select count(1) into res from q_field where ID = 884;
 		if res = 0 then
       Execute Immediate
-      'INSERT INTO Q_FIELD VALUES(884, ''SUPPRESS_MAT_ALLOC_TO_HOST'', ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'', ''IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST'',''F'')';
+      'INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES(884, ''SUPPRESS_MAT_ALLOC_TO_HOST'', ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'', ''IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST'',''F'')';
 		end if;
 
     select count(1) into res from Q_TYPE_FIELDS where Q_TYPE = 'IM_VIEW_ALLOC' and Q_FIELD_ID = 884;
