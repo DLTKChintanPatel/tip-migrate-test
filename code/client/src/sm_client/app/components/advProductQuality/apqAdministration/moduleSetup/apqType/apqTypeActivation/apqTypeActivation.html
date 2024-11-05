@@ -82,6 +82,17 @@
                         (focus)="helpModalListener(vari[0].WP, 'Validate_Assigned_To_And_Due_Date')" />
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].REQUIRE_COMMENT_ON_DATE_EXTENDED}}</label>
+                        <input id='requireCommentOnDateExtended' 
+                            type="checkbox" 
+                            [disabled]="domain.isScreenReadOnly" 
+                            tipTrueFalseValue trueValue="T" falseValue="F" 
+                            [(ngModel)]="domain.currentSelectedRecord.requireCommentOnDateExtended"
+                            (ngModelChange)="dataModified()" />
+                    </div>
+                </div>
             </fieldset>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vari[0].DOCUMENT_REVIEW}}</legend>
