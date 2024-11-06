@@ -150,7 +150,7 @@
 				<textFieldExpression><![CDATA[$F{frameNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="3" y="117" width="67" height="20" uuid="84a7a636-930a-459b-bc1b-8eb612539ed2">
+				<reportElement stretchType="ElementGroupHeight" x="3" y="117" width="97" height="20" uuid="84a7a636-930a-459b-bc1b-8eb612539ed2">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -160,7 +160,7 @@
 				<text><![CDATA[Longitudinal as L-]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="70" y="117" width="90" height="20" uuid="2a4a3278-2cb9-4b8f-8572-fa717b1310fa">
+				<reportElement stretchType="ElementGroupHeight" x="101" y="120" width="65" height="20" uuid="2a4a3278-2cb9-4b8f-8572-fa717b1310fa">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
