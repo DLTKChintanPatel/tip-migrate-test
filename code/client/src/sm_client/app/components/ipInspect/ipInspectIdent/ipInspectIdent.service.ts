@@ -11,10 +11,11 @@ import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipT
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { populateCustomerData } from "src/sm_client/app/utils/customerUtils";
 @Injectable()
 export class IpInspectIdentService {
     locus: string;
-    constructor ( public angularDataService: AngularDataService) {}
+    constructor ( public angularDataService: AngularDataService, public domain: IpInspectDomain) {}
 
 
     saveIPInspectDTO(params: IPInspectionResponseDTO) {
@@ -466,7 +467,8 @@ export class IpInspectIdentService {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "customerNumber",
                 "ngClickEventName":  "openCustomerFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "ngBlurEvent":       () => populateCustomerData(this.domain.inspectDetails.ipRec, this.angularDataService),
             },
             {
                 "id":                "customerName",

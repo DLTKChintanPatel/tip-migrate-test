@@ -37,6 +37,7 @@ import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskTy
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
+import { populateCustomerData } from "src/sm_client/app/utils/customerUtils";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -275,7 +276,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             return false;
         }
         let supplierFieldId: string[] = [ "rskSupplier" ];
-        let disableWhenSupRestricted: string[] = [ "siteCode", "rskContract", "rskProject", "customerNumber" ];
+        let disableWhenSupRestricted: string[] = [ "siteCode", "rskContract", "rskProject", "customerNumber", "customerName"];
         const elementStr = "" + element;
         if ((supplierFieldId.includes(elementStr) && !this.domain.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
@@ -866,6 +867,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
         if (this.rskRecord && lodash.size(selectedRow) > 0) {
             this.rskRecord.customerNumber = selectedRow[0].customer;
+            this.rskRecord.customerName = selectedRow[0].customerName;
             this.dataModified();
             this.focusId = "customerNumber";
             this.doFocus();
@@ -993,7 +995,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             "rskProgramcode": this.makeRskTypeValidationFieldsObject("lockProgramFld", "programValidate", null, null),
             "planner":        this.makeRskTypeValidationFieldsObject("lockPlannerFld", null, null, null),
             "rskBuyer":       this.makeRskTypeValidationFieldsObject("lockBuyerFld", null, null, null),
-            "customerNumber": this.makeRskTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null)
+            "customerNumber": this.makeRskTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null),
+            "customerName":   this.makeRskTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null)
         };
     }
 
@@ -1017,6 +1020,25 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC",
                 "ngChangeEvent":           this.dataModified.bind(this),
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSource":              this.rskRecord,
+                "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "maxlength":               80,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
@@ -1612,6 +1634,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerData(this.rskRecord, this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

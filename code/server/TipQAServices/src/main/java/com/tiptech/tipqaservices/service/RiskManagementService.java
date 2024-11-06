@@ -399,6 +399,12 @@ public class RiskManagementService extends BaseDAO {
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
         }
+
+        validation = ValidationType.fromString(rskTypeHist.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(rskRecord.getCustomerNumber(), rskRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerName", validation.getText());
+        }
     }
 
     private void validateRskRecordAtNew(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
