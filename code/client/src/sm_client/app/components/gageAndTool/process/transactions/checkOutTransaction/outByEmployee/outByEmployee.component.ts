@@ -33,7 +33,6 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
-import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 
 @Component({
     selector: 'out-by-employee',
@@ -107,15 +106,15 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.screenName = "OutByEmployee";
         this.domain.outByEmployeeInfo = {};
         this.domain.employeeCheckedOutTempList = [];
-        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailedWithoutAmPm(this.domain.transactionDate);
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDate(this.domain.transactionDate);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.printSelection = "A";
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
-            this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(this.domain.dateOfExpectedReturn) : null;
+            this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
         });
 
         this.subscribeToEventQueueService(this.domain, 'GT_TRANSACTION_PRINT_LABELS', () => {
