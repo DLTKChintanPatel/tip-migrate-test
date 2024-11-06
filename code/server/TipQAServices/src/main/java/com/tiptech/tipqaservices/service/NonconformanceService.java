@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -521,6 +522,9 @@ public class NonconformanceService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private CustomerDAO customerDAO;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -3708,7 +3712,7 @@ public class NonconformanceService {
         List<String> subtierSuppliers = new ArrayList<>();
         String siteCode ="";
 
-        if (nonconformance != null) {
+        if (!isNull(nonconformance)) {
             if (!isNullorEmpty(nonconformance.getNcRecNum())) {
                 RiRecord receiver = receivingDAO.getRiRecord(nonconformance.getBusinessUnit(),0L,nonconformance.getNcRecNum());
                 if (!isNull(receiver)) {
@@ -3724,12 +3728,18 @@ public class NonconformanceService {
                 }
                 subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
             }
-        }
-
-        if(!isNullorEmpty(aRequest.getSupplierNumber())) {
-            GVendor gVendor = gVendorDAO.getActiveGVendor(aRequest.getSupplierNumber(), bu.getBusinessUnit());
-            if (!isNull(gVendor)) {
-                nonconformance.setSupplierName(gVendor.getVName());
+            if(!isNullorEmpty(aRequest.getSupplierNumber())) {
+                GVendor gVendor = gVendorDAO.getActiveGVendor(aRequest.getSupplierNumber(), bu.getBusinessUnit());
+                if (!isNull(gVendor)) {
+                    nonconformance.setSupplierName(gVendor.getVName());
+                }
+            }
+            if(!isNullorEmpty(nonconformance.getCustomerNumber())) {
+                List<String> businessUnitList = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
+                GCustomer gCustomer = customerDAO.getCustomerRecord(nonconformance.getCustomerNumber(), businessUnitList);
+                if(!isNull(gCustomer)) {
+                    nonconformance.setCustomerName(gCustomer.getCustomerName());
+                }
             }
         }
 

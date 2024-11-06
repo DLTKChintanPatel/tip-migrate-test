@@ -20,13 +20,13 @@ export function getCustomerName(customerNumber: string, businessUnit: string, an
         "businessUnit":   businessUnit
     };
     return new Promise((resolve, reject) => {
-        angularDataService.getCustomerData(params).pipe(map(response => response.body)).subscribe(
-            data => {
+        angularDataService.getCustomerData(params).pipe(map(response => response.body)).subscribe({
+            next: (data) => {
                 resolve(data?.customer?.customerName || "");
             },
-            error => {
-                resolve(""); 
+            error: (error) => {
+                resolve("");
             }
-        );
+        });
     });
 }
