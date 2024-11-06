@@ -33,6 +33,8 @@ import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStat
 import { ViewChild } from '@angular/core';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { Subscription } from 'rxjs';
+import { PopupAdditionalParamsType } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { AmRecord } from '../../common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -746,5 +748,20 @@ export class AuditProcessCommonController extends BaseComponentController {
         return false;
     }
 
-    
+    openAmPopup(popupId: number, isScreenViewOnly: boolean, amRecord: AmRecord, isRequired: boolean, additionalParams: PopupAdditionalParamsType) : Promise<string> {
+        return new Promise((resolve, reject) => {
+            this.domain.tipPopupComponent.loadComponent().then((element) => {
+                let params = {
+                    popupId: popupId,
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : amRecord.amsn,
+                    record : amRecord,
+                    isRequired : isRequired,
+                    additionalParams: additionalParams ? additionalParams : {}	
+                };
+                element.openTipPopup(params);
+                resolve('');
+             });
+        });
+    }
 }
