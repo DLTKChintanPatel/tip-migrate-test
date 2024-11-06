@@ -7,7 +7,7 @@ import {ItemMasterPartNumberService} from "./itemMasterPartNumber.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import lodash from 'lodash';
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
@@ -78,6 +78,7 @@ import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/a
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 
 
 type keyValueType = {
@@ -123,7 +124,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     snControlView: TipQaUiElement[] = [];
     generalView: TipQaUiElement[] = [];
     adminDrawerView: TipQaUiElement[] = [];
-    controlTypeList: any[] = [];
     fleetManagementView: TipQaUiElement[] = [];
 
     isFromUIConfiguration: boolean;
@@ -260,8 +260,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
-        this.subscribeToEventQueueService(this.domain, "SAVE_INTERVAL_CONTROL", () => {
-            this.saveIntervalControl();
+        this.subscribeToEventQueueService(this.domain, "SAVE_INTERVAL_CONTROL", (event: AppEvent<string, number>) => {
+            this.saveIntervalControl(event.payload);
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_CUSTOM_ELEMENT_DATA", (arg) => {
             this.saveCustomElementsData(arg.payload);
@@ -338,7 +338,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     getIntervalControlListGridConfig() : TipGridConfig<GItemMasterIntControl>{
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.intervalControlListGridContainer);
-        gridConfig.columns = this.getIntervalControlListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterPartNumberService.getIntervalControlListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -2665,73 +2665,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    getIntervalControlListGridColumns(lang: Map<string, string>) {
-        this.controlTypeList = [
-            { "value": 'Use', "label": this.vari[0].USE},
-            { "value": 'Hours', "label": this.vari[0].HOURS}
-        ];
-        let columns: Array<TipGridColumn> = [
-            {
-                "alignment": 'center',
-                "dataField": 'controlType',
-                "dataType": 'string',
-                "allowEditing": true,
-                "caption": lang['CONTROL_TYPE'],
-                "lookup": {
-                    "dataSource": this.controlTypeList,
-                    "valueExpr": "value",
-                    "displayExpr": "label"
-                }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'interval',
-                "allowEditing": true,
-                "dataType": 'number',
-                "caption": lang['INTERVAL']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'warnAt',
-                "allowEditing": true,
-                "dataType": 'number',
-                "caption": lang['WARN_AT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lifeLimited',
-                "allowEditing": true,
-                "dataType": 'boolean',
-                "caption": lang['LIFE_LIMITED'],
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.lifeLimited == 'T' || data.lifeLimited == true) ? true : false;
-                    return cellvalue;
-                }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lifeLimit',
-                "allowEditing": true,
-                "dataType": 'number',
-                "caption": lang['LIFE_LIMIT'],
-                "cellTemplate": (container, options) => {
-                    container.append(`${options.data.lifeLimit || options.data.lifeLimit == 0 ? options.data.lifeLimit : ''}`);
-                }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lifeLimitWarnAt',
-                "allowEditing": true,
-                "dataType": 'number',
-                "caption": lang['LIFE_LIMIT_WARN_AT'],
-                "cellTemplate": (container, options) => {
-                    container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
-                }
-            },
-        ];
-        return columns;
-    }
-
     setSerialNumberUniquess(): void {
         if (this.domain.snSetupObj) {
             let snSetupObj = this.domain.snSetupObj;
@@ -3293,10 +3226,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    saveIntervalControl() : void {
+    saveIntervalControl(itemMasterRevision: number) : void {
         let intervalControlList = lodash.cloneDeep(this.domain.intervalControlListGridData);
         intervalControlList.forEach(intervalControl => {
             intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';
+            intervalControl.itemMasterRevision = itemMasterRevision;
         });
         let params: SaveUpdateIntervalControlRequestDTO = {
             "partNumber": this.itemMasterRecord.partNumber,
