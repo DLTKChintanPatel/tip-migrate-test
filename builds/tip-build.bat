@@ -108,6 +108,7 @@ REM Server
 cd ..
 cd server
 
+rd /s /q "TipQAWeb\src\main\webapp\WEB-INF\database_scripts"
 xcopy /s ..\..\database TipQAWeb\src\main\webapp\WEB-INF\database_scripts /e /i /Y 
 
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\pd4ml\pd4mljava\3.10.7\pd4mljava-3.10.7.jar -DgroupId=com.pd4ml -DartifactId=pd4mljava -Dversion=3.10.7 -Dpackaging=jar

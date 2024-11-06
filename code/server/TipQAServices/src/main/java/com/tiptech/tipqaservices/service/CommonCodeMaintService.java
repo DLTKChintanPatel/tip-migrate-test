@@ -8560,7 +8560,7 @@ public class CommonCodeMaintService {
         GDllCodes gDllCodeRecord = request.getgDllCodeRecord();
 
         if (request.getIsNewRecord()) {
-            List<GDllCodes> duplicateGDllCodes = gDllCodesDAO.checkForDuplicateGDllCodes(gDllCodeRecord.getGDllCodesPk(), gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
+            List<GDllCodes> duplicateGDllCodes = gDllCodesDAO.checkForDuplicateGDllCodes(gDllCodeRecord.getCodetypeSn(), gDllCodeRecord.getCodeId(), gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
             if (duplicateGDllCodes.size() > 0) {
                 response.setMessage("DUPLICATE_POPUP_CODE");
                 return response;
