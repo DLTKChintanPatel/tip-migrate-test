@@ -878,8 +878,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let params: QueryBuilderQueryType = { "queryType": this.queryBuilderConfig.queryType };
         let crit: QueryDetailsType = this.captureConditions();
         crit.conditions = this.checkForSupplierNameColumnIds(crit.conditions);
-        if ( this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
-            params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
+        if (this.queryBuilderConfig.addCol) {
+            if ( params.queryType == "MANUFAC_PLAN" && this.queryBuilderConfig.addCol["radio"] && this.queryBuilderConfig.addCol["radio"].model ) {
+                params.radioChoice = this.queryBuilderConfig.addCol["radio"].model;
+            }
+            if ( this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
+                params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
+            }
         }
         params.previewQuery = true;
         params.conditions = JSON.stringify(crit);
