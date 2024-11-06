@@ -743,8 +743,6 @@ public class ShopFloorService {
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWoTemp = operationListForAllWorkOrders.stream().filter(rec ->
                     rec.getWorkOrder().equals(workOrderData.getWorkOrder())).collect(Collectors.toList());
-//            List<WorkOrderOperationsResponseDTO> operationListByWoTemp = workOrderDAO.getWorkOrderOperationsItems(
-//                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp, null, qOptions);
             List<WorkOrderOperationsResponseDTO> operationListByWo = new ArrayList<>();
             // Filtering operation list for dashboard queries
             if (isFromDashboard && isShowRouteOperations) {
