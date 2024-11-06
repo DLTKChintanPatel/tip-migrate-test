@@ -6,4 +6,5 @@ export interface CmTaskPlanDTO extends CmTaskPlan {
     index?: number;
     taskPlanText?: string;
     taskResultText?: string;
+    isExpanded?: boolean;
 }

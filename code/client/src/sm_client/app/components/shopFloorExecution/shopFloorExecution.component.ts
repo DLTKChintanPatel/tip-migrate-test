@@ -5782,10 +5782,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return workOrderStepsString;
     }
 
-    isRecordSelected(): boolean {
-        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.domain.sfeViewOnly : false);
-    }
-
     //get SN PwAdmin Data
     getSnPwadmin(): Promise<void> {
         if (objectIsEmpty(this.domain.snPwadmin)) {
@@ -13156,5 +13152,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showShopDataModal = false;
             this.initiateShopData();
         }
+    }
+
+    isReportDownloadButtonDisabled(): boolean {
+        return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
     }
 }
