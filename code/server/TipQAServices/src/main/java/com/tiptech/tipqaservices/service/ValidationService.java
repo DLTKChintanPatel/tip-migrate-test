@@ -1437,6 +1437,22 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateCustomerName(String customerNumber, String customerName, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(customerName, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GCustomer aRecord = customerDAO.getCustomerRecord(customerNumber, aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && customerName.equals(aRecord.getCustomerName()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Customer Name", customerName);
+            }
+        }
+
+        return resultPair;
+    }
+
     public ResultAndMessage validateInstitution(String institution, String customerNumber, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 

@@ -19,7 +19,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -885,8 +885,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let index = -1;
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.ncTaskPlanGridData[i].ncTaskPlanPk)) {
-                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+                    index = i;
                 }
             } else {
                 let ncTaskPlanPk = this.ncTaskPlanGridData[i].ncTaskPlanPk;
@@ -1693,9 +1694,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     assignToChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
         let oldAssignTo: string = this.gridKey.assignTo;
-        if(!isNullOrUndefined(e.value) && oldAssignTo != e.value) {
+        let dataGrid = this.ncTaskPlanGrid.getGridInstance();
+        if(isNullOrUndefinedOrOnlySpaces(e.value)) {
+            options.data.assignTo = '';
+            this.gridKey.assignTo = '';
+            dataGrid.selectRowsByIndexes([options.rowIndex]);
+        } else if(oldAssignTo != e.value) {
             this.validateAssignTo(e.value).then(isValid => {
-                let dataGrid = this.ncTaskPlanGrid.getGridInstance();
                 if(isValid) {
                     options.data.assignTo = e.value;
                     this.gridKey.assignTo = e.value;
