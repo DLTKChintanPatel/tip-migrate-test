@@ -54,13 +54,14 @@ export class ImSetupCommonController extends BaseComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.domain.activeSelectedRevision = this.domain.currentSelectedRecord.revision;
         this.loadExcludedLoactionList();
         this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
     }
 
     loadExcludedLoactionList() {
         let params: TcmExcludedLocationCodeRequestDTO = {
-            "revision": this.domain.currentSelectedRecord.revision,
+            "revision": this.domain.activeSelectedRevision,
             "businessUnit": this.userData.businessUnit,
         };
         this.tipSharedService.angularDataService.getExcludedLocationCodeList(params).pipe(map(result => result.body)).subscribe(data => {

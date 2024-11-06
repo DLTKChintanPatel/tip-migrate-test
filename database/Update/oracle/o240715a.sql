@@ -14,6 +14,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  duplicate_column_name EXCEPTION;
+  PRAGMA EXCEPTION_INIT(duplicate_column_name, -957);
 	
 BEGIN
   filename := 'o240715a';
@@ -36,6 +38,8 @@ BEGIN
 			EXCEPTION
 				WHEN column_not_exists THEN
 					NULL;
+        WHEN duplicate_column_name THEN
+          NULL;
 	  END;
 	  	  
 		

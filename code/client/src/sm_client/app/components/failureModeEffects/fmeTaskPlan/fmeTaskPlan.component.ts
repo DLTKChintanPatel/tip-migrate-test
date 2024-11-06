@@ -993,15 +993,20 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         return true;
     }
 
-    reasonDateExtendedModalOkClicked(reasonDateExtended: ReasonDateExtendedModalClosedEvent): void {
-        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtended.reason;
-        this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-        this.saveTaskPlans();
+    reasonDateExtendedModalClosed(reasonDateExtendedModalEvent: ReasonDateExtendedModalClosedEvent): void {
+        if (reasonDateExtendedModalEvent.okClicked) {
+            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtendedModalEvent.reason;
+            this.fmeTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            this.saveTaskPlans();
+        } else {
+            this.focusCellByTaskPlan("dateExtended", this.fmeTaskPlanGridData[this.dateExtendedRecordIndex]);
+            this.selectedFmeTaskPlanRowIndex = this.dateExtendedRecordIndex;
+        }
     }
 
     saveTaskPlans() {
-        if (!this.dateExtendedValidation()) {
-            return;
+        if (this.domain.fmeData.fmeType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
+            return Promise.resolve(false);
         }
         let request: FmeTaskPlanSaveRequestDTO = {
             "fmesn":              this.fmeRecord.fmesn,

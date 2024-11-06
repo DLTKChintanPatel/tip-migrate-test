@@ -399,3 +399,4 @@
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
 <!-- <tiploginidfindform lang="vari[0]" pagescope="vm"></tiploginidfindform> -->
 <tip-dm-task-code-find-form [lang]="vari[0]"></tip-dm-task-code-find-form>
+<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="updateDateExtendedReasonFunc($event)"></tip-task-plan-common>

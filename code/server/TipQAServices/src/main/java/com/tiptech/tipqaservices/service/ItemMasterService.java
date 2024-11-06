@@ -75,6 +75,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -398,6 +399,7 @@ public class ItemMasterService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GPnToOperation> gPnToOperationRequestList =  request.getgPnToOperationList();
+        checkIfExistInAuditTable(request);
         for(GPnToOperation element: gPnToOperationRequestList){
             if(Boolean.TRUE.equals(element.getIsNew())){
                 if(!isNullorEmpty(element.getOperationCode())) {
@@ -411,7 +413,7 @@ public class ItemMasterService {
                         return response;
                     }
                 }
-                if(!isNullorEmpty(element.getProcessCode())){
+                if(!isNullorEmpty(element.getProcessCode()) && !"N/A".equals(element.getProcessCode())){
                     if(element.getProcessCode().contains("%") || element.getProcessCode().contains("_")){
                         response.setMessage("INVALID_PROCESS_CODE");
                         return response;
@@ -446,10 +448,7 @@ public class ItemMasterService {
         for (GPnToOperation element: gPnToOperationRequestList) {
             if (Boolean.TRUE.equals(element.getIsNew())) {
                 element.setDateModified(dateUtils.getCurrentUTCDate());
-                if (isNullorEmpty(element.getProcessCode())) {
-                    element.setProcessCode("N/A");
-                }
-                element.setRevision(1);
+                element.setRevision(element.getRevision() + 1);
                 itemDAO.saveOrUpdateWithAudit(List.of(element), true, GPnToOperationAudit.class);
             } else {
                 if (Boolean.TRUE.equals(element.getIsModified())) {
@@ -461,6 +460,26 @@ public class ItemMasterService {
         }
         
         return response;
+    }
+
+    void checkIfExistInAuditTable(CreateOrUpdateOpportunityCountRequestDTO request) {
+        List<GPnToOperationAudit> auditList = itemDAO.getPnToOperationAuditList(request.getBusinessUnit(), request.getPartNumber());
+        for (GPnToOperation gPnToOperation: request.getgPnToOperationList()) {
+            if (!Boolean.TRUE.equals(gPnToOperation.getIsNew())) {
+                continue;
+            }
+            if (isNullorEmpty(gPnToOperation.getProcessCode())) {
+                gPnToOperation.setProcessCode("N/A");
+            }
+            auditList.stream()
+                    .filter(audit ->
+                            audit.getOperationCode().equals(gPnToOperation.getOperationCode()) &&
+                            audit.getProcessCode().equals(gPnToOperation.getProcessCode()))
+                    .max(Comparator.comparingLong(GPnToOperationAudit::getRevision))
+                    .ifPresent(audit-> {
+                        gPnToOperation.setRevision(audit.getRevision());
+                    });
+        }
     }
     
     public BaseDTO deleteOpportunityCount(CreateOrUpdateOpportunityCountRequestDTO request) {
@@ -625,7 +644,7 @@ public class ItemMasterService {
             for (int i = 0; i < newIntervalControlList.size(); i++) {
                 GItemMasterIntControl newIntervalControl = newIntervalControlList.get(i);
                 if (!isNull(intervalControl.getControlType()) && intervalControl.getControlType().equals(newIntervalControl.getControlType())){
-                    String[] excludedProperties = { "gItemMasterIntControlPk", "whoModified", "dateModified" };
+                    String[] excludedProperties = { "gItemMasterIntControlPk", "whoModified", "dateModified", "itemMasterRevision" };
                     boolean canSave = PropertyHelper.isModified(intervalControl, newIntervalControl, excludedProperties);
                     if (canSave) {
                         String[] ignoreProperties = { "gItemMasterIntControlPk", "partNumber", "businessUnit" };
@@ -645,12 +664,10 @@ public class ItemMasterService {
             intervalControl.setgItemMasterIntControlPk(0);
             intervalControl.setPartNumber(req.getPartNumber());
             intervalControl.setBusinessUnit(req.getBusinessUnit());
-            intervalControl.setRevision(1);
             intervalControl.setDateModified(dateUtils.getCurrentUTCDate());
             intervalControl.setWhoModified(userInfo.getLoginId());
         }
         for (GItemMasterIntControl intervalControl: saveUpdateIntervalControlList) {
-            intervalControl.setRevision(intervalControl.getRevision() + 1);
             intervalControl.setDateModified(dateUtils.getCurrentUTCDate());
             intervalControl.setWhoModified(userInfo.getLoginId());
         }
@@ -680,7 +697,7 @@ public class ItemMasterService {
                 GItemMasterRelSegment newRelatedSegment = newRelatedSegmentList.get(i);
                 if (relatedSegment.getElementId() == newRelatedSegment.getElementId() && !isNull(relatedSegment.getOrigBusinessUnit())
                         && !isNull(newRelatedSegment.getOrigBusinessUnit()) && relatedSegment.getOrigBusinessUnit().equals(newRelatedSegment.getOrigBusinessUnit())){
-                    String[] excludedProperties = { "GItemMasterRelSegmentPk", "whoModified", "dateModified" };
+                    String[] excludedProperties = { "GItemMasterRelSegmentPk", "whoModified", "dateModified", "itemMasterRevision" };
                     boolean canSave = PropertyHelper.isModified(relatedSegment, newRelatedSegment, excludedProperties);
                     if (canSave) {
                         String[] ignoreProperties = { "GItemMasterRelSegmentPk", "partNumber", "businessUnit" };
@@ -703,12 +720,10 @@ public class ItemMasterService {
             relatedSegment.setBusinessUnit(req.getBusinessUnit());
             relatedSegment.setDateModified(now);
             relatedSegment.setWhoModified(userInfo.getLoginId());
-            relatedSegment.setRevision(1);
         }
         for (GItemMasterRelSegment relatedSegment : saveUpdateRelatedSegmentList) {
             relatedSegment.setDateModified(now);
             relatedSegment.setWhoModified(userInfo.getLoginId());
-            relatedSegment.setRevision(relatedSegment.getRevision() + 1);
         }
         itemDAO.saveOrUpdateWithAudit(newRelatedSegmentList, true, GItemMasterRelSegmentAudit.class);
         itemDAO.saveOrUpdateWithAudit(saveUpdateRelatedSegmentList, false, GItemMasterRelSegmentAudit.class);
