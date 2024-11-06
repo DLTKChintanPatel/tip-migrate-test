@@ -2,7 +2,7 @@
     Quality Database Modification SQL Script
     Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-    date: 11/04/2024
+    date: 11/06/2024
     versions: 10.19
     issue: 2265104
     desc: create tables AM_MARINE_LOCATION_POPUP if not exists
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
 	
 BEGIN
-	filename := 'o241104a';
+	filename := 'o241106b';
 	res := update_begin_step(filename, '10.19');
 	
 	IF res = 1 THEN
