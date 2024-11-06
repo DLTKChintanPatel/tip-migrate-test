@@ -18,7 +18,7 @@ import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper"
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { populateCustomerData } from 'src/sm_client/app/utils/customerUtils';
+import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html'
@@ -650,7 +650,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "bindValue":         "customerNumber",
                 "ngClickEventName":  "openCustomerFind",
                 "ngChangeEventName": "valChanged",
-                "ngChangeEvent":     () => populateCustomerData(this.domain.inspectDetails.ipRec, this.angularDataService)
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService)
             },
             {
                 "id":                "customerName",

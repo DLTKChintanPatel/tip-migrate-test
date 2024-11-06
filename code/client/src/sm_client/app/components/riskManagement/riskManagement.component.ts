@@ -31,7 +31,7 @@ import { RskTypeHist } from "../../common/dataservice/domain/rskTypeHist.model";
 import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
 import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
-import { getCustomerName, populateCustomerData } from "../../utils/customerUtils";
+import { getCustomerName, populateCustomerName } from "../../utils/customerUtils";
 
 type ProcessReportOption = {
     reportType?: any;

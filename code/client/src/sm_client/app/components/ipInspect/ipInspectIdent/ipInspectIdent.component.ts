@@ -40,7 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { populateCustomerData } from 'src/sm_client/app/utils/customerUtils';
+import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -953,7 +953,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "bindValue":         "customerNumber",
                 "ngClickEvent":      this.openCustomerFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this),
-                "ngBlurEvent":       () => populateCustomerData(this.domain.inspectDetails.ipRec, this.angularDataService),
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService),
                 "helpdoc_key":       "CUSTOMER_NUM"
             },
             {

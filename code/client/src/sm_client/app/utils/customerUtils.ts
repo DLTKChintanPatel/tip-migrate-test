@@ -3,7 +3,7 @@ import { CustomerRequestDTO } from "../common/dataservice/dto/customerRequestDTO
 import { isNullOrEmpty } from "./objectUtils";
 import { AngularDataService } from "../common/dataservice/angularDataService.service";
 
-export function populateCustomerData(record: any, angularDataService: AngularDataService): void {
+export function populateCustomerName(record: any, angularDataService: AngularDataService): void {
     if(record && angularDataService) {
         getCustomerName(record.customerNumber, record.businessUnit, angularDataService).then((customerName: string) => {
             record.customerName = customerName;
@@ -12,7 +12,7 @@ export function populateCustomerData(record: any, angularDataService: AngularDat
 }
 
 export function getCustomerName(customerNumber: string, businessUnit: string, angularDataService: AngularDataService): Promise<string> {
-    if(isNullOrEmpty(customerNumber) || isNullOrEmpty(businessUnit || !angularDataService)) {
+    if(isNullOrEmpty(customerNumber) || isNullOrEmpty(businessUnit) || !angularDataService) {
        return Promise.resolve("");
     }
     let params: CustomerRequestDTO = {
