@@ -455,6 +455,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {

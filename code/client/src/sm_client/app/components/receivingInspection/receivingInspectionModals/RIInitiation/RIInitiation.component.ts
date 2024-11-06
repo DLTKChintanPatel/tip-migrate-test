@@ -27,6 +27,7 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -88,6 +89,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
         this.programCodeFindForm.componentSetter(e);
     }
+
+    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindForm.componentSetter(element);
+    }
     
     constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
         super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService);
@@ -130,11 +136,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             promise = this.manufacturerChanged();
         }
         promise.then(() => {
-            this.validateInitialization();
+            this.validateInitialization(false);
         });
     }
 
-    validateInitialization(): void {
+    validateInitialization(validateRiIdentification?: boolean): void {
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDate(item.dateTransact);
@@ -142,18 +148,27 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         });
         let params: RICriteriaRequestDTO = {
             ...this.inspectionParams,
+            ...this.extraInspectParams(),
             "serialList":           serialList,
-            "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-            "userAcceptedWarnings": this.domain.modifiedRiIdentRec.userAcceptedWarnings
+            "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
+            "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
+            "validateRiIdentification": validateRiIdentification
         };
         this.riInitiationService.validateInitialization(params).subscribe(data => {
+            this.domain.isInitiationStarted = true;
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
-                this.performNextStep = this.saveInitializationData;
+                this.valueChanged();
                 this.handleValidationErrors(data.message, false, true);
             } else {
-                this.saveInitializationData();
+                if(this.domain.isInitiationCompleting) {
+                    this.performNextStep = this.saveInitializationData;
+                    this.saveInitializationData();
+                } else {
+                    this.valueChanged();
+                    this.loadCriteriaBeforeInitiation();
+                }
             }
         });
     }
@@ -477,7 +492,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
                 "reinspect":     this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
                 "faiIncomplete": 'F',
-                "programCode":   this.domain.currentSelectedRI.programCode
+                "programCode":   this.domain.currentSelectedRI.programCode,
+                "wdsProject":    this.domain.currentSelectedRI.wdsProject,
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -662,6 +678,20 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "bindValue":      "programCode",
                 "ngClickEvent":   this.openProgramFindForm.bind(this),
                 "helpdoc_key":    "PROGRAM_CODE"
+            },
+            {
+                "id":             "wdsProjectInitiation",
+                "elementType":    "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly,
+                "isRequired":     this.domain.riSetup.projectValidate == 'V',
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['project'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      50,
+                "bindValue":      "wdsProject",
+                "ngClickEvent":   this.openProjectFindForm.bind(this),
+                "helpdoc_key":    "PROJECT"
             },
         ];
     }
@@ -902,7 +932,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     setOriginalTransactListIfEscapeButtonClicked(modalId) {
         $("#" + modalId).on("hide.bs.modal", () => {
             if (!this.okOrCancelClickedInInitiationModal) {
-                this.domain.cancelChanges();
+                if(!this.domain.isInitiationStarted) {
+                    this.domain.cancelChanges();
+                }
                 this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
             }
             $("#" + modalId).off('hide.bs.modal');
@@ -954,6 +986,35 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
         this.inspectionParams.programCode = rowData[0].programCode;
+    }
+
+    openProjectFindForm() {
+        this.projectFindForm.loadComponent().then(element=>{
+            element.showFindForm();
+        })
+    }
+
+    projectFindFormGridClickOK(rowData: ProjectFindFormEvent) {
+        this.inspectionParams.wdsProject = rowData[0].project;
+    }
+
+    extraInspectParams(): any {
+        return {
+            "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
+            "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
+            "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
+            "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
+            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
+        }
+    }
+
+    updateIdentificationTabFieldsAndHideModal(): void {
+        let keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
+            "supplier", "siteCode", "programCode", "wdsProject"];
+        keys.forEach(key => {
+            this.domain.modifiedRiIdentRec.riRecord[key] = this.inspectionParams[key];
+        });
+        this.hideModal();
     }
 }
 

@@ -29,6 +29,7 @@ import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToC
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
+import { isNullOrEmpty } from '../../utils/objectUtils';
 
 @Component({
 	selector: 'work-instruction',
@@ -181,7 +182,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 return false;
             }
         } else {
-            if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planNumber) {
+            if (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.planNumber || this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
                 return true;
             } else {
                 return false;
@@ -525,8 +526,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeEventDisabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
             disabled = false;
         }
         return disabled;
@@ -537,15 +537,18 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.initChangeEvent();
+                    if (this.domain.workInstructions.header.planNumber == 0 && isNullOrEmpty(this.domain.planningApprovalType)) {
+                        showModal("#planApprovalTypeSelectModal");
+                    } else {
+                        this.initChangeEvent();
+                    }
                 }
             });
     }
 
     cancelChangeEventDisabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
             disabled = false;
         }
         return disabled;
@@ -621,6 +624,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 this.domain.workInstructions.specificInstructionsHeaderText = "";
                 return Promise.resolve();
             }
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -654,8 +659,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     cancelEventEnabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
             disabled = false;
         }
         return disabled;
@@ -700,8 +704,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeReportEnabled() {
         let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.changeEventNum > 0)) {
+        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.changeEventNum > 0)) {
             disabled = false;
         }
         return disabled;
@@ -1199,6 +1202,13 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         );
 
         TipAttachmentBarComponent.updateDmWhereUsedList([this.changeCommentsAttachmentComponent]);
+    }
+
+    changeEventPlanApprovalOk(): void {
+        this.domain.workInstructions.selectedWo.woPlanningApprovalType = this.domain.planningApprovalTypeForChangeEvent;
+        this.domain.planningApprovalType = this.domain.planningApprovalTypeForChangeEvent;
+        this.domain.workInstructions.disallowApprove = false;
+        this.initChangeEvent();
     }
 }
 

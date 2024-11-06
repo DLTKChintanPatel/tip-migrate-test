@@ -98,3 +98,5 @@
 <ri-serial-number-modal *ngIf="riSerialNumberModal.componentLoaded" [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>
 <tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"
  *ngIf="programCodeFindForm.componentLoaded"></tip-program-find-form>
+ <tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"
+ *ngIf="projectFindForm.componentLoaded"></tip-project-find-form>

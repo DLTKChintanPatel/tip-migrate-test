@@ -83,7 +83,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 return false;
             }
         } else {
-            if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planNumber) {
+            if (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.planNumber || this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
                 return true;
             } else {
                 return false;

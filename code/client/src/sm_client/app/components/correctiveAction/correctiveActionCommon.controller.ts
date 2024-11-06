@@ -2,19 +2,19 @@ import lodash from "lodash";
 import $log from 'hlog'
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
-import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName } from "../baseComponent.controller";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { CaData, CaProcessHeaderInfo, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
+import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
 import { CorrectiveActionService } from "./correctiveAction.service";
 import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateDetailedToDate } from "../../utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { CaCustomData } from "../../common/dataservice/domain/caCustomData.model";
 import { CaTypeDomain } from "./caAdministration/caModuleSetup/caType/caType.domain";
@@ -26,11 +26,11 @@ import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.
 import { Correct } from "../../common/dataservice/domain/correct.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { GridComponent, getGridInstance, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
+import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CaType } from "../../common/dataservice/domain/caType.model";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { hideModal, showModal } from "../../utils/htmlComponentUtils";
+import { hideModal } from "../../utils/htmlComponentUtils";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
@@ -38,17 +38,14 @@ import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.mo
 import { CalineD } from "../../common/dataservice/domain/calineD.model";
 import { CalineCaCo } from "../../common/dataservice/domain/calineCaCo.model";
 import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
-import { CaCategory } from "../../common/dataservice/domain/caCategory.model";
 import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
 import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
-import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
 import { AcIds } from "../../common/dataservice/domain/AcIds.model";
-import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent, SupplierRestrictOptions } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
-import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
@@ -135,7 +132,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         fromModule?: string,
         approvalOnly?:boolean,
         selectionModeMultiple?: boolean,
-        supplierRestObj?: SupplierRestrictionObj,
+        supplierRestObj?: SupplierRestrictOptions,
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}

@@ -815,6 +815,19 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let emptyCodeList = [];
         if (isNullOrUndefined(this.currentPopupData["supplierResp"])) {
             emptyCodeList.push(this.getVariMessage("SUPPLIER_RESP_DEF_REQ"));
+        } else if (this.currentPopupData["supplierResp"] == "T"){
+             if(isNullOrUndefined(this.currentPopupData["poLine"])){
+                emptyCodeList.push(this.getVariMessage("PO_LINE_NUMBER"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["supplier"])){
+                emptyCodeList.push(this.getVariMessage("SUPPLIER_CODE"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["poNumber"])){
+                emptyCodeList.push(this.getVariMessage("PO_NUMBER"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["siteCode"])){
+                emptyCodeList.push(this.getVariMessage("SITE_CODE"));
+             }
         }
 
         if(emptyCodeList.length == 0) {
@@ -828,7 +841,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     drilldown() {
-        if(this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
+        if (this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2 || this.popupId === TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
             this.showInfoDrilldownFrom(this.currentPopupData["whoModified"], this.getVariMessage("REVISED_BY"), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
@@ -936,7 +949,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             let newRequiredFieldIds: TipQaUiElementId[] = ["ncDisPop9SiteCode", "ncDisPop9Supplier", "ncDisPop9PONumber", "ncDisPop9POLineNum"];
             this.currentPopupInfo.elements.forEach((element) => {
                 if(newRequiredFieldIds.includes(element.id)) {
-                    element.drawRedBorder = this.currentPopupData.supplierResp == "T";
+                    element.isRequired = this.currentPopupData.supplierResp == "T";
                 }
             });
             this.dataModified();

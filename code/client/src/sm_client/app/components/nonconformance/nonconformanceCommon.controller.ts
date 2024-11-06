@@ -55,7 +55,6 @@ import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTa
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
 import { NclineD } from "../../common/dataservice/domain/nclineD.model";
@@ -67,13 +66,12 @@ import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.mod
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent, SupplierRestrictOptions } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
-import { NcSerialMaster } from "../../common/dataservice/domain/ncSerialMaster.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -225,7 +223,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         fromModule?: string,
         approvalOnly?:boolean,
         selectionModeMultiple?: boolean,
-        supplierRestObj?: SupplierRestrictionObj,
+        supplierRestObj?: SupplierRestrictOptions,
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}

@@ -72,7 +72,7 @@ Begin
         
         select @ex = count(1) from Z_GLOBAL_ID where name = 'AM_TYPE_KEY';
         if @ex < 1
-          INSERT INTO Z_GLOBAL_ID VALUES ('AM_TYPE_KEY', @cnt);
+          INSERT INTO Z_GLOBAL_ID (NAME, NEXT_ID) VALUES ('AM_TYPE_KEY', @cnt);
         else 
           UPDATE Z_GLOBAL_ID SET NEXT_ID = @cnt WHERE name = 'AM_TYPE_KEY';
 
