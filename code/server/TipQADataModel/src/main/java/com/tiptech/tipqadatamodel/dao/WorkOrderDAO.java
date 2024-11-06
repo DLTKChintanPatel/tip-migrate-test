@@ -1445,19 +1445,19 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
         sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n");
         if (workOrderList.size() > 1) {
-            sb.append("           (SELECT MAX(STEP_SN) \n");
-            sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 " + lockString + "\n");
-            sb.append(" INNER JOIN G_WORK_ORDERS G_WORK_ORDERS_1 ON G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = G_WORK_ORDERS_1.BUSINESS_UNIT ");
-            sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER\n");
-            sb.append("WHERE  ");
-            sb.append(" G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
-            sb.append("  and G_WORK_ORDER_OPERATION_STEPS_1.ROUTE_REV <= G_WORK_ORDERS_1.ROUTE_REV\n");
+            sb.append("     (SELECT MAX(STEP_SN) \n");
+            sb.append("     FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 " + lockString + "\n");
+            sb.append("     INNER JOIN G_WORK_ORDERS G_WORK_ORDERS_1 ON G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = G_WORK_ORDERS_1.BUSINESS_UNIT ");
+            sb.append("     AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER\n");
+            sb.append("     WHERE  ");
+            sb.append("     G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+            sb.append("     AND G_WORK_ORDER_OPERATION_STEPS_1.ROUTE_REV <= G_WORK_ORDERS_1.ROUTE_REV\n");
         } else {
-            sb.append("           (SELECT MAX(STEP_SN) \n");
-            sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 " + lockString + "\n");
-            sb.append("WHERE  ");
-            sb.append(getInClause("WORK_ORDER", workOrdersWithQuote));
-            sb.append("            AND ROUTE_REV <= :routeRev \n");
+            sb.append("     (SELECT MAX(STEP_SN) \n");
+            sb.append("     FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 " + lockString + "\n");
+            sb.append("     WHERE  ");
+            sb.append(      getInClause("WORK_ORDER", workOrdersWithQuote));
+            sb.append("     AND ROUTE_REV <= :routeRev \n");
         }
 
         if (allowQueryLbu) {

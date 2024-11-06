@@ -494,9 +494,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     dontViewGroupRecords(workOrderListRow: ShopFloorWorkOrderItem): void {
         if (!this.domain.completeGroupListingData || this.domain.completeGroupListingData.length == 0) {
-            // this.doesWorkOrderHaveBatch(workOrderListRow).then(res => {
-            //     this.populateStepsToColorForGroups();
-            // });
             this.populateStepsToColorForGroups();
         } else {
             this.populateStepsToColorForGroups();
