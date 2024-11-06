@@ -59,7 +59,7 @@ import { CreateLinkedCAFromAMRequestDTO } from 'src/sm_client/app/common/dataser
 import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormCommonCriteriaRequestDTO.model';
 import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
@@ -1623,33 +1623,37 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                             this.updateAmRecordOnSave(params1.amRecord);
                             this.updateAmRecordOnComplete(params1.amRecord);
                             this.auditResultService.createOrUpdateAudit(params1).subscribe(data1 => {
-                                if (data1.message) {
-                                    this.warningMessage = this.getVariMessage(data1.message);
-                                    showModal('#warningMessAm');
-                                }
-                                this.updateDmWhereUsedListForAmRecord();
-                                this.domain.amRecord = data1.auditIdentificationData.amRecord;
-                                this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
-                                this.domain.selectedListRow = this.domain.amRecord;
-                                let auditList = this.domain.getAuditList();
-                                auditList.forEach((row) => {
-                                    if (row.amsn == this.domain.amRecord.amsn) {
-                                        row.auditStatus = "C";
-                                        return;
+                                if (data1?.message == "POPUP_MUST_COMPELETE_BEFORE_COMPLETION") {
+                                    this.tipSharedService.messageDialogBoxService.show("POPUP_MUST_COMPELETE_BEFORE_COMPLETION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    if (data1?.message) {
+                                        this.warningMessage = this.getVariMessage(data1.message);
+                                        showModal('#warningMessAm');
                                     }
-                                });
-                                this.setHeaderInfo(this.domain.amRecord);
-                                this.updateResultSection(this.domain.amRecord);
-                                this.applyMenuItemAccess();
-                                if (this.auditCriteriaAndDetails.amType.freqNumber && this.auditCriteriaAndDetails.amType.freqNumber > 0 &&
-                                    this.auditCriteriaAndDetails.amType.freqType) {
-                                    this.createFutureAmRecord(lodash.cloneDeep(this.domain.amRecord),
-                                        data.amAuditToCommCodeTabDTO ? lodash.cloneDeep(data.amAuditToCommCodeTabDTO) : [],
-                                        data.amAuditToPartNumTabDTO ? lodash.cloneDeep(data.amAuditToPartNumTabDTO) : [],
-                                        data.amAuditToPgrpTabDTO ? lodash.cloneDeep(data.amAuditToPgrpTabDTO) : [],
-                                        data.amAuditToProcTabDTO ? lodash.cloneDeep(data.amAuditToProcTabDTO) : []);
+                                    this.updateDmWhereUsedListForAmRecord();
+                                    this.domain.amRecord = data1.auditIdentificationData.amRecord;
+                                    this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
+                                    this.domain.selectedListRow = this.domain.amRecord;
+                                    let auditList = this.domain.getAuditList();
+                                    auditList.forEach((row) => {
+                                        if (row.amsn == this.domain.amRecord.amsn) {
+                                            row.auditStatus = "C";
+                                            return;
+                                        }
+                                    });
+                                    this.setHeaderInfo(this.domain.amRecord);
+                                    this.updateResultSection(this.domain.amRecord);
+                                    this.applyMenuItemAccess();
+                                    if (this.auditCriteriaAndDetails.amType.freqNumber && this.auditCriteriaAndDetails.amType.freqNumber > 0 &&
+                                        this.auditCriteriaAndDetails.amType.freqType) {
+                                        this.createFutureAmRecord(lodash.cloneDeep(this.domain.amRecord),
+                                            data.amAuditToCommCodeTabDTO ? lodash.cloneDeep(data.amAuditToCommCodeTabDTO) : [],
+                                            data.amAuditToPartNumTabDTO ? lodash.cloneDeep(data.amAuditToPartNumTabDTO) : [],
+                                            data.amAuditToPgrpTabDTO ? lodash.cloneDeep(data.amAuditToPgrpTabDTO) : [],
+                                            data.amAuditToProcTabDTO ? lodash.cloneDeep(data.amAuditToProcTabDTO) : []);
+                                    }
+                                    this.unlockAudit();
                                 }
-                                this.unlockAudit();
                             });
                         }
                     });
@@ -3295,4 +3299,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.loadCustomElements();
        
     }
+
+    openPopup(popUpType: string): void{
+        let additionalParams =   {"modalWidth" : "1500px"}
+        let popupVal = popUpType == 'M' ? TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP : null;
+        if(popupVal) {
+            this.openAmPopup(popupVal, !this.canEditPopup(), this.domain.amRecord, (this.domain.getAmType()?.popupComplete == 'T') ? true : false, additionalParams);
+        }
+    }
+
+    canEditPopup(): boolean {
+        return !this.isRecordViewOnly && (this.domain.amRecord.auditStatus == "S" 
+                || (this.domain.amRecord.auditStatus == "C" && this.domain.amPwadmin.alwCompleteAudit == "T"));
+    }
+
 }
