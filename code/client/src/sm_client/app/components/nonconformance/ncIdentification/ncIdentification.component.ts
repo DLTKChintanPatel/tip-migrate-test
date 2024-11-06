@@ -118,6 +118,7 @@ import { LinkedNcCreationLetterTypeForCh } from "../../tipProcessComponents/link
 import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
+import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -2609,6 +2610,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (!this.isFromNcUIConfig) {
                     if (this.userData.restrictCustomer) {
                         this.lookUpUIElementById.get('customerNumber').showSearch = false;
+                        this.lookUpUIElementById.get('customerName').showSearch = false;
                     } else if (this.ncType.lockCustomerNumber != 'T') {
                         this.lookUpUIElementById.get('customerNumber').isReadOnly = this.isFieldReadOnly('editCustomerWoReverse') || this.readOnlyBasedOnSupplier('customerNumber');
                     }
@@ -3275,11 +3277,28 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },{
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "dataSource":              this.ncRecord,
+                "dataSourceName":          "ncRecord",
+                "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.ncRecord, this.angularDataService),
+                "maxlength":               80,
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "CUSTOMER_NAME"
             },
         ];
-        this.popupView = [
-
-        ];
+        this.popupView = [];
         this.criticalView = [ {
             "id":                      "ncSummary",
             "elementType":             "textareaForTextSummary",
@@ -5755,6 +5774,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
         this.ncRecord.customerNumber = selectedRow[0].customer;
+        this.ncRecord.customerName = selectedRow[0].customerName;
         this.dataModified();
     }
 
