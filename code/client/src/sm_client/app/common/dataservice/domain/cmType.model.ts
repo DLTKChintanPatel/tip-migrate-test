@@ -111,4 +111,5 @@ export interface CmType extends DomainBase {
     flowOverPartDescription?: string;
     flowOverPoLineNumber?: string;
     flowOverChangeDescription?: string;
+    requireCommentOnDateExtended?: string;
 }
