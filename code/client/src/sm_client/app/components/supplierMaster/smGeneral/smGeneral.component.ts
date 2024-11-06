@@ -324,6 +324,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     updateSMGeneral(): void {
         if(this.isFromSupplierCategoryUIConfig) {
             console.log('updateSMGeneral');
+            this.updateCustomElementValidations();
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate = this.lookUpUIElementById.get('supplierType').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.parentVNumberValidate = this.lookUpUIElementById.get('parentSupplierID').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockParentVNumberFld = this.lookUpUIElementById.get('parentSupplierID').isLocked ? 'T' : 'F';
@@ -897,22 +898,20 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     /**Validate required fields */
     validateRequiredField(): boolean {
         let isValid: boolean = true;
-        if (this.lookUpUIElementById.get("supplier").isRequired && !this.smRecord.supplier) {
-            isValid = isValid ? false : isValid;
-        }
 
-        if (this.lookUpUIElementById.get("supplierName").isRequired && !this.smRecord.supplierName) {
-            isValid = isValid ? false : isValid;
-        }
+        this.criticalView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
 
-        if (this.lookUpUIElementById.get("subtierType").isRequired && !this.smRecord.subtierType) {
-            isValid = false;
-        }
+        this.quantityView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
 
-        if (this.lookUpUIElementById.get("srCategory").isRequired && !this.smRecord.srCategory) {
-            isValid = false;
-        }
+        this.standardView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
 
+        
         if (!isValid) {
             this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
         }

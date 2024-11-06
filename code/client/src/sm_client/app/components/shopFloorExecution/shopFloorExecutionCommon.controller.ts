@@ -111,6 +111,7 @@ import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutRe
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
 import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
 import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
+import { priorStepOrdersIncomplete } from "../../utils/priorStepOrdersIncompleteUtils";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -379,7 +380,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean, preventDispatchEvent?: boolean): Promise<void> {
-        if (rowData == null || rowData == undefined) {
+        if (rowData == null || rowData == undefined || isNullOrEmpty(rowData.workOrder)) {
             return;
         }
         this.domain.current.recordIndex = rowIndex;
@@ -493,9 +494,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     dontViewGroupRecords(workOrderListRow: ShopFloorWorkOrderItem): void {
         if (!this.domain.completeGroupListingData || this.domain.completeGroupListingData.length == 0) {
-            this.doesWorkOrderHaveBatch(workOrderListRow).then(res => {
-                this.populateStepsToColorForGroups();
-            });
+            this.populateStepsToColorForGroups();
         } else {
             this.populateStepsToColorForGroups();
         }
@@ -7861,6 +7860,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     performClockOn(): void {
+        if (this.shouldPreventCurrentOperationToComplete()) {
+            return;
+        }
         this.doExtendChecks = true;
         this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
@@ -8025,6 +8027,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
 
     createBatchClicked(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
+        if(this.shouldPreventCurrentOperationToComplete()) {
+            return;
+        }
         if (this.userData.businessUnitObj.gBusinessUnitExt && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
             this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
@@ -8653,7 +8658,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    validateToolNumber(toolNum: string, toolUsage: SFEToolUsageDTO[], gageValidate: string): Promise<ValidateToolNumberPromiseType> {
+    validateToolNumber(toolNum: string, toolUsage: SFEToolUsageDTO[], gageValidate: string, preventInactiveRecords?: boolean): Promise<ValidateToolNumberPromiseType> {
         return new Promise(resolve => {
             let validation: ValidateToolNumberPromiseType = {};
             const dupExits = toolUsage.some(row => {
@@ -8667,16 +8672,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 validation.toolNumDesc = "";
                 resolve(validation);
             } else {
-                this.doToolValidation(toolNum, gageValidate).then(result => {
+                this.doToolValidation(toolNum, gageValidate, preventInactiveRecords).then(result => {
                     resolve(result);
                 });
             }
         });
     }
 
-    doToolValidation(toolNum: string, gageValidate: string): Promise<ValidateToolNumberPromiseType> {
+    doToolValidation(toolNum: string, gageValidate: string, preventInactiveRecords?: boolean): Promise<ValidateToolNumberPromiseType> {
         //call server to validate tool and skill.
-        return firstValueFrom(this.shopFloorExecutionService.validateToolNumber(toolNum, gageValidate)).then(result => {
+        return firstValueFrom(this.shopFloorExecutionService.validateToolNumber(toolNum, gageValidate, preventInactiveRecords)).then(result => {
             return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
         });
     }
@@ -9408,5 +9413,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     canPartiallyCompleteBatch(): boolean {
         return objectIsEmpty(this.domain.currentSelectedBatch) ? !isNullOrEmpty(this.updatePctCmplt) : 
             (this.domain.currentSelectedBatch.status == 'O' && !this.domain.batchLockedByOther);
+    }
+
+    shouldPreventCurrentOperationToComplete(): boolean {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
+            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
+            showModal("#sfeWarningMessWithGrid");
+            return true;
+        }
+        return false;
     }
 }

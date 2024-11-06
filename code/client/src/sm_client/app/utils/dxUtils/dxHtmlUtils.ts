@@ -104,6 +104,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
         license_key: 'gpl',
         branding: false,
+        elementpath: false,
         base_url: 'assets/tinymce', // Root for resources
         suffix: '.min',
         readonly: false,

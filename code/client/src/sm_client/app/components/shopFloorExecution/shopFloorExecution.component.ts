@@ -489,6 +489,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     fractionDigits: number = 4;
     highestChangeEvent: number;
     workOrderStatus: string;
+    showShopDataModal: boolean = false;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -713,6 +714,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "dataSource": this,
             "bindValue":  "lowerLevelComments"
         };
+
+        this.woNotes = "";
     }
 
 
@@ -890,7 +893,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.shopDataModalOnScroll();
             }
         });
-        $('#qeInput').focus();
+    
+        setTimeout(() => {
+            super.doFocus("qeInput");
+        })
 
         if (this.currentStateName.includes("app.shopfloorexecution.sfeinstructions")) {
             this.domain.fromSfeInstruction = true;
@@ -1665,7 +1671,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (rowData.witnessCommentMtsn > 0) {
                     this.domain.parentScope.witnessHistComments = data.text;
                 } else {
-                    this.domain.parentScope.woNotes = data.text;
+                    this.domain.parentScope.woNotes = isNullOrUndefined(data.text) ? "" : data.text;
                 }
             });
     }
@@ -2115,6 +2121,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     shopData(groupManagementInfo?: OperationStepBatchDTO): void {
         if (this.domain.customElementsUpdated) {
             this.showSaveCancelChangesWarningMessage();
+            return;
+        }
+        if (this.shouldPreventCurrentOperationToComplete()) {
+            this.showShopDataModal = true;
             return;
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
@@ -2705,14 +2715,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     validateAndSaveToolNumberEntry(): void {
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
-        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.snSetup.gageValidate).then(validation => {
+        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.snSetup.gageValidate, true).then(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
                 let str = this.getVariMessage(validation.message);
-                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER);
                 if (validation.askToContinue) {
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
@@ -5764,10 +5774,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return workOrderStepsString;
     }
 
-    isRecordSelected(): boolean {
-        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.domain.sfeViewOnly : false);
-    }
-
     //get SN PwAdmin Data
     getSnPwadmin(): Promise<void> {
         if (objectIsEmpty(this.domain.snPwadmin)) {
@@ -8236,11 +8242,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     checkTraceability(): void {
-        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
-        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
-            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
-            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
-            showModal("#sfeWarningMessWithGrid");
+        if (this.shouldPreventCurrentOperationToComplete()) {
             return;
         }
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
@@ -12836,7 +12838,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     shopDataBatchCreateDisabled(): boolean {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
-        return this.domain.currentOperationInfo?.woOperationStepRecord?.stepQty <= 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
+        return this.domain.currentOperationInfo?.woOperationStepRecord?.stepQty <= 1 || this.isCustomElementEdited || this.domain.isBatchRecordEdited
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.totalBatchQty === this.orderQty
         || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
     }
@@ -13133,5 +13135,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isOrderCloseVerificationButtonHidden(): boolean {
         return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
+    }
+
+    sfeWarningMessWithGridModalOkClick(): void {
+        if(this.showShopDataModal) {
+            this.showShopDataModal = false;
+            this.initiateShopData();
+        }
+    }
+
+    isReportDownloadButtonDisabled(): boolean {
+        return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
     }
 }
