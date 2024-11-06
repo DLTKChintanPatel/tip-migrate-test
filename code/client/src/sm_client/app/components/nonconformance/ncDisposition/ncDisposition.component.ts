@@ -1563,13 +1563,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     openTaskPlanning(): void {
         $log.info('openTaskPlanning');
-        
-        this.saveData().then(() => {
+        if(this.domain.isNcUpdating) {
+            this.saveData().then(() => {
+                if (!this.taskTemplateModalOpened) {
+                    this.moveToTaskPlan();
+                }
+            }).catch(() => {});
+        } else {
             if (!this.taskTemplateModalOpened) {
                 this.moveToTaskPlan();
             }
-        }).catch(() => {
-        });
+        }
     }
 
     moveToTaskPlan(): void {
@@ -1899,6 +1903,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (!listNullOrEmpty(data.contactList)) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -2940,11 +2945,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     if (data.isCreateApprovalGroup) {
                         this.isCreateApprovalGroup = true;
+                        const supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, 
+                            this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
                             approvalOnly: false,
                             selectionModeMultiple: false,
-                            supplierRestObj: this.domain.supplierRestrictionObj
+                            supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {
                             element.showPersonApprovalFindForm(false);
@@ -3202,6 +3209,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.addedNewLine = false;
                 this.saveData().then(() => {
                     this.addLetter();
+                    if (this.addedNewLine) {
+                        this.checkAutoDisplayPopup();
+                    }
                 }).catch(() => {
                 });
             } else {
@@ -3217,6 +3227,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!listNullOrEmpty(this.ncData.nclinesD)) {
             this.saveData().then(() => {
                 this.addLetter();
+                if (this.addedNewLine) {
+                    this.checkAutoDisplayPopup();
+                }
             }).catch(() => {
             });
         } else {

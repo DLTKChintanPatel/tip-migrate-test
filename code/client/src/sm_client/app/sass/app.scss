@@ -5532,6 +5532,7 @@ ngx-dropzone-label {
   background-color: white !important;
   color: #03294B;
   left: -25%;
+  display: none;
 }
 
 .module-dropdown .dropdown-menu li {
@@ -5590,3 +5591,8 @@ ngx-dropzone-label {
   font-size: 14px !important;
   font-family: 'Open Sans' !important;
 }
+
+.module-dropdown:hover .dropdown-menu {
+  display: block;
+}
+

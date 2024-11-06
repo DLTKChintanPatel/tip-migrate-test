@@ -627,10 +627,10 @@ public class LookupService {
     public FindAssigneeResponseDTO findAssignee(FindAssigneeRequestDTO req) {
         FindAssigneeResponseDTO response = new FindAssigneeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        boolean isActiveSupplierBySiteCode = userInfo.isActivateSupplierBySiteCode();
+        req.setActivateSupplierBySiteCode(userInfo.isActivateSupplierBySiteCode());
         List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
         if (req.isIsSearchByPerson()) {
-            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req, isActiveSupplierBySiteCode);
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
             setValues(assigneeList, personList);
         } else if (req.isIsSearchByApprGrp()) {
             getApprovalgroupList(businessUnitList, assigneeList, req);

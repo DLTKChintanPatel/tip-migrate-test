@@ -145,7 +145,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX G_ITEM_MASTER_EXT_AUDIT0001
+            CREATE UNIQUE INDEX G_ITEM_MASTER_EXT_AUDIT001
             ON G_ITEM_MASTER_EXT_AUDIT (G_ITEM_MASTER_AUDIT_PK)
         </create>
         <drop></drop>
@@ -154,7 +154,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX G_ITEM_MASTER_EXT_AUDIT0002
+            CREATE INDEX G_ITEM_MASTER_EXT_AUDIT002
             ON G_ITEM_MASTER_EXT_AUDIT (PART_NUMBER, BUSINESS_UNIT)
         </create>
         <drop></drop>

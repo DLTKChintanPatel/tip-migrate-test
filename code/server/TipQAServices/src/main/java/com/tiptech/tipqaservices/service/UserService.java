@@ -238,12 +238,7 @@ public class UserService {
         //If login is restricted to a single loginid
         if("T".equals(gSetup.getRestrictAccess()) && !loginId.equals(gSetup.getRestrictAccessId())) {
             userLoginResponseDTO.setLoginId(loginId);
-            AcIds allowedId = businessUnitDAO.getAcIds(gSetup.getRestrictAccessId());
-            String errorMessage = "Users other than "
-                    + allowedId.getLoginid()
-                    +"[" +allowedId.getFirstname()
-                    +" "+allowedId.getLastname()+"] "
-                    +"are restricted access to the application. Refer \"Global Product Parameters\" setup.";
+            String errorMessage = "Access to the Application is currently restricted. Please contact your Systems Administrator if access is required.";
             userLoginResponseDTO.setMessage(errorMessage); //TODO
             return userLoginResponseDTO;
         }
@@ -408,6 +403,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
+        licenseRequestDTO.setDenyOverMaxCnt(gSetup.getDenyOverMaxCnt());
 
         //For iFrame, pbly we can set to WEB for now
         switch(applicationId) {

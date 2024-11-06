@@ -39,6 +39,19 @@ public class FindAssigneeRequestDTO {
     private String siteCode;
     private boolean includeInternalContact;
     private Map<String, Set<String>> supplierSiteCodeMap;
+    private boolean activateSupplierBySiteCode;
+
+    public FindAssigneeRequestDTO() {
+    }
+
+    public FindAssigneeRequestDTO(String businessUnit, String supplier, String siteCode, Map<String,
+            Set<String>> supplierSiteCodeMap, boolean activateSupplierBySiteCode) {
+        this.businessUnit = businessUnit;
+        this.supplier = supplier;
+        this.siteCode = siteCode;
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    }
 
     public boolean isIsSearchByPerson() {
         return isSearchByPerson;
@@ -230,6 +243,14 @@ public class FindAssigneeRequestDTO {
 
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public boolean isActivateSupplierBySiteCode() {
+        return activateSupplierBySiteCode;
+    }
+
+    public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
     }
 
     public boolean validate() throws Exception {

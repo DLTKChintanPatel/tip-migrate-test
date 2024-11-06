@@ -1092,7 +1092,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         if ( this.chRecord && !isNullOrEmpty(this.chRecord.chSupplier)) {
             let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     isNullOrEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.complaintHandlingService.getSupplierDefaultContacts( params ).subscribe( data =>{
@@ -1100,6 +1100,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     this.warningMessage = this.getVariMessage('VIEW_PERSON_APPR_GRP');
                     showModal('#warningMessChAppr');
                 } else {
+                    this.domain.defaultContacts = [];
                     if ( lodash.size(data.contactList) > 0 ) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if ( !isNullOrEmpty(data.contactList[1]) ) {
