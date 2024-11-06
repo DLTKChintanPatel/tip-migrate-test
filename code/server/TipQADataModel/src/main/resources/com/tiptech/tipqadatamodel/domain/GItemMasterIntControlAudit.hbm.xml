@@ -12,7 +12,7 @@
         <property name="gItemMasterIntControlPk" type="long">
             <column name="G_ITEM_MASTER_INT_CONTROL_PK" precision="10" scale="0" not-null="true"/>
         </property>
-        <property name="revision" type="long">
+        <property name="itemMasterRevision" type="long">
             <column name="REVISION" precision="10" scale="0">
                 <comment>Revision: Numerical revision of the document.</comment>
             </column>

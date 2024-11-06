@@ -393,8 +393,8 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                             this.domain.currentGridResults.push(<GetItemMasterQueryResponseObject>data.gItemMaster);
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                         }
-                        this.domain.dispatchEvent('SAVE_INTERVAL_CONTROL', data.gItemMaster);
-                        this.domain.dispatchEvent('SAVE_RELATED_SEGMENTS', data.gItemMaster);
+                        this.domain.dispatchEvent('SAVE_INTERVAL_CONTROL', data.gItemMaster.revision);
+                        this.domain.dispatchEvent('SAVE_RELATED_SEGMENTS', data.gItemMaster.revision);
                         this.domain.dispatchEvent('SAVE_CUSTOM_ELEMENT_DATA', data.gItemMaster);
                         this.setRecord(data.gItemMaster);
                     }
