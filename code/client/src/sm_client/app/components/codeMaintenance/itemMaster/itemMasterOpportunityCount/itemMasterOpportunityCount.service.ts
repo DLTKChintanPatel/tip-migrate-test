@@ -157,7 +157,8 @@ export class ItemMasterOpportunityCountService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption":   lang['REVISION'],
+                "allowEditing": false
             }
         ];
         return columns;

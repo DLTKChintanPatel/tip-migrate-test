@@ -208,7 +208,8 @@ export class ItemMasterRelatedSegmentsService {
             {
                 "alignment": 'center',
                 "dataField": 'itemMasterRevision',
-                "caption":   lang['ITEM_MASTER_REVISION']
+                "caption":   lang['ITEM_MASTER_REVISION'],
+                "allowEditing": false
             }
         ];
         return columns;
