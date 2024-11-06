@@ -1626,7 +1626,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                 if (data1?.message == "POPUP_MUST_COMPELETE_BEFORE_COMPLETION") {
                                     this.tipSharedService.messageDialogBoxService.show("POPUP_MUST_COMPELETE_BEFORE_COMPLETION", this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    if (data1.message) {
+                                    if (data1?.message) {
                                         this.warningMessage = this.getVariMessage(data1.message);
                                         showModal('#warningMessAm');
                                     }
