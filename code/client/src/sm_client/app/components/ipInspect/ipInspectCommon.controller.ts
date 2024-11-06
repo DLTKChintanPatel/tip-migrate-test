@@ -54,7 +54,7 @@ import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGrou
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { GProcessCodeResponseDTO } from "../../common/dataservice/dto/gProcessCodeResponseDTO.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
-import { populateCustomerData } from "../../utils/customerUtils";
+import { populateCustomerName } from "../../utils/customerUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -2529,7 +2529,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":     this.newRec,
                 "bindValue":      "customerNumber",
                 "ngClickEvent":   this.openCustomerFind.bind(this),
-                "ngBlurEvent":    () => populateCustomerData(this.newRec, this.angularDataService),
+                "ngBlurEvent":    () => populateCustomerName(this.newRec, this.angularDataService),
             
             },
             {

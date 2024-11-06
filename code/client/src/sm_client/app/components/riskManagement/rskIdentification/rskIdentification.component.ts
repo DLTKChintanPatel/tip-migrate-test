@@ -37,7 +37,7 @@ import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskTy
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
-import { populateCustomerData } from "src/sm_client/app/utils/customerUtils";
+import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -1634,7 +1634,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
-                "ngBlurEvent":             () => populateCustomerData(this.rskRecord, this.angularDataService),
+                "ngBlurEvent":             () => populateCustomerName(this.rskRecord, this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
