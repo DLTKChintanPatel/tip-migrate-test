@@ -7,6 +7,7 @@ import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypePopUpService } from './amTypePopUp.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipPopupComponent } from '../../../tipBasicComponents/tip-popup/tip-popup.component';
+import { TIP_POPUP_IDS } from '../../../common/enums-angular';
 
 @Component({
     selector: 'am-type-pop-up',
@@ -33,7 +34,7 @@ export class AmTypePopUpComponent extends AmTypeCommonController implements OnIn
     clickPreviewPopUp(isRequired?: String) {
         this.tipPopupComponent.loadComponent().then((element) => {
             let params: any = {
-                popupId:            0,
+                popupId:            TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP,
                 screenIsViewOnly:   true,
                 isPreview:          true,
                 isRequired:         (isRequired === 'T') ? true : false,
