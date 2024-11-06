@@ -13,6 +13,7 @@ import {
 import {SaveItemMasterRequestDTO} from "../../../common/dataservice/dto/saveItemMasterRequestDTO.model";
 import {UpdateTcBomRecordsRequestDTO} from "../../../common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
 import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -37,7 +38,7 @@ export class ItemMasterService {
         );
     }
 
-    createOrUpdateItemMaster(params: SaveItemMasterRequestDTO) {
+    createOrUpdateItemMaster(params: SaveItemMasterRequestDTO): Observable<SaveItemMasterRequestDTO> {
         return this.angularDataService.createOrUpdateItemMaster(params).pipe(
             map(response => response.body)
         );
