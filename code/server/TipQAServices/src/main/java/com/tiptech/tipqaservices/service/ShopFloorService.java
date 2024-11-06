@@ -739,7 +739,7 @@ public class ShopFloorService {
             logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + pass.size());
         }
         List<WorkOrderOperationsResponseDTO> operationListForAllWorkOrders = workOrderDAO.getWorkOrderOperationsItems(
-                pass.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList()), userInfo.getBusinessUnit(), businessUnitList, 0L, false, 0, showBatchOp, null, qOptions);
+                pass.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList()), userInfo.getBusinessUnit(), businessUnitList, pass.size() == 1 ? pass.get(0).getRouteRev() : 0L, false, 0, showBatchOp, null, qOptions);
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWoTemp = operationListForAllWorkOrders.stream().filter(rec ->
                     rec.getWorkOrder().equals(workOrderData.getWorkOrder())).collect(Collectors.toList());
