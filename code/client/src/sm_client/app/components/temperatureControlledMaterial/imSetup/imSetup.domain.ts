@@ -41,6 +41,7 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
     isAddingNewLocateCode: boolean;
     isRevisionNew: boolean;
     latestRevisionSn?: number;
+    activeSelectedRevision?: number;
 
     constructor() {
         super();

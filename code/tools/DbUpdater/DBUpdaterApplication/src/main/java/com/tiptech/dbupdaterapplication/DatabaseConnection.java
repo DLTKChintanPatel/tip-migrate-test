@@ -533,7 +533,7 @@ public class DatabaseConnection {
             dialect = "org.hibernate.dialect.SQLServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
-                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";";
+                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";encrypt=false;";
             }
         }
 
