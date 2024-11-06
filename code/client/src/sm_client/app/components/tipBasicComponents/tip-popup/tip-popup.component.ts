@@ -328,7 +328,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_DISP_POPUP_7) {
             this.currentPopupData.ncPn = this.additionalParams.recordProperties.get("ncPn");
-            this.currentPopupData.poLine = null;
+            this.toggleRedBorder();
             Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             return this.fetchTextFromMtsn(this.moduleType, "charasticText", "charasticMtsn", false).then(() => {
@@ -374,7 +374,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             	}
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
-                    if (this.popupId == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || this.popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
+                    if (this.popupId == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || this.popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP || this.popupId == TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP) {
                         document.getElementById("tipPopupModalBody").classList.add("no-padding");
                     }
                 } else {
@@ -815,6 +815,19 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let emptyCodeList = [];
         if (isNullOrUndefined(this.currentPopupData["supplierResp"])) {
             emptyCodeList.push(this.getVariMessage("SUPPLIER_RESP_DEF_REQ"));
+        } else if (this.currentPopupData["supplierResp"] == "T"){
+             if(isNullOrUndefined(this.currentPopupData["poLine"])){
+                emptyCodeList.push(this.getVariMessage("PO_LINE_NUMBER"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["supplier"])){
+                emptyCodeList.push(this.getVariMessage("SUPPLIER_CODE"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["poNumber"])){
+                emptyCodeList.push(this.getVariMessage("PO_NUMBER"));
+             }
+             if(isNullOrUndefined(this.currentPopupData["siteCode"])){
+                emptyCodeList.push(this.getVariMessage("SITE_CODE"));
+             }
         }
 
         if(emptyCodeList.length == 0) {
@@ -828,7 +841,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     drilldown() {
-        if(this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
+        if (this.popupId === TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2 || this.popupId === TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
             this.showInfoDrilldownFrom(this.currentPopupData["whoModified"], this.getVariMessage("REVISED_BY"), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }

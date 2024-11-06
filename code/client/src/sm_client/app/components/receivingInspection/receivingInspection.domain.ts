@@ -50,7 +50,10 @@ export type ReceivingInspectionDomainEventTypes =
 | "UI_CONFIG_LANGUAGE_CHANGED"
 | "EDIT_RECEIVING_INSPECTION_IDENTIFICATION"
 | "SHOW_EDIT_CLOSED_COMMENT_MODAL"
-| "RECORD_REFRESHED";
+| "RECORD_REFRESHED"
+| "LOAD_CRITERIA_BEFORE_INITIATE"
+| "START_RI_INITIATION"
+| "COMPLETE_RI_INITIATION";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -176,6 +179,9 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     lastQuery: QueryBuilderQueryType = {};
+    isInitiationStarted: boolean;
+    isInitiationCompleting: boolean;
+    isInitiationCanceled: boolean;
 
     constructor() {
         super();
@@ -278,6 +284,9 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.setIdentificationToEditMode = false;
+        this.isInitiationStarted = false;
+        this.isInitiationCompleting = false;
+        this.isInitiationCanceled = false;
     }
 
     clearQueryCheckBoxData() {
@@ -314,6 +323,9 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
+        this.isInitiationCanceled = this.isInitiationStarted;
+        this.isInitiationStarted = false;
+        this.isInitiationCompleting = false;
     }
 
     checkEditStatusForAllTab() {
@@ -426,7 +438,11 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.currentRITraceableResultIndex = currentRiTraceableResultIndex;
     }
 
-    
+    clearRiInitiateFlags(): void {
+        this.isInitiationStarted = false;
+        this.isInitiationCompleting = false;
+        this.isInitiationCanceled = false;
+    }
 }
 
 

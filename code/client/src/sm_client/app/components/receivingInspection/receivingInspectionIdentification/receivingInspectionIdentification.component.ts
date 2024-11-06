@@ -166,7 +166,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
@@ -292,7 +292,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F'));
     }
 
@@ -481,6 +481,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     loadUILayoutRIIdent() {
         this.updateSiteCode();
         let self = this;
+        this.setIsFieldReadOnly();
         this.getDefaultUIConfig();
         if (self.isFromRiUIConfig && self.riParametersDomain.identificationUILayoutChanged) {
             let uiLayoutObj = JSON.parse(self.riParametersDomain.identificationUILayout);

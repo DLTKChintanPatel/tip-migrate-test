@@ -103,6 +103,7 @@ public class FmeTypeHist extends DomainBase {
     private String preventionControlVal;
     private String failureModeVal;
     private String usingCaTrace;
+    private String requireCommentOnDateExtended;
 
     public String getFailureModeVal() {
         return failureModeVal;
@@ -822,5 +823,13 @@ public class FmeTypeHist extends DomainBase {
 
     public void setUsingCaTrace(String usingCaTrace) {
         this.usingCaTrace = usingCaTrace;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }

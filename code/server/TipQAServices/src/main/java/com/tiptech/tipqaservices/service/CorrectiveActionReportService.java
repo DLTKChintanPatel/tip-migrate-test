@@ -599,7 +599,7 @@ public class CorrectiveActionReportService {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
             followCustRec.add(copy);
         }
-        fillFollowUpData(session, ncFollowupData, caRecord, reportLabels, attachMgr, request, followCustRec, custData);
+        fillFollowUpData(session, ncFollowupData, caRecord, reportLabels, attachMgr, request, followCustRec, custData, caType);
         List<ProcessReportExpandDTO> caFollowData = new ArrayList<>();
         for (ProcessReportDTO item : ncFollowupData) {
             ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
@@ -1165,7 +1165,7 @@ public class CorrectiveActionReportService {
 
     private void fillFollowUpData(Session session, List<ProcessReportDTO> response, Correct caRecord, Map<String, String> reportLabels,
                                   AttachmentManager attachMgr, CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                  List<CaCustomData> custData) throws IllegalArgumentException, IllegalAccessException, SQLException {
+                                  List<CaCustomData> custData, CaType caType) throws IllegalArgumentException, IllegalAccessException, SQLException {
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caFollowUp", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
         Map<String,String> followMap = reportService.getLabels(reportLabels, "followup");
@@ -1278,7 +1278,7 @@ public class CorrectiveActionReportService {
                 request.getCaBusinessUnit(),
                 "FollowUp",
                 request.isIncludePopUpInformation(),
-                null
+                caType.getTypeFlwPopup() == EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue() ? " " : null
         ));
 
         response.add(followupData);
@@ -2505,7 +2505,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
                 tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), letter, caRecord.getBusinessUnit());
             } else if("FollowUp".equalsIgnoreCase(tabName) && !isNull(caType.getTypeFlwPopup()) && "T".equalsIgnoreCase(caType.getPrintFlwPopup())) {
                 List<Long> popupIdList = List.of(caType.getTypeFlwPopup());
-                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), letter, caRecord.getBusinessUnit());
             }
         }
 

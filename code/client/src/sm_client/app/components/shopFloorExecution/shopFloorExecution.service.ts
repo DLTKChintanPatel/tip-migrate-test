@@ -365,8 +365,8 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getShopRecordToolsData(params).pipe(map(response => response.body));
     }
 
-    validateToolNumber(toolNum: string, gageValidate: string) {
-        return this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(map(response => response.body));
+    validateToolNumber(toolNum: string, gageValidate: string, preventInactiveRecords?: boolean) {
+        return this.angularDataService.validateToolNumber(toolNum, gageValidate, preventInactiveRecords).pipe(map(response => response.body));
     }
 
     sfeSaveTool(params: SFEToolUsageDTO) {

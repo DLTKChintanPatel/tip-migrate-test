@@ -1201,6 +1201,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.warningMessage = data.message;
 					this.showCaApprovalsWarning(this.warningMessage);
 				} else {
+                    this.domain.defaultContacts = [];
 					if (!listNullOrEmpty(data.contactList)) {
 						this.domain.defaultContacts[0] = data.contactList[0];
 						if (data.contactList[1]) {

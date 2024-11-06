@@ -533,7 +533,7 @@ public class DatabaseConnection {
             dialect = "org.hibernate.dialect.SQLServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
-                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";";
+                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";encrypt=false;";
             }
         }
 
@@ -552,9 +552,6 @@ public class DatabaseConnection {
             prop.setProperty("hibernate.hikari.maximumPoolSize", Settings.hibernateHikariMaximumPoolSize);
             prop.setProperty("hibernate.hikari.idleTimeout", Settings.hibernateHikariIdleTimeout);
         }
-
-        Configuration configure = new Configuration();
-        configure.addResource("hibernate.cfg.xml").configure();
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 

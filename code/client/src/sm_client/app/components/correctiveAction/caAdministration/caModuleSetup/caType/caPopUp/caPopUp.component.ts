@@ -170,7 +170,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             additionalParams.modalWidth = "1100px";
         } else if (popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
-            additionalParams.modalWidth = "1500px";
+            additionalParams.modalWidth = "1700px";
         }
 
         return additionalParams;
@@ -345,17 +345,25 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     }
 
     popupModified() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeIdnPopup == 0) {
+            this.domain.currentSelectedRecord.frcCmpltIdnPop = "F";
+            this.domain.currentSelectedRecord.frcDsplyIdnPop = "F";
+            this.domain.currentSelectedRecord.printIdnPopup = "F";
+        }
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeDisPopup == 0) {
             this.domain.currentSelectedRecord.frcCmpltDisPop = "F";
             this.domain.currentSelectedRecord.frcDsplyDisPop = "F";
+            this.domain.currentSelectedRecord.printDisPopup = "F";
         }
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeCaPopup == 0) {
             this.domain.currentSelectedRecord.frcCmpltCaPop = "F";
             this.domain.currentSelectedRecord.frcDsplyCaPop = "F";
+            this.domain.currentSelectedRecord.printCaPopup = "F";
         }
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeFlwPopup == 0) {
             this.domain.currentSelectedRecord.frcCmpltFlwPop = "F";
             this.domain.currentSelectedRecord.frcDsplyFlwPop = "F";
+            this.domain.currentSelectedRecord.printFlwPopup = "F";
         }
         this.dataModified();
     }

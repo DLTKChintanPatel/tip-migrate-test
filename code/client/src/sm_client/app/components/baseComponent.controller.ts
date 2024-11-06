@@ -33,6 +33,7 @@ import { AngularDataService } from '../common/dataservice/angularDataService.ser
 import { isValueInList } from '../utils/listUtils';
 import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
 import { NotificationService } from '../common/notification/notification.service';
+import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 
 export type StateTransitionInfo = {
@@ -1128,7 +1129,8 @@ class BaseComponentController {
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
     }
 
-    getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+    getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean, 
+        includeInternalContact: boolean, forceCloseWhenNoData: boolean): SupplierRestrictOptions {
         return getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
     }
 
