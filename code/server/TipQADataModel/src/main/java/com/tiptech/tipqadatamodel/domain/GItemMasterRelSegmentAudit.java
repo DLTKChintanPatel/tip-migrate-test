@@ -12,7 +12,7 @@ import java.util.Date;
 public class GItemMasterRelSegmentAudit extends DomainBase {
     private long GItemMasterRelSegmentAuditPk;
     private long GItemMasterRelSegmentPk;
-    private long revision;
+    private long itemMasterRevision;
     private String partNumber;
     private String businessUnit;
     private long elementId;
@@ -49,12 +49,12 @@ public class GItemMasterRelSegmentAudit extends DomainBase {
         this.GItemMasterRelSegmentPk = GItemMasterRelSegmentPk;
     }
 
-    public long getRevision() {
-        return revision;
+    public long getItemMasterRevision() {
+        return itemMasterRevision;
     }
 
-    public void setRevision(long revision) {
-        this.revision = revision;
+    public void setItemMasterRevision(long itemMasterRevision) {
+        this.itemMasterRevision = itemMasterRevision;
     }
 
     public String getPartNumber() {

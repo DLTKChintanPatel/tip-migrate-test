@@ -18,6 +18,7 @@ import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { RskTaskPlanComponent } from './rskTaskPlan.component';
 import { FmeSaveMemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoResponseDTO.model';
 import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 
 @Injectable({
     providedIn: 'root',
@@ -267,8 +268,21 @@ export class RskTaskPlanService {
                         "alignment": 'center',
                         "dataField": 'dateExtended',
                         "caption":   lang['DATE_EXTENDED'],
-                        "dataType":  "date"
+                        "dataType":  "date",
+                        "setCellValue": function (rowData, value, currentRowData) {
+                            rowData.isDateExtendedUpdated = true;
+                            this.defaultSetCellValue(rowData, value, currentRowData);
+                        }
                     },
+                    {
+                        "alignment":    'left',
+                        "dataField":    'reasonDateExtended',
+                        "caption":      lang["REASON_DATE_EXTENDED"],
+                        "allowEditing": false,
+                        "cellTemplate": function(container, options) {
+                            viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                        }
+                    }
                 ]
             },
             {
