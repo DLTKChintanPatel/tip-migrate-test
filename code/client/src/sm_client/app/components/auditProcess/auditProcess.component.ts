@@ -35,6 +35,8 @@ import { AuditListComponent } from './auditList/auditList.component';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
+import { getCustomerName } from '../../utils/customerUtils';
+import { isNullOrEmptyString } from '../../utils/objectUtils';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -469,6 +471,20 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
         this.setHeaderInfo(header);
         this.domain.isFromUIConfiguration = false;
+        if(!isNullOrEmptyString(newAuditParams.auditDTO.customerNumber)) {
+            getCustomerName(newAuditParams.auditDTO.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                newAuditParams.auditDTO.customerName = customerName;
+                this.loadIdentificationtab(newAuditParams);
+            })
+            .catch(error => {
+                this.loadIdentificationtab(newAuditParams);
+            });
+        } else {
+            this.loadIdentificationtab(newAuditParams);
+        }
+    }
+
+    loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
         this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
     }

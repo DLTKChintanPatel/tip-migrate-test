@@ -392,6 +392,9 @@ public class AuditService {
     @Autowired
     private DMDocumentService dmDocumentService;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
     }
@@ -634,59 +637,70 @@ public class AuditService {
         return req;
     }
 
-    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws Exception {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
         String businessUnit = amRecord.getBusinessUnit();
         ValidationType validation = ValidationType.Off;
 
-        validation = ValidationType.fromString(amType.getSupplierValidate());
+        List<String> screensForUILayout = new ArrayList<>();
+        screensForUILayout.add("auditIdentification");
+        screensForUILayout.add("auditResult");
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(amType.getAuditTypeCode(), amType.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
+
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSupplierValidate());
         resultPair = validationService.validateSupplier(amRecord.getSupplier(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("SUPPLIER", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getSiteCodeValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSiteCodeValidate());
         resultPair = validationService.validateSupplierSite(amRecord.getSiteCode(), businessUnit, validation, amRecord.getSupplier());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("SITE_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getLocationValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("siteCode")? "O" : amType.getLocationValidate());
         resultPair = validationService.validateLocation(amRecord.getLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.AM, "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("LOCATION_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getFactoryValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("factoryCode")? "O" : amType.getFactoryValidate());
         resultPair = validationService.validateFactory(amRecord.getFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.AM);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("FACTORY_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("programCode")? "O" : amType.getProgramValidate());
         resultPair = validationService.validateProgram(amRecord.getProgramCode(), businessUnit, validation, "F", "", "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("PROGRAM_CODE", validation.getText(), amRecord.getProgramCode()));
         }
 
-        validation = ValidationType.fromString(amType.getCustomerValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber")? "O" : amType.getCustomerValidate());
         resultPair = validationService.validateCustomer(amRecord.getCustomerNumber(), businessUnits, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), amRecord.getProgramCode()));
+            fails.add(new ValidationResponse("CUSTOMER", validation.getText(), amRecord.getProgramCode()));
         }
 
-        validation = ValidationType.fromString(amType.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("project")? "O" : amType.getProjectValidate());
         resultPair = validationService.validateProject(amRecord.getProject(), businessUnit, validation, "F", amRecord.getProgramCode());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("PROJECT", validation.getText(), amRecord.getProgramCode()));
         }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-        validation = ValidationType.fromString(amType.getFracasValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fracasIdentifier")? "O" : amType.getFracasValidate());
         resultPair = validationService.validateFracasIdentifier(amRecord.getFracasIdentifier(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("FRACAS_IDENTIFIER", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName")? "O" : amType.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(amRecord.getCustomerNumber(), amRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), null));
         }
 
         String tempMessage = "";
