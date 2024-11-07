@@ -503,7 +503,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             return false;
         }
         this.domain.outToCustomerInfo.dateOfShipperDocument = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfShipperDocument, true);
-        this.domain.outToCustomerInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfShipperDocument, true);
+        this.domain.outToCustomerInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateSent, true);
         this.domain.outToCustomerInfo.shipperAuthDate = frmtDateToDateWithoutTime(dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.shipperAuthDate, true));
         this.domain.outToCustomerInfo.dateOfExpectedReturn = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfExpectedReturn, true);
         return true;
@@ -732,11 +732,12 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.outToSupplierInfo = {};
         this.domain.outToSupplierInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outToSupplierInfo.commentsText = "";
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToSupplierInfo.poReleaseNum = 0;
         this.domain.supplierName = null;
 
         this.domain.outToCustomerInfo = {};
+        this.domain.outToCustomerInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outToCustomerInfo.dateOfShipperDocument = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outToCustomerInfo.commentsText = "";
         this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
