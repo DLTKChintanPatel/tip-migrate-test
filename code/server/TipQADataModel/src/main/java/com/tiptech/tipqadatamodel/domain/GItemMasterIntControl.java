@@ -33,7 +33,7 @@ public class GItemMasterIntControl {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
-    private long revision;
+    private long itemMasterRevision;
 
     public long getgItemMasterIntControlPk() {
         return gItemMasterIntControlPk;
@@ -126,11 +126,11 @@ public class GItemMasterIntControl {
         this.dateModified = dateModified;
     }
 
-    public long getRevision() {
-        return revision;
+    public long getItemMasterRevision() {
+        return itemMasterRevision;
     }
 
-    public void setRevision(long revision) {
-        this.revision = revision;
+    public void setItemMasterRevision(long itemMasterRevision) {
+        this.itemMasterRevision = itemMasterRevision;
     }
 }

@@ -9,6 +9,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DmTaskCodeFindFormModule } from "../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.module";
+import { TipTaskPlanCommonModule } from "../../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
   imports: [
@@ -20,6 +21,7 @@ import { DmTaskCodeFindFormModule } from "../../../common/findFormAngular/dmTask
     TipZoomMemoFormModule,
     DmTaskCodeFindFormModule,
     DxTextBoxModule,
+    TipTaskPlanCommonModule,
     UIRouterModule.forChild({
       states: [
         dmTaskPlanState

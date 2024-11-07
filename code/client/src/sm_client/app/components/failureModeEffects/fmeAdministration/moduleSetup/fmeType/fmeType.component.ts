@@ -410,7 +410,8 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
             "detectionControlVal":       'O',
             "preventionControlVal":      'O',
             "failureModeVal":            'O',
-            "usingCaTrace":              'F'
+            "usingCaTrace":              'F',
+            "requireCommentOnDateExtended": 'F'
         };
     }
 
