@@ -2,6 +2,8 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
@@ -12,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -19,12 +22,15 @@ import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -523,89 +529,79 @@ public class NonconformanceListDAO extends BaseDAO {
 
         List<NcSQMListDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
+        Map<String, String> loadOptions = new HashMap<>();
+        Boolean exportingData;
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        String sortSelector = "";
+        String sortOrder = "";
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        }else{
+            currentDate = "SYSDATE";
+        }
+
+        if (loadOptions.containsKey("sort")) {
+            Pair<String, String> sortOptions = getSortOptions(loadOptions.get("sort"));
+            sortSelector = sortOptions.getLeft();
+            sortOrder = sortOptions.getRight();
+        }
+
+        if (loadOptions.containsKey("filter")) {
+            try {
+                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
+                filterString = parseFilterOptionsToSqlString(rootNode, new HashMap<>());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
 
         if (businessUnit != null && ncTypes != null) {
-            StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT DISTINCT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
-            sql.append("  NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT, \n");
-            sql.append("  NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, \n");
-            sql.append("  NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, \n");
-            sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER, \n");
-            sql.append("  NONCONFORM.NC_LOT_QTY, \n");
-            sql.append("  NONCONFORM.NC_QTY_NC, \n");
-            sql.append("  NONCONFORM.NC_INSPECTOR, \n");
-            sql.append("  NONCONFORM.NC_PN_REV, \n");
-            sql.append("  NONCONFORM.NC_BUYER, \n");
-            sql.append("  NONCONFORM.NC_REC_NUM, \n");
-            sql.append("  NONCONFORM.WORK_ORDER, \n");
-            sql.append("  NONCONFORM.NC_COMMODITY, \n");
-            sql.append("  NONCONFORM.NC_FACTORY_CODE, \n");
-            sql.append("  NONCONFORM.NC_LOCATION, \n");
-            sql.append("  NONCONFORM.NC_CONTRACT, \n");
-            sql.append("  NONCONFORM.NC_PROJECT, \n");
-            sql.append("  NONCONFORM.NC_PRIORITY, \n");
-            sql.append("  NONCONFORM.NC_PROGRAMCODE, \n");
-            sql.append("  NONCONFORM.NC_REV, \n");
-            sql.append("  NONCONFORM.PLANNER, \n");
-            sql.append("  NONCONFORM.MANUFACTURER, \n");
-            sql.append("  NONCONFORM.LAST_ESC_LOGINID, \n");
-            sql.append("  NONCONFORM.NEXT_ESC_DATE, \n");
-            sql.append("  NONCONFORM.CUSTOMER_NUMBER, \n");
-            sql.append("  NONCONFORM.NC_DATE_CCA, \n");
-            sql.append("  NONCONFORM.NC_DATE_PRE, \n");
-            sql.append("  NONCONFORM.NC_DATE_APPR, \n");
-            sql.append("  NONCONFORM.DATE_MODIFIED, \n");
-            sql.append("  NONCONFORM.DUE_DATE, \n");
-            sql.append("  NONCONFORM.NC_DOCUMENT_PRIORITY, \n");
-            sql.append("  NONCONFORM.CUSTOMER_NCNUMBER, \n");
-            sql.append("  AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
-            sql.append("  AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME, AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
-            sql.append("  G_VENDOR.V_NAME, \n");
-            sql.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
-            sql.append("  G_ITEM_MASTER.PART_DESC, \n" );
-            sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
-            sql.append("  NONCONFORM.CHECKED_IN_BY, NONCONFORM.DATE_CHECKED_IN, \n");
-            sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
-            sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
-            sql.append("  NONCONFORM.CHECKED_STATUS, \n");
-            sql.append("(SELECT PHYSICAL_ACCOUNTABILITY FROM NC_TYPE_HIST NT \n");
-            sql.append(" WHERE NT.TYPE_CODE = NONCONFORM.NC_TYPE \n");
-            sql.append(" AND NT.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
-            sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY, \n");
-            sql.append("(SELECT SUM(DELAY_MIN) FROM NC_AGING WHERE NC_AGING.NCSN = NONCONFORM.NCSN \n");
-            sql.append("  AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS DELAY_MIN, \n");
-            sql.append("NC_TYPE_HIST.TYPE_SR_RATE, \n");
-            sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
-            sql.append("NONCONFORM.NC_PN_COST, \n");
-            sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
-            sql.append("NONCONFORM.WORK_CENTER, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL, \n");
-            sql.append("NONCONFORM.SPLIT_FROM_NC, \n");
-            sql.append("NONCONFORM.OPERATION_CODE, \n");
-            sql.append("NONCONFORM.STEP_ORDER, \n");
-            sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
-            sql.append("G_WORK_CENTER.WC_DESC, \n");
-            sql.append("NONCONFORM.BUSINESS_UNIT, \n");
-            sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
-            sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
-            sql.append("NONCONFORM.BIN_LOCATION_CODE, \n");
-            sql.append("NONCONFORM.LOT_NUMBER, \n");
-            sql.append("NONCONFORM.NC_DATE_DIS, \n");
-            sql.append("NONCONFORM.PRODUCT_GROUP, \n");
-            sql.append("NONCONFORM.PRODUCT_SUBGROUP, \n");
-            sql.append("NONCONFORM.OWNER, \n");
-            sql.append("NONCONFORM.NC_QTY_INSP, \n");
-            sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
-            sql.append("G_PROJECT.PROJECT_DESC, \n");
-            sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
-            sql.append("NONCONFORM.NC_MODEL_NUMBER, \n" );
-            sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" );
-            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_PROCESS, \n");
-            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
-            sql.append("G_LOCK_FILE.LOCK_BY, \n");
-            sql.append("NONCONFORM.NC_TOOL_NUM, \n");
-            sql.append("G_APPR_GROUP.GROUP_NAME \n");
+            // Retrieve NC records and apply export control and proprietary rules
+            // It uses Common Table Expressions (CTEs) to organize complex logic and improve query readability
+
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("WITH ");
+            // Get country codes associated with the logged-in user
+            String countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE(lockString);
+
+            // Define the relevant business units
+            String businessUnitsCte = PaginationUtilDAO.getBusinessUnitsCTE(lockString);
+
+            // Retrieve item master information and categorize items based on country code and proprietary status
+            String itemMasterCte = PaginationUtilDAO.getItemMastersCTE(lockString, "NC_RECORD", businessUnitsCte);
+
+            // Retrieve relevant export license information
+            String exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE(lockString, currentDate);
+
+            // Check if export control is active
+            String exportControlCte = PaginationUtilDAO.getExportControlActiveCTE(lockString);
+
+
+            // Retrieve security group information for the logged-in user
+            String securityGroupCte = PaginationUtilDAO.getSecurityGroupInfoCTE(lockString);
+
+            //TODO: Common Table Expression to check if any part number associated with an AMSN is proprietary ('T')
+            String proprietaryPartCheckCte = PaginationUtilDAO.getProprietaryPartCheckCTE(lockString);
+
+            // Determine if access is managed by site code
+            String managedBySiteCodeCte = PaginationUtilDAO.getManageBySiteCodeCTE(lockString, businessUnitsCte);
+
+            // Check if the supplier is restricted
+            String restrictSupplierCte = PaginationUtilDAO.getRestrictSupplierCTE(lockString, businessUnitsCte);
+
+            //-- Retrieve supplier site codes for the logged-in user
+            String supplierSiteCodesCte = PaginationUtilDAO.getSupplierSiteCodesCTE(lockString, businessUnitsCte);
+
+            sql.append(" FinalResults AS ( \n");
+            getSelectQueryForNcList(sql);
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -681,6 +677,63 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("\n");
             }
             sql.append(" ORDER BY NONCONFORM.NCSN");
+
+//            //-- CountCTE: This CTE calculates the total number of rows in FinalResults
+//            //-- It's used to get the total count of records that match the criteria
+//            sql.append("CountCTE AS (\n" +
+//                    "    SELECT COUNT(*) AS TotalCount\n" +
+//                    "    FROM FinalResults "+lockString+"\n" +
+//                    "),\n");
+//
+//            //-- PaginatedResults: This CTE selects all columns from FinalResults
+//            //-- It's used as the base for our paginated output
+//            sql.append("PaginatedResults AS (\n" +
+//                    "    SELECT *\n" +
+//                    "    FROM FinalResults "+lockString+"\n" +
+//                    ")");
+//
+//            //-- Main SELECT statement: This combines the paginated results with the total count
+//            sql.append("SELECT \n" +
+//                    "    PR.*,  -- Select all columns from PaginatedResults\n" +
+//                    "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+//                    "FROM \n" +
+//                    "    PaginatedResults PR "+lockString+"\n" +
+//                    "CROSS JOIN \n" +
+//                    "    CountCTE CC "+lockString+"\n" +
+//                    "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
+//
+//            if(sortSelector.isEmpty()){
+//                sql.append("ORDER BY PR.NCSN");
+//            }else if(!sortSelector.isEmpty()){
+////                Map<String, String> columnInfo = AuditDAO.AuditListCoulmns.getMappedColumn(sortSelector);
+//                Map<String, String> columnInfo = new HashMap<>();
+//
+//                if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
+//                {
+//                    sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
+//                }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
+//                        (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
+//                    if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
+//                    {
+//                        sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
+//                    }else{
+//                        sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+//                    }
+//                }
+//            }
+//
+//            if(exportingData != null && !exportingData) {
+//                if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+//                    skipRows = Long.parseLong(loadOptions.get("skip"));
+//                }
+//                sql.append(" OFFSET :skipRows ROWS ");
+//                if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+//                    takeRows = Long.parseLong(loadOptions.get("take"));
+//                    sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+//                }
+//            }
+
+
 
             logger.debug( "getListNc: " + sql.toString() );
 
@@ -1047,6 +1100,89 @@ private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeF
         sql.append("(ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T') \n");
         sql.append("AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList))\n");
         return sql.toString();
+    }
+
+    private void getSelectQueryForNcList(StringBuilder sql) {
+        sql.append(" SELECT DISTINCT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
+        sql.append("  NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT, \n");
+        sql.append("  NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, \n");
+        sql.append("  NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, \n");
+        sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER, \n");
+        sql.append("  NONCONFORM.NC_LOT_QTY, \n");
+        sql.append("  NONCONFORM.NC_QTY_NC, \n");
+        sql.append("  NONCONFORM.NC_INSPECTOR, \n");
+        sql.append("  NONCONFORM.NC_PN_REV, \n");
+        sql.append("  NONCONFORM.NC_BUYER, \n");
+        sql.append("  NONCONFORM.NC_REC_NUM, \n");
+        sql.append("  NONCONFORM.WORK_ORDER, \n");
+        sql.append("  NONCONFORM.NC_COMMODITY, \n");
+        sql.append("  NONCONFORM.NC_FACTORY_CODE, \n");
+        sql.append("  NONCONFORM.NC_LOCATION, \n");
+        sql.append("  NONCONFORM.NC_CONTRACT, \n");
+        sql.append("  NONCONFORM.NC_PROJECT, \n");
+        sql.append("  NONCONFORM.NC_PRIORITY, \n");
+        sql.append("  NONCONFORM.NC_PROGRAMCODE, \n");
+        sql.append("  NONCONFORM.NC_REV, \n");
+        sql.append("  NONCONFORM.PLANNER, \n");
+        sql.append("  NONCONFORM.MANUFACTURER, \n");
+        sql.append("  NONCONFORM.LAST_ESC_LOGINID, \n");
+        sql.append("  NONCONFORM.NEXT_ESC_DATE, \n");
+        sql.append("  NONCONFORM.CUSTOMER_NUMBER, \n");
+        sql.append("  NONCONFORM.NC_DATE_CCA, \n");
+        sql.append("  NONCONFORM.NC_DATE_PRE, \n");
+        sql.append("  NONCONFORM.NC_DATE_APPR, \n");
+        sql.append("  NONCONFORM.DATE_MODIFIED, \n");
+        sql.append("  NONCONFORM.DUE_DATE, \n");
+        sql.append("  NONCONFORM.NC_DOCUMENT_PRIORITY, \n");
+        sql.append("  NONCONFORM.CUSTOMER_NCNUMBER, \n");
+        sql.append("  AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+        sql.append("  AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME, AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
+        sql.append("  G_VENDOR.V_NAME, \n");
+        sql.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
+        sql.append("  G_ITEM_MASTER.PART_DESC, \n" );
+        sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sql.append("  NONCONFORM.CHECKED_IN_BY, NONCONFORM.DATE_CHECKED_IN, \n");
+        sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
+        sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
+        sql.append("  NONCONFORM.CHECKED_STATUS, \n");
+        sql.append("(SELECT PHYSICAL_ACCOUNTABILITY FROM NC_TYPE_HIST NT \n");
+        sql.append(" WHERE NT.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+        sql.append(" AND NT.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
+        sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY, \n");
+        sql.append("(SELECT SUM(DELAY_MIN) FROM NC_AGING WHERE NC_AGING.NCSN = NONCONFORM.NCSN \n");
+        sql.append("  AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS DELAY_MIN, \n");
+        sql.append("NC_TYPE_HIST.TYPE_SR_RATE, \n");
+        sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
+        sql.append("NONCONFORM.NC_PN_COST, \n");
+        sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
+        sql.append("NONCONFORM.WORK_CENTER, \n");
+        sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
+        sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL, \n");
+        sql.append("NONCONFORM.SPLIT_FROM_NC, \n");
+        sql.append("NONCONFORM.OPERATION_CODE, \n");
+        sql.append("NONCONFORM.STEP_ORDER, \n");
+        sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
+        sql.append("G_WORK_CENTER.WC_DESC, \n");
+        sql.append("NONCONFORM.BUSINESS_UNIT, \n");
+        sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
+        sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
+        sql.append("NONCONFORM.BIN_LOCATION_CODE, \n");
+        sql.append("NONCONFORM.LOT_NUMBER, \n");
+        sql.append("NONCONFORM.NC_DATE_DIS, \n");
+        sql.append("NONCONFORM.PRODUCT_GROUP, \n");
+        sql.append("NONCONFORM.PRODUCT_SUBGROUP, \n");
+        sql.append("NONCONFORM.OWNER, \n");
+        sql.append("NONCONFORM.NC_QTY_INSP, \n");
+        sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
+        sql.append("G_PROJECT.PROJECT_DESC, \n");
+        sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
+        sql.append("NONCONFORM.NC_MODEL_NUMBER, \n" );
+        sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" );
+        sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_PROCESS, \n");
+        sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
+        sql.append("G_LOCK_FILE.LOCK_BY, \n");
+        sql.append("NONCONFORM.NC_TOOL_NUM, \n");
+        sql.append("G_APPR_GROUP.GROUP_NAME \n");
     }
 
 

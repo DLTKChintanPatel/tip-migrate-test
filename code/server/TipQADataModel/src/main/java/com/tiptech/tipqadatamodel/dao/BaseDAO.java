@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -756,7 +757,7 @@ public class BaseDAO {
         }
     }
 
-    public String parseFilterOptionsToSqlString (JsonNode filterOptions, Map<String, String> mappedColumn){
+    public String parseFilterOptionsToSqlString (JsonNode filterOptions, Map<String, String> mappedColumn) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
             StringBuilder dbColumnInfo1 = new StringBuilder();
@@ -765,8 +766,6 @@ public class BaseDAO {
             String operator = filterOptions.get(1).asText();
             String value = "";
             String[] splitValue = null;
-
-            //Map<String, String> mappedColumn = AuditDAO.AuditListCoulmns.getMappedColumn(column);
 
 
             if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
@@ -826,28 +825,29 @@ public class BaseDAO {
         return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
     }
 
-    public void getSortOptions(String sortOptionsString, String sortSelector, String sortOrder) {
+    public Pair<String, String> getSortOptions(String sortOptionsString) {
+        Pair<String, String> result = new Pair<>();
         try {
-            //ObjectMapper objectMapper = new ObjectMapper();
             JsonNode rootNode = objectMapper.readTree(sortOptionsString);
-
+            String sortOrder = "";
             if (rootNode.isArray() && rootNode.size() > 0) {
                 JsonNode firstElement = rootNode.get(0);
 
-                sortSelector = firstElement.get("selector").asText();
+                String sortSelector = firstElement.get("selector").asText();
                 boolean desc = firstElement.get("desc").asBoolean();
-                if(desc){
+                if (desc) {
                     sortOrder = "DESC";
                 }
+                result = new Pair<>(sortSelector, sortOrder);
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+        return result;
     }
 
     public void getFilterString(String filterOption, String filterString, Map<String, String> mappedColumn) {
          try{
-            //ObjectMapper objectMapper = new ObjectMapper();
             JsonNode rootNode = objectMapper.readTree(filterOption);
             filterString = parseFilterOptionsToSqlString(rootNode, mappedColumn);
         } catch (IOException e) {
