@@ -5,12 +5,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -570,35 +572,35 @@ public class NonconformanceListDAO extends BaseDAO {
             StringBuilder sql = new StringBuilder(2048);
             sql.append("WITH ");
             // Get country codes associated with the logged-in user
-            String countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE(lockString);
+            CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE(lockString);
 
             // Define the relevant business units
-            String businessUnitsCte = PaginationUtilDAO.getBusinessUnitsCTE(lockString);
+            CteQueryResponseDTO businessUnitsCte = PaginationUtilDAO.getBusinessUnitsCTE(lockString);
 
             // Retrieve item master information and categorize items based on country code and proprietary status
-            String itemMasterCte = PaginationUtilDAO.getItemMastersCTE(lockString, "NC_RECORD", businessUnitsCte);
+            CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE(lockString, "NC_RECORD", businessUnitsCte.getCteName());
 
             // Retrieve relevant export license information
-            String exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE(lockString, currentDate);
+            CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE(lockString, currentDate, businessUnitsCte.getCteName());
 
             // Check if export control is active
-            String exportControlCte = PaginationUtilDAO.getExportControlActiveCTE(lockString);
+            CteQueryResponseDTO exportControlCte = PaginationUtilDAO.getExportControlActiveCTE(lockString);
 
 
             // Retrieve security group information for the logged-in user
-            String securityGroupCte = PaginationUtilDAO.getSecurityGroupInfoCTE(lockString);
+            CteQueryResponseDTO securityGroupCte = PaginationUtilDAO.getSecurityGroupInfoCTE(lockString, businessUnitsCte.getCteName());
 
             //TODO: Common Table Expression to check if any part number associated with an AMSN is proprietary ('T')
-            String proprietaryPartCheckCte = PaginationUtilDAO.getProprietaryPartCheckCTE(lockString);
+            CteQueryResponseDTO proprietaryPartCheckCte = PaginationUtilDAO.getProprietaryPartCheckCTE(lockString);
 
             // Determine if access is managed by site code
-            String managedBySiteCodeCte = PaginationUtilDAO.getManageBySiteCodeCTE(lockString, businessUnitsCte);
+            CteQueryResponseDTO managedBySiteCodeCte = PaginationUtilDAO.getManageBySiteCodeCTE(lockString, businessUnitsCte.getCteName());
 
             // Check if the supplier is restricted
-            String restrictSupplierCte = PaginationUtilDAO.getRestrictSupplierCTE(lockString, businessUnitsCte);
+            CteQueryResponseDTO restrictSupplierCte = PaginationUtilDAO.getRestrictSupplierCTE(lockString, businessUnitsCte.getCteName());
 
             //-- Retrieve supplier site codes for the logged-in user
-            String supplierSiteCodesCte = PaginationUtilDAO.getSupplierSiteCodesCTE(lockString, businessUnitsCte);
+            CteQueryResponseDTO supplierSiteCodesCte = PaginationUtilDAO.getSupplierSiteCodesCTE(lockString, businessUnitsCte.getCteName());
 
             sql.append(" FinalResults AS ( \n");
             getSelectQueryForNcList(sql);
@@ -1185,5 +1187,27 @@ private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeF
         sql.append("G_APPR_GROUP.GROUP_NAME \n");
     }
 
+
+    //TODO: Only Testing purpose. Remove this method.
+    public List<NcSQMListDTO> testingAPI(QueryRequestDTO request) {
+        StringBuilder sql = new StringBuilder(2048);
+        String lockString = "WITH (NOLOCK)";
+        CteQueryResponseDTO businessUnitsCte = PaginationUtilDAO.getBusinessUnitsCTE(lockString);
+        CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE(lockString, "AM_AUDIT_TO_PN", businessUnitsCte.getCteName());
+
+        sql.append("WITH \n");
+        sql.append(businessUnitsCte.getQueryString() + ", \n");
+        sql.append(itemMasterCte.getQueryString() + " \n");
+        sql.append(" select * FROM NONCONFORM where NC_PN in (Select PART_NUMBER FROM " + itemMasterCte.getCteName() + ") \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        List<String> buList = new ArrayList<>();
+        buList.add("ORA");
+        query.setParameterList("buList", buList);
+        List<Object[]> queryResponse = query.list();
+        return new ArrayList<>();
+
+    }
 
 }
