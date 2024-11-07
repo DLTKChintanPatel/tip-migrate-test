@@ -66,7 +66,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     // Find forms
     isOwnerValid: boolean;
-    newlyFocusedFieldId: string;
+
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -152,7 +152,6 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
-        this.newlyFocusedFieldId = "";
 
         this.subscribeToEventQueueService(this.domain, "CREATE_APQ", () => {
             this.initializeApqIdentificationFields();
@@ -881,7 +880,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openCustomerFindForm(findFormFieldId: string) {
-        this.newlyFocusedFieldId = findFormFieldId;
+        this.focusId = findFormFieldId;
         this.customerFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
@@ -893,9 +892,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.apqRecord.customerNumber = selectedRow[0].customer;
             this.apqRecord.customerName = selectedRow[0].customerName;
             this.dataModified();
-            this.focusId = this.newlyFocusedFieldId;
             this.doFocus();
-            this.newlyFocusedFieldId = "";
         }
     }
 
