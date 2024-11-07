@@ -2003,6 +2003,16 @@
                 </comment>
             </column>
         </property>
+        <property name="lockCustomerName" type="string">
+            <column length="1" name="LOCK_CUSTOMER_NAME" default="'F'" not-null="true">
+                <comment>If checked, customer name field will be readonly.</comment>
+            </column>
+        </property>
+        <property name="customerNameValidate" type="string">
+            <column length="1" name="CUSTOMER_NAME_VALIDATE" default="'O'" not-null="true">
+                <comment>Parameter to set the system for some level of Data validation.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
