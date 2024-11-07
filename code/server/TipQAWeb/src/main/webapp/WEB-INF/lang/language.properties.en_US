@@ -10468,8 +10468,6 @@ THE_SELECTED_NC_TYPE_FORCES_USE_OF_SERIAL_NUMBERS_AND_THE_WORK_ORDER_REQUIRES_SE
 THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED=The selected work order has one or more group records associated that have not been completed. Do you wish to view these records?
 THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE=The Serial Number / Part Number Combination entered does not exist. Do you want to continue?
 THE_SHELF_LIFE_EXPIRATION_DATES_BETWEEN_THE_ASSOCIATED_INVENTORY_ITEM_RECORDS_AND_THE_RECEIVER_DO_NOT_MATCH=The Shelf Life Expiration Dates between the Associated Inventory Item Records and the Receiver do not match.
-THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE=The Shelf Life Expiration Date entered is past expiration, do you wish to continue?
-THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE=The Shelf Life WIP Expiration Date entered is past expiration, do you wish to continue?
 THE_SKILL_LEVEL_ENTERED_IS_NOT_VALID=The Skill Level entered is not valid.
 THE_SUM_OF_DISPOSITION_QTY_FOR_CURRENT_LETTER_MUST_BE_EQUAL_TO_CRATE_QTY_FOR_THIS_LETTER=The Sum of Disposition Quantities for current letter must be equal to create qty for this letter.
 THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE=The Supplier Number is not valid. Do you wish to continue?
@@ -12267,3 +12265,5 @@ ENTER_VALID_OPERATION_CODE_FOR_CONFIG = Please enter a valid operation code for 
 ITEM_MASTER_REVISION = Item Master Revision
 AM_MARINE_LOCATION_POPUP_TITLE=Am Marine Location Popup
 POPUP_MUST_COMPELETE_BEFORE_COMPLETION=The Associated Pop Up must be completed before the Audit can be completed
+THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION = The Shelf Life Expiration Date entered is past expiration.
+THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION = The Shelf Life WIP Expiration Date entered is past expiration.

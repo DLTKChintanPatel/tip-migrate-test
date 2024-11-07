@@ -257,49 +257,23 @@
                             <button id='tcDetailButton26' class="btn btn-primary btn-sm btn-inline" type="button"
                                 [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly"
                                 (click)="completeTc()">{{vari[0].COMPLETE}}</button>
-                        </div>                    <!-- <div>
-                            <button id='tcDetailButton27' class="btn btn-primary btn-sm btn-inline" type="button" (click)="saveGridChanges()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].SAVE}}</button>
                         </div>
+    
                         <div>
-                            <button id='tcDetailButton28' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].CANCEL}}</button>
-                        </div> -->
-    
-                        <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
-    
-                        <div class="">
-                            <!-- <button id='tcDetailButton29' class="btn btn-default btn-sm" (click)="clickFirst()">
-                                <span class="glyphicon glyphicon-step-backward "></span>
-                            </button>
-                            <button id='tcDetailButton30' class="btn btn-default btn-sm" (click)="clickPrevious()">
-                                <span class="glyphicon glyphicon-backward "></span>
-                            </button>
-                            <button id='tcDetailButton31' class="btn btn-default btn-sm" (click)="clickNext()">
-                                <span class="glyphicon glyphicon-forward "></span>
-                            </button>
-                            <button id='tcDetailButton32' class="btn btn-default btn-sm" (click)="clickLast()">
-                                <span class="glyphicon glyphicon-step-forward "></span>
-                            </button> -->
                             <button id='tcDetailButton33' *ngIf="!massDataEntry" class="btn btn-default btn-md" [disabled]="isLowerLevelAddDisable()"  (click)="clickAddLower()">
                                 <span class="glyphicon glyphicon-plus"></span>
                             </button>
                             <button id='tcDetailButton34' class="btn btn-default btn-md" [disabled]="isLowerLevelDeleteDisable()"  (click)="clickDeleteLower()">
                                 <span class="glyphicon glyphicon-minus"></span>
                             </button>
-                            <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="!hasEditData() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">
+                            <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
                                 <span class="glyphicon glyphicon-ok"></span>
                             </button>
-                            <button id='tcDetailButton36' class="btn btn-default btn-md" (click)="cancelGridChanges()" [disabled]="!hasEditData() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">
+                            <button id='tcDetailButton36' class="btn btn-default btn-md" (click)="cancelGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
                                 <span class="glyphicon glyphicon-remove"></span>
                             </button>
-                            <button id='tcDetailButton37' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="hasEditData() || !haveChangesBeenMade || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">{{vari[0].CANCEL}}</button>
-                            <button id='tcDetailButton38' class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" [disabled]="hasEditData() || !haveChangesBeenMade || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">{{vari[0].APPLY}}</button>
-                        
-                            <!-- <button id='tcDetailButton39' class="btn btn-default btn-sm" [disabled]=""  (click)="clickSave()">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </button>
-                            <button id='tcDetailButton40' class="btn btn-default btn-sm" [disabled]=""  (click)="clickCancel()">
-                                <span class="glyphicon glyphicon-remove"></span>
-                            </button> -->
+                            <button id='tcDetailButton37' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].CANCEL}}</button>
+                            <button id='tcDetailButton38' class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].APPLY}}</button>
                         </div>
                 </div>
             </div>
@@ -365,21 +339,6 @@
             </div>
             <div class="modal-footer">
                 <button id='tcDetailButton43' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes No warning model -->
-<div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessageYesNo}}
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton45' type="button" class="btn btn-default" data-dismiss="modal" (click)="clickNo()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
-                <button id='tcDetailButton46' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickYes()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
             </div>
         </div>
     </div>
@@ -1424,10 +1383,9 @@
 
 <ng-template #llPartNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.llPartNumber" [maxLength]="20"
+        <dx-text-box [value]="options.data.llPartNumber" [maxLength]="50"
                      [inputAttr]="{'style': 'text-transform: uppercase'}"
                      (onValueChanged)="partNumberValueChanged($event, options)"
-                     (onFocusOut)="partNumberFocusOut($event, options)"
                      >
         </dx-text-box>
         <i  *ngIf="gridCanEdit"
@@ -1447,7 +1405,8 @@
 <ng-template #traceCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.traceCode" [maxLength]="20"
+            [value]="options.data.traceCode" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="traceCodeValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1463,7 +1422,8 @@
 <ng-template #inventoryItemNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.inventoryItemNumber" [maxLength]="20"
+            [value]="options.data.inventoryItemNumber" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1478,7 +1438,7 @@
 <ng-template #containerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box
-            [value]="options.data.container" [maxLength]="20"
+            [value]="options.data.container" [maxLength]="50"
             (onValueChanged)="containerValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1498,10 +1458,9 @@
 <ng-template #workOrderEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.workOrder" [maxLength]="20"
+            [value]="options.data.workOrder" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="workOrderValueChanged($event, options)"
-            (onFocusOut) = "workOrderFocusOut($event,options)"
         ></dx-text-box>
         <i  *ngIf="gridCanEdit"
             class="fa fa-ellipsis-v pull-right form-control-feedback"
@@ -1525,7 +1484,7 @@
 <ng-template #receiverNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.receiverNumber" [maxLength]="20"
+            [value]="options.data.receiverNumber" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="receiverNumberValueChanged($event, options)"
             (onFocusOut) ="receiverNumberFocusOut($event,options)"
@@ -1548,7 +1507,7 @@
     <div class="cell-findform-editbox"
     [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByUid, options.data.llComponentType)}">
         <dx-text-box 
-            [value]="options.data.storedUid" [maxLength]="20"
+            [value]="options.data.storedUid" [maxLength]="90"
             (onValueChanged)="storedUidValueChanged($event, options)"
         ></dx-text-box>
     </div>

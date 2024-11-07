@@ -30,6 +30,8 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateSerialNumber;
     private boolean validatePartNumber;
     private boolean validateInventoryItemNumber;
+    private boolean validateShelfLifeExpire;
+    private boolean validateShelfLifeWipExpire;
     private Integer id;
     private String llSupplyType;
 
@@ -242,6 +244,22 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
 
     public void setValidateInventoryItemNumber(boolean validateInventoryItemNumber) {
         this.validateInventoryItemNumber = validateInventoryItemNumber;
+    }
+
+    public boolean isValidateShelfLifeExpire() {
+        return validateShelfLifeExpire;
+    }
+
+    public void setValidateShelfLifeExpire(boolean validateShelfLifeExpire) {
+        this.validateShelfLifeExpire = validateShelfLifeExpire;
+    }
+
+    public boolean isValidateShelfLifeWipExpire() {
+        return validateShelfLifeWipExpire;
+    }
+
+    public void setValidateShelfLifeWipExpire(boolean validateShelfLifeWipExpire) {
+        this.validateShelfLifeWipExpire = validateShelfLifeWipExpire;
     }
 
     @Override
