@@ -715,7 +715,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     let data: any = {};
                     // Some elements are being stored as String representation of Numbers for custom elements. Unary check placed to cast to Number when encountered
                     // so save can be performed
-                    const element = isNaN(+key) ? this.lookUpUIElementById.get(key) : this.lookUpUIElementById.get(Number(key))
+                    const element = isNaN(+key) ? this.lookUpUIElementById.get(key) : this.lookUpUIElementById.get(Number(key));
                     data.elementId = key;
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {

@@ -568,7 +568,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveCustomElementsData(this.domain.getApqRecord())
+                this.saveCustomElementsData(this.domain.getApqRecord());
                 if (this.dmWhereUsedDataChanged && data?.apqData?.apqRecord?.apqsn) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "APQ", data.apqData.apqRecord.apqsn, 
                         data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
