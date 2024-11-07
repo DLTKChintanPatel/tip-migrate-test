@@ -2323,11 +2323,11 @@ public class GageAndToolService {
         //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
         gtToolUse.setToolNumStatus("O");
         gtToolUse.setOutEmployee(request.getEmployee());
-        gtToolUse.setOutDate(request.getEmployeeScreenInfo().getDateTaken() == null ? currentDbDate : request.getEmployeeScreenInfo().getDateTaken());
+        gtToolUse.setOutDate(request.getEmployeeScreenInfo().getDateTaken() == null ? currentDbDate : dateUtils.removeAndAddcurrentTime(request.getEmployeeScreenInfo().getDateTaken()));
         gtToolUse.setBusinessUnit(gtMaster.getBusinessUnit());
         gtToolUse.setOutLocation(gtMaster.getLocation());
         gtToolUse.setOutStockRoom(stockRoom);
-        gtToolUse.setDueDate(newDueDate);
+        gtToolUse.setDueDate(dateUtils.removeAndAddcurrentTime(newDueDate));
         gtToolUse.setFactoryCode(request.getEmployeeScreenInfo().getFactoryCode());
         gtToolUse.setWorkCenter(request.getEmployeeScreenInfo().getWorkCenter());
         gtToolUse.setProject(request.getEmployeeScreenInfo().getProject());
@@ -2378,10 +2378,10 @@ public class GageAndToolService {
         gtVendUse.setLineNumber(request.getSupplierScreenInfo().getPoLineNumber());
         gtVendUse.setReleaseNum(request.getSupplierScreenInfo().getPoReleaseNum());
         gtVendUse.setOutEmployee(request.getEmployee());
-        gtVendUse.setOutDate(request.getSupplierScreenInfo().getDateSent() == null ? currentDbDate : request.getSupplierScreenInfo().getDateSent());
+        gtVendUse.setOutDate(request.getSupplierScreenInfo().getDateSent() == null ? currentDbDate : dateUtils.removeAndAddcurrentTime(request.getSupplierScreenInfo().getDateSent()));
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
         gtVendUse.setOutStockRoom(stockRoom); //Need to ask
-        gtVendUse.setDueDate(newDueDate);
+        gtVendUse.setDueDate(dateUtils.removeAndAddcurrentTime(newDueDate));
         if(!isNullorEmpty(request.getSupplierScreenInfo().getCommentsText())){
             gtVendUse.setVendUseOutMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
         }
@@ -2547,7 +2547,7 @@ public class GageAndToolService {
             }
         }
         gtMaster.setEscCalibLoginid(null);
-        Boolean setEscalationDate = shouldSetEscalationDate(request.getSupplierScreenInfo().getSupplier(), request.getBusinessUnit(), trasnactionType);
+        Boolean setEscalationDate = shouldSetEscalationDate(request.getSupplierScreenInfo(), request.getBusinessUnit(), trasnactionType);
         if (setEscalationDate) {
             Date escCalibDate = assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
             if (!isNull(escCalibDate)) {
@@ -2578,9 +2578,9 @@ public class GageAndToolService {
      * then do not set escalation date.
      * Otherwise, set date.
      */
-    private Boolean shouldSetEscalationDate(String supplier, String businessUnit, Enum transactionType){
+    private Boolean shouldSetEscalationDate(CheckOutToSupScreenInfoObj supplierScreenInfo, String businessUnit, Enum transactionType){
         if(transactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER)) {
-            GVendor gVendor = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
+            GVendor gVendor = supplierDAO.getSupplier(supplierScreenInfo.getSupplier(), businessUnit, userService.getParentBusinessUnit(businessUnit));
             return gVendor.getSuppressEscalationEmail().equalsIgnoreCase("F");
         }
         return true;
