@@ -58,7 +58,7 @@
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
-    <property name="revision" type="long">
+    <property name="itemMasterRevision" type="long">
       <column name="REVISION" precision="10" scale="0">
         <comment>Revision: Numerical revision of the document.</comment>
       </column>

@@ -12264,3 +12264,6 @@ NC_CUSTOMER_INTERFACE_POPUP=Popup ID 63 - NC Customer Interface Popup
 PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE=Please select a Planning Approval Type
 RESOURCE_CENTER=Resource Center
 ENTER_VALID_OPERATION_CODE_FOR_CONFIG = Please enter a valid operation code for Traceable Configuration.
+ITEM_MASTER_REVISION = Item Master Revision
+AM_MARINE_LOCATION_POPUP_TITLE=Am Marine Location Popup
+POPUP_MUST_COMPELETE_BEFORE_COMPLETION=The Associated Pop Up must be completed before the Audit can be completed
