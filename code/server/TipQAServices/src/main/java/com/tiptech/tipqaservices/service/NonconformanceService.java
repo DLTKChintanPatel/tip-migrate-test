@@ -1741,6 +1741,12 @@ public class NonconformanceService {
             fails.put("customerNumber", validation.getText());
         }
 
+        validation = ValidationType.fromString(aType.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(aNonconformance.getCustomerNumber(), aNonconformance.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("customerName", validation.getText());
+        }
+
         if (!fromNCCopyModal) {
             validation = ValidationType.fromString(aType.getWorkSupervisorValidate());
             resultPair = validationService.validateLoginidBum(aNonconformance.getWorkSupervisor(), businessUnit, validation);
