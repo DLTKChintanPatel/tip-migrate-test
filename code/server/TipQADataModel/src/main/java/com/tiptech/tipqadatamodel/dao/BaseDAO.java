@@ -1,6 +1,8 @@
 // LINT_TAG 7890AD2DE81C3C0F553397CB96FE349979AF9331E6C5275BD860A21694DCCF9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -29,6 +31,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Expression;
 
+import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
@@ -39,6 +42,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 public class BaseDAO {
     
@@ -60,6 +64,8 @@ public class BaseDAO {
     final static Logger logger = LogManager.getLogger(BaseDAO.class);
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+
+    public ObjectMapper objectMapper = new ObjectMapper();
     
     public ZNextId getNext(String tableName, String businessUnit, String fieldId) {
         return getNext(tableName, businessUnit, fieldId, 1);
@@ -748,5 +754,142 @@ public class BaseDAO {
             BeanUtils.copyProperties(updatedRecord, auditRecord);
             session.persist(auditRecord);
         }
+    }
+
+    public String parseFilterOptionsToSqlString (JsonNode filterOptions, Map<String, String> mappedColumn){
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
+            StringBuilder dbColumnInfo = new StringBuilder();
+            StringBuilder dbColumnInfo1 = new StringBuilder();
+            StringBuilder baseResultInfo = new StringBuilder();
+            String column = filterOptions.get(0).asText();
+            String operator = filterOptions.get(1).asText();
+            String value = "";
+            String[] splitValue = null;
+
+            //Map<String, String> mappedColumn = AuditDAO.AuditListCoulmns.getMappedColumn(column);
+
+
+            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
+
+                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
+                dbColumnInfo.append(mappedColumn.get("dbName"));
+                dbColumnInfo.append(".");
+                dbColumnInfo.append(mappedColumn.get("columnName1"));
+            }
+
+            // Handle numbers and strings
+            if (filterOptions.get(2).isNumber()) {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = filterOptions.get(2).asText();
+                }
+            } else {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = "'" + filterOptions.get(2).asText() + "'";
+                }
+            }
+
+            if ("contains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
+            }else{
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
+            }
+
+            return baseResultInfo.toString();
+        }
+        StringBuilder filterString = new StringBuilder();
+
+        for (int i = 0; i < filterOptions.size(); i++) {
+            JsonNode element = filterOptions.get(i);
+
+            if (element.isTextual() && isLogicalOperator(element.asText())) {
+                // Logical operator (and/or)
+                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
+            } else if (element.isArray()) {
+                // Recursively handle nested arrays
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, mappedColumn)).append(")");
+            }
+        }
+
+        return filterString.toString();
+    }
+
+    public static boolean isComparisonOperator(String operator) {
+        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+    }
+
+    public static boolean isLogicalOperator(String operator) {
+        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+    }
+
+    public void getSortOptions(String sortOptionsString, String sortSelector, String sortOrder) {
+        try {
+            //ObjectMapper objectMapper = new ObjectMapper();
+            JsonNode rootNode = objectMapper.readTree(sortOptionsString);
+
+            if (rootNode.isArray() && rootNode.size() > 0) {
+                JsonNode firstElement = rootNode.get(0);
+
+                sortSelector = firstElement.get("selector").asText();
+                boolean desc = firstElement.get("desc").asBoolean();
+                if(desc){
+                    sortOrder = "DESC";
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void getFilterString(String filterOption, String filterString, Map<String, String> mappedColumn) {
+         try{
+            //ObjectMapper objectMapper = new ObjectMapper();
+            JsonNode rootNode = objectMapper.readTree(filterOption);
+            filterString = parseFilterOptionsToSqlString(rootNode, mappedColumn);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void getSortString(Map<String, String> columnInfo, String sortOrder, StringBuilder sql) {
+        if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
+        {
+            sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
+        }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
+                (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
+            if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
+            {
+                sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
+            }else{
+                sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+            }
+        }
+    }
+
+    public void getSkipAndTakeRowSql(Map<String, String> loadOptions,StringBuilder sql) {
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            Long skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        sql.append(" OFFSET :skipRows ROWS ");
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            Long takeRows = Long.parseLong(loadOptions.get("take"));
+            sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+        }
+    }
+
+    public String getFilterColumn(Map<String, String> loadOptions) {
+        String column = "";
+        try {
+           //ObjectMapper objectMapper = new ObjectMapper();
+            JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
+            column = rootNode.get(0).asText();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return column;
     }
 }
