@@ -6258,10 +6258,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);
                     this.domain.currentOperationInfo.isActionItemsReadOnly = this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
                     || selectedRow.isStepReversedFromComplete == "T";
-                    if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
-                        this.domain.dispatchEvent('OPERATION_CHANGED');
-                        this.domain.opChngEventBroadcastedFromOpSelChange = true;
-                    }
                     $log.info("setCurrentOperation exit");
                     return true;
                 } else {
@@ -6323,10 +6319,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 }
                             });
                         }
-                    }
-                    if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
-                        this.domain.dispatchEvent('OPERATION_CHANGED');
-                        this.domain.opChngEventBroadcastedFromOpSelChange = true;
                     }
                     $log.info("setCurrentOperation exit");
                     return false;
