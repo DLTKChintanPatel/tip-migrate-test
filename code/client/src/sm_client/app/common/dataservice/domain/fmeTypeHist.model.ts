@@ -88,4 +88,6 @@ export interface FmeTypeHist extends DomainBase {
     preventionControlVal?: string;
     failureModeVal?: string;
     usingCaTrace?: string;
+    lockCustomerName?: string;
+    customerNameValidate?: string;
 }
