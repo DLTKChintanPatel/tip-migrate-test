@@ -732,7 +732,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.outToSupplierInfo = {};
         this.domain.outToSupplierInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outToSupplierInfo.commentsText = "";
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToSupplierInfo.poReleaseNum = 0;
         this.domain.supplierName = null;
 

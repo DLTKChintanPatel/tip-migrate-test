@@ -2323,11 +2323,11 @@ public class GageAndToolService {
         //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
         gtToolUse.setToolNumStatus("O");
         gtToolUse.setOutEmployee(request.getEmployee());
-        gtToolUse.setOutDate(request.getEmployeeScreenInfo().getDateTaken() == null ? currentDbDate : dateUtils.removeAndAddcurrentTime(request.getEmployeeScreenInfo().getDateTaken()));
+        gtToolUse.setOutDate(request.getEmployeeScreenInfo().getDateTaken() == null ? currentDbDate : dateUtils.removeTimeAndAddcurrentTime(request.getEmployeeScreenInfo().getDateTaken()));
         gtToolUse.setBusinessUnit(gtMaster.getBusinessUnit());
         gtToolUse.setOutLocation(gtMaster.getLocation());
         gtToolUse.setOutStockRoom(stockRoom);
-        gtToolUse.setDueDate(dateUtils.removeAndAddcurrentTime(newDueDate));
+        gtToolUse.setDueDate(dateUtils.removeTimeAndAddcurrentTime(newDueDate));
         gtToolUse.setFactoryCode(request.getEmployeeScreenInfo().getFactoryCode());
         gtToolUse.setWorkCenter(request.getEmployeeScreenInfo().getWorkCenter());
         gtToolUse.setProject(request.getEmployeeScreenInfo().getProject());
@@ -2378,10 +2378,10 @@ public class GageAndToolService {
         gtVendUse.setLineNumber(request.getSupplierScreenInfo().getPoLineNumber());
         gtVendUse.setReleaseNum(request.getSupplierScreenInfo().getPoReleaseNum());
         gtVendUse.setOutEmployee(request.getEmployee());
-        gtVendUse.setOutDate(request.getSupplierScreenInfo().getDateSent() == null ? currentDbDate : dateUtils.removeAndAddcurrentTime(request.getSupplierScreenInfo().getDateSent()));
+        gtVendUse.setOutDate(request.getSupplierScreenInfo().getDateSent() == null ? currentDbDate : dateUtils.removeTimeAndAddcurrentTime(request.getSupplierScreenInfo().getDateSent()));
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
         gtVendUse.setOutStockRoom(stockRoom); //Need to ask
-        gtVendUse.setDueDate(dateUtils.removeAndAddcurrentTime(newDueDate));
+        gtVendUse.setDueDate(dateUtils.removeTimeAndAddcurrentTime(newDueDate));
         if(!isNullorEmpty(request.getSupplierScreenInfo().getCommentsText())){
             gtVendUse.setVendUseOutMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
         }

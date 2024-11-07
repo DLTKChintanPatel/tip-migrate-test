@@ -928,7 +928,7 @@ public class DateUtils {
         return calendar.getTime();
     }
 
-    public Date removeAndAddcurrentTime(Date date) {
+    public Date removeTimeAndAddcurrentTime(Date date) {
         date = removeTime(date);
         Date currentDate = getCurrentUTCDate();
 
