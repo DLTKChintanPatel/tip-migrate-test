@@ -1783,13 +1783,13 @@ public class AuditDAO extends BaseDAO{
         return filterString.toString();
     }
 
-    private static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
-    }
-
-    private static boolean isLogicalOperator(String operator) {
-        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
-    }
+//    private static boolean isComparisonOperator(String operator) {
+//        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+//    }
+//
+//    private static boolean isLogicalOperator(String operator) {
+//        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+//    }
     
     public List<AmResult> getSavedCriteriaList(long amSn, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
