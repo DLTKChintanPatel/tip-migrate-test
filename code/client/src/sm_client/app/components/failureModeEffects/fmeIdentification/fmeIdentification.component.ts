@@ -65,7 +65,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     sortableOptionsStandardView: TipUiSortableOptions;
     focusId: string;
     isOwnerValid: boolean;
-    customerFieldFocusId: string;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -146,7 +145,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.findFormLoaded = {};
         this.isFromUIConfig = false;
-        this.customerFieldFocusId = "";
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -828,7 +826,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     }
 
     openCustomerFindForm(focusId: string) {
-        this.customerFieldFocusId = focusId;
+        this.focusId = focusId;
         this.customerFindForm.loadComponent().then(component => {
             component.showFindForm()
         });
@@ -838,10 +836,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (this.fmeRecord && selectedRows && selectedRows.length > 0) {
             this.fmeRecord.customerNumber = selectedRows[0].customer;
             this.dataModified();
-            this.focusId = this.customerFieldFocusId;
             this.doFocus();
         }
-        this.customerFieldFocusId = "";
     }
 
     openLoginIdFindForm() {
