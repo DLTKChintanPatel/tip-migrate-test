@@ -6421,7 +6421,7 @@ public class ShopFloorService {
                 hostTrans.setLocatorId(material.getLocatorId());
                 hostTrans.setDateModified(today);
                 hostTrans.setInvAbbrev(material.getInvAbbr());
-                hostTrans.setPersonnelId(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userDAO.getPersonnelId(userInfo.getLoginId()));
+                hostTrans.setPersonnelId(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? userDAO.getPersonnelId(request.getTransactedBy()) : userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
                 hostTrans.setInspBy(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userInfo.getLoginId());
                 hostTrans.setLineNumber(TipUtils.convertStringToLong(request.getLineNumber()));
