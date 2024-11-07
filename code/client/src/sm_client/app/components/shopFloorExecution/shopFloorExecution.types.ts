@@ -237,14 +237,14 @@ export interface TcLowerLevel extends Omit<LowerLevelResponseDTO, TcLowerLevelDa
     validatePartNumber?: boolean;
     validateReceiverNumber?: boolean;
     validateInventoryItemNumber?: boolean;
+    validateShelfLifeExpire?: boolean;
+    validateShelfLifeWipExpire?: boolean;
     llcustText?: string;
     llcustTextLoaded?: boolean;
     isLowerLevelTextRevised?: boolean;
     availableQuantity?: number;
-    traceByModified?: boolean;
     dateModified?: Date | string;
     dateQaConfirmed?: Date | string;
-    shelfLifeExpirationDate?: Date | string;
 }
 
 export type SetWorkingQuantityParam = {
