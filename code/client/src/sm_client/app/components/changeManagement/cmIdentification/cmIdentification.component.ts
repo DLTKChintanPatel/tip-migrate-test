@@ -38,6 +38,7 @@ import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 import { map } from "rxjs/operators";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
+import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
@@ -319,7 +320,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             return false;
         }
         let supplierFieldId = [ "cmSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "cmContract", "cmProject", "customerNumber" ];
+        let disableWhenSupRestricted = [ "siteCode", "cmContract", "cmProject", "customerNumber", "customerName" ];
         const elementStr = "" + element;
         if ((supplierFieldId.includes(elementStr) && !this.domain?.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
@@ -874,7 +875,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openCustomerFindForm(): void {
+    openCustomerFindForm(focusId: string): void {
+        this.focusId = focusId;
         this.customerFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
@@ -884,8 +886,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.customerNumber = selectedRow[0].customer;
+            this.cmRecord.customerName = selectedRow[0].customerName;
             this.dataModified();
-            this.focusId = "customerNumber";
             this.doFocus();
         }
     }
@@ -1025,6 +1027,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             "cmCommodity":          this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverCommodityCode"),
             "cmModelNumber":        this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverEndUsePartModelNumber"),
             "partDescription":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartDescription"),            
+            "customerName":         this.makeCmTypeFieldConfigsObject("lockCustomerName", "customerNameValidate", null, null, null),
         };
     }
 
@@ -1048,6 +1051,26 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSource":              this.cmRecord,
+                "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerName"),
+                "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "maxlength":               80,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   false,
+                "helpdoc_key":             "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
@@ -1663,8 +1686,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isReadOnly":              false,
                 "dataSource":              this.cmRecord,
                 "bindValue":               "customerNumber",
-                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerNumber"),
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.cmRecord, this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

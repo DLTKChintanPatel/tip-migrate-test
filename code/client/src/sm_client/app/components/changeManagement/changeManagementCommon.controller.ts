@@ -1263,7 +1263,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "changeDescComment":      'CHANGE_DESC',
             "reasonForChangeComment": 'REASON_FOR_CHANGE',
             "dmNum":                  'DM_NUMBER',
-            "changeEffectivity":   'CHANGE_EFFECTIVITY'
+            "changeEffectivity":   'CHANGE_EFFECTIVITY',
+            'customerName':           'CUSTOMER_NAME'
         };
     }
 
