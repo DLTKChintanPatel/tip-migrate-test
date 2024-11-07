@@ -900,7 +900,7 @@ public class InterfaceToTipQaDataService {
 
         for (StgBomUpper stgBomUpper : stgBomUppers) {
             if (AgentUtil.shouldForceStopAgent(agentInfo)) {
-                return;
+                break;
             }
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "BOM Lower Record being processed:  " + stgBomUpper.toString(), logs);
