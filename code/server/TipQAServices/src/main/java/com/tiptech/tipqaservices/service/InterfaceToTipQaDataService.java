@@ -840,6 +840,9 @@ public class InterfaceToTipQaDataService {
 
             for (Map.Entry<Map.Entry<String, String>, List<StgBomUpper>> entry : bomListGroupByUlPart.entrySet()) {
                 List<StgBomUpper> stgBomList = entry.getValue();
+                if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 tasks.add(() -> {
                     processStgBomUpperTask(stgBomList, interfaceAgentLogDTO, isWOSubAgent, isErrorFromBOMLower, snSetup);
                     return null;
@@ -947,7 +950,7 @@ public class InterfaceToTipQaDataService {
                         StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
                         setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
                     }
-                    return;
+                    continue;
                 }
 
                 BigDecimal previousUlRev = BigDecimal.ONE;
@@ -981,7 +984,7 @@ public class InterfaceToTipQaDataService {
                                 StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
                                 setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
                             }
-                            return;
+                            continue;
                         }
                     }
                     snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
@@ -1002,7 +1005,7 @@ public class InterfaceToTipQaDataService {
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingWorkOrder, stgBomUpper);
                         setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, agentLogExceptionPrefix);
                         interfaceAgentNotificationService.handleAgentNotifications(stgBomUpper, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
-                        return;
+                        continue;
                     }
                 } else {
                     applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
@@ -1025,7 +1028,7 @@ public class InterfaceToTipQaDataService {
                         StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
                         setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
                     }
-                    return;
+                    continue;
                 }
 
                 try {
