@@ -5669,7 +5669,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         lowerLevelElementIdList.push(this.lookUpUIElementById.get(key).elementId);
                     }
                 }
-            })
+            });
         }
         if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
