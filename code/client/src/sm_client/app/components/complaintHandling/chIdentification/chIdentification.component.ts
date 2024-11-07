@@ -50,6 +50,7 @@ import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
+import { stringifyWithCircularReference } from "src/sm_client/app/utils/stringUtils";
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -2427,7 +2428,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.CHDrawerView);
 
         let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
-        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayoutString = stringifyWithCircularReference(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
