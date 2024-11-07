@@ -1651,6 +1651,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
+                this.domain.fromSfeInstruction = false;
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 doLogout = false;
