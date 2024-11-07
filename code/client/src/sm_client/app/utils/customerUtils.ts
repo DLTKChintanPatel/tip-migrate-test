@@ -13,12 +13,12 @@ export function populateCustomerName(record: any, angularDataService: AngularDat
 }
 
 export function getCustomerName(customerNumber: string, businessUnit: string, angularDataService: AngularDataService): Promise<string> {
-    if(isNullOrEmpty(customerNumber) || isNullOrEmpty(businessUnit) || !angularDataService) {
+    if(isNullOrEmpty(customerNumber) || !angularDataService) {
        return Promise.resolve("");
     }
     let params: CustomerRequestDTO = {
         "customerNumber": customerNumber,
-        "businessUnit":   businessUnit
+        "businessUnit":   businessUnit ?? angularDataService.getUser().getBusinessUnit()
     };
     return new Promise((resolve, reject) => {
         angularDataService.getCustomerData(params).pipe(map(response => response.body)).subscribe({
