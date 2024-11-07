@@ -568,15 +568,19 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                     this.showWarningMessage(message);
                 }
             } else {
+                this.saveCustomElementsData(this.domain.getApqRecord());
                 if (this.dmWhereUsedDataChanged && data?.apqData?.apqRecord?.apqsn) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "APQ", data.apqData.apqRecord.apqsn, 
                         data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
                 }
                 this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
-                this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
-                this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(() => {
+                let apqRecord = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
+                this.saveCustomElementsData(apqRecord)
+                	.then(() => {
+                        this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                        this.subscribeForRecordLockNotification();
+                        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
                         if (apqRecordParams.isCreating) {
                             this.navigateToProcessing();
                         } else {
