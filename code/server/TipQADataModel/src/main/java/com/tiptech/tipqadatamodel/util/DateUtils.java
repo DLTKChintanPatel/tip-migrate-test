@@ -928,11 +928,11 @@ public class DateUtils {
         return calendar.getTime();
     }
 
-    public Date removeTimeAndAddcurrentTime(Date date) {
+    public Date formatToCurrentBuTimeZoneTime(Date date, String businessUnit) {
         date = removeTime(date);
-        Date currentDate = getCurrentUTCDate();
+        Date currentBuTimeZoneDate = getCurrentBuTimeZoneDate(businessUnit);
 
-        return addDateTimeToNextDate(currentDate,date);
+        return addDateTimeToNextDate(currentBuTimeZoneDate,date);
     }
 
 }
