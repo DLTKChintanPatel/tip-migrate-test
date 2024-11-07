@@ -3301,7 +3301,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnLogEvents5') && this.userData.licenseInfo.fleetManagement,
+                                        "isVisible":  this.userCanViewPage('SNfrmSnLogEvents5'),
                                         "name":       lang.LOG_EVENTS,
                                         "url":        "app.logevents.logeventsquery",
                                         "parentName": "app.logevents",
@@ -3317,7 +3317,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147') && this.userData.licenseInfo.fleetManagement,
+                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147'),
                                         "name":       lang.MTBF_REPORTING,
                                         "url":        "app.snreports.mtbfreporting",
                                         "parentName": "app.snreports",
@@ -3368,7 +3368,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214') && this.userData.licenseInfo.fleetManagement,
+                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214'),
                                         "name":       lang.EVENTS,
                                         "url":        "app.codemaintenance.events.eventsquery",
                                         "parentName": "app.codemaintenance.events",
