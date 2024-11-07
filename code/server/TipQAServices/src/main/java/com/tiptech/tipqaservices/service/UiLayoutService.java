@@ -154,8 +154,10 @@ public class UiLayoutService {
                     JsonNode uiElementList = !isNull(layoutJson) ? layoutJson.get(drawerName) : null;
                     if (!isNull(uiElementList)) {
                         for (int i = 0; i < uiElementList.size(); i++) {
-                            String uiElementId = uiElementList.get(i).get("id").asText();
-                            hiddenElementList.add(uiElementId);
+                            if(!isNull(uiElementList.get(i).get("id"))) {
+                                String uiElementId = uiElementList.get(i).get("id").asText();
+                                hiddenElementList.add(uiElementId);
+                            }
                         }
                     }
                 }
