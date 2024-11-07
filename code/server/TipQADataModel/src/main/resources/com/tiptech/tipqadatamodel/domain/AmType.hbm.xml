@@ -571,6 +571,17 @@
         </column>
     </property>
 
+    <property name="customerNameValidate" type="string">
+        <column length="1" name="CUSTOMER_NAME_VALIDATE">
+            <comment>Customer Name Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                field, and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                validated against the table, however, a blank entry will be acceptable).</comment>
+        </column>
+    </property>
+
 <one-to-one name="amTypeExt" cascade="all" />
 
 </class>

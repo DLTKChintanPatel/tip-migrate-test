@@ -72,4 +72,7 @@ export interface FmeRecord extends BaseInterface {
      revision?: number;
      fmeRecordPk?: number;
 
+     //Non-DB fields
+     customerName?: string;
+
 }
