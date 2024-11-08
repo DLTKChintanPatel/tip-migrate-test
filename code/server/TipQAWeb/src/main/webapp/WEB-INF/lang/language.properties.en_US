@@ -6199,8 +6199,8 @@ NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE=Require Task Code(s) to include Assigned to In
 NCTYPE_RESTRICT_TASK_COMPLETE=Restrict Task/Inspection Complete editing to Assigned To Login ID / Approval Group
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN=When splitting an NC with a Task Plan
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A=Auto copy the Task Plan to each new Split NC record and give message
-NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K=Keep the original NC open with no warning about Task Plan integration
-NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P=Prompt the user with an option to migrate the Task Plan to Split NCs
+NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K=Ignore Task Plans when Splitting NCs
+NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P=Prompt the user with an option to copy the Task Plan to Split NCs
 NCTYPE_SR_USE_NC_TYPE_STATUS=Supplier Rating Will Use NC Type with Status >\=
 NCTYPE_SUPPRESS_MRP_DISP_UPDATES=Suppress NC Disposition Updates Back to Mod Linked Module
 NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION=Test / Inspection / Configuration Integration
