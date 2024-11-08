@@ -404,7 +404,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.showSqlDisable = true;
             this.processReport.showSqlQueryOnReport = false;
         } else {
-            this.printRelAttachDisable = false;
+            this.printRelAttachDisable = this.reportTypeList.length > 0 ? false : this.printRelAttachDisable;
             this.showSqlDisable = false;
         }
     }
