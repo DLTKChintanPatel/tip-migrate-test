@@ -1176,6 +1176,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             'rskProject':           'PROJECT',
             'rskContract':          'CONTRACT',
             'customerNumber':       'CUSTOMER',
+            'customerName':         'CUSTOMER_NAME',
             'owner':                'OWNER',
             'dueDate':              'DATE_DUE',
             'category':             'CATEGORY_CODE',

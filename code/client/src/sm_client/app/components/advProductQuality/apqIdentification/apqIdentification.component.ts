@@ -37,6 +37,7 @@ import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
@@ -65,6 +66,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     // Find forms
     isOwnerValid: boolean;
+
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -307,7 +309,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             return false;
         }
         let supplierFieldId = [ "apqSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "apqContract", "apqProject", "customerNumber" ];
+        let disableWhenSupRestricted = [ "siteCode", "apqContract", "apqProject", "customerNumber", "customerName" ];
         const elementStr = "" + element;
         if ((supplierFieldId.includes(elementStr) && !this.domain?.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
@@ -881,7 +883,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    openCustomerFindForm() {
+    openCustomerFindForm(findFormFieldId: string) {
+        this.focusId = findFormFieldId;
         this.customerFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
@@ -891,8 +894,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
         if (this.apqRecord) {
             this.apqRecord.customerNumber = selectedRow[0].customer;
+            this.apqRecord.customerName = selectedRow[0].customerName;
             this.dataModified();
-            this.focusId = "customerNumber";
             this.doFocus();
         }
     }
@@ -1028,7 +1031,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             "apqProgramcode": this.makeApqTypeValidationFieldsObject("lockProgramFld", "programValidate", null, null),
             "planner":        this.makeApqTypeValidationFieldsObject("lockPlannerFld", null, null, null),
             "apqBuyer":       this.makeApqTypeValidationFieldsObject("lockBuyerFld", null, null, null),
-            "customerNumber": this.makeApqTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null)
+            "customerNumber": this.makeApqTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null),
+            "customerName":   this.makeApqTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null)
         };
     }
 
@@ -1051,6 +1055,25 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.apqRecord,
+                "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerName"),
+                "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "maxlength":               80,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
@@ -1646,8 +1669,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "dataSource":          this.apqRecord,
                 "bindValue":               "customerNumber",
-                "ngClickEvent":        this.openCustomerFindForm.bind(this),
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerNumber"),
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.apqRecord, this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

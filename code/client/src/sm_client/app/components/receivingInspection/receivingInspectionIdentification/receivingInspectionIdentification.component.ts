@@ -738,6 +738,25 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RECEIPT_NUMBER"
             },
+            {
+                "id":                      "customerName",
+                "elementType":             "input",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               80,
+                "bindValue":               "customerName",
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CUSTOMER_NAME"
+            }
         ];
         this.revisionView = [
             {

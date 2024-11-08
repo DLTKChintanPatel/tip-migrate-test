@@ -34,7 +34,6 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/f
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
 import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import { GSerialAssign } from "src/sm_client/app/common/dataservice/domain/gSerialAssign.model";
 import { SaveMultipleReceiverForNcRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveMultipleReceiverForNcRequestDTO.model";
@@ -110,7 +109,6 @@ import {
 } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {FindFormAssetNumberRequestDTO} from "../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model";
 import { isNumericString } from "src/sm_client/app/utils/stringUtils";
-import { GFracasIdentifier } from "src/sm_client/app/common/dataservice/domain/gFracasIdentifier.model";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
@@ -118,6 +116,7 @@ import { LinkedNcCreationLetterTypeForCh } from "../../tipProcessComponents/link
 import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
+import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -2609,8 +2608,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (!this.isFromNcUIConfig) {
                     if (this.userData.restrictCustomer) {
                         this.lookUpUIElementById.get('customerNumber').showSearch = false;
+                        this.lookUpUIElementById.get('customerName').showSearch = false;
                     } else if (this.ncType.lockCustomerNumber != 'T') {
                         this.lookUpUIElementById.get('customerNumber').isReadOnly = this.isFieldReadOnly('editCustomerWoReverse') || this.readOnlyBasedOnSupplier('customerNumber');
+                        if(this.ncType.lockCustomerName != 'T') {
+                            this.lookUpUIElementById.get('customerName').isReadOnly = this.lookUpUIElementById.get('customerNumber').isReadOnly;
+                        }
                     }
                     if (this.ncType.lockDueDate != 'T') {
                         this.lookUpUIElementById.get('dueDate').isReadOnly = this.isDueDateReadOnly();
@@ -2752,7 +2755,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return false;
         }
         let supplierFieldId = [ "ncSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "customerNumber" ];
+        let disableWhenSupRestricted = [ "siteCode", "customerNumber", "customerName" ];
         if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(element as string) ) {
             return true;
@@ -2767,6 +2770,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.ncType.forceCustNcNum, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
+        this.setElementState("customerName", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerName, this.ncType.customerNameValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditableAccess(this.ncType.editDateDueWoReverse, allStatusList));
         this.setElementState("dmDocRev", "T", "O", "F");
         this.setElementState("fracasIdentifier", "F", this.ncPwAdmin.allowFracasReporting == 'T' ? this.ncType.validateFracasIdentifier : "D", "F", !this.isFromNcUIConfig ? "T" : "F");
@@ -2919,6 +2923,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncType.forceCustNcNum = this.lookUpUIElementById.get("customerNcnumber").forceRequired ? "T" : "F";
         this.ncType.customerNumberValidate = this.lookUpUIElementById.get("customerNumber").validationType;
         this.ncType.lockCustomerNumber = this.lookUpUIElementById.get("customerNumber").isLocked ? "T" : "F";
+        this.ncType.customerNameValidate = this.lookUpUIElementById.get("customerName").validationType;
+        this.ncType.lockCustomerName = this.lookUpUIElementById.get("customerName").isLocked ? "T" : "F";
         this.ncType.lockDueDate = this.lookUpUIElementById.get("dueDate").isLocked ? "T" : "F";
         this.ncType.validateFracasIdentifier = this.lookUpUIElementById.get("fracasIdentifier").validationType;
         this.ncType.gtCommRefValidate = this.lookUpUIElementById.get("gtCommRefNum").validationType;
@@ -3275,11 +3281,27 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },{
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "dataSource":              this.ncRecord,
+                "dataSourceName":          "ncRecord",
+                "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "maxlength":               80,
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "CUSTOMER_NAME"
             },
         ];
-        this.popupView = [
-
-        ];
+        this.popupView = [];
         this.criticalView = [ {
             "id":                      "ncSummary",
             "elementType":             "textareaForTextSummary",
@@ -4078,6 +4100,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "bindValue":               "customerNumber",
             "ngClickEvent":            this.openCustomerFindForm.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
+            "ngBlurEvent":             () => populateCustomerName(this.ncRecord, this.angularDataService),
             "maxlength":               30,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -4645,6 +4668,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             });
             if (this.userData.restrictCustomer) {
                 this.ncRecord.customerNumber = this.userData.restrictCustomer;
+                populateCustomerName(this.ncRecord, this.angularDataService);
             }
             this.ncRecord.ncStatus = 'NEW';
         }
@@ -5755,6 +5779,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
         this.ncRecord.customerNumber = selectedRow[0].customer;
+        this.ncRecord.customerName = selectedRow[0].customerName;
         this.dataModified();
     }
 
@@ -5785,6 +5810,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            populateCustomerName(this.ncRecord, this.angularDataService);
             this.loadedRecNum = this.ncRecord.ncRecNum;
             if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
                 this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
@@ -5832,6 +5858,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.ncRecord.planner = receiverData.planner;
                     this.ncRecord.ncPnDesc = receiverData.partDesc;
                     this.ncRecord.customerNumber = receiverData.customerNumber;
+                    populateCustomerName(this.ncRecord, this.angularDataService);
                     this.loadedRecNum = this.ncRecord.ncRecNum;
                     if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
                         this.ncRecord.ncFactoryCode = receiverData.factoryCode;

@@ -676,7 +676,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             'dueDate': 'DATE_DUE',
             'category': 'CATEGORY_CODE',
             'riskAssessmentLevel': 'RISK_ASSESSMENT_LEVEL',
-            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE'
+            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE',
+            'customerName': 'CUSTOMER_NAME'
         };
     }
 
