@@ -115,7 +115,7 @@ export class GtMasterViewTransactionService {
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_OF_EXPECTED_RETURN
             },
             {

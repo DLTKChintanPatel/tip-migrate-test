@@ -375,7 +375,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes([0]);
             } else {
-                let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, keys[0]));
+                let currentSelectedRowIndex = e.component.getRowIndexByKey( keys[0] );
+                let row: NcTaskPlanExtended = currentSelectedRowIndex != -1? this.ncTaskPlanGridData[currentSelectedRowIndex] : null;
                 if (!lodash.isEqual(row, keys[0]) || this.taskPlanTextChanged || this.resultTextChanged) {
                     e.component.selectRows([row], false);
                     this.taskPlanTextChanged = false;
@@ -394,10 +395,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
 
             if (e.currentDeselectedRowKeys[0]) {
-                let selectedRow = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, e.currentDeselectedRowKeys[0]));
-                if (selectedRow) {
-                    this.oldRow = selectedRow;
-                    if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
+                let currentDeselectedRowIndex = e.component.getRowIndexByKey( e.currentDeselectedRowKeys[0] );
+                if (currentDeselectedRowIndex != -1) {
+                    let deselectedRow = this.ncTaskPlanGridData[currentDeselectedRowIndex];
+                    this.oldRow = deselectedRow;
+                    if (deselectedRow.isResultTextRevised == "T" || deselectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                         promise = this.saveTaskPlans(true);
                     }
                 }
@@ -885,8 +887,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let index = -1;
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.ncTaskPlanGridData[i].ncTaskPlanPk)) {
-                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.ncTaskPlanGridData[i].dateExtended && !!this.ncTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+                    index = i;
                 }
             } else {
                 let ncTaskPlanPk = this.ncTaskPlanGridData[i].ncTaskPlanPk;
@@ -1744,9 +1747,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     validateTaskSequence(e: ValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
-        if (isNullOrEmpty(e.value) || this.isDuplicateTaskPlan(options.data.taskCode, e.value)) {
-            let message = isNullOrEmpty(e.value) ? "INVALID_TASK_SEQUENCE" : "DUPLICATE_RECORD_IN_GRID";
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        if (isNullOrEmpty(e.value)) {
+            this.tipSharedService.messageDialogBoxService.show("INVALID_TASK_SEQUENCE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 let dataGrid = this.ncTaskPlanGrid.getGridInstance();
                 dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "taskSequence"));
                 dataGrid.editCell(options.rowIndex, "taskSequence");
@@ -1756,12 +1758,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         return true;
     }
 
-    isDuplicateTaskPlan(taskCode: string, taskSequence: number): boolean {
-        return this.ncTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
-    }
-
     areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {
-        return taskA.taskCode === taskB.taskCode && taskA.taskSequence === taskB.taskSequence;
+        return taskA.tpsn === taskB.tpsn;
     }
 
     updateDmWhereUsedList(): void {

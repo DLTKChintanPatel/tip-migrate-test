@@ -1769,5 +1769,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                    .downloadFileFromServer({method: 'PUT', name: 'label/printBondingMaterialLabel', fields: params});
     }
 
+    disableAdjustButton() {
+        return (this.disableEditRecord() || this.domain.newRecord);
+    }
+
 
 }
