@@ -49,7 +49,6 @@ public class MigrateSrAttachmentUtil {
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
-            session.beginTransaction();
             StringBuilder sql = getAttachmentCntBeforeMigrationSql();
             NativeQuery query = session.createNativeQuery(sql.toString());
             return query.list().isEmpty();
@@ -85,7 +84,6 @@ where ssh.ATTACHMENT_GRP > 0;
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
-            session.beginTransaction();
             StringBuilder sql = geSrCritAttachAndSrGrpToAttachRowCountSql();
             NativeQuery query = session.createNativeQuery(sql.toString());
             long value = ((Number)query.uniqueResult()).longValue();
@@ -104,7 +102,6 @@ where ssh.ATTACHMENT_GRP > 0;
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
-            session.beginTransaction();
             StringBuilder sql = new StringBuilder(1024);
             sql.append("    SELECT COMPLETED FROM \n");
             sql.append("    SQL_UPDATE  \n");
@@ -492,7 +489,6 @@ where ssh.ATTACHMENT_GRP > 0;
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
-            session.beginTransaction();
             StringBuilder sql  = new StringBuilder();
             sql.append(" SELECT * FROM Z_NEXT_ID WHERE Z_NEXT_ID.TABLE_NAME in( :tableName1, :tableName2 ) \n");
             NativeQuery query = session.createNativeQuery(sql.toString());
@@ -553,7 +549,6 @@ where ssh.ATTACHMENT_GRP > 0;
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
-            session.beginTransaction();
             NativeQuery query = session.createNativeQuery(sql);
             query.addEntity(domain);
             return query.list();
