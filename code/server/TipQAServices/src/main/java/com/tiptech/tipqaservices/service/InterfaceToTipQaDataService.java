@@ -112,7 +112,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.StringJoiner;
 import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -137,7 +136,7 @@ public class InterfaceToTipQaDataService {
 
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDataService.class);
 
-    final int MAX_RETRY = 3;
+    int woBomRecordCount = 0; // Helper variable, will be removed after completion of Bom performance issue.
     final String LOCK_ACQUISITION_EXP = "LockAcquisitionException";
 
     @Autowired
@@ -812,6 +811,8 @@ public class InterfaceToTipQaDataService {
         String agentRecordType = isWOSubAgent ? "Work Order Bom" : "Bom";
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
         int agentRecordProcessCount = 0;
+        woBomRecordCount = 0;
+        long  time = System.currentTimeMillis(); // Starting time.
         AtomicBoolean isErrorFromBOMLower = new AtomicBoolean(false);
 
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -834,6 +835,7 @@ public class InterfaceToTipQaDataService {
             if(stgBomUppers != null) {
                 agentRecordProcessCount = stgBomUppers.size();
                 logger.debug("Total Upper BOM: " + agentRecordProcessCount);
+                woBomRecordCount = isWOSubAgent? stgBomUppers.size() : 0;
             }
 
             Map<Map.Entry<String, String>, List<StgBomUpper>>  bomListGroupByUlPart = getMappedBomUpperList(stgBomUppers);
@@ -877,6 +879,8 @@ public class InterfaceToTipQaDataService {
                 if (agentRecordProcessCount > 0L) {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentRecordType, logs);
                 }
+                logger.error("Total time taken for WOBOM " + ": " + (System.currentTimeMillis() - time) + " ms");
+                logger.error("Total Upper + Lower Record completed by WOBOM : " + woBomRecordCount);
             }
         }
         return response;
@@ -1111,6 +1115,7 @@ public class InterfaceToTipQaDataService {
         
         BigDecimal previousUlRevIfUpdatedOnce = null;
         logger.debug("Initial BOM Lower Count: " + stgBomLowers.size());
+        woBomRecordCount += (isWOSubAgent? stgBomLowers.size() : 0);
         for (StgBomLower stgBomlower : stgBomLowers) {
             uniqueIdentifier = "BOM Lower record - Lower Id: " + stgBomlower.getBomLowerId();
     
@@ -1208,6 +1213,7 @@ public class InterfaceToTipQaDataService {
                         snBomLower.setBusinessUnit(businessUnit);
                         String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
                         processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
+
                         errorMessage = continueProcessBomLower(businessUnit, agentInfo, logId, isWOSubAgent, logs,
                                 agentLogExceptionPrefix, shouldExplodeBom, stgBomUpper, snBomUpper, previousUlRev,
                                 interfaceAgentLogDTO, templateBomUpper, itemMasterForBom, stgBomlower, snBomLower,
@@ -1449,7 +1455,7 @@ public class InterfaceToTipQaDataService {
                                      "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()))) {
                     String llRefDesignator = shouldExplodeBom ? "N/A" : null;
                     snBomLower.setLlRefDesignator(llRefDesignator);
-                    logger.error("Bom Exploding for Quantity: " + stgBomlower.getLlQuantity());
+                    woBomRecordCount += (isWOSubAgent? numberOfLowerToAdd : 0);
 
                     for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
                         SnBomLower newSnBomLower = new SnBomLower();
@@ -3027,46 +3033,26 @@ public class InterfaceToTipQaDataService {
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoCustomer) {
-                logger.debug("Starting Sub Agent Customer");
-                long  time = System.currentTimeMillis();
                 response = processWorkOrderCustomerAgent(interfaceAgentLogDTO);
-                time = System.currentTimeMillis() - time;
-                logger.debug("TOTAL CUSTOMER EXECUTION TIME: " + time);
-                logger.debug("Ending Sub Agent Customer");
             }
 
             // WO Routing
             boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
             if (shouldProcessWoRouting) {
-                logger.debug("Starting Sub Agent WO Routing");
-                long  time = System.currentTimeMillis();
                 response = processSubAgentWoOrderRouting(interfaceAgentLogDTO, workOrderUpdateList);
-                time = System.currentTimeMillis() - time;
-                logger.debug("TOTAL WO ROUTING EXECUTION TIME: " + time);
-                logger.debug("Ending Sub Agent WORouting");
             }
 
             boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
             /*Work Order BOM*/
             if (shouldProcessWoBom) {
 //                response = processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
-                logger.debug("Starting Sub Agent BOM");
-                long  time = System.currentTimeMillis();
                 response = processAgentBom(interfaceAgentLogDTO, true);
-                time = System.currentTimeMillis() - time;
-                logger.error("TOTAL BOM EXECUTION TIME: " + time);
-                logger.debug("Ending Sub Agent BOM");
             }
 
             // Wo Operations
             boolean shouldProcessWoOperations = shouldRunWoOperations(agentInfo, oracleAgentOptions, hostToQaOptions);
             if (shouldProcessWoOperations) {
-                logger.debug("Starting Sub Agent WO Operations");
-                long  time = System.currentTimeMillis();
                 processSubAgentOperations(interfaceAgentLogDTO);
-                time = System.currentTimeMillis() - time;
-                logger.error("TOTAL WO OPERATIONS TIME: " + time);
-                logger.debug("Ending Sub Agent WO Operations");
             }
             // process Work Oder Sn
             if (stgWorkOrdersPairForSn.size() > 0 && ((agentInfo.getMrpType().equals(
@@ -3095,12 +3081,7 @@ public class InterfaceToTipQaDataService {
             // WO Pick List
             boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions, sapOptions, d365ToQAOptions);
             if (shouldProcessPickList) {
-                logger.debug("Starting Sub Agent WO Pick List");
-                long  time = System.currentTimeMillis();
                 response = processSubAgentWOPickList(businessUnitObject, interfaceAgentLogDTO);
-                time = System.currentTimeMillis() - time;
-                logger.debug("TOTAL WO WO PICK LIST TIME: " + time);
-                logger.debug("Ending Sub Agent WO Pick List");
             }
 
         } catch (Exception e) {
