@@ -426,7 +426,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 this.domain.selectedWoRows = [ rowData ];
                                 this.domain.dispatchEvent('LAUNCH_GROUP_MANAGEMENT');
                             } else {
-                                this.dontViewGroupRecords(rowData);
+                                this.dontViewGroupRecords();
                             }
                         });
                     }
@@ -479,7 +479,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return Promise.resolve();
     }
 
-    dontViewGroupRecords(workOrderListRow: ShopFloorWorkOrderItem): void {
+    dontViewGroupRecords(): void {
         if (!this.domain.completeGroupListingData || this.domain.completeGroupListingData.length == 0) {
             this.populateStepsToColorForGroups();
         } else {
