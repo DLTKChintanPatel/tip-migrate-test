@@ -5152,8 +5152,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             e.component.refresh();
                             e.component.repaint();
                         });
-                    checkDouble= true;
-                    checkDouble= true;
                         checkDouble= true;
                     }
                 }
