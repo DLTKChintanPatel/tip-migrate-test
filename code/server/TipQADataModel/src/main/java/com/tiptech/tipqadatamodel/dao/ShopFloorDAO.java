@@ -946,130 +946,256 @@ public class ShopFloorDAO extends BaseDAO {
 
     public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult ( SFEInstructionDataRequestDTO request, List<String> businessUnits ) {
         SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
-
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
-        Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
-
-        List<Predicate> predicates = buildPredicatesForSpecInstQuery(builder, root, request, businessUnits);
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<SnSpecInstructions> snSpecInstructionsList = session.createQuery(criteria).getResultList();
-
-        builder = session.getCriteriaBuilder();
-        CriteriaQuery<SnSpecInstructionsExt> criteriaExt = builder.createQuery(SnSpecInstructionsExt.class);
-        Root<SnSpecInstructionsExt> rootExt = criteriaExt.from(SnSpecInstructionsExt.class);
-        List<Predicate> predicatesExt= new ArrayList<>();
-        if (businessUnits != null && !businessUnits.isEmpty()) {
-            predicatesExt.add(builder.in(rootExt.get("businessUnit")).value(businessUnits));
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
         }
-        criteriaExt.select(rootExt).where(builder.and(predicatesExt.toArray(new Predicate[predicatesExt.size()])));
-        List<SnSpecInstructionsExt> snSpecInstructionsExtList = session.createQuery(criteriaExt).getResultList();
-
-        List<SnSpecInstructions> specificInstructions = null;
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.SN_SPEC_INSTRUCTIONS_PK,\n"
+                + "A.SPEC_INST_SN,\n"
+                + "A.SPEC_INST_REV,\n"
+                + "A.PART_NUMBER,\n"
+                + "A.OPERATION_CODE,\n"
+                + "A.SPEC_INST_ORDER,\n"
+                + "A.SPEC_INST_MTSN,\n"
+                + "A.ATTACHMENT_GRP,\n"
+                + "A.DATE_MODIFIED,\n"
+                + "A.WHO_MODIFIED,\n"
+                + "A.R_STATUS,\n"
+                + "A.BUSINESS_UNIT,\n"
+                + "A.ROUTE_CODE,\n"
+                + "A.WORK_ORDER,\n"
+                + "A.STEP_ORDER,\n"
+                + "A.ATTACHMENT_GRP_VIEWABLE,\n"
+                + "A.STEP_ORDER_SUB,\n"
+                + "A.PART_REVISION,\n"
+                + "A.ROUTE_NUMBER,\n"
+                + "EXT.PLAN_NUMBER, \n"
+                + "EXT.PLAN_REVISION, \n"
+                + "EXT.PLAN_APPROVAL_STATUS,\n"
+                + "EXT.APPROVAL_MTSN, \n"
+                + "EXT.ATTACH_GRP_APPR,"
+                + "A.MRP_ROUTE_REV,\n"
+                + "A.ALTERNATE, \n"
+                + "A.CHANGE_EVENT_NUM, \n"
+                + "MFG_PLAN.PLANNING_APPROVAL_TYPE, \n"
+                + "GOP.LAUNCH_EXTERNAL_TYPE, \n"
+                + "GOP.G_OPERATION_PK"
+                + " FROM SN_SPEC_INSTRUCTIONS A " + lockString + "\n");
         if ( request.getIncludeAllRevision() == false ) {
-            specificInstructions = new ArrayList<SnSpecInstructions>();
-            Map<String, List<SnSpecInstructions>> specInstsByBusinessUnit = snSpecInstructionsList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getBusinessUnit ) );
-
-            for ( Map.Entry snSpec : specInstsByBusinessUnit.entrySet() ) {
-                List<SnSpecInstructions> snSpecList = (List<SnSpecInstructions>) snSpec.getValue();
-                Map<Long, List<SnSpecInstructions>> specInstsBySn = snSpecList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getSpecInstSn ) );
-                for ( Map.Entry sn : specInstsBySn.entrySet() ) {
-                    List<SnSpecInstructions> snSpecBySnList = (List<SnSpecInstructions>) sn.getValue();
-                    Optional<SnSpecInstructions> snSpecInst = snSpecBySnList.stream().collect( Collectors.maxBy( Comparator.comparing( SnSpecInstructions::getSpecInstRev ) ) );
-
-                    if ( snSpecInst.isPresent() ) {
-                        specificInstructions.add( snSpecInst.get() );
-                    }
-                }
-            }
-        } else {
-            specificInstructions = snSpecInstructionsList;
+            sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
+            sql.append("        FROM SN_SPEC_INSTRUCTIONS "+ lockString +" GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+            sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+            sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+            sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
         }
+
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        LEFT JOIN G_MANUFACTURING_PLAN MFG_PLAN");
+        sql.append("        ON EXT.PLAN_NUMBER = MFG_PLAN.PLAN_NUMBER");
+        sql.append("        AND EXT.PLAN_REVISION = MFG_PLAN.PLAN_REVISION");
+        sql.append("        AND EXT.BUSINESS_UNIT = MFG_PLAN.BUSINESS_UNIT");
+        sql.append("        AND MFG_PLAN.R_STATUS = 'A' ");
+        sql.append("        LEFT JOIN G_OPERATION GOP");
+        sql.append("        ON EXT.PLAN_NUMBER = GOP.PLAN_NUMBER");
+        sql.append("        AND EXT.PLAN_REVISION = GOP.PLAN_REVISION");
+        sql.append("        AND A.OPERATION_CODE = GOP.OPERATION_CODE");
+        sql.append("        AND A.BUSINESS_UNIT = GOP.BUSINESS_UNIT");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
 
         if ( !isNullorEmpty( request.getrStatus() ) ) {
-            List<SnSpecInstructions> tempResponse = specificInstructions;
-            specificInstructions = new ArrayList<SnSpecInstructions>();
-            for ( SnSpecInstructions item : tempResponse ) {
-                if ( item.getRStatus().equals( request.getrStatus() ) ) {
-                    specificInstructions.add( item );
-                }
-            }
-        }
-
-        //Create a HashMap to search into operation list
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        List<GOperation> operations = queryList(GOperation.class, conditions, session);
-
-        Map<String, Long> operationPkMap = new HashedMap();
-        Map<String, String> opLaunchExternalTypeMap = new HashedMap();
-        for(GOperation operation : operations) {
-            String key = operation.getPlanNumber()
-                    + "_" + operation.getPlanRevision()
-                    + "_" + operation.getOperationCode()
-                    + "_" + operation.getBusinessUnit();
-            String launchExternalTypeKey = operation.getOperationCode()
-                    + "_" + operation.getBusinessUnit();
-            operationPkMap.put(key, Long.valueOf(operation.getGOperationPk()));
-            opLaunchExternalTypeMap.put(launchExternalTypeKey, operation.getLaunchExternalType());
-        }
-
-        List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null, null, null, "A", businessUnits);
-        for(SnSpecInstructions item : specificInstructions){
-            for(SnSpecInstructionsExt itemExt: snSpecInstructionsExtList){
-                if(item.getBusinessUnit().equals(itemExt.getBusinessUnit()) && item.getSpecInstSn() == itemExt.getSpecInstSn() && item.getSpecInstRev() == itemExt.getSpecInstRev()){
-                    item.setPlanNumber(itemExt.getPlanNumber());
-                    item.setPlanRevision(itemExt.getPlanRevision());
-                    item.setPlanApprovalStatus(itemExt.getPlanApprovalStatus());
-                    item.setApprovalMtsn(itemExt.getApprovalMtsn());
-                    item.setAttachGrpAppr(itemExt.getAttachGrpAppr());
-                    break;
-                }
-            }
-
-            for(GManufacturingPlan plan : manufacturingPlans) {
-                if(item.getPlanNumber() != null && plan.getPlanNumber() == item.getPlanNumber()
-                        && item.getPlanRevision() != null && plan.getPlanRevision() == item.getPlanRevision()) {
-                    item.setPlanningApprovalType(plan.getPlanningApprovalType());
-                    break;
-                }
-            }
-            String key = item.getPlanNumber() == null ? "0" : item.getPlanNumber().toString()
-                    + "_" + item.getPlanRevision()  == null ? "0" : item.getPlanRevision().toString()
-                    + "_" + item.getOperationCode()
-                    + "_" + item.getBusinessUnit();
-            String key0 = "0_0"
-                    + "_" + item.getOperationCode()
-                    + "_" + item.getBusinessUnit();
-            String launchExternalTypeKey = item.getOperationCode()
-                    + "_" + item.getBusinessUnit();
-
-            if(operationPkMap.containsKey(key)) {
-                item.setGoperationPk(operationPkMap.get(key).longValue());
-            } else if(operationPkMap.containsKey(key0)) {
-                item.setGoperationPk(operationPkMap.get(key0).longValue());
-            }
-            if(opLaunchExternalTypeMap.containsKey(launchExternalTypeKey)) {
-                item.setLaunchExternalType(opLaunchExternalTypeMap.get(launchExternalTypeKey));
-            }
+            sql.append("        AND A.R_STATUS = :rStatus \n");
         }
 
         if(request.getPlanNumber() != null && request.getPlanNumber() > 0L) {
-            specificInstructions = specificInstructions.stream()
-                    .filter(item -> {
-                        if(item.getPlanNumber() == null ||
-                                (item.getPlanNumber() == 0L)){
-                            return false;
-                        } else {
-                            return item.getPlanNumber().equals(request.getPlanNumber());
-                        }
-                    })
-                    .collect(Collectors.toList());
+            sql.append("        AND EXT.PLAN_NUMBER = :planNumber \n");
+        }
+
+        if (!isNullorEmpty(request.getOperationCode())) {
+            if (request.getOperationCode().contains("%")) {
+                sql.append("        AND A.OPERATION_CODE LIKE :operationCode \n");
+            } else {
+                sql.append("        AND A.OPERATION_CODE = :operationCode \n");
+            }
+        }
+
+        if (!isNullorEmpty(request.getPartNumber())) {
+            if (request.getPartNumber().contains("%")) {
+                sql.append("        AND A.PART_NUMBER LIKE :partNumber \n");
+            } else {
+                sql.append("        AND A.PART_NUMBER = :partNumber \n");
+            }
+        }
+
+        if (!isNullorEmpty(request.getPartRevision())) {
+            if (request.getPartRevision().contains("%")) {
+                sql.append("        AND A.PART_REVISION LIKE :partRevision \n");
+            } else {
+                sql.append("        AND A.PART_REVISION = :partRevision \n");
+            }
+        }
+
+        if (!isNullorEmpty(request.getWorkOrder())) {
+            if (request.getWorkOrder().contains("%")) {
+                sql.append("        AND A.WORK_ORDER LIKE :workOrder \n");
+            } else {
+                sql.append("        AND A.WORK_ORDER = :workOrder \n");
+            }
+        }
+
+        if (!isNullorEmpty(request.getRouteCode())) {
+            if (request.getRouteCode().contains("%")) {
+                sql.append("        AND A.ROUTE_CODE LIKE :routeCode \n");
+            } else {
+                sql.append("        AND A.ROUTE_CODE = :routeCode \n");
+            }
+        }
+
+        if (request.getStepOrder() != null && request.getStepOrder() != 0L) {
+            sql.append("        AND A.STEP_ORDER = :stepOrder \n");
+        }
+
+        if (request.getSubStepOrder() != null && request.getSubStepOrder() != 0L) {
+            sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+
+        if (request.getSpecInstSn() != null && request.getSpecInstSn() != 0L) {
+            sql.append("        AND A.SPEC_INST_SN = :specInstSn \n");
+        }
+
+        if (request.getSpecInstRev() != null && request.getSpecInstRev() != 0L) {
+            sql.append("        AND A.SPEC_INST_REV = :specInstRev \n");
+        }
+
+        if (request.getRouteNumber()!= null) {
+            sql.append("        AND A.ROUTE_NUMBER = :routeNumber \n");
+        }
+
+        if(!isNullorEmpty(request.getMrpRouteRev())){
+            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev \n");
+        }
+
+        if(!isNullorEmpty(request.getAlternate())){
+            sql.append("        AND A.ALTERNATE = :alternate \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnits);
+
+        if ( !isNullorEmpty( request.getrStatus() ) ) {
+            query.setParameter("rStatus", request.getrStatus());
+        }
+
+        if(request.getPlanNumber() != null && request.getPlanNumber() > 0L) {
+            query.setParameter("planNumber", request.getPlanNumber());
+        }
+
+        if (!isNullorEmpty(request.getOperationCode())) {
+            query.setParameter("operationCode", request.getOperationCode());
+        }
+        if (!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+
+        if (!isNullorEmpty(request.getPartRevision())) {
+            query.setParameter("partRevision", request.getPartRevision());
+        }
+        if (!isNullorEmpty(request.getWorkOrder())) {
+            query.setParameter("workOrder", request.getWorkOrder());
+        }
+        if (!isNullorEmpty(request.getRouteCode())) {
+            query.setParameter("routeCode", request.getRouteCode());
+        }
+
+        if (request.getStepOrder() != null && request.getStepOrder() != 0L) {
+            query.setParameter("stepOrder", request.getStepOrder());
+        }
+
+        if (request.getSubStepOrder() != null && request.getSubStepOrder() != 0L) {
+            query.setParameter("stepOrderSub", request.getSubStepOrder());
+        }
+
+        if (request.getSpecInstSn() != null && request.getSpecInstSn() != 0L) {
+            query.setParameter("specInstSn", request.getSpecInstSn());
+        }
+
+        if (request.getSpecInstRev() != null && request.getSpecInstRev() != 0L) {
+            query.setParameter("specInstRev", request.getSpecInstRev());
+        }
+
+        if (request.getRouteNumber()!= null) {
+            query.setParameter("routeNumber", request.getRouteNumber());
+        }
+
+        if(!isNullorEmpty(request.getMrpRouteRev())){
+            query.setParameter("mrpRouteRev", request.getMrpRouteRev());
+        }
+
+        if(!isNullorEmpty(request.getAlternate())){
+            query.setParameter("alternate", request.getAlternate());
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<SnSpecInstructions> specificInstructions = new ArrayList<>();
+
+        int index;
+        for(Object[] item : queryResult) {
+            index = 0;
+            SnSpecInstructions snSpecInstructions = new SnSpecInstructions();
+            snSpecInstructions.setSnSpecInstructionsPk(((Number) item[index++]).longValue());
+            snSpecInstructions.setSpecInstSn(((Number) item[index++]).longValue());
+            snSpecInstructions.setSpecInstRev(((Number) item[index++]).longValue());
+            snSpecInstructions.setPartNumber((String) item[index++]);
+            snSpecInstructions.setOperationCode((String) item[index++]);
+            snSpecInstructions.setSpecInstOrder( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setSpecInstMtsn( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setAttachmentGrp( item[index] == null ? 0l : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setDateModified((Date) item[index++]);
+            snSpecInstructions.setWhoModified((String) item[index++]);
+            snSpecInstructions.setRStatus((String) item[index++]);
+            snSpecInstructions.setBusinessUnit((String) item[index++]);
+            snSpecInstructions.setRouteCode((String) item[index++]);
+            snSpecInstructions.setWorkOrder((String) item[index++]);
+            snSpecInstructions.setStepOrder( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setAttachmentGrpViewable( item[index] == null ? 0l : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setStepOrderSub( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setPartRevision((String) item[index++]);
+            snSpecInstructions.setRouteNumber( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setPlanNumber( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setPlanRevision( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setPlanApprovalStatus((String) item[index++]);
+            snSpecInstructions.setApprovalMtsn( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setAttachGrpAppr( item[index] == null ? null : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setMrpRouteRev((String) item[index++]);
+            snSpecInstructions.setAlternate((String) item[index++]);
+            snSpecInstructions.setChangeEventNum( item[index] == null ? 0l : ((Number) item[index]).longValue());
+            index++;
+            snSpecInstructions.setPlanningApprovalType((String) item[index++]);
+            snSpecInstructions.setLaunchExternalType((String) item[index++]);
+            snSpecInstructions.setGoperationPk(item[index] == null ? 0l : ((Number) item[index]).longValue());
+
+            specificInstructions.add(snSpecInstructions);
         }
 
         response.setSpecificInstructionList(specificInstructions);
         return response;
+
     }
 
     public SpecificInstructionQueryResponseDTO getSpecificInstructionList ( SFEInstructionDataRequestDTO request, List<String> businessUnits ) {
