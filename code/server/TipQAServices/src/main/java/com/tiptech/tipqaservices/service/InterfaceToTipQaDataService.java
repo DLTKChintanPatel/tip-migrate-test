@@ -1032,7 +1032,8 @@ public class InterfaceToTipQaDataService {
                 }
 
                 try {
-                    errorMessage = processBomLower(businessUnit, agentInfo, logId, isWOSubAgent, logs, agentLogExceptionPrefix, shouldExplodeBom, stgBomUpper, snBomUpper, previousUlRev, interfaceAgentLogDTO);
+                    errorMessage = processBomLower(businessUnit, agentInfo, logId, isWOSubAgent, logs, agentLogExceptionPrefix,
+                                        shouldExplodeBom, stgBomUpper, snBomUpper, previousUlRev, interfaceAgentLogDTO, snSetup);
                 } catch (Exception e) {
                     isErrorFromBOMLower.set(true);
                     throw e;
@@ -1082,7 +1083,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
-                                 boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+                                 boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev, InterfaceAgentLogDTO interfaceAgentLogDTO, SnSetup snSetup) throws Exception {
 
         String uniqueIdentifier = "";
         SnBomLower snBomLower = null;
@@ -1091,7 +1092,6 @@ public class InterfaceToTipQaDataService {
         Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
         String errorMessage = null;
 
-        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
         String templateWorkOrder = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
         Boolean shouldProcessLowerExt = !templateWorkOrder.equals(snBomUpper.getWorkOrder());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
