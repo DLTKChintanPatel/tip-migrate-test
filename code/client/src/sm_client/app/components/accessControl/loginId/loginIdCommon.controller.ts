@@ -941,7 +941,8 @@ export class LoginIdCommonController extends BaseComponentController {
         let leavingState = transitionInfo.leavingState;
         const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails", "app.accesscontrol.loginid.loginidsecuritygrouplist" ];
 
-        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
+        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState) 
+                && leavingState !== "app.accesscontrol.loginid.loginidsecuritygrouplist");
     }
 
     
