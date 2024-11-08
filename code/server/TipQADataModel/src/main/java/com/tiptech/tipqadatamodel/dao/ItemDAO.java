@@ -53,6 +53,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.NoResultException;
@@ -4309,7 +4310,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, String bomConfigId, String businessUnit) {
         List<QueryCondition>  conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -4339,7 +4340,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llComponentBomConfigId) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
@@ -4490,7 +4491,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public List<SnBomLower> getSnBomLowersWithSameLLMatch(long llUlsn, BigDecimal ulRev, String llPartNumber,
                                                           BigDecimal llOrder, String businessUnit, Long hostItemId,
                                                           String llComponentBomConfigId) {
