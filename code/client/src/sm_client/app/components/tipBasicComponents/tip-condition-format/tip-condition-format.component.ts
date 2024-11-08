@@ -184,7 +184,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     cloneCondition(condition: ConditionalFormatItem): void {
         let conditionFormatParams = {
             "condition":    condition,
-            "function":     "add",
+            "function":     "clone",
             "columns":  this.columns
         }
         this.showList = false;
