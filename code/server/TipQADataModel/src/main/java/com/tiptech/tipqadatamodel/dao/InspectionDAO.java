@@ -1001,7 +1001,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.ADDITIONAL_CHANGES, \n" );
         sb.append( "IP_RECORD.ORIG_LOT_QTY, \n" );
         sb.append( "IP_RECORD.AUDIT_COMMENTS_MTSN, \n" );
-        sb.append( "G_PROJECT.PROJECT_DESC \n" );
+        sb.append( "G_PROJECT.PROJECT_DESC, \n" );
+        sb.append( "G_CUSTOMER.CUSTOMER_NAME \n" );
         return;
     }
 
@@ -1109,9 +1110,10 @@ public class InspectionDAO extends BaseDAO {
             newRec.setAuditCommentsMtsn(((BigDecimal)item[73]).longValueExact());
         }
         newRec.setProjectDesc((String) item[74]);
+        newRec.setCustomerName((String) item[75]);
         List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
-            int i = 74;
+            int i = 75;
             for ( SelectDTO s : selects ) {
                 i++;
                 CustomDataDTO data = new CustomDataDTO();
@@ -1141,6 +1143,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( " LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( " LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sb.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
         sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
         if(!isNull(customer) && !customer.isEmpty()) {
             sb.append( "   AND IP_RECORD.CUSTOMER_NUMBER = :customer \n");
@@ -1175,7 +1179,9 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sb.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
         sb.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
         if ( StringUtils.isNotBlank( workOrder ) ) {
@@ -1243,7 +1249,9 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sb.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
         sb.append( "AND IP_RECORD.IPSN IN ( :ipsn ) \n" );
 
@@ -3133,7 +3141,9 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
         sql.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sql.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n" );
-        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append( "LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append( "LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sql.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);

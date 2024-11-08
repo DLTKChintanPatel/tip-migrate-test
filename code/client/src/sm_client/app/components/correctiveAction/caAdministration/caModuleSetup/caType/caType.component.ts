@@ -551,7 +551,9 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "validateAssignedToDueDateWcaValue": false,
             "validateAssignedToDueDateWfl": "F",
             "validateAssignedToDueDateWflValue": false,
-            "requireCommentOnDateExtended": "F"
+            "requireCommentOnDateExtended": "F",
+            "customerNameValidate":          "O",
+            "lockCustomerName":              "F",
 
         };
     }
