@@ -122,6 +122,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 				break;
 
 		}
+       
+        if(this.conditionFormatEmailGrid.getGridInstance().getSelectedRowKeys().length <= 0) {
+            this.deleteDisable = true;
+        }
 	}
 
     buildRelations() {
@@ -155,6 +159,14 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 this.cancelDisable = false;
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if(e.component.getSelectedRowKeys().length > 0) {
+                this.deleteDisable = false;
+                this.currentSelectedRecipientRecord = this.emailRecipientList.filter(item => item.loginId === e.component.getSelectedRowKeys()[0].loginId)[0];
+            }
+        };
+
         return gridConfig;
     }
 
@@ -242,7 +254,6 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                     });
                 }
             }
-            this.deleteDisable = false;
         }
     }
 
@@ -259,6 +270,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.emailRecipientList = this.emailRecipientList.filter(item => item.loginId !== this.currentSelectedRecipientRecord.loginId);
         if (!this.emailRecipientList.length) {
             this.deleteDisable = true;
+        } else {
+            setTimeout(() => {
+                this.conditionFormatEmailGrid.getGridInstance().selectRowsByIndexes([0]);
+            },1000);
         }
     }
 
@@ -267,6 +282,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.cancelDisable = true;
         if (!this.emailRecipientList.length) {
             this.deleteDisable = true;
+        } else {
+            setTimeout(() => {
+                this.conditionFormatEmailGrid.getGridInstance().selectRowsByIndexes([0]);
+            },1000);
         }
     }
 
@@ -316,6 +335,9 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         $log.info("editCF: ", condition);
         this.currentCondition = lodash.cloneDeep(condition);
         this.currentCondition.formatName = "";
+        this.emailRecipientList = condition.recipientList;
+        this.fillOn = this.currentCondition.fillColor ? true : false;
+        this.textOn = this.currentCondition.textColor ? true : false;
         this.prepareUIFields(this.currentCondition);
         this.showMessage = false;
         this.isNew = true;

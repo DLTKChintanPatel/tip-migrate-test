@@ -122,9 +122,9 @@
                 </div>
             </div>
             <div class="modal-footer text-right">
-                <button id='notificationTemplateFindFormButton8' type="button" class="btn btn-default" [disabled]="readOnly" data-dismiss="modal"
+                <button id='notificationTemplateFindFormButton8' type="button" class="btn btn-default" [disabled]="readOnly"
                     (click)="insertFieldIntoText()">{{lang.INSERT}}</button>
-                <button id='notificationTemplateFindFormButton9' type="button" class="btn btn-default" data-dismiss="modal">{{lang.CANCEL}}</button>
+                <button id='notificationTemplateFindFormButton9' type="button" class="btn btn-default" (click)="hideInsertFieldModalFindForm()">{{lang.CANCEL}}</button>
             </div>
         </div>
     </div>
