@@ -152,7 +152,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
             "validateRiIdentification": validateRiIdentification
-        }
+        };
         params = {
             ...params,
             ...this.inspectParamsForValidation(validateRiIdentification ? this.domain.modifiedRiIdentRec.riRecord 
