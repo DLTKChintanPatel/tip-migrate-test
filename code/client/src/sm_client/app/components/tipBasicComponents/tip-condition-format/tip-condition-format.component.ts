@@ -187,6 +187,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
             "function":     "clone",
             "columns":  this.columns
         }
+        this.isNew = true;
         this.showList = false;
         this.conditionFormatDetailComponent.activate(conditionFormatParams);
     }
