@@ -113,4 +113,6 @@ export interface CmTypeHist extends DomainBase {
     flowOverPoLineNumber?: string;
     flowOverChangeDescription?: string;
     requireCommentOnDateExtended?: string;
+    customerNameValidate?: string;
+    lockCustomerName?: string;
 }

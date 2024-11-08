@@ -73,7 +73,8 @@ export class FmeTypeDomain extends EventQueueService<FmeTypeDomainEventType, any
             "lockCustomerNumber",
             "lockPoLineFld",
             "lockSiteCode",
-            "lockBuyerFld"
+            "lockBuyerFld",
+            "lockCustomerName"
         ];
         this.saveDataWarningModalActive = false;
     }
