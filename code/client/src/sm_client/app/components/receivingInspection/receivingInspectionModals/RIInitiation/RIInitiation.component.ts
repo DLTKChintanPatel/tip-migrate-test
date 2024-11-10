@@ -933,7 +933,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     setOriginalTransactListIfEscapeButtonClicked(modalId) {
         $("#" + modalId).on("hide.bs.modal", () => {
-            if (!this.okOrCancelClickedInInitiationModal) {
+            if (!this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted) {
                 if(!this.domain.isInitiationStarted) {
                     this.domain.cancelChanges();
                 }
