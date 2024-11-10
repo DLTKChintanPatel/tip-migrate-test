@@ -1846,9 +1846,9 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
-            if(this.domain.isInitiationCompleting) {
+            if(this.domain.isInitiationCompleting && isNullOrUndefined(this.performNextStep)) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
-            } else if(this.domain.isInitiationStarted) {
+            } else if(this.domain.isInitiationStarted && isNullOrUndefined(this.performNextStep)) {
                 this.loadCriteriaBeforeInitiation();
             } else if (this.performNextStep) {
                 if (objectIsEmpty(this.domain.performNextStepParams)) {
