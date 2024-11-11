@@ -126,4 +126,7 @@ export interface RiRecord extends BaseInterface {
     locationAccept?: string;
     editReversalMtsn?: number;
     receiptNum?: string;
+    
+    //Non DB fields
+    customerName?: string;
 }

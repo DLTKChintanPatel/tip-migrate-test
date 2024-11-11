@@ -121,8 +121,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     requiredToolsGridHelper: GridHelper;
     customDataCalcGridHelper: GridHelper;
     @ViewChild('ipCommonCritHistDataGrid') ipCommonCritHistDataGrid: GridComponent;
-    @ViewChild(GridComponent) requiredToolsDataGrid: GridComponent;
-    @ViewChild(GridComponent) customDataCalcDataGrid: GridComponent;
+    @ViewChild('requiredToolsDataGrid') requiredToolsDataGrid: GridComponent;
+    @ViewChild('customDataCalcDataGrid') customDataCalcDataGrid: GridComponent;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
@@ -1336,6 +1336,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "visible":     false,
             "allowSearch": false
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
         gridConfig.selection = { "mode": 'single' };
         gridConfig.onContentReady = ( e ) => {
             if(lodash.size(this.customDataCalcDataGrid) > 0) {
@@ -1411,6 +1415,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipCommonCriteriaDetailService.getAllCustomElements(params)).then(data => {
+                showModal("#customDataCalcModal");
                 let message = data.message;
                 if (message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1434,7 +1439,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                             this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
                             this.ipCommonCriteriaDomain.segmentRecord = this.customDataCaptureView;
                         }
-                        showModal("#customDataCalcModal");
                     } else {
                         this.createNewCustomElement();
                     }

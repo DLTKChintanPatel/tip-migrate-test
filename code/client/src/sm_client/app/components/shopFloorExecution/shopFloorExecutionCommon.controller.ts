@@ -380,7 +380,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean, preventDispatchEvent?: boolean): Promise<void> {
-        if (rowData == null || rowData == undefined) {
+        if (rowData == null || rowData == undefined || isNullOrEmpty(rowData.workOrder)) {
             return;
         }
         this.domain.current.recordIndex = rowIndex;
@@ -494,9 +494,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     dontViewGroupRecords(workOrderListRow: ShopFloorWorkOrderItem): void {
         if (!this.domain.completeGroupListingData || this.domain.completeGroupListingData.length == 0) {
-            this.doesWorkOrderHaveBatch(workOrderListRow).then(res => {
-                this.populateStepsToColorForGroups();
-            });
+            this.populateStepsToColorForGroups();
         } else {
             this.populateStepsToColorForGroups();
         }
@@ -6280,10 +6278,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);
                     this.domain.currentOperationInfo.isActionItemsReadOnly = this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
                     || selectedRow.isStepReversedFromComplete == "T";
-                    if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
-                        this.domain.dispatchEvent('OPERATION_CHANGED');
-                        this.domain.opChngEventBroadcastedFromOpSelChange = true;
-                    }
                     $log.info("setCurrentOperation exit");
                     return true;
                 } else {
@@ -6345,10 +6339,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 }
                             });
                         }
-                    }
-                    if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
-                        this.domain.dispatchEvent('OPERATION_CHANGED');
-                        this.domain.opChngEventBroadcastedFromOpSelChange = true;
                     }
                     $log.info("setCurrentOperation exit");
                     return false;

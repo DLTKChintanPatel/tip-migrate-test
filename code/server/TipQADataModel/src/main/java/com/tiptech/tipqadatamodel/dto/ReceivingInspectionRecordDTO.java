@@ -99,6 +99,7 @@ public class ReceivingInspectionRecordDTO {
     private String salesOrderNumber;
     private String salesOrderLineNumber;
     private String customerNumber;
+    private String customerName;
     private String hostOrganization;
     private String skippable;
     private Long lotsSkipped;
@@ -767,6 +768,14 @@ public class ReceivingInspectionRecordDTO {
 
     public void setCustomerNumber(String customerNumber) {
         this.customerNumber = customerNumber;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
     public String getHostOrganization() {

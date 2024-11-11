@@ -736,7 +736,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.OWNER, \n");
             sql.append("CORRECT.PROCESS_DATE_APPR, \n");
             sql.append(" CORRECT.DATE_EFFECTIVENESS_DUE, \n");
-            sql.append(" G_PROJECT.PROJECT_DESC ");
+            sql.append(" G_PROJECT.PROJECT_DESC, \n");
+            sql.append(" CORRECT.EFFECT_MTSN");
 
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -995,10 +996,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setProcessDateAppr((Date) item[140]);
                 ca.setDateEffectivenessDue((Date) item[141]);
                 ca.setCaProjectDesc((String) item[142]);
+                ca.setEffectMtsn(!isNull(item[143]) ? new Long(((Number)item[143]).toString()) : null);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 142;
+                    int i = 143;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
