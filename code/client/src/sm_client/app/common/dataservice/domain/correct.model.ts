@@ -128,4 +128,7 @@ export interface Correct extends BaseInterface {
     owner?: string;
     dateEffectivenessDue?: string|Date;
     caProjectDesc?: string;
+
+    //Non-DB fields
+    customerName?: string;
 }

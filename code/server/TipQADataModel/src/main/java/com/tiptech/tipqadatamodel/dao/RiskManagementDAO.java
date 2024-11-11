@@ -1,6 +1,7 @@
 // LINT_TAG 84BE3E439D7B77C929ABE5F57B632ACFFF512B6FA17521E8C38429C7F08417DB
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
@@ -46,6 +47,12 @@ public class RiskManagementDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private CustomerDAO customerDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public List<RskListResultDTO> getRskList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
@@ -292,6 +299,13 @@ public class RiskManagementDAO extends BaseDAO {
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RskRecord response = querySingle(session, RskRecord.class, queryConditionList);
+
+        if(!isNullorEmpty(response.getCustomerNumber())) {
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList( businessUnit );
+            GCustomer gCustomer = customerDAO.getCustomerRecord(response.getCustomerNumber(), businessUnitList);
+            response.setCustomerName(gCustomer.getCustomerName());
+        }
+
         if(response != null) {
             session.detach(response);
         }

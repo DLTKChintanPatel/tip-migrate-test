@@ -77,4 +77,7 @@ export interface ApqRecord extends DomainBase {
     businessUnit?: string;
     revision?: number;
     apqRecordPk?: number;
+
+    //Non-DB field(s)
+    customerName?: string;
 }
