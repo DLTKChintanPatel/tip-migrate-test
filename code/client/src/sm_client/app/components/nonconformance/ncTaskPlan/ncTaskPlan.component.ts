@@ -467,6 +467,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     $log.info(e.dataField, ' value changed');
                     e.row.data[e.dataField] = this.processValue(args.value);
                     this.isRowUpdated = true;
+
+                    if (e.parentType === "dataRow" && e.dataField === "dateExtended") {
+                        e.row.data['isDateExtendedUpdated'] = true;
+                    }
                 }
             };
         };
