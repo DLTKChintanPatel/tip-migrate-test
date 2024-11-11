@@ -1225,6 +1225,9 @@ public class InterfaceDAO extends BaseDAO {
     }
 
     public <T> List<T> getStgGridDataByBuAndHostMrpTypeForSubAgents(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO) {
+        if(!Objects.isNull(agentMaintenanceGridDataQueryDTO.getFilterOptions()) && isShowAllToggleEnabled(agentMaintenanceGridDataQueryDTO.getStatuses())) {
+            agentMaintenanceGridDataQueryDTO.getFilterOptions().clear();
+        }
         if (Objects.isNull(agentMaintenanceGridDataQueryDTO.getFilterOptions()) || agentMaintenanceGridDataQueryDTO.getFilterOptions().isEmpty()) {
             return getStgGridDataByBuAndHostMrpType(agentMaintenanceGridDataQueryDTO);
         }
@@ -1441,11 +1444,13 @@ public class InterfaceDAO extends BaseDAO {
             predicates.add(builder.in(root.get("hostMrpType")).value(agentMaintenanceGridDataQueryDTO.getHostMrpType()));
         }
         if(agentMaintenanceGridDataQueryDTO.getStatuses() != null && agentMaintenanceGridDataQueryDTO.getStatuses().size() > 0){
-            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")
-                    || agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
-                predicates.add(builder.in(root.get(rStatusField)).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
-            } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
-                predicates.add(builder.in(root.get("transtat")).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
+            if(!isShowAllToggleEnabled(agentMaintenanceGridDataQueryDTO.getStatuses())) {
+                if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")
+                        || agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
+                    predicates.add(builder.in(root.get(rStatusField)).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
+                } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
+                    predicates.add(builder.in(root.get("transtat")).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
+                }
             }
         } else {
             List<String> excludedStatuses = new ArrayList(){
@@ -1606,5 +1611,10 @@ public class InterfaceDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "agentOptionsPk", agentOptionsPkList));
         return queryList(GAgentOptions.class, conditions);
+    }
+
+    public boolean isShowAllToggleEnabled(List<String> statuses) {
+        return !Objects.isNull(statuses) && statuses.stream()
+                .anyMatch(status -> status.equalsIgnoreCase("show_all"));
     }
 }

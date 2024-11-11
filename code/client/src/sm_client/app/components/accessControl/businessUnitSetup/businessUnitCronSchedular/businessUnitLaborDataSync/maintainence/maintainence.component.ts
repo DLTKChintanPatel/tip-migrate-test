@@ -47,6 +47,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     showSentRecords: boolean;
     showTimeoutsRecords: boolean;
     showErrorRecords: boolean;
+    showAllRecords: boolean;
     agentStatFilter: {fieldName: string, fieldType: string}[] = [];
     agentStatSort: any;
     totalCountList: Map<string, number>;
@@ -79,6 +80,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.showSentRecords = false;
         this.showTimeoutsRecords = false;
         this.showErrorRecords = true;
+        this.showAllRecords = false;
         this.basicGridContainerName = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_MAINTENANCE_CONTAINER;
         this.getAgentGridComponents();
     
@@ -391,6 +393,9 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 break;
             case "ERROR":
                 this.showErrorRecords = !this.showErrorRecords;
+                break;
+            case "SHOWALL":
+                this.showAllRecords = !this.showAllRecords;
                 break;
             default:
                 break;
@@ -747,6 +752,10 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
         if (this.showErrorRecords) {
             filteredStatuses.push('E');
+        }
+
+        if (this.showAllRecords) {
+            filteredStatuses.push('show_all');
         }
         return filteredStatuses;
     }
