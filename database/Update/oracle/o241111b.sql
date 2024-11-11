@@ -2,7 +2,7 @@
     Quality Database Modification SQL Script
     Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-    date: 11/1/2024
+    date: 11/11/2024
     versions: 10.19
     issue: 2197481
     desc: Trim firstName and lastName of loginId.
