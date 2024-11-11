@@ -47,9 +47,9 @@ public class ToolDAO extends BaseDAO {
         return gtMaster;        
     }
     
-    public GtStatus getToolStatus(String gtStatusCode, String businessUnit) {
+    public GtStatus getToolStatus(String gtStatusCode, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "gtStatusCode", gtStatusCode));
         GtStatus gtStatus = querySingle(GtStatus.class, conditions);
         return gtStatus;  
