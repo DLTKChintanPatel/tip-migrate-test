@@ -1337,6 +1337,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             visible:     false,
             allowSearch: false
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
                 e.component.selectRowsByIndexes([ e.row.rowIndex ]);

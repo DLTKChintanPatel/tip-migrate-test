@@ -116,6 +116,9 @@ public class CmRecord extends DomainBase {
     private long revision;
     private long cmRecordPk;
 
+    //non-db field(s)
+    private String customerName;
+
     public long getCmsn() {
         return cmsn;
     }
@@ -818,5 +821,13 @@ public class CmRecord extends DomainBase {
 
     public void setCmRecordPk(long cmRecordPk) {
         this.cmRecordPk = cmRecordPk;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 }

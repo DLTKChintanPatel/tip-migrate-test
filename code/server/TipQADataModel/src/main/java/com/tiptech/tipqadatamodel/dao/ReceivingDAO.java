@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -108,6 +109,9 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private CustomerDAO customerDAO;
 
     @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
@@ -579,6 +583,13 @@ public class ReceivingDAO extends BaseDAO {
 
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiRecord riRecord = querySingle(session, RiRecord.class, conditions);
+
+        if(!isNull(riRecord) && !isNullorEmpty(riRecord.getCustomerNumber())) {
+            List<String> buList = businessUnitDAO.getBusinessUnitList(businessUnit);
+            GCustomer gCustomer = customerDAO.getCustomerRecord(riRecord.getCustomerNumber(), buList);
+            riRecord.setCustomerName(gCustomer.getCustomerName());
+        }
+
         return riRecord;
     }
 
@@ -1576,7 +1587,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_PROJECT.PROJECT_DESC, \n");
         sql.append("  RI_RECORD.PURCHASING_UOM, \n");
         sql.append("  RI_RECORD.BUSINESS_UNIT, \n");
-        sql.append("  RI_RECORD.RECEIPT_NUM \n");
+        sql.append("  RI_RECORD.RECEIPT_NUM, \n");
+        sql.append("  G_CUSTOMER.CUSTOMER_NAME \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1615,6 +1627,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
         sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append("LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = RI_RECORD.CUSTOMER_NUMBER) \n");
+        sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1888,6 +1902,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setPurchasingUom((String) item[100]);
             dto.setBusinessUnit((String) item[101]);
             dto.setReceiptNum((String) item[102]);
+            dto.setCustomerName((String) item[103]);
             results.add(dto);
         }
 

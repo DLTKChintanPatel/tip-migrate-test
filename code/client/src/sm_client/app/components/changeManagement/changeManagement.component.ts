@@ -11,7 +11,7 @@ import { ChangemanagementCommonController } from "./changeManagementCommon.contr
 import $log from 'hlog';
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
 import { DmDocumentFindFormComponent } from "../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { MfgPlanFindFormComponent } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.component";
@@ -46,6 +46,7 @@ import { ModelTypes } from "../../types/tipBasicTypes";
 import { CmProcessToNextStatusRequestDTO } from "../../common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "../../common/dataservice/dto/approvalGroupRequestDTO.model";
 import { GApprGroupsToLoginRel } from "../../common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { getCustomerName } from "../../utils/customerUtils";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -352,21 +353,23 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     initializeCmCreation(refDocObj = {}): void {
         let cmType = this.cmTypeSelect;
         let cmData = this.getEmptyCmData();
-        cmData.cmRecord = this.getNewCmRecord(cmType);
-        cmData.cmRecord = {
-            ...cmData.cmRecord,
-            ...refDocObj
-        };
-        cmData.cmType = cmType;
-        cmData.isCmViewOnly = false;
-        this.setOriginalCurrentCmRecord();
-        this.domain.selectedCmListRow = {};
-        this.setDomainFlagsForCmCreation();
-        this.setCmDataInScreen(cmData);
-        this.navigateToIdentification({}, "CREATE_CM");
+        this.getNewCmRecord(cmType).then(cmRecord => {
+            cmData.cmRecord = cmRecord;
+            cmData.cmRecord = {
+                ...cmData.cmRecord,
+                ...refDocObj
+            };
+            cmData.cmType = cmType;
+            cmData.isCmViewOnly = false;
+            this.setOriginalCurrentCmRecord();
+            this.domain.selectedCmListRow = {};
+            this.setDomainFlagsForCmCreation();
+            this.setCmDataInScreen(cmData);
+            this.navigateToIdentification({}, "CREATE_CM");
+        });
     }
 
-    getNewCmRecord(cmType): CmRecord {
+    getNewCmRecord(cmType): Promise<CmRecord> {
         let newCmRecord = {
             "revision":       1,
             "cmStatus":       'NEW',
@@ -381,9 +384,22 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             "cmRev":          'A',
             "cmType":         cmType ? cmType.type : null,
             "typeRev":        cmType ? cmType.typeRev : null,
-            "customerNumber": this.userData.restrictCustomer
+            "customerNumber": this.userData.restrictCustomer,
+            "customerName":   ""
         };
-        return newCmRecord;
+        return new Promise((resolve) => {
+            if(!isNullOrEmptyString(newCmRecord.customerNumber)) {
+                getCustomerName(newCmRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    newCmRecord.customerName = customerName;
+                    resolve(newCmRecord);
+                })
+                .catch(error => {
+                    resolve(newCmRecord);
+                });
+            } else {
+                resolve(newCmRecord);
+            }
+        });
     }
 
     deleteCmRecord(): void {

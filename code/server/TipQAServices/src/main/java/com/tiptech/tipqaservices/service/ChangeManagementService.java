@@ -310,6 +310,9 @@ public class ChangeManagementService {
     @Autowired
     private CustomerDAO customerDAO;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
 
@@ -393,7 +396,7 @@ public class ChangeManagementService {
     }
 
     private void validateCmRecordIdentification(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning,
-                                                Map<String, String> fails, List<String> businessUnitList) throws SQLException {
+                                                Map<String, String> fails, List<String> businessUnitList) throws Exception {
 
         String businessUnit = cmRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -403,7 +406,13 @@ public class ChangeManagementService {
             fails.put("cmSummary", "V");
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getPoNumberValidate());
+        List<String> screensForUILayout = new ArrayList<>();
+        screensForUILayout.add("cmIdentification");
+        screensForUILayout.add("cmProcessing");
+        screensForUILayout.add("cmClosure");
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(cmTypeHist.getType(), cmTypeHist.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
+
+        validation = ValidationType.fromString(hiddenElementList.contains("cmPo") ? "O" : cmTypeHist.getPoNumberValidate());
         resultPair = validationService.validatePO(session, cmRecord.getCmPo(), cmRecord.getCmLn(), cmRecord.getReleaseNum(),
                 cmRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
@@ -417,7 +426,7 @@ public class ChangeManagementService {
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
         //  Otherwise, if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  don't validate because siteCodeValidate can only be O or D
-        validation = ValidationType.fromString(cmTypeHist.getSnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmSupplier") ? "O" : cmTypeHist.getSnValidate());
         resultPair = validationService.validateSupplier(session, cmRecord.getCmSupplier(), cmRecord.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmSupplier", validation.getText());
@@ -425,47 +434,53 @@ public class ChangeManagementService {
         // If previous check for Supplier is valid, check siteCode using Supplier validation
         //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
         //  we want validation to fail if it's not valid. This case might occure for bad setup
-        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+        if (!hiddenElementList.contains("siteCode") && resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
             resultPair = validationService.validateSupplierSite(session, cmRecord.getSiteCode(), cmRecord.getBusinessUnit(), validation, cmRecord.getCmSupplier());
             if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
                 fails.put("siteCode", validation.getText());
             }
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getPnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmPn") ? "O" : cmTypeHist.getPnValidate());
         resultPair = validationService.validatePart(session, cmRecord.getCmPn(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmPn", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmProgramcode") ? "O" : cmTypeHist.getProgramValidate());
         resultPair = validationService.validateProgram(session, cmRecord.getCmProgramcode(), cmRecord.getBusinessUnit(), validation,
                 "", "", "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmProgramcode", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmProject") ? "O" : cmTypeHist.getProjectValidate());
         resultPair = validationService.validateProject(session, cmRecord.getCmProject(), cmRecord.getBusinessUnit(), validation, "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmProject", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getContractValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmContract") ? "O" : cmTypeHist.getContractValidate());
         resultPair = validationService.validateContract(session, cmRecord.getCmContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmContract", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getCustomerNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber") ? "O" : cmTypeHist.getCustomerNumberValidate());
         resultPair = validationService.validateCustomer(session, cmRecord.getCustomerNumber(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
         }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName") ? "O" : cmTypeHist.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(cmRecord.getCustomerNumber(), cmRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerName", validation.getText());
+        }
     }
 
     private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
-                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException, SQLException {
+                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws Exception {
         Map<String, String> fails = new HashMap<>();
         String businessUnit = cmRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -855,6 +870,12 @@ public class ChangeManagementService {
         if (!isNull(cmRecord)) {
             cmType = typeHist;
             additionalInfoDTO = getAdditionalInfo(session, cmRecord, businessUnitList);
+            if(!isNull(cmRecord) && !isNullorEmpty(cmRecord.getCustomerNumber())) {
+                GCustomer gCustomer = customerDAO.getCustomerRecord(cmRecord.getCustomerNumber(), businessUnitList);
+                if(!isNull(gCustomer)) {
+                    cmRecord.setCustomerName(gCustomer.getCustomerName());
+                }
+            }
             isCmViewOnly = isCmTypeViewOnly(cmType);
         }
 

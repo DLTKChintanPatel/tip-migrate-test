@@ -324,7 +324,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys[0]) {
-                if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T") {
+                if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                     this.saveTaskPlans(true);
                 }
             }
@@ -341,7 +341,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
             e.component.saveEditData().then(() => {
-                this.saveTaskPlans(true);
+                this.isRowUpdated = true;
             });
             super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         };

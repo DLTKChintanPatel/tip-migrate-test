@@ -104,6 +104,8 @@ public class FmeTypeHist extends DomainBase {
     private String failureModeVal;
     private String usingCaTrace;
     private String requireCommentOnDateExtended;
+    private String customerNameValidate;
+    private String lockCustomerName;
 
     public String getFailureModeVal() {
         return failureModeVal;
@@ -831,5 +833,21 @@ public class FmeTypeHist extends DomainBase {
 
     public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
         this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 }

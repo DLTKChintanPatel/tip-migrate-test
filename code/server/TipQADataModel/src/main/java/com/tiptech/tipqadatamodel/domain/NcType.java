@@ -383,6 +383,8 @@ public class NcType  extends DomainBase {
     private String useLocationFactoryRel;
     private String useLocationWorkCenterRel;
     private String dfltCustomerReportableVal;
+    private String customerNameValidate;
+    private String lockCustomerName;
      // one-to-one
      private NcTypeExt ncTypeExt;
 
@@ -3356,5 +3358,21 @@ public class NcType  extends DomainBase {
 
     public void setDfltCustomerReportableVal(String dfltCustomerReportableVal) {
         this.dfltCustomerReportableVal = dfltCustomerReportableVal;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 }
