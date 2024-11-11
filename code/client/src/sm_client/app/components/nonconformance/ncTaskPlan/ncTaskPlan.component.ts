@@ -443,8 +443,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
             e.editorOptions.onValueChanged = (args: any) => {
                 if(!isNullOrUndefined(e.dataField)) {
-                    $log.info(e.dataField, ' value changed');
-                    e.row.data[e.dataField] = this.processValue(args.value);
+                    e.setValue(args.value);
                     this.isRowUpdated = true;
                 }
             };
@@ -540,14 +539,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             showDragIcons: false
         };
         return gridConfig;
-    }
-
-    processValue(value: any) {
-        if(typeof value === 'boolean') {
-            return value ? 'T' : 'F';
-        } else {
-            return value;
-        }
     }
 
     onReorderTask(e: RowDraggingReorderEvent): void {
