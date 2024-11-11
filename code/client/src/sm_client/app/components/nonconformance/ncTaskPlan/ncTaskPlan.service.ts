@@ -168,11 +168,7 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang["DATE_EXTENDED"],
-                "dataType":     "date",
-                "setCellValue": function (rowData, value, currentRowData) {
-                    rowData.isDateExtendedUpdated = true;
-                    this.defaultSetCellValue(rowData, value, currentRowData);
-                }
+                "dataType":     "date"
             },
             {
                 "alignment":    'center',
