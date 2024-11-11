@@ -182,15 +182,16 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
     }
 
     usehistory () {
-        this.historyRecord.whoModified = this.userData.loginId;
-        this.historyRecord.planNumber = this.gRouteCode.planNumber;
-        this.historyRecord.planRevision = this.gRouteCode.planRevision;
-
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "routeCode":    this.historyRecord,
+            "planNumber":             this.domain.currentSelectedRecord.planNumber,
+            "planRevision":           this.domain.currentSelectedRecord.planRevision,
+            "mrpRouteRev":            this.domain.currentSelectedRecord.mrpRouteRev,
+            "routeCode":              this.historyRecord,
+            "businessUnit":           this.userData.businessUnit,
+            "overwritePlanAlternate": false,
+            "useHistory":             true
         };
-        this.mdManufacturingPlanRoutingRouteService.reactivateRouting( params )
+        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params )
             .subscribe( data => {
                 $log.info( 'routingList: ', data );
                 if ( data.message ) {
