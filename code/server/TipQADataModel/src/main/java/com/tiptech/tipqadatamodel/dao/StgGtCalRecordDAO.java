@@ -57,10 +57,10 @@ public class StgGtCalRecordDAO extends BaseDAO{
         Root<StgGtCalResult> root = criteria.from(StgGtCalResult.class);
 
         List<Predicate> predicates = new ArrayList<>();
-
         if(!shouldShowAllRecords) {
             predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
         }
+
         criteria.select(root)
                 .where(builder
                         .and(predicates
@@ -78,10 +78,10 @@ public class StgGtCalRecordDAO extends BaseDAO{
         Root<StgGtCalStdUsed> root = criteria.from(StgGtCalStdUsed.class);
 
         List<Predicate> predicates = new ArrayList<>();
-
         if(!shouldShowAllRecords) {
             predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
         }
+        
         criteria.select(root)
                 .where(builder
                         .and(predicates
