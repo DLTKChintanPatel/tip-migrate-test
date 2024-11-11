@@ -6985,6 +6985,7 @@ public class ShopFloorService {
     public BaseDTO validateRecordAssetInput(RecordAssetNumberValidationRequestDTO request) {
         BaseDTO response = new BaseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getAssetNumber(), "A");
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if(gtMaster == null) {
             response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
             return  response;
@@ -7022,7 +7023,7 @@ public class ShopFloorService {
             return  response;
         }
 
-        GtStatus gtStatus = toolDAO.getToolStatus(gtMaster.getGtStatusCode(), gtMaster.getBusinessUnit());
+        GtStatus gtStatus = toolDAO.getToolStatus(gtMaster.getGtStatusCode(), businessUnits);
         if (gtStatus != null && "T".equals(gtStatus.getPreventModUsage())) {
             String message = PropertyUtil.getString("ASSET_NUMBER_HAS_ASSET_STATUS_THAT_PREVENTS_USE");
             message = message.replace("%1%", gtStatus.getGtStatusCode());
