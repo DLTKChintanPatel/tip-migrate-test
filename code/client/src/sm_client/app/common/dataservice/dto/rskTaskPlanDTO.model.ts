@@ -7,4 +7,5 @@ export interface RskTaskPlanDTO extends RskTaskPlan {
     caStatus?: string;
     taskPlanText?: string;
     taskPlanMtsnToDelete?: number;
+    isDateExtendedUpdated?: boolean;
 }

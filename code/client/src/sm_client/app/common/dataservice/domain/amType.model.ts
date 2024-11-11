@@ -74,4 +74,6 @@ export interface AmType extends BaseInterface {
     amTypeKey?: number;
     useLocationFactoryRel?: string;
     amTypeExt?: AmTypeExt;
+    customerNameValidate?: string;
+    lockCustomerName?: string;
 }

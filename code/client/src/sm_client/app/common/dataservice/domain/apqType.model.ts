@@ -72,4 +72,6 @@ export interface ApqType extends DomainBase, BaseInterface {
     nextRunDate?: string | Date;
     validateAssignedToDueDateWp?: string;
     requireCommentOnDateExtended?: string;
+    customerNameValidate?: string;
+    lockCustomerName?: string;
 }

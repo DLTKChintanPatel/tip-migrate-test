@@ -374,7 +374,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             	}
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
-                    if (this.popupId == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || this.popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
+                    if (this.popupId == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || this.popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP || this.popupId == TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP) {
                         document.getElementById("tipPopupModalBody").classList.add("no-padding");
                     }
                 } else {
@@ -828,6 +828,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
              if(isNullOrUndefined(this.currentPopupData["siteCode"])){
                 emptyCodeList.push(this.getVariMessage("SITE_CODE"));
              }
+             if(isNullOrUndefined(this.currentPopupData["inspectionCode"])){
+                emptyCodeList.push(this.getVariMessage("INSPECTION_CODE"));
+             }
         }
 
         if(emptyCodeList.length == 0) {
@@ -946,7 +949,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     toggleRedBorder(): void {
         if(this.popupId == TIP_POPUP_IDS.NC_DISP_POPUP_7 && this.isRequired) {
-            let newRequiredFieldIds: TipQaUiElementId[] = ["ncDisPop9SiteCode", "ncDisPop9Supplier", "ncDisPop9PONumber", "ncDisPop9POLineNum"];
+            let newRequiredFieldIds: TipQaUiElementId[] = ["ncDisPop9SiteCode", "ncDisPop9Supplier", "ncDisPop9PONumber", "ncDisPop9POLineNum", "ncDisPop9InspectionCode"];
             this.currentPopupInfo.elements.forEach((element) => {
                 if(newRequiredFieldIds.includes(element.id)) {
                     element.isRequired = this.currentPopupData.supplierResp == "T";

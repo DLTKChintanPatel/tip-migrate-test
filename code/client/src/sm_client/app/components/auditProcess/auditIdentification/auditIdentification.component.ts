@@ -30,7 +30,7 @@ import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../.
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
@@ -70,6 +70,7 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_cli
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 import { AuditListComponent } from '../auditList/auditList.component';
 import { Subscription } from 'rxjs';
+import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 type SetParamsType = {
     supplier?: string,
@@ -916,18 +917,20 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             },
             {
                 "id":                      "customerName",
-                "elementType":             "input",
+                "elementType":             "mixedcasesearchableinputnouserentry",
                 "displayLabelID":          "CUSTOMER_NAME",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.setFieldReadOnlyStatus() || this.userData.restrictCustomer,
                 "dataSource":              this.auditIdentificationData.amRecord,
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "maxlength":               80,
                 "helpdoc_key":             "CUSTOMER_NAME"
             },
             {
@@ -1374,6 +1377,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.auditIdentificationData.amRecord, this.angularDataService),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -1513,14 +1517,26 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     "siteCode":       this.userData.restrictedSupplierSite,
                     "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
                     "assignedTo":     this.userData.loginId,
+                    "customerName":   "",
                 },
                 "objCommentText": ""
             };
-
-            this.bindDataToScreen(data, true);
-            if (auditParams.isNew) {
-                this.dataUpdated();
+            let loadDataPromise: Promise<string> = Promise.resolve("");
+            if(!isNullOrEmptyString(data.amRecord.customerNumber)) {
+                loadDataPromise = getCustomerName(data.amRecord.customerNumber, this.userData.businessUnit, this.angularDataService);
             }
+            loadDataPromise.then(customerName => {
+                data.amRecord.customerName = customerName;
+                this.bindDataToScreen(data, true);
+                if (auditParams.isNew) {
+                    this.dataUpdated();
+                }
+            }).catch(error => {
+                this.bindDataToScreen(data, true);
+                if (auditParams.isNew) {
+                    this.dataUpdated();
+                }
+            });
         }
     }
 
@@ -1767,6 +1783,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.lookUpUIElementById.get("customerNumber").isVisible = true;
             }
 
+            if (this.amTypeData.customerNameValidate == "D") {
+                this.lookUpUIElementById.get("customerName").isVisible = false;
+            } else {
+                this.lookUpUIElementById.get("customerName").isVisible = true;
+            }
+
             if (this.amTypeData.activateScheduleComments == "F") {
                 this.lookUpUIElementById.get("scheduleComments").isVisible = false;
             } else {
@@ -1805,6 +1827,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 }
                 this.lookUpUIElementById.get("supplier").isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted && this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier;
                 this.lookUpUIElementById.get("customerNumber").isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted;
+                this.lookUpUIElementById.get("customerName").isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted;
             }
 
             if (this.auditIdentificationData.amRecord.auditStatus == "S") {
@@ -1824,7 +1847,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             {requiredField: "project", validationField: "projectValidate"},
             {requiredField: "fracasIdentifier", validationField: "fracasValidate"},
             {requiredField: "customerNumber", validationField: "customerValidate"},
-            {requiredField: "summary", validationField: "forceSummary"}
+            {requiredField: "summary", validationField: "forceSummary"},
+            {requiredField: "customerName", validationField: "customerNameValidate"}
         ];
     }
 
@@ -1956,15 +1980,21 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             {requiredField: "customerNumber", amRecordBindField: "customerNumber"},
             {requiredField: "summary", amRecordBindField: "summary"},
             {requiredField: "siteCode", amRecordBindField:"siteCode"},
-            {requiredField: "scheduledDate", amRecordBindField:"scheduledDate"}
+            {requiredField: "scheduledDate", amRecordBindField:"scheduledDate"},
+            {requiredField: "customerName", amRecordBindField: "customerName"}
         ];
     }
 
     validateFields() {
         let isValid = true;
         let validatingFieldObjectList = this.getValidationFieldWithCorrespondingAmRecordField();
+        let availableFieldMap: Map<TipQaUiElementId, TipQaUiElement> = new Map<string, TipQaUiElement>();
+        [...this.criticalView, ...this.standardView].forEach(fieldObj => {
+            availableFieldMap.set(fieldObj.id, fieldObj);
+        });
         validatingFieldObjectList.forEach(fieldObj => {
-            if (this.lookUpUIElementById.get(fieldObj.requiredField).isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord[fieldObj.amRecordBindField])) {
+            if (!isNullOrUndefined(availableFieldMap.get(fieldObj.requiredField)) && availableFieldMap.get(fieldObj.requiredField).isRequired 
+                && this.isNullOrEmpty(this.auditIdentificationData.amRecord[fieldObj.amRecordBindField])) {
                 this.lookUpUIElementById.get(fieldObj.requiredField).drawRedBorder = true;
                 isValid = false;
             } else {
@@ -2069,6 +2099,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent) {
         if (lodash.size(selectedRows) > 0) {
             this.auditIdentificationData.amRecord.customerNumber = selectedRows[0].customer;
+            this.auditIdentificationData.amRecord.customerName = selectedRows[0].customerName;
             this.dataUpdated();
         }
     }
@@ -2959,6 +2990,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.setElementState("project", amType.lockProjectFld, amType.projectValidate, "F" );
         this.setElementState("fracasIdentifier", "F", amType.fracasValidate, "F" );
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", amType.customerValidate, "F" );
+        this.setElementState("customerName", this.userData.restrictCustomer ? "T" : "F", amType.customerNameValidate, "F" );
 
         this.uiConfigSetup();
     }
@@ -3004,6 +3036,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.amTypeDomain.currentSelectedRecord.projectValidate = this.lookUpUIElementById.get("project").validationType;
             this.amTypeDomain.currentSelectedRecord.fracasValidate = this.lookUpUIElementById.get("fracasIdentifier").validationType;
             this.amTypeDomain.currentSelectedRecord.customerValidate = this.lookUpUIElementById.get("customerNumber").validationType;
+            this.amTypeDomain.currentSelectedRecord.customerNameValidate = this.lookUpUIElementById.get("customerName").validationType;
 
             //set auditType record to edited
             this.amTypeDomain.recordEdited = true;
