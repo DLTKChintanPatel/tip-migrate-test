@@ -66,7 +66,8 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
         if (!lodash.isEmpty(this.userData)) {
             let params = {
                 "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "forDmViewerQuery": true,
             };
 
             this.documentViewerService.getDmPwAdmin(params)
