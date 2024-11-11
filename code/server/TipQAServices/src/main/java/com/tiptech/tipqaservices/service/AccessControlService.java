@@ -539,18 +539,11 @@ public class AccessControlService {
             }
         }
     }
-    private void trimFirstAndLastName(AcIdsDTO acIds) {
-        if (!isNullorEmpty(acIds.getFirstname())) {
-            acIds.setFirstname(acIds.getFirstname().trim());
-        }
-        if (!isNullorEmpty(acIds.getLastname())) {
-            acIds.setLastname(acIds.getLastname().trim());
-        }
-    }
+
     @Transactional
     public SaveLoginIdResponseDTO saveOrUpdateLoginId(SaveLoginIdRequestDTO request) throws Exception {
         SaveLoginIdResponseDTO response = new SaveLoginIdResponseDTO();
-        trimFirstAndLastName(request.getAcIds());
+        request.getAcIds().trimFirstAndLastName();
         AcIdsDTO acIdsDTO = request.getAcIds();
         boolean createNew = false;
         boolean isValid = true;
