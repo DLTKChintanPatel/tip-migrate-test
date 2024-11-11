@@ -141,6 +141,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     validateInitialization(validateRiIdentification?: boolean): void {
+        this.performNextStep = null;
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDate(item.dateTransact);
