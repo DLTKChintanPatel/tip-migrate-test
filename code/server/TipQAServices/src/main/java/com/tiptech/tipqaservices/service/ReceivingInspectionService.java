@@ -371,6 +371,7 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.removeTrailingBrTagsFromText;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Map.Entry.comparingByValue;
 import static java.util.Objects.isNull;
@@ -10843,7 +10844,8 @@ public class ReceivingInspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
-        parameters.put("f1Comments", reportService.getTextForReport(rec.getFaiScopeMtsn(), riRecord.getBusinessUnit(), true,  "RI", "A"));
+        String faiScopeText = reportService.getTextForReport(rec.getFaiScopeMtsn(), riRecord.getBusinessUnit(), true,  "RI", "A");
+        parameters.put("f1Comments", removeTrailingBrTagsFromText(faiScopeText));
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);

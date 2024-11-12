@@ -836,12 +836,13 @@
 				<textFieldExpression><![CDATA[$P{reviewedByDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="0" y="101" width="752" height="35" isPrintWhenDetailOverflows="true" uuid="bf2246cc-aa33-4b29-8f59-ef966fd2c218">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="101" width="752" height="35" uuid="bf2246cc-aa33-4b29-8f59-ef966fd2c218">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.spacingAfter" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -851,9 +852,9 @@
 				</box>
 				<textElement markup="html">
 					<font fontName="Source Han Sans"/>
-					<paragraph leftIndent="2" spacingBefore="0"/>
+					<paragraph leftIndent="2" spacingBefore="0" spacingAfter="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[ "<b>26. Comments:</b> " + $P{f1Comments}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["<b>26. Comments:</b> " + $P{f1Comments}]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>
