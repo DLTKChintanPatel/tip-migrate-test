@@ -333,10 +333,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(params);
-
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
