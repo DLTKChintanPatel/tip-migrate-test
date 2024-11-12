@@ -390,8 +390,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 e.component.selectRowsByIndexes([0]);
                 this.rowData = e.component.getSelectedRowsData()[0];
             } else {
-                let currentSelectedRowIndex = e.component.getRowIndexByKey( keys[0] );
-                let row: NcTaskPlanExtended = currentSelectedRowIndex != -1? this.ncTaskPlanGridData[currentSelectedRowIndex] : null;
+                let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => x.tpsn == keys[0].tpsn);
                 if (!lodash.isEqual(row, keys[0]) || this.taskPlanTextChanged || this.resultTextChanged) {
                     e.component.selectRows([row], false);
                     this.taskPlanTextChanged = false;
@@ -999,6 +998,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
 
         return TipAttachmentBarComponent.saveAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
+            this.convertDateToStringBeforeSave();
             $log.info('saveTaskPlans');
             let request: NcTaskPlanUpdateDTO = {
                 "businessUnit":              this.userData.businessUnit,
@@ -1952,5 +1952,17 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             "paginate": false
         });
     }
+
+    convertDateToStringBeforeSave() {
+		/**Convert date object to string before saving */
+		for (var i = 0; i < this.ncTaskPlanGridData.length; i++) {
+			/**Check if object is date type
+				 * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
+				 * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
+			 */
+            this.ncTaskPlanGridData[i].dateExtended = this.ncTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
+            this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;
+		}
+	}
 
 }
