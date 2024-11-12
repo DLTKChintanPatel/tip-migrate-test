@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -2591,6 +2592,114 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("FROM_BU", fromBusinessUnit);
         query.setParameter("DATE_MODIFIED", dateUtils.getCurrentUTCDate());
         query.executeUpdate();
+    }
+
+    public void insertDefaultOperationCodes(Session session, String businessUnit){
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("INSERT INTO G_OPERATION ( " +
+                "OPERATION_CODE, " +
+                "OPERATION_DESC, " +
+                "REVISION, " +
+                "ROUTE_CODE, " +
+                "APPLIES_TO_ROUTING, " +
+                "PASS_FAIL, " +
+                "WARN_OF_OPEN_NC, " +
+                "ALLOW_PRO_W_OPENNC, " +
+                "OPERATION_ORDER, " +
+                "LIMIT_CONFIG_ACCESS, " +
+                "REQ_TOOL_USAGE, " +
+                "MIN_TOOLS_REQUIRED, " +
+                "SN_POPUP_TYPE, " +
+                "APPLIES_TO_IP, " +
+                "USE_AS_DEVHIST_REC, " +
+                "APPLIES_TO_NC, " +
+                "APPLIES_TO_SPC, " +
+                "BUSINESS_UNIT, " +
+                "LAUNCH_EXTERNAL_TYPE, " +
+                "OP_CONTROL_FROM_HOST, " +
+                "OP_CONTROL_INSPECTION, " +
+                "OP_CONTROL_MANUFACTURING, " +
+                "OP_CONTROL_OSP, " +
+                "REWORK_STEP, " +
+                "USE_FOR_FAI_PROCESSING, " +
+                "R_STATUS, "+
+                "DEFECT_POPUP_SN "+
+                ") VALUES ( " +
+                ":OPERATION_CODE, " +
+                ":OPERATION_DESC, " +
+                ":REVISION, " +
+                ":ROUTE_CODE, " +
+                ":APPLIES_TO_ROUTING, " +
+                ":PASS_FAIL, " +
+                ":WARN_OF_OPEN_NC, " +
+                ":ALLOW_PRO_W_OPENNC, " +
+                ":OPERATION_ORDER, " +
+                ":LIMIT_CONFIG_ACCESS, " +
+                ":REQ_TOOL_USAGE, " +
+                ":MIN_TOOLS_REQUIRED, " +
+                ":SN_POPUP_TYPE, " +
+                ":APPLIES_TO_IP, " +
+                ":USE_AS_DEVHIST_REC, " +
+                ":APPLIES_TO_NC, " +
+                ":APPLIES_TO_SPC, " +
+                ":BUSINESS_UNIT, " +
+                ":LAUNCH_EXTERNAL_TYPE, " +
+                ":OP_CONTROL_FROM_HOST, " +
+                ":OP_CONTROL_INSPECTION, " +
+                ":OP_CONTROL_MANUFACTURING, " +
+                ":OP_CONTROL_OSP, " +
+                ":REWORK_STEP, " +
+                ":USE_FOR_FAI_PROCESSING, " +
+                ":R_STATUS, "+
+                ":DEFECT_POPUP_SN "+
+                ");");
+
+        List<GOperation> defaultOperationCodes = new ArrayList<>();
+        defaultOperationCodes.add(new GOperation("ASBLT", "As-Built Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASDLVD", "As-Delivered Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASMAINT", "As-Maintained Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASRETURN", "As-Returned Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASSIGN", "Serial Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ESS", "Environmental Stress Screening", 1L, "", "T", "T", "T", "T", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("REASSIGN", "Serial Re-Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("SCRAP", "Scrap", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("STOCK", "Stock Transaction", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("UNASSIGN", "Serial Un-Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("WAVE", "Wave Solder", 1L, "", "T", "T", "T", "T", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        for (GOperation defaultOperationCode : defaultOperationCodes) {
+            query.setParameter("OPERATION_CODE", defaultOperationCode.getOperationCode());
+            query.setParameter("OPERATION_DESC", defaultOperationCode.getOperationDesc());
+            query.setParameter("REVISION", defaultOperationCode.getRevision());
+            query.setParameter("ROUTE_CODE", defaultOperationCode.getRouteCode());
+            query.setParameter("APPLIES_TO_ROUTING", defaultOperationCode.getAppliesToRouting());
+            query.setParameter("PASS_FAIL", defaultOperationCode.getPassFail());
+            query.setParameter("WARN_OF_OPEN_NC", defaultOperationCode.getWarnOfOpenNc());
+            query.setParameter("ALLOW_PRO_W_OPENNC", defaultOperationCode.getAllowProWOpennc());
+            query.setParameter("OPERATION_ORDER", defaultOperationCode.getOperationOrder());
+            query.setParameter("LIMIT_CONFIG_ACCESS", defaultOperationCode.getLimitConfigAccess());
+            query.setParameter("REQ_TOOL_USAGE", defaultOperationCode.getReqToolUsage());
+            query.setParameter("MIN_TOOLS_REQUIRED", defaultOperationCode.getMinToolsRequired());
+            query.setParameter("SN_POPUP_TYPE", defaultOperationCode.getSnPopupType());
+            query.setParameter("APPLIES_TO_IP", defaultOperationCode.getAppliesToIp());
+            query.setParameter("USE_AS_DEVHIST_REC", defaultOperationCode.getUseAsDevhistRec());
+            query.setParameter("APPLIES_TO_NC", defaultOperationCode.getAppliesToNc());
+            query.setParameter("APPLIES_TO_SPC", defaultOperationCode.getAppliesToSpc());
+            query.setParameter("BUSINESS_UNIT", defaultOperationCode.getBusinessUnit());
+            query.setParameter("LAUNCH_EXTERNAL_TYPE", defaultOperationCode.getLaunchExternalType());
+            query.setParameter("OP_CONTROL_FROM_HOST", defaultOperationCode.getOpControlFromHost());
+            query.setParameter("OP_CONTROL_INSPECTION", defaultOperationCode.getOpControlInspection());
+            query.setParameter("OP_CONTROL_MANUFACTURING", defaultOperationCode.getOpControlManufacturing());
+            query.setParameter("OP_CONTROL_OSP", defaultOperationCode.getOpControlOsp());
+            query.setParameter("REWORK_STEP", defaultOperationCode.getReworkStep());
+            query.setParameter("USE_FOR_FAI_PROCESSING", defaultOperationCode.getUseForFaiProcessing());
+            query.setParameter("R_STATUS", defaultOperationCode.getRStatus());
+            query.setParameter("DEFECT_POPUP_SN", 0L);
+
+            // Execute or add query to batch if needed
+            query.executeUpdate();
+        }
     }
 
     public void insertDefaultDefectCode(Session session, String businessUnit){
