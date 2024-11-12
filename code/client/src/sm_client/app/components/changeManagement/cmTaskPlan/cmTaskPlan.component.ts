@@ -400,7 +400,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     // CM Task Plan Grid Section
     checkIfTaskPlansAreSame(taskPlanA: CmTaskPlanDTO, taskPlanB: CmTaskPlanDTO): boolean {
-        return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence;
+        return taskPlanA.tpsn == taskPlanB.tpsn;
     }
 
     clickDelete(): void {
