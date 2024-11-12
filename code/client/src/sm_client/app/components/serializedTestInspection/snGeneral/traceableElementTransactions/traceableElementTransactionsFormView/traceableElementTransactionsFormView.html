@@ -261,18 +261,18 @@
                         </div>
                     </div> -->
                     <div class="col-md-4 col-sm-12">
-                        <div class="row" *ngIf="domain.isVisible">
+                        <!-- <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUYOFF_NC_QTY}}" >{{vari[0].BUYOFF_NC_QTY}}</label>
                                 <input id='traceableElementTransactionsFormView36' type="text" validate-number  class="form-control" [(ngModel)]="record.lineQty" [disabled] ="true" (focus)="helpModalListener(vari[0].BUYOFF_NC_QTY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:35')">
                             </div>
                         </div>
-                        <div class="row" *ngIf="domain.isVisible">
+                        <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUYOFF_NC_LETTER}}" >{{vari[0].BUYOFF_NC_LETTER}}</label>
                                 <input id='traceableElementTransactionsFormView37' type="text"  class="form-control" [(ngModel)]="record.ncLetter" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYOFF_NC_LETTER, 'Letter', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:36')">
                             </div>
-                        </div>
+                        </div> -->
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].GROUP_NUMBER}}" >{{vari[0].GROUP_NUMBER}}</label>
@@ -294,10 +294,10 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-sm-12" *ngIf="domain.isVisible">
+                            <!-- <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUYOFF_NC_NUMBER}}" >{{vari[0].BUYOFF_NC_NUMBER}}</label>
                                 <input id='traceableElementTransactionsFormView40' type="text"  class="form-control" [(ngModel)]="record.ncnumber" [disabled] ="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:38')">
-                            </div>
+                            </div> -->
                             <div class="col-sm-12" *ngIf="isFromSfe">
                                 <label class="wrap-lablel" attr.title="{{vari [0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
                                 <input id='traceableElementTransactionsFormView41' type="text"  class="form-control" [(ngModel)]="record.batchNumber" readonly name="none" autocomplete="off">
