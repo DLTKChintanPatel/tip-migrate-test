@@ -140,9 +140,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 this.dmViewerGridConfigString = data.dmViewerGridConfigString;   
                 if (this.dmViewerGridConfigString) {
                     let dataGrid = this.domain.getDataGrid().getGridInstance();
-                    setTimeout(() => {
-                        dataGrid.state(JSON.parse(this.dmViewerGridConfigString));
-                    }, 100);
+                    dataGrid.state(JSON.parse(this.dmViewerGridConfigString));
+                    dataGrid.refresh();
                 }
             }
         });

@@ -51,7 +51,7 @@ BEGIN
             IF (v_rocord_exists > 0) THEN
               UPDATE Z_GLOBAL_ID SET NEXT_ID = cnt WHERE NAME = 'AM_TYPE_KEY';
             ELSE 
-              INSERT INTO Z_GLOBAL_ID VALUES ('AM_TYPE_KEY', cnt);
+              INSERT INTO Z_GLOBAL_ID (NAME, NEXT_ID) VALUES ('AM_TYPE_KEY', cnt);
             END IF;
         END;
         

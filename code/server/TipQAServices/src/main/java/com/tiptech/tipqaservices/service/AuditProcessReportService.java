@@ -8,14 +8,20 @@ package com.tiptech.tipqaservices.service;
 
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.domain.AmMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.AmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
@@ -62,6 +68,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
@@ -85,6 +92,12 @@ public class AuditProcessReportService {
     
     @Autowired
     private AuditDAO auditDAO;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    DateUtils dateUtils;
     
     @Autowired
     private AuditService auditService;
@@ -371,6 +384,8 @@ public class AuditProcessReportService {
                         new AttachmentRequestDTO("AM", "A", criteria.getResultAttachmentGrp(), criteria.getBusinessUnit()), request.isPrintRelatedAttachments());
             }
         }
+        JRBeanCollectionDataSource amMarineLocationPopupDataSource = new JRBeanCollectionDataSource(populateMarineLocationData(amRecord));
+
 
         parameters.put("reportHeader", "Audit Process Report");
         parameters.put("printedBy", userInfo.getLoginId());
@@ -383,6 +398,7 @@ public class AuditProcessReportService {
         parameters.put("auditDataSource", auditDataSource);
         parameters.put("auditRowsDataSource", auditRowsDataSource);
         parameters.put("auditResultDataSource", auditResultDataSource);
+        parameters.put("amMarineLocationDataSource", amMarineLocationPopupDataSource);
         if(processCodeList.size() > 0){
             parameters.put("processCodeListDataSource", processCodeListDataSource);
         }
@@ -402,6 +418,24 @@ public class AuditProcessReportService {
         logger.info("Report filling time : "+ (System.currentTimeMillis() - start));
         reportService.exportToPdf(jasperPrint, response, amRecord.getAmsn()+"_"+"AM_Process_Report.pdf");
         return response;
+    }
+
+    public  List<AmMarineLocationPopup> populateMarineLocationData(AmRecord amRecord) {
+        TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue()
+                ,amRecord.getAmsn(), null, true, amRecord.getBusinessUnit());
+        TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+        updateReportDate(popupData.getAmMarineLocationPopupList());
+        List<AmMarineLocationPopup> amMarineLocationPopupList = popupData.getAmMarineLocationPopupList();
+        return amMarineLocationPopupList;
+    }
+
+    public void updateReportDate(List<AmMarineLocationPopup> amMarineLocationPopupList) {
+        for (AmMarineLocationPopup amMarineLocationPopup: amMarineLocationPopupList) {
+            Date dateModified = dateUtils.convertToBuTimeZone(amMarineLocationPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+            if (!isNull(dateModified)) {
+                amMarineLocationPopup.setDateModifiedForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
+            }
+        }
     }
     
     private void fillIdentificationData(List<LabelValuePairDTO> headerContents, AmRecord amRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {

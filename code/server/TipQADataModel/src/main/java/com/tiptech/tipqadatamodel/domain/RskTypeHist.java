@@ -272,6 +272,9 @@ public class RskTypeHist  extends DomainBase {
     private String riskPriorityMedReEvalReq;
     private String riskPriorityHighReEvalReq;
     private String riskPriorityExtrReEvalReq;
+    private String requireCommentOnDateExtended;
+    private String customerNameValidate;
+    private String lockCustomerName;
 
     public String getUsingCaTrace() {
         return usingCaTrace;
@@ -2303,5 +2306,29 @@ public class RskTypeHist  extends DomainBase {
 
     public void setRiskPriorityExtrReEvalReq(String riskPriorityExtrReEvalReq) {
         this.riskPriorityExtrReEvalReq = riskPriorityExtrReEvalReq;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 }

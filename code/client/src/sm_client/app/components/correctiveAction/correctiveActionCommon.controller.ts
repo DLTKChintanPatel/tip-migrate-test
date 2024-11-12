@@ -420,7 +420,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 .then( data => {
                     if ( !data?.message || data.messageType === 'INFO' ) {
                         this.domain.setCaData( data );
-                        newCaRecord.caDateReq = dateToFrmtDate(data?.caResults?.caDateReq);
+                        newCaRecord.caDateReq = dateToFrmtDate(data?.caDateReq);
                         this.domain.setCaRecord( newCaRecord );
                         this.domain.setSelectedListRow( null );
                         this.domain.setIsCaCreating( true );
@@ -844,9 +844,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.tipUiDataModifiedAttachment.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     /**Save screen to custom elements relation in database */

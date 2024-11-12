@@ -84,6 +84,7 @@ public class IPInspectRecord {
     private String salesOrderNumber;
     private String salesOrderLineNumber;
     private String customerNumber;
+    private String customerName;
     private String hostOrganization;
     private String typeCode;
     private String isSerialized;
@@ -565,6 +566,14 @@ public class IPInspectRecord {
 
     public void setCustomerNumber ( String customerNumber ) {
         this.customerNumber = customerNumber;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
     public String getHostOrganization () {

@@ -227,10 +227,6 @@ export class DefectCodeFindFormComponent implements OnInit {
             },
         ];
 
-        if (!this.userData.licenseInfo.fleetManagement) {
-            let index = columns.findIndex(column => column.dataField == 'appliesToMtbfReporting');
-            columns.splice(index, 1);
-        }
 
         return columns;
     }

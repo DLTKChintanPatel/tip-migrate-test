@@ -10,6 +10,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { CmTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanSaveRequestDTO.model';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { CmTaskPlanComponent } from './cmTaskPlan.component';
 
 @Injectable({
     providedIn: 'root',
@@ -124,7 +126,8 @@ export class CmTaskPlanService {
         return columns;
     }
 
-    getCmTaskPlanGridColumns(lang: Map<string, string>): TipGridColumn[] {
+    getCmTaskPlanGridColumns(self: CmTaskPlanComponent): TipGridColumn[] {
+        const lang: Map<string, string> = self.vari[0];
         let columns: TipGridColumn[] = [
             {
                 "alignment":        'center',
@@ -181,7 +184,20 @@ export class CmTaskPlanService {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
                 "caption":   lang['DATE_EXTENDED'],
-                "dataType":  "date"
+                "dataType":  "date",
+                "setCellValue": function (rowData, value, currentRowData) {
+                    self.isModified = true;
+                    this.defaultSetCellValue(rowData, value, currentRowData);
+                }
+            },
+            {
+                "alignment":    'left',
+                "dataField":    'reasonDateExtended',
+                "caption":      lang["REASON_DATE_EXTENDED"],
+                "allowEditing": false,
+                cellTemplate: (container, options) => {
+                    viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                }
             },
             {
                 "alignment": 'center',

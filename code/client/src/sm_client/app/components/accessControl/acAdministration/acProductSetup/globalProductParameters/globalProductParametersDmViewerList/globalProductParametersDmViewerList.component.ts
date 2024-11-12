@@ -2,12 +2,12 @@
 import $log from 'hlog';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {GlobalProductParametersDmViewerListService} from "./globalProductParametersDmViewerList.service";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DocumentViewerListService } from 'src/sm_client/app/components/documentViewer/documentViewerList/documentViewerList.service';
 
 @Component({
     selector: 'GPP-dm-viewer-list',
@@ -15,19 +15,14 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 })
 export class GlobalProductParametersDmViewerListComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: GlobalProductParametersDomain;
-    globalProductParametersDmViewerListService: GlobalProductParametersDmViewerListService;
     dmViewerGridContainer: string;
 	dmViewerGridGridGenericName: string;
     dmViewerGridConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(globalProductParametersDmViewerListService: GlobalProductParametersDmViewerListService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
+    constructor(private dmViewerListService: DocumentViewerListService, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
         super("globalProductParametersDmViewerList", globalProductParametersDomain, tipSharedService);
-
-        this.globalProductParametersDmViewerListService = globalProductParametersDmViewerListService;
         this.domain = globalProductParametersDomain;
-
         this.dmViewerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GLOBAL_PRODUCT_PARAMETERS_DM_VIEWER_GRID_CONTAINER;
         this.dmViewerGridGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GLOBAL_PRODUCT_PARAMETERS_DM_VIEWER_GRID_GENERIC_NAME;       
         this.dmViewerGridConfig = this.getListGridConfigs();
@@ -67,7 +62,7 @@ export class GlobalProductParametersDmViewerListComponent extends GlobalProductP
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmViewerGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.globalProductParametersDmViewerListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmViewerListService.getDmViewerListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

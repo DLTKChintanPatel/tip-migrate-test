@@ -209,6 +209,11 @@
         <property name="escsn" type="java.lang.Long">
             <column name="ESCSN" precision="10" scale="0"/>
         </property>
+        <property name="reasonDateExtended" type="string">
+            <column name="REASON_DATE_EXTENDED" length="255">
+                <comment>Reason Date Extended: Reason for Date Extension.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

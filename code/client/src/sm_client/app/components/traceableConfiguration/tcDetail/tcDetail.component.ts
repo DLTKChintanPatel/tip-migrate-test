@@ -53,6 +53,7 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
@@ -84,7 +85,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     deletedLowerLevelList: any[];
     snLowerLevelEntry: any;
     isOperationalizedBom: boolean;
-    continueWithoutSaving: boolean;
     snUpperLevelFilter: any = {};
     oldSnUpperLevelFilter: any;
     snUpperLevel: any = {};
@@ -157,8 +157,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     isApplyClicked: boolean;
     latestSnUpperLevel: any;
     errorMessageKeyValue: string;
-    reallyContinueWithoutSaving: boolean;
-    goingToStateWithoutSaving: any;
     tcUpperLevelAuditGridConfig: TipGridConfig<any>;
     tcLowerAuditGridConfig: TipGridConfig<any>;
     deviceApprovalListGridConfig: TipGridConfig<any>;
@@ -368,8 +366,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.tcUpperLevelAuditList = [];
 
        this.deletedLowerLevelList = [];
-
-       this.continueWithoutSaving = true;
 
        this.snUpperLevelFilter = {
            "ulLotCode":        null,
@@ -1160,7 +1156,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.upperLevelTextArea = {
             "id":            "upperLevelTextArea",
             "isReadOnly":    this.isUpperCommentReadOnly(),
-            "dataSource":    this,
+            "dataSource":    this.domain,
             "bindValue":     "upperLevelComments",
             "ngChangeEvent": "updateUpperLevelCommentsText"
         };
@@ -1308,7 +1304,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
             // }
 
-            let element = this.lookUpUIElementById.get('lowerLevelComments');
+            let element = this.lookUpUIElementById?.get('lowerLevelComments');
             element.isReadOnly = this.isLowerCommentReadOnly();
         };
 
@@ -2213,6 +2209,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                              
                                 snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
                                 snUpperLevel.businessUnit = this.userData.businessUnit;
+                                if (this.domain.upperLevelComments) {
+                                    snUpperLevel.upperLevelComments = this.domain.upperLevelComments;
+                                }
                             
                                 return new Promise((resolve, reject) => {
                                     this.tcDetailService.updateSnUpperLevel( snUpperLevel ).subscribe( data =>{
@@ -2232,7 +2231,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                         } else {
                                             this.updateDmWhereUsedListForUpperLevel();
                                             this.isUpperLevelCommentsChange = true;
-                                            this.continueWithoutSaving = true;
                                             // sfeTcDetailFrom.$pristine = true;
                                             this.snUpperLevel = data.snUpperLevel;
                                             this.updateGridIndex(this.snUpperLevel);
@@ -2279,37 +2277,18 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.dataModified();
         // $("#saveSFETcDetailFrom").removeAttr("disabled");
     }
-    changeState () {
-        this.reallyContinueWithoutSaving = true;
-        this.continueWithoutSaving = true;
-        
-        if ( this.goingToStateWithoutSaving ) {
-            this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
-        }
-    }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
         $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                if ((this.tcLowerLevelGrid && this.tcLowerLevelGrid.getGridInstance() && this.tcLowerLevelGrid.getGridInstance().hasEditData() && !this.continueWithoutSaving)
+                if ((this.hasEditData() || this.isTcDetailFromChange || this.haveChangesBeenMade)
                         || (this.isFromUIConfig && this.snParamsDomain.dataChanged)) {
-                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     doLogout = false;
-                    if (this.isFromUIConfig) {
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return doLogout;
-                    } else {
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                       
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.changeState();
-                            }
-                        });
-                    }
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return doLogout;
                 }
                 if (this.snUpperLevel && this.snUpperLevel.ulsn) {
                     this.unlockRecord(this.snUpperLevel.ulsn);
@@ -2317,7 +2296,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);
                 }
                 super.cleanup();
-                return true;
+                return doLogout;
             case "tip:download":
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
                     this.lowerLevelAttachSettings.viewingDoc = false;
@@ -5632,8 +5611,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     processUILayoutString(uiLayoutObj) {
@@ -5674,7 +5658,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let upperLevelElementIdList = [];
         let lowerLevelElementIdList = [];
         if (this.lookUpUIElementById) {
-            for (let key of this.lookUpUIElementById.keys()) {
+            this.lookUpUIElementById.forEach((value, key) => {
                 if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
                     let upperLevelElement = this.upperLevelView.find(item => item.elementId && item.elementId == key);
                     let lowerLevelElement = this.lowerLevelView.find(item => item.elementId && item.elementId == key);
@@ -5685,7 +5669,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         lowerLevelElementIdList.push(this.lookUpUIElementById.get(key).elementId);
                     }
                 }
-            }
+            });
         }
         if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
@@ -5726,7 +5710,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key of this.lookUpUIElementById.keys()) {
+                this.lookUpUIElementById.forEach((value, key) => {
                     if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
                         switch (this.lookUpUIElementById.get(key).elementType) {
                             case 'input':
@@ -5766,7 +5750,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                 break;
                         }
                     }
-                }
+                });
             }
         }
     }
@@ -6009,7 +5993,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
         let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString = stringifyWithCircularReference(uiLayout);
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,

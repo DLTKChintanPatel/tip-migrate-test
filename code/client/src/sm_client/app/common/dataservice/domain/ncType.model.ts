@@ -406,4 +406,6 @@ export interface NcType extends DomainBase {
     limitSpecificOperationSteps?: string;
     dfltCustomerReportableVal?: string;
     requireCommentOnDateExtended?: string;
+    customerNameValidate?: string;
+    lockCustomerName?: string;
 }

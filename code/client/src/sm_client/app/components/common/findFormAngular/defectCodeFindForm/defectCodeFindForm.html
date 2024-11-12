@@ -75,13 +75,13 @@
                 <dx-check-box id='defectCodeFindFormCheckbox5' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.forceFailChain" 
                             name="defectCodeForceFailChain"></dx-check-box>
             </div>
-            <div class="col-sm-offset-1 col-sm-4" *ngIf="userData.licenseInfo.fleetManagement">
+            <div class="col-sm-offset-1 col-sm-4">
                 <div class="">
                     <label >{{lang.APPLIES_TO_MTBF_REPORTING}}</label>
                 </div>
             </div>
-            <div class="col-sm-1" *ngIf="userData.licenseInfo.fleetManagement">
-                <dx-check-box id='defectCodeFindFormCheckbox6' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToMtbfReporting" [disabled]="appliesToMtbfReportingDisabled"
+            <div class="col-sm-1">
+                <dx-check-box id='defectCodeFindFormCheckbox6' (onValueChanged)="checkBoxToggled($event)" [(value)]="findFormData.appliesToMtbfReporting"
                             name="defectCodeAppliesToMtbfReporting"></dx-check-box>
             </div>
         </div>

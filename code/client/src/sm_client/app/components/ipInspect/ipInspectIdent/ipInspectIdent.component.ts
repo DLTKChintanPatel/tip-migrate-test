@@ -40,6 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -494,7 +495,22 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
-            }
+            },
+            {
+                "id":                "customerName",
+                "maxlength":         80,
+                "elementType":       "mixedcasesearchableinputnouserentry",
+                "displayLabelID":    "CUSTOMER_NAME",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "customerName",
+                "ngClickEvent":      this.openCustomerFind.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "helpdoc_key":       "CUSTOMER_NAME"
+            },
         ];
 
         this.criticalView = [
@@ -933,10 +949,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+                "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "customerNumber",
-                "ngClickEvent":  this.openCustomerFind.bind(this),
-                "ngChangeEvent": this.valChanged.bind(this),
+                "ngClickEvent":      this.openCustomerFind.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService),
                 "helpdoc_key":       "CUSTOMER_NUM"
             },
             {
@@ -1305,6 +1322,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this.lookUpUIElementById.get("operationCode").isReadOnly = true;
                 this.lookUpUIElementById.get("currentOperDesc").isReadOnly = true;
                 this.lookUpUIElementById.get("customerNumber").isReadOnly = true;
+                this.lookUpUIElementById.get("customerName").isReadOnly = true;
                 this.lookUpUIElementById.get("lotQty").isReadOnly = true;
                 this.lookUpUIElementById.get("startedBy").isReadOnly = true;
                 this.lookUpUIElementById.get("dueDate").isReadOnly = true;

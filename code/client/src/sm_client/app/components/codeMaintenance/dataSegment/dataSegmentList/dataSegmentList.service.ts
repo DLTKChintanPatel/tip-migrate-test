@@ -225,10 +225,7 @@ export class DataSegmentListService {
                 }
             }
         ];
-        if (!self.userData.licenseInfo.fleetManagement) {
-            let index = columns.findIndex((column: any) => column.dataField == 'appliesToFleetManagement');
-            columns.splice(index, 1);
-        }
+    
         return columns;
     }
 }
