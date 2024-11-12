@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class LowerLevelRowValidationResponseDTO extends BaseDTO {
 
     boolean isValid;
-    String businesUnit;
+    String businessUnit;
     String traceBySerialNumber;
     String traceByLotCode;
     String traceByHeatCode;
@@ -34,12 +34,12 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
         this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 
-    public String getBusinesUnit() {
-        return businesUnit;
+    public String getBusinessUnit() {
+        return businessUnit;
     }
 
-    public void setBusinesUnit(String businesUnit) {
-        this.businesUnit = businesUnit;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public String getTraceBySerialNumber() {
