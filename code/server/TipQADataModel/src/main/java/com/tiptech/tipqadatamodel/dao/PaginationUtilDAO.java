@@ -24,7 +24,7 @@ public class PaginationUtilDAO extends BaseDAO {
 
     public static CteQueryResponseDTO getCountryCodeByLoginIdCTE(String lockString) {
         StringBuilder sql = new StringBuilder(2048);
-        String cteName = "LoginCountryCodes";
+        String cteName = "CountryCodesByLoginId";
         sql.append(" " + cteName + " AS (\n" +
                 "    SELECT COUNTRY_CODE \n" +
                 "    FROM AC_ID_COUNTRY_CODE_REL " + lockString + " \n" +
@@ -49,7 +49,7 @@ public class PaginationUtilDAO extends BaseDAO {
 
 
     // Retrieve item master information and categorize items based on country code and proprietary status
-    public static CteQueryResponseDTO getItemMastersCTE(String lockString, String tableName, String businessUnitsCte) {
+    public static CteQueryResponseDTO getItemMastersCTE(String lockString, String tableName, String pnColumnName, boolean isOrigBu,  String businessUnitsCte) {
         StringBuilder sql = new StringBuilder(2048);
         String cteName = "ItemMasterInfo";
         sql.append(" " + cteName + " AS (\n" +
@@ -62,10 +62,14 @@ public class PaginationUtilDAO extends BaseDAO {
                 "            ELSE 1\n" +
                 "        END AS HAS_COUNTRY_CODE\n" +
                 "    FROM G_ITEM_MASTER " + lockString + "\n" +
-                "    WHERE PART_NUMBER IN (SELECT PART_NUMBER FROM " + tableName + " " + lockString +
-                "           WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n" +
-                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
-                ")");
+                "    WHERE PART_NUMBER IN (SELECT " + pnColumnName + " FROM " + tableName + " " + lockString + " ");
+        if (isOrigBu) {
+            sql.append("                        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+        } else {
+            sql.append("                        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+        }
+        sql.append("    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n");
+        sql.append(")");
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
@@ -154,7 +158,7 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
 
-    //-- Determine if access is managed by site code
+    // Determine if access is managed by site code
     public static CteQueryResponseDTO getManageBySiteCodeCTE(String lockString, String businessUnitsCte) {
         StringBuilder sql = new StringBuilder(2048);
         String cteName = "ManageBySiteCode";
@@ -178,7 +182,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return response;
     }
 
-    //-- Check if the supplier is restricted
+    // Check if the supplier is restricted
     public static CteQueryResponseDTO getRestrictSupplierCTE(String lockString, String businessUnitsCte) {
         StringBuilder sql = new StringBuilder(2048);
         String cteName = "RestrictSupplier";
@@ -192,7 +196,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return response;
     }
 
-    //-- Retrieve supplier site codes for the logged-in user
+    // Retrieve supplier site codes for the logged-in user
     public static CteQueryResponseDTO getSupplierSiteCodesCTE(String lockString, String businessUnitsCte) {
         StringBuilder sql = new StringBuilder(2048);
         String cteName = "SupplierSiteCodes";
@@ -205,6 +209,48 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
+
+    // CountCTE: This CTE calculates the total number of rows in FinalResults
+    // It's used to get the total count of records that match the criteria
+    public static CteQueryResponseDTO getTotalResultCountCTE(String lockString, String finalQueryResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "CountCTE";
+        sql.append(" " + cteName + " AS ( \n" +
+                "    SELECT COUNT(*) AS TotalCount \n" +
+                "    FROM " + finalQueryResultsCte + " " + lockString + "\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+
+    // PaginatedResults: This CTE selects all columns from FinalResults
+    // It's used as the base for our paginated output
+    public static CteQueryResponseDTO getPaginatedResultsCTE(String lockString, String finalQueryResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "PaginatedResults";
+        sql.append(" " + cteName + " AS ( \n" +
+                "    SELECT * \n" +
+                "    FROM " + finalQueryResultsCte + " " + lockString + "\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Main SELECT statement: This combines the paginated results with the total count
+    public static CteQueryResponseDTO getPaginatedResultsCTE123(String lockString, String paginatedResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "PaginatedResults";
+
+        sql.append("SELECT \n" +
+                "    PR.*,  -- Select all columns from Paginated Results\n" +
+                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+                "FROM PaginatedResults PR "+lockString+"\n" +
+                "CROSS JOIN CountCTE CC "+lockString+"    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
     public String parseFilterOptionsToSqlString (JsonNode filterOptions, Map<String, String> mappedColumn) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
@@ -305,7 +351,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return filterString;
     }
 
-    public void getSortString(Map<String, String> columnInfo, String sortOrder, StringBuilder sql) {
+    public void getSortQueryString(Map<String, String> columnInfo, String sortOrder, StringBuilder sql) {
         if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
         {
             sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
@@ -320,7 +366,7 @@ public class PaginationUtilDAO extends BaseDAO {
         }
     }
 
-    public void getSkipAndTakeRowSql(Map<String, String> loadOptions,StringBuilder sql) {
+    public void getSkipAndTakeRowQueryString(Map<String, String> loadOptions,StringBuilder sql) {
         if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             Long skipRows = Long.parseLong(loadOptions.get("skip"));
         }

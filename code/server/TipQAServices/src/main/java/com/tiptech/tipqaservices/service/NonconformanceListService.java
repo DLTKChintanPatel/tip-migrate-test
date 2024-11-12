@@ -1023,7 +1023,9 @@ public class NonconformanceListService {
 
         //Filter those which doesn't have cause code
         logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
-        if(isNullorEmpty(userInfo.getRestrictSupplier())){
+        //TODO: remove this variable
+        boolean flag = false;
+        if(flag && isNullorEmpty(userInfo.getRestrictSupplier())){
             ncRecords = ncRecordsWithCauseCode;
         }
         else{
@@ -1034,7 +1036,7 @@ public class NonconformanceListService {
                     ncsnList, userInfo.getBusinessUnit());
 
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
-                if(utilService.isSupplierRestricted()) {
+                if (false && utilService.isSupplierRestricted()) {
                     ncRecords.add(ncRecord);
                 } else {
                     List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
@@ -1060,6 +1062,10 @@ public class NonconformanceListService {
 
             }
         }
+
+//        List<NcSQMListDTO> ncRecordsUsingPagination = nonconformanceListDAO.getListNcForPagination(supplierSiteCodeMap ,
+//                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
+//                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId());
 
         logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
         

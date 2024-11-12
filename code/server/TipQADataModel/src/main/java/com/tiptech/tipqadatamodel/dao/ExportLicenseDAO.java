@@ -13,6 +13,8 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 //import jakarta.persistence.criteria.Join;
@@ -545,5 +547,109 @@ public class ExportLicenseDAO extends BaseDAO {
         }
         
         return acExportLicenseList;        
+    }
+
+    public String filterExportUnrestrictedQueryString(String lockString, String exportControlActiveCteName, String securityGroupInfoCteName, String countryCodesByLoginIdCteName, String exportLicensesCteName) {
+        // apply export control and proprietary logic
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" (\n" +
+                "    -- If export control is inactive or null, check proprietary status\n" +
+                "    CASE \n" +
+                "        WHEN NOT EXISTS (SELECT 1 FROM " + exportControlActiveCteName + ") THEN \n" +
+                "            CASE \n" +
+                "                -- Check proprietary status\n" +
+                "                WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                    -- Check if user is allowed to view proprietary attachments\n" +
+                "                    CASE \n" +
+                "                        WHEN EXISTS (\n" +
+                "                            SELECT 1 \n" +
+                "                            FROM " + securityGroupInfoCteName + " " + lockString + " \n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                        ) THEN 0 -- Not restricted if allowed\n" +
+                "                        ELSE 1 -- Restricted if not allowed\n" +
+                "                    END\n" +
+                "                ELSE 0 -- Not restricted if not proprietary\n" +
+                "            END\n" +
+                "        ELSE 0 -- If export control is active, no restriction applied in this part\n" +
+                "    END = 0 -- Only allow if part is not restricted\n" +
+                ")\n" +
+                "    AND (\n" +
+                "        CASE\n" +
+                "            -- Check if export control is active\n" +
+                "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
+                "                CASE\n" +
+                "                    -- Item Master has Country Code\n" +
+                "                    WHEN IMI.HAS_COUNTRY_CODE = 1 THEN\n" +
+                "                        CASE\n" +
+                "\t                        \n" +
+                "                            -- Login ID / Country Match\n" +
+                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + ") THEN\n" +
+                "\t\t                                CASE\n" +
+                "\t\t\t                                \n" +
+                "\t\t\t                             --Item Master is Proprietary    \n" +
+                "\t\t                                 WHEN IMI.PROPRIETARY ='T' THEN\n" +
+                "                        \t\t\t\t\tCASE\n" +
+                "\t\t                                    -- Export License Relation exists\n" +
+                "\t\t\t\t                                    WHEN EXISTS (\n" +
+                "\t\t\t\t                                        SELECT 1 \n" +
+                "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = :loginId OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                                    ELSE 0 -- Do Not Show Part\n" +
+                "\t\t\t\t                                \tEND\n" +
+                "\t\t\t\t                             ELSE 1 -- Show Part\n" +
+                "\t\t\t\t                             END\n" +
+                "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
+                "\t\t                             ELSE \n" +
+                "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN EXISTS (\n" +
+                "\t\t\t\t                                         SELECT 1 \n" +
+                "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                              ELSE 0 -- Do Not Show Part\n" +
+                "\t\t                             \tEND\t\n" +
+                "\t\t                          END\n" +
+                "                    -- Item Master does not have Country Code\n" +
+                "                    ELSE\n" +
+                "                        CASE\n" +
+                "                            -- Item Master Proprietary / Restricted = On\n" +
+                "                            WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                                CASE\n" +
+                "                                    -- Security Group Proprietary On\n" +
+                "                                    WHEN EXISTS (  SELECT 1 \n" +
+                "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
+                "                                    ELSE 0 -- Do Not Show Part\n" +
+                "                                END\n" +
+                "                            ELSE 1 -- Show Part\n" +
+                "                        END\n" +
+                "                END\n" +
+                "            -- Export control is not active\n" +
+                "            ELSE\n" +
+                "                CASE\n" +
+                "                    -- Item Master Proprietary / Restricted = On\n" +
+                "                    WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                        CASE\n" +
+                "                            -- Security Group Proprietary On\n" +
+                "                            WHEN EXISTS (SELECT 1 FROM " + securityGroupInfoCteName + " " + lockString + " WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
+                "                            ELSE 0 -- Do Not Show Part\n" +
+                "                        END\n" +
+                "                    ELSE 1 -- Show Part\n" +
+                "                END\n" +
+                "        END\n" +
+                "    ) = 1 -- Only show rows where the part is not restricted\n" +
+                ")");
+
+        return sql.toString();
     }
 }
