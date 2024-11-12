@@ -3927,7 +3927,7 @@
 
     <ng-template #inventoryItemNumberEditTemplate let-options="options" class="cell-findform-editbox">
         <div class="cell-findform-editbox">
-            <dx-text-box [value]="options.data.inventoryItemNumber"
+            <dx-text-box [value]="options.value"
                 [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="inventoryItemNumberChanged($event, options)">
             </dx-text-box>
             <i *ngIf="options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle" class="fa fa-ellipsis-v absolute-icon-middle-right"
