@@ -126,10 +126,9 @@ import java.util.Map;
 import static java.util.Objects.isNull;
 
 import jakarta.servlet.http.HttpSession;
-import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "TraceableConfigurationController")
 public class TraceableConfigurationController {
 
@@ -420,6 +419,8 @@ public class TraceableConfigurationController {
                         lowerLevelInputsCheckRequest.setShelfLifeWipExpiration(lowerRec.getShelfLifeWipExpiration());
                         lowerLevelInputsCheckRequest.setInventoryItemNumber(lowerRec.getInventoryItemNumber());
                         lowerLevelInputsCheckRequest.setValidateInventoryItemNumber(lowerRec.isValidateInventoryItemNumber());
+                        lowerLevelInputsCheckRequest.setValidateShelfLifeExpire(lowerRec.isValidateShelfLifeExpire());
+                        lowerLevelInputsCheckRequest.setValidateShelfLifeWipExpire(lowerRec.isValidateShelfLifeWipExpire());
 
 //                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                         //Part Number validation.

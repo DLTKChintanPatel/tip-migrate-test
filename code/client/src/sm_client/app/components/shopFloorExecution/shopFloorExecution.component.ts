@@ -13,8 +13,8 @@ import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, Recor
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { BasicDropdownElement } from "../../types/tipBasicTypes";
-import { GROUP_MANAGEMENT_VALIDATION, QEBase, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
+import { BasicDropdownElement, TipBooleanType } from "../../types/tipBasicTypes";
+import { GROUP_MANAGEMENT_VALIDATION, QEBase, softwareTypes, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, TcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended } from './shopFloorExecution.types';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
@@ -159,7 +159,6 @@ import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmIn
 import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
-import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
@@ -350,7 +349,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     snSetupObj: SnSetupDTO;
     groupNoteText: string;
     newBatchIndex: number;
-    recordTraceabilityIsApplyClicked: boolean;
+    enableTcLowerApply: boolean;
     inGroupManagementWoTab: boolean;
     createdGroupNumber: string;
     currentSetWorkingQuantityParams: SetWorkingQuantityParam;
@@ -411,7 +410,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     transactMaterialPartQuantity: number;
     makeIssuedQuantityNull: boolean;
     transactCompleted: boolean;
-    skipDupRowValidation: boolean;
     hasInventoryNumber: boolean;
     originalLowerTcInventoryItemNumber: string;
     tempshelfLifeDaysWip: number;
@@ -437,9 +435,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     lowerLevelView: TipQaUiElement[];
     requiredCustomElementWarningMessage: string;
     oldIssuedQuantity: number;
-    llSerialNumberChanged: boolean;
-    llPartNumberChanged: boolean;
-    oldLlSerialNumber: string;
     configurationComplete: boolean;
     warningMessageYesNo: string;
     massDataEntry: boolean;
@@ -489,8 +484,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     highestChangeEvent: number;
     workOrderStatus: string;
     showShopDataModal: boolean = false;
-
-
+    softwareTypes: { ID: string; Name: string; SOFTREQ: TipBooleanType; }[];
+    oldTcLowerLevel: TcLowerLevel;
+    
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
@@ -796,6 +792,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
 
         this.domain.operationNotes = {};
+        this.softwareTypes = softwareTypes
         super.activate();
         this.getSessionVars();
         this.initAttachmentBars();
@@ -2273,7 +2270,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 for (let row of rows) {
                     row[this.traceableItemSelected] = this.valueSelected;
                     row.isModified = true;
-                    this.traceabilityEdited = true;
+                    this.isTcLowerUpdated = true;
                 }
             }
         }
@@ -2319,7 +2316,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             row.shelfLifeExpiration = inventoryItem.shelfLifeExpirationDate;
             row.shelfLifeWipExpiration = inventoryItem.shelfLifeWipExpirationDate;
             row.isModified = true;
-            this.traceabilityEdited = true;
+            this.isTcLowerUpdated = true;
         }
     }
 
@@ -4067,8 +4064,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         TipAttachmentBarComponent.cancelAttachmentBars([ this.lowerLevelAttachmentComponent ]).then(() => {
             setTimeout(() => {
                 this.issuedQuantityMap.clear();
-                this.traceabilityEdited = false;
-                this.recordTraceabilityIsApplyClicked = false;
+                this.isTcLowerUpdated = false;
+                this.enableTcLowerApply = false;
                 this.getTcLowerLevelListForMassDataEntry();
             }, 0);
         });
@@ -4988,7 +4985,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else if (e.column && e.column.dataField === "issuedQuantity" && e.data.suppressMatAllocToHost === "F" && this.userData.businessUnitObj.materialTransaction == 'T') {
                 e.cancel = true;
             }
-            if (this.traceabilityEdited == true && !angular.equals(e.data, this.currentLowerRecord)) {
+            if (this.isTcLowerUpdated && !angular.equals(e.data, this.currentLowerRecord)) {
                 e.cancel = true;
             }
             if (e.column && e.column.dataField == 'llSerialNumber' && this.isTraceabilityReadOnly(e.data)) {
@@ -5022,105 +5019,44 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.onEditorPreparing = (e) => {
             this.tcDetailService.onEditorPreparing(e);
             if (e.parentType == 'dataRow') {
-                if (e.dataField == 'llSerialNumber') {
+                if (['llSerialNumber', 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'workOrder'].includes(e.dataField)) {
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
-                        this.handleLlSerialNumberChange(e.row.data, value);
                         e.setValue(value);
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
                     };
-                } else if (e.dataField == 'lotCode') {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        this.handleLotCodeChange(e.row.data, value);
-                        e.setValue(value);
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    };
-                } else if (e.dataField == 'dateCode') {
+                }  else if (e.dataField == 'receiverNumber') {
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         e.setValue(value);
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    };
-                } else if (e.dataField == 'heatCode') {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.setValue(value);
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    };
-                } else if (e.dataField == 'receiverNumber') {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.setValue(value);
-                        this.evaluateReceiver(e.row.data);
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
                     };
                     e.editorOptions.onFocusOut = (args) => {
                         if (this.lowerRecordReturned) {
                             this.evaluateReceiver(e.row.data);
                         }
                     };
-                } else if (e.dataField == 'softwareCscName') {
+                } else if (['softwareCscName', 'softwareVersion', 'llDesignRevision', 'llPartRevision'].includes(e.dataField)) {
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.softwareCscName = value;
+                        e.row.data[e.dataField] = value;
                         e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
+                        this.isTcLowerUpdated = true;
                     };
-                } else if (e.dataField == 'softwareVersion') {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.softwareVersion = value;
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    };
-                
                 } else if(e.dataField == "allowRevDifference") {
                     e.editorOptions.onValueChanged =  (args) => {
                         let value = args.value ? 'T' : 'F';
                         e.row.data.allowRevDifference = value;
                         e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    }
-                } else if (e.dataField == 'llDesignRevision') {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.llDesignRevision = value;
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    };
-                } else if (e.dataField == 'llPartRevision') {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.llPartRevision = value;
-                        e.row.data.isModified = true;
-                        this.traceabilityEdited = true;
-                    };
-                } else if (["traceCode", "workOrder"].includes(e.dataField)) {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.setValue(args.value);
-                        this.traceabilityEdited = true;
+                        this.isTcLowerUpdated = true;
                     }
                 } else {
                     e.editorOptions.onValueChanged = (args) => {
                         if (!isNullOrUndefined(e.dataField)) {
                             e.row.data[e.dataField] = args.value;
                             e.row.data.isModified = true;
-                            this.traceabilityEdited = true;
+                            this.isTcLowerUpdated = true;
                         }
                     };
                 }
@@ -5160,6 +5096,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<TcLowerLevel, number>) => {
             $log.info('onRowUpdating', e);
+            this.oldTcLowerLevel = lodash.cloneDeep(e.oldData);
             let tempData = lodash.cloneDeep(e.oldData);
             let keys = Object.keys(e.newData);
             for (let i = 0; i < keys.length; i++) {
@@ -5174,9 +5111,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         });
                     }
                 }
-
                 this.tcDetailService.rowUpdating(e, this);
-                this.traceabilityEdited = true;
                 this.performSnUpperLevelRevValidation();
             }
 
@@ -5210,32 +5145,39 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let promise2: Promise<any> = Promise.resolve([]);
                 let promise3: Promise<any> = Promise.resolve([]);
                 let checkDouble = false;
-                if (this.llSerialNumberChanged) {
-                    promise2 = this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
-                        e.component.refresh();
-                        e.component.repaint();
-                    });
-                    this.llSerialNumberChanged = false;
-                    checkDouble= true;
+                if (rowdata.llSerialNumber != this.oldTcLowerLevel.llSerialNumber) {
+                    this.handleLlSerialNumberChange(this.oldTcLowerLevel, rowdata.llSerialNumber);
+                    if (rowdata.llSerialNumber) {
+                        promise2 = this.tcDetailService.checkSnChars(rowdata, this).then(() => {
+                            e.component.refresh();
+                            e.component.repaint();
+                        });
+                        checkDouble= true;
+                    }
                 }
-                if (this.llPartNumberChanged) {
+                if (rowdata.llPartNumber && rowdata.llPartNumber != this.oldTcLowerLevel.llPartNumber) {
                     promise3 = this.tcDetailService.updateTraceByFields(rowdata).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
-                    this.llPartNumberChanged = false;
                     checkDouble = true;
                 }
-                if (checkDouble && !this.skipDupRowValidation) {
-                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
+                if (checkDouble) {
+                    if (rowdata.llSerialNumber?.trim()) { //JPC 8/2/16 ID#32909
                         promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
                             this.tcDetailService.checkDupCount(rtn, rowdata, this);
                         });
                     }
                 }
+                if (rowdata.lotCode != this.oldTcLowerLevel.lotCode) {
+                    this.handleLotCodeChange(this.oldTcLowerLevel, rowdata.lotCode);
+                }
+                if (rowdata.receiverNumber != this.oldTcLowerLevel.receiverNumber) {
+                    this.evaluateReceiver(rowdata);
+                }
                 Promise.all([ promise1, promise2, promise3 ]).then(() => {
                     rowdata.isModified = true;
-                    this.traceabilityEdited = true;
+                    this.isTcLowerUpdated = true;
                 });
             });
         };
@@ -5248,7 +5190,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         gridConfig.onCellClick = (e) => {
             if (e.column && !isNullOrEmptyString(e.column.dataField)) {
-                if (this.traceabilityEdited == false && !e.component.hasEditData()) {
+                if (!this.isTcLowerUpdated && !e.component.hasEditData()) {
                     let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
                     e.component.selectRowsByIndexes([index]);
                 }
@@ -5296,79 +5238,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }, 0);
     }
 
-    clickRecordTraceability(): void {
-        this.traceabilityEdited = false;
-        this.recordTraceabilityIsApplyClicked = false;
-    }
-
-    clickYesTracability(): void {
-        let selectedRowData = this.getSelectedRow();
-
-        if (this.warningMessageYesNo.includes(this.vari[0].HEAT_CODE)) {
-            selectedRowData.validateHeatCode = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].DATE_CODE)) {
-            selectedRowData.validateDateCode = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].TRACE_CODE)) {
-            selectedRowData.validateTraceCode = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].LOT_CODE)) {
-            selectedRowData.validateLotCode = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].WORK_ORDER)) {
-            selectedRowData.validateWorkOrder = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].SERIAL_NUMBER)) {
-            selectedRowData.validateSerialNumber = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].PART_NUMBER)) {
-            selectedRowData.validatePartNumber = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].RECEIVER_NUMBER)) {
-            selectedRowData.validateReceiverNumber = false;
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].INVENTORY_ITEM_NUMBER)) {
-            selectedRowData.validateInventoryItemNumber = false;
-        }
-    }
-
-    clickNoTracability(): void {
-        let selectedRowData = this.getSelectedRow();
-
-        if (this.warningMessageYesNo.includes(this.vari[0].HEAT_CODE)) {
-            selectedRowData.heatCode = "";
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].DATE_CODE)) {
-            selectedRowData.dateCode = "";
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].TRACE_CODE)) {
-            selectedRowData.traceCode = "";
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].LOT_CODE)) {
-            this.handleLotCodeChange(selectedRowData, '');
-            selectedRowData.lotCode = "";
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].WORK_ORDER)) {
-            selectedRowData.workOrder = "";
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].SERIAL_NUMBER)) {
-            this.handleLlSerialNumberChange(selectedRowData, '');
-            selectedRowData.llSerialNumber = "";
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].PART_NUMBER)) {
-            selectedRowData.llPartNumber = "";
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].RECEIVER_NUMBER)) {
-            selectedRowData.receiverNumber = "";
-            this.clearTraceability(selectedRowData, true);
-        }
-        if (this.warningMessageYesNo.includes(this.vari[0].INVENTORY_ITEM_NUMBER)) {
-            selectedRowData.inventoryItemNumber = "";
-        }
-        this.tcLowerLevelGrid.setFocusAndEditCell(selectedRowData.id, this.focusId);
-    }
-
     clickApplyChanges(fromTransactMaterial: boolean = false): void {
         if(!this.revisionValidationCheckAndAction()) {
             return;
@@ -5395,7 +5264,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
                 this.tcDetailService.validateChanges(this).then(result => { //mob 7/15/16 #32909
                     if (result) {
-                        this.recordTraceabilityIsApplyClicked = false;
                         if (!this.massDataEntry) {
                             $log.info("clickApplyChanges");
                             this.tcOldLowerLevelList = this.domain.tcLowerLevelList.slice(0);
@@ -5407,8 +5275,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             }
                         }
                         this.updateRows(fromTransactMaterial);
-                        this.traceabilityEdited = false;
-                        this.recordTraceabilityIsApplyClicked = false;
+                        this.isTcLowerUpdated = false;
+                        this.enableTcLowerApply = false;
                         this.domain.tcLowerLevelDataChanged = true;
                         this.startOperationIfNotStarted();
                         this.issuedQuantityMap.clear();
@@ -5523,7 +5391,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             row.isModified = true;
             row.isLowerLevelTextRevised = true;
             row.llcustText = this.lowerLevelComments;
-            this.traceabilityEdited = true;
+            this.isTcLowerUpdated = true;
         }
     }
 
@@ -5536,7 +5404,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (row != null) {
             row.isModified = true;
             row.attachmentGrp = attachmentGrp;
-            this.traceabilityEdited = true;
+            this.isTcLowerUpdated = true;
         }
     }
 
@@ -6650,7 +6518,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (old != data[0].inventoryItemNumber) {
                 selectedRowsData[0].inventoryItemNumber = data[0].inventoryItemNumber;
                 selectedRowsData[0].isModified = true;
-                this.traceabilityEdited = true;
+                this.isTcLowerUpdated = true;
                 this.abortRefresh = true;
             }
         } else {
@@ -6763,7 +6631,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     transactMaterialModalClickCancel(): void {
-        if (this.traceabilityEdited) {
+        if (this.isTcLowerUpdated) {
             this.cancelRecordTraceability();
         }
         this.clearTransactionPromptField();
@@ -7105,8 +6973,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.transactCompleted = true;
             lowerRecord.isModified = true;
             this.unconfirmLowerLevel(lowerRecord);
-            this.traceabilityEdited = true;
-            this.tcDetailService.commitRowChangesForValidate(this);
+            this.isTcLowerUpdated = true;
             if (this.currentSelectedTransactionModalRecord) {
                 this.currentSelectedTransactionModalRecord.transactionQuantity = this.currentSelectedTransactionModalRecord.transactionQuantity + this.transactMaterialPartQuantity;
             }
@@ -7158,10 +7025,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentSelectedTransactionModalRecord.transactionQuantity = this.currentSelectedTransactionModalRecord.transactionQuantity - this.transactMaterialPartQuantity;
             }
             this.transactCompleted = true;
-            this.traceabilityEdited = true;
+            this.isTcLowerUpdated = true;
             if (!forIssuedQuantity) {
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
-                this.tcDetailService.commitRowChangesForValidate(this);
                 this.updateTransaction(lowerRecord);
                 if (applyRowChanges) {
                     this.clickApplyChanges(true);
@@ -8085,18 +7951,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent ]).then(() => {
             setTimeout(() => {
                 this.tcLowerLevelGrid.getGridInstance().saveEditData().then(() => {
-                    this.recordTraceabilityIsApplyClicked = true;
-                    this.traceabilityEdited = false;
-                    this.tcDetailService.commitRowChangesForValidate(this);
+                    this.enableTcLowerApply = true;
+                    this.isTcLowerUpdated = false;
                 });
             }, 0);
         });
     }
 
     disableRecordTraceabilityApply(): boolean {
-        return this.domain.sfeViewOnly
-            || (this.recordTraceabilityIsApplyClicked ? !this.recordTraceabilityIsApplyClicked : true)
-            || !this.doesUserHaveSkill();
+        return this.domain.sfeViewOnly || this.isTcLowerUpdated || !this.enableTcLowerApply || !this.doesUserHaveSkill();
     }
 
     timeLapseNonSerializedBatchSelectPromptClickOk(): void {
@@ -8356,7 +8219,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.populateValuesForInactiveInventory(false);
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
-        this.traceabilityEdited = false;
+        this.isTcLowerUpdated = false;
         this.skipLowerLevelValidation = true;
         if (!this.tcLowerLevelGridConfig) {
             this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
@@ -8381,7 +8244,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     okRecordTraceability() {
-        if (this.tcLowerLevelGrid.getGridInstance().hasEditData() || this.traceabilityEdited || !this.disableRecordTraceabilityApply()) {
+        if (this.tcLowerLevelGrid.getGridInstance().hasEditData() || this.isTcLowerUpdated || !this.disableRecordTraceabilityApply()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess');
         } else {
@@ -11685,7 +11548,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         showModal('#inventoryItemNumberPrompt');
     }
 
-    handleLlSerialNumberChange (row, newValue) {
+    handleLlSerialNumberChange (row: TcLowerLevel, newValue: string): void {
         if (row.traceBySerialNumber == 'T') {
             if (row.llSerialNumber != newValue && this.userData.businessUnitObj.materialTransaction != 'T') {
                 setTimeout(() => {
@@ -11699,13 +11562,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    handleLotCodeChange (row, newValue) {
+    handleLotCodeChange (row: TcLowerLevel, newValue: string): void {
         if (row.traceByLotCode == 'T' && row.lotCode != newValue && (this.userData.businessUnitObj.usePickListCreateConfig == 'T' || this.userData.businessUnitObj.materialTransaction == 'T')) {
            this.clearTraceability(row);
          }
     }
 
-    clearTraceability (row, forReceiverNumber = false) {
+    clearTraceability (row: TcLowerLevel, forReceiverNumber = false): void {
         row.receiverNumber = null;
         row.dateCode = null;
         row.heatCode = null;
@@ -11731,7 +11594,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             row.llSerialNumber = null;
         }
         row.isModified = true;
-        this.traceabilityEdited = true;
+        this.isTcLowerUpdated = true;
     }
 
     evaluateReceiver(lowerRecord: TcLowerLevel): void {
@@ -11788,7 +11651,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.editReceiverNumber();
                     }
                     this.evaluatedLowerRecord.isModified = true;
-                    this.traceabilityEdited = true;
+                    this.isTcLowerUpdated = true;
                 });
             }
         }, 0);
@@ -11811,7 +11674,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.evaluatedLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
         this.evaluatedLowerRecord.shelfLifeWipExpiration = null;
         this.evaluatedLowerRecord.isModified = true;
-        this.traceabilityEdited = true;
+        this.isTcLowerUpdated = true;
     }
 
     editReceiverNumber(lowerRecordReturned = true): void {
@@ -11828,7 +11691,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     riTraceSelectGridClickCancel(): void {
         this.editReceiverNumber(false);
         this.evaluatedLowerRecord.isModified = true;
-        this.traceabilityEdited = true;
+        this.isTcLowerUpdated = true;
     }
 
     performSnUpperLevelRevValidation(): void {

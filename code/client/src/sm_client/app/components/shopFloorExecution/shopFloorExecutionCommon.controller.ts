@@ -238,7 +238,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     skillLevelWarning: string;
     opValidateSkillFor: string = "";
     allowSupervisorOverride: boolean = true;
-    traceabilityEdited: boolean;
+    isTcLowerUpdated: boolean;
     isOperationNotesEdited: boolean;
     hasDestroyedSerial: boolean;
     timeLapseCommencementGridData: SfeTimeLapseOperationDataRowDTO[];
@@ -6176,7 +6176,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 customDataEdited = true;
             }
         }
-        if (this.traceabilityEdited || this.isOperationNotesEdited
+        if (this.isTcLowerUpdated || this.isOperationNotesEdited
             || (!objectIsEmpty(this.domain.currentSelectedBatch) && (this.isCustomElementEdited || customDataEdited || this.domain.isBatchRecordEdited))) {
             return true;
         }

@@ -241,7 +241,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         cellToFocus = cellToFocus ?? {left: element.id, right: "shelfLifeExpiration"};
                     }
                     if ( element.traceByInventoryItemNumber == "T" && isNullOrEmptyString(element.inventoryItemNumber) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].INVENTORY_ITEM_NUMBER;
+                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_INVENTORY_ITEM_NUMBER;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "inventoryItemNumber"};
                     }
