@@ -949,7 +949,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     getAllDateFieldsOfTmSkillRelation() {
-        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified', 'dateExtended' ];
+        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified', 'dateExtended', 'dateTested' ];
     }
 
     convertDate() {
