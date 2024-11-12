@@ -41,6 +41,8 @@ public class GSkillsToEmp  extends DomainBase {
      protected Date dateModified;
      protected String whoModified;
      protected String testScore;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      protected Date dateTested;
      protected String testResult;
      protected Long skillRelMtsn;
