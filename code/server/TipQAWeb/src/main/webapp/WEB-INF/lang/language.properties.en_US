@@ -12267,3 +12267,5 @@ ENTER_VALID_OPERATION_CODE_FOR_CONFIG = Please enter a valid operation code for 
 ITEM_MASTER_REVISION = Item Master Revision
 AM_MARINE_LOCATION_POPUP_TITLE=Am Marine Location Popup
 POPUP_MUST_COMPELETE_BEFORE_COMPLETION=The Associated Pop Up must be completed before the Audit can be completed
+NONCONFORMANCE_SPLIT_ONE_OR_MORE_NC_LETTER=The Nonconformance that you are about to Split has an attached Task Plan at one or more NC Letters: %1%\n\nAfter the split process do you want the system to copy the Task Plan to each of the newly-created Nonconformances?
+NONCONFORMANCE_SPLIT_AUTO=The Task Plan from original Nonconformance have been copied to the newly-created Nonconformances.
