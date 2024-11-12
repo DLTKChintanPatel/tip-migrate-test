@@ -56,28 +56,14 @@ export class TcDetailService {
         DATE_CODE: "dateCode",
         HEAT_CODE: "heatCode",
         TRACE_CODE: "traceCode",
-        REC_NUM: "receiverNumber",
-        WO: "workOrder",
-        PN: "llPartNumber",
-        SN: "llSerialNumber",
+        RECEIVER_NUMBER: "receiverNumber",
+        WORK_ORDER: "workOrder",
+        PART_NUMBER: "llPartNumber",
+        SERIAL_NUMBER: "llSerialNumber",
         SHELF_LIFE_EXPIRATION_DATE: 'shelfLifeExpiration',
         SHELF_LIFE_WIP_EXPIRATION_DATE: 'shelfLifeWipExpiration',
         INVENTORY_ITEM_NUMBER: 'inventoryItemNumber',
         ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL: 'inventoryItemNumber'
-    };
-    warningKeyMap = {
-        LOT_CODE: 'LOT_CODE',
-        DATE_CODE: 'DATE_CODE',
-        TRACE_CODE: 'TRACE_CODE',
-        HEAT_CODE: 'HEAT_CODE',
-        WO: 'WORK_ORDER',
-        REC_NUM: 'RECEIVER_NUMBER',
-        PN: 'PART_NUMBER',
-        SN: 'SERIAL_NUMBER',
-        SHELF_LIFE_EXPIRATION_DATE: 'SHELF_LIFE_EXPIRATION_DATE',
-        SHELF_LIFE_WIP_EXPIRATION_DATE: 'SHELF_LIFE_WIP_EXPIRATION_DATE',
-        INVENTORY_ITEM_NUMBER: 'INVENTORY_ITEM_NUMBER',
-        ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL: 'ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL'
     };
 
     constructor (public angularDataService: AngularDataService ) {
@@ -2616,10 +2602,8 @@ export class TcDetailService {
             });
         } else if ( errorString ) {
             for (let key in errorString) {
-                if (this.warningKeyMap[key]) {
-                    invalidFields += ", " + thisScope.getVariMessage(this.warningKeyMap[key]);
-                    invalidFieldsArray.push(key);
-                }
+                invalidFields += ", " + thisScope.getVariMessage(key);
+                invalidFieldsArray.push(key);
             }
         }
         if ( invalidFields.length > 0 ) {
@@ -2631,15 +2615,15 @@ export class TcDetailService {
             this.showFailedCellRed( invalidFieldsArray, rowKey, thisScope.tcLowerLevelGrid );
         } else if ( warningString && !inValidSnPnCombination ) {
             for (let key in warningString) {
-                if (this.warningKeyMap[key]) {
-                    notFoundFields += ", " + thisScope.getVariMessage(this.warningKeyMap[key]);
-                    notFoundFieldsArray.push(key);
-                } else if (key == "SN_PN_COMBO") {
+                if (key == "SN_PN_COMBO") {
                     warningStringSnPnCombo = thisScope.getVariMessage('THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE');
                 } else if (key == "THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION") {
                     warningStringShelf = thisScope.getVariMessage('THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION');
                 } else if (key == "THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION") {
                     warningStringShelfWip = thisScope.getVariMessage('THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION');
+                } else {
+                    notFoundFields += ", " + thisScope.getVariMessage(key);
+                    notFoundFieldsArray.push(key);
                 }
             }
             thisScope.warningMessageYesNo = "";
