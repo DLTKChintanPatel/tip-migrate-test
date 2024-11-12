@@ -1,6 +1,8 @@
 // LINT_TAG FA51BDA04CCC7F6F5A1CD804DB34CBA2C0F7C296BC7B46BED57055DEAF3FD546
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterAuditDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
@@ -46,12 +49,14 @@ import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,10 +64,13 @@ import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
+
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -76,6 +84,8 @@ import static org.springframework.beans.BeanUtils.copyProperties;
 public class ItemDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(ItemDAO.class);
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
 
     @Transactional
     public List<SnUpperLevel> getSnUpperLevelList(ItemApprovalRequest itemApprovalRequest) {
@@ -1383,18 +1393,54 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
-        return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode);
+    public Map<Long, List<GItemMaster>> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData) {
+        return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData);
     }
 
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount,  Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode) {
+    public Map<Long, List<GItemMaster>> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request,
+                                                           long maxRecordCount,  Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        Long skipRows = 0L;
+        Long takeRows =  0L;
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        String sortSelector = "";
+        String sortOrder = "";
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
+        String loginid = "admin";
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        if(loadOptions.containsKey("sort")){
+            Pair<String, String> pair = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+            sortSelector = pair.getLeft();
+            sortOrder = pair.getRight();
+
+        }
+
+        if(loadOptions.containsKey("filter")){
+            String filterOptions = loadOptions.get("filter");
+            String filteredColumn = paginationUtilDAO.getFilterColumn(loadOptions);
+            filterString = paginationUtilDAO.getFilterString(filterOptions, ItemMasterListCoulmns.getMappedColumn(filteredColumn));
+        }
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        }else{
+            currentDate = "SYSDATE";
+        }
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
             partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
-                return new ArrayList<>();
+                return new HashMap();
             }
             supplierRestricted = true;
         }
@@ -1407,24 +1453,101 @@ public class ItemDAO extends BaseDAO {
         String altMfgPart = request.getAltMfgPart();
 
         StringBuilder sql = new StringBuilder(2048);
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
-            sql.append("SELECT TOP (:numberOfRows) * \n");
-        } else {
-            sql.append("SELECT G_ITEM_MASTER.* \n");
-        }
-        sql.append("FROM G_ITEM_MASTER \n");
-        sql.append("WHERE \n");
-        sql.append("    BUSINESS_UNIT IN :buList \n");
-//        if (!isNullorEmpty(restrictSupplier)) {
-//            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
-//            Projection proj = Projections.groupProperty("partNumber");
-//            subquery.add(Restrictions.eq("partNumber", partNumber));
-//            subquery.add(Restrictions.in("businessUnit", buList));
-//            subquery.add(Restrictions.eq("RStatus", "A"));
-//            subquery.add(Restrictions.eq("supplier", restrictSupplier));
-//            subquery.setProjection(proj);
-//            cr.add(Subqueries.propertyEq("partNumber", subquery));
+//        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
+//            sql.append("SELECT TOP (:numberOfRows) * \n");
+//        } else {
+//            sql.append("SELECT G_ITEM_MASTER.* \n");
 //        }
+
+        ///###################
+        sql.append("With  ");
+//        sql.append("With BusinessUnits AS (\n" +
+//                "    SELECT DISTINCT BUSINESS_UNIT \n" +
+//                "    FROM G_BUSINESS_UNIT "+lockString+"\n" +
+//                "    WHERE BUSINESS_UNIT IN (:buList) -- Replace with parameter :sessionBusinessUnits \n" +
+//                "),");
+        CteQueryResponseDTO businessUnitsCTE = paginationUtilDAO.getBusinessUnitsCTE(lockString);
+        sql.append(businessUnitsCTE.getQueryString() + ",");
+
+
+
+        sql.append("LoginCountryCodes AS (\n" +
+                "    SELECT COUNTRY_CODE \n" +
+                "    FROM AC_ID_COUNTRY_CODE_REL "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId -- Replace with parameter :loginId CP8\n" +
+                "),");
+
+//        sql.append("SecurityGroupInfo AS (\n" +
+//                "    SELECT \n" +
+//                "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS\n" +
+//                "    FROM AC_SECURITY_GROUP "+lockString+"\n" +
+//                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL "+lockString+" WHERE LOGINID = :loginId) -- Replace with parameter :userSecurityGroups\n" +
+//                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
+//                "),");
+        CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE(lockString, businessUnitsCTE.getCteName());
+        sql.append(securityGroupInfoCTE.getQueryString() + ",");
+
+//        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+//            sql.append("ExportControlActive AS (\n" +
+//                    "    SELECT TOP 1 CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+//                    "    FROM G_SETUP "+lockString+"\n" +
+//                    "    ORDER BY GSETUP_SN DESC\n" +
+//                    "\n" +
+//                    "),");
+//        }else{
+//            sql.append("ExportControlActive AS (\n" +
+//                    "    SELECT CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+//                    "    FROM G_SETUP "+lockString+"\n" +
+//                    "    WHERE ROWNUM = 1\n"+
+//                    "    ORDER BY GSETUP_SN DESC\n" +
+//                    "\n" +
+//                    "),");
+//        }
+        CteQueryResponseDTO exportControlActiveCTE = paginationUtilDAO.getExportControlActiveCTE(lockString);
+        sql.append(exportControlActiveCTE.getQueryString() + ",");
+
+//        sql.append("ExportLicenses AS (\n" +
+//                "    SELECT DISTINCT\n" +
+//                "        EL.EXPORT_LICENSE\n" +
+//                "        ELD.PART_NUMBER,\n" +
+//                "        ELD.COUNTRY_CODE,\n" +
+//                "        EL.EXPORT_DATE_VALID,\n" +
+//                "        ELD.PERMISSION,\n" +
+//                "        ELD.RECORD_TYPE,\n" +
+//                "        ELD.LOGINID,\n" +
+//                "        CASE \n" +
+//                "            WHEN ELD.PART_NUMBER IS NULL OR ELD.PART_NUMBER = '' THEN 1 -- Global license\n" +
+//                "            ELSE 0 -- Specific license\n" +
+//                "        END AS IS_GLOBAL_LICENSE\n" +
+//                "    FROM AC_EXPORT_LICENSE EL "+lockString+"\n" +
+//                "    LEFT JOIN AC_EXPORT_LICENSE_DETAIL ELD "+lockString+" ON (ELD.BUSINESS_UNIT = EL.BUSINESS_UNIT AND ELD.ELSN = EL.ELSN)\n" +
+//                "    WHERE EL.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
+//                "    AND EL.R_STATUS = 'A'\n" +
+//                "    AND EL.IS_LICENSE_DELETED = 'F'\n" +
+//                "    AND EL.EXPORT_DATE_VALID >= "+currentDate+"\n" +
+//                "),");
+        CteQueryResponseDTO exportLicensesCTE = paginationUtilDAO.getExportLicensesCTE(lockString, currentDate, businessUnitsCTE.getCteName());
+        sql.append(exportLicensesCTE.getQueryString() + ",");
+
+
+        ///#############################
+        sql.append("FinalResults AS (");
+        sql.append("SELECT PN.*,  \n" +
+                "       CASE \n" +
+                "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0 \n" +
+                "            ELSE 1 \n" +
+                "        END AS HAS_COUNTRY_CODE,\n");
+        sql.append("G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE,\n");
+        sql.append("G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER,\n");
+        sql.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,\n");
+        sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM,\n");
+        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING\n");
+        sql.append("FROM G_ITEM_MASTER PN\n");
+        sql.append("LEFT JOIN  G_ITEM_MASTER_EXT ON PN.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND PN.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT\n");
+        sql.append("CROSS APPLY ExportControlActive ECA "+lockString+"");
+        sql.append("WHERE \n");
+        sql.append("    PN.BUSINESS_UNIT IN (:buList)\n");
+
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
                 sql.append("    AND PART_NUMBER LIKE :partNumber \n");
@@ -1501,11 +1624,166 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
             sql.append("    AND TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
         }
-        sql.append("    AND R_STATUS = :rStatus \n");
-        sql.append("ORDER BY PART_NUMBER ASC \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
-            sql.append("FETCH FIRST :numberOfRows ROWS ONLY \n");
+
+        if ( StringUtils.isNotEmpty( request.getIntervalControlledItem() ) ) {
+            sql.append("    AND G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM = :intervalControlledItem \n");
         }
+        if (!isNullorEmpty(request.getAvailableForMtbf() )) {
+            sql.append("    AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbf \n");
+        }
+
+        sql.append("    AND R_STATUS = :rStatus \n");
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
+//        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
+//            sql.append("FETCH FIRST :numberOfRows ROWS ONLY \n");
+//        }
+
+        sql.append("    -- Apply export control and proprietary logic\n" +
+                "AND (\n" +
+                "    -- If export control is inactive or null, check proprietary status\n" +
+                "    CASE \n" +
+                "        WHEN NOT EXISTS (SELECT 1 FROM ExportControlActive) THEN \n" +
+                "            CASE \n" +
+                "                -- Check proprietary status\n" +
+                "                WHEN PN.PROPRIETARY = 'T' THEN\n" +
+                "                    -- Check if user is allowed to view proprietary attachments\n" +
+                "                    CASE \n" +
+                "                        WHEN EXISTS (\n" +
+                "                            SELECT 1 \n" +
+                "                            FROM SecurityGroupInfo "+lockString+" \n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                        ) THEN 0 -- Not restricted if allowed\n" +
+                "                        ELSE 1 -- Restricted if not allowed\n" +
+                "                    END\n" +
+                "                ELSE 0 -- Not restricted if not proprietary\n" +
+                "            END\n" +
+                "        ELSE 0 -- If export control is active, no restriction applied in this part\n" +
+                "    END = 0 -- Only allow if part is not restricted\n" +
+                ")\n" +
+                "    AND (\n" +
+                "        CASE\n" +
+                "            -- Check if export control is active\n" +
+                "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
+                "                CASE\n" +
+                "                    -- Item Master has Country Code\n" +
+                "                    WHEN PN.COUNTRY_CODE IS NOT NULL THEN\n" +
+                "                        CASE\n" +
+                "\t                        \n" +
+                "                            -- Login ID / Country Match\n" +
+                "\t                               WHEN PN.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+") THEN\n" +
+                "\t\t                                CASE\n" +
+                "\t\t\t                                \n" +
+                "\t\t\t                             --Item Master is Proprietary    \n" +
+                "\t\t                                 WHEN PN.PROPRIETARY ='T' THEN\n" +
+                "                        \t\t\t\t\tCASE\n" +
+                "\t\t                                    -- Export License Relation exists\n" +
+                "\t\t\t\t                                    WHEN EXISTS (\n" +
+                "\t\t\t\t                                        SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = PN.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = PN.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                                    ELSE 0 -- Do Not Show Part\n" +
+                "\t\t\t\t                                \tEND\n" +
+                "\t\t\t\t                             ELSE 1 -- Show Part\n" +
+                "\t\t\t\t                             END\n" +
+                "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
+                "\t\t                             ELSE \n" +
+                "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN EXISTS (\n" +
+                "\t\t\t\t                                         SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = PN.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = PN.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                              ELSE 0 -- Do Not Show Part\n" +
+                "\t\t                             \tEND\t\n" +
+                "\t\t                          END\n" +
+                "                    -- Item Master does not have Country Code\n" +
+                "                    ELSE\n" +
+                "                        CASE\n" +
+                "                            -- Item Master Proprietary / Restricted = On\n" +
+                "                            WHEN PN.PROPRIETARY = 'T' THEN\n" +
+                "                                CASE\n" +
+                "                                    -- Security Group Proprietary On\n" +
+                "                                    WHEN EXISTS (  SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = PN.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = PN.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
+                "                                    ELSE 0 -- Do Not Show Part\n" +
+                "                                END\n" +
+                "                            ELSE 1 -- Show Part\n" +
+                "                        END\n" +
+                "                END\n" +
+                "            -- Export control is not active\n" +
+                "            ELSE\n" +
+                "                CASE\n" +
+                "                    -- Item Master Proprietary / Restricted = On\n" +
+                "                    WHEN PN.PROPRIETARY = 'T' THEN\n" +
+                "                        CASE\n" +
+                "                            -- Security Group Proprietary On\n" +
+                "                            WHEN EXISTS (SELECT 1 FROM SecurityGroupInfo "+lockString+" WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
+                "                            ELSE 0 -- Do Not Show Part\n" +
+                "                        END\n" +
+                "                    ELSE 1 -- Show Part\n" +
+                "                END\n" +
+                "        END\n" +
+                "    ) = 1 -- Only show rows where the part is not restricted\n" +
+                "),");
+
+        //sql.append("),");
+        sql.append("CountCTE AS (\n" +
+                "    SELECT COUNT(*) AS TotalCount\n" +
+                "    FROM FinalResults "+lockString+"\n" +
+                "),\n");
+
+        //-- PaginatedResults: This CTE selects all columns from FinalResults
+        //-- It's used as the base for our paginated output
+        sql.append("PaginatedResults AS (\n" +
+                "    SELECT *\n" +
+                "    FROM FinalResults "+lockString+"\n" +
+                ")");
+
+        //-- Main SELECT statement: This combines the paginated results with the total count
+        sql.append("SELECT \n" +
+                "    PR.*,  -- Select all columns from PaginatedResults\n" +
+                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+                "FROM \n" +
+                "    PaginatedResults PR "+lockString+"\n" +
+                "CROSS JOIN \n" +
+                "    CountCTE CC "+lockString+"\n" +
+                "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
+
+        if(sortSelector.isEmpty()){
+            sql.append("ORDER BY PART_NUMBER ASC \n");
+        }else if(!sortSelector.isEmpty()){
+            Map<String, String> columnInfo = ItemMasterListCoulmns.getMappedColumn(sortSelector);
+            paginationUtilDAO.getSortString(columnInfo, sortOrder, sql);
+        }
+
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowSql(loadOptions, sql);
+//            if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+//                skipRows = Long.parseLong(loadOptions.get("skip"));
+//            }
+//            sql.append(" OFFSET :skipRows ROWS ");
+//            if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+//                takeRows = Long.parseLong(loadOptions.get("take"));
+//                sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+//            }
+        }
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
         if(!isNullorEmpty(partNumber)) {
@@ -1557,13 +1835,148 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(request.getTraceBySerialNumber())) {
             query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
         }
-        if(maxRecordCount > 0) {
-            query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+        if ( !isNullorEmpty( request.getIntervalControlledItem() ) ) {
+            query.setParameter("intervalControlledItem", request.getIntervalControlledItem());
+        }
+        if (!isNullorEmpty(request.getAvailableForMtbf() )) {
+            query.setParameter("availableForMtbf", request.getAvailableForMtbf());
+        }
+        query.setParameter("loginId", loginid);
+//        if(maxRecordCount > 0) {
+//            query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+//        }
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
         }
         query.addEntity(GItemMaster.class);
         List<GItemMaster> gItemMasters = query.list();
-        return gItemMasters;
+        Map<Long, List<GItemMaster>> resultMap = new HashMap<>();
+        totalCount = 10L;
+        resultMap.put(totalCount, gItemMasters);
+        return resultMap;
     }
+
+    public String parseFilterOptionsToSqlString (JsonNode filterOptions){
+
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  paginationUtilDAO.isComparisonOperator(filterOptions.get(1).asText())) {
+            StringBuilder dbColumnInfo = new StringBuilder();
+            StringBuilder dbColumnInfo1 = new StringBuilder();
+            StringBuilder baseResultInfo = new StringBuilder();
+            String column = filterOptions.get(0).asText();
+            String operator = filterOptions.get(1).asText();
+            String value = "";
+            String[] splitValue = null;
+
+            Map<String, String> mappedColumn = ItemMasterListCoulmns.getMappedColumn(column);
+
+
+            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
+
+                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
+                dbColumnInfo.append(mappedColumn.get("dbName"));
+                dbColumnInfo.append(".");
+                dbColumnInfo.append(mappedColumn.get("columnName1"));
+            }
+
+            // Handle numbers and strings
+            if (filterOptions.get(2).isNumber()) {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = filterOptions.get(2).asText();
+                }
+            } else {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = "'" + filterOptions.get(2).asText() + "'";
+                }
+            }
+
+            if ("contains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
+            }else{
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
+            }
+
+            return baseResultInfo.toString();
+        }
+        StringBuilder filterString = new StringBuilder();
+
+        for (int i = 0; i < filterOptions.size(); i++) {
+            JsonNode element = filterOptions.get(i);
+
+            if (element.isTextual() && paginationUtilDAO.isLogicalOperator(element.asText())) {
+                // Logical operator (and/or)
+                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
+            } else if (element.isArray()) {
+                // Recursively handle nested arrays
+                filterString.append("(").append(parseFilterOptionsToSqlString(element)).append(")");
+            }
+        }
+
+        return filterString.toString();
+    }
+
+
+    public static enum ItemMasterListCoulmns {
+        partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER")),
+        partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
+        commRefNum(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM")),
+        classCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "AMCLASS_CODESN")),
+        invCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INV_CODE")),
+        partBuyer(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_BUYER")),
+        partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE")),
+        partPlanner(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_PLANNER")),
+        prodGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "V_NAMEPROD_GROUP")),
+        rStatus(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "R_STATUS")),
+        routCodeSn(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROJECT_DESC")),
+        shelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "shelfLife")),
+
+        snPatternNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "FACTORY_CODE")),
+        tarrifCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PASS_FAIL")),
+
+        partGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_GROUP")),
+        partRevision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_REVISION")), // F4
+        itemMake(Map.of("dbName", "G_ITEM_MASTER", "columnName1" , "ITEM_MAKE")),
+        itemBuy(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_BUY")), // F1 & L1
+        inspRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INSP_REQUIRED")),
+        riPlanningRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RI_PLANNING_REQUIRED")),
+        itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE")), // F3 & L3
+        customerReportable(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CUSTOMER_REPORTABLE")),
+        businessUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "BUSINESS_UNIT"));
+
+        private  Map<String, String> itemMasterlistColumnIndicator;
+
+        private ItemMasterListCoulmns( Map<String, String> auditlistColumnIndicator) {
+            this.itemMasterlistColumnIndicator = auditlistColumnIndicator;
+        }
+
+        public  Map<String, String> getItemMasterlistColumnIndicator() {
+            return itemMasterlistColumnIndicator;
+        }
+
+        public static  Map<String, String> getMappedColumn(String key){
+            for (ItemDAO.ItemMasterListCoulmns mapper : ItemDAO.ItemMasterListCoulmns.values()) {
+                if (mapper.name().equalsIgnoreCase(key)) {
+                    return mapper.getItemMasterlistColumnIndicator();
+                }
+            }
+            return null;
+        }
+    }
+
+//    private static boolean isComparisonOperator(String operator) {
+//        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+//    }
+//
+//    private static boolean isLogicalOperator(String operator) {
+//        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+//    }
 
     @Transactional
     public List<String> getPartNumberListHavingRelWithSupplier(List<String> businessUnits, Map< String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {

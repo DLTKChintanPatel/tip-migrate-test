@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -16,6 +17,9 @@ import java.util.List;
  */
 public class FindPartNumberResponseDTO extends BaseDTO{
     private List<GItemMaster> gItemMasterList;
+    Map<Long, List<GItemMaster>> resultMap;
+
+    private long totalCount;
 
     public List<GItemMaster> getgItemMasterList() {
         return gItemMasterList;
@@ -23,6 +27,22 @@ public class FindPartNumberResponseDTO extends BaseDTO{
 
     public void setgItemMasterList(List<GItemMaster> gItemMasterList) {
         this.gItemMasterList = gItemMasterList;
+    }
+
+    public Map<Long, List<GItemMaster>> getResultMap() {
+        return resultMap;
+    }
+
+    public void setResultMap(Map<Long, List<GItemMaster>> resultMap) {
+        this.resultMap = resultMap;
+    }
+
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
     }
 
     @Override
