@@ -2086,6 +2086,10 @@ export class TcDetailService {
                 'softwareCscName', 'softwareVersion', 'llDesignRevision', 'llPartRevision'];
             if (fieldsToCapitalize.includes(e.dataField)) {
                 e.editorElement.classList.add("uppercase");
+                e.editorOptions.onValueChanged = (args) => {
+                    let value = args.value ? args.value.toUpperCase() : '';
+                    e.setValue(value);
+                };
             }
             if ( e.dataField == 'llSerialNumber' ) {
                 e.editorOptions.dataSource = e.row.data.serialNumList;
