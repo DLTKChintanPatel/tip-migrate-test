@@ -1367,7 +1367,7 @@ export class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang["SHELF_LIFE_WIP_EXPIRATION"],

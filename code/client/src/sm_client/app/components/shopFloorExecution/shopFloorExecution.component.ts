@@ -5027,14 +5027,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.onEditorPreparing = (e) => {
             this.tcDetailService.onEditorPreparing(e);
             if (e.parentType == 'dataRow') {
-                if (['llSerialNumber', 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'workOrder'].includes(e.dataField)) {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.setValue(value);
-                    };
-                }  else if (e.dataField == 'receiverNumber') {
-                    e.editorElement.classList.add("uppercase");
+                if (e.dataField == 'receiverNumber') {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         e.setValue(value);
@@ -5044,14 +5037,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.evaluateReceiver(e.row.data);
                         }
                     };
-                } else if (['softwareCscName', 'softwareVersion', 'llDesignRevision', 'llPartRevision'].includes(e.dataField)) {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data[e.dataField] = value;
-                        e.row.data.isModified = true;
-                        this.isTcLowerUpdated = true;
-                    };
                 } else if(e.dataField == "allowRevDifference") {
                     e.editorOptions.onValueChanged =  (args) => {
                         let value = args.value ? 'T' : 'F';
@@ -5059,14 +5044,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.isTcLowerUpdated = true;
                     }
-                } else {
-                    e.editorOptions.onValueChanged = (args) => {
-                        if (!isNullOrUndefined(e.dataField)) {
-                            e.row.data[e.dataField] = args.value;
-                            e.row.data.isModified = true;
-                            this.isTcLowerUpdated = true;
-                        }
-                    };
                 }
             }
         };
