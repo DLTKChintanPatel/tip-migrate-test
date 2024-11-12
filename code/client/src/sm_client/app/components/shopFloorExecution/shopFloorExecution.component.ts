@@ -5099,28 +5099,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.tcDetailService.rowUpdating(e, this);
                 this.performSnUpperLevelRevValidation();
             }
-
-            if (e.newData.llSerialNumber) {
-                e.newData.llSerialNumber = e.newData.llSerialNumber ? e.newData.llSerialNumber.toUpperCase() : null;
-            }
-            if (e.newData.lotCode) {
-                e.newData.lotCode = e.newData.lotCode ? e.newData.lotCode.toUpperCase() : null;
-            }
-            if (e.newData.dateCode) {
-                e.newData.dateCode = e.newData.dateCode ? e.newData.dateCode.toUpperCase() : null;
-            }
-            if (e.newData.heatCode) {
-                e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
-            }
-            if (e.newData.receiverNumber) {
-                e.newData.receiverNumber = e.newData.receiverNumber ? e.newData.receiverNumber.toUpperCase() : null;
-            }
-            if (e.newData.softwareCscName) {
-                e.newData.softwareCscName = e.newData.softwareCscName ? e.newData.softwareCscName.toUpperCase() : null;
-            }
-            if (e.newData.softwareVersion) {
-                e.newData.softwareVersion = e.newData.softwareVersion ? e.newData.softwareVersion.toUpperCase() : null;
-            }
         };
         gridConfig.onRowUpdated = (e) => {
             let rowdata: TcLowerLevel = {};
