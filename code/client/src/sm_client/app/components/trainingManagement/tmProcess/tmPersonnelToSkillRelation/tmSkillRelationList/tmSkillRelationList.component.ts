@@ -334,7 +334,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     }
                 }
 
-                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item == e.data) : 0;
+                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item.GSkillsToEmpPk == e.data.GSkillsToEmpPk) : 0;
                 this.selectedSkillRowData = e.data ? e.data : {};
                 e.component.selectRows([this.selectedSkillRowData], false);
             } else {
@@ -345,7 +345,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     e.component.columnOption("skillLevel", "allowEditing", true);
                 }
                 if (e.data && this.tmSkillRelationListGridData.length > 0) {
-                    this.selectedRelationIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item == e.data) : 0;
+                    this.selectedRelationIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item.GSkillsToEmpPk == e.data.GSkillsToEmpPk) : 0;
                     this.newRecIndex = this.selectedRelationIndex;
                 }
                 e.component.selectRowsByIndexes([this.selectedRelationIndex]);
@@ -357,7 +357,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
             let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
             if (data) {
-                this.selectedRelationIndex = this.tmSkillRelationListGridData.findIndex(item => item == data);
+                this.selectedRelationIndex = this.tmSkillRelationListGridData.findIndex(item => item.GSkillsToEmpPk == data.GSkillsToEmpPk);
                 this.selectedSkillRowData = data;
             } else {
                 if (this.tmSkillRelationListGridData && this.tmSkillRelationListGridData.length > 0) {
@@ -949,7 +949,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     getAllDateFieldsOfTmSkillRelation() {
-        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified', 'dateExtended','dateAttended' ];
+        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified', 'dateExtended' ];
     }
 
     convertDate() {
