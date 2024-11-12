@@ -254,4 +254,5 @@ export interface RskTypeHist extends BaseInterface {
     riskPriorityMedReEvalReq?: string;
     riskPriorityHighReEvalReq?: string;
     riskPriorityExtrReEvalReq?: string;
+    requireCommentOnDateExtended?: string;
 }

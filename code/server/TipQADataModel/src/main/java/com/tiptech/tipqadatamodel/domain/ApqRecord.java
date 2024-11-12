@@ -110,6 +110,9 @@ public class ApqRecord extends DomainBase {
     private long revision;
     private long apqRecordPk;
 
+    //non-db field(s)
+    private String customerName;
+
   public long getApqsn() {
     return apqsn;
   }
@@ -717,4 +720,12 @@ public class ApqRecord extends DomainBase {
   public void setApqRecordPk(long apqRecordPk) {
     this.apqRecordPk = apqRecordPk;
   }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
 }

@@ -56,7 +56,7 @@ Begin
 
 	SET @cnt += 1;
 	IF @zid < 1 
-		INSERT INTO Z_GLOBAL_ID VALUES ('CONDITIONAL_FORMAT_KEY', @cnt);
+		INSERT INTO Z_GLOBAL_ID (NAME, NEXT_ID) VALUES ('CONDITIONAL_FORMAT_KEY', @cnt);
 	ELSE 
 		UPDATE Z_GLOBAL_ID SET NEXT_ID = @cnt WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
 	-- ----------------------------------------------------------------------

@@ -11,7 +11,7 @@ import java.util.Date;
 public class GItemMasterIntControlAudit extends DomainBase {
     private long gItemMasterIntControlAuditPk;
     private long gItemMasterIntControlPk;
-    private long revision;
+    private long itemMasterRevision;
     private String partNumber;
     private String businessUnit;
     private String controlType;
@@ -41,12 +41,12 @@ public class GItemMasterIntControlAudit extends DomainBase {
         this.gItemMasterIntControlPk = gItemMasterIntControlPk;
     }
 
-    public long getRevision() {
-        return revision;
+    public long getItemMasterRevision() {
+        return itemMasterRevision;
     }
 
-    public void setRevision(long revision) {
-        this.revision = revision;
+    public void setItemMasterRevision(long itemMasterRevision) {
+        this.itemMasterRevision = itemMasterRevision;
     }
 
     public String getPartNumber() {

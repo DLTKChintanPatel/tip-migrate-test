@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExtAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
+import com.tiptech.tipqadatamodel.domain.GPnToOperationAudit;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
@@ -52,6 +53,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.NoResultException;
@@ -4308,7 +4310,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, String bomConfigId, String businessUnit) {
         List<QueryCondition>  conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -4338,7 +4340,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llComponentBomConfigId) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
@@ -4489,7 +4491,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public List<SnBomLower> getSnBomLowersWithSameLLMatch(long llUlsn, BigDecimal ulRev, String llPartNumber,
                                                           BigDecimal llOrder, String businessUnit, Long hostItemId,
                                                           String llComponentBomConfigId) {
@@ -4980,5 +4982,13 @@ public class ItemDAO extends BaseDAO {
                 .orderBy(builder.asc(auditRoot.get(EnumTypes.FIELD_NAME.REVISION.getValue())));
 
         return session.createQuery(criteriaQuery).getResultList();
+    }
+
+    @Transactional
+    public List<GPnToOperationAudit> getPnToOperationAuditList(String businessUnit, String partNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue(), businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, EnumTypes.FIELD_NAME.PART_NUMBER.getValue(), partNumber));
+        return queryList(GPnToOperationAudit.class, conditions);
     }
 }
