@@ -2614,7 +2614,7 @@ public class ValidationService {
             }
 
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            responseDTO.setBusinesUnit(businessUnit);
+            responseDTO.setBusinessUnit(businessUnit);
             if(gItemMaster != null) {
                 responseDTO.setTraceBySerialNumber(gItemMaster.getTraceBySerialNumber());
                 responseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());

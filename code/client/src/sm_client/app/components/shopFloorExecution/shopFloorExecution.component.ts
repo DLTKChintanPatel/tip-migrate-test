@@ -5152,30 +5152,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let promise1:Promise<any> = Promise.resolve([]);
                 let promise2: Promise<any> = Promise.resolve([]);
                 let promise3: Promise<any> = Promise.resolve([]);
-                let checkDouble = false;
                 if (rowdata.llSerialNumber != this.oldTcLowerLevel.llSerialNumber) {
                     this.handleLlSerialNumberChange(this.oldTcLowerLevel, rowdata.llSerialNumber);
-                    if (rowdata.llSerialNumber) {
-                        promise2 = this.tcDetailService.checkSnChars(rowdata, this).then(() => {
-                            e.component.refresh();
-                            e.component.repaint();
-                        });
-                        checkDouble= true;
-                    }
                 }
                 if (rowdata.llPartNumber && rowdata.llPartNumber != this.oldTcLowerLevel.llPartNumber) {
                     promise3 = this.tcDetailService.updateTraceByFields(rowdata).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
-                    checkDouble = true;
-                }
-                if (checkDouble) {
-                    if (rowdata.llSerialNumber?.trim()) { //JPC 8/2/16 ID#32909
-                        promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                        });
-                    }
                 }
                 if (rowdata.lotCode != this.oldTcLowerLevel.lotCode) {
                     this.handleLotCodeChange(this.oldTcLowerLevel, rowdata.lotCode);
@@ -8153,7 +8137,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#sfeWarningMess');
+                showModal("#sfeWarningMess");
                 if (message === "TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO"
                     || message === "TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO") {
                     this.recordTraceability();
@@ -8254,7 +8238,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     okRecordTraceability() {
         if (this.tcLowerLevelGrid.getGridInstance().hasEditData() || this.isTcLowerUpdated || !this.disableRecordTraceabilityApply()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element('#sfeWarningMess');
+            showModal("#sfeWarningMess");
         } else {
             hideModal("#recordTraceabilityModal");
             this.setFocusToBarcodeInput("barCodeInput");

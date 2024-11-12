@@ -35,6 +35,12 @@ import { copyProperties, isNullOrEmpty } from 'src/sm_client/app/utils/objectUti
 import moment from 'moment';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { ValidateLowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validateLowerLevelResponseDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
+import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
+import { TraceableConfigurationGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationGetRequestDTO.model';
+import { LowerLevelRowValidationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/lowerLevelRowValidationResponseDTO.model';
+import { SfeFindWorkOrderListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderListResponseDTO.model';
 
 type TcComponent = TcDetail | ShopFloorExecutionComponent;
 
@@ -145,13 +151,13 @@ export class TcDetailService {
        return this.angularDataService.completeTraceableConfigureation(params).pipe(map(response => response.body));
     }
 
-    checkLowerLevelRowInputs ( qryParms: TraceableConfigurationPickListRequestDTO ) {
+    checkLowerLevelRowInputs ( qryParms: TraceableConfigurationPickListRequestDTO ): Observable<LowerLevelRowValidationResponseDTO> {
          $log.info('checkLowerLevelRowInputs()', qryParms);
       
         return this.angularDataService.checkLowerLevelRowInputs(qryParms).pipe(map(response => response.body));
     }
 
-    checkTcLlDups ( qryParms ) {
+    checkTcLlDups(qryParms: TraceableConfigurationGetRequestDTO): Observable<UlLlDupCheckResponseDTO> {
         $log.info( 'checkTcLlDups()', qryParms );
        
         return this.angularDataService.checkTcLlDups(qryParms).pipe(map(response => response.body));
@@ -197,7 +203,7 @@ export class TcDetailService {
       
         return this.angularDataService.getSavedCustomElementDataForTraceableConfig(params).pipe(map(response => response.body));
     }
-    getItemMaster(params, hideLoadPanel: boolean){
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel: boolean): Observable<ItemMasterResponseDTO> {
         return this.angularDataService.getItemMaster(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
@@ -2172,39 +2178,6 @@ export class TcDetailService {
         }
     }
 
-    checkSnChars(row: TcLowerLevel, thisScope: TcComponent): Promise<void> {
-        let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
-        let activateSnSpecialChars = false;
-        let promise;
-        if (row.llPartNumber) {
-            let params = {
-                "partNumber":   row.llPartNumber,
-                "businessUnit": row.businessUnit ? row.businessUnit : this.angularDataService.getUser().getUserData().businessUnit
-            };
-            promise = firstValueFrom(this.getItemMaster(params, true)).then(data => {
-                if (!data.message && data.itemMaster) {
-                    activateSnSpecialChars = businessUnitObj.activateSnSpecialChars == 'T' && data.itemMaster.allowSnSpecialChars != 'T';
-                    return activateSnSpecialChars;
-                }
-            });
-        } else {
-            promise = Promise.resolve([]);
-        }
-        return promise.then(() => {
-            if (activateSnSpecialChars) {
-                let regExp = thisScope.regexFromCommaList(businessUnitObj.specialCharacters);
-                if (regExp.test(row.llSerialNumber)) {
-                    let warntext = thisScope.getVariMessage('INVALID_SPECIAL_CHARS_IN_SN');
-                    thisScope.warningMessage = warntext.replace( "%1%", businessUnitObj.specialCharacters );
-                    thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        row.llSerialNumber = thisScope.oldTcLowerLevel.llSerialNumber;
-                        thisScope.tcLowerLevelGrid.setFocusAndEditCell(row.id, "llSerialNumber");
-                    });
-                }
-            }
-        });
-    }
-
     updateTraceByFields (row) {
         if (row.llPartNumber) {
             let params = {
@@ -2233,7 +2206,7 @@ export class TcDetailService {
         }
     }
 
-    rowUpdating(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): void {
+    async rowUpdating(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): Promise<void> {
         $log.info( 'rowUpdating:e', e );
 
         if ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) {
@@ -2433,32 +2406,36 @@ export class TcDetailService {
             if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "") {
                 e.newData.llRefDesignator = lodash.toUpper(e.newData.llRefDesignator);
             }
-            if ( !thisScope.skipLowerLevelValidation ) {
+            if (!thisScope.skipLowerLevelValidation) {
                 thisScope.currentLowerRecord = e.oldData;
                 thisScope.skipLowerLevelValidation = true;
                 let d = $.Deferred();
                 e.cancel = d.promise();
-                this.validateLowerLevelRowInputs( e )
-                    .then( data => {
-                        if ( data.isValid ) {
-                            e.newData.partDesc = data.partDesc;
-                            d.resolve();
-                        } else {
-                            let errors = JSON.parse( data.invalidFieldMessage );
-                            let warnings = JSON.parse( data.notFoundFieldMessage );
-                            let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
-                            this.isTcLowerAlreadyUpdated = thisScope.isTcLowerUpdated;
-                            thisScope.oldTcLowerLevel = lodash.cloneDeep(e.oldData);
-                            if ( errors || inValidSnPnCombination ) {
-                                e.component.cancelEditData();
-                                d.reject();
-                            } else {
-                                d.resolve();
-                            }
-                            this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e.oldData.id, thisScope );
-                       
-                        }
-                    } );
+                const passed = await this.checkSnCharsAndDuplicates(e, thisScope);
+                if (!passed) {
+                    e.component.cancelEditData();
+                    d.reject('Validation Failed');
+                    return;
+                }
+                const data = await this.validateLowerLevelRowInputs(e);
+                if (data.isValid) {
+                    e.newData.partDesc = data.partDesc;
+                    d.resolve();
+                } else {
+                    let errors = JSON.parse(data.invalidFieldMessage);
+                    let warnings = JSON.parse(data.notFoundFieldMessage);
+                    let inValidSnPnCombination = JSON.parse(data.notValidSnPnCombination);
+                    this.isTcLowerAlreadyUpdated = thisScope.isTcLowerUpdated;
+                    thisScope.oldTcLowerLevel = lodash.cloneDeep(e.oldData);
+                    if (errors || inValidSnPnCombination) {
+                        e.component.cancelEditData();
+                        d.reject('Validation Failed');
+                    } else {
+                        d.resolve();
+                    }
+                    this.handleErrorAndWarnings(errors, warnings, inValidSnPnCombination, e.oldData.id, thisScope);
+                
+                }
             }
         }
         if (( e.newData.traceBySerialNumber || e.newData.traceBySerialNumber === "" && e.oldData.traceBySerialNumber !== "" ) ||
@@ -2501,7 +2478,99 @@ export class TcDetailService {
         }
     }
 
-    validateLowerLevelRowInputs ( e ) {
+    async checkSnCharsAndDuplicates(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): Promise<boolean> {
+        let rowData: TcLowerLevel = {
+            businessUnit:   e.oldData.businessUnit,
+            llUlsn:         e.oldData.llUlsn,
+            id:             e.oldData.id,
+            llPartNumber:   e.newData.llPartNumber,
+            llSerialNumber: e.newData.llSerialNumber
+        }
+        if (e.newData.validateSerialNumber && e.newData.llSerialNumber) {
+            const passed = await this.checkSnChars(rowData, thisScope);
+            if (!passed) {
+                return false;
+            }
+        }
+        if ((e.newData.validateSerialNumber || e.newData.validatePartNumber) && e.newData.llSerialNumber) {
+            const dupCheckResponse = await this.checkDoubles(rowData);
+            return this.checkDupCount(dupCheckResponse, rowData, thisScope, true);
+        }
+        return true;
+    }
+
+    async checkSnChars(rowData: TcLowerLevel, thisScope: TcComponent): Promise<boolean> {
+        let businessUnitObj: BusinessUnitDTO = thisScope.userData.businessUnitObj;
+        if (!rowData.llPartNumber || businessUnitObj.activateSnSpecialChars != 'T') {
+            return true;
+        }
+
+        let params: ItemMasterRequestDTO = {
+            "partNumber":   rowData.llPartNumber,
+            "businessUnit": rowData.businessUnit ?? thisScope.userData.businessUnit
+        };
+        const data = await firstValueFrom(this.getItemMaster(params, true));
+        if (data?.itemMaster?.allowSnSpecialChars == 'T') {
+            return true;
+        }
+
+        let regExp = thisScope.regexFromCommaList(businessUnitObj.specialCharacters);
+        if (regExp.test(rowData.llSerialNumber)) {
+            thisScope.warningMessage = thisScope.getVariMessage('INVALID_SPECIAL_CHARS_IN_SN');
+            thisScope.warningMessage = thisScope.warningMessage.replace("%1%", businessUnitObj.specialCharacters);
+            thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowData.id, "llSerialNumber");
+            });
+            return false;
+        }
+        return true;
+    }
+
+    checkDoubles(rowdData: TcLowerLevel): Promise<UlLlDupCheckResponseDTO> {
+        const qryParms: TraceableConfigurationGetRequestDTO = {
+            businessUnit: rowdData.businessUnit,
+            ulsn:         rowdData.llUlsn,
+            partNumber:   rowdData.llPartNumber,
+            serialNumber: rowdData.llSerialNumber
+        }
+        return firstValueFrom(this.checkTcLlDups(qryParms));
+    }
+
+    checkDupCount(dupCheckResponse: UlLlDupCheckResponseDTO, rowdData: TcLowerLevel, thisScope: TcComponent, rowUpdating?: boolean): boolean {
+        let duplicates = thisScope.domain.tcLowerLevelList.filter(lower => 
+            lower.llSerialNumber == rowdData.llSerialNumber && lower.llPartNumber == rowdData.llPartNumber);
+        let allowedMaxDuplicates = 1;
+        if (dupCheckResponse.allowDupLlForAQty == 'T' && thisScope.snSetupObj.allowDupLl == 'T') {
+            allowedMaxDuplicates = dupCheckResponse.allowDupLlForQty;
+        }
+        
+        // dupCheckResponse.duplicateCount: Duplicates across other Traceable Configurations.
+        // duplicates.length: Duplicates within the same Traceable Configuration.
+        // +1 (conditional): If the current row is not yet updated (i.e., not yet saved in the data source).
+        if (dupCheckResponse.duplicateCount + duplicates.length + (rowUpdating ? 1 : 0) <= allowedMaxDuplicates) {
+            return true;
+        }
+
+        thisScope.warningMessage = '';
+        if (dupCheckResponse.ulSerialNumber || dupCheckResponse.ulPartNumber) {
+            thisScope.warningMessage = thisScope.getVariMessage('WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST');
+            thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckResponse.ulSerialNumber)
+                .replace("(%2%)", dupCheckResponse.ulPartNumber).replace("(%3%)", dupCheckResponse.ulRev).concat(".\n");
+        }
+        if (thisScope.snSetupObj.allowDupLl == 'T') {
+            thisScope.warningMessage = thisScope.warningMessage.concat("This serial number ")
+                .concat(rowdData.llSerialNumber).concat(" / part number ").concat(rowdData.llPartNumber)
+                .concat(" combination exceeded the maximum allowed of ").concat(allowedMaxDuplicates).concat(".\n");
+        }
+        thisScope.warningMessage = thisScope.warningMessage.concat("Please re-enter the correct data on the selected row.");
+        
+        thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowdData.id,  "llSerialNumber");
+        });
+        return false;                   
+    }
+
+    validateLowerLevelRowInputs(e: RowUpdatingEvent<TcLowerLevel, number>): Promise<LowerLevelRowValidationResponseDTO> {
         let qryParms: TraceableConfigurationPickListRequestDTO = {};
         qryParms.id = e.oldData.id;
         qryParms.partNumber = e.newData.llPartNumber != undefined ? e.newData.llPartNumber : e.oldData.llPartNumber;
@@ -2528,13 +2597,7 @@ export class TcDetailService {
         qryParms.validateShelfLifeWipExpire = e.newData.validateShelfLifeWipExpire;
         qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeExpiration);
         qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? this.dateToFrmtDateDetailedWithoutAmPm(e.newData.shelfLifeWipExpiration) : this.dateToFrmtDateDetailedWithoutAmPm(e.oldData.shelfLifeWipExpiration);
-                // qryParms.software
-        $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
-        let rtn = firstValueFrom(this.checkLowerLevelRowInputs( qryParms ))
-            .then( data => {
-                return data;
-            } );
-        return rtn;
+        return firstValueFrom(this.checkLowerLevelRowInputs(qryParms));
     }
 
     handleErrorAndWarnings(errorString, warningString, inValidSnPnCombination, rowKey: number, thisScope: TcComponent): void {
@@ -2747,85 +2810,6 @@ export class TcDetailService {
     mergeWithCommonData ( data ) {
         return lodash.merge( {}, this.angularDataService.getUser().getUserData(), data );
     }
-    checkDoubles ( data ) {
-        $log.info( "checkDoubles", data );
-        let qryParms: any = {};
-        qryParms.ulsn = data.llUlsn,
-        qryParms.partNumber = data.llPartNumber,
-        qryParms.serialNumber = data.llSerialNumber,
-        // spelling issues, 2 different spellings require this
-        qryParms.businessUnit = data.businessUnit || data.businesUnit;
-        $log.info( "checkDoubles:qryParms", qryParms );
-        let rtn = firstValueFrom(this.checkTcLlDups( qryParms ))
-            .then( response => {
-                return response;
-            } );
-        return rtn;
-    }
-
-    //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
-    checkDupCount(dupCheckCount: UlLlDupCheckResponseDTO, rowdata: TcLowerLevel, thisScope: TcComponent): boolean {
-        let cont = true;
-       
-        let dups = thisScope.domain.tcLowerLevelList.filter( ( el ) =>{
-            return el.llSerialNumber == rowdata.llSerialNumber &&
-                    el.llPartNumber == rowdata.llPartNumber;
-        } );
-
-        let maxDups = 1;
-        if ( dupCheckCount.allowDupLlForAQty == 'T' ) {
-            maxDups = dupCheckCount.allowDupLlForQty;
-        }
-        if ( ( thisScope.snSetupObj.allowDupLl == "F" && dups.length > 1 ) || dups.length + dupCheckCount.duplicateCount > maxDups ) {
-            thisScope.warningMessage = '';
-            if ( dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber ) {
-                thisScope.warningMessage = thisScope.getVariMessage('WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST');
-                thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckCount.ulSerialNumber)
-                    .replace("(%2%)", dupCheckCount.ulPartNumber).replace("(%3%)", dupCheckCount.ulRev).concat(".\n");
-            }
-            if ( thisScope.snSetupObj.allowDupLl != "F" ) {
-                thisScope.warningMessage = thisScope.warningMessage.concat( "This serial number " )
-                    .concat( rowdata.llSerialNumber ).concat( " / part number " ).concat( rowdata.llPartNumber )
-                    .concat( " combination exceeded the maximum allowed of " ).concat( maxDups ).concat( ".\n" );
-            }
-            thisScope.warningMessage = thisScope.warningMessage.concat( "Please re-enter the correct data on the selected row." );
-
-            let grid = thisScope.tcLowerLevelGrid.getGridInstance();
-            let key = grid.keyOf( rowdata );
-            /** Clear the duplicate row so the user can re-enter */
-            grid.selectRows( key, false );
-            let rowDataToClear = grid.getSelectedRowsData()[0];
-            if ( rowDataToClear ) {
-                if ( rowDataToClear.llSerialNumber && rowDataToClear.llSerialNumber !== "" ) {
-                    rowDataToClear.llSerialNumber = "";
-                }
-                if ( rowDataToClear.heatCode && rowDataToClear.heatCode !== "" ) {
-                    rowDataToClear.heatCode = "";
-                }
-                if ( rowDataToClear.lotCode && rowDataToClear.lotCode !== "" ) {
-                    rowDataToClear.lotCode = "";
-                }
-                if ( rowDataToClear.traceCode && rowDataToClear.traceCode !== "" ) {
-                    rowDataToClear.traceCode = "";
-                }
-                if ( rowDataToClear.dateCode && rowDataToClear.dateCode !== "" ) {
-                    rowDataToClear.dateCode = "";
-                }
-                $log.info( 'rowDataToClear', rowDataToClear );
-                rowDataToClear.isModified = true;
-                grid.saveEditData();
-                grid.refresh();
-            }
-           
-            thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowdata.id,  "llSerialNumber");
-            });
-
-            // thisScope.curEditRow = key;
-            cont = false;
-        }
-        return cont;
-    }
 
     findUpperLevel ( upperLevels, businessUnit, ulsn, ulRev ) {
         for ( let upperLevel of upperLevels ) {
@@ -2910,7 +2894,7 @@ export class TcDetailService {
         return rtn;
     }
 
-    getWorkOrderForPNSN(params: SfeFindWorkOrderListRequestDTO) {
+    getWorkOrderForPNSN(params: SfeFindWorkOrderListRequestDTO): Observable<SfeFindWorkOrderListResponseDTO> {
    
        return this.angularDataService.findWorkOrderList(params);
     }
