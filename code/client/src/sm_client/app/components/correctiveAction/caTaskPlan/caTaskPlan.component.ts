@@ -296,10 +296,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			});
 		}
 
-		this.mapSource = new DataSource({
-            "store":    this.caTaskPlanGridData.slice(),
-            "paginate": false
-        });
+		this.refreshMapsource();
 		this.firstLoad = true;
 	}
 
@@ -560,10 +557,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					this.caTaskPlanGridData = data?.caTaskPlans;
-					this.mapSource = new DataSource({
-						"store":    this.caTaskPlanGridData.slice(),
-						"paginate": false
-					});
+					this.refreshMapsource();
 					this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 					this.resetRevisionFlag();
 					this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
@@ -755,10 +749,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								} else {
 									this.caTaskPlanGridData = [];
 								}
-								this.mapSource = new DataSource({
-									"store":    this.caTaskPlanGridData.slice(),
-									"paginate": false
-								});
+								this.refreshMapsource();
 								if(isButtonClicked) {
 									this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 								}
@@ -1395,4 +1386,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         }
         return true;
     }
+
+	refreshMapsource() {
+		this.mapSource = new DataSource({
+            "store":    this.caTaskPlanGridData.slice(),
+            "paginate": false
+        });
+	}
 }
