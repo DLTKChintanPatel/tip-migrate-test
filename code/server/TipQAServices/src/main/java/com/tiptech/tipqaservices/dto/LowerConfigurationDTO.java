@@ -109,6 +109,8 @@ public class LowerConfigurationDTO {
     private boolean validatePartNumber;
     private boolean validateReceiverNumber;
     private boolean validateInventoryItemNumber;
+    private boolean validateShelfLifeExpire;
+    private boolean validateShelfLifeWipExpire;
     private int id;
     private Long stepOrder;
     private BigDecimal issuedQuantity;
@@ -818,6 +820,22 @@ public class LowerConfigurationDTO {
 
     public void setValidateInventoryItemNumber(boolean validateInventoryItemNumber) {
         this.validateInventoryItemNumber = validateInventoryItemNumber;
+    }
+
+    public boolean isValidateShelfLifeExpire() {
+        return validateShelfLifeExpire;
+    }
+
+    public void setValidateShelfLifeExpire(boolean validateShelfLifeExpire) {
+        this.validateShelfLifeExpire = validateShelfLifeExpire;
+    }
+
+    public boolean isValidateShelfLifeWipExpire() {
+        return validateShelfLifeWipExpire;
+    }
+
+    public void setValidateShelfLifeWipExpire(boolean validateShelfLifeWipExpire) {
+        this.validateShelfLifeWipExpire = validateShelfLifeWipExpire;
     }
 
     public String getQaConfirmed() {

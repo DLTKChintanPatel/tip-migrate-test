@@ -52,7 +52,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     tcSelectedRow: SnUpperLevelDTO = {
         "deviceApproved": ""
     };
-    isRowUpdated: boolean;
     navigatingFromTcCompletionApprovalModal: boolean;
     snUpperLevelFromModal: any;
     allSelectedListRows: any[];
@@ -140,7 +139,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.currentGridResults = [];
         this.currentRowIndex = 0;
         this.tcSelectedRow = {};
-        this.isRowUpdated = false;
         this.navigatingFromTcCompletionApprovalModal = false;
         this.snUpperLevelFromModal = {};
         this.allSelectedListRows = [];

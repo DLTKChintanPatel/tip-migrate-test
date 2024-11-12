@@ -94,6 +94,7 @@ import { Observable } from "rxjs";
 import { ItemMasterResponseDTO } from "../../common/dataservice/dto/itemMasterResponseDTO.model";
 import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryListDTO.model";
 import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
+import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 
 @Injectable({
     providedIn: "root"
@@ -1151,7 +1152,7 @@ export class ShopFloorExecutionService {
     }
 
     // merge problem?
-    getLowerLevelGridColumns(self: any, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
+    getLowerLevelGridColumns(self: ShopFloorExecutionComponent, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
         let lang: Map<string, string> = self.vari[0];
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
@@ -1309,7 +1310,7 @@ export class ShopFloorExecutionService {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                     if (newValue !== old) {
-                        self.traceabilityEdited = true;
+                        self.isTcLowerUpdated = true;
                         if (newValue === 'F') {
                             rowData.softwareType = 'N';
                         }

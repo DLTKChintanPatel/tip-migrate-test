@@ -142,7 +142,6 @@ import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
-import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
@@ -2213,7 +2212,7 @@ public class ValidationService {
         }
         if(!shelfLifeExpirValidationType.equals(ValidationType.Off)) {
             if(inValid && shelfLifeExpirValidationType.equals(ValidationType.Lookup)){
-                shelfLifeExpirValidationResult.setMessage("THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
+                shelfLifeExpirValidationResult.setMessage("THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION");
                 shelfLifeExpirValidationResult.setIsSuccessful(false);
             }
             if(isNull(shelfLifeExpiration) && !shelfLifeExpirValidationType.equals(ValidationType.NullAllow)) {
@@ -2240,7 +2239,7 @@ public class ValidationService {
         }
         if(!shelfLifeWipExpirValidationType.equals(ValidationType.Off)) {
             if(inValid && shelfLifeWipExpirValidationType.equals(ValidationType.Lookup)){
-                shelfLifeWipExpirValidationResult.setMessage( "THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
+                shelfLifeWipExpirValidationResult.setMessage( "THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION");
                 shelfLifeWipExpirValidationResult.setIsSuccessful(false);
             } else if(inValid) {
                 shelfLifeWipExpirValidationResult.setMessage( "SHELF_LIFE_WIP_EXPIRATION_DATE");
@@ -2396,6 +2395,8 @@ public class ValidationService {
         boolean isValidateReceiverNumber = requestDTO.isValidateReceiverNumber();
         boolean isValidateWorkOrder = requestDTO.isValidateWorkOrder();
         boolean isValidateInventoryItemNumber = requestDTO.isValidateInventoryItemNumber();
+        boolean isValidateShelfLifeExpiration = requestDTO.isValidateShelfLifeExpire();
+        boolean isValidateShelfLifeWipExpiration = requestDTO.isValidateShelfLifeWipExpire();
         String businessUnit = requestDTO.getBusinessUnit();
         String masterBusinessUnit = requestDTO.getMasterBusinessUnit();
         Date shelfLifeExpiration = requestDTO.getShelfLifeExpiration();
@@ -2413,8 +2414,8 @@ public class ValidationService {
             boolean isReceiverNumberValid = !isValidateReceiverNumber;
             boolean isWorkOrderValid = !isValidateWorkOrder;
             boolean isInventoryValid = !isValidateInventoryItemNumber;
-            boolean isShelfLifeExpirValid = true;
-            boolean isShelfLifeWipExpirValid = true;
+            boolean isShelfLifeExpirValid = !isValidateShelfLifeExpiration;
+            boolean isShelfLifeWipExpirValid = !isValidateShelfLifeWipExpiration;
 
             StringBuilder debugMessage = new StringBuilder(300);
             debugMessage.append("Received the inputs : \n PartNumber = ").append(partNumber);
@@ -2450,19 +2451,27 @@ public class ValidationService {
             debugMessage.append("\n snSetUpPartNumberValidationType = ").append(snSetUpPartNumberValidationType);
             logger.debug(debugMessage.toString());
             
-            if( !isNull(gItemMaster) && !(ValidationType.Off.equals(shelfLifeExpirValidationType)) && "T".equals(gItemMaster.getTraceByShelfLife())){
+            if (isValidateShelfLifeExpiration) {
                 ResultAndMessage shelfLifeExpirResultAndMessage = validateShelfLifeExpir(shelfLifeExpiration, shelfLifeExpirValidationType, now);
                 isShelfLifeExpirValid =  shelfLifeExpirResultAndMessage.isIsSuccessful();
                 if(!isShelfLifeExpirValid){
-                    setValueinInvalidAndNotFoundFieldHashMaps(shelfLifeExpirResultAndMessage.getMessage(), invalidFieldResultMap, requestDTO.getId());
+                    if (shelfLifeExpirValidationType.equals(ValidationType.Lookup)) {
+                        setValueinInvalidAndNotFoundFieldHashMaps(shelfLifeExpirResultAndMessage.getMessage(), notFoundFieldResultMap, requestDTO.getId());
+                    } else {
+                        setValueinInvalidAndNotFoundFieldHashMaps(shelfLifeExpirResultAndMessage.getMessage(), invalidFieldResultMap, requestDTO.getId());
+                    }
                 }
             }
             
-            if(!(ValidationType.Off.equals(shelfLifeWipExpirValidationType))){
+            if (isValidateShelfLifeWipExpiration) {
                 ResultAndMessage shelfLifeWipExpirResultAndMessage = validateShelfLifeWipExpir(shelfLifeWipExpiration, shelfLifeWipExpirValidationType, now);
                 isShelfLifeWipExpirValid =  shelfLifeWipExpirResultAndMessage.isIsSuccessful();
                 if(!isShelfLifeWipExpirValid){
-                    setValueinInvalidAndNotFoundFieldHashMaps(shelfLifeWipExpirResultAndMessage.getMessage(), invalidFieldResultMap, requestDTO.getId());
+                    if (shelfLifeWipExpirValidationType.equals(ValidationType.Lookup)) {
+                        setValueinInvalidAndNotFoundFieldHashMaps(shelfLifeWipExpirResultAndMessage.getMessage(), notFoundFieldResultMap, requestDTO.getId());
+                    } else {
+                        setValueinInvalidAndNotFoundFieldHashMaps(shelfLifeWipExpirResultAndMessage.getMessage(), invalidFieldResultMap, requestDTO.getId());
+                    }
                 }
             }
             
