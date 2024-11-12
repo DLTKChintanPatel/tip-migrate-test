@@ -32,6 +32,8 @@ public class GSkillsToEmp  extends DomainBase {
      @JsonProperty("rStatus")
      protected String RStatus;
      protected long revision;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date dateExtended;
      protected String reasonModified;
      @JsonSerialize(using= UTCDateSerializer.class)
@@ -39,6 +41,8 @@ public class GSkillsToEmp  extends DomainBase {
      protected Date dateModified;
      protected String whoModified;
      protected String testScore;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      protected Date dateTested;
      protected String testResult;
      protected Long skillRelMtsn;
