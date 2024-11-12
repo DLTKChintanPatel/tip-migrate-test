@@ -2480,9 +2480,9 @@ public class ValidationService {
                 isPartNumberValid = pnResultAndMessage.isIsSuccessful();
                 if(!isPartNumberValid) {
                     if(pnResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
-                        setValueinInvalidAndNotFoundFieldHashMaps("PN", invalidFieldResultMap, requestDTO.getId());
+                        setValueinInvalidAndNotFoundFieldHashMaps("PART_NUMBER", invalidFieldResultMap, requestDTO.getId());
                     } else {
-                        setValueinInvalidAndNotFoundFieldHashMaps("PN", notFoundFieldResultMap, requestDTO.getId());
+                        setValueinInvalidAndNotFoundFieldHashMaps("PART_NUMBER", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
@@ -2522,7 +2522,7 @@ public class ValidationService {
                     } else if (!isNullorEmpty(serialNumber)) {
                         notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
                     } else {
-                        setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
+                        setValueinInvalidAndNotFoundFieldHashMaps("SERIAL_NUMBER", invalidFieldResultMap, requestDTO.getId());
                     }
                 }
             }
@@ -2580,9 +2580,9 @@ public class ValidationService {
                 isReceiverNumberValid = receiverResultAndMessage.isIsSuccessful();
                 if(!isReceiverNumberValid) {
                     if(receiverResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
-                        setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", invalidFieldResultMap, requestDTO.getId());
+                        setValueinInvalidAndNotFoundFieldHashMaps("RECEIVER_NUMBER", invalidFieldResultMap, requestDTO.getId());
                     } else {
-                        setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", notFoundFieldResultMap, requestDTO.getId());
+                        setValueinInvalidAndNotFoundFieldHashMaps("RECEIVER_NUMBER", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
@@ -2592,9 +2592,9 @@ public class ValidationService {
                 isWorkOrderValid = woResultAndMessage.isIsSuccessful();
                 if(!isWorkOrderValid) {
                     if(woResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
-                        setValueinInvalidAndNotFoundFieldHashMaps("WO", invalidFieldResultMap, requestDTO.getId());
+                        setValueinInvalidAndNotFoundFieldHashMaps("WORK_ORDER", invalidFieldResultMap, requestDTO.getId());
                     } else {
-                        setValueinInvalidAndNotFoundFieldHashMaps("WO", notFoundFieldResultMap, requestDTO.getId());
+                        setValueinInvalidAndNotFoundFieldHashMaps("WORK_ORDER", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
