@@ -2081,6 +2081,12 @@ export class TcDetailService {
 
     onEditorPreparing(e: EditorPreparingEvent) {
         if ( e.parentType == 'dataRow' ) {
+            const fieldsToCapitalize = ['llPartNumber', 'llSerialNumber', 'lotCode', 'dateCode', 'heatCode', 
+                'traceCode', 'workOrder', 'receiverNumber', 'inventoryItemNumber', 'llRefDesignator', 
+                'softwareCscName', 'softwareVersion', 'llDesignRevision', 'llPartRevision'];
+            if (fieldsToCapitalize.includes(e.dataField)) {
+                e.editorElement.classList.add("uppercase");
+            }
             if ( e.dataField == 'llSerialNumber' ) {
                 e.editorOptions.dataSource = e.row.data.serialNumList;
                 if ( !e.row.data.serialNumList || e.row.data.serialNumList.length == 0 ) {
@@ -2090,7 +2096,6 @@ export class TcDetailService {
                     e.editorName = "dxSelectBox";
                     e.editorOptions.fieldEditEnabled = false;
                 }
-                e.editorOptions.classList.add("uppercase");
                 e.editorOptions.maxLength = 40;
             }
             if ( e.dataField == 'lotCode' ) {
