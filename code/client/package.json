@@ -44,7 +44,7 @@
     "angular": "^1.8.2",
     "angular-mocks": "^1.8.2",
     "angular-post-message": "^1.4.1",
-    "angular-split": "^13.2.0",
+    "angular-split": "^18.0.0",
     "angular-ui-sortable": "^0.17.1",
     "angularplus": "^0.9.2",
     "babel-plugin-transform-typescript-metadata": "^0.3.2",
