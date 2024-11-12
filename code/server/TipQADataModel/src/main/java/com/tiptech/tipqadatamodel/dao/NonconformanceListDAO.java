@@ -46,6 +46,9 @@ public class NonconformanceListDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(NonconformanceListDAO.class);
 
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
+
     public List<Nonconform> getNonconformList( String businessUnit, String workOrder, String operation, Long stepOrder, Long stepOrderSub ) {
         StringBuilder sql = new StringBuilder(3072);
         sql.append("SELECT NCSN, \n" );
@@ -551,7 +554,7 @@ public class NonconformanceListDAO extends BaseDAO {
         }
 
         if (loadOptions.containsKey("sort")) {
-            Pair<String, String> sortOptions = getSortOptions(loadOptions.get("sort"));
+            Pair<String, String> sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
             sortSelector = sortOptions.getLeft();
             sortOrder = sortOptions.getRight();
         }
@@ -559,7 +562,7 @@ public class NonconformanceListDAO extends BaseDAO {
         if (loadOptions.containsKey("filter")) {
             try {
                 JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
-                filterString = parseFilterOptionsToSqlString(rootNode, new HashMap<>());
+                filterString = paginationUtilDAO.parseFilterOptionsToSqlString(rootNode, new HashMap<>());
             } catch (IOException e) {
                 e.printStackTrace();
             }
