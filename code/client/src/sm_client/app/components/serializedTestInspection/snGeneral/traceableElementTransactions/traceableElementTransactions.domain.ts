@@ -60,7 +60,6 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     recordAssetSavedData: SnAssetCustomData[];
     currentSelectedBatch: SfeBatchRecords;
     createNewDisable: boolean;
-    isVisible:boolean = false;
 
     constructor () {
         super();
