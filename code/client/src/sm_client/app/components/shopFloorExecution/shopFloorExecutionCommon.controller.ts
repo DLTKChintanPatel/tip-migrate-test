@@ -112,6 +112,7 @@ import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservic
 import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
 import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
 import { priorStepOrdersIncomplete } from "../../utils/priorStepOrdersIncompleteUtils";
+import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getSplitterSettingsRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -8543,17 +8544,44 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
         // document.getElementById("operationQuickView").style.width = "";
-        this.domain.firstPaneVisible = true;
-        let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
-        if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
-            setTimeout(() => {
-                dataGrid.getScrollable().scrollTo(0);
-                dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
-                dataGrid.refresh();
-            }, 1000);
-        } else if (dataGrid) {
-            dataGrid.selectRowsByIndexes([0]);
+
+        // this.domain.paneSize = window.innerWidth / 2;
+        // this.domain.secondPaneSize = window.innerWidth / 2
+        this.domain.firstPaneSize = this.domain.secondPaneSize = 50;
+     
+        let params: GetSplitterSettingsRequestDTO = {
+            "loginId": this.userData.loginId,
+            "moduleId": 'WEB',
+            "screenName": "ShopFloorSplitter",
         }
+       
+        firstValueFrom(this.shopFloorExecutionService.getSplitterSettings(params)).then(data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if(ldata?.size) {
+                    this.domain.firstPaneSize = ldata.size > 90 ? 50 : ldata.size;
+                    this.domain.secondPaneSize = 100 - this.domain.firstPaneSize;
+                }
+    
+                this.domain.firstPaneVisible = true; 
+                let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
+                if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
+                    setTimeout(() => {
+                        dataGrid.getScrollable().scrollTo(0);
+                        dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
+                        dataGrid.refresh();
+                    }, 1000);
+                } else if (dataGrid) {
+                    dataGrid.selectRowsByIndexes([0]);
+                }
+                
+            
+            }
+        })
+
+     
     }
 
     hideSideBar(): void {
