@@ -156,7 +156,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         let params: DmTypeRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "dmType":       this.domain.currentSelectedRecord.dmTypeCode,
-            "unAuthorizedDmViewer": objectIsEmpty(this.userData)
+            "unAuthorizedDmViewer": true,
         };
         this.documentViewerListService.getDmType(params).subscribe(data => {
             if (data.message) {
