@@ -36,6 +36,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
 import DataSource from "devextreme/data/data_source";
 
 @Component({
@@ -114,6 +115,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     hideLoadPanel: boolean;
     cleanUp: boolean;
     isSaveButtonClicked: boolean;
+	isSelectionForceChanged: boolean;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -144,6 +146,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         this.infoDrillDown.componentSetter(element);
     }
 
+	taskPlanCommonComponent = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonComponentInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommonComponent.componentSetter(element);
+    }
+
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
 		public correctiveActionService: CorrectiveActionService,
@@ -164,6 +171,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	ngOnInit(): void {
 		super.onInit();
+		this.isSelectionForceChanged = false;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
@@ -466,12 +474,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
 				if ((this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
 					e.component.saveEditData().then(() => {
-						if (this.isModified) {
+						if (this.isModified && !this.isSelectionForceChanged) {
 							this.saveTaskPlans(false, false).then(() => {
 								e.component.selectRowsByIndexes([currentRow]);
 								this.updateViews();
 							});
 						} else {
+							this.isSelectionForceChanged = false;
 							this.updateViews();
 						}
 					});
@@ -650,8 +659,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         let index = -1;
         for (let i = 0;i < this.caTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.caTaskPlanGridData[i].tpsn)) {
-                if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+					index = i;	
                 }
             } else {
                 let ncTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
@@ -670,26 +680,27 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         if (isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.reasonDateExtended = '';
-            showModal('#reasonDateExtendedModal');
+
+            this.taskPlanCommonComponent.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();
+            });
+
             return false;
         }
          return true;
     }
 
-	reasonDateExtendedModalOkClicked() {
-        if (this.reasonDateExtended.trim() == '') {
-            this.reasonDateExtendedCancel();
-        } else {
-            this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+	reasonDateExtendedModalClosed ({ okClicked, reason }: ReasonDateExtendedModalClosedEvent) {
+        if (okClicked) {
+            this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-            hideModal('#reasonDateExtendedModal');
+			this.isSelectionForceChanged = false;
+            
             this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, this.isSaveButtonClicked, true);
-        }
-    }
-
-    reasonDateExtendedCancel() {
-        this.warningMessage = this.vari[0].REASON_DATE_EXTENDED_REQUIRED_MESSAGE;
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+			this.isSelectionForceChanged = true;			
+			this.caTaskPlanGrid.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
+		}
     }
 
 	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, isButtonClicked: boolean = false, isFromDateExtension: boolean = false): Promise<void> {

@@ -11,10 +11,11 @@ import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipT
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 @Injectable()
 export class IpInspectIdentService {
     locus: string;
-    constructor ( public angularDataService: AngularDataService) {}
+    constructor ( public angularDataService: AngularDataService, public domain: IpInspectDomain) {}
 
 
     saveIPInspectDTO(params: IPInspectionResponseDTO) {
@@ -465,6 +466,21 @@ export class IpInspectIdentService {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "customerNumber",
+                "ngClickEventName":  "openCustomerFind",
+                "ngChangeEventName": "valChanged",
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService),
+            },
+            {
+                "id":                "customerName",
+                "maxlength":         80,
+                "elementType":       "mixedcasesearchableinputnouserentry",
+                "displayLabelID":    "CUSTOMER_NAME",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "customerName",
                 "ngClickEventName":  "openCustomerFind",
                 "ngChangeEventName": "valChanged"
             },

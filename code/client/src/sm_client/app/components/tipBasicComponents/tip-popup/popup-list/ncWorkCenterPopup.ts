@@ -51,7 +51,7 @@ export const ncWorkCenterPopup: TipPopupUiElement = {
                         "cssClass":             "col-sm-9 form-control",
                         "cssClassLabel":        "col-sm-3 text-nowrap",
                         "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
-                        "cssStyleParent":       {'margin-left': '-35px', 'width': '779px', 'padding-right': '0'},
+                        "cssStyleParent":       {'margin-left': '-35px', 'width': '778px', 'padding-right': '0'},
                         "cssStyleLabel":        {'margin-top': '5px'},
                         "cssStyle":             {'margin-left': '10px', 'width': '550px'},
                         "iconPosition":         "icon-position-4"

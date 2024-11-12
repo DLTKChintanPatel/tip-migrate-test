@@ -533,6 +533,15 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || this.domain.copyRecordWIP  || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
     }
 
+    disableFldForStorageLocationAssetNumber(){
+        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' 
+            || this.domain.isScreenReadOnly 
+            || !this.domain.currentSelectedIM 
+            || this.domain.copyRecordWIP  
+            || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord)
+            || (this.record.inventoryStatus && this.record.inventoryStatus == 'OUT') );
+    }
+
     disableFldBasedOnConditionForReceiver() {
         return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || this.record.tcmInventoryPk > 0 || this.domain.copyRecordWIP  || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
     }
@@ -1758,6 +1767,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         };
         return this.tipDownloadFileComponent
                    .downloadFileFromServer({method: 'PUT', name: 'label/printBondingMaterialLabel', fields: params});
+    }
+
+    disableAdjustButton() {
+        return (this.disableEditRecord() || this.domain.newRecord);
     }
 
 

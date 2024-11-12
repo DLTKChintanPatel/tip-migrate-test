@@ -281,7 +281,8 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClass":             "col-sm-8",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":       {"padding-right": "55px"}
+                "cssStyleParent":       {"padding-right": "55px"},
+                "cssStyleLabel":        {"padding-right": "3px"}, 
             },
             {
                 "id":                   "ncDisPop9InspectionCode",
@@ -297,7 +298,8 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClass":             "col-sm-8",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":       {"float": "right", "padding-right": "55px"}
+                "cssStyleParent":       {"float": "right", "padding-right": "55px"},
+                "cssStyleLabel":        {"padding-right": "3px"},   
             },
             {
                 "id":                   "ncDisPop9SupPartQuery",

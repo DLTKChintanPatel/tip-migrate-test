@@ -13,7 +13,7 @@ import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/data
 import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 
@@ -231,6 +231,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
             this.contentEdited = true;
             this.valueChanged();
         }
+        this.hideInsertFieldModalFindForm();
     }
 
     valueChanged() {
@@ -911,6 +912,10 @@ export class NotificationTemplateFindFormComponent implements OnInit {
 
     isOkDisable() {
         return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    hideInsertFieldModalFindForm(): void {
+        hideModal(this.insertFieldModalFindForm.nativeElement);
     }
 }
 

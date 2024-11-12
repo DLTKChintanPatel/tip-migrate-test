@@ -142,7 +142,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         };
         treeListConfig.onSelectionChanged = (e) => {
             if (!this.popupCodeSetupDataEdited) {
-                this.selectedPopupCode = e.selectedRowsData[0];
+                this.selectedPopupCode = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : this.selectedPopupCode;
                 this.selectedPopupCodeIndex = this.popupCodeSetupGridData.indexOf(e.selectedRowsData[0]);
             } else {
                 e.component.selectRows( [this.selectedPopupCode], false);

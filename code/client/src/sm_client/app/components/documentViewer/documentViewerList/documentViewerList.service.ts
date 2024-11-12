@@ -7,6 +7,8 @@ import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTyp
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { TipTreeListColumn } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { Observable } from 'rxjs';
+import { GSetupDTO } from 'src/sm_client/app/common/dataservice/dto/gSetupDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +26,7 @@ export class DocumentViewerListService {
 		return this.angularDataService.getDMFamilyViewerList(request).pipe(map(result => result.body));
 	}
 
-    getDmViewerGridConfigFromGSetup(params) {
+    getDmViewerGridConfigFromGSetup(params): Observable<GSetupDTO> {
         return this.angularDataService.getDmViewerGridConfigFromGSetup(params).pipe(
             map(response => response.body)
         );
