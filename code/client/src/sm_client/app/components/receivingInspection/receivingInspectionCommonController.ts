@@ -1796,15 +1796,15 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
-            if(this.domain.isInitiationCompleting) {
-                this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
-            } else if(this.domain.isInitiationStarted) {
-                this.loadCriteriaBeforeInitiation();
-            } else if (this.performNextStep) {
+            if (this.performNextStep) {
                 if (objectIsEmpty(this.domain.performNextStepParams)) {
                     this.domain.performNextStepParams = [];
                 }
                 this.performNextStep(...this.domain.performNextStepParams);
+            } else if(this.domain.isInitiationCompleting) {
+                this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
+            } else if(this.domain.isInitiationStarted) {
+                this.loadCriteriaBeforeInitiation();
             }
         }
     }
@@ -1846,15 +1846,15 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
-            if(this.domain.isInitiationCompleting) {
-                this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
-            } else if(this.domain.isInitiationStarted) {
-                this.loadCriteriaBeforeInitiation();
-            } else if (this.performNextStep) {
+            if (this.performNextStep) {
                 if (objectIsEmpty(this.domain.performNextStepParams)) {
                     this.domain.performNextStepParams = [];
                 }
                 this.performNextStep(...this.domain.performNextStepParams);
+            } else if(this.domain.isInitiationCompleting) {
+                this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
+            } else if(this.domain.isInitiationStarted) {
+                this.loadCriteriaBeforeInitiation();
             }
         }
     }
