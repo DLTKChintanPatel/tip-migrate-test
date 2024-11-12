@@ -210,10 +210,7 @@ export class DefectCodeListService {
               "caption":   lang.DATE_REVISED
           }
       ];
-      if (!self.userData.licenseInfo.fleetManagement) {
-          let index = columns.findIndex((column: any) => column.dataField == 'appliesToMtbfReporting');
-          columns.splice(index, 1);
-      }
+    
       return columns;
   }
 }

@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
+import com.tiptech.tipqadatamodel.domain.AmMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmPfCodes;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
@@ -106,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
@@ -121,12 +123,16 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAmTypeToPfCodeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -212,6 +218,7 @@ import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -392,6 +399,18 @@ public class AuditService {
     @Autowired
     private DMDocumentService dmDocumentService;
 
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
+    @Autowired
+    private TipPopupMapUtilService tipPopupMapUtilService;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
     }
@@ -533,6 +552,15 @@ public class AuditService {
         return response;
     }
 
+    public List<AmMarineLocationPopup> getAmMarineLocationData(AmRecord amRecord) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+        TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue()
+                ,amRecord.getAmsn(), null, true, amRecord.getBusinessUnit());
+       List<AmMarineLocationPopup> amMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(AmMarineLocationPopup.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(tipPopupRequestDTO),
+                "amsn", tipPopupRequestDTO.getModuleSn());
+        return amMarineLocationPopupList;
+    }
+
     public CreateOrUpdateAuditRequestDTO createOrUpdateAudit(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         CreateOrUpdateAuditRequestDTO request = req;
         boolean isCompleting = false;
@@ -553,6 +581,14 @@ public class AuditService {
 //                        return req;
 //                    }
                     if("C".equals(request.getAmRecord().getAuditStatus()) && !"C".equals(amRecord.getAuditStatus())){
+                        List<AmMarineLocationPopup> amMarineLocationPopupList = getAmMarineLocationData(request.getAmRecord());
+                        List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+                        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+                        if ("M".equals(amType.getTypeCostPopup()) && "T".equals(amType.getPopupComplete()) && amMarineLocationPopupList.size() == 0) {
+                            req.setMessage("POPUP_MUST_COMPELETE_BEFORE_COMPLETION");
+                            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                            return req;
+                        }
                         request.getAmRecord().setDateCompleted(dateUtils.getCurrentUTCDate());
                         isCompleting = true;
                     }
@@ -634,59 +670,70 @@ public class AuditService {
         return req;
     }
 
-    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws Exception {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
         String businessUnit = amRecord.getBusinessUnit();
         ValidationType validation = ValidationType.Off;
 
-        validation = ValidationType.fromString(amType.getSupplierValidate());
+        List<String> screensForUILayout = new ArrayList<>();
+        screensForUILayout.add("auditIdentification");
+        screensForUILayout.add("auditResult");
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(amType.getAuditTypeCode(), amType.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
+
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSupplierValidate());
         resultPair = validationService.validateSupplier(amRecord.getSupplier(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("SUPPLIER", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getSiteCodeValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSiteCodeValidate());
         resultPair = validationService.validateSupplierSite(amRecord.getSiteCode(), businessUnit, validation, amRecord.getSupplier());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("SITE_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getLocationValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("siteCode")? "O" : amType.getLocationValidate());
         resultPair = validationService.validateLocation(amRecord.getLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.AM, "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("LOCATION_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getFactoryValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("factoryCode")? "O" : amType.getFactoryValidate());
         resultPair = validationService.validateFactory(amRecord.getFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.AM);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("FACTORY_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("programCode")? "O" : amType.getProgramValidate());
         resultPair = validationService.validateProgram(amRecord.getProgramCode(), businessUnit, validation, "F", "", "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("PROGRAM_CODE", validation.getText(), amRecord.getProgramCode()));
         }
 
-        validation = ValidationType.fromString(amType.getCustomerValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber")? "O" : amType.getCustomerValidate());
         resultPair = validationService.validateCustomer(amRecord.getCustomerNumber(), businessUnits, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), amRecord.getProgramCode()));
+            fails.add(new ValidationResponse("CUSTOMER", validation.getText(), amRecord.getProgramCode()));
         }
 
-        validation = ValidationType.fromString(amType.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("project")? "O" : amType.getProjectValidate());
         resultPair = validationService.validateProject(amRecord.getProject(), businessUnit, validation, "F", amRecord.getProgramCode());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("PROJECT", validation.getText(), amRecord.getProgramCode()));
         }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-        validation = ValidationType.fromString(amType.getFracasValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fracasIdentifier")? "O" : amType.getFracasValidate());
         resultPair = validationService.validateFracasIdentifier(amRecord.getFracasIdentifier(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("FRACAS_IDENTIFIER", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName")? "O" : amType.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(amRecord.getCustomerNumber(), amRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), null));
         }
 
         String tempMessage = "";
@@ -4085,6 +4132,52 @@ public class AuditService {
         dmWhereUsedDTOList.add(dmWhereUsedDTO);
         dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
         dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
+    }
+
+    public TipPopupRequestResponseDTO getAmMarineLocationPopupData(TipPopupRequestDTO request){
+        List<AmMarineLocationPopup> amMarineLocationPopupList = codeMaintenanceUtilDAO.getTipPopupData(AmMarineLocationPopup.class,
+                tipPopupMapUtilService.getCommonAmPopupDataFetchMap(request),
+                "amsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (ListUtils.isListNullOrEmpty(amMarineLocationPopupList) && !request.isFromReport()) {
+            AmMarineLocationPopup amMarineLocationPopup = new AmMarineLocationPopup();
+            setDefaultValForAaMarineLocationPopup(amMarineLocationPopup,request);
+            amMarineLocationPopupList.add(amMarineLocationPopup);
+        }
+        pupulateAmMarineLocationComment(amMarineLocationPopupList);
+        response.setAmMarineLocationPopupList(amMarineLocationPopupList);
+        return response;
+    }
+
+    public void setDefaultValForAaMarineLocationPopup(AmMarineLocationPopup amMarineLocationPopup, TipPopupRequestDTO request) {
+        amMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
+        if (!request.isFromReport()) {
+            amMarineLocationPopup.setAmsn(request.getModuleSn());
+            amMarineLocationPopup.setAftForwardFrame("N");
+            amMarineLocationPopup.setPortCentStarbFrame("N");
+            amMarineLocationPopup.setAboveBelowDeckLevel("N");
+            amMarineLocationPopup.setBusinessUnit(userInfo.getBusinessUnit());
+        }
+    }
+
+    public void pupulateAmMarineLocationComment( List<AmMarineLocationPopup> amMarineLocationPopupList) {
+        for (AmMarineLocationPopup amMarineLocationPopup : amMarineLocationPopupList) {
+            if (amMarineLocationPopup.getLocationCommentMtsn() != null && amMarineLocationPopup.getLocationCommentMtsn() > 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("AM", "A", amMarineLocationPopup.getLocationCommentMtsn(), amMarineLocationPopup.getBusinessUnit());
+                amMarineLocationPopup.setCommentsText(memoService.getMemoText(memoRequestDTO, amMarineLocationPopup.getBusinessUnit()).getText());
+            }
+        }
+    }
+
+    public BaseDTO saveAmMarineLocationPopupData(TipPopupRequestResponseDTO request) {
+        List<AmMarineLocationPopup> amMarineLocationPopupList = request.getAmMarineLocationPopupList();
+        for (AmMarineLocationPopup amMarineLocationPopup: amMarineLocationPopupList) {
+            amMarineLocationPopup.setWhoModified(userInfo.getLoginId());
+            amMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            amMarineLocationPopup.setLocationCommentMtsn((memoService.saveMemo(request.getModuleType(), amMarineLocationPopup.getBusinessUnit(), amMarineLocationPopup.getCommentsText(), 0L)));
+        }
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getAmMarineLocationPopupList());
+        return new BaseDTO();
     }
 }
 

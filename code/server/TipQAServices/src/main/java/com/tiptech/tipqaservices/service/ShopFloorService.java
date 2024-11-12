@@ -738,9 +738,11 @@ public class ShopFloorService {
         if (!isNull(pass) && pass.size() > 0) {
             logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + pass.size());
         }
+        List<WorkOrderOperationsResponseDTO> operationListForAllWorkOrders = workOrderDAO.getWorkOrderOperationsItems(
+                pass.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList()), userInfo.getBusinessUnit(), businessUnitList, pass.size() == 1 ? pass.get(0).getRouteRev() : 0L, false, 0, showBatchOp, null, qOptions);
         for(SFEWorkOrderDTO workOrderData : pass) {
-            List<WorkOrderOperationsResponseDTO> operationListByWoTemp = workOrderDAO.getWorkOrderOperationsItems(
-                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp, null, qOptions);
+            List<WorkOrderOperationsResponseDTO> operationListByWoTemp = operationListForAllWorkOrders.stream().filter(rec ->
+                    rec.getWorkOrder().equals(workOrderData.getWorkOrder())).collect(Collectors.toList());
             List<WorkOrderOperationsResponseDTO> operationListByWo = new ArrayList<>();
             // Filtering operation list for dashboard queries
             if (isFromDashboard && isShowRouteOperations) {
@@ -6419,7 +6421,7 @@ public class ShopFloorService {
                 hostTrans.setLocatorId(material.getLocatorId());
                 hostTrans.setDateModified(today);
                 hostTrans.setInvAbbrev(material.getInvAbbr());
-                hostTrans.setPersonnelId(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userDAO.getPersonnelId(userInfo.getLoginId()));
+                hostTrans.setPersonnelId(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? userDAO.getPersonnelId(request.getTransactedBy()) : userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
                 hostTrans.setInspBy(!StringHelper.isNullorEmpty(request.getTransactedBy()) ? request.getTransactedBy() : userInfo.getLoginId());
                 hostTrans.setLineNumber(TipUtils.convertStringToLong(request.getLineNumber()));
@@ -6983,6 +6985,7 @@ public class ShopFloorService {
     public BaseDTO validateRecordAssetInput(RecordAssetNumberValidationRequestDTO request) {
         BaseDTO response = new BaseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getAssetNumber(), "A");
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if(gtMaster == null) {
             response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
             return  response;
@@ -7020,7 +7023,7 @@ public class ShopFloorService {
             return  response;
         }
 
-        GtStatus gtStatus = toolDAO.getToolStatus(gtMaster.getGtStatusCode(), gtMaster.getBusinessUnit());
+        GtStatus gtStatus = toolDAO.getToolStatus(gtMaster.getGtStatusCode(), businessUnits);
         if (gtStatus != null && "T".equals(gtStatus.getPreventModUsage())) {
             String message = PropertyUtil.getString("ASSET_NUMBER_HAS_ASSET_STATUS_THAT_PREVENTS_USE");
             message = message.replace("%1%", gtStatus.getGtStatusCode());

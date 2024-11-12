@@ -54,6 +54,7 @@ import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGrou
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { GProcessCodeResponseDTO } from "../../common/dataservice/dto/gProcessCodeResponseDTO.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
+import { populateCustomerName } from "../../utils/customerUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -2528,6 +2529,21 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":     this.newRec,
                 "bindValue":      "customerNumber",
                 "ngClickEvent":   this.openCustomerFind.bind(this),
+                "ngBlurEvent":    () => populateCustomerName(this.newRec, this.angularDataService),
+            
+            },
+            {
+                "id":               "customerName",
+                "maxlength":        80,
+                "elementType":      "mixedcasesearchableinputnouserentry",
+                "displayLabelID":   "CUSTOMER_NAME",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSource":       this.newRec, 
+                "bindValue":        "customerName",
+                "ngClickEvent":     this.openCustomerFind.bind(this),
             
             },
             {
@@ -4199,9 +4215,11 @@ export class IpInspectCommonController extends BaseComponentController {
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent): void {
         if (selectedRows && selectedRows.length > 0) {
             if (this.domain.eventScope == "ipCreateModal") {
-                this.newRec.customerNumber = selectedRows[0].customer;;
+                this.newRec.customerNumber = selectedRows[0].customer;
+                this.newRec.customerName = selectedRows[0].customerName;
             } else {
-                this.domain.inspectDetails.ipRec.customerNumber = selectedRows[0].customer;;
+                this.domain.inspectDetails.ipRec.customerNumber = selectedRows[0].customer;
+                this.domain.inspectDetails.ipRec.customerName = selectedRows[0].customerName;
                 this.valChanged();
             }
         }

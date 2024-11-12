@@ -928,5 +928,12 @@ public class DateUtils {
         return calendar.getTime();
     }
 
+    public Date formatToCurrentBuTimeZoneTime(Date date, String businessUnit) {
+        date = removeTime(date);
+        Date currentBuTimeZoneDate = getCurrentBuTimeZoneDate(businessUnit);
+
+        return addDateTimeToNextDate(currentBuTimeZoneDate,date);
+    }
+
 }
 

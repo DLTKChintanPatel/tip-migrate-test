@@ -312,23 +312,21 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         };
         let exportButtonIndex = gridConfig.toolbar.items.findIndex(item => item === "exportButton");
         gridConfig.toolbar.items[exportButtonIndex] = exportButtonSettings;
-        if (this.userData.licenseInfo.fleetManagement) {
-            let settings: any = {
-                "location": "after" as ToolbarItemLocation,
-                "widget":   "dxButton" as ToolbarItemComponent,
-                "options":  {
-                    "hint":     this.vari[0].CONDITIONAL_FORMATTING,
-                    "disabled": false,
-                    "icon":     "fa fa-dashboard",
-                    "onClick":  () => {
-                        this.openConditionalFormattingModal();
-                    },
-                    "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
-                    }
+        let settings: any = {
+            "location": "after" as ToolbarItemLocation,
+            "widget":   "dxButton" as ToolbarItemComponent,
+            "options":  {
+                "hint":     this.vari[0].CONDITIONAL_FORMATTING,
+                "disabled": false,
+                "icon":     "fa fa-dashboard",
+                "onClick":  () => {
+                    this.openConditionalFormattingModal();
+                },
+                "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
                 }
-            };
-            gridConfig.toolbar.items.unshift(settings);
-        }
+            }
+        };
+        gridConfig.toolbar.items.unshift(settings);
         return gridConfig;
     }
 

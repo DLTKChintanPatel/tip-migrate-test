@@ -461,10 +461,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                     //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list
                     let tempMenuItemAccessList = [ 860, 861, 939 ];
                     let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
-                    if (!this.userData.licenseInfo.fleetManagement) {
-                        let filteredOut = [ 'frmSnLogEvents', 'frmSnEvents', 'frmMTBFReporting' ];
-                        filterMenuItemAccessList = filterMenuItemAccessList.filter(element => !filteredOut.includes(element.menuItem));
-                    }
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList as ExtendedAcMenuItemDTO[]);
                     this.currentGridResults = this.menuItemAccessGridData;
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);

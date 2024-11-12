@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -59,6 +60,28 @@ public class SrPnCertAudit  extends DomainBase {
        this.pnCertRevCode = pnCertRevCode;
        this.skipLotApproved = skipLotApproved;
        this.mfgPartNumber = mfgPartNumber;
+    }
+
+    public SrPnCertAudit(Object [] item) {
+        int index = 0;
+        this.setSrPnCertAuditPk((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+        index++;
+        this.setSupplierNumber((String) item[index++]);
+        this.setPartNumber((String) item[index++]);
+        this.setCertificationFlag((String) item[index++]);
+        this.setLoginId((String) item[index++]);
+        this.setChangeDate((Date) item[index++]);
+        this.setBusinessUnit((String) item[index++]);
+        this.setSiteCode((String) item[index++]);
+        this.setPnCertMtsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setPnCertAttachmentGrp((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+        index++;
+        this.setRecordStatus((String) item[index++]);
+        this.setPnCertRevCode((String) item[index++]);
+        this.setSkipLotApproved((String) item[index++]);
+        this.setMfgPartNumber((String) item[index++]);
+        this.setHostOrganization((String) item[index]);
     }
    
     public long getSrPnCertAuditPk() {

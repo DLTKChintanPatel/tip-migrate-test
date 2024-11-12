@@ -11,5 +11,5 @@ export interface GItemMasterIntControl {
     lifeLimitWarnAt?: number;
     whoModified?: string;
     dateModified?: string;
-    revision?: number;
+    itemMasterRevision?: number;
 }
