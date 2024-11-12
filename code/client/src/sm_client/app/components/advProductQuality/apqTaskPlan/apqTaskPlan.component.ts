@@ -13,7 +13,7 @@ import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTaskPlanService } from "./apqTaskPlan.svc";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { compareDateWithoutTime, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -627,9 +627,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     failedRowData = row;
                 }
             } 
-            
-            const requireDateExtendedReason = (!listNullOrEmpty(this.taskPlanGridDataCopy) && this.taskPlanGridDataCopy.length >= index - 1)
-                                                ? (compareDateWithoutTime(this.taskPlanGridDataCopy[index].dateExtended, row.dateExtended) != 0)
+
+			const taskCopy = listNullOrEmpty(this.taskPlanGridDataCopy) 
+							? null 
+							: this.taskPlanGridDataCopy.find(copy => row.tpsn === copy.tpsn);
+            const requireDateExtendedReason = (!isObjectNullOrEmpty(taskCopy) && row.tpsn != 0)
+                                                ? (compareDateWithoutTime(taskCopy.dateExtended, row.dateExtended) != 0)
                                                 : !isNullOrEmpty(row.dateExtended);
 
             if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
