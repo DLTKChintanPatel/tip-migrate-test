@@ -1733,13 +1733,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         let message = this.getVariMessage("NONCONFORMANCE_SPLIT_ONE_OR_MORE_NC_LETTER").replace('%1%', linesWithTaskPlan);
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.domain.migrateTaskPlan = true;
+                                this.domain.copyNcTaskPlan = true;
                             }
                             this.ncLetterSplit(selected, newNcQty);
                         });
 
                     } else if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "A") {
-                        this.domain.migrateTaskPlan = true;
+                        this.domain.copyNcTaskPlan = true;
                         let message = this.getVariMessage("NONCONFORMANCE_SPLIT_AUTO");
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {   
                             this.ncLetterSplit(selected, newNcQty);
@@ -1763,6 +1763,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         params.splitList = selected;
         params.newNcQuantity = newNcQty;
+        params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
         this.nonconformanceService.splitNcLetter(params).subscribe(data => {
             $log.info("splitNcLetter result: ", data);
             if (data.message) {
