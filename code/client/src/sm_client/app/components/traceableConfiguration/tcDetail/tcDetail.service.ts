@@ -2202,14 +2202,14 @@ export class TcDetailService {
     }
 
     async rowUpdating(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): Promise<void> {
-        $log.info( 'rowUpdating:e', e );
+        $log.info('rowUpdating:e', e);
 
-        if ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) {
+        if (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "") {
             e.newData.validateSerialNumber = true;
             thisScope.skipLowerLevelValidation = false;
         }
 
-        if ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) {
+        if (e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") {
             e.newData.validatePartNumber = true;
             e.newData.validateSerialNumber = true;
             thisScope.skipLowerLevelValidation = false;
@@ -2217,59 +2217,59 @@ export class TcDetailService {
             e.newData.validatePartNumber = false;
         }
 
-        if ( e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "" ) {
+        if (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "") {
             e.newData.validateHeatCode = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateHeatCode = false;
         }
 
-        if ( e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "" ) {
+        if (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "") {
             e.newData.validateLotCode = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateLotCode = false;
         }
 
-        if ( e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "" ) {
+        if (e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "") {
             e.newData.validateTraceCode = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateTraceCode = false;
         }
 
-        if ( e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "" ) {
+        if (e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "") {
             e.newData.validateDateCode = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateDateCode = false;
         }
 
-        if ( e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "" ) {
+        if (e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "") {
             e.newData.validateWorkOrder = e.oldData.traceByWorkOrder == 'T';
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateWorkOrder = false;
         }
 
-        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
+        if (e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "") {
             e.newData.validateReceiverNumber = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateReceiverNumber = false;
         }
 
-        if ( e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration === null && e.oldData.shelfLifeExpiration !== null ) {
+        if (e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration === null && e.oldData.shelfLifeExpiration !== null) {
             thisScope.skipLowerLevelValidation = false;
         }
         e.newData.validateShelfLifeExpire = e.oldData.validateShelfLifeExpire === false ? false : e.oldData.traceByShelfLife == 'T';
 
-        if ( e.newData.shelfLifeWipExpiration || e.newData.shelfLifeWipExpiration === null && e.oldData.shelfLifeWipExpiration !== null ) {
+        if (e.newData.shelfLifeWipExpiration || e.newData.shelfLifeWipExpiration === null && e.oldData.shelfLifeWipExpiration !== null) {
             thisScope.skipLowerLevelValidation = false;
         }
         e.newData.validateShelfLifeWipExpire = e.oldData.validateShelfLifeWipExpire !== false;
 
-        if ( e.newData.inventoryItemNumber || e.newData.inventoryItemNumber === "" && e.oldData.inventoryItemNumber !== "" ) {
+        if (e.newData.inventoryItemNumber || e.newData.inventoryItemNumber === "" && e.oldData.inventoryItemNumber !== "") {
             e.newData.validateInventoryItemNumber = e.oldData.traceByInventoryItemNumber == 'T';
             thisScope.skipLowerLevelValidation = false;
         } else {
@@ -2280,37 +2280,37 @@ export class TcDetailService {
             return;
         }
 
-        if ( e.newData.llSerialNumber === undefined ) {
+        if (e.newData.llSerialNumber === undefined) {
             e.newData.llSerialNumber = e.oldData.llSerialNumber;
         }
-        if ( e.newData.lotCode === undefined ) {
+        if (e.newData.lotCode === undefined) {
             e.newData.lotCode = e.oldData.lotCode;
         }
-        if ( e.newData.heatCode === undefined ) {
+        if (e.newData.heatCode === undefined) {
             e.newData.heatCode = e.oldData.heatCode;
         }
-        if ( e.newData.traceCode === undefined ) {
+        if (e.newData.traceCode === undefined) {
             e.newData.traceCode = e.oldData.traceCode;
         }
-        if ( e.newData.dateCode === undefined ) {
+        if (e.newData.dateCode === undefined) {
             e.newData.dateCode = e.oldData.dateCode;
         }
-        if ( e.newData.llPartNumber === undefined ) {
+        if (e.newData.llPartNumber === undefined) {
             e.newData.llPartNumber = e.oldData.llPartNumber;
         }
-        if ( e.newData.inventoryItemNumber === undefined ) {
+        if (e.newData.inventoryItemNumber === undefined) {
             e.newData.inventoryItemNumber = e.oldData.inventoryItemNumber;
         }
-        if ( e.newData.workOrder === undefined ) {
+        if (e.newData.workOrder === undefined) {
             e.newData.workOrder = e.oldData.workOrder;
         }
-        if ( e.newData.receiverNumber === undefined ) {
+        if (e.newData.receiverNumber === undefined) {
             e.newData.receiverNumber = e.oldData.receiverNumber;
         }
-        if ( e.newData.shelfLifeExpiration === undefined ) {
+        if (e.newData.shelfLifeExpiration === undefined) {
             e.newData.shelfLifeExpiration = e.oldData.shelfLifeExpiration;
         }
-        if ( e.newData.shelfLifeWipExpiration === undefined ) {
+        if (e.newData.shelfLifeWipExpiration === undefined) {
             e.newData.shelfLifeWipExpiration = e.oldData.shelfLifeWipExpiration;
         }
 
@@ -2476,26 +2476,26 @@ export class TcDetailService {
         let warningStringShelf = "";
         let warningStringShelfWip = "";
         let warningStringSnPnCombo = "";
-        if ( inValidSnPnCombination ) {
+        if (inValidSnPnCombination) {
             this.addClassToGridCells(thisScope.tcLowerLevelGrid, rowKey, ["llSerialNumber", "llPartNumber"], "tip-red-background");
             let message = thisScope.getVariMessage('THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE') + " \n";
             thisScope.showMessageBox(message, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowKey, "llSerialNumber");
             });
-        } else if ( errorString ) {
+        } else if (errorString) {
             for (let key in errorString) {
                 invalidFields += ", " + thisScope.getVariMessage(key);
                 invalidFieldsArray.push(key);
             }
         }
-        if ( invalidFields.length > 0 ) {
+        if (invalidFields.length > 0) {
             invalidFields = invalidFields.slice(2);
             thisScope.warningMessage = thisScope.getVariMessage('FOLLOWING_FIELDS_ARE_INVALID') + invalidFields;
             thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowKey, this.dataFieldMap[invalidFieldsArray[0]]);
             });
-            this.showFailedCellRed( invalidFieldsArray, rowKey, thisScope.tcLowerLevelGrid );
-        } else if ( warningString && !inValidSnPnCombination ) {
+            this.showFailedCellRed(invalidFieldsArray, rowKey, thisScope.tcLowerLevelGrid);
+        } else if (warningString && !inValidSnPnCombination) {
             for (let key in warningString) {
                 if (key == "SN_PN_COMBO") {
                     warningStringSnPnCombo = thisScope.getVariMessage('THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE');
@@ -2529,15 +2529,15 @@ export class TcDetailService {
                 }
                 thisScope.warningMessageYesNo += warningStringShelfWip;
             }
-            if ( notFoundFields.length > 0) {
+            if (notFoundFields.length > 0) {
                 notFoundFields = notFoundFields.slice(2);
                 if (thisScope.warningMessageYesNo.length) {
                     thisScope.warningMessageYesNo += "\n";
                 } else {
                     this.focusId = this.dataFieldMap[notFoundFieldsArray[0]];
                 }
-                thisScope.warningMessageYesNo += thisScope.getVariMessage('FOLLOWING_FIELDS_ARE_NOT_FOUND').replace( "%1%", notFoundFields );
-                this.showFailedCellYellow( notFoundFieldsArray, rowKey, thisScope.tcLowerLevelGrid );
+                thisScope.warningMessageYesNo += thisScope.getVariMessage('FOLLOWING_FIELDS_ARE_NOT_FOUND').replace("%1%", notFoundFields);
+                this.showFailedCellYellow(notFoundFieldsArray, rowKey, thisScope.tcLowerLevelGrid);
             }
             if (thisScope.warningMessageYesNo.length) {
                 if (notFoundFields.length == 0) {
