@@ -3218,10 +3218,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.dataModified();
     }
 
-    clickApplyChanges () {
-        return this.validateCustomElementRequiredFields(true, false, this.domain.snSetup.validateConfigAfterChange !== 'T').then(result => {
+    clickApplyChanges(): void {
+        if (!this.tcDetailService.validateConfigAfterChange(this)) {
+            return;
+        }
+        this.validateCustomElementRequiredFields(true, false, this.domain.snSetup.validateConfigAfterChange !== 'T').then(result => {
             if (result) {
-                return this.clickApplyChangesAction();
+                this.clickApplyChangesAction();
             }
         });
     }
@@ -6021,7 +6024,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return validated;
     }
 
-    validateCustomElementRequiredFields(onlyLowerLevel, onlyUpperLevel, onlyToleranceVal, onlyRequiredVal?:any) {
+    validateCustomElementRequiredFields(onlyLowerLevel, onlyUpperLevel, onlyToleranceVal, onlyRequiredVal?:any): Promise<boolean> {
         this.onlyToleranceVal = onlyToleranceVal ? true : false;
         this.onlyRequiredVal = onlyRequiredVal ? true : false;
         this.toleranceValidationWarningMessages = [];
@@ -6056,7 +6059,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    showToleranceWarningMessages() {
+    showToleranceWarningMessages(): Promise<boolean> {
         if (this.toleranceValidationWarningMessages.length == 0) {
             return Promise.resolve(true);
         } else {
