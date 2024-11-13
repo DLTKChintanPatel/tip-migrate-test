@@ -28,14 +28,10 @@ BEGIN
 	-- ----------------------------------------------------------------------
 	
     	BEGIN
-			UPDATE AC_IDS 
-			SET FIRSTNAME = TRIM(FIRSTNAME);
-		END; 
-		
-
-		BEGIN
-			UPDATE AC_IDS 
-			SET LASTNAME = TRIM(LASTNAME); 
+			UPDATE AC_IDS SET FIRSTNAME = LTRIM(RTRIM(FIRSTNAME));
+			UPDATE AC_IDS SET LASTNAME = LTRIM(RTRIM(LASTNAME)); 
+			UPDATE AC_IDS_AUDIT SET FIRSTNAME = LTRIM(RTRIM(FIRSTNAME)); 
+			UPDATE AC_IDS_AUDIT SET LASTNAME = LTRIM(RTRIM(LASTNAME));
 		END
 
 	-- ----------------------------------------------------------------------
