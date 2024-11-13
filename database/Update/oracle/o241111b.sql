@@ -32,6 +32,8 @@ BEGIN
             -- ----------------------------------------------------------------------
            UPDATE AC_IDS SET FIRSTNAME = TRIM(FIRSTNAME);
 		   UPDATE AC_IDS SET LASTNAME = TRIM(LASTNAME);
+           UPDATE AC_IDS_AUDIT SET FIRSTNAME = TRIM(FIRSTNAME);
+		   UPDATE AC_IDS_AUDIT SET LASTNAME = TRIM(LASTNAME);
 
             -- ----------------------------------------------------------------------
             -- This EXECUTE MUST be here to prevent this batch from running again
