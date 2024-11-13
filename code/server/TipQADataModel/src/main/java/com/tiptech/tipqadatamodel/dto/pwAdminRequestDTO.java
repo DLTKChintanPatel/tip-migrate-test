@@ -32,11 +32,11 @@ public class pwAdminRequestDTO extends BaseRequestDTO{
         this.message = message;
     }
 
-    public boolean getForDmViewerQuery() {
+    public Boolean getForDmViewerQuery() {
         return forDmViewerQuery;
     }
 
-    public void setForDmViewerQuery(boolean forDmViewerQuery) {
+    public void setForDmViewerQuery(Boolean forDmViewerQuery) {
         this.forDmViewerQuery = forDmViewerQuery;
     }
     
