@@ -22,6 +22,7 @@ import { UIRouter } from '@uirouter/core';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
@@ -75,7 +76,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     !listNullOrEmpty(this.domain.getCurrentGridResults()) ? false : true,
             "addCol":       this.addCol
         };
 
