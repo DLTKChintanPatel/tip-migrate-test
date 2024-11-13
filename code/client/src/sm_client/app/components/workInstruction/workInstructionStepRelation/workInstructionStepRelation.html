@@ -29,7 +29,7 @@
 </div>
 <div style="height: 750px; width: 100%">
     <as-split direction="horizontal">
-        <as-split-area minSize="10" [visible]="firstPaneVisible" [order]="0">
+        <as-split-area minSize="10" [order]="0" [visible]="firstPaneVisible">
             <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
                 <div class="white-bk">
                     <div class="row">
@@ -46,7 +46,7 @@
                 </div>
             </div>
         </as-split-area>
-        <as-split-area minSize="10" [visible]="secondPaneVisible" [order]="2">
+        <as-split-area minSize="10" [order]="2" [visible]="secondPaneVisible">
             <div class="Header-drawable-wrapper">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="active" style="max-width:18em">

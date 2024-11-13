@@ -2916,7 +2916,9 @@ import { DmWhereUsedChangeRequestDTO } from './dto/dmWhereUsedChangeRequestDTO.m
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
-
+import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
+import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
+import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 @Injectable({
@@ -13512,5 +13514,13 @@ saveOrUpdateAccessControlModule(params) {
 
     downloadSupplierMasterReportReport(params: GVendorRequestDTO) {
         return this.doPut<NcKeyTaskDataResponseDTO>('supplierMasterReport', params);
+    }
+    
+    getSplitterSettings(params: GetSplitterSettingsRequestDTO) {
+        return this.doPut<SplitterSettingsDTO>("getSplitterSettings", params);
+    }
+
+    setSplitterSettings(params: SplitterSettingsDTO) {
+        return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
     }
 }
