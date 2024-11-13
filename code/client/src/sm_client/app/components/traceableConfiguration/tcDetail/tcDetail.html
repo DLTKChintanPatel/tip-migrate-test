@@ -1383,7 +1383,7 @@
 
 <ng-template #llPartNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.llPartNumber" [maxLength]="50"
+        <dx-text-box [value]="options.value" [maxLength]="50"
                      [inputAttr]="{'style': 'text-transform: uppercase'}"
                      (onValueChanged)="partNumberValueChanged($event, options)"
                      >
@@ -1405,7 +1405,7 @@
 <ng-template #traceCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.traceCode" [maxLength]="60"
+            [value]="options.value" [maxLength]="60"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="traceCodeValueChanged($event, options)"
         ></dx-text-box>
@@ -1422,7 +1422,7 @@
 <ng-template #inventoryItemNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.inventoryItemNumber" [maxLength]="60"
+            [value]="options.value" [maxLength]="60"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
         ></dx-text-box>
@@ -1438,7 +1438,7 @@
 <ng-template #containerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box
-            [value]="options.data.container" [maxLength]="50"
+            [value]="options.value" [maxLength]="50"
             (onValueChanged)="containerValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1458,7 +1458,7 @@
 <ng-template #workOrderEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.workOrder" [maxLength]="50"
+            [value]="options.value" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="workOrderValueChanged($event, options)"
         ></dx-text-box>
@@ -1484,7 +1484,7 @@
 <ng-template #receiverNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.receiverNumber" [maxLength]="50"
+            [value]="options.value" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="receiverNumberValueChanged($event, options)"
             (onFocusOut) ="receiverNumberFocusOut($event,options)"
@@ -1507,7 +1507,7 @@
     <div class="cell-findform-editbox"
     [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByUid, options.data.llComponentType)}">
         <dx-text-box 
-            [value]="options.data.storedUid" [maxLength]="90"
+            [value]="options.value" [maxLength]="90"
             (onValueChanged)="storedUidValueChanged($event, options)"
         ></dx-text-box>
     </div>
