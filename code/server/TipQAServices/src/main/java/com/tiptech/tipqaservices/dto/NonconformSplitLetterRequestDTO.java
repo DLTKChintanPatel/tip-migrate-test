@@ -19,6 +19,7 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
     private List<Ncline> splitList;
     private boolean splitFromDisposition;
     private BigDecimal newNcQuantity;
+    private boolean copyNcTaskPlan;
     
     public NonconformSplitLetterRequestDTO() {}
 
@@ -61,6 +62,10 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
     public void setNewNcQuantity(BigDecimal newNcQuantity) {
         this.newNcQuantity = newNcQuantity;
     }
+
+    public boolean isCopyNcTaskPlan() { return copyNcTaskPlan; }
+
+    public void setCopyNcTaskPlan(boolean copyNcTaskPlan) { this.copyNcTaskPlan = copyNcTaskPlan; }
 
     @Override
     protected StringBuffer validateMsg() {

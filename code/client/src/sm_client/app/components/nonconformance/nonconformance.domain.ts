@@ -188,7 +188,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     popupOkClickedData: popupOkClickType;
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
-    migrateTaskPlan: boolean = false;
+    copyNcTaskPlan: boolean = false;
 
 
     constructor () {
