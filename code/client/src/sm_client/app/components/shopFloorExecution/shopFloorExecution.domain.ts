@@ -432,6 +432,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
 
     tcLowerLevelList: TcLowerLevel[];
     tcLowerLevelListCopy: TcLowerLevel[];
+    firstPaneSize: number;
+    secondPaneSize: number;
 
     constructor() {
         super();

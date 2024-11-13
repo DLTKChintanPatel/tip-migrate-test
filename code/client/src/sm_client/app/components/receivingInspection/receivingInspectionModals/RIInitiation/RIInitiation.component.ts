@@ -141,20 +141,23 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     validateInitialization(validateRiIdentification?: boolean): void {
+        this.performNextStep = null;
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDate(item.dateTransact);
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
         let params: RICriteriaRequestDTO = {
-            ...this.inspectionParams,
-            ...this.extraInspectParams(),
-            "serialList":           serialList,
+            "serialList":               serialList,
             "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
             "validateRiIdentification": validateRiIdentification
         };
+        params = {
+            ...params,
+            ...this.inspectParamsForValidation(validateRiIdentification ? this.domain.modifiedRiIdentRec.riRecord 
+                                : this.inspectionParams, validateRiIdentification)};
         this.riInitiationService.validateInitialization(params).subscribe(data => {
             this.domain.isInitiationStarted = true;
             if (data.message) {
@@ -931,7 +934,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     setOriginalTransactListIfEscapeButtonClicked(modalId) {
         $("#" + modalId).on("hide.bs.modal", () => {
-            if (!this.okOrCancelClickedInInitiationModal) {
+            if (!this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted) {
                 if(!this.domain.isInitiationStarted) {
                     this.domain.cancelChanges();
                 }
@@ -998,16 +1001,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.inspectionParams.wdsProject = rowData[0].project;
     }
 
-    extraInspectParams(): any {
-        return {
-            "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
-            "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
-            "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
-            "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
-            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
-        }
-    }
-
     updateIdentificationTabFieldsAndHideModal(): void {
         let keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
             "supplier", "siteCode", "programCode", "wdsProject"];
@@ -1015,6 +1008,36 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.domain.modifiedRiIdentRec.riRecord[key] = this.inspectionParams[key];
         });
         this.hideModal();
+    }
+
+    inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): any {
+        let riInitiateModalValidatedFields: any = {
+            "supplier":             riRecord.supplier,
+            "siteCode":             riRecord.siteCode,
+            "manufacturer":         riRecord.manufacturer,
+            "location":             riRecord.location,
+            "factoryCode":          riRecord.factoryCode,
+            "programCode":          riRecord.programCode,
+            "wdsProject":           riRecord.wdsProject,
+            "poNumber":             this.domain.modifiedRiIdentRec.riRecord.poNumber,
+            "partRevision":         riRecord.partRevision,
+            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "iitype":               riRecord.iitype ? riRecord.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
+            "reinspect":            riRecord.reinspect == 'T' ? true : false,
+            "faiIncomplete":        "F"
+        }
+
+        let identificationTabValidatedFields: any = {
+            "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
+            "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
+            "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
+            "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
+            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partgroup,
+        }
+
+        return isValidatingIdentificationTab ? 
+                {...riInitiateModalValidatedFields, ...identificationTabValidatedFields} 
+                : riInitiateModalValidatedFields;
     }
 }
 

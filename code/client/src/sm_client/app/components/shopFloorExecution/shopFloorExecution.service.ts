@@ -94,6 +94,8 @@ import { Observable } from "rxjs";
 import { ItemMasterResponseDTO } from "../../common/dataservice/dto/itemMasterResponseDTO.model";
 import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryListDTO.model";
 import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
+import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getSplitterSettingsRequestDTO.model";
+import { SplitterSettingsDTO } from "../../common/dataservice/dto/splitterSettingsDTO.model";
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 
 @Injectable({
@@ -581,6 +583,14 @@ export class ShopFloorExecutionService {
 
     getManufacturingPlan (params: ManufacturingPlanRequestDTO) {
         return this.angularDataService.getManufacturingPlan(params).pipe(map(response => response.body ));
+    }
+
+    getSplitterSettings(params: GetSplitterSettingsRequestDTO) {
+        return this.angularDataService.getSplitterSettings(params).pipe(map(response => response.body ));
+    }
+
+    setSplitterSettings(params: SplitterSettingsDTO) {
+        return this.angularDataService.setSplitterSettings(params).pipe(map(response => response.body ));
     }
     
     getTimeLapseNonSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {

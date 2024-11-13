@@ -1011,6 +1011,7 @@ public class ValidationService {
                 //Get tool record
                 GtMaster toolRecord = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
                 List<GtPreventMaintenance> toolRecordPreventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(toolRecord.getBusinessUnit(), toolRecord.getToolNum(), 0);
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
                 if(!isNull(toolRecord)) {
                     response.setToolNumDesc(toolRecord.getToolNumDesc());
@@ -1047,7 +1048,7 @@ public class ValidationService {
                     }
                     if(!done && toolRecord.getGtStatusCode() != null) {
                         //Get tool status record.
-                        GtStatus gtToolStatusRecord = toolDAO.getToolStatus(toolRecord.getGtStatusCode(), req.getBusinessUnit());
+                        GtStatus gtToolStatusRecord = toolDAO.getToolStatus(toolRecord.getGtStatusCode(), businessUnits);
                         if(!isNull(gtToolStatusRecord) && "T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
                             //Check Prevent mod usage
                             message.append(String.format("Asset %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.  ", req.getToolNum()));
@@ -1058,7 +1059,6 @@ public class ValidationService {
                     }
                     if(!done) {
                         //Failed Calibration ref. #24195
-                        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                         GtType gtTypeRecord = gtTypeDAO.getGtType(toolRecord.getGtype(), req.getBusinessUnit(), businessUnits);
                         if(!isNull(gtTypeRecord) && "F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
                             message.append(String.format("The Asset Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));

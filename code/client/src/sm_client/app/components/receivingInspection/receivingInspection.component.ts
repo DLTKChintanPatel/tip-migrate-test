@@ -595,7 +595,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     RIInitiationClickOK(e?:any) {
-        this.domain.clearRiInitiateFlags();
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
@@ -726,6 +725,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 promise.then(() => {
                     this.clearRecordChanged();
                     this.unlockRecord(this.domain.currentSelectedRI.risn);
+                    this.domain.clearIdentificationTab();
+                    this.domain.clearRiInitiateFlags();
                     // this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     // this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
