@@ -356,7 +356,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     currentSetWorkingQuantityParams: SetWorkingQuantityParam;
     isFromSetQuantity: boolean;
     setWorkingQtyBatchRow: OperationStepBatchDTO;
-    tcOldLowerLevelList: TcLowerLevel[];
     tcModifiedLowerLevelList: TcLowerLevel[];
     isGroupAttRevised: boolean;
     isGroupTextRevised: boolean;
@@ -5213,7 +5212,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     if (result) {
                         if (!this.massDataEntry) {
                             $log.info("clickApplyChanges");
-                            this.tcOldLowerLevelList = this.domain.tcLowerLevelList.slice(0);
                             this.tcModifiedLowerLevelList = [];
                             for (let row of this.domain.tcLowerLevelList) {
                                 let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
@@ -8201,7 +8199,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.tipSharedService.appDomain.dispatchEvent('GET_TC_LOWER_LEVEL_LIST');
             }
             this.domain.tcLowerLevelList = [];
-            this.tcOldLowerLevelList = [];
             this.tcModifiedLowerLevelList = [];
             this.tcMultipleWorkOrders = [];
             this.tcWorkOrderMap = new Map();

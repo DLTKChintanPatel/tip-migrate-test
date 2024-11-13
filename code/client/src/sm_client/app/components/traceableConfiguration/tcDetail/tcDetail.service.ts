@@ -41,6 +41,11 @@ import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/busine
 import { TraceableConfigurationGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationGetRequestDTO.model';
 import { LowerLevelRowValidationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/lowerLevelRowValidationResponseDTO.model';
 import { SfeFindWorkOrderListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderListResponseDTO.model';
+import { TcGetLowerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetLowerRequestDTO.model';
+import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
+import { traceableConfigurationCompleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationCompleteRequestDTO.model';
+import { TraceableConfigCustomDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigCustomDataRequestDTO.model';
+import { TraceableConfigCustomDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigCustomDataResponseDTO.model';
 
 type TcComponent = TcDetail | ShopFloorExecutionComponent;
 
@@ -77,8 +82,7 @@ export class TcDetailService {
         return this.angularDataService.getSnSetup().pipe(map(response => response.body));
     }
 
-    getTraceableConfig ( params ) {
-       
+    getTraceableConfig ( params: TcGetLowerRequestDTO ): Observable<TcGetResponseDTO> {
         return this.angularDataService.getTraceableConfig(params).pipe(map(response => response.body));
     }
 
@@ -132,7 +136,7 @@ export class TcDetailService {
         return this.angularDataService.updateTcLowerLevel(params).pipe(map(response => response.body));
     }
 
-    completeTraceableConfigureation ( params ) {
+    completeTraceableConfigureation ( params: traceableConfigurationCompleteRequestDTO ): Observable<TcGetResponseDTO> {
       
        return this.angularDataService.completeTraceableConfigureation(params).pipe(map(response => response.body));
     }
@@ -185,14 +189,12 @@ export class TcDetailService {
        return this.angularDataService.saveCustomElementDataForTraceableConfig(params).pipe(map(response => response.body));
     }
 
-    getSavedCustomElementDataForTraceableConfig(params) {
-      
+    getSavedCustomElementDataForTraceableConfig(params: TraceableConfigCustomDataRequestDTO): Observable<TraceableConfigCustomDataResponseDTO> {
         return this.angularDataService.getSavedCustomElementDataForTraceableConfig(params).pipe(map(response => response.body));
     }
     getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel: boolean): Observable<ItemMasterResponseDTO> {
         return this.angularDataService.getItemMaster(params, hideLoadPanel).pipe(map(response => response.body));
     }
-
 
     getapproveDeviceApproval(params: ApproveDeviceApprovalRequestDTO){
         return this.angularDataService.getapproveDeviceApproval(params).pipe(map(response => response.body));
