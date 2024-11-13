@@ -16,7 +16,7 @@
 <div style="height: 900px; width: 100%">
 
     <as-split direction="horizontal">
-        <as-split-area minSize="10">
+        <as-split-area minSize="10" [order]="0">
     <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
         
         <!-- <tip-pane min-size="0"> -->
@@ -108,7 +108,7 @@
         </as-split-area>
         <!-- </tip-pane>
         <tip-pane min-size="10"> -->
-        <as-split-area minSize="10">
+        <as-split-area minSize="10" [order]="2">
             <div class="Header-drawable-wrapper">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="active" style="max-width:18em">
