@@ -3944,7 +3944,9 @@ public class InspectionDAO extends BaseDAO {
     public IpFirstReceipt getIpFirstReceiptForAs9102(String partNumber, String partRevision, String serialNum, boolean useSerialNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        if ( partRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        }
         if ( useSerialNumber) {
             conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", serialNum));
         }
