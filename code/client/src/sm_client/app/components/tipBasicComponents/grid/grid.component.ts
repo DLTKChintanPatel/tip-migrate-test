@@ -13,6 +13,8 @@ import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
+import CustomStore from 'devextreme/data/custom_store';
+import { LoadOptions } from 'devextreme/data';
 
 export type TipGridDxTemplates = {
 	templateName: string,
@@ -68,6 +70,91 @@ export class GridComponent implements OnInit, OnChanges {
 			showPane: false,
 			text: ""
 		}
+	}
+
+	static getDefaultGridConfigWithPagination <T> (dataSource: any, gridContainer?: string, gridHelper?: GridHelper, showRecordNum?: boolean): TipGridConfig<T> {
+		const config: TipGridConfig<T> = {
+			... GridComponent.getGridDefaultConfig<T>(gridContainer, showRecordNum),
+			"dataSource": dataSource,
+			"remoteOperations": {
+				"paging": true,
+				"filtering": true,
+				"sorting": true
+			},
+			"paging": {
+				"enabled" : true,
+				"pageSize": 20
+			},
+			"pager": {
+				"visible": true,
+				"showInfo": true,
+				"showNavigationButtons": true,
+				"allowedPageSizes": [20, 50, 100],
+				"displayMode": 'compact'
+			},
+			"scrolling": {
+				"mode": 'standard',
+				"showScrollbar": 'always',
+				"useNative": false,
+				"scrollByContent": true,
+				"scrollByThumb": true
+			},
+			"onInitialized": (e) => {
+				if(gridHelper) {
+					gridHelper.getGridLayout().then((state) => {
+						if (!isNullOrUndefined(state)) {
+							e.component?.state(state);
+						}
+					});
+				}
+
+				const state = e.component?.state();
+				if (!state.pageSize) {
+					e.component?.pageSize(20); 
+				}
+			},
+		}
+
+		if(gridHelper) {
+			config.stateStoring = gridHelper.initGridStateStoringForPagination();
+		}
+
+		return config;
+	}
+
+	static extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
+		let map = new Map<string, string>();
+		[
+			'filter',
+			'group',
+			'groupSummary',
+			'parentIds',
+			'requireGroupCount',
+			'requireTotalCount',
+			'searchExpr',
+			'searchOperation',
+			'searchValue',
+			'select',
+			'sort',
+			'skip',
+			'take',
+			'totalSummary',
+			'userData',
+			'isExport',
+		].forEach(function (i) {
+			const optionValue = loadOptions[i as keyof LoadOptions];
+			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
+					map.set(i, JSON.stringify(optionValue));
+			}
+		});
+
+		const plainObject: { [key: string]: string } = {};
+
+		map.forEach((value, key) => {
+			plainObject[key] = value;
+		});
+
+		return plainObject;
 	}
 
 	static getGridDefaultConfig<T>(gridContainer?: string, showRecordNum?: boolean) {
