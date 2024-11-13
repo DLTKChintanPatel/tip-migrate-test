@@ -8518,7 +8518,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         // document.getElementById("operationQuickView").style.width = "";
 
         this.domain.firstPaneSize = this.domain.secondPaneSize = 50;
-     
         let params: GetSplitterSettingsRequestDTO = {
             "loginId": this.userData.loginId,
             "moduleId": 'WEB',
