@@ -33,6 +33,7 @@ import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAcce
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -133,7 +134,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             "queryType":    'GT_MS',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     !listNullOrEmpty(this.domain.currentGridResults) ? false : true,
             "addCol":       this.domain.addCol
         };
 
