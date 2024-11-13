@@ -9432,12 +9432,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             (this.domain.currentSelectedBatch.status == 'O' && !this.domain.batchLockedByOther);
     }
 
-    shouldPreventCurrentOperationToComplete(): boolean {
+    shouldPreventCurrentOperationToComplete(doNotShowMessageWithGrid?: boolean): boolean {
         let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
         if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
             this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
             this.domain.sfeIncompleteOpGridData = failedOpCodeList;
-            showModal("#sfeWarningMessWithGrid");
+            if(!doNotShowMessageWithGrid) {
+                showModal("#sfeWarningMessWithGrid");
+            }
             return true;
         }
         return false;
