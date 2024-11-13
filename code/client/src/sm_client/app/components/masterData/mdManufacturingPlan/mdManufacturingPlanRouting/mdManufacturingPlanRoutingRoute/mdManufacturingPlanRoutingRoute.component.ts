@@ -208,8 +208,8 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
                     // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
                     this.domain.routingData.gRouteCode = data.routeCode;
                     this.setGRouteCode();
-                    if (this.gRouteCode) {
-                        this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(this.gRouteCode);
+                    if (data.routeCode) {
+                        this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
                     }
                     this.domain.newRouteRecord = false;
                     this.domain.routeRecordEdited = false;
