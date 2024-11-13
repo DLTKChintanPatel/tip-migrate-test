@@ -133,6 +133,9 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.DmNotificationsListDTO;
 import com.tiptech.tipqaservices.service.DmNotificationListRequestDTO;
+
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Anand
@@ -220,7 +223,7 @@ public class DMDocumentController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"ACfrmGMotd326", "DMfrmDmProcess646", "SRfrmSupplier3"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if( (!isNull(request.getForDmViewerQuery()) && request.getForDmViewerQuery() == Boolean.TRUE) || StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request.validate()) {
                     response = dmDocumentService.getPwadmin(request);
                 }

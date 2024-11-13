@@ -79,6 +79,84 @@ public class GVendorHist extends DomainBase {
     public GVendorHist() {
     }
 
+    public GVendorHist(Object [] item) {
+        int index = 0;
+        this.setGVendorHistPk((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+        index++;
+        this.setGVendorPk((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+        index++;
+        this.setSupplierRevision((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+        index++;
+        this.setWhoModified((String) item[index++]);
+        this.setDateModified((Date) item[index++]);
+        this.setVNumber((String) item[index++]);
+        this.setVName((String) item[index++]);
+        this.setVStatus((String) item[index++]);
+        this.setVLastRec((Date) item[index++]);
+        this.setVBussCode((String) item[index++]);
+        this.setVLaborType((String) item[index++]);
+        this.setVQualityRate((String) item[index++]);
+        this.setVDeliverRate((String) item[index++]);
+        this.setVPriceRate((String) item[index++]);
+        this.setVOtherRate((String) item[index++]);
+        this.setVOverall((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVOverall3((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVOverall12((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVQuality((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVQuality3((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVQuality12((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVPercentGoal((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVNumberGoal((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVType((String) item[index++]);
+        this.setSupplierMtsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setDockDate((Date) item[index++]);
+        this.setRStatus((String) item[index++]);
+        this.setRatemonth((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setRateyear((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setVBussType((String) item[index++]);
+        this.setActivity((String) item[index++]);
+        this.setVOverall6((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setVQuality6((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setBusinessUnit((String) item[index++]);
+        this.setAttachmentGrp((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+        index++;
+        this.setSrCategory((String) item[index++]);
+        this.setPoYrToDateAmt((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setPymntYrToDateAmt((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setPrevsYrPoTotalAmt((item[index] != null) ? ((BigDecimal) item[index]) : null);
+        index++;
+        this.setSupplierStatus((String) item[index++]);
+        this.setAppliesToFracas((String) item[index++]);
+        this.setParentVNumber((String) item[index++]);
+        this.setIssuingAgencyCode((String) item[index++]);
+        this.setEnterpriseIdentifier((String) item[index++]);
+        this.setFromHost((String) item[index++]);
+        this.setHostMrpType((String) item[index++]);
+        this.setHostOrganization((String) item[index++]);
+        this.setHostLastImportDate((Date) item[index++]);
+        this.setDateLastLogin((Date) item[index++]);
+        this.setToolMfgOnly((String) item[index++]);
+        this.setSubtierType((String) item[index++]);
+        this.setRiActivity((String) item[index++]);
+        this.setPoActivity((String) item[index++]);
+        this.setNcActivity((String) item[index]);
+    }
+
     public long getGVendorPk() {
         return this.GVendorPk;
     }
