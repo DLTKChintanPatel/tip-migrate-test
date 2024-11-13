@@ -8517,8 +8517,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
         // document.getElementById("operationQuickView").style.width = "";
 
-        // this.domain.paneSize = window.innerWidth / 2;
-        // this.domain.secondPaneSize = window.innerWidth / 2
         this.domain.firstPaneSize = this.domain.secondPaneSize = 50;
      
         let params: GetSplitterSettingsRequestDTO = {
@@ -8533,7 +8531,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             } else {
                 let ldata = JSON.parse(data.ldata);
                 if(ldata?.size) {
-                    this.domain.firstPaneSize = ldata.size > 90 ? 50 : ldata.size;
+                    this.domain.firstPaneSize = ldata.size > 90 ? 50 : ldata.size; //In angular.js, size was saved in pixels. However,it is better to save the size in percent because of responsiveness. 
                     this.domain.secondPaneSize = 100 - this.domain.firstPaneSize;
                 }
     

@@ -13515,7 +13515,8 @@ saveOrUpdateAccessControlModule(params) {
     downloadSupplierMasterReportReport(params: GVendorRequestDTO) {
         return this.doPut<NcKeyTaskDataResponseDTO>('supplierMasterReport', params);
     }
- getSplitterSettings(params: GetSplitterSettingsRequestDTO) {
+    
+    getSplitterSettings(params: GetSplitterSettingsRequestDTO) {
         return this.doPut<SplitterSettingsDTO>("getSplitterSettings", params);
     }
 

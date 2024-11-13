@@ -161,8 +161,6 @@ import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { SplitterSettingsDTO } from '../../common/dataservice/dto/splitterSettingsDTO.model';
-import { SplitGutterInteractionEvent } from 'angular-split';
-
 
 @Component({
     selector: 'shop-floor-execution',
@@ -1216,7 +1214,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return true;
     }
 
-    afterSplitterDrag($event: SplitGutterInteractionEvent) {
+    afterSplitterDrag($event) {
         this.sfeOperationQuickDataGrid.getGridInstance().refresh();
         let params: SplitterSettingsDTO = {
             "loginId": this.userData.loginId,
