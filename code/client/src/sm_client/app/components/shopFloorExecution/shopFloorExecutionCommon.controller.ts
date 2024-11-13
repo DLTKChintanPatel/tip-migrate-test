@@ -8516,11 +8516,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
         // document.getElementById("operationQuickView").style.width = "";
-
-        // this.domain.paneSize = window.innerWidth / 2;
-        // this.domain.secondPaneSize = window.innerWidth / 2
-        this.domain.firstPaneSize = this.domain.secondPaneSize = 50;
      
+        this.domain.firstPaneSize = this.domain.secondPaneSize = 50;
         let params: GetSplitterSettingsRequestDTO = {
             "loginId": this.userData.loginId,
             "moduleId": 'WEB',
