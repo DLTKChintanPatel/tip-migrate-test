@@ -12265,5 +12265,6 @@ ENTER_VALID_OPERATION_CODE_FOR_CONFIG = Please enter a valid operation code for 
 ITEM_MASTER_REVISION = Item Master Revision
 AM_MARINE_LOCATION_POPUP_TITLE=Am Marine Location Popup
 POPUP_MUST_COMPELETE_BEFORE_COMPLETION=The Associated Pop Up must be completed before the Audit can be completed
+PLEASE_ENTER_A_VALID_INSTRUCTOR_ID=Please Enter a valid Instructor Id
 APPR_REJECT_COMMENT_MTSN=Approval / Rejection Comments
 APPROVAL_REJECTION_REASON=Approval / Rejection Reason
