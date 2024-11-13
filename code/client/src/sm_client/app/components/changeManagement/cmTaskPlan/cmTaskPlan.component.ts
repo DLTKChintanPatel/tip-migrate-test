@@ -44,7 +44,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
@@ -400,7 +400,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     // CM Task Plan Grid Section
     checkIfTaskPlansAreSame(taskPlanA: CmTaskPlanDTO, taskPlanB: CmTaskPlanDTO): boolean {
-        return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence;
+        return taskPlanA.tpsn == taskPlanB.tpsn;
     }
 
     clickDelete(): void {
@@ -450,9 +450,12 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     failedRowData = row;
                 }
             } 
-            
-            const requireDateExtendedReason = (!listNullOrEmpty(this.taskPlanGridDataCopy) && this.taskPlanGridDataCopy.length >= index - 1)
-                                                ? (compareDateWithoutTime(this.taskPlanGridDataCopy[index].dateExtended, row.dateExtended) != 0)
+			
+			const taskCopy = listNullOrEmpty(this.taskPlanGridDataCopy) 
+							? null 
+							: this.taskPlanGridDataCopy.find(copy => row.tpsn === copy.tpsn);
+            const requireDateExtendedReason = (!isObjectNullOrEmpty(taskCopy) && row.tpsn != 0)
+                                                ? (compareDateWithoutTime(taskCopy.dateExtended, row.dateExtended) != 0)
                                                 : !isNullOrEmpty(row.dateExtended);
 
             if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {

@@ -7,7 +7,7 @@ import { TmClassSchedulingDomain, TmTrainingClassRecord } from '../tmClassSchedu
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassService } from './tmClass.service';
-import { DOMAIN_EVENT_TYPES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DOMAIN_EVENT_TYPES, Enums, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -17,7 +17,7 @@ import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_c
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
@@ -33,6 +33,7 @@ import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/commo
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import { element } from 'angular';
 
 @Component({
     selector: 'tm-class',
@@ -544,7 +545,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     clearData(): void {
         this.showMessageBox('CLEARING_THE_FORM_WILL_ABANDON_YOUR_CHANGES_ARE_YOU_SURE_YOU_WANT_TO_CLEAR_THE_FORM', MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
-                this.record = {};
+                this.record = this.domain.getNewRecord(this.userData);
                 this.prevClassPurposeAttachGrp = this.record.attachmentGrp;
                 this.prevInstructorAttachGrp = this.record.attachmentGrp2;
                 this.record.revision = this.domain.originalRecord.revision;
@@ -678,5 +679,29 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 break;
         }
         return true;
+    }
+
+    checkValidInstructorId() {
+        let params = {
+            "personnelId":    this.record.instructorId,
+            "businessUnit":   this.userData.businessUnit,
+        };
+        this.angularDataService.findPersonnelIdList(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(this.lang[data.message]);
+            } else if(!data.personnelIdList || data.personnelIdList.length == 0) {
+                this.showWarningMessage('PLEASE_ENTER_A_VALID_INSTRUCTOR_ID', 'tmClass7');
+            }
+        });
+    }
+
+    showWarningMessage(warningMessage: string, elementId?: string) {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+            if(!isNullOrEmptyZeroAsNotNull(elementId)) {
+                setTimeout(() => {
+                    this.doFocus(elementId);
+                 }, 100);
+            }
+        });
     }
 }
