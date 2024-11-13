@@ -1766,7 +1766,6 @@ public class ShopFloorService {
                                                                       List<String> businessUnits,
                                                                       long changeEventNum,
                                                                       AdditionalParamsToFetchInstruction additionalParams) {
-        logger.error("TWJ-8760: Starting WorkInstructionUptoChangeEvent ");
         List<SnSpecInstructions> instructions = snSpecInstDAO.getSnSpecInstructionUptoChangeEvent(session, workOrder, businessUnits, changeEventNum, additionalParams);
         List<SnSpecInstructions> activeInstructions = new ArrayList<>();
         for(SnSpecInstructions inst: instructions) {
@@ -1785,7 +1784,6 @@ public class ShopFloorService {
                 activeInstructions.add(inst);
             }
         }
-        logger.error("TWJ-8760: End of WorkInstructionUptoChangeEvent " + activeInstructions);
         return activeInstructions;
     }
 
@@ -1823,7 +1821,6 @@ public class ShopFloorService {
         SnSetupDTO snSetup = session != null ?
                 snSetUpDAO.getSnSetup(session, userInfo.getBusinessUnit())
                 : snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
-        logger.error("TWJ-8760: Successfully Fetched snSetup " + snSetup);
         if("T".equals(snSetup.getTurnOffPartRevSpecInst())) {
             /** DO NOT CHECK FOR INSTRUCTIONS USING PART REVISION */
             req.setPartRevision(null);
@@ -1919,13 +1916,11 @@ public class ShopFloorService {
         if(req.getGOperationHistPk() != null && req.getGOperationHistPk() != 0) {
             operationCode = session != null ? operationDAO.getOperationByHist(req.getGOperationHistPk(), session)
                     : operationDAO.getOperationByHist(req.getGOperationHistPk());
-            logger.error("TWJ-8760: Successfully Fetched operationCode " + operationCode);
         } else if(req.getOpcodeRevision()!=null) {
             // TODO: should get from operationHistPk of step
             operationCode = session != null ?
                     operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision(), session)
                     : operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
-            logger.error("TWJ-8760: Successfully Fetched operationCode " + operationCode);
         }
 
         if (!instructions.isEmpty()) {
@@ -1984,7 +1979,6 @@ public class ShopFloorService {
                 attReq.setModuleType( "SN" );
                 attReq.setrStatus( "A" );
                 inst.setAttatchment(session != null ? attachmentsService.getAttachment(session, attReq, false ) : attachmentsService.getAttachment( attReq ) );
-                logger.error("TWJ-8760: Successfully Fetched Attachment " + inst.getAttatchment());
             }
 
             if ( temp.getSpecInstMtsn() != null && temp.getSpecInstMtsn() > 0 ) {
@@ -1996,7 +1990,6 @@ public class ShopFloorService {
                 inst.setMemoText(session != null
                         ? memoService.getMemoText( memoReq, temp.getBusinessUnit(), false, session ).getMemoHtml()
                         : memoService.getMemoText( memoReq, temp.getBusinessUnit(), false ).getMemoHtml());
-                logger.error("TWJ-8760: Successfully Fetched memoText " + inst.getMemoText());
             }
 
             if(temp.getAttachmentGrp() != 0) {
@@ -2008,7 +2001,6 @@ public class ShopFloorService {
             CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SNS", null, 0L, temp.getBusinessUnit());
             CustomElementGetResponseDTO customElementDetails = session != null ? customDataCaptureService.getElementsByCustomRecord(session, custElementReq)
                     : customDataCaptureService.getElementsByCustomRecord(custElementReq);
-            logger.error("TWJ-8760: Successfully Fetched customElementDetails " + customElementDetails);
             if(customElementDetails != null) {
                 inst.setCustomElementsData(customElementDetails.getElements());
                 inst.setCustomRecordDetail(customElementDetails.getCustomRecordDetail());
@@ -6874,7 +6866,6 @@ public class ShopFloorService {
     }
 
     public TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationDataForAllBatches(TimeLapseOperationDataRequestDTO request, Boolean isFromWarning) throws SQLException{
-        logger.error("TWJ-8760: Starting  getTimeLapseOperationDataForAllBatches ");
         TimeLapseOperationDataForAllBatchesResponseDTO response = new TimeLapseOperationDataForAllBatchesResponseDTO();
         List <TimeLapseOperationDataResponseDTO> timeLapseDataListForBatch = new ArrayList<>();
         List <OperationTimeLapseBatchDataDTO> timeLapseEventRows = customElementDao.getOperationTimeLapseBatchList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision(), request.getSnsn(), request.getModulePk());
@@ -6940,7 +6931,6 @@ public class ShopFloorService {
         timeLapseDataListForBatch.forEach((n) -> n.setGridRows(gridRows));
         response.setTimeLapseOperationDataList(timeLapseDataListForBatch);
         response.setTimeLapseBatchSelectList(timeLapseBatchSelectList);
-        logger.error("TWJ-8760: End of getTimeLapseOperationDataForAllBatches " + response);
         return response;
     }
 
@@ -8277,7 +8267,6 @@ public class ShopFloorService {
     }
 
     private void filterSpecInstBySpecInstSn(Session session, long planNumber, long planRevision, List<SnSpecInstructions> filteredSpecificInstructions, List<SnSpecInstructions> instructionList, List<String> businessUnitList) {
-        logger.error("TWJ-8760: Starting filterSpecInstBySpecInstSn  ");
         final List<SnSpecInstructionsExt> instructionsExtList = session != null ?
                 shopFloorDAO.getSpecificInstructionExtByPlan(session, planNumber, planRevision, businessUnitList)
                 : shopFloorDAO.getSpecificInstructionExtByPlan(planNumber, planRevision, businessUnitList);
@@ -8294,7 +8283,6 @@ public class ShopFloorService {
             inst.setPlanNumber(planNumber);
             inst.setPlanRevision(planRevision);
         }
-        logger.error("TWJ-8760: End of filterSpecInstBySpecInstSn ");
     }
 
     public BaseDTO overrideDataSegment(DataSegmentOverrideRequestDTO request) {
@@ -8326,7 +8314,6 @@ public class ShopFloorService {
 
     private List<SnSpecInstructions> filterSpecInstructions(Session session, List<SnSpecInstructions> instructions, SFEInstructionDataRequestDTO request,
                                                             GOperation operationCode, GWorkOrders workOrder, List<String> buList) {
-        logger.error("TWJ-8760: Starting filterSpecInstructions  ");
         List<SnSpecInstructions> resultList = new ArrayList<>();
 
         if (!isNull(workOrder) && workOrder.getPlanNumber() > 0L && workOrder.getPlanRevision() > 0L) {
@@ -8346,7 +8333,6 @@ public class ShopFloorService {
             }
         }
 
-        logger.error("TWJ-8760: End of filterSpecInstructions ");
         return resultList;
     }
 

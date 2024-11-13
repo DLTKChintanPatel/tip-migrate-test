@@ -62,7 +62,6 @@ public class UiLayoutDAO extends BaseDAO{
         if(result != null){
              gUILayout = new GUiLayout(session, result);
         }
-        logger.error("TWJ-8760: End of loadUILayout ");
         return gUILayout;
     }
      

@@ -214,7 +214,6 @@ public class ReportService {
      * Convert multiple report to pdf stream
      */
     public boolean exportToPdf(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName) throws JRException{
-        logger.error("TWJ-8760: Starting exportToPdf  ");
         boolean success = false;
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
@@ -229,7 +228,6 @@ public class ReportService {
         response.setAttachment(report);
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
-        logger.error("TWJ-8760: End of ExportToPdf " + response.getAttachment() + response.getFilename());
         return success;
     }
 
@@ -736,7 +734,6 @@ public class ReportService {
     }
 
     public String removeSpecialCharacters(String fileName) {
-        logger.error("TWJ-8760: Starting removeSpecialCharacters  ");
         if (StringHelper.isNullorEmpty(fileName)) {
             return null;
         }
@@ -745,7 +742,6 @@ public class ReportService {
         for (String specialCharecter : specialCharecters) {
             fileName = fileName.replace(specialCharecter, "-");
         }
-        logger.error("TWJ-8760: End of removeSpecialCharacters ");
         return fileName;
     }
 
@@ -1191,7 +1187,6 @@ public class ReportService {
     public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
                                                                                                CustomElementGetResponseDTO customElementResponse,
                                                                                                long operationPkForOperationTimeLapse, String reportFrom, Long modulePk) {
-        logger.error("TWJ-8760: Starting  prepareTextImageAndCustomDataOfSpecificInstForReport ");
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
@@ -1214,19 +1209,16 @@ public class ReportService {
                 specificInstructionEditorDTOList.add(specInstructEditorDTO);
             }
         }
-        logger.error("TWJ-8760: End of prepareTextImageAndCustomDataOfSpecificInstForReport " + specificInstructionEditorDTOList);
         return specificInstructionEditorDTOList;
     }
 
     public SpecificInstructionEditorDTO getPreparedSpecInstDTOForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
                                                                         String reportFrom, Long modulePk) {
-        logger.error("TWJ-8760: Starting getPreparedSpecInstDTOForReport  ");
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
         dataSegmentTypeReportDTOList.add(getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse,
                 reportFrom, null, null, null, null, modulePk));
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);
-        logger.error("TWJ-8760: End of getPreparedSpecInstDTOForReport ");
         return specInstructEditorDTO;
     }
 
@@ -1557,7 +1549,6 @@ public class ReportService {
                                                                         String reportFrom, SnCustomData customData,
                                                                         List <SnAssetCustomData> assetCustomData, SfeBatchRecords batchRecord,
                                                                         TimeLapseOperationDataResponseDTO timeLapseOperationData, Long modulePk) {
-        logger.error("TWJ-8760: Starting getFormattedCustomDataForReport  ");
         DataSegmentTypeReportDTO dataSegmentTypeReportDTO = new DataSegmentTypeReportDTO();
 
         if (isOnlyLabelValueTypeDataSegment(element.getElementType())) {
@@ -1591,7 +1582,6 @@ public class ReportService {
                 prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse, modulePk);
             }
         }
-        logger.error("TWJ-8760: End of getFormattedCustomDataForReport " + dataSegmentTypeReportDTO);
         return dataSegmentTypeReportDTO;
     }
 

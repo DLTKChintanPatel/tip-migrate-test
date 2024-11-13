@@ -185,7 +185,6 @@ public class UtilService {
     }
 
     public List<MemoTextForReportDTO> getMemoTextForReportDTO(String htmlText) {
-        logger.error("TWJ-8760: Starting  getMemoTextForReportDTO ");
         List<MemoTextForReportDTO> memoTextForReportDTOList = new ArrayList<>();
         if (isNullorEmpty(htmlText)) {
             return memoTextForReportDTOList;
@@ -274,7 +273,6 @@ public class UtilService {
                 memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
             }
         }
-        logger.error("TWJ-8760: End of getMemoTextForReportDTO ");
         return memoTextForReportDTOList;
     }
 

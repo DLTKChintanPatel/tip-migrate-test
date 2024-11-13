@@ -35,7 +35,6 @@ public class SnSetupDAO extends BaseDAO {
     }
     
     public SnSetupDTO getSnSetup(Session session, String businessUnit) {
-        logger.error("TWJ-8760: Starting  getSnSetup ");
 //        StringBuilder sb = new StringBuilder(200);
 //        sb.append("SELECT * ");
 //        sb.append("from SN_SETUP  ");
@@ -77,7 +76,6 @@ public class SnSetupDAO extends BaseDAO {
 //        query.addEntity(SnSetup.class);
 //        query.setParameter("BUSINESS_UNIT", businessUnit);
 //        return (SnSetup) query.uniqueResult();
-        logger.error("TWJ-8760: End of getSnSetup ");
         return response;
     }
     
