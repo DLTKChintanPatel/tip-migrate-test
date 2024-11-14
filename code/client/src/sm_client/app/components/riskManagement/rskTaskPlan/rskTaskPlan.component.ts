@@ -888,7 +888,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             } else {
                 let rskTaskPlanPk = this.rskTaskPlanGridData[i].rskTaskPlanPk;
                 index = this.originalRskTaskPlanGridData.findIndex(taskPlan => taskPlan.rskTaskPlanPk == rskTaskPlanPk);
-                if (index == -1 || !this.rskTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (index == -1 || !this.rskTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.originalRskTaskPlanGridData[index].dateExtended ? dateToFrmtDate(new Date(this.originalRskTaskPlanGridData[index].dateExtended)) : null;
