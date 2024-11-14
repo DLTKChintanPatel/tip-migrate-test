@@ -2407,7 +2407,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             stepNotComplete = (operationStep.operationStatus != "C") &&
                 !this.completedSteps.some(step => step.stepOrder == operationStep.stepOrder && step.stepOrderSub == operationStep.stepOrderSub);
         } else {
-            stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
+            stepNotComplete = (operationStep.operationStatus != "C");
         }
         return (!this.isAlternateGroupComplete(operationStep, operationStepList, completeAll) && stepNotComplete
                     && operationStep.launchExternalType != "P" && !(operationStep.altOperation == 'Y' && isNullOrEmpty(operationStep.alternateGrp)));
@@ -2452,14 +2452,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    priorStepOrdersIncomplete(groupManagementInfo?: OperationStepBatchDTO, completeAll?: boolean): boolean {
+    priorStepOrdersIncomplete(groupManagementInfo?: OperationStepBatchDTO, completeAll?: boolean, doNotShowMessageWithGrid?: boolean): boolean {
         let failedOpCodeList = this.getIncompleteOperationsList(groupManagementInfo, completeAll);
         if (failedOpCodeList && failedOpCodeList.length > 0) {
             this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             this.domain.sfeIncompleteOpGridData = failedOpCodeList;
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
-            } else {
+            } else if(!doNotShowMessageWithGrid) {
                 showModal("#sfeWarningMessWithGrid");
             }
         }
@@ -9432,12 +9432,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             (this.domain.currentSelectedBatch.status == 'O' && !this.domain.batchLockedByOther);
     }
 
-    shouldPreventCurrentOperationToComplete(): boolean {
+    shouldPreventCurrentOperationToComplete(doNotShowMessageWithGrid?: boolean): boolean {
         let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
         if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
             this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
             this.domain.sfeIncompleteOpGridData = failedOpCodeList;
-            showModal("#sfeWarningMessWithGrid");
+            if(!doNotShowMessageWithGrid) {
+                showModal("#sfeWarningMessWithGrid");
+            }
             return true;
         }
         return false;
