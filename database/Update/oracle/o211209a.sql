@@ -8,6 +8,8 @@
        desc: Updating RSK Default Task Plan Template for notifications.
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
