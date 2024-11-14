@@ -2857,8 +2857,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.lineNumber = selectedRow[0].poLine;
         this.domain.modifiedRiIdentRec.riRecord.releaseNum = selectedRow[0].releaseNum;
         this.domain.modifiedRiIdentRec.riRecord.partNumber = selectedRow[0].partNumber;
-        this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
+        this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
+        this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
         this.updateSiteCode();
         this.valueChanged();
     }
