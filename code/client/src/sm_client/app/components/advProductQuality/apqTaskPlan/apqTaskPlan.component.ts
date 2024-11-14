@@ -409,7 +409,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 this.lockApqRecord(this.apqRecord.apqsn);
                 this.subscribeApqRecord();
             }
-            if (e.key.dateCompleted && this.isNullOrEmptyZeroAsNotNull(e.key.completedBy)) {
+            if (e.key.dateCompleted && isNullOrEmptyZeroAsNotNull(e.key.completedBy)) {
                 e.key.completedBy = this.userData.loginId;
             }
         };
@@ -532,7 +532,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     // APQ Task Plan Grid Section
 
     checkIfTaskPlansAreSame(taskPlanA, taskPlanB) {
-        return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence;
+        return taskPlanA.tpsn == taskPlanB.tpsn;
     }
 
     clickDelete() {
