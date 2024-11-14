@@ -13,11 +13,13 @@ import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -2609,12 +2611,65 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         defaultOperationCodes.add(new GOperation("WAVE", "Wave Solder", 1L, "", "T", "T", "T", "T", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
 
         for (GOperation defaultOperationCode : defaultOperationCodes) {
-            insertOperation(defaultOperationCode, session, false);
-            insertOperation(defaultOperationCode, session, true);
+            Long gOperationPk = insertOperation(defaultOperationCode, session);
+            insertOperationExt(defaultOperationCode.getOperationCode(), gOperationPk, businessUnit, session);
         }
     }
 
-    public void insertOperation(GOperation operation, Session session, boolean isHistory) {
+    public void insertOperationExt(String operationCode, long gOperationPk, String businessUnit, Session session){
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("INSERT INTO G_OPERATION_EXT ( " +
+                "OPERATION_CODE, " +
+                "BUSINESS_UNIT, " +
+                "REVISION, " +
+                "REQ_SFE_WITNESS, " +
+                "PLAN_NUMBER, " +
+                "PLAN_REVISION, " +
+                "APPLIES_TO_TC, " +
+                "APPLIES_TO_MFG, " +
+                "CLONE_ASSOCIATED_SPEC_INST, " +
+                "ALLOW_EDIT_PIECE_LEVEL_DATA, " +
+                "WITNESS_EMAIL_TEMPLT, " +
+                "ACTION_ITEM_EMAIL_TEMPLT, " +
+                "ALW_PROC_OPEN_ACTION_ITEM, " +
+                "G_OPERATION_PK " +
+                ") VALUES ( " +
+                ":OPERATION_CODE, " +
+                ":BUSINESS_UNIT, " +
+                ":REVISION, " +
+                ":REQ_SFE_WITNESS, " +
+                ":PLAN_NUMBER, " +
+                ":PLAN_REVISION, " +
+                ":APPLIES_TO_TC, " +
+                ":APPLIES_TO_MFG, " +
+                ":CLONE_ASSOCIATED_SPEC_INST, " +
+                ":ALLOW_EDIT_PIECE_LEVEL_DATA, " +
+                ":WITNESS_EMAIL_TEMPLT, " +
+                ":ACTION_ITEM_EMAIL_TEMPLT, " +
+                ":ALW_PROC_OPEN_ACTION_ITEM, " +
+                ":G_OPERATION_PK " +
+                ") ; ");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("OPERATION_CODE", operationCode);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", 1L);
+        query.setParameter("REQ_SFE_WITNESS", "N");
+        query.setParameter("PLAN_NUMBER", 0L);
+        query.setParameter("PLAN_REVISION", 0L);
+        query.setParameter("APPLIES_TO_TC", "F");
+        query.setParameter("APPLIES_TO_MFG", "T");
+        query.setParameter("CLONE_ASSOCIATED_SPEC_INST", "T");
+        query.setParameter("ALLOW_EDIT_PIECE_LEVEL_DATA", "F");
+        query.setParameter("WITNESS_EMAIL_TEMPLT", "Shop Floor Witness Notification");
+        query.setParameter("ACTION_ITEM_EMAIL_TEMPLT", "Shop Floor Inspection Notification");
+        query.setParameter("ALW_PROC_OPEN_ACTION_ITEM", "N");
+        query.setParameter("G_OPERATION_PK", gOperationPk);
+
+        query.executeUpdate();
+    }
+
+    public GOperation insertOperation1(GOperation operation, Session session, boolean isHistory) {
         String tableName = isHistory ? "G_OPERATION_HIST" : "G_OPERATION";
 
         StringBuilder sb = new StringBuilder(2000);
@@ -2682,7 +2737,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
                 ":ATTACHMENT_GRP_TEMPLATE, "+
                 ":PLAN_NUMBER, "+
                 ":PLAN_REVISION "+
-                ");");
+                ") ;");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("OPERATION_CODE", operation.getOperationCode());
@@ -2718,7 +2773,30 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("PLAN_NUMBER", 0L);
         query.setParameter("PLAN_REVISION", 0L);
 
-        query.executeUpdate();
+        if(isHistory){
+            query.executeUpdate();
+            return null;
+        }
+        else {
+           query.addEntity(GOperation.class);
+           return (GOperation) query.uniqueResult();
+        }
+    }
+
+    public Long insertOperation(GOperation operation, Session session){
+        operation.setDefectPopupSn(0L);
+        operation.setPreventIfPriorIncomplete("F");
+        operation.setAttachGrpAppr(0L);
+        operation.setPlanNumber(0L);
+        operation.setPlanRevision(0L);
+
+
+        Long gOperationPk = (Long) session.save(operation);
+
+        GOperationHist gOperationHist = new GOperationHist();
+        BeanUtils.copyProperties(operation, gOperationHist);
+        session.save(gOperationHist);
+        return gOperationPk;
     }
 
 
