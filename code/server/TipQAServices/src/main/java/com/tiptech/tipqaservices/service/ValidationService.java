@@ -1015,9 +1015,8 @@ public class ValidationService {
             } else {
                 //Get tool record
                 GtMaster toolRecord = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
-                List<GtPreventMaintenance> toolRecordPreventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(toolRecord.getBusinessUnit(), toolRecord.getToolNum(), 0);
-
                 if(!isNull(toolRecord)) {
+                    List<GtPreventMaintenance> toolRecordPreventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(toolRecord.getBusinessUnit(), toolRecord.getToolNum(), 0);
                     response.setToolNumDesc(toolRecord.getToolNumDesc());
                     Date currentDBDate = dateUtils.getCurrentUTCDate();
                     //Over due for calibration
