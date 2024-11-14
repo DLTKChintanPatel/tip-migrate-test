@@ -344,7 +344,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             }
         } else {
             this.selectedPopupCode = this.selectedPopupCodeCopy;
-            this.popupCodeSetupGridData[this.selectedPopupCodeIndex] = this.selectedPopupCodeCopy[0];
+            this.popupCodeSetupGridData[this.selectedPopupCodeIndex] = this.selectedPopupCodeCopy;
         }
 
         this.popupCodeSetupDataEdited = false;
