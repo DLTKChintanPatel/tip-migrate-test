@@ -170,6 +170,7 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.removeTrailingBrTagsFromText;
 import static java.util.Objects.isNull;
 
 @Service(value = "NonconformanceReportService")
@@ -1408,7 +1409,8 @@ public class NonconformanceReportService {
             letter.setCostOfQuality(ncLineD.getCostOfQuality());
             letter.setDispInst(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getDispMtsn())? 0 : ncLineD.getDispMtsn()), ncLineD.getBusinessUnit()).getText().equals("") ? null
                     : memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getDispMtsn())? 0 : ncLineD.getDispMtsn()), ncLineD.getBusinessUnit()).getText());
-            letter.setDispInst(utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(letter.getDispInst())));
+            String filteredDisInstText = utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(letter.getDispInst()));
+            letter.setDispInst(removeTrailingBrTagsFromText(filteredDisInstText));
             letter.setInvestigation(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getInvestigationMtsn())? 0 : ncLineD.getInvestigationMtsn()), ncLineD.getBusinessUnit()).getText().equals("") ? null :
                     memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getInvestigationMtsn())? 0 : ncLineD.getInvestigationMtsn()), ncLineD.getBusinessUnit()).getText());
             letter.setInvestigation(utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(letter.getInvestigation())));

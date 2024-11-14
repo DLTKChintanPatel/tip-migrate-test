@@ -582,4 +582,8 @@ public final class StringHelper {
         return isNullorEmpty(text) ? "" : text.replaceFirst("<br>", "");
     }
 
+    public static String removeTrailingBrTagsFromText(String text) {
+        return isNullorEmpty(text) ? "" : text.replaceAll("(?i)(<br>)+$", "");
+    }
+
 }

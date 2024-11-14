@@ -262,12 +262,14 @@
 				<text><![CDATA[Disposition Instructions]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="-4" y="18" width="554" height="46" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+				<reportElement stretchType="ElementGroupHeight" x="-4" y="18" width="554" height="46" isPrintWhenDetailOverflows="true" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{dispInst}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font fontName="Source Han Sans"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{dispInst}]]></textFieldExpression>
 			</textField>
 		</band>
