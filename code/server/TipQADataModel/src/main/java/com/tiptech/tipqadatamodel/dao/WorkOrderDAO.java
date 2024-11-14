@@ -1255,177 +1255,88 @@ public class WorkOrderDAO extends BaseDAO {
             workOrdersWithQuote.add(StringHelper.stringToSQLString(workOrder));
         }
         StringBuffer sb = new StringBuffer(11000);
-        sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.GROUP_ID, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n");  // 5
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALT_OPERATION, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, \n");   // 10
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.DEPT_CODE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_TYPE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.PROCESS_CODE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOOL_NUM, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE, \n");  // 15
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.SKILL_LEVEL, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.R_STATUS, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP, \n");  // 20
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_MRP_TYPE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ORGANIZATION, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_LAST_IMPORT_DATE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ITEMID, \n");              // 25
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.FROM_HOST, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_MTSN, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_ATTACHMENT_GRP, \n"); // 30
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_ACCEPTED, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_SCRAP, \n");                // 35
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_NCR, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_MFG, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER, \n");              // 40
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, \n");
-        sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n");               // 43
-        sb.append("         (SELECT ORDER_QTY\n");
-        sb.append("          FROM G_WORK_ORDERS WO " + lockString + "\n");
-        sb.append("          WHERE WO.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        if (allowQueryLbu) {
-            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
-            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
-            sb.append("            AND ((WO.BUSINESS_UNIT = :businessUnit) OR \n");
-            sb.append("                 (WO.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
-        } else {
-            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
-            sb.append("AND (WO.BUSINESS_UNIT IN (:businessUnitList)) \n");
-        }
-        sb.append("          ) AS WORK_ORDER_QTY,\n");//44
-
-        sb.append("         (SELECT SUM (QTY_ACCEPTED + QTY_SCRAP) \n");
-        sb.append("          FROM IP_RECORD " + lockString + "\n");
-        sb.append("          WHERE OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sb.append("          AND WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append("          AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
-        sb.append("          AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sb.append("          AND BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
-        sb.append("          AND (INSP_STATUS = 'C') \n");
-        sb.append("          AND (REINSPECT = 'F')) AS IP_COMPLETED_QTY, \n");  // 45
-        sb.append("         (SELECT COUNT (*) \n");
-        sb.append("          FROM SN_TRANS_HIST " + lockString + "\n");
-        sb.append("          WHERE SN_TRANS_HIST.OPERATION = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sb.append("          AND SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append("          AND SN_TRANS_HIST.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
-        sb.append("          AND SN_TRANS_HIST.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sb.append("          AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
-        sb.append("          AND (SN_TRANS_HIST.SERIALNUM IS NOT NULL) \n");
-        sb.append("          AND (SN_TRANS_HIST.R_STATUS = 'A') \n");
-        sb.append("          AND (SN_TRANS_HIST.DEFECTNUM <> '0')) AS PREV_FAILED_COUNT, \n");  // 46
-        sb.append("         (SELECT COUNT (*)\n");
-        sb.append("          FROM NONCONFORM" + lockString + "\n");
-        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
-        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
-        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
-        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
-        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
-        sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n");
-        sb.append("          AND (NONCONFORM.NCNUMBER IN\n");
-        sb.append("                (SELECT NCNUMBER\n");
-        sb.append("                 FROM SN_TRANS_HIST" + lockString + "\n");
-        sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n");
-        sb.append("                 AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
-        sb.append("                 AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB)\n");
-        sb.append("              OR (NONCONFORM.NCSN IN\n");
-        sb.append("                      (SELECT NCSN\n");
-        sb.append("                       FROM SN_TRANS_HIST " + lockString + "\n");
-        sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n");
-        sb.append("                       AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
-        sb.append("                       AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = '')\n");
-        sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n");
-        sb.append("                   AND Nonconform.MOD_LINK_SN IN \n");
-        sb.append("                            (SELECT IPSN\n");
-        sb.append("                             FROM IP_RECORD" + lockString + "\n");
-        sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
-        sb.append("                             AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
-        sb.append("                             AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))))\n");
-        sb.append("             AS OPEN_NC_COUNT, \n"); // 47
-        sb.append("         (SELECT COUNT (*)\n");
-        sb.append("          FROM NONCONFORM" + lockString + "\n");
-        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
-        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
-        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
-        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
-        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
-        sb.append("          AND (NONCONFORM.NC_STATUS = 'CLS')) AS CLOSED_NC_COUNT,\n");  // 48
-        sb.append("         (SELECT COUNT (*) \n");
-        sb.append("          FROM NONCONFORM" + lockString + "\n");
-        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
-        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
-        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
-        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
-        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS')\n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
-        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");  // 49
-        sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS, \n" );
-        sb.append("          G_OPERATION_HIST.G_OPERATION_PK, \n" );            // 51
-        sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n" );
-        sb.append("          G_OPERATION_HIST.REQ_TOOL_USAGE, \n" );
-        sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED, \n" );         // 54
-        sb.append("          G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM, \n" );
-        sb.append("          (SELECT MIN(STEP_SN)");
-        sb.append("          FROM G_WORK_ORDER_OPERATION_STEPS A " + lockString + "\n");
-        sb.append("          WHERE A.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sb.append("          AND A.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
-        sb.append("          AND A.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sb.append("          AND A.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append("          AND A.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT) MIN_STEP_SN, \n"); //56
-        sb.append("          G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION, \n" );
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP, \n");
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");        //59
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");     //60
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.OPERATOR, \n");      
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE, \n"); //62
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS, \n");
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE, \n");
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.STEP_QTY \n");      //65
+        addWoOpStepItemsSubQueries(sb, lockString, allowQueryLbu);
+        sb.append("SELECT DISTINCT\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER,\n"); //0
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.GROUP_ID,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER,\n"); // 5
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALT_OPERATION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS,\n"); // 10
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.DEPT_CODE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_TYPE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PROCESS_CODE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOOL_NUM,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE,\n"); // 15
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.SKILL_LEVEL,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.R_STATUS,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP,\n");  // 20
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_MRP_TYPE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ORGANIZATION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_LAST_IMPORT_DATE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ITEMID,\n");   // 25
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.FROM_HOST,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_MTSN,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_ATTACHMENT_GRP,\n");  // 30
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_ACCEPTED,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_SCRAP,\n");  // 35
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_NCR,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_MFG,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER,\n");   // 40
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS,\n");
+        sb.append("G_OPERATION_HIST.OPERATION_DESC,\n");  // 43
+        sb.append("woq.ORDER_QTY as WORK_ORDER_QTY,\n");  // 44
+        sb.append("ipq.COMPLETED_QTY as IP_COMPLETED_QTY,\n");
+        sb.append("pfc.FAILED_COUNT as PREV_FAILED_COUNT,\n");
+        sb.append("nc.OPEN_COUNT as OPEN_NC_COUNT,\n");
+        sb.append("nc.CLOSED_COUNT as CLOSED_NC_COUNT,\n");
+        sb.append("nc.OPEN_FAILCHAIN_COUNT as OPEN_FAILCHAIN_NC_COUNT,\n");
+        sb.append("G_OPERATION_EXT.REQ_SFE_WITNESS,\n");
+        sb.append("G_OPERATION_HIST.G_OPERATION_PK,\n");
+        sb.append("G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE,\n");
+        sb.append("G_OPERATION_HIST.REQ_TOOL_USAGE,\n");
+        sb.append("G_OPERATION_HIST.MIN_TOOLS_REQUIRED,\n");
+        sb.append("G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM,\n");
+        sb.append("msn.MIN_SN as MIN_STEP_SN,\n");    // 56
+        sb.append("G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM,\n");  // 59
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK,\n"); // 60
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE,\n");  // 62
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY\n");  // 65
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
         //operation extension table
         sb.append("LEFT JOIN G_OPERATION_EXT ON (G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION \n");
-	sb.append("      AND G_OPERATION_HIST.PLAN_NUMBER = G_OPERATION_EXT.PLAN_NUMBER  AND G_OPERATION_HIST.PLAN_REVISION = G_OPERATION_EXT.PLAN_REVISION) \n");
-            sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
-                    "AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
-            sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:businessUnitList) \n");
-            sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY " +
-                    "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:businessUnitList) \n");
-            sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
-                    "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:businessUnitList) \n" );
+	    sb.append("      AND G_OPERATION_HIST.PLAN_NUMBER = G_OPERATION_EXT.PLAN_NUMBER  AND G_OPERATION_HIST.PLAN_REVISION = G_OPERATION_EXT.PLAN_REVISION) \n");
+        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY " +
+                "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:businessUnitList) \n" );
+        addWoOpStepItemsSubQueriesJoin(sb);
 
         boolean nextOrLastWorkCenterQuery = false;
         if(!isNull(qOptions)) {
@@ -1479,7 +1390,7 @@ public class WorkOrderDAO extends BaseDAO {
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM " + lockString + "G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + " WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
         }
@@ -4136,5 +4047,161 @@ public class WorkOrderDAO extends BaseDAO {
                 gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
             }
         }
+    }
+
+    private void addWoOpStepItemsSubQueries(StringBuffer sb, String lockString, boolean allowQueryLbu) {
+        sb.append("WITH WorkOrderQty AS (\n" +
+                "    SELECT \n" +
+                "        WORK_ORDER,\n" +
+                "        ORDER_QTY\n" +
+                "    FROM G_WORK_ORDERS " + lockString + "\n");
+        sb.append("  WHERE \n");
+        if (allowQueryLbu) {
+            sb.append("   ((BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("   (BUSINESS_UNIT IN \n");
+            sb.append("       (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+        } else {
+            sb.append("    BUSINESS_UNIT IN (:businessUnitList)\n");
+        }
+
+        sb.append("),\n");
+        sb.append("IpCompletedQty AS (\n" +
+                "    SELECT \n" +
+                "        OPERATION_CODE,\n" +
+                "        WORK_ORDER,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        SUM(QTY_ACCEPTED + QTY_SCRAP) as COMPLETED_QTY\n" +
+                "    FROM IP_RECORD " + lockString + "\n" +
+                "    WHERE INSP_STATUS = 'C'\n" +
+                "    AND REINSPECT = 'F'\n" +
+                "    GROUP BY \n" +
+                "        OPERATION_CODE,\n" +
+                "        WORK_ORDER,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        BUSINESS_UNIT\n" +
+                "),");
+        sb.append("PrevFailedCount AS (\n" +
+                "    SELECT \n" +
+                "        OPERATION as OPERATION_CODE,\n" +
+                "        WORK_ORDER,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        COUNT(*) as FAILED_COUNT\n" +
+                "    FROM SN_TRANS_HIST " + lockString + "\n" +
+                "    WHERE SERIALNUM IS NOT NULL\n" +
+                "    AND R_STATUS = 'A'\n" +
+                "    AND DEFECTNUM <> '0'\n" +
+                "    GROUP BY \n" +
+                "        OPERATION,\n" +
+                "        WORK_ORDER,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        BUSINESS_UNIT\n" +
+                "),");
+        sb.append("NonconformBase AS (\n" +
+                "    SELECT \n" +
+                "        nc.WORK_ORDER,\n" +
+                "        nc.BUSINESS_UNIT,\n" +
+                "        nc.OPERATION_CODE,\n" +
+                "        nc.STEP_ORDER,\n" +
+                "        nc.STEP_ORDER_SUB,\n" +
+                "        nc.NCNUMBER,\n" +
+                "        nc.NC_STATUS,\n" +
+                "        nc.MOD_LINK_FROM,\n" +
+                "        nc.MOD_LINK_SN,\n" +
+                "        nc.NCSN,\n" +
+                "        CASE WHEN sth.WORK_ORDER IS NOT NULL \n" +
+                "             OR nc.MOD_LINK_FROM IN ('SFE', 'MES', '')\n" +
+                "             OR (nc.MOD_LINK_FROM = 'IP' AND ip.WORK_ORDER IS NOT NULL)\n" +
+                "        THEN 1 ELSE 0 END as IS_VALID\n" +
+                "    FROM NONCONFORM nc " + lockString + "\n" +
+                "    LEFT JOIN SN_TRANS_HIST sth " + lockString + "ON \n" +
+                "        sth.WORK_ORDER = nc.WORK_ORDER\n" +
+                "        AND sth.BUSINESS_UNIT = nc.BUSINESS_UNIT\n" +
+                "        AND sth.OPERATION = nc.OPERATION_CODE\n" +
+                "        AND sth.STEP_ORDER = nc.STEP_ORDER\n" +
+                "        AND sth.STEP_ORDER_SUB = nc.STEP_ORDER_SUB\n" +
+                "        AND (sth.NCNUMBER = nc.NCNUMBER OR sth.NCSN = nc.NCSN)\n" +
+                "    LEFT JOIN IP_RECORD ip " + lockString + "ON\n" +
+                "        ip.WORK_ORDER = nc.WORK_ORDER\n" +
+                "        AND ip.BUSINESS_UNIT = nc.BUSINESS_UNIT\n" +
+                "        AND ip.OPERATION_CODE = nc.OPERATION_CODE\n" +
+                "        AND ip.STEP_ORDER = nc.STEP_ORDER\n" +
+                "        AND ip.STEP_ORDER_SUB = nc.STEP_ORDER_SUB\n" +
+                "        AND ip.IPSN = nc.MOD_LINK_SN\n" +
+                "),");
+        sb.append("NonconformCounts AS (\n" +
+                "    SELECT \n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        SUM(CASE WHEN NC_STATUS = 'CLS' THEN 1 ELSE 0 END) as CLOSED_COUNT,\n" +
+                "        SUM(CASE WHEN NC_STATUS <> 'CLS' \n" +
+                "                 AND NC_STATUS <> 'VD'\n" +
+                "                 AND MOD_LINK_FROM = 'NC' THEN 1 ELSE 0 END) as OPEN_FAILCHAIN_COUNT,\n" +
+                "        SUM(CASE WHEN NC_STATUS <> 'CLS' \n" +
+                "                 AND NC_STATUS <> 'VD'\n" +
+                "                 AND MOD_LINK_FROM <> 'NC'\n" +
+                "                 AND IS_VALID = 1 THEN 1 ELSE 0 END) as OPEN_COUNT\n" +
+                "    FROM NonconformBase\n" +
+                "    GROUP BY \n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB\n" +
+                "),");
+        sb.append("MinStepSN AS (\n" +
+                "    SELECT \n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        MIN(STEP_SN) as MIN_SN\n" +
+                "    FROM G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n" +
+                "    GROUP BY \n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT\n" +
+                ")\n");
+    }
+
+    private void addWoOpStepItemsSubQueriesJoin(StringBuffer sb) {
+        sb.append("LEFT JOIN WorkOrderQty woq ON\n" +
+                "    woq.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+        sb.append("LEFT JOIN IpCompletedQty ipq ON\n" +
+                "    ipq.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
+                "    AND ipq.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                "    AND ipq.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                "    AND ipq.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
+                "    AND ipq.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append("LEFT JOIN PrevFailedCount pfc ON\n" +
+                "    pfc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
+                "    AND pfc.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                "    AND pfc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                "    AND pfc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
+                "    AND pfc.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append("LEFT JOIN NonconformCounts nc ON\n" +
+                "    nc.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                "    AND nc.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
+                "    AND nc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
+                "    AND nc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                "    AND nc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
+        sb.append("LEFT JOIN MinStepSN msn ON\n" +
+                "    msn.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
+                "    AND msn.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                "    AND msn.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
+                "    AND msn.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                "    AND msn.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+
     }
 }

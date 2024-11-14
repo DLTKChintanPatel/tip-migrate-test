@@ -339,8 +339,8 @@
     </div>
 
     <div style="height: 900px; width: 100%">
-        <as-split direction="horizontal" (dragEnd)="afterSplitterDrag()">
-            <as-split-area minSize="10" [visible]="domain.firstPaneVisible" [order]="0">
+        <as-split #asSplit direction="horizontal" (dragEnd)="afterSplitterDrag($event)">
+            <as-split-area  minSize="10" [size]="domain.firstPaneSize" [order]="0" [visible]="domain.firstPaneVisible">
                 <div id="operationQuickView"><!--</div> style="height:100%;z-index: 1;overflow-x: hidden;"> -->
                     <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                         <tip-grid #sfeOperationQuickGrid
@@ -354,7 +354,7 @@
                     </div>
                 </div>
             </as-split-area>
-            <as-split-area minSize="10" [visible]="domain.secondPaneVisible" [order]="2">
+            <as-split-area  minSize="10" [size]="domain.secondPaneSize" [order]="2"  [visible]="domain.secondPaneVisible">
                 <ui-view></ui-view>
             </as-split-area>
         </as-split>
@@ -1098,7 +1098,7 @@
                                 <div class="pull-right">
                                     <button id='shopFloorExecutionButton77' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="openPersonApprovalGroupModal()">{{vari[0].REASSIGN}}</button>
                                     <button id='shopFloorExecutionButton78' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="reassignActionItem(selectedActionItem?.author)">{{vari[0].REASSIGN_TO_AUTHOR}}</button>
-                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="markActionItemResolved()">{{vari[0].MARK_AS_RESOLVED}}</button>
+                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem || !allowResolveActionItem" (click)="markActionItemResolved()">{{vari[0].MARK_AS_RESOLVED}}</button>
                                     <button id='shopFloorExecutionButton80' class="btn btn-md btn-sm btn-primary" [disabled]="recordEditedActionItem" (click)="okShopDataCollection()">{{vari[0].OK}}</button>
                                 </div>
                             </div>
