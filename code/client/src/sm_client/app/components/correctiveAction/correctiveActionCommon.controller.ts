@@ -420,7 +420,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 .then( data => {
                     if ( !data?.message || data.messageType === 'INFO' ) {
                         this.domain.setCaData( data );
-                        newCaRecord.caDateReq = dateToFrmtDate(data?.caResults?.caDateReq);
+                        newCaRecord.caDateReq = dateToFrmtDate(data?.caDateReq);
                         this.domain.setCaRecord( newCaRecord );
                         this.domain.setSelectedListRow( null );
                         this.domain.setIsCaCreating( true );

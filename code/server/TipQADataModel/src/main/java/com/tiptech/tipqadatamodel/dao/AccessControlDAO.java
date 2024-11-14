@@ -270,11 +270,11 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(request.getFirstname())) {
-            query.setParameter("firstname", request.getFirstname());
+            query.setParameter("firstname", request.getFirstname().trim());
         }
 
         if (!isNullorEmpty(request.getLastname())) {
-            query.setParameter("lastname", request.getLastname());
+            query.setParameter("lastname", request.getLastname().trim());
         }
 
         if (!isNullorEmpty(request.getDepartmentNumber())) {

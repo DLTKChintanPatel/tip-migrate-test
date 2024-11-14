@@ -23,7 +23,7 @@ export default class TaskPlanUtil {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            mode: "virtual",
+            mode: "standard",
         };
 
         gridConfig.onRowClick = (e) => {
