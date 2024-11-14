@@ -3273,4 +3273,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     shouldRecNumBeVisibleInHeader() {
         return !isNullOrEmpty(this.domain.headerInfo.ncRecNum);
     }
+
+	areNavigationButtonsHidden(): boolean {
+		return this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist';
+	}
 }
