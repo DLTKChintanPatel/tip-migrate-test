@@ -626,7 +626,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			}
 		}
 		customerNamePromise.then(customerName => {
-			this.caRecord.customerName = customerName;
+			if(isNullOrEmptyString(this.caRecord.customerName)) {
+				this.caRecord.customerName = customerName;
+			}
 			this.loadUILayoutAndGetDefaultContacts();
 		})
 		.catch(error => {
