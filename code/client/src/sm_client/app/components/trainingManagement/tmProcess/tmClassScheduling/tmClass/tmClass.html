@@ -112,7 +112,7 @@
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
                             <label class="wrap-lablel" attr.title="{{vari[0].INSTRUCTOR_ID}}" >{{vari[0].INSTRUCTOR_ID}}</label>
-                            <input id='tmClass7' type="text" maxlength="50" class="form-control" [(ngModel)]="record.instructorId"
+                            <input id='tmClass7' type="text" maxlength="50" class="form-control" [(ngModel)]="record.instructorId" (blur)="checkValidInstructorId()"
                                 (ngModelChange)="valChanged()" capitalize="true" [disabled] ="isTmClassReadOnly() || !canEditInstructor()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSTRUCTOR_ID, 'Instructor', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:7')">
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" (click)="drilldownInstructorId()">
                                     <i class="glyphicon glyphicon-info-sign"></i></span>

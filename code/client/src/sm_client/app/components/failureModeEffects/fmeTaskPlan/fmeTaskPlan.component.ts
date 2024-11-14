@@ -971,7 +971,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             } else {
                 let fmeTaskPlanPk = this.fmeTaskPlanGridData[i].fmeTaskPlanPk;
                 index = this.originalFmeTaskPlanGridData.findIndex(taskPlan => taskPlan.fmeTaskPlanPk == fmeTaskPlanPk);
-                if (index == -1 || !this.fmeTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (index == -1 || !this.fmeTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.originalFmeTaskPlanGridData[index].dateExtended ? dateToFrmtDate(new Date(this.originalFmeTaskPlanGridData[index].dateExtended)) : null;
