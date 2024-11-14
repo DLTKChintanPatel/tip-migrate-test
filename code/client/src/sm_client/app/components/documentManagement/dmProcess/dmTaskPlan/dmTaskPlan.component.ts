@@ -602,7 +602,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             } else {
                 let tpsn = this.dmTaskPlanGridData[i].tpsn; 
                 index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == tpsn);
-                if (index == -1 || !this.dmTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (index == -1 || !this.dmTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;

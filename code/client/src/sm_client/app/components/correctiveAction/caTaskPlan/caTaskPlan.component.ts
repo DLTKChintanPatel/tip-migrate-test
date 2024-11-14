@@ -658,9 +658,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					index = i;	
                 }
             } else {
-                let ncTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
-                index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == ncTaskPlanPk);
-                if (index == -1 || !this.caTaskPlanGridData[index].isDateExtendedUpdated) {
+                let caTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
+                index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == caTaskPlanPk);
+                if (index == -1 || !this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
