@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineD;
@@ -1125,10 +1126,21 @@ public class NonconformSplitService {
 
                 nonconformanceDAO.writeNclineD(session, newLineD);
 
-                // Begin NC Task Plan copy if required
+                // Begin NC Task Plan Migration if required
                 if (req.isCopyNcTaskPlan()) {
-                    System.out.println("COPIED NC TASK PLAN");
+                    // Migrate NC Task Plan Hist for Audit Trail preservation
+                    List<NcTaskPlanHist> ncTaskPlanHistsFromDb = nonconformanceTaskDAO.getNcTaskPlanHistsFromDb(d.getBusinessUnit(), d.getNcsn(), Arrays.asList(d.getNcLetter()), new long[] { d.getLineNumber() });
+                    for (NcTaskPlanHist ntph: ncTaskPlanHistsFromDb) {
+                        NcTaskPlanHist newNcTaskPlanHist = new NcTaskPlanHist();
+                        BeanUtils.copyProperties(ntph, newNcTaskPlanHist);
+                        newNcTaskPlanHist.setNcsn(nc.getNcsn());
+                        newNcTaskPlanHist.setNcLetter(newLetter);
+                        newNcTaskPlanHist.setLineNumber(lineIdx);
 
+                        nonconformanceTaskDAO.saveOrUpdate(newNcTaskPlanHist);
+                    }
+
+                    // Migrate NC Task Plan
                     List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(d.getBusinessUnit(), d.getNcsn(), Arrays.asList(d.getNcLetter()), new long[] { d.getLineNumber() });
                     for (NcTaskPlan ntp : ncTaskPlansFromDb) {
                         // copy properties into a new NcTaskPlan
@@ -1139,7 +1151,7 @@ public class NonconformSplitService {
                         newNcTaskPlan.setLineNumber(lineIdx);
 
                         // No need to delete old NcTaskPlan or manually create NcTaskPlanHist record as saveNcTaskPlan method handles properly
-                        nonconformanceTaskDAO.saveNcTaskPlan(newNcTaskPlan);
+                        nonconformanceTaskDAO.saveOrUpdate(newNcTaskPlan);
                     }
                 }
 
