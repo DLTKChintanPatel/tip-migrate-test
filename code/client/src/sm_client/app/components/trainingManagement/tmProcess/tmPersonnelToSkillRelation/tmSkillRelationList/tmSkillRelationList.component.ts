@@ -334,21 +334,18 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     }
                 }
 
-                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data) : 0;
+                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item.skillLevel == e.data.skillLevel) : 0;
                 this.selectedSkillRowData = e.data ? e.data : {};
                 e.component.selectRows([this.selectedSkillRowData], false);
             } else {
-                if (e.rowIndex != this.selectedRelationIndex) {
-                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
-                    return;
-                }
+               
                 if (e.data && e.data.gskillsToEmpPk > 0) {
                     e.component.columnOption("skillLevel", "allowEditing", false);
                 } else if (e.data && e.data.GSkillsToEmpPk == 0) {
                     e.component.columnOption("skillLevel", "allowEditing", true);
                 }
                 if (e.data && this.tmSkillRelationListGridData.length > 0) {
-                    this.selectedRelationIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data): 0;
+                    this.selectedRelationIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item.skillLevel == e.data.skillLevel) : 0;
                     this.newRecIndex = this.selectedRelationIndex;
                 }
                 e.component.selectRowsByIndexes([this.selectedRelationIndex]);
@@ -356,20 +353,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             }
         };
 
-        gridConfig.onEditingStart = (e) => {
-            if (e.data.gskillsToEmpPk != this.tmSkillRelationListGridData[this.selectedRelationIndex].gskillsToEmpPk) {
-                e.cancel = true;
-            }
-        };
         gridConfig.onSelectionChanged = ( e ) => {
-            if (this.domain.dataChanged) {
-                e.component.selectRows([this.selectedSkillRowData], false);
-                return;
-            }
 
             let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
             if (data) {
-                this.selectedRelationIndex = this.tmSkillRelationListGridData.indexOf(data);
+                this.selectedRelationIndex = this.tmSkillRelationListGridData.findIndex(item => item.skillLevel == data.skillLevel);
                 this.selectedSkillRowData = data;
             } else {
                 if (this.tmSkillRelationListGridData && this.tmSkillRelationListGridData.length > 0) {
@@ -541,7 +529,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     checkIfSameRecordExist(valueToBeMatched) {
         for (let i = 0;i < this.tmSkillRelationListGridData.length;i++) {
-            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && !isNullOrUndefined(this.tmSkillRelationListGridData[i].gskillsToEmpPk) && this.tmSkillRelationListGridData[i].gskillsToEmpPk > 0 ) {
+            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel) {
                 return true;
             }
         }
@@ -960,12 +948,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         setHtmlConfigToComponent(this.commentsAuditHtmlEditorComponent, editorConfig);
     }
 
-    getAllDateFieldsOfApqRecord() {
-        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified' ];
+    getAllDateFieldsOfTmSkillRelation() {
+        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified', 'dateExtended', 'dateTested' ];
     }
 
     convertDate() {
-        let allDateFields = this.getAllDateFieldsOfApqRecord();
+        let allDateFields = this.getAllDateFieldsOfTmSkillRelation();
         this.tmSkillRelationListGridData.forEach(tmSkill => {
             allDateFields.forEach(dateField => {
                 tmSkill[dateField] = tmSkill[dateField] ? dateToFrmtDateDetailedWithoutAmPm(tmSkill[dateField]) : null;
