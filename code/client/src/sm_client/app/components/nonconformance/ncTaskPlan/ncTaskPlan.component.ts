@@ -928,7 +928,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             } else {
                 let ncTaskPlanPk = this.ncTaskPlanGridData[i].ncTaskPlanPk;
                 index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.ncTaskPlanPk == ncTaskPlanPk);
-                if (index == -1 || !this.ncTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (index == -1 || !this.ncTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
