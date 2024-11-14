@@ -18,6 +18,9 @@
 	<pageHeader>
 		<band height="15" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<break>
+				<reportElement x="0" y="0" width="752" height="1" uuid="c3c15273-ecab-499f-a9df-159120e902a8"/>
+			</break>
 			<staticText>
 				<reportElement x="0" y="0" width="752" height="15" uuid="1b7ed9f9-5373-41b7-8121-2475d6a2a465">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
