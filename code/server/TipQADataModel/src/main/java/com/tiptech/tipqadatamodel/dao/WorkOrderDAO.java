@@ -63,6 +63,9 @@ public class WorkOrderDAO extends BaseDAO {
     @Autowired
     private GSetupDAO gSetupDao;
 
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
     public GWorkOrders getGWorkOrder(Session session, String workOrder, String businessUnit) {
         logger.error("TWJ-8760: Starting getGWorkOrder");
         List<QueryCondition> conditions = new ArrayList<>();
@@ -1308,7 +1311,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("woq.ORDER_QTY as WORK_ORDER_QTY,\n");  // 44
         sb.append("ipq.COMPLETED_QTY as IP_COMPLETED_QTY,\n");
         sb.append("pfc.FAILED_COUNT as PREV_FAILED_COUNT,\n");
-        sb.append("nc.OPEN_COUNT as OPEN_NC_COUNT,\n");
+        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
         sb.append("nc.CLOSED_COUNT as CLOSED_NC_COUNT,\n");
         sb.append("nc.OPEN_FAILCHAIN_COUNT as OPEN_FAILCHAIN_NC_COUNT,\n");
         sb.append("G_OPERATION_EXT.REQ_SFE_WITNESS,\n");
@@ -4107,30 +4110,9 @@ public class WorkOrderDAO extends BaseDAO {
                 "        nc.OPERATION_CODE,\n" +
                 "        nc.STEP_ORDER,\n" +
                 "        nc.STEP_ORDER_SUB,\n" +
-                "        nc.NCNUMBER,\n" +
                 "        nc.NC_STATUS,\n" +
-                "        nc.MOD_LINK_FROM,\n" +
-                "        nc.MOD_LINK_SN,\n" +
-                "        nc.NCSN,\n" +
-                "        CASE WHEN sth.WORK_ORDER IS NOT NULL \n" +
-                "             OR nc.MOD_LINK_FROM IN ('SFE', 'MES', '')\n" +
-                "             OR (nc.MOD_LINK_FROM = 'IP' AND ip.WORK_ORDER IS NOT NULL)\n" +
-                "        THEN 1 ELSE 0 END as IS_VALID\n" +
+                "        nc.MOD_LINK_FROM\n" +
                 "    FROM NONCONFORM nc " + lockString + "\n" +
-                "    LEFT JOIN SN_TRANS_HIST sth " + lockString + "ON \n" +
-                "        sth.WORK_ORDER = nc.WORK_ORDER\n" +
-                "        AND sth.BUSINESS_UNIT = nc.BUSINESS_UNIT\n" +
-                "        AND sth.OPERATION = nc.OPERATION_CODE\n" +
-                "        AND sth.STEP_ORDER = nc.STEP_ORDER\n" +
-                "        AND sth.STEP_ORDER_SUB = nc.STEP_ORDER_SUB\n" +
-                "        AND (sth.NCNUMBER = nc.NCNUMBER OR sth.NCSN = nc.NCSN)\n" +
-                "    LEFT JOIN IP_RECORD ip " + lockString + "ON\n" +
-                "        ip.WORK_ORDER = nc.WORK_ORDER\n" +
-                "        AND ip.BUSINESS_UNIT = nc.BUSINESS_UNIT\n" +
-                "        AND ip.OPERATION_CODE = nc.OPERATION_CODE\n" +
-                "        AND ip.STEP_ORDER = nc.STEP_ORDER\n" +
-                "        AND ip.STEP_ORDER_SUB = nc.STEP_ORDER_SUB\n" +
-                "        AND ip.IPSN = nc.MOD_LINK_SN\n" +
                 "),");
         sb.append("NonconformCounts AS (\n" +
                 "    SELECT \n" +
@@ -4142,11 +4124,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "        SUM(CASE WHEN NC_STATUS = 'CLS' THEN 1 ELSE 0 END) as CLOSED_COUNT,\n" +
                 "        SUM(CASE WHEN NC_STATUS <> 'CLS' \n" +
                 "                 AND NC_STATUS <> 'VD'\n" +
-                "                 AND MOD_LINK_FROM = 'NC' THEN 1 ELSE 0 END) as OPEN_FAILCHAIN_COUNT,\n" +
-                "        SUM(CASE WHEN NC_STATUS <> 'CLS' \n" +
-                "                 AND NC_STATUS <> 'VD'\n" +
-                "                 AND MOD_LINK_FROM <> 'NC'\n" +
-                "                 AND IS_VALID = 1 THEN 1 ELSE 0 END) as OPEN_COUNT\n" +
+                "                 AND MOD_LINK_FROM = 'NC' THEN 1 ELSE 0 END) as OPEN_FAILCHAIN_COUNT\n" +
                 "    FROM NonconformBase\n" +
                 "    GROUP BY \n" +
                 "        WORK_ORDER,\n" +
@@ -4170,7 +4148,8 @@ public class WorkOrderDAO extends BaseDAO {
                 "        STEP_ORDER_SUB,\n" +
                 "        WORK_ORDER,\n" +
                 "        BUSINESS_UNIT\n" +
-                ")\n");
+                "),\n");
+        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
     }
 
     private void addWoOpStepItemsSubQueriesJoin(StringBuffer sb) {
@@ -4194,6 +4173,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "    AND nc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
                 "    AND nc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
                 "    AND nc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql());
         sb.append("LEFT JOIN MinStepSN msn ON\n" +
                 "    msn.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
                 "    AND msn.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +

@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -133,6 +134,9 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer,
                                                     QueryOptionsDTO qOptions, String rStatus, int limit, String showBatchOp ) {
@@ -216,6 +220,8 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp) {
+        sb.append("WITH \n");
+        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
         sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
@@ -307,43 +313,7 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append("  gwoos.STEP_SN, \n");
         }
         // open Nc Count
-        sb.append("         (SELECT COUNT (*)\n");
-        sb.append("          FROM NONCONFORM\n");
-        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n");
-        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
-        sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n");
-        sb.append("          AND (NONCONFORM.NCNUMBER IN\n");
-        sb.append("                (SELECT NCNUMBER\n");
-        sb.append("                 FROM SN_TRANS_HIST\n");
-        sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n");
-        sb.append(")\n");
-        sb.append("              OR (NONCONFORM.NCSN IN\n");
-        sb.append("                      (SELECT NCSN\n");
-        sb.append("                       FROM SN_TRANS_HIST\n");
-        sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = '')\n");
-        sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n");
-        sb.append("                   AND Nonconform.MOD_LINK_SN IN \n");
-        sb.append("                            (SELECT IPSN\n");
-        sb.append("                             FROM IP_RECORD\n");
-        sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append("             AS OPEN_NC_COUNT \n");
+        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT\n");
 
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -368,7 +338,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN SN_TRANS_HIST ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
                 "AND SN_TRANS_HIST.OPDATETIME = (Select MAX(SN_HIST.OPDATETIME) From SN_TRANS_HIST SN_HIST Where SN_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
                 "AND SN_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" );
-
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql());
         if("T".equals(showBatchOp)) {
             sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON " +
                     "gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
