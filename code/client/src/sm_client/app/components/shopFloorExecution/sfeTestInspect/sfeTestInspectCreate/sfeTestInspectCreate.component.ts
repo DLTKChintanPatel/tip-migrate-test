@@ -318,7 +318,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly = true;
         }
 
-        if (this.priorStepOrdersIncomplete() || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if (this.priorStepOrdersIncomplete(null, null, true) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 

@@ -491,6 +491,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     highestChangeEvent: number;
     workOrderStatus: string;
     showShopDataModal: boolean = false;
+    allowResolveActionItem:  boolean = true;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -4714,9 +4715,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     saveOperationData(): void {
-        if (this.priorStepOrdersIncomplete()) {
-            return;
-        }
         TipAttachmentBarComponent.saveAttachmentBars([ this.operationNoteAttachmentComponent ]).then(() => {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
@@ -12187,6 +12185,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.updateActionItemLockStatus(0, false);
         this.setEditorConfigForActionItemText();
         this.setEditorConfigForResolutionText();
+        this.allowResolveActionItem = !this.shouldPreventCurrentOperationToComplete(true);
     }
 
     clickActionItemListViewTab(event?: Event, idName?: any, specificTab?: any, specificTabLinks?: any): void {
@@ -13150,6 +13149,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showShopDataModal = false;
             this.initiateShopData();
         }
+        this.domain.sfeIncompleteOpGridData = [];
     }
 
     isReportDownloadButtonDisabled(): boolean {
