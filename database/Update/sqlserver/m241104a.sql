@@ -18,15 +18,11 @@ select @filename = 'm241104a'
 
 DECLARE @ServiceType NVARCHAR(25) = 'SAP';
 DECLARE @InterfaceType NVARCHAR(25) = 'QATOSAP';
+DECLARE @AgentType NVARCHAR(25) = 'VendorApproval';
 DECLARE @AgentOption NVARCHAR(MAX) = 	'{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
 DECLARE @InterfaceOption NVARCHAR(MAX) = '{"TSAPOptions.Data": {}}';
-DECLARE @AgentNameTable TABLE(AGENT_NAME NVARCHAR(25));
-DECLARE @AgentNameCursor CURSOR;
-DECLARE @AgentType NVARCHAR(25);
 DECLARE @BusinessUnitCursor CURSOR;
 DECLARE @BusinessUnit NVARCHAR(3);
--- add or remove agent
-INSERT INTO @AgentNameTable VALUES ('VendorApproval');
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 if @res = 1
@@ -47,61 +43,44 @@ Begin
 	FETCH NEXT FROM @BusinessUnitCursor INTO @BusinessUnit	
 	WHILE @@FETCH_STATUS = 0
 	BEGIN
-				
+		
+	  DECLARE @AGENT_PK NUMERIC(9,0)
+	  DECLARE @AGENT_OPTION_PK NUMERIC(10,0)
+	  DECLARE @INTERFACE_OPTIONS_PK NUMERIC(10,0)
+	  
+	  
+
+	   IF NOT EXISTS (SELECT * FROM G_AGENTS WHERE BUSINESS_UNIT = @BusinessUnit 
+				AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType AND INTERFACE_TYPE = @InterfaceType)
 		BEGIN
-			SET @AgentNameCursor = CURSOR FOR SELECT AGENT_NAME FROM @AgentNameTable
-			OPEN @AgentNameCursor
-			FETCH NEXT FROM @AgentNameCursor INTO @AgentType	
-		
-			WHILE @@FETCH_STATUS = 0
-			BEGIN
-			  DECLARE @AGENT_PK NUMERIC(9,0)
-			  DECLARE @AGENT_OPTION_PK NUMERIC(10,0)
-			  DECLARE @INTERFACE_OPTIONS_PK NUMERIC(10,0)
-			  
-			  
 
-			   IF NOT EXISTS (SELECT * FROM G_AGENTS WHERE BUSINESS_UNIT = @BusinessUnit 
-						AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType AND INTERFACE_TYPE = @InterfaceType)
-				BEGIN
+		  INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE)
+		  VALUES (@BusinessUnit, @ServiceType, @InterfaceType, @AgentType);
+	  
+	
+		  SELECT @AGENT_PK = AGENT_PK from G_AGENTS WHERE BUSINESS_UNIT = @BusinessUnit AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType AND INTERFACE_TYPE = @InterfaceType;
+		  
+		  --AGENT OPTIONS
+		  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED)
+			VALUES(@AgentOption, 'system', getdate());
 
-				  INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE)
-				  VALUES (@BusinessUnit, @ServiceType, @InterfaceType, @AgentType);
-			  
+		  SELECT  @AGENT_OPTION_PK= MAX(AGENT_OPTIONS_PK) from G_AGENT_OPTIONS
+		  
 			
-				  SELECT @AGENT_PK = AGENT_PK from G_AGENTS WHERE BUSINESS_UNIT = @BusinessUnit AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType AND INTERFACE_TYPE = @InterfaceType;
-				  
-				  --AGENT OPTIONS
-				  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED)
-					VALUES(@AgentOption, 'system', getdate());
-
-				  SELECT  @AGENT_OPTION_PK= MAX(AGENT_OPTIONS_PK) from G_AGENT_OPTIONS
-				  
-				  	
-				  
-				  --INTERFACE OPTIONS
-				  SELECT @INTERFACE_OPTIONS_PK = MAX(INTERFACE_OPTIONS_PK) FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = @ServiceType AND BUSINESS_UNIT = @BusinessUnit AND INTERFACE_TYPE = @InterfaceType
-				  
-				  if @INTERFACE_OPTIONS_PK IS NULL
-				  BEGIN
-					INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES(@InterfaceOption, 'system', getdate());
-					SELECT @INTERFACE_OPTIONS_PK= MAX(AGENT_OPTIONS_PK) FROM G_AGENT_OPTIONS
-				  END;
-				  
-				  INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) 
-					VALUES (@AGENT_PK, 'Stopped', @INTERFACE_OPTIONS_PK, @AGENT_OPTION_PK);
-			   
-				END	  	  
-			 
-				
-			  FETCH NEXT FROM @AgentNameCursor 
-			  INTO @AgentType 
-			END; 
-
-			CLOSE @AgentNameCursor ;
-			DEALLOCATE @AgentNameCursor;
-		END;
-		
+		  
+		  --INTERFACE OPTIONS
+		  SELECT @INTERFACE_OPTIONS_PK = MAX(INTERFACE_OPTIONS_PK) FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = @ServiceType AND BUSINESS_UNIT = @BusinessUnit AND INTERFACE_TYPE = @InterfaceType
+		  
+		  if @INTERFACE_OPTIONS_PK IS NULL
+		  BEGIN
+			INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES(@InterfaceOption, 'system', getdate());
+			SELECT @INTERFACE_OPTIONS_PK= MAX(AGENT_OPTIONS_PK) FROM G_AGENT_OPTIONS
+		  END;
+		  
+		  INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) 
+			VALUES (@AGENT_PK, 'Stopped', @INTERFACE_OPTIONS_PK, @AGENT_OPTION_PK);
+	   
+		END	 
 		FETCH NEXT FROM @BusinessUnitCursor 
 		INTO @BusinessUnit 
 	END; 

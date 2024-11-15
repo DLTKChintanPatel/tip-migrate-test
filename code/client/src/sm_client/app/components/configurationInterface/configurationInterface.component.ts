@@ -67,11 +67,11 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     
     getAgentText(agents: ExtAgentInfoDTO): string {
         if (agents.agentType === 'MaterialTransactions') {
-            return 'Material Transactions';
+            return this.vari[0].MATERIAL_TRANSACTIONS;
         } else if (agents?.agentType == 'Contract') {
-            return 'Project';
+            return this.vari[0].PROJECT;
         } else if (agents.mrpType === 'SAP' && agents.agentType === 'VendorApproval') {
-            return 'Vendor Approval';
+            return this.vari[0].VENDOR_APPROVAL;
         } else {
             return agents.agentType;
         }

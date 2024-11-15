@@ -17,14 +17,12 @@ DECLARE
   InterfaceOptionsPk NUMBER(10,0);
   ServiceTye VARCHAR2(25 CHAR) := 'SAP';
   InterfaceType VARCHAR2(25 CHAR) := 'QATOSAP';
+  AgentType VARCHAR2(25 CHAR) := 'VendorApproval';
   AgentOption CLOB := '{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
   InterfaceOption CLOB := '{"TSAPOptions.Data": {}}';
-  AgentType VARCHAR2(25 CHAR);
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 	
-  type AgentNameArray IS VARRAY(1) of VARCHAR2(25 char);
-  ARRAY AgentNameArray := AgentNameArray('VendorApproval');
 BEGIN
 filename := 'o241104a';
   res := update_begin_step(filename, '10.19');
@@ -39,14 +37,11 @@ filename := 'o241104a';
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  OPEN business_unit_cursor; 
-	   LOOP 
-	   FETCH business_unit_cursor into BusinessUnit; 
-		  EXIT WHEN business_unit_cursor%notfound;    
+		OPEN business_unit_cursor; 
+		LOOP 
+		FETCH business_unit_cursor into BusinessUnit; 
+			EXIT WHEN business_unit_cursor%notfound;    
 		
-		FOR indexNo in 1..ARRAY.count 
-		LOOP
-			AgentType := ARRAY(indexNo);
 		
 			DECLARE agent_exists number := 0;
 			BEGIN
@@ -74,10 +69,9 @@ filename := 'o241104a';
 			  INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
 
 			END IF;
-			END;
-		 END LOOp;	
-	   END LOOP; 
-	   CLOSE business_unit_cursor; 
+			END;	
+		END LOOP; 
+		CLOSE business_unit_cursor; 
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
