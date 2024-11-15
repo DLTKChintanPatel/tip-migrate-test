@@ -2681,7 +2681,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         Long gOperationPk = (Long) session.save(operation);
 
         GOperationHist gOperationHist = new GOperationHist();
-        BeanUtils.copyProperties(operation, gOperationHist);
+        BeanUtils.copyProperties(operation, gOperationHist, new String[] {"GOperationHistPk"});
         session.save(gOperationHist);
         return gOperationPk;
     }
