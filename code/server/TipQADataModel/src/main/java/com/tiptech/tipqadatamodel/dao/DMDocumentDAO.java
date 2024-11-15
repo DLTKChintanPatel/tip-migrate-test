@@ -811,10 +811,12 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " AND DR.DMSN = DD.DMSN \n" );
             sql.append( " AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n" );
         }
-        if ( allowedTypes != null ) {
-            sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
-        } else if(req.isAuthenticated()){
-            sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
+        if(req.isAuthenticated()){
+            if ( allowedTypes != null ) {
+                sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
+            } else {
+                sql.append(" AND (d.DM_TYPE_CODE = '999') \n");
+            }
         }
         if ( StringUtils.isNotEmpty( req.getSupplier() ) ) {
             sql.append( " AND d.dmsn IN (\n" );
@@ -865,7 +867,7 @@ public class DMDocumentDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( req.getIsFillInTemplate() ) ) {
             query.setParameter( "isFillInTemplate", req.getIsFillInTemplate() );
         }
-        if ( allowedTypes != null ) {
+        if ( req.isAuthenticated() && allowedTypes != null ) {
             query.setParameterList( "DM_TYPE_CODES", allowedTypes );
         }
 
@@ -3410,7 +3412,7 @@ public class DMDocumentDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("dmsn"), dmsn));
 
         criteria.select(root).orderBy(
-                builder.desc(root.get("dmApprPk"))
+                builder.asc(root.get("asmntOrder"))
         );
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

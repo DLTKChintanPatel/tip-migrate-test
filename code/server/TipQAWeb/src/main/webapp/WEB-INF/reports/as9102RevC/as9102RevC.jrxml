@@ -147,12 +147,6 @@
 				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
 				<subreportExpression><![CDATA["Form1.jasper"]]></subreportExpression>
 			</subreport>
-			<break>
-				<reportElement x="0" y="149" width="752" height="1" isPrintWhenDetailOverflows="true" uuid="2176b354-06cf-49d4-ba70-5cfe8e688680">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-			</break>
 		</band>
 		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -194,12 +188,6 @@
 				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
 				<subreportExpression><![CDATA["Form2.jasper"]]></subreportExpression>
 			</subreport>
-			<break>
-				<reportElement x="0" y="149" width="752" height="1" uuid="1d12d153-3260-4049-8551-249def15a28c">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-			</break>
 		</band>
 		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>

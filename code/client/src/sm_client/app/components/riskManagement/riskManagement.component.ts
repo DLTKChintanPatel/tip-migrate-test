@@ -31,6 +31,7 @@ import { RskTypeHist } from "../../common/dataservice/domain/rskTypeHist.model";
 import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
 import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
+import { getCustomerName, populateCustomerName } from "../../utils/customerUtils";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -255,17 +256,19 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         }
         let rskType: RskType = this.rskTypeSelect;
         let rskData: RskData = this.getEmptyRskData();
-        rskData.rskRecord = this.getNewRskRecord(rskType);
-        rskData.rskType = rskType;
-        rskData.isRskViewOnly = false;
-        this.setOriginalCurrentRskRecord();
-        this.domain.selectedRskListRow = {};
-        this.setDomainFlagsForRskCreation();
-        this.setRskDataInScreen(rskData);
-        this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_RSK);
+        this.getNewRskRecord(rskType).then(newRecord => {
+            rskData.rskRecord = newRecord;
+            rskData.rskType = rskType;
+            rskData.isRskViewOnly = false;
+            this.setOriginalCurrentRskRecord();
+            this.domain.selectedRskListRow = {};
+            this.setDomainFlagsForRskCreation();
+            this.setRskDataInScreen(rskData);
+            this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_RSK);
+        });
     }
 
-    getNewRskRecord(rskType: RskType): RskRecord {
+    getNewRskRecord(rskType: RskType): Promise<RskRecord> {
         let newRskRecord: RskRecord = {
             "revision":       1,
             "rskStatus":      'NEW',
@@ -281,7 +284,17 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             "typeRev":        rskType ? rskType.typeRev : null,
             "customerNumber": this.userData.restrictCustomer
         };
-        return newRskRecord;
+
+        return new Promise((resolve) => {
+            getCustomerName(this.userData.restrictCustomer, this.userData.businessUnit, this.angularDataService)
+                .then(customerName => {
+                    newRskRecord.customerName = customerName;
+                    resolve(newRskRecord);
+                })
+                .catch(error => {
+                    resolve(newRskRecord);
+                });
+        });
     }
 
     showRskTypeModal(): void {

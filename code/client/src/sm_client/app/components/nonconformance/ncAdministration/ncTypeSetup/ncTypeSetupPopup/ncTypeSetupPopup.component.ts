@@ -212,7 +212,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     popupId:            typePopup,
                     screenIsViewOnly:   true,
                     isPreview:          true,
-                    isRequired:         (isRequired === 'T') ? true : false,
+                    isRequired:         (isRequired === 'T' || isRequired === true),
                     additionalParams:   additionalParams
                 }  
                 element.openTipPopup(params);

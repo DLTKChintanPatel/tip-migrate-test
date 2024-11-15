@@ -42,7 +42,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { MODULE_NAME } from '../../../common/enums-angular';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 
 @Component({
     selector: 'dm-task-plan',
@@ -75,6 +76,10 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.dmTaskCodeFindForm.componentSetter(element);
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    taskPlanCommon = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommon.componentSetter(element);
+    }
 
 	fromState: string;
 	dmTaskPlanGridContainer: string = 'dmTaskPlanGridContainer';
@@ -319,7 +324,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys[0]) {
-                if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T") {
+                if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                     this.saveTaskPlans(true);
                 }
             }
@@ -336,7 +341,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
             e.component.saveEditData().then(() => {
-                this.saveTaskPlans(true);
+                this.isRowUpdated = true;
             });
             super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         };
@@ -590,13 +595,14 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let index = -1;
         for (let i = 0;i < this.dmTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.dmTaskPlanGridData[i].tpsn)) {
-                if (this.dmTaskPlanGridData[i].dateExtended && !!this.dmTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+                    index = i;
                 }
             } else {
                 let tpsn = this.dmTaskPlanGridData[i].tpsn; 
                 index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == tpsn);
-                if (index == -1 || !this.dmTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (index == -1 || !this.dmTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
@@ -610,26 +616,36 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         if (isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.reasonDateExtended = '';
-            showModal('#reasonDateExtendedModal');
+            this.taskPlanCommon.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();   
+            });
             return false;
         }
         return true;
     }
 
-    reasonDateExtendedModalOkClicked() {
-        if (this.reasonDateExtended.trim() == '') {
-            this.reasonDateExtendedCancel();
-        } else {
-            this.dmTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+    reasonDateExtendedModalClosed(reasonDateExtendedModalEvent: ReasonDateExtendedModalClosedEvent): void {
+        if (reasonDateExtendedModalEvent.okClicked) {
+            this.dmTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtendedModalEvent.reason;
             this.dmTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-            hideModal('#reasonDateExtendedModal');
-            this.saveTaskPlans(false, false, this.isSaveButtonClicked);
+            this.saveTaskPlans();
+        } else {
+            this.refocusGridRow(this.dmTaskPlanGridData[this.dateExtendedRecordIndex], "dateExtended");
         }
     }
 
-    reasonDateExtendedCancel() {
-        this.warningMessage = this.vari[0].REASON_DATE_EXTENDED_REQUIRED_MESSAGE;
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    refocusGridRow(focusedRowData: GTaskPlanDTO, focusedCellKey: string, shouldEditCell: boolean = false): void {
+        let dataGrid = this.dmTaskPlanGrid.getGridInstance();
+        let index = dataGrid.getRowIndexByKey(focusedRowData);
+        this.selectedRowIndex = index;
+        dataGrid.selectRowsByIndexes([index]);
+
+        if(!isNullOrEmpty(focusedCellKey)) {
+            dataGrid.focus(dataGrid.getCellElement(index, focusedCellKey));
+            if(shouldEditCell) {
+                dataGrid.editCell(index, focusedCellKey);
+            }
+        }
     }
 
     updateTaskPlanText(): void {

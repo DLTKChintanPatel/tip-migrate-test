@@ -325,3 +325,4 @@
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-audit-trail *ngIf="auditTrailComponent.componentLoaded" [vari]="vari"></tip-audit-trail>
+<tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="'AM'" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>

@@ -36,6 +36,8 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
+import DataSource from "devextreme/data/data_source";
 
 @Component({
 	selector: 'ca-task-plan',
@@ -48,6 +50,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	caRecord: ExtendedCaRecord;
 	canEditWithoutReverse: boolean = false;
 	canEditThisStatus: boolean = false;
+	mapSource: DataSource;
 
 	caTaskPlanGridContainer: string = 'caTaskPlanGridContainer';
 	caCodesGridContainer: string = 'caCodesGridContainer';
@@ -81,6 +84,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	followupText: string;
 	taskPlanText: string;
 	caTaskPlanGridData: CaTaskPlanDTO[];
+	currentGridResults: CaTaskPlanDTO[];
 	validFail: boolean;
 
 	canAddFollowupComments: boolean = true;
@@ -111,6 +115,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     hideLoadPanel: boolean;
     cleanUp: boolean;
     isSaveButtonClicked: boolean;
+	isSelectionForceChanged: boolean;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -124,6 +129,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	@ViewChild("followUpComments") followUpComments: DxHtmlEditorComponent;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+	firstLoad: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
     this.loginIdFindForm.componentSetter(element);
     }
@@ -138,6 +144,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
+    }
+
+	taskPlanCommonComponent = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonComponentInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommonComponent.componentSetter(element);
     }
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -160,6 +171,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	ngOnInit(): void {
 		super.onInit();
+		this.isSelectionForceChanged = false;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
@@ -283,6 +295,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				}
 			});
 		}
+
+		this.refreshMapsource();
+		this.firstLoad = true;
 	}
 
 	initAttachmentBars() {
@@ -377,6 +392,37 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.followUpTextChanged = false;
                 }
             }
+			
+			let dataGrid = this.caTaskPlanGrid.getGridInstance();
+			if (dataGrid) {
+				let filter = dataGrid.getCombinedFilter();
+				$log.info('filter', filter);
+				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+				this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
+				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+
+
+                if (filter || sortOptions) {
+                    this.mapSource.load()
+                        .then((items) => {
+                            $log.info('My filtered datasource', items);
+                            this.currentGridResults = items;
+							let currentRowIndex = -1;
+							if (this.caRowData) {
+								currentRowIndex = this.currentGridResults.findIndex(rec => rec.tpsn == this.caRowData.tpsn && rec.businessUnit == this.caRowData.businessUnit);
+							}
+							this.selectedRowIndex = currentRowIndex == -1 ? 0 : currentRowIndex;
+                            if (!this.firstLoad) {
+								this.caRowData = lodash.cloneDeep(this.currentGridResults[this.selectedRowIndex]);
+                                dataGrid.selectRows([this.caRowData], false);
+								this.updateViews();
+                            } else {
+                                this.firstLoad = false;
+                            }
+                        });
+                }
+			}
 		};
 		gridConfig.onEditorPreparing = (e) => {
 			$log.info('onEditorPreparing', e);
@@ -387,14 +433,22 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onCellClick = (e) => {
 			$log.info('onCellClick ', e);
 			if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
+				this.caRowData = e.key;
 				e.component.selectRows(e.key, false);
 			}
 		};
+		gridConfig.onRowClick = ( e ) => {
+            console.log( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+				this.caRowData = e.data;
+            }
+        };
 		gridConfig.onEditingStart = (e) => {
 			$log.info('onEditingStart', e);
 			let currentRow = e.component.getRowIndexByKey(e.key);
 
 			if (this.selectedRowIndex !== currentRow) {
+				this.caRowData = e.key;
 				e.component.selectRows(e.key, false);
 			}
 			if(this.caRecord.caStatus === 'WA'){
@@ -417,12 +471,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
 				if ((this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
 					e.component.saveEditData().then(() => {
-						if (this.isModified) {
+						if (this.isModified && !this.isSelectionForceChanged) {
 							this.saveTaskPlans(false, false).then(() => {
 								e.component.selectRowsByIndexes([currentRow]);
 								this.updateViews();
 							});
 						} else {
+							this.isSelectionForceChanged = false;
 							this.updateViews();
 						}
 					});
@@ -502,6 +557,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					this.caTaskPlanGridData = data?.caTaskPlans;
+					this.refreshMapsource();
 					this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 					this.resetRevisionFlag();
 					this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
@@ -517,6 +573,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		$log.info("updateViews");
 		let row = this.getSelectedRow();
 		if (row) {
+			this.caRowData = row;
 			this.updateMemoText(row);
 			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
 			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
@@ -596,13 +653,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         let index = -1;
         for (let i = 0;i < this.caTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.caTaskPlanGridData[i].tpsn)) {
-                if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
+					index = i;	
                 }
             } else {
-                let ncTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
-                index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == ncTaskPlanPk);
-                if (index == -1 || !this.caTaskPlanGridData[index].isDateExtendedUpdated) {
+                let caTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
+                index = this.taskPlanGridDataCopy.findIndex(taskPlan => taskPlan.tpsn == caTaskPlanPk);
+                if (index == -1 || !this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.taskPlanGridDataCopy[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy[index].dateExtended)) : null;
@@ -616,26 +674,27 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         if (isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.reasonDateExtended = '';
-            showModal('#reasonDateExtendedModal');
+
+            this.taskPlanCommonComponent.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();
+            });
+
             return false;
         }
          return true;
     }
 
-	reasonDateExtendedModalOkClicked() {
-        if (this.reasonDateExtended.trim() == '') {
-            this.reasonDateExtendedCancel();
-        } else {
-            this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = this.reasonDateExtended;
+	reasonDateExtendedModalClosed ({ okClicked, reason }: ReasonDateExtendedModalClosedEvent) {
+        if (okClicked) {
+            this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-            hideModal('#reasonDateExtendedModal');
+			this.isSelectionForceChanged = false;
+            
             this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, this.isSaveButtonClicked, true);
-        }
-    }
-
-    reasonDateExtendedCancel() {
-        this.warningMessage = this.vari[0].REASON_DATE_EXTENDED_REQUIRED_MESSAGE;
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+			this.isSelectionForceChanged = true;			
+			this.caTaskPlanGrid.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
+		}
     }
 
 	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, isButtonClicked: boolean = false, isFromDateExtension: boolean = false): Promise<void> {
@@ -690,6 +749,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								} else {
 									this.caTaskPlanGridData = [];
 								}
+								this.refreshMapsource();
 								if(isButtonClicked) {
 									this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 								}
@@ -1326,4 +1386,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         }
         return true;
     }
+
+	refreshMapsource() {
+		this.mapSource = new DataSource({
+            "store":    this.caTaskPlanGridData.slice(),
+            "paginate": false
+        });
+	}
 }

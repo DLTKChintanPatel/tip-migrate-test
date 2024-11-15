@@ -24,7 +24,7 @@
         <div class="col-md-2">
             <button id='ncPopUpButton1' class="btn btn-primary btn-md" type="button" name="button"
                 [disabled]="!domain.ncType.typePrePopup"
-                (click)="clickPreviewPopUp(domain.ncType.typePrePopup, domain.ncType.frcCmpltPrePop)">{{vari[0].PREVIEW}}</button>
+                (click)="clickPreviewPopUp(domain.ncType.typePrePopup, domain.ncType.frcCmpltPrePop == 'T' || domain.ncType.frcCmpltNewPop == 'T')">{{vari[0].PREVIEW}}</button>
             
         </div>
         <div class="col-md-2" style="position: relative; right: 15px">

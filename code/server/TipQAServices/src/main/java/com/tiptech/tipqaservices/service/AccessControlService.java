@@ -543,6 +543,7 @@ public class AccessControlService {
     @Transactional
     public SaveLoginIdResponseDTO saveOrUpdateLoginId(SaveLoginIdRequestDTO request) throws Exception {
         SaveLoginIdResponseDTO response = new SaveLoginIdResponseDTO();
+        request.getAcIds().trimFirstAndLastName();
         AcIdsDTO acIdsDTO = request.getAcIds();
         boolean createNew = false;
         boolean isValid = true;

@@ -1,7 +1,6 @@
 // LINT_TAG 8554C9E2B0A1EDD534C56348CB34C0050FCCEBA3A0CBF284B8249EEF2F0CCDD1
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
@@ -12,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
@@ -236,6 +237,12 @@ public class AdvProductQualityService extends BaseDAO {
     @Autowired
     private AccessControlDAO accessControlDAO;
 
+    @Autowired
+    private CustomerDAO customerDAO;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
 
@@ -309,7 +316,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private void validateApqRecordIdentification(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
+                                                 Map<String, String> fails, List<String> businessUnitList, List<String> hiddenElementList) throws SQLException {
 
         String businessUnit = apqRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -319,7 +326,7 @@ public class AdvProductQualityService extends BaseDAO {
             fails.put("apqSummary", "V");
         }
 
-        validation = ValidationType.fromString(apqTypeHist.getPoNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("apqPo") ? "O" : apqTypeHist.getPoNumberValidate());
         resultPair = validationService.validatePO(session, apqRecord.getApqPo(), apqRecord.getApqLn(), apqRecord.getReleaseNum(), apqRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("apqPo", validation.getText());
@@ -332,7 +339,7 @@ public class AdvProductQualityService extends BaseDAO {
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
         //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  don't validate because siteCodevalidate can only be O or D
-        validation = ValidationType.fromString(apqTypeHist.getSnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("apqSupplier") ? "O" : apqTypeHist.getSnValidate());
         resultPair = validationService.validateSupplier(session, apqRecord.getApqSupplier(), apqRecord.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("apqSupplier", validation.getText());
@@ -341,42 +348,48 @@ public class AdvProductQualityService extends BaseDAO {
         //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
         //  we want validation to fail if it's not valid. This is a case of bad setup
         //  in APQ Type.
-        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+        if (hiddenElementList.contains("siteCode") && resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
             resultPair = validationService.validateSupplierSite(session, apqRecord.getSiteCode(), apqRecord.getBusinessUnit(), validation, apqRecord.getApqSupplier());
             if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
                 fails.put("siteCode", validation.getText());
             }
         }
 
-        validation = ValidationType.fromString(apqTypeHist.getPnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("apqPn") ? "O" : apqTypeHist.getPnValidate());
         resultPair = validationService.validatePart(session, apqRecord.getApqPn(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("apqPn", validation.getText());
         }
 
-        validation = ValidationType.fromString(apqTypeHist.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("apqProgramcode") ? "O" : apqTypeHist.getProgramValidate());
         resultPair = validationService.validateProgram(session, apqRecord.getApqProgramcode(), apqRecord.getBusinessUnit(), validation,
                 "", "", "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("apqProgramcode", validation.getText());
         }
 
-        validation = ValidationType.fromString(apqTypeHist.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("apqProject") ? "O" : apqTypeHist.getProjectValidate());
         resultPair = validationService.validateProject(session, apqRecord.getApqProject(), apqRecord.getBusinessUnit(), validation, "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("apqProject", validation.getText());
         }
 
-        validation = ValidationType.fromString(apqTypeHist.getContractValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("apqContract") ? "O" : apqTypeHist.getContractValidate());
         resultPair = validationService.validateContract(session, apqRecord.getApqContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("apqContract", validation.getText());
         }
 
-        validation = ValidationType.fromString(apqTypeHist.getCustomerNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber") ? "O" : apqTypeHist.getCustomerNumberValidate());
         resultPair = validationService.validateCustomer(session, apqRecord.getCustomerNumber(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName") ? "O" : apqTypeHist.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(apqRecord.getCustomerNumber(), apqRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerName", validation.getText());
         }
     }
 
@@ -410,7 +423,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws Exception {
         Map<String, String> fails = new HashMap();
         String businessUnit = apqRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -427,7 +440,13 @@ public class AdvProductQualityService extends BaseDAO {
         //  as the user can't edit them. However this would be a case of a bad setup
         //  for NC Type, and should be corrected there not worked around in code
 
-        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
+        List<String> screensForUILayout = new ArrayList<>();
+        screensForUILayout.add("apqIdentification");
+        screensForUILayout.add("apqProcessing");
+        screensForUILayout.add("apqClosure");
+
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(apqTypeHist.getType(), apqTypeHist.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
+        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList, hiddenElementList);
         if(!fromIdentification) { // While creating there will be no owner field in identification
             this.validateApqRecordAtNew(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(apqRecord.getApqStatus())) {
@@ -597,6 +616,12 @@ public class AdvProductQualityService extends BaseDAO {
         if (!isNull(apqRecord)) {
             apqType = typeHist;
             additionalInfoDTO = getApqAdditionalInfo(session, apqRecord, businessUnitList);
+            if(!isNull(apqRecord) && !isNullorEmpty(apqRecord.getCustomerNumber())) {
+                GCustomer gCustomer = customerDAO.getCustomerRecord(apqRecord.getCustomerNumber(), businessUnitList);
+                if(!isNull(gCustomer)) {
+                    apqRecord.setCustomerName(gCustomer.getCustomerName());
+                }
+            }
             isApqViewOnly = isApqTypeViewOnly(apqType);
         }
 

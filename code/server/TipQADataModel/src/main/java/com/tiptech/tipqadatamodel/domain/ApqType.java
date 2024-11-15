@@ -87,6 +87,8 @@ public class ApqType extends DomainBase {
     private String requireCommentOnDateExtended;
 
     private String validateAssignedToDueDateWp;
+    private String customerNameValidate;
+    private String lockCustomerName;
 
     public long getApqTypePk() {
         return apqTypePk;
@@ -658,5 +660,21 @@ public class ApqType extends DomainBase {
 
     public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
         this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 }
