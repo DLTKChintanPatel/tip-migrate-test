@@ -44,7 +44,7 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
-import { EditorPreparingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
+import { ColumnEditCellTemplateData, EditorPreparingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
@@ -54,6 +54,9 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
 import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
+import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
 
 @Component({
 	selector: 'tc-detail',
@@ -77,7 +80,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     oldSnUpperLevelFilter: any;
     snUpperLevel: any = {};
     tcLowerLevelList: TcLowerLevel[];
-    tcOldLowerLevelList: TcLowerLevel[];
     tcModifiedLowerLevelList: any[];
     isUpperLevelCommentsChange: boolean;
     otherFilter: any;
@@ -368,7 +370,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.snUpperLevel = {};
        this.domain.tcLowerLevelList = [];
        this.tcModifiedLowerLevelList = [];
-       this.tcOldLowerLevelList = [];
 
        this.isUpperLevelCommentsChange = false;
 
@@ -589,7 +590,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     allowComplete () {
-        return !(this.isScreenViewOnly || this.hasEditData() || this.isTcLowerUpdated || this.enableTcLowerApply || this.configurationComplete || 
+        return !(this.isScreenViewOnly || this.hasEditData() || this.enableTcLowerApply || this.configurationComplete || 
             this.domain.snPwadmin.allowConfigComplete != 'T' || (this.domain.externalDomain == null && this.domain.accessType != 'E'));
     }
 
@@ -1311,7 +1312,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         gridConfig.onEditingStart = (e) => {
-            if ((self.isTcLowerUpdated || e.component.hasEditData()) && (e.data.id != self.domain.currentLowerRecord?.id)) {
+            if (this.hasEditData() && e.data.id != self.domain.currentLowerRecord?.id) {
                 e.cancel = true;
             }
             if (e.column && e.column['dataField'] == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
@@ -1344,7 +1345,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         gridConfig.onCellClick = (e) => {
-            if (!self.isTcLowerUpdated && !e.component.hasEditData()) {
+            if (!self.hasEditData()) {
                 if (e.rowType != "header") {
                     if (e.column && e.column.type != "selection" && e.rowType && e.rowType == "data" && e.rowIndex >= 0) {
                         e.component.selectRowsByIndexes([e.rowIndex]);
@@ -1397,32 +1398,15 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.tcLowerLevelGrid.getGridInstance().byKey( e.key ).then( result => {
                 rowdata = result;
                 this.checkAndClearQaConfirmedFields(result);
-                let checkDouble = false;
                 if (rowdata.llSerialNumber != this.oldTcLowerLevel.llSerialNumber) {
                     this.handleLlSerialNumberChange(this.oldTcLowerLevel, rowdata.llSerialNumber);
-                    const rowIndex = e.component.getRowIndexByKey(e.key);
-                    this.getWorkOrderForPNSN(rowdata.llPartNumber, rowdata.llSerialNumber, rowIndex);
-                    if (rowdata.llSerialNumber) {
-                        this.tcDetailService.checkSnChars(rowdata, this).then(() => {
-                            e.component.refresh();
-                            e.component.repaint();
-                        });
-                        checkDouble = true;
-                    }
+                    this.getWorkOrderForPNSN(rowdata.llPartNumber, rowdata.llSerialNumber, rowdata);
                 }
                 if (rowdata.llPartNumber && rowdata.llPartNumber != this.oldTcLowerLevel.llPartNumber) {
                     this.tcDetailService.updateTraceByFields(rowdata).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
-                    checkDouble = true;
-                }
-                if (checkDouble) {
-                    if (rowdata.llSerialNumber?.trim()) { //JPC 8/2/16 ID#32909
-                        this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                        });
-                    }
                 }
                 if (rowdata.lotCode != this.oldTcLowerLevel.lotCode) {
                     this.handleLotCodeChange(this.oldTcLowerLevel, rowdata.lotCode);
@@ -1696,17 +1680,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    removeRowConfirm ( key ) {
-        let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-        let i = dataGrid.getRowIndexByKey( key );
-        dataGrid.cellValue( i, "qaConfirmed", 'F' );
-        dataGrid.cellValue( i, "whoQaConfirmed", null );
-        dataGrid.cellValue( i, "dateQaConfirmed", null );
-        this.updateModifiedRow( this.tcDetailService.convertRow( dataGrid.getVisibleRows()[i], false, true, false ) );
-        this.showConfirmRow = this.allowShowConfirmRow;
-        this.showUnconfirmRow = false;
-    }
-
     getTcDetailData ( params ) {
         var self = this;
         return firstValueFrom(this.tcDetailService.getTraceableConfig( params )).then( data => self.tcShowData( data ) );
@@ -1943,7 +1916,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    tcShowData ( data ) {
+    tcShowData ( data: TcGetResponseDTO ): string {
         let self = this;
         $log.info( "getTcLowerLevelList: ", data );
         if ( data.message ) {
@@ -1958,7 +1931,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                  element.id = this.nextId++;
             }, this );
             this.populateDataSource();
-            self.tcOldLowerLevelList = self.domain.tcLowerLevelList.slice( 0 );
             self.tcModifiedLowerLevelList = [];
             for ( let row of self.domain.tcLowerLevelList ) {
                 self.tcModifiedLowerLevelList.push( self.tcDetailService.convertRow( row, false, false, false ) );
@@ -2799,7 +2771,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     hasEditData () {
         let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
         if (dataGrid) {
-            return (dataGrid.hasEditData() || this.isTcLowerUpdated);
+            return dataGrid.hasEditData() || this.isTcLowerUpdated;
         } else {
             return false;
         }
@@ -2892,7 +2864,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     updateRows () {
         return new Promise((resolve, reject) => {
             if (!this.massDataEntry) {
-                this.tcOldLowerLevelList = this.domain.tcLowerLevelList.slice(0);
                 this.tcModifiedLowerLevelList = [];
                 for (let row of this.domain.tcLowerLevelList) {
                     let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
@@ -3677,9 +3648,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if (this.llPartNumberFindFormOpened) {
                 let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
                 let data = dataGrid.getSelectedRowsData()[0];
-                 
-                let keys = dataGrid.getSelectedRowKeys();
-                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
                 
 
                 data.llPartNumber = selectedRows[0].partNumber;
@@ -3703,7 +3671,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 data.lifeCycleDuration = selectedRows[0].lifeCycleDuration;
                 this.isTcLowerUpdated = true;
 
-                this.getWorkOrderForPNSN(data.llPartNumber, data.llSerialNumber, rowIndex);
+                this.getWorkOrderForPNSN(data.llPartNumber, data.llSerialNumber, data);
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
                 this.newTcRecord.ulPartRevision = selectedRows[0].partRevision;
@@ -5009,23 +4977,21 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    getWorkOrderForPNSN(llPartNumber, llSerialNumber, rowIndex) {
-        let Self = this;
+    getWorkOrderForPNSN(llPartNumber: string, llSerialNumber: string, rowData: TcLowerLevel): void {
         if (!isNullOrEmpty(llPartNumber) && !isNullOrEmpty(llSerialNumber)) {
-            let params = {
+            let params: SfeFindWorkOrderListRequestDTO = {
                 "partNumber": llPartNumber,
                 "serialnum":  llSerialNumber
             };
-            Self.tcDetailService.getWorkOrderForPNSN(params).subscribe(data => {
+            this.tcDetailService.getWorkOrderForPNSN(params).subscribe(data => {
                 if (data.message) {
-                    Self.messageDialogBoxService.show(data.message, Self.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let woList = data.list;
-                    let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-                    if (woList && woList.length > 0) {
-                        dataGrid.cellValue(rowIndex, "workOrder", woList[0].workOrder);
+                    if (woList?.length > 0) {
+                        rowData.workOrder = woList[0].workOrder;
                     } else {
-                        dataGrid.cellValue(rowIndex, "workOrder", "");
+                        rowData.workOrder = '';
                     }
                 }
             });
@@ -6133,7 +6099,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    partNumberValueChanged(e,options){
+    partNumberValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData<TcLowerLevel, number>): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         let params = {
             "partNumber":   e.value,
@@ -6170,7 +6136,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }
             }
         });
-        this.getWorkOrderForPNSN(e.value, options.row.data.llSerialNumber, options.rowIndex);
+        this.getWorkOrderForPNSN(e.value, options.row.data.llSerialNumber, options.data);
     }
 
     traceCodeValueChanged(e, options){
