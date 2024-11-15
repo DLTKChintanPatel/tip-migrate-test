@@ -136,7 +136,7 @@ public class AttachmentController {
                         .filter(f -> f.contains("."))
                         .map(f -> f.substring(filename.lastIndexOf(".") + 1));
                 String extension1 = extension.get();
-                String encodedFileName = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString());
+                String encodedFileName = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString()).replace("+", "%20");
                 if(!isNull(req.getPage()) && !isNull(extension1) && extension1.toLowerCase().equals("pdf")) {
                     headers.setContentType(MediaType.APPLICATION_PDF);
                     headers.setContentDisposition(ContentDisposition.inline().filename(encodedFileName).build());
