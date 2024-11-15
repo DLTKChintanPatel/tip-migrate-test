@@ -554,6 +554,138 @@ public class NonconformanceListDAO extends BaseDAO {
         return response;
     }
 
+    public CteQueryResponseDTO getBaseNcSelectionResultsCTE(String lockString, QueryOptionsDTO qOptions, boolean isSupplierRestricted) {
+        StringBuilder sql = new StringBuilder(2048);
+        List<SelectDTO> selects = qOptions.getSelects();
+        String cteName = "BaseNcSelectionResultCte";
+        sql.append(" " + cteName + " AS ( \n");
+        getSelectQueryForNcList(sql);
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append("FROM NONCONFORM \n");
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" = AC_IDS1.LOGINID) \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
+        sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
+        sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN G_APPR_GROUPS G_APPR_GROUP ON (NONCONFORM.NC_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" = G_APPR_GROUP.APPROVAL_GROUP) \n");
+        sql.append("        AND (G_APPR_GROUP.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+        sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        sql.append("LEFT JOIN NC_TYPE_HIST ON \n");
+        sql.append("        NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+        sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
+        sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
+        sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
+        sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
+        sql.append("LEFT JOIN NC_HOLD_REL ON NC_HOLD_REL.NCSN = NONCONFORM.NCSN AND NC_HOLD_REL.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n" );
+        sql.append("LEFT JOIN G_LOCK_FILE ON \n");
+        sql.append("        G_LOCK_FILE.LOCK_SN = NONCONFORM.NCSN \n");
+        sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
+        sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
+        if (!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
+            sql.append("LEFT JOIN NCLINE_D ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        }
+        if (!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_C ") && isSupplierRestricted) {
+            sql.append("LEFT JOIN NCLINE_C ON NONCONFORM.NCSN = NCLINE_C.NCSN AND NCLINE_C.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        }
+        sql.append(")");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public CteQueryResponseDTO getFullNcListResultsCTE(String lockString, String baseNcSelectionResultCte, QueryOptionsDTO qOptions,
+                                                       Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
+                                                       boolean isSupplierRestricted, boolean siteCodeActivated, String loginid, String filterString) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "FullNcListResultsCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append(" SELECT * FROM " + baseNcSelectionResultCte + "\n");
+        sql.append(" WHERE \n");
+
+        sql.append(" NONCONFORM.BUSINESS_UNIT =  :businessUnit \n");
+        sql.append(" AND NONCONFORM.NC_TYPE IN (:ncTypes) \n");
+        if (!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND NONCONFORM.CUSTOMER_NUMBER = :customer \n");
+        }
+
+        if (isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("NONCONFORM", "NC_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("NONCONFORM", "NC_TASK_PLAN", "NCSN",
+                    "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+            sql.append(" OR ");
+            sql.append(getNoCauseCodeCheckSqlForNcList());
+            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
+            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
+            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n" );
+            sql.append(" OR (NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + "))\n");
+            sql.append(" )\n");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", siteCodeActivated));
+        }
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+
+        if (!filterString.isEmpty()) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        sql.append(")");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public CteQueryResponseDTO getNcListIncludingFailChainCTE(String lockString, String baseNcSelectionResultCte, String fullNcListResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "NcListIncludingFailChainCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT * \n");
+        sql.append("    FROM " + baseNcSelectionResultCte + " \n");
+        sql.append("    UNION \n");
+        sql.append("    SELECT * \n");
+        sql.append("    FROM " + fullNcListResultsCte + " \n");
+        sql.append(")");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public CteQueryResponseDTO getNcListAfterFilteringExportUnrestrictedCTE(String lockString, String ncListResultCte,
+                                                                            String itemMasterInfoCte, String exportControlActiveCte, String securityGroupCte, String countryCodesByLoginIdCte, String exportLicenseCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "NcListAfterFilteringExportUnrestrictedCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT ncRecord.* \n");
+        sql.append("    FROM " + ncListResultCte + " ncRecord  \n");
+        sql.append("    LEFT JOIN " + itemMasterInfoCte + " IMI " + lockString + " ON (ncRecord.NC_PN = IMI.PART_NUMBER) \n");
+        sql.append("    CROSS APPLY " + exportControlActiveCte + " ECA " + lockString + " \n");
+        sql.append("    WHERE  1 = 1 \n");
+        // apply export control and proprietary logic
+        sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, exportControlActiveCte, securityGroupCte, countryCodesByLoginIdCte, exportLicenseCte));
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
 
     public List<NcSQMListDTO> getListNcForPagination(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit,
                                         List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginid) {
@@ -631,7 +763,42 @@ public class NonconformanceListDAO extends BaseDAO {
             //-- Retrieve supplier site codes for the logged-in user
             CteQueryResponseDTO supplierSiteCodesCte = PaginationUtilDAO.getSupplierSiteCodesCTE(lockString, businessUnitsCte.getCteName());
 
-            sql.append("WITH ");
+            // Get Base NC list result
+//            CteQueryResponseDTO baseNcSelectionResultsCte = getBaseNcSelectionResultsCTE(lockString, qOptions, isSupplierRestricted);
+//            CteQueryResponseDTO fullNcListResultsCte = getFullNcListResultsCTE(lockString, baseNcSelectionResultsCte.getCteName(), qOptions,
+//                    supplierSiteCodeMap, customer, businessUnit, isSupplierRestricted, siteCodeActivated, loginid, filterString);
+//            CteQueryResponseDTO ncListIncludingFailChainCte = getNcListIncludingFailChainCTE(lockString, baseNcSelectionResultsCte.getCteName(), fullNcListResultsCte.getCteName());
+//            CteQueryResponseDTO ncListResultsCte = ncListIncludingFailChainCte; // TODO: habib have to assign based on condition 'fullNcListResultsCte'
+
+
+            CteQueryResponseDTO baseNcSelectionListCte = getBaseSelectionNcListCTE("InitialNcListCte", lockString, qOptions, supplierSiteCodeMap, customer,
+                    businessUnit, isSupplierRestricted, siteCodeActivated, loginid, filterString);
+
+            QueryOptionsDTO includeFailChainQueryOption = new QueryOptionsDTO();
+            includeFailChainQueryOption.getCriteria().add(" AND ( NONCONFORM.NC_FAIL_CHAIN IN (SELECT DISTINCT NC_FAIL_CHAIN FROM " + baseNcSelectionListCte.getCteName() + " WHERE NC_FAIL_CHAIN IS NOT NULL)) " + "\n");
+            includeFailChainQueryOption.getCriteria().add(" AND ( NONCONFORM.NCSN NOT IN (SELECT DISTINCT NCSN FROM " + baseNcSelectionListCte.getCteName() + ")) " + "\n");
+
+
+
+            CteQueryResponseDTO ncRecordsCorrespondingFailChainCte = getBaseSelectionNcListCTE("NcRecordsCorrespondingFailChainCte", lockString, includeFailChainQueryOption, supplierSiteCodeMap, customer,
+                    businessUnit, isSupplierRestricted, siteCodeActivated, loginid, filterString);
+            CteQueryResponseDTO ncListIncludingFailChainCte = getNcListIncludingFailChainCTE(lockString, baseNcSelectionListCte.getCteName(), ncRecordsCorrespondingFailChainCte.getCteName());
+
+            CteQueryResponseDTO ncListResultsCte = ncListIncludingFailChainCte; // TODO: habib have to assign based on condition 'fullNcListResultsCte'
+            CteQueryResponseDTO exportUnrestrictedNcListCte = getNcListAfterFilteringExportUnrestrictedCTE(lockString, ncListResultsCte.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+                    securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
+
+
+
+            //TODO: add cause code filtering
+            CteQueryResponseDTO causeCodeLineDataCte = getCauseCodePortableParametersCTE(lockString, exportUnrestrictedNcListCte.getCteName());
+            CteQueryResponseDTO ncRecordsWithCauseCodeAccessCte = getNcRecordsWithCauseCodeAccessCTE(lockString, causeCodeLineDataCte.getCteName(), exportUnrestrictedNcListCte.getCteName());
+
+            CteQueryResponseDTO finalNcListCte = ncRecordsWithCauseCodeAccessCte; // TODO: habib have to assign based on condition 'exportUnrestrictedNcListCte'
+            CteQueryResponseDTO countCte = PaginationUtilDAO.getTotalResultCountCTE(lockString, finalNcListCte.getCteName());
+            CteQueryResponseDTO paginatedResultsCte = PaginationUtilDAO.getPaginatedResultsCTE(lockString, finalNcListCte.getCteName());
+
+            sql.append("WITH " + NEW_LINE_SEPARATOR);
             sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(itemMasterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
@@ -642,155 +809,30 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(managedBySiteCodeCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(restrictSupplierCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(supplierSiteCodesCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-
-
-            sql.append(" FinalResultsCte AS ( \n");
-            getSelectQueryForNcList(sql);
-            // handle selection additions here
-            for ( SelectDTO s : selects ) {
-                sql.append(", \n");
-                sql.append(s.getDbField());
-                sql.append(" AS ");
-                sql.append(s.getSelectAs());
-            }
-            sql.append(" \n");
-
-            sql.append("FROM NONCONFORM \n");
-            for (String join : qOptions.getJoins()) {
-                sql.append(join);
-                sql.append("\n");
-            }
-            sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT IN (:buList)) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" = AC_IDS1.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
-            sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
-            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (:buList)) \n");
-            sql.append("LEFT JOIN G_APPR_GROUPS G_APPR_GROUP ON (NONCONFORM.NC_WHO_RESP ");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
-            }
-            sql.append(" = G_APPR_GROUP.APPROVAL_GROUP) \n");
-            sql.append("        AND (G_APPR_GROUP.BUSINESS_UNIT IN (:buList)) \n");
-            sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
-            sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
-            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-            sql.append("LEFT JOIN NC_TYPE_HIST ON \n");
-            sql.append("        NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
-            sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT IN (:buList) \n");
-            sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
-            sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
-            sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
-            sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
-            sql.append("LEFT JOIN NC_HOLD_REL ON NC_HOLD_REL.NCSN = NONCONFORM.NCSN AND NC_HOLD_REL.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n" );
-            sql.append("LEFT JOIN G_LOCK_FILE ON \n");
-            sql.append("        G_LOCK_FILE.LOCK_SN = NONCONFORM.NCSN \n");
-            sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
-            sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
-            sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
-            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
-                sql.append("LEFT JOIN NCLINE_D ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
-            }
-            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_C ") && isSupplierRestricted) {
-                sql.append("LEFT JOIN NCLINE_C ON NONCONFORM.NCSN = NCLINE_C.NCSN AND NCLINE_C.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
-            }
-            sql.append(" LEFT JOIN ItemMasterInfo IMI " + lockString + " ON (NONCONFORM.NC_PN = IMI.PART_NUMBER) \n");
-            sql.append("CROSS APPLY ExportControlActive ECA " + lockString + " \n");
-            sql.append(" WHERE 1 = 1 \n");
-
-            sql.append("AND NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
-            sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
-            if (!isNull(customer) && !customer.isEmpty()) {
-                sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
-            }
-            if(isSupplierRestricted) {
-                sql.append(" AND ( \n");
-                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("NONCONFORM", "NC_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
-                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("NONCONFORM", "NC_TASK_PLAN", "NCSN",
-                        "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
-                sql.append(" OR ");
-                sql.append(getNoCauseCodeCheckSqlForNcList());
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n" );
-                sql.append(" OR (NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + "))\n");
-                sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", siteCodeActivated));
-            }
-            for (String crit : qOptions.getCriteria()) {
-                sql.append(crit);
-                sql.append("\n");
-            }
-
-            if (!filterString.isEmpty()) {
-                sql.append(" AND ( \n");
-                sql.append(filterString);
-                sql.append(" )\n");
-            }
-            // apply export control and proprietary logic
-            sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, exportControlActiveCte.getCteName(), securityGroupCte.getCteName(),
-                    countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName()) + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-
-
-
-            //TODO: add cause code filtering
-            CteQueryResponseDTO causeCodeLineDataCte = getCauseCodePortableParametersCTE(lockString, "FinalResultsCte");
+//            sql.append(baseNcSelectionResultsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+//            sql.append(fullNcListResultsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(baseNcSelectionListCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(ncRecordsCorrespondingFailChainCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(ncListIncludingFailChainCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(exportUnrestrictedNcListCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(causeCodeLineDataCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(ncRecordsWithCauseCodeAccessCte.getQueryString() + NEW_LINE_SEPARATOR);
+//            sql.append(countCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+//            sql.append(paginatedResultsCte.getQueryString() + NEW_LINE_SEPARATOR);
 
 
+            sql.append(" SELECT PR.*, \n");
+            sql.append(" COUNT(*) OVER () AS TotalCount \n");
+//            sql.append(" ROW_NUMBER() OVER (ORDER BY <sort_column>) AS RowNum \n");
+            sql.append(" FROM " + finalNcListCte.getCteName() + " PR " + lockString + "\n");
 
-            sql.append("filtered_nc_records AS ( \n");
-            sql.append("    SELECT nc.*, \n");
-            sql.append("        CASE \n");
-            sql.append("            WHEN nc.type_sr_rate = 'T' THEN \n");
-            sql.append("                CASE WHEN EXISTS (SELECT 1 FROM cause_code_line_data c WHERE c.ncsn = nc.ncsn AND c.tab_code = nc.sr_cause_code_used_from_tab) \n");
-            sql.append("                    THEN 1 \n");
-            sql.append("                    ELSE 0 \n");
-            sql.append("                END \n");
-            sql.append("            ELSE \n");
-            sql.append("                CASE WHEN EXISTS (SELECT 1 FROM cause_code_line_data c WHERE c.ncsn = nc.ncsn) \n");
-            sql.append("                    THEN 1 \n");
-            sql.append("                    ELSE 0 \n");
-            sql.append("                END \n");
-            sql.append("        END AS has_cause_code_params, \n");
-            sql.append("        CASE \n");
-            sql.append("            WHEN EXISTS ( \n");
-            sql.append("                SELECT 1 \n");
-            sql.append("                FROM cause_code_line_data c \n");
-            sql.append("                WHERE c.ncsn = nc.ncsn \n");
-            sql.append("                  AND c.allow_portal_view = 'F' \n");
-            sql.append("                  AND c.charge_v = 'F' \n");
-            sql.append("            ) THEN 'F' \n");
-            sql.append("            ELSE 'T' \n");
-            sql.append("        END AS allow_portable_view \n");
-            sql.append("    FROM FinalResultsCte nc WITH (NOLOCK) \n");
-            sql.append("), \n");
-
-            sql.append(" ActualFinal AS (");
-            sql.append("    SELECT * ");
-            sql.append("    FROM filtered_nc_records ");
-            sql.append("    WHERE ");
-            sql.append("        (has_cause_code_params = 1 AND allow_portable_view = 'T') ");
-            sql.append("        OR (has_cause_code_params = 0 AND filtered_nc_records.allow_portal_view_wo_cause = 'T') ");
-            sql.append("), \n");
-
-
-            CteQueryResponseDTO countCte = PaginationUtilDAO.getTotalResultCountCTE(lockString, "ActualFinal");
-            CteQueryResponseDTO paginatedResultsCte = PaginationUtilDAO.getPaginatedResultsCTE(lockString, "ActualFinal");
-
-            sql.append(countCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            sql.append(paginatedResultsCte.getQueryString() + NEW_LINE_SEPARATOR);
 
             //-- Main SELECT statement: This combines the paginated results with the total count
-            sql.append("SELECT \n" +
-                    "    PR.*,  -- Select all columns from Paginated Results\n" +
-                    "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
-                    "FROM " + paginatedResultsCte.getCteName() + " PR " + lockString + "\n" +
-                    "CROSS JOIN " + countCte.getCteName() + " CC " + lockString + "    -- CROSS JOIN adds TotalCount to each row of Paginated Results" +
-                    "\n");
+//            sql.append("SELECT \n" +
+//                    "    PR.*,  -- Select all columns from Paginated Results\n" +
+//                    "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+//                    "FROM " + paginatedResultsCte.getCteName() + " PR " + lockString + "\n" +
+//                    "CROSS JOIN " + countCte.getCteName() + " CC " + lockString + "    -- CROSS JOIN adds TotalCount to each row of Paginated Results \n");
 
             if (sortSelector.isEmpty()) {
                 sql.append("ORDER BY PR.NCSN");
@@ -809,9 +851,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
-            if(limit > 0L) {
-                query.setMaxResults(limit);
-            }
+
 
             if (!isNull(customer) && !customer.isEmpty()) {
                 query.setParameter("customer", customer);
@@ -1245,22 +1285,116 @@ private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeF
         sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
         sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
         sql.append("NONCONFORM.BIN_LOCATION_CODE, \n");
-        sql.append("NONCONFORM.LOT_NUMBER, \n");
+        sql.append("NONCONFORM.LOT_NUMBER, \n"); // 75
         sql.append("NONCONFORM.NC_DATE_DIS, \n");
         sql.append("NONCONFORM.PRODUCT_GROUP, \n");
         sql.append("NONCONFORM.PRODUCT_SUBGROUP, \n");
         sql.append("NONCONFORM.OWNER, \n");
-        sql.append("NONCONFORM.NC_QTY_INSP, \n");
+        sql.append("NONCONFORM.NC_QTY_INSP, \n"); // 80
         sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
         sql.append("G_PROJECT.PROJECT_DESC, \n");
         sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
         sql.append("NONCONFORM.NC_MODEL_NUMBER, \n" );
-        sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" );
+        sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" ); // 85
         sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_PROCESS, \n");
         sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
         sql.append("G_LOCK_FILE.LOCK_BY, \n");
         sql.append("NONCONFORM.NC_TOOL_NUM, \n");
-        sql.append("G_APPR_GROUP.GROUP_NAME \n");
+        sql.append("G_APPR_GROUP.GROUP_NAME \n"); // 90
+    }
+
+    public CteQueryResponseDTO getBaseSelectionNcListCTE(String cteName, String lockString, QueryOptionsDTO qOptions,
+                                     Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
+                                     boolean isSupplierRestricted, boolean siteCodeActivated, String loginid, String filterString) {
+
+        List<SelectDTO> selects = qOptions.getSelects();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" " + cteName + " AS (\n");
+        getSelectQueryForNcList(sql);
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append("FROM NONCONFORM \n");
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" = AC_IDS1.LOGINID) \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
+        sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
+        sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN G_APPR_GROUPS G_APPR_GROUP ON (NONCONFORM.NC_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" = G_APPR_GROUP.APPROVAL_GROUP) \n");
+        sql.append("        AND (G_APPR_GROUP.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+        sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        sql.append("LEFT JOIN NC_TYPE_HIST ON \n");
+        sql.append("        NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+        sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
+        sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
+        sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
+        sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
+        sql.append("LEFT JOIN NC_HOLD_REL ON NC_HOLD_REL.NCSN = NONCONFORM.NCSN AND NC_HOLD_REL.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n" );
+        sql.append("LEFT JOIN G_LOCK_FILE ON \n");
+        sql.append("        G_LOCK_FILE.LOCK_SN = NONCONFORM.NCSN \n");
+        sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
+        sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
+            sql.append("LEFT JOIN NCLINE_D ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        }
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_C ") && isSupplierRestricted) {
+            sql.append("LEFT JOIN NCLINE_C ON NONCONFORM.NCSN = NCLINE_C.NCSN AND NCLINE_C.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        }
+        sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
+        sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
+        if (!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
+        }
+        if(isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("NONCONFORM", "NC_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("NONCONFORM", "NC_TASK_PLAN", "NCSN",
+                    "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+            sql.append(" OR ");
+            sql.append(getNoCauseCodeCheckSqlForNcList());
+            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
+            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n");
+            sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n" );
+            sql.append(" OR (NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + "))\n");
+            sql.append(" )\n");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", siteCodeActivated));
+        }
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+
+        if (!filterString.isEmpty()) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        sql.append(")");
+
+        logger.debug( "getListNc: " + sql.toString() );
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
 
@@ -1340,6 +1474,49 @@ private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeF
         return sql.toString();
     }
 
+    public CteQueryResponseDTO getNcRecordsWithCauseCodeAccessCTE(String lockString, String causeCodeLineDataCte, String ncRecordsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" NcRecordsWithCauseCodeAccess AS ( \n");
+        sql.append("    SELECT ncRecord.*, \n");
+        sql.append("        CASE \n");
+        sql.append("            WHEN ncRecord.TYPE_SR_RATE = 'T' THEN \n");
+        sql.append("                CASE WHEN EXISTS (SELECT 1 FROM " + causeCodeLineDataCte + " causeCodeData " + lockString + " WHERE causeCodeData.NCSN = ncRecord.NCSN AND causeCodeData.TAB_CODE = ncRecord.SR_CAUSE_CODE_USED_FROM_TAB) \n");
+        sql.append("                    THEN 1 \n");
+        sql.append("                    ELSE 0 \n");
+        sql.append("                END \n");
+        sql.append("            ELSE \n");
+        sql.append("                CASE WHEN EXISTS (SELECT 1 FROM " + causeCodeLineDataCte + " causeCodeData " + lockString + " WHERE causeCodeData.NCSN = ncRecord.NCSN) \n");
+        sql.append("                    THEN 1 \n");
+        sql.append("                    ELSE 0 \n");
+        sql.append("                END \n");
+        sql.append("        END AS has_cause_code_params, \n");
+        sql.append("        CASE \n");
+        sql.append("            WHEN EXISTS ( \n");
+        sql.append("                SELECT 1 \n");
+        sql.append("                FROM " + causeCodeLineDataCte + " causeCodeData " + lockString + " \n");
+        sql.append("                WHERE causeCodeData.NCSN = ncRecord.NCSN \n");
+        sql.append("                  AND causeCodeData.ALLOW_PORTAL_VIEW = 'F' \n");
+        sql.append("                  AND causeCodeData.CHARGE_V = 'F' \n");
+        sql.append("            ) THEN 'F' \n");
+        sql.append("            ELSE 'T' \n");
+        sql.append("        END AS allow_portable_view \n");
+        sql.append("    FROM " + ncRecordsCte + " ncRecord " + lockString + " \n");
+        sql.append("), \n");
+
+
+        String cteName = "PermittedNcRecords";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT * ");
+        sql.append("    FROM NcRecordsWithCauseCodeAccess ");
+        sql.append("    WHERE ");
+        sql.append("        (has_cause_code_params = 1 AND allow_portable_view = 'T') ");
+        sql.append("        OR (has_cause_code_params = 0 AND NcRecordsWithCauseCodeAccess.allow_portal_view_wo_cause = 'T') ");
+        sql.append(") \n");
+
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
 
     //TODO: remove this method
     public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit,
@@ -1352,86 +1529,7 @@ private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeF
 
         if (businessUnit != null && ncTypes != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT DISTINCT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
-            sql.append("  NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT, \n");
-            sql.append("  NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, \n");
-            sql.append("  NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, \n");
-            sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER, \n");
-            sql.append("  NONCONFORM.NC_LOT_QTY, \n");
-            sql.append("  NONCONFORM.NC_QTY_NC, \n");
-            sql.append("  NONCONFORM.NC_INSPECTOR, \n");
-            sql.append("  NONCONFORM.NC_PN_REV, \n");
-            sql.append("  NONCONFORM.NC_BUYER, \n");
-            sql.append("  NONCONFORM.NC_REC_NUM, \n");
-            sql.append("  NONCONFORM.WORK_ORDER, \n");
-            sql.append("  NONCONFORM.NC_COMMODITY, \n");
-            sql.append("  NONCONFORM.NC_FACTORY_CODE, \n");
-            sql.append("  NONCONFORM.NC_LOCATION, \n");
-            sql.append("  NONCONFORM.NC_CONTRACT, \n");
-            sql.append("  NONCONFORM.NC_PROJECT, \n");
-            sql.append("  NONCONFORM.NC_PRIORITY, \n");
-            sql.append("  NONCONFORM.NC_PROGRAMCODE, \n");
-            sql.append("  NONCONFORM.NC_REV, \n");
-            sql.append("  NONCONFORM.PLANNER, \n");
-            sql.append("  NONCONFORM.MANUFACTURER, \n");
-            sql.append("  NONCONFORM.LAST_ESC_LOGINID, \n");
-            sql.append("  NONCONFORM.NEXT_ESC_DATE, \n");
-            sql.append("  NONCONFORM.CUSTOMER_NUMBER, \n");
-            sql.append("  NONCONFORM.NC_DATE_CCA, \n");
-            sql.append("  NONCONFORM.NC_DATE_PRE, \n");
-            sql.append("  NONCONFORM.NC_DATE_APPR, \n");
-            sql.append("  NONCONFORM.DATE_MODIFIED, \n");
-            sql.append("  NONCONFORM.DUE_DATE, \n");
-            sql.append("  NONCONFORM.NC_DOCUMENT_PRIORITY, \n");
-            sql.append("  NONCONFORM.CUSTOMER_NCNUMBER, \n");
-            sql.append("  AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
-            sql.append("  AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME, AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
-            sql.append("  G_VENDOR.V_NAME, \n");
-            sql.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
-            sql.append("  G_ITEM_MASTER.PART_DESC, \n" );
-            sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
-            sql.append("  NONCONFORM.CHECKED_IN_BY, NONCONFORM.DATE_CHECKED_IN, \n");
-            sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
-            sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
-            sql.append("  NONCONFORM.CHECKED_STATUS, \n");
-            sql.append("(SELECT PHYSICAL_ACCOUNTABILITY FROM NC_TYPE_HIST NT \n");
-            sql.append(" WHERE NT.TYPE_CODE = NONCONFORM.NC_TYPE \n");
-            sql.append(" AND NT.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
-            sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY, \n");
-            sql.append("(SELECT SUM(DELAY_MIN) FROM NC_AGING WHERE NC_AGING.NCSN = NONCONFORM.NCSN \n");
-            sql.append("  AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS DELAY_MIN, \n");
-            sql.append("NC_TYPE_HIST.TYPE_SR_RATE, \n");
-            sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
-            sql.append("NONCONFORM.NC_PN_COST, \n");
-            sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
-            sql.append("NONCONFORM.WORK_CENTER, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL, \n");
-            sql.append("NONCONFORM.SPLIT_FROM_NC, \n");
-            sql.append("NONCONFORM.OPERATION_CODE, \n");
-            sql.append("NONCONFORM.STEP_ORDER, \n");
-            sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
-            sql.append("G_WORK_CENTER.WC_DESC, \n");
-            sql.append("NONCONFORM.BUSINESS_UNIT, \n");
-            sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
-            sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
-            sql.append("NONCONFORM.BIN_LOCATION_CODE, \n");
-            sql.append("NONCONFORM.LOT_NUMBER, \n");
-            sql.append("NONCONFORM.NC_DATE_DIS, \n");
-            sql.append("NONCONFORM.PRODUCT_GROUP, \n");
-            sql.append("NONCONFORM.PRODUCT_SUBGROUP, \n");
-            sql.append("NONCONFORM.OWNER, \n");
-            sql.append("NONCONFORM.NC_QTY_INSP, \n");
-            sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
-            sql.append("G_PROJECT.PROJECT_DESC, \n");
-            sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
-            sql.append("NONCONFORM.NC_MODEL_NUMBER, \n" );
-            sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" );
-            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_PROCESS, \n");
-            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
-            sql.append("G_LOCK_FILE.LOCK_BY, \n");
-            sql.append("NONCONFORM.NC_TOOL_NUM, \n");
-            sql.append("G_APPR_GROUP.GROUP_NAME \n");
+            getSelectQueryForNcList(sql);
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
