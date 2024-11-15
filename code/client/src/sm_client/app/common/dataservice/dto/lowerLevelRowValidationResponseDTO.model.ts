@@ -1,7 +1,7 @@
 import { BaseDTO } from '../dto/baseDTO.model';
 export interface LowerLevelRowValidationResponseDTO extends BaseDTO {
     isValid?: boolean;
-    businesUnit?: string;
+    businessUnit?: string;
     traceBySerialNumber?: string;
     traceByLotCode?: string;
     traceByHeatCode?: string;
