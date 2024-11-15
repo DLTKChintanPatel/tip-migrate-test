@@ -835,6 +835,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent) {
         if (this.fmeRecord && selectedRows && selectedRows.length > 0) {
             this.fmeRecord.customerNumber = selectedRows[0].customer;
+            this.fmeRecord.customerName = selectedRows[0].customerName;
             this.dataModified();
             this.doFocus();
         }
