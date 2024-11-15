@@ -4441,8 +4441,13 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<String> specInstByWorkOrderAndOperation(List<String> workOrderOperationList, List<String> businessUnitList) throws SQLException {
 
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT DISTINCT (ssi.OPERATION_CODE + '@' + ssi.WORK_ORDER) from SN_SPEC_INSTRUCTIONS ssi \n");
+        sql.append("SELECT DISTINCT (ssi.OPERATION_CODE + '@' + ssi.WORK_ORDER) from SN_SPEC_INSTRUCTIONS ssi " + lockString + "\n");
         sql.append("INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) as maxRev from SN_SPEC_INSTRUCTIONS \n");
         sql.append("GROUP BY  SPEC_INST_SN, BUSINESS_UNIT) mx on mx.BUSINESS_UNIT = ssi.BUSINESS_UNIT and \n");
         sql.append("mx.SPEC_INST_SN = ssi.SPEC_INST_SN and ssi.SPEC_INST_REV = mx.maxRev \n");
