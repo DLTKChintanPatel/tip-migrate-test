@@ -86,7 +86,7 @@ public class GOperation  extends DomainBase {
      private String isAttachmentGrpTemplateRevised;
      private String customDataCaptureEnabled;
      private String planningApprovalType;
-     private long GOperationHistPk;
+     private Long GOperationHistPk;
 
     public String getAppliesToTc() {
         return appliesToTc;
