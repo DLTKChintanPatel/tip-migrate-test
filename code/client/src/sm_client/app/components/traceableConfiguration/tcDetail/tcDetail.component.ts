@@ -56,6 +56,7 @@ import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrde
 import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
+import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
 
 @Component({
 	selector: 'tc-detail',
@@ -79,7 +80,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     oldSnUpperLevelFilter: any;
     snUpperLevel: any = {};
     tcLowerLevelList: TcLowerLevel[];
-    tcOldLowerLevelList: TcLowerLevel[];
     tcModifiedLowerLevelList: any[];
     isUpperLevelCommentsChange: boolean;
     otherFilter: any;
@@ -370,7 +370,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.snUpperLevel = {};
        this.domain.tcLowerLevelList = [];
        this.tcModifiedLowerLevelList = [];
-       this.tcOldLowerLevelList = [];
 
        this.isUpperLevelCommentsChange = false;
 
@@ -591,7 +590,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     allowComplete () {
-        return !(this.isScreenViewOnly || this.hasEditData() || this.isTcLowerUpdated || this.enableTcLowerApply || this.configurationComplete || 
+        return !(this.isScreenViewOnly || this.hasEditData() || this.enableTcLowerApply || this.configurationComplete || 
             this.domain.snPwadmin.allowConfigComplete != 'T' || (this.domain.externalDomain == null && this.domain.accessType != 'E'));
     }
 
@@ -1313,7 +1312,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         gridConfig.onEditingStart = (e) => {
-            if ((self.isTcLowerUpdated || e.component.hasEditData()) && (e.data.id != self.domain.currentLowerRecord?.id)) {
+            if (this.hasEditData() && e.data.id != self.domain.currentLowerRecord?.id) {
                 e.cancel = true;
             }
             if (e.column && e.column['dataField'] == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
@@ -1346,7 +1345,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         gridConfig.onCellClick = (e) => {
-            if (!self.isTcLowerUpdated && !e.component.hasEditData()) {
+            if (!self.hasEditData()) {
                 if (e.rowType != "header") {
                     if (e.column && e.column.type != "selection" && e.rowType && e.rowType == "data" && e.rowIndex >= 0) {
                         e.component.selectRowsByIndexes([e.rowIndex]);
@@ -1917,7 +1916,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    tcShowData ( data ) {
+    tcShowData ( data: TcGetResponseDTO ): string {
         let self = this;
         $log.info( "getTcLowerLevelList: ", data );
         if ( data.message ) {
@@ -1932,7 +1931,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                  element.id = this.nextId++;
             }, this );
             this.populateDataSource();
-            self.tcOldLowerLevelList = self.domain.tcLowerLevelList.slice( 0 );
             self.tcModifiedLowerLevelList = [];
             for ( let row of self.domain.tcLowerLevelList ) {
                 self.tcModifiedLowerLevelList.push( self.tcDetailService.convertRow( row, false, false, false ) );
@@ -2773,7 +2771,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     hasEditData () {
         let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
         if (dataGrid) {
-            return (dataGrid.hasEditData() || this.isTcLowerUpdated);
+            return dataGrid.hasEditData() || this.isTcLowerUpdated;
         } else {
             return false;
         }
@@ -2866,7 +2864,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     updateRows () {
         return new Promise((resolve, reject) => {
             if (!this.massDataEntry) {
-                this.tcOldLowerLevelList = this.domain.tcLowerLevelList.slice(0);
                 this.tcModifiedLowerLevelList = [];
                 for (let row of this.domain.tcLowerLevelList) {
                     let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
