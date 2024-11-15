@@ -134,4 +134,28 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
 
         return response;
     }
+    public String getNcCountsSubQuerySql() {
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+        return "OpenNcCounts AS (\n" +
+                "    SELECT \n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        SUM(CASE WHEN NC_STATUS <> 'CLS' \n" +
+                "                 AND NC_STATUS <> 'VD'\n" +
+                "                 THEN 1 ELSE 0 END) as OPEN_COUNT\n" +
+                "    FROM NONCONFORM\n" + lockString +
+                "    GROUP BY \n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT\n" +
+                ")\n";
+    }
+
+    public String getNcCountsJoinSql() {
+        return  "LEFT JOIN OpenNcCounts onc ON\n" +
+                "    onc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n" +
+                "    AND onc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n";
+    }
 }
