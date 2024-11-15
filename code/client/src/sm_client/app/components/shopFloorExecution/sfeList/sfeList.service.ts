@@ -1227,8 +1227,4 @@ export class SfeListService {
     startWorkOrderOperation ( request: UpdateWorkOrderOperationStepsRequestDTO ) {
         return this.angularDataService.startWorkOrderOperation( request ).pipe(map(response => response.body));
     }
-
-    validateUserSkillLevelForOperation ( request: TestInspectListRequestDTO ) {
-        return this.angularDataService.validateUserSkillLevelForOperation( request ).pipe(map(response => response.body));
-    }
 }
