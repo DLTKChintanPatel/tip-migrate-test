@@ -4,7 +4,6 @@ export interface RskListResultDTO extends RskRecord {
     assignedToName?: string;
     authorName?: string;
     partDescription?: string;
-    customerName?: string;
     supplierName?: string;
     isRskViewOnly?: boolean;
     additionalFields?: CustomDataDTO[];

@@ -223,11 +223,6 @@
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="fleetMgmt" type="checkbox" [disabled]="true"
-                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.fleetManagement">
-                            <label for="gt" attr.title="{{vari[0].FLEET_MANAGEMENT}}">FLEET</label>
-                        </div>
-                        <div class="row margin-btn-rows">
                             <input id="gt" type="checkbox" [disabled]="true"
                                 [(ngModel)]="domain.currentSelectedRecord.licenseInfo.gt" (focus)="helpModalListener(vari[0].GT_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:17')" >
                             <label for="gt" attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
@@ -242,13 +237,13 @@
                                 [(ngModel)]="domain.currentSelectedRecord.licenseInfo.nc" (focus)="helpModalListener(vari[0].NC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:19')" >
                             <label for="nc" attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
                         </div>
-                    </div>
-                    <div class="col-sm-2">
                         <div class="row margin-btn-rows">
                             <input id="ri" type="checkbox" [disabled]="true"
                                 [(ngModel)]="domain.currentSelectedRecord.licenseInfo.ri" (focus)="helpModalListener(vari[0].RI_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:20')" >
                             <label for="ri" attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
                         </div>
+                    </div>
+                    <div class="col-sm-2">
                         <div class="row margin-btn-rows">
                             <input id="rsk" type="checkbox" [disabled]="true"
                                 [(ngModel)]="domain.currentSelectedRecord.licenseInfo.rsk" (focus)="helpModalListener('TIPQA', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:35')" >
@@ -264,13 +259,13 @@
                                 [(ngModel)]="domain.currentSelectedRecord.licenseInfo.sm" (focus)="helpModalListener(vari[0].SM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:23')" >
                             <label for="sr" attr.title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SM_MODULE}}</label>
                         </div>
-                    </div>
-                    <div class="col-sm-2">
                         <div class="row margin-btn-rows">
                             <input id="spc" type="checkbox" [disabled]="true"
                                 [(ngModel)]="domain.currentSelectedRecord.licenseInfo.spc" (focus)="helpModalListener(vari[0].SPC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:22')" >
                             <label for="spc" attr.title="{{vari[0].STATISTICAL_PROCESS_CONTROL}}">{{vari[0].SPC_MODULE}}</label>
                         </div>
+                    </div>
+                    <div class="col-sm-2">
                         <div class="row margin-btn-rows">
                             <input id="tm" type="checkbox" [disabled]="true"
                                 [(ngModel)]="domain.currentSelectedRecord.licenseInfo.tm" (focus)="helpModalListener(vari[0].TM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:24')" >

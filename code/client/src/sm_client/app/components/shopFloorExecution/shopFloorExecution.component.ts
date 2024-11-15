@@ -161,6 +161,7 @@ import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
+import { SplitterSettingsDTO } from '../../common/dataservice/dto/splitterSettingsDTO.model';
 
 
 @Component({
@@ -490,6 +491,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     highestChangeEvent: number;
     workOrderStatus: string;
     showShopDataModal: boolean = false;
+    allowResolveActionItem:  boolean = true;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -1239,8 +1241,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return true;
     }
 
-    afterSplitterDrag() {
+    afterSplitterDrag($event) {
         this.sfeOperationQuickDataGrid.getGridInstance().refresh();
+        let params: SplitterSettingsDTO = {
+            "loginId": this.userData.loginId,
+            "moduleId": 'WEB',
+            "screenName": 'ShopFloorSplitter',
+            "ldata": JSON.stringify({"orientation": "horizontal", "size": $event.sizes[0]})
+        }
+        this.shopFloorExecutionService.setSplitterSettings(params).subscribe();
     }
 
     getQuickQueryEntry(): boolean {
@@ -4706,9 +4715,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     saveOperationData(): void {
-        if (this.priorStepOrdersIncomplete()) {
-            return;
-        }
         TipAttachmentBarComponent.saveAttachmentBars([ this.operationNoteAttachmentComponent ]).then(() => {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
@@ -5772,10 +5778,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             workOrderStepsString += this.domain.travelerReportSelectedSteps[i].stepOrder + " ";
         }
         return workOrderStepsString;
-    }
-
-    isRecordSelected(): boolean {
-        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.domain.sfeViewOnly : false);
     }
 
     //get SN PwAdmin Data
@@ -12183,6 +12185,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.updateActionItemLockStatus(0, false);
         this.setEditorConfigForActionItemText();
         this.setEditorConfigForResolutionText();
+        this.allowResolveActionItem = !this.shouldPreventCurrentOperationToComplete(true);
     }
 
     clickActionItemListViewTab(event?: Event, idName?: any, specificTab?: any, specificTabLinks?: any): void {
@@ -13146,5 +13149,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showShopDataModal = false;
             this.initiateShopData();
         }
+        this.domain.sfeIncompleteOpGridData = [];
+    }
+
+    isReportDownloadButtonDisabled(): boolean {
+        return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
     }
 }

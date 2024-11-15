@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <div class="col-sm-2 pull-right">
-                    <button id='shopFloorExecutionButton4' class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="!isRecordSelected() || isCurrentSelectedWorkOrderInProcessOfChangeEvent()">
+                    <button id='shopFloorExecutionButton4' class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="isReportDownloadButtonDisabled()">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </button>
                     <button id='shopFloorExecutionButton5' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
@@ -339,8 +339,8 @@
     </div>
 
     <div style="height: 900px; width: 100%">
-        <as-split direction="horizontal" (dragEnd)="afterSplitterDrag()">
-            <as-split-area minSize="10" [visible]="domain.firstPaneVisible" [order]="0">
+        <as-split #asSplit direction="horizontal" (dragEnd)="afterSplitterDrag($event)">
+            <as-split-area  minSize="10" [size]="domain.firstPaneSize" [order]="0" [visible]="domain.firstPaneVisible">
                 <div id="operationQuickView"><!--</div> style="height:100%;z-index: 1;overflow-x: hidden;"> -->
                     <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                         <tip-grid #sfeOperationQuickGrid
@@ -354,7 +354,7 @@
                     </div>
                 </div>
             </as-split-area>
-            <as-split-area minSize="10" [visible]="domain.secondPaneVisible" [order]="2">
+            <as-split-area  minSize="10" [size]="domain.secondPaneSize" [order]="2"  [visible]="domain.secondPaneVisible">
                 <ui-view></ui-view>
             </as-split-area>
         </as-split>
@@ -1098,7 +1098,7 @@
                                 <div class="pull-right">
                                     <button id='shopFloorExecutionButton77' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="openPersonApprovalGroupModal()">{{vari[0].REASSIGN}}</button>
                                     <button id='shopFloorExecutionButton78' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="reassignActionItem(selectedActionItem?.author)">{{vari[0].REASSIGN_TO_AUTHOR}}</button>
-                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="markActionItemResolved()">{{vari[0].MARK_AS_RESOLVED}}</button>
+                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem || !allowResolveActionItem" (click)="markActionItemResolved()">{{vari[0].MARK_AS_RESOLVED}}</button>
                                     <button id='shopFloorExecutionButton80' class="btn btn-md btn-sm btn-primary" [disabled]="recordEditedActionItem" (click)="okShopDataCollection()">{{vari[0].OK}}</button>
                                 </div>
                             </div>
@@ -2111,7 +2111,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].SERIAL_NUMBER}}</label>
-                                        <input id='shopFloorExecution43' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.serialNumber" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
+                                        <input id='shopFloorExecution43' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.serialNumber || ''" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
                                     </div>
                                 </div>
                             </div>

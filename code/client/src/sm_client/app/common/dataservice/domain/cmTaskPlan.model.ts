@@ -37,4 +37,5 @@ export interface CmTaskPlan extends DomainBase {
     effectiveness?: number;
     daysRequired?: number;
     cmTaskPlanPk?: number;
+    reasonDateExtended?: string;
 }

@@ -40,6 +40,9 @@ public class NcCustInterfacePopup {
     //Non db field
     private String lineAndLetter;
     private String dateModifiedForReport;
+    private String endCategoryDesc;
+    private String classCodeDesc;
+    private String defectClassCodeDesc;
 
 
     public long getNcCustInterfacePopupPk() {
@@ -264,5 +267,29 @@ public class NcCustInterfacePopup {
 
     public void setDateModifiedForReport(String dateModifiedForReport) {
         this.dateModifiedForReport = dateModifiedForReport;
+    }
+
+    public String getEndCategoryDesc() {
+        return endCategoryDesc;
+    }
+
+    public void setEndCategoryDesc(String endCategoryDesc) {
+        this.endCategoryDesc = endCategoryDesc;
+    }
+
+    public String getClassCodeDesc() {
+        return classCodeDesc;
+    }
+
+    public void setClassCodeDesc(String classCodeDesc) {
+        this.classCodeDesc = classCodeDesc;
+    }
+
+    public String getDefectClassCodeDesc() {
+        return defectClassCodeDesc;
+    }
+
+    public void setDefectClassCodeDesc(String defectClassCodeDesc) {
+        this.defectClassCodeDesc = defectClassCodeDesc;
     }
 }

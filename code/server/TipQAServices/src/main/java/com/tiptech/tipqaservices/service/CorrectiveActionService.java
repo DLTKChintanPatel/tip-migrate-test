@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
@@ -90,6 +91,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDllCodes;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -264,7 +266,6 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -474,7 +475,13 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private TipPopupMapUtilService tipPopupMapUtilService;
-    
+
+    @Autowired
+    private CustomerDAO customerDAO;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -1049,6 +1056,13 @@ public class CorrectiveActionService extends BaseDAO {
                 GWorkCenter gWorkCenter = workCenterDAO.getWorkCenter(caRecords.getWorkCenter(), businessUnitList);
                 if (!isNull(gWorkCenter)) {
                     caRecords.setWorkCenterDesc(gWorkCenter.getWcDesc());
+                }
+            }
+
+            if (!isNull(caRecords.getCustomerNumber())) {
+                GCustomer gCustomer = customerDAO.getCustomerRecord(caRecords.getCustomerNumber(), businessUnitList);
+                if (!isNull(gCustomer)) {
+                    caRecords.setCustomerName(gCustomer.getCustomerName());
                 }
             }
         }
@@ -3106,55 +3120,63 @@ public class CorrectiveActionService extends BaseDAO {
         //  for NC Type, and should be corrected there not worked around in code
         ValidationType validation;
 
-        validation = ValidationType.fromString(aType.getFactryCdValidate());
+        List<String> screensForUILayout = new ArrayList<>();
+        screensForUILayout.add("caIdentification");
+        screensForUILayout.add("caCauseCorrectiveAction");
+        screensForUILayout.add("caDiscrepancy");
+        screensForUILayout.add("caFollowUp");
+        screensForUILayout.add("caClosure");
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(aType.getType(), aType.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
+
+        validation = ValidationType.fromString(hiddenElementList.contains("caFactoryCode") ? "O" : aType.getFactryCdValidate());
         resultPair = validationService.validateFactory(aCorrect.getCaFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.CA);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caFactoryCode", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getPnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("caPn") ? "O" : aType.getPnValidate());
         resultPair = validationService.validatePart(aCorrect.getCaPn(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caPn", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getWcValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("workCenter") ? "O" : aType.getWcValidate());
         resultPair = validationService.validateWorkCenter(aCorrect.getWorkCenter(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("workCenter", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getCustomerNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber") ? "O" : aType.getCustomerNumberValidate());
         resultPair = validationService.validateCustomer(aCorrect.getCustomerNumber(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("customerNumber", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getWorkSupervisorValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("workSupervisor") ? "O" : aType.getWorkSupervisorValidate());
         resultPair = validationService.validateLoginidBum(aCorrect.getWorkSupervisor(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("workSupervisor", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getContractValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("caContract") ? "O" : aType.getContractValidate());
         resultPair = validationService.validateContract(aCorrect.getCaContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caContract", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("caProject") ? "O" : aType.getProjectValidate());
         resultPair = validationService.validateProject(aCorrect.getCaProject(), aCorrect.getBusinessUnit(), validation, "F", "");
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caProject", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("caProgramcode") ? "O" : aType.getProgramValidate());
         resultPair = validationService.validateProgram(aCorrect.getCaProgramcode(), aCorrect.getBusinessUnit(), validation, "", "", aType.getUseProjectToProgram(), aCorrect.getCaProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caProgramcode", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getLocationValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("caLocation") ? "O" : aType.getLocationValidate());
         resultPair = validationService.validateLocation(aCorrect.getCaLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.CA, "F", "");
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caLocation", validation.getText());
@@ -3166,7 +3188,7 @@ public class CorrectiveActionService extends BaseDAO {
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
         //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  don't validate because siteCodevalidate can only be O or D
-        validation = ValidationType.fromString(aType.getSnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("caSupplier") ? "O" : aType.getSnValidate());
         resultPair = validationService.validateSupplier(aCorrect.getCaSupplier(), aCorrect.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caSupplier", validation.getText());
@@ -3175,32 +3197,32 @@ public class CorrectiveActionService extends BaseDAO {
         //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
         //  we want validation to fail if it's not valid. This is a case of bad setup
         //  in NC Type.
-        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+        if (!hiddenElementList.contains("siteCode") && resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
             resultPair = validationService.validateSupplierSite(aCorrect.getSiteCode(), aCorrect.getBusinessUnit(), validation, aCorrect.getCaSupplier());
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.put("siteCode", validation.getText());
             }
         }
 
-        validation = ValidationType.fromString(aType.getPoNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("caPo") ? "O" : aType.getPoNumberValidate());
         resultPair = validationService.validatePO(aCorrect.getCaPo(), aCorrect.getCaLn(), aCorrect.getReleaseNum(), businessUnit, "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caPo", validation.getText());
         }
 
-        if ("M".equals(aType.getRequireCanumber()) && "O".equals(aType.getCustCaNumberValidate())
+        if (!hiddenElementList.contains("customerCanumber") && "M".equals(aType.getRequireCanumber()) && "O".equals(aType.getCustCaNumberValidate())
                 && !userAcceptedWarnings && isNullorEmpty(aCorrect.getCustomerCanumber())) {
             validation = ValidationType.Lookup;
             fails.put("customerCanumber", validation.getText());
         }
 
         boolean validateNewCaRecord = (!userAcceptedWarnings && "NEW".equals(aCorrect.getCaStatus()));
-        if (validateNewCaRecord && "MP".contains(aType.getCustDueDateValidate()) && aCorrect.getCustomerDueDate() == null) {
+        if (!hiddenElementList.contains("customerDueDate") && validateNewCaRecord && "MP".contains(aType.getCustDueDateValidate()) && aCorrect.getCustomerDueDate() == null) {
             validation = "M".equals(aType.getCustDueDateValidate()) ? ValidationType.Lookup : ValidationType.Validation;
             fails.put("customerDueDate", validation.getText());
         }
 
-        if (validateNewCaRecord && "MP".contains(aType.getDateSubmitToCustValidate()) && aCorrect.getDateSubmitToCust() == null) {
+        if (!hiddenElementList.contains("dateSubmitToCust") && validateNewCaRecord && "MP".contains(aType.getDateSubmitToCustValidate()) && aCorrect.getDateSubmitToCust() == null) {
             validation = "M".equals(aType.getDateSubmitToCustValidate()) ? ValidationType.Lookup : ValidationType.Validation;
             fails.put("dateSubmitToCust", validation.getText());
         }
@@ -3288,16 +3310,22 @@ public class CorrectiveActionService extends BaseDAO {
 //            }
 //        }
 
-        validation = ValidationType.fromString(aType.getCaTypeExt().getOwnerValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("owner") ? "O" : aType.getCaTypeExt().getOwnerValidate());
         resultPair = validationService.validateLoginidBum(aCorrect.getOwner(), aCorrect.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("owner", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getValidateFracasIdentifier());
+        validation = ValidationType.fromString(hiddenElementList.contains("fracasIdentifier") ? "O" : aType.getValidateFracasIdentifier());
         resultPair = validationService.validateFracasIdentifier(aCorrect.getFracasIdentifier(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("fracasIdentifier", validation.getText());
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName") ? "O" : aType.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(aCorrect.getCustomerNumber(), aCorrect.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("customerName", validation.getText());
         }
 
         String tempMessage = "";
