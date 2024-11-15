@@ -11,6 +11,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static java.util.Objects.isNull;
@@ -205,7 +207,8 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
-    public String parseFilterOptionsToSqlString (JsonNode filterOptions, Map<String, String> mappedColumn) {
+
+    public String parseFilterOptionsToSqlString (JsonNode filterOptions,  Map<String, Map<String,String>> result) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
             StringBuilder dbColumnInfo1 = new StringBuilder();
@@ -215,6 +218,7 @@ public class PaginationUtilDAO extends BaseDAO {
             String value = "";
             String[] splitValue = null;
 
+            Map<String, String> mappedColumn = result.get(column);
 
             if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
 
@@ -258,7 +262,7 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
                 // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element, mappedColumn)).append(")");
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, result)).append(")");
             }
         }
 
@@ -294,11 +298,11 @@ public class PaginationUtilDAO extends BaseDAO {
         return result;
     }
 
-    public String getFilterString(String filterOption, Map<String, String> mappedColumn) {
+    public String getFilterString(String filterOption, Map<String, Map<String,String>> result) {
         String filterString = "";
         try{
             JsonNode rootNode = objectMapper.readTree(filterOption);
-            filterString = parseFilterOptionsToSqlString(rootNode, mappedColumn);
+            filterString = parseFilterOptionsToSqlString(rootNode, result);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -341,5 +345,6 @@ public class PaginationUtilDAO extends BaseDAO {
         }
         return column;
     }
+
 
 }

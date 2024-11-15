@@ -17,7 +17,6 @@ import java.util.Map;
  */
 public class FindPartNumberResponseDTO extends BaseDTO{
     private List<GItemMaster> gItemMasterList;
-    Map<Long, List<GItemMaster>> resultMap;
 
     private long totalCount;
 
@@ -27,14 +26,6 @@ public class FindPartNumberResponseDTO extends BaseDTO{
 
     public void setgItemMasterList(List<GItemMaster> gItemMasterList) {
         this.gItemMasterList = gItemMasterList;
-    }
-
-    public Map<Long, List<GItemMaster>> getResultMap() {
-        return resultMap;
-    }
-
-    public void setResultMap(Map<Long, List<GItemMaster>> resultMap) {
-        this.resultMap = resultMap;
     }
 
     public long getTotalCount() {

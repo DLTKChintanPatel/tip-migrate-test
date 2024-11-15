@@ -562,7 +562,7 @@ public class NonconformanceListDAO extends BaseDAO {
         if (loadOptions.containsKey("filter")) {
             try {
                 JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
-                filterString = paginationUtilDAO.parseFilterOptionsToSqlString(rootNode, new HashMap<>());
+                //filterString = paginationUtilDAO.parseFilterOptionsToSqlString(rootNode, "nc");
             } catch (IOException e) {
                 e.printStackTrace();
             }
