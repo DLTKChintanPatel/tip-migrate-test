@@ -719,12 +719,14 @@ public class ShopFloorService {
         List<Long> timeLapseElements = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+        List<String> workOrderOperationList = new ArrayList<>();
         if (!isNull(pass) && pass.size() > 0) {
             logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + pass.size());
         }
         List<WorkOrderOperationsResponseDTO> operationListForAllWorkOrders = workOrderDAO.getWorkOrderOperationsItems(
                 pass.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList()), userInfo.getBusinessUnit(), businessUnitList, pass.size() == 1 ? pass.get(0).getRouteRev() : 0L, false, 0, showBatchOp, null, qOptions);
         for(SFEWorkOrderDTO workOrderData : pass) {
+
             List<WorkOrderOperationsResponseDTO> operationListByWoTemp = operationListForAllWorkOrders.stream().filter(rec ->
                     rec.getWorkOrder().equals(workOrderData.getWorkOrder())).collect(Collectors.toList());
             List<WorkOrderOperationsResponseDTO> operationListByWo = new ArrayList<>();
@@ -744,6 +746,8 @@ public class ShopFloorService {
             woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
             List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
+
+                workOrderOperationList.add(operationData.getOperationCode()+"@" + workOrderData.getWorkOrder());
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
 //Change now
             Long totalAssignedQty = shopFloorDAO.getSumOfBatchRecordBySnsnQuantity(operationData.getMinStepSn(), businessUnitList);
@@ -802,6 +806,9 @@ public class ShopFloorService {
         }
         response.setWorkOrderBatchs(woBatchRecords);
         Date currentTime = dateUtils.getCurrentUTCDate();
+
+        Map<String, Boolean> workOrderOperationMap = new HashMap<>();
+        workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
         //Get custom elements
         for(SFEWorkOrderDTO row : newResponse) {
             //If WO routing is at revision 1 then stepSn will be minimum
@@ -815,8 +822,9 @@ public class ShopFloorService {
 
             CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
+            String workOrderOp = row.getOperationCode() + "@" + row.getWorkOrder();
             row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
-                                || workOrderService.specificInstructionHasDataSegment(row.getWorkOrder(), row.getOperationCode(),businessUnitList ));
+                                || (workOrderOperationMap.containsKey(workOrderOp) && workOrderOperationMap.get(workOrderOp)));
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
             //Contains all elements including time controlled
