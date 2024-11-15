@@ -356,7 +356,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     currentSetWorkingQuantityParams: SetWorkingQuantityParam;
     isFromSetQuantity: boolean;
     setWorkingQtyBatchRow: OperationStepBatchDTO;
-    tcOldLowerLevelList: TcLowerLevel[];
     tcModifiedLowerLevelList: TcLowerLevel[];
     isGroupAttRevised: boolean;
     isGroupTextRevised: boolean;
@@ -5027,14 +5026,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.onEditorPreparing = (e) => {
             this.tcDetailService.onEditorPreparing(e);
             if (e.parentType == 'dataRow') {
-                if (['llSerialNumber', 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'workOrder'].includes(e.dataField)) {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.setValue(value);
-                    };
-                }  else if (e.dataField == 'receiverNumber') {
-                    e.editorElement.classList.add("uppercase");
+                if (e.dataField == 'receiverNumber') {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         e.setValue(value);
@@ -5044,14 +5036,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.evaluateReceiver(e.row.data);
                         }
                     };
-                } else if (['softwareCscName', 'softwareVersion', 'llDesignRevision', 'llPartRevision'].includes(e.dataField)) {
-                    e.editorElement.classList.add("uppercase");
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data[e.dataField] = value;
-                        e.row.data.isModified = true;
-                        this.isTcLowerUpdated = true;
-                    };
                 } else if(e.dataField == "allowRevDifference") {
                     e.editorOptions.onValueChanged =  (args) => {
                         let value = args.value ? 'T' : 'F';
@@ -5059,14 +5043,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.isTcLowerUpdated = true;
                     }
-                } else {
-                    e.editorOptions.onValueChanged = (args) => {
-                        if (!isNullOrUndefined(e.dataField)) {
-                            e.row.data[e.dataField] = args.value;
-                            e.row.data.isModified = true;
-                            this.isTcLowerUpdated = true;
-                        }
-                    };
                 }
             }
         };
@@ -5121,28 +5097,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
                 this.tcDetailService.rowUpdating(e, this);
                 this.performSnUpperLevelRevValidation();
-            }
-
-            if (e.newData.llSerialNumber) {
-                e.newData.llSerialNumber = e.newData.llSerialNumber ? e.newData.llSerialNumber.toUpperCase() : null;
-            }
-            if (e.newData.lotCode) {
-                e.newData.lotCode = e.newData.lotCode ? e.newData.lotCode.toUpperCase() : null;
-            }
-            if (e.newData.dateCode) {
-                e.newData.dateCode = e.newData.dateCode ? e.newData.dateCode.toUpperCase() : null;
-            }
-            if (e.newData.heatCode) {
-                e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
-            }
-            if (e.newData.receiverNumber) {
-                e.newData.receiverNumber = e.newData.receiverNumber ? e.newData.receiverNumber.toUpperCase() : null;
-            }
-            if (e.newData.softwareCscName) {
-                e.newData.softwareCscName = e.newData.softwareCscName ? e.newData.softwareCscName.toUpperCase() : null;
-            }
-            if (e.newData.softwareVersion) {
-                e.newData.softwareVersion = e.newData.softwareVersion ? e.newData.softwareVersion.toUpperCase() : null;
             }
         };
         gridConfig.onRowUpdated = (e) => {
@@ -5258,7 +5212,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     if (result) {
                         if (!this.massDataEntry) {
                             $log.info("clickApplyChanges");
-                            this.tcOldLowerLevelList = this.domain.tcLowerLevelList.slice(0);
                             this.tcModifiedLowerLevelList = [];
                             for (let row of this.domain.tcLowerLevelList) {
                                 let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
@@ -8246,7 +8199,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.tipSharedService.appDomain.dispatchEvent('GET_TC_LOWER_LEVEL_LIST');
             }
             this.domain.tcLowerLevelList = [];
-            this.tcOldLowerLevelList = [];
             this.tcModifiedLowerLevelList = [];
             this.tcMultipleWorkOrders = [];
             this.tcWorkOrderMap = new Map();
