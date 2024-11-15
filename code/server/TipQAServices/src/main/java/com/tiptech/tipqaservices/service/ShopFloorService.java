@@ -750,7 +750,8 @@ public class ShopFloorService {
                 workOrderOperationList.add(operationData.getOperationCode()+"@" + workOrderData.getWorkOrder());
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
 //Change now
-            Long totalAssignedQty = shopFloorDAO.getSumOfBatchRecordBySnsnQuantity(operationData.getMinStepSn(), businessUnitList);
+
+            Long totalAssignedQty = operationData.getTotalAssignedQty() == null ? 0L : operationData.getTotalAssignedQty();
             BigDecimal availableQty = new BigDecimal(0);
             if(operationData.getStepQty() != null) {
                 availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
