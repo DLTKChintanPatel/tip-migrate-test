@@ -1098,7 +1098,7 @@
                                 <div class="pull-right">
                                     <button id='shopFloorExecutionButton77' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="openPersonApprovalGroupModal()">{{vari[0].REASSIGN}}</button>
                                     <button id='shopFloorExecutionButton78' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="reassignActionItem(selectedActionItem?.author)">{{vari[0].REASSIGN_TO_AUTHOR}}</button>
-                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="markActionItemResolved()">{{vari[0].MARK_AS_RESOLVED}}</button>
+                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem || !allowResolveActionItem" (click)="markActionItemResolved()">{{vari[0].MARK_AS_RESOLVED}}</button>
                                     <button id='shopFloorExecutionButton80' class="btn btn-md btn-sm btn-primary" [disabled]="recordEditedActionItem" (click)="okShopDataCollection()">{{vari[0].OK}}</button>
                                 </div>
                             </div>
