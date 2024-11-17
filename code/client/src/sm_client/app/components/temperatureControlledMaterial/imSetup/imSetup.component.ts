@@ -231,6 +231,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                             this.domain.excludedLocationGridData = data.locateCodeList.map((element) => {
                                 return {"locateCode": element};
                             });
+                            this.domain.activeSelectedRevision = this.domain.currentSelectedRecord.revision;
                             this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
                         }
                     });

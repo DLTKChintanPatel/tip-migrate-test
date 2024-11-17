@@ -253,6 +253,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "flowOverPartDescription": "T",
             "flowOverPoLineNumber": "T",
             "flowOverChangeDescription": "T",
+			"requireCommentOnDateExtended": "F",
         };
     }
 }

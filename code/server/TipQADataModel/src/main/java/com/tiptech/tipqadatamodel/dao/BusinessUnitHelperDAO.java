@@ -12,11 +12,14 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -2139,7 +2142,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOSAP.getValue(), conn, creationDate);
 
         String[] agentType= 
-        {"ReceiverOut" , "MaterialTransactions", "Operation"};
+        {"ReceiverOut" , "MaterialTransactions", "Operation", "VendorApproval"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2592,6 +2595,97 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("DATE_MODIFIED", dateUtils.getCurrentUTCDate());
         query.executeUpdate();
     }
+
+    public void insertDefaultOperationCodes(Session session, String businessUnit){
+        List<GOperation> defaultOperationCodes = new ArrayList<>();
+        defaultOperationCodes.add(new GOperation("ASBLT", "As-Built Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASDLVD", "As-Delivered Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASMAINT", "As-Maintained Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASRETURN", "As-Returned Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASSIGN", "Serial Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ESS", "Environmental Stress Screening", 1L, "", "T", "T", "T", "T", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("REASSIGN", "Serial Re-Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("SCRAP", "Scrap", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("STOCK", "Stock Transaction", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("UNASSIGN", "Serial Un-Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("WAVE", "Wave Solder", 1L, "", "T", "T", "T", "T", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+
+        for (GOperation defaultOperationCode : defaultOperationCodes) {
+            Long gOperationPk = insertOperation(defaultOperationCode, session);
+            insertOperationExt(defaultOperationCode.getOperationCode(), gOperationPk, businessUnit, session);
+        }
+    }
+
+    public void insertOperationExt(String operationCode, long gOperationPk, String businessUnit, Session session){
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("INSERT INTO G_OPERATION_EXT ( " +
+                "OPERATION_CODE, " +
+                "BUSINESS_UNIT, " +
+                "REVISION, " +
+                "REQ_SFE_WITNESS, " +
+                "PLAN_NUMBER, " +
+                "PLAN_REVISION, " +
+                "APPLIES_TO_TC, " +
+                "APPLIES_TO_MFG, " +
+                "CLONE_ASSOCIATED_SPEC_INST, " +
+                "ALLOW_EDIT_PIECE_LEVEL_DATA, " +
+                "WITNESS_EMAIL_TEMPLT, " +
+                "ACTION_ITEM_EMAIL_TEMPLT, " +
+                "ALW_PROC_OPEN_ACTION_ITEM, " +
+                "G_OPERATION_PK " +
+                ") VALUES ( " +
+                ":OPERATION_CODE, " +
+                ":BUSINESS_UNIT, " +
+                ":REVISION, " +
+                ":REQ_SFE_WITNESS, " +
+                ":PLAN_NUMBER, " +
+                ":PLAN_REVISION, " +
+                ":APPLIES_TO_TC, " +
+                ":APPLIES_TO_MFG, " +
+                ":CLONE_ASSOCIATED_SPEC_INST, " +
+                ":ALLOW_EDIT_PIECE_LEVEL_DATA, " +
+                ":WITNESS_EMAIL_TEMPLT, " +
+                ":ACTION_ITEM_EMAIL_TEMPLT, " +
+                ":ALW_PROC_OPEN_ACTION_ITEM, " +
+                ":G_OPERATION_PK " +
+                ") ; ");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("OPERATION_CODE", operationCode);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", 1L);
+        query.setParameter("REQ_SFE_WITNESS", "N");
+        query.setParameter("PLAN_NUMBER", 0L);
+        query.setParameter("PLAN_REVISION", 0L);
+        query.setParameter("APPLIES_TO_TC", "F");
+        query.setParameter("APPLIES_TO_MFG", "T");
+        query.setParameter("CLONE_ASSOCIATED_SPEC_INST", "T");
+        query.setParameter("ALLOW_EDIT_PIECE_LEVEL_DATA", "F");
+        query.setParameter("WITNESS_EMAIL_TEMPLT", "Shop Floor Witness Notification");
+        query.setParameter("ACTION_ITEM_EMAIL_TEMPLT", "Shop Floor Inspection Notification");
+        query.setParameter("ALW_PROC_OPEN_ACTION_ITEM", "N");
+        query.setParameter("G_OPERATION_PK", gOperationPk);
+
+        query.executeUpdate();
+    }
+
+
+    public Long insertOperation(GOperation operation, Session session){
+        operation.setDefectPopupSn(0L);
+        operation.setPreventIfPriorIncomplete("F");
+        operation.setAttachGrpAppr(0L);
+        operation.setPlanNumber(0L);
+        operation.setPlanRevision(0L);
+
+
+        Long gOperationPk = (Long) session.save(operation);
+
+        GOperationHist gOperationHist = new GOperationHist();
+        BeanUtils.copyProperties(operation, gOperationHist, new String[] {"GOperationHistPk"});
+        session.save(gOperationHist);
+        return gOperationPk;
+    }
+
 
     public void insertDefaultDefectCode(Session session, String businessUnit){
         StringBuilder sb = new StringBuilder(2000);
