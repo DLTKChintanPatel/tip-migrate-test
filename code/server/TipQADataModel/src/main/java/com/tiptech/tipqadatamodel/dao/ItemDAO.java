@@ -1718,11 +1718,11 @@ public class ItemDAO extends BaseDAO {
             sql.append("ORDER BY PART_NUMBER ASC \n");
         }else if(!sortSelector.isEmpty()){
             Map<String, String> columnInfo = ItemMasterListCoulmns.getMappedColumn(sortSelector);
-            paginationUtilDAO.getSortString(columnInfo, sortOrder, sql);
+            paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, sql);
         }
 
         if(exportingData != null && !exportingData) {
-            paginationUtilDAO.getSkipAndTakeRowSql(loadOptions, sql);
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
