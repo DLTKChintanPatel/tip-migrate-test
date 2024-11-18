@@ -653,6 +653,7 @@ public class BusinessUnitService {
         this.handleAgentsDefaultData(businessUnit, session, null); // TODO
         this.handleLegacyPopupData(businessUnit, session);
         this.insertDefaultDefectCode(businessUnit, session);
+        this.insertDefaultOperationCodes(businessUnit, session);
         session.flush();
 
         String gtType = request.getGtType();
@@ -970,6 +971,14 @@ public class BusinessUnitService {
             return;
         }
         businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
+    }
+
+    private void insertDefaultOperationCodes(GBusinessUnit businessUnitObj, Session session){
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        if(isChildBusinessUnit(businessUnitObj)) {
+            return;
+        }
+        businessUnitHelperDao.insertDefaultOperationCodes(session, businessUnit);
     }
 
     private boolean isChildBusinessUnit(GBusinessUnit businessUnitObj) {
