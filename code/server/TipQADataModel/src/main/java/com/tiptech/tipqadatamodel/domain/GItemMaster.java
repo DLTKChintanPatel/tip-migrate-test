@@ -127,6 +127,7 @@ public class GItemMaster  extends DomainBase {
     private String intervalControlledItem;
     private String availableForMtbfReporting;
     private Long lifeLimitDays;
+    private Long totalCount;
 
     public GItemMaster() {
         super();
@@ -871,6 +872,14 @@ public class GItemMaster  extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 
     @Override
