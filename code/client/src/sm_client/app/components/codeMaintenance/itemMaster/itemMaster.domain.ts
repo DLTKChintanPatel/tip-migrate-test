@@ -12,6 +12,7 @@ import {AcItemMasterUiConfig} from "../../../common/dataservice/domain/acItemMas
 import {TipAttachmentBarComponent} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
+import CustomStore from 'devextreme/data/custom_store';
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes
     | "SET_CURRENT_SCREEN"
@@ -23,7 +24,8 @@ export type CustomerMasterDomainEventTypes = DomainEventTypes
     | 'ERROR_ON_SAVE'
     | 'LOAD_ITEM_MASTER_HOLD_DATA'
     | 'OPEN_HOLD_MODAL'
-    | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
+    | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED'
+    | 'RELOAD_ITEM_MASTER_LIST';
 
 type HeaderDataType = {
     partNumber?: string,
@@ -60,8 +62,6 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     recordCreationInProcess: boolean;
     accessType: string;
     activeRecordsGrid?: boolean;
-
-
     buObject: BusinessUnitDTO;
     parentBuObject: BusinessUnitDTO;
 
@@ -92,6 +92,13 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     intervalControlListGridGenericName: string;
     intervalControlDataFail: any;
     intervalControlDataGrid: GridComponent;
+    currentPageIndex: number;
+    pageSize: number;
+    pageCount: number;
+    totalCount: number;
+    selectedRowKeys: any[] = [];
+    allSelectedListRows: (GetItemMasterQueryResponseObject) [];
+    loadOptions:  Map<string, string> | { [key: string]: string };
 
     constructor() {
         super();
@@ -118,9 +125,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.modifiedItemMasterRecord = null;
 
         this.headerData = {};
-        this.snSetupObj = null;
-
-
+        this.snSetupObj = null;   
         this.accessType = "";
         this.allAttachmentBarComponents = [];
         this.clearUpdateTcBomModalProperties();

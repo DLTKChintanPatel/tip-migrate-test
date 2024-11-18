@@ -13,6 +13,7 @@ import {
 import {SaveItemMasterRequestDTO} from "../../../common/dataservice/dto/saveItemMasterRequestDTO.model";
 import {UpdateTcBomRecordsRequestDTO} from "../../../common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
 import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { Subject } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -24,6 +25,9 @@ export class ItemMasterService {
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
+
+    private navigationSubject  = new Subject<NavAction>();
+    navigate$ = this.navigationSubject.asObservable();
 
     getPlanningApprovalTypes(params: GPlanningApprovalTypeListRequestDTO) {
         return this.angularDataService.getPlanningApprovalTypeList(params).pipe(
@@ -275,4 +279,15 @@ export class ItemMasterService {
         return columns;
     }
 
+    navigate(navAction: NavAction, e: MouseEvent) {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log('Navigation triggered: auditProcesService', navAction);
+        this.navigationSubject.next(navAction);
+    }
+
+}
+
+export interface NavAction {
+    action: 'first' | 'previous' | 'next' | 'last' ;
 }

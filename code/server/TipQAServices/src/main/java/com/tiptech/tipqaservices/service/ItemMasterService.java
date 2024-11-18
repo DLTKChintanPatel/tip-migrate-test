@@ -77,6 +77,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -227,26 +228,24 @@ public class ItemMasterService {
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
+
+        String loginId = userInfo.getLoginId();
+        Map<Long , List<GetItemMasterQueryResponseObject>> resultMap = itemDAO.getItemMasterQueryResultWithPagination(request, businessUnitList, loginId);
+
+        Long totalCount = 0L;
+        List<GetItemMasterQueryResponseObject> resultList = new ArrayList<>();
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<GetItemMasterQueryResponseObject>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
         }
-        List<GetItemMasterQueryResponseObject> partNumberList = itemDAO.getItemMasterQueryResult(request, businessUnitList, maxplus);
-        if (!partNumberList.isEmpty() && max > 0 && partNumberList.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+
+        response.setItemMasterList(resultList);
+        if(request.getRequireTotalCount() != null && request.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
         }
-        List<ExportItemDTO<GetItemMasterQueryResponseObject>> exportCheckList = new ArrayList<>();
-        for(GetItemMasterQueryResponseObject item : partNumberList) {
-            exportCheckList.add(new ExportItemDTO<>(item.getPartNumber(), item.getProprietary(), item.getCountryCode(), item));
-        }
-        partNumberList = exportLicenseSvc.filterExportUnrestricted(exportCheckList);
-        while (max > 0 && partNumberList.size() > max) {
-            partNumberList.remove(max);
-        }
-        response.setItemMasterList(partNumberList);
+
         return response;
     }
     

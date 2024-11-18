@@ -6,4 +6,5 @@ export interface SaveItemMasterRequestDTO extends BaseRequestDTO {
     isUpdating?: boolean;
     isCreating?: boolean;
     isActivate?: boolean;
+    loadOptions?: Map<string, string> | { [key: string]: string };
 }

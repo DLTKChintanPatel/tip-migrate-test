@@ -72,7 +72,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
     
     @ViewChild(AuditListComponent, { static: false }) auditListComponent: AuditListComponent;
-    private navigationSubscription: Subscription | null = null;;
+    private navigationSubscription: Subscription | null = null;
     private isNavigating: boolean = false;
     
     constructor(public auditProcessService: AuditProcessService, 
@@ -126,7 +126,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         
     ngOnDestroy(): void {
         super.onDestroy();
-         this.cleanupNavigationSubscription();
+        this.cleanupNavigationSubscription();
     }
 
     setupNavigationSubscription() {
