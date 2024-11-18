@@ -7,12 +7,14 @@ import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import lodash from "lodash";
 import { ChangeAgentStatusRequestDTO } from "../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { InterfaceOptions } from "../../common/dataservice/domain/interfaceOptions.model";
 
 
 
 export class ConfigurationInterfaceCommonController extends BaseComponentController {
 
     screenIsViewOnly: boolean;
+    SapECCAgents: string[] = ['VendorApproval'];
 
     constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService,
         public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService) {
@@ -45,7 +47,20 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
         this.configurationInterfaceService.getAgentsInfo(params).subscribe(data => {
             if (data.agentInfoList) {
-                this.domain.originalGridData = data.agentInfoList;
+                if (this.domain.originalGridDataFromInterface.mrpType == 'SAP' && this.domain.originalGridDataFromInterface.mrpVersion == this.enums.SAP_VERSION.S4HANA) {
+                    this.domain.originalGridData = this.filterOutSapEccAgents(data.agentInfoList);
+                } else {
+                    this.domain.originalGridData = data.agentInfoList;
+                    if (this.domain.originalGridDataFromInterface.mrpType == 'SAP') {
+                        let vendorInterfaceOptions: InterfaceOptions;
+                        this.domain.originalGridData.forEach((agent)=> {
+                            if (agent.agentType == 'Vendor') {
+                                vendorInterfaceOptions = agent.interfaceOptions;
+                            }
+                        });
+                        this.setVendorOptionsToVendorApprovalAgent(vendorInterfaceOptions);
+                    }
+                }
                 this.setActiveAgentSliders();
                 if (!objectIsEmpty(this.domain.currentSelectedAgent)) {
                     let agnt = this.domain.originalGridData.filter(row => row.agentStatusPk == this.domain.currentSelectedAgent.agentStatusPk)[0];
@@ -55,6 +70,21 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 this.domain.originalGridData = [];
             }
             // console.log(JSON.stringify(data.agentInfoList));
+        });
+    }
+
+    filterOutSapEccAgents(agentList: ExtAgentInfoDTO[]): ExtAgentInfoDTO[] {
+        return agentList.filter((agent: ExtAgentInfoDTO) => {
+            return !this.SapECCAgents.includes(agent.agentType);
+        });
+    }
+
+    setVendorOptionsToVendorApprovalAgent(vendorOptions: InterfaceOptions) {
+        this.domain.originalGridData.forEach((agent)=> {
+            if (agent.agentType == 'VendorApproval') {
+                agent.interfaceOptions["TSAPOptions.Data"].vendorAllowableCompanyCodes = vendorOptions["TSAPOptions.Data"].vendorAllowableCompanyCodes;
+                agent.interfaceOptions["TSAPOptions.Data"].vendorPurchasingOrganization = vendorOptions["TSAPOptions.Data"].vendorPurchasingOrganization;
+            }
         });
     }
 

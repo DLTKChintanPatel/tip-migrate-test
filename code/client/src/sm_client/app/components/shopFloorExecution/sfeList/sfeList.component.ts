@@ -1145,7 +1145,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         e.rowElement.classList.remove("dx-row-alt");
                     }
                     if (appliesToRow && cf.textColor) {
-                        e.rowElement.style.backgroundColor = cf.textColor;
+                        e.rowElement.style.color = cf.textColor;
                     }
                 }
             }
