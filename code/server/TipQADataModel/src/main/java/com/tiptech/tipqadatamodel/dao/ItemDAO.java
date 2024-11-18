@@ -1,6 +1,8 @@
 // LINT_TAG FA51BDA04CCC7F6F5A1CD804DB34CBA2C0F7C296BC7B46BED57055DEAF3FD546
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -25,7 +27,9 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterAuditDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
@@ -46,12 +50,14 @@ import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,10 +65,14 @@ import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
+
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -76,6 +86,8 @@ import static org.springframework.beans.BeanUtils.copyProperties;
 public class ItemDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(ItemDAO.class);
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
 
     @Transactional
     public List<SnUpperLevel> getSnUpperLevelList(ItemApprovalRequest itemApprovalRequest) {
@@ -1383,18 +1395,52 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
-        return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode);
+    public Map<Long, List<GItemMaster>> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+        return findPartNumberList(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
     }
 
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount,  Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode) {
+    public Map<Long, List<GItemMaster>> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request,
+                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        Long skipRows = 0L;
+        Long takeRows =  0L;
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        String sortSelector = "";
+        String sortOrder = "";
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
+
+        if(loadOptions.containsKey("sort")){
+            Pair<String, String> pair = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+            sortSelector = pair.getLeft();
+            sortOrder = pair.getRight();
+        }
+
+        if(loadOptions.containsKey("filter")){
+            String filterOptions = loadOptions.get("filter");
+            Map<String, Map<String,String>> result = ItemDAO.ItemMasterListCoulmns.toMap();
+            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            filterString = filterString.replaceAll("G_ITEM_MASTER", "PN");
+        }
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        }else{
+            currentDate = "SYSDATE";
+        }
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
             partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
-                return new ArrayList<>();
+                return new HashMap();
             }
             supplierRestricted = true;
         }
@@ -1407,24 +1453,55 @@ public class ItemDAO extends BaseDAO {
         String altMfgPart = request.getAltMfgPart();
 
         StringBuilder sql = new StringBuilder(2048);
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
-            sql.append("SELECT TOP (:numberOfRows) * \n");
-        } else {
-            sql.append("SELECT G_ITEM_MASTER.* \n");
-        }
-        sql.append("FROM G_ITEM_MASTER \n");
+        sql.append("With  ");
+        CteQueryResponseDTO businessUnitsCTE = paginationUtilDAO.getBusinessUnitsCTE(lockString);
+        sql.append(businessUnitsCTE.getQueryString() + ",");
+        CteQueryResponseDTO LoginCountryCodesCTE = paginationUtilDAO.getCountryCodeByLoginIdCTE(lockString);
+        sql.append(LoginCountryCodesCTE.getQueryString() + ",");
+        CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE(lockString, businessUnitsCTE.getCteName());
+        sql.append(securityGroupInfoCTE.getQueryString() + ",");
+        CteQueryResponseDTO exportControlActiveCTE = paginationUtilDAO.getExportControlActiveCTE(lockString);
+        sql.append(exportControlActiveCTE.getQueryString() + ",");
+        CteQueryResponseDTO exportLicensesCTE = paginationUtilDAO.getExportLicensesCTE(lockString, currentDate, businessUnitsCTE.getCteName());
+        sql.append(exportLicensesCTE.getQueryString() + ",");
+
+        sql.append("FinalResults AS (");
+        sql.append("SELECT \n");
+        sql.append(getItemMasterSelects());
+        sql.append("G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE,\n");                      //92
+        sql.append("G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER,\n");              //93
+        sql.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,\n");                 //94
+        sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM,\n");                    //95
+        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING,\n");                //96
+        sql.append("       CASE \n" +
+                "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0 \n" +  //97
+                "            ELSE 1 \n" +
+                "           END AS HAS_COUNTRY_CODE,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.ITEM_BUY)  = 'T' THEN 1 \n" +                  //98
+                "            ELSE 0 \n" +
+                "          END AS itemBuyBoolean,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.ITEM_MAKE)  = 'T' THEN 1 \n" +                 //99
+                "            ELSE 0 \n" +
+                "          END AS itemMakeBoolean,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.INSP_REQUIRED)  = 'T' THEN 1 \n" +             //100
+                "            ELSE 0 \n" +
+                "          END AS inspRequired,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.RI_PLANNING_REQUIRED)  = 'T' THEN 1 \n" +      //101
+                "            ELSE 0 \n" +
+                "          END AS riPlanningRequired,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  (PN.ITEM_TYPE)  = 'E' THEN 'Engineering' \n"+            //102
+                "          END AS itemTypeFullName\n");
+        sql.append("FROM G_ITEM_MASTER PN "+lockString+" \n");
+        sql.append("LEFT JOIN  G_ITEM_MASTER_EXT "+lockString+" ON PN.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND PN.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT\n");
+        sql.append("CROSS APPLY ExportControlActive ECA "+lockString+"");
         sql.append("WHERE \n");
-        sql.append("    BUSINESS_UNIT IN :buList \n");
-//        if (!isNullorEmpty(restrictSupplier)) {
-//            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
-//            Projection proj = Projections.groupProperty("partNumber");
-//            subquery.add(Restrictions.eq("partNumber", partNumber));
-//            subquery.add(Restrictions.in("businessUnit", buList));
-//            subquery.add(Restrictions.eq("RStatus", "A"));
-//            subquery.add(Restrictions.eq("supplier", restrictSupplier));
-//            subquery.setProjection(proj);
-//            cr.add(Subqueries.propertyEq("partNumber", subquery));
-//        }
+        sql.append("    PN.BUSINESS_UNIT IN (:buList)\n");
+
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
                 sql.append("    AND PART_NUMBER LIKE :partNumber \n");
@@ -1501,11 +1578,153 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
             sql.append("    AND TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
         }
-        sql.append("    AND R_STATUS = :rStatus \n");
-        sql.append("ORDER BY PART_NUMBER ASC \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
-            sql.append("FETCH FIRST :numberOfRows ROWS ONLY \n");
+
+        if ( StringUtils.isNotEmpty( request.getIntervalControlledItem() ) ) {
+            sql.append("    AND G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM = :intervalControlledItem \n");
         }
+        if (!isNullorEmpty(request.getAvailableForMtbf() )) {
+            sql.append("    AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbf \n");
+        }
+
+        sql.append("    AND R_STATUS = :rStatus \n");
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
+        sql.append("    -- Apply export control and proprietary logic\n" +
+                "AND (\n" +
+                "    -- If export control is inactive or null, check proprietary status\n" +
+                "    CASE \n" +
+                "        WHEN NOT EXISTS (SELECT 1 FROM ExportControlActive) THEN \n" +
+                "            CASE \n" +
+                "                -- Check proprietary status\n" +
+                "                WHEN PN.PROPRIETARY = 'T' THEN\n" +
+                "                    -- Check if user is allowed to view proprietary attachments\n" +
+                "                    CASE \n" +
+                "                        WHEN EXISTS (\n" +
+                "                            SELECT 1 \n" +
+                "                            FROM SecurityGroupInfo "+lockString+" \n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                        ) THEN 0 -- Not restricted if allowed\n" +
+                "                        ELSE 1 -- Restricted if not allowed\n" +
+                "                    END\n" +
+                "                ELSE 0 -- Not restricted if not proprietary\n" +
+                "            END\n" +
+                "        ELSE 0 -- If export control is active, no restriction applied in this part\n" +
+                "    END = 0 -- Only allow if part is not restricted\n" +
+                ")\n" +
+                "    AND (\n" +
+                "        CASE\n" +
+                "            -- Check if export control is active\n" +
+                "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
+                "                CASE\n" +
+                "                    -- Item Master has Country Code\n" +
+                "                    WHEN (PN.COUNTRY_CODE IS NOT NULL AND PN.COUNTRY_CODE != '') THEN\n" +
+                "                        CASE\n" +
+                "\t                        \n" +
+                "                            -- Login ID / Country Match\n" +
+                "\t                               WHEN PN.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+") THEN\n" +
+                "\t\t                                CASE\n" +
+                "\t\t\t                                \n" +
+                "\t\t\t                             --Item Master is Proprietary    \n" +
+                "\t\t                                 WHEN PN.PROPRIETARY ='T' THEN\n" +
+                "                        \t\t\t\t\tCASE\n" +
+                "\t\t                                    -- Export License Relation exists\n" +
+                "\t\t\t\t                                    WHEN EXISTS (\n" +
+                "\t\t\t\t                                        SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = PN.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = PN.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                                    ELSE 0 -- Do Not Show Part\n" +
+                "\t\t\t\t                                \tEND\n" +
+                "\t\t\t\t                             ELSE 1 -- Show Part\n" +
+                "\t\t\t\t                             END\n" +
+                "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
+                "\t\t                             ELSE \n" +
+                "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN EXISTS (\n" +
+                "\t\t\t\t                                         SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = PN.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = PN.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                              ELSE 0 -- Do Not Show Part\n" +
+                "\t\t                             \tEND\t\n" +
+                "\t\t                          END\n" +
+                "                    -- Item Master does not have Country Code\n" +
+                "                    ELSE\n" +
+                "                        CASE\n" +
+                "                            -- Item Master Proprietary / Restricted = On\n" +
+                "                            WHEN PN.PROPRIETARY = 'T' THEN\n" +
+                "                                CASE\n" +
+                "                                    -- Security Group Proprietary On\n" +
+                "                                    WHEN EXISTS (  SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = PN.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = PN.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
+                "                                    ELSE 0 -- Do Not Show Part\n" +
+                "                                END\n" +
+                "                            ELSE 1 -- Show Part\n" +
+                "                        END\n" +
+                "                END\n" +
+                "            -- Export control is not active\n" +
+                "            ELSE\n" +
+                "                CASE\n" +
+                "                    -- Item Master Proprietary / Restricted = On\n" +
+                "                    WHEN PN.PROPRIETARY = 'T' THEN\n" +
+                "                        CASE\n" +
+                "                            -- Security Group Proprietary On\n" +
+                "                            WHEN EXISTS (SELECT 1 FROM SecurityGroupInfo "+lockString+" WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
+                "                            ELSE 0 -- Do Not Show Part\n" +
+                "                        END\n" +
+                "                    ELSE 1 -- Show Part\n" +
+                "                END\n" +
+                "        END\n" +
+                "    ) = 1 -- Only show rows where the part is not restricted\n" +
+                "),");
+
+        sql.append("CountCTE AS (\n" +
+                "    SELECT COUNT(*) AS totalCount\n" +
+                "    FROM FinalResults "+lockString+"\n" +
+                "),\n");
+
+        //-- PaginatedResults: This CTE selects all columns from FinalResults
+        //-- It's used as the base for our paginated output
+        sql.append("PaginatedResults AS (\n" +
+                "    SELECT *\n" +
+                "    FROM FinalResults "+lockString+"\n" +
+                ")");
+
+        //-- Main SELECT statement: This combines the paginated results with the total count
+        sql.append("SELECT \n" +
+                "    PR.*,  -- Select all columns from PaginatedResults\n" +
+                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+                "FROM \n" +
+                "    PaginatedResults PR "+lockString+"\n" +
+                "CROSS JOIN \n" +
+                "    CountCTE CC "+lockString+"\n" +
+                "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
+
+        if(sortSelector.isEmpty()){
+            sql.append("ORDER BY PART_NUMBER ASC \n");
+        }else if(!sortSelector.isEmpty()){
+            Map<String, String> columnInfo = ItemMasterListCoulmns.getMappedColumn(sortSelector);
+            paginationUtilDAO.getSortString(columnInfo, sortOrder, sql);
+        }
+
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowSql(loadOptions, sql);
+        }
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
         if(!isNullorEmpty(partNumber)) {
@@ -1557,13 +1776,415 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(request.getTraceBySerialNumber())) {
             query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
         }
-        if(maxRecordCount > 0) {
-            query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+        if ( !isNullorEmpty( request.getIntervalControlledItem() ) ) {
+            query.setParameter("intervalControlledItem", request.getIntervalControlledItem());
         }
-        query.addEntity(GItemMaster.class);
-        List<GItemMaster> gItemMasters = query.list();
-        return gItemMasters;
+        if (!isNullorEmpty(request.getAvailableForMtbf() )) {
+            query.setParameter("availableForMtbf", request.getAvailableForMtbf());
+        }
+        query.setParameter("loginId", loginId);
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+        List<Object[]>resultList = query.list();
+        List<GItemMaster> gItemMasters = populateValue(resultList);
+        Map<Long, List<GItemMaster>> resultMap = new HashMap<>();
+        totalCount = gItemMasters.size() > 0 ? gItemMasters.get(0).getTotalCount() : 0;
+        resultMap.put(totalCount, gItemMasters);
+        return resultMap;
     }
+
+    public  List<GItemMaster> populateValue(List<Object[]>resultList) {
+        List<GItemMaster> itemMasterList = new ArrayList<>();
+        for (Object item[] : resultList) {
+            GItemMaster itemMaster = new GItemMaster();
+            itemMaster.setAllowDupLlForAQty((String) item[0]);
+            if (!isNull(item[1])) {
+                itemMaster.setAllowDupLlForQty(((Number) item[1]).longValue());
+            }
+            itemMaster.setAllowQtyGreaterThanOne((String) item[2]);
+            itemMaster.setAllowSnSpecialChars((String) item[3]);
+            itemMaster.setAppliesToFracas((String) item[4]);
+            itemMaster.setAutoGenSerialNumber((String) item[5]);
+            itemMaster.setBusinessUnit((String) item[6]);
+            itemMaster.setClassCode((String) item[7]);
+            if (!isNull(item[8])) {
+                itemMaster.setClassKDefectLimit(((Number) item[8]).longValue());
+            }
+            itemMaster.setCommRefNum((String) item[9]);
+
+            itemMaster.setConfigurationRequired((String) item[10]);
+            itemMaster.setCotsItem((String) item[11]);
+            itemMaster.setCountryCode((String) item[12]);
+            itemMaster.setCustomerReportable((String) item[13]);
+            itemMaster.setDateModified((Date) item[14]);
+            itemMaster.setDesignAuthority((String) item[15]);
+            itemMaster.setDfltLocationAccept((String) item[16]);
+            itemMaster.setDrawingNumber((String) item[17]);
+            itemMaster.setEndingSerialNumber((String) item[18]);
+            if (!isNull(item[19])) {
+                itemMaster.setExcessiveDeliddingLimit(((Number) item[19]).longValue());
+            }
+
+            if (!isNull(item[20])) {
+                itemMaster.setExcessiveReworkLimit(((Number) item[20]).longValue());
+            }
+            itemMaster.setExternallyManaged((String) item[21]);
+            itemMaster.setFactoryCode((String) item[22]);
+            if (!isNull(item[23])) {
+                itemMaster.setGItemMasterPk(((Number) item[23]).longValue());
+            }
+            itemMaster.setHazmatControlled((String) item[24]);
+            itemMaster.setHostLastImportDate((Date) item[25]);
+            itemMaster.setHostMrpType((String) item[26]);
+            itemMaster.setHostOrganization((String) item[27]);
+            itemMaster.setInspRequired((String) item[28]);
+            itemMaster.setInvCode((String) item[29]);
+
+            itemMaster.setItemBuy((String) item[30]);
+            itemMaster.setItemCfeGfe((String) item[31]);
+            itemMaster.setItemMake((String) item[32]);
+            itemMaster.setItemType((String) item[33]);
+            itemMaster.setLastSerialNumberUsed((String) item[34]);
+            if (!isNull(item[35])) {
+                itemMaster.setLifeCycleDuration(((Number) item[35]).longValue());
+            }
+            itemMaster.setLineReplaceableUnit((String) item[36]);
+            itemMaster.setManageByAssetNumber((String) item[37]);
+            itemMaster.setModelNumber((String) item[38]);
+            itemMaster.setMsdsNumber((String) item[39]);
+
+            itemMaster.setMslLevel((String) item[40]);
+            itemMaster.setNationalStockNumber((String) item[41]);
+            itemMaster.setPartBuyer((String) item[42]);
+            itemMaster.setPartCriticalityCode((String) item[43]);
+            itemMaster.setPartDesc((String) item[44]);
+            itemMaster.setPartDesc2((String) item[45]);
+            itemMaster.setPartFamily((String) item[46]);
+            itemMaster.setPartGroup((String) item[47]);
+            itemMaster.setPartIsOnHold((String) item[48]);
+            itemMaster.setPartNumber((String) item[49]);
+
+            itemMaster.setPartPlanner((String) item[50]);
+            itemMaster.setPartRevision((String) item[51]);
+            itemMaster.setPartStdCost((BigDecimal) item[52]);
+            itemMaster.setPartType((String) item[53]);
+            itemMaster.setPatternNumber((String) item[54]);
+            itemMaster.setPrimaryLocation((String) item[55]);
+            itemMaster.setProdGroup((String) item[56]);
+            itemMaster.setProductSubgroup((String) item[57]);
+            itemMaster.setPromptCustSnInfo((String) item[58]);
+            itemMaster.setProprietary((String) item[59]);
+
+            itemMaster.setPrvntWoCloseDeviceConfig((String) item[60]);
+            itemMaster.setPrvntWoCloseIncompConfig((String) item[61]);
+            itemMaster.setPrvntWoCloseMissingConfig((String) item[62]);
+            itemMaster.setPrvntWoCloseOpenIp((String) item[63]);
+            itemMaster.setPrvntWoCloseOpenNc((String) item[64]);
+            itemMaster.setPrvntWoCloseRoutedQty((String) item[65]);
+            itemMaster.setRStatus((String) item[66]);
+            if (!isNull(item[67])) {
+                itemMaster.setReceivingOpportunityCount(((Number) item[67]).longValue());
+            }
+            itemMaster.setReleased((String) item[68]);
+            if (!isNull(item[69])) {
+                itemMaster.setRevision(((Number) item[69]).longValue());
+            }
+
+            itemMaster.setRiPlanningRequired((String) item[70]);
+            itemMaster.setRouteCodeSn((String) item[71]);
+            if (!isNull(item[72])) {
+                itemMaster.setRouteNumber(((Number) item[72]).longValue());
+            }
+            if (!isNull(item[73])) {
+                itemMaster.setRoutingSequenceId(((Number) item[73]).longValue());
+            }
+            itemMaster.setSerialNumberUniqueness((String) item[74]);
+            if (!isNull(item[75])) {
+                itemMaster.setShelfLife(((Number) item[75]).longValue());
+            }
+            itemMaster.setSoftwareRequired((String) item[76]);
+            itemMaster.setSoftwareType((String) item[77]);
+            itemMaster.setStartingSerialNumber((String) item[78]);
+            itemMaster.setTariffCode((String) item[79]);
+
+            itemMaster.setTimeControlledItem((String) item[80]);
+            itemMaster.setTraceByDateCode((String) item[81]);
+            itemMaster.setTraceByHeatCode((String) item[82]);
+            itemMaster.setTraceByLotCode((String) item[83]);
+            itemMaster.setTraceByReceiverNumber((String) item[84]);
+            itemMaster.setTraceBySerialNumber((String) item[85]);
+            itemMaster.setTraceByShelfLife((String) item[86]);
+            itemMaster.setTraceByTraceCode((String) item[87]);
+            itemMaster.setTraceByUid((String) item[88]);
+            itemMaster.setTraceByWorkOrder((String) item[89]);
+            itemMaster.setUnitOfMeasure((String) item[90]);
+            itemMaster.setWhoModified((String) item[91]);
+
+            itemMaster.setPlanningApprovalType((String) item[92]);
+            itemMaster.setTraceByInventoryItemNumber((String) item[93]);
+            itemMaster.setManufacturingPlanRequired((String) item[94]);
+            itemMaster.setIntervalControlledItem((String) item[95]);
+            itemMaster.setAvailableForMtbfReporting((String) item[96]);
+            itemMaster.setItemBuyBoolean((Integer) item[98] == 1 ? true : false);
+            itemMaster.setItemMakeBoolean((Integer) item[99] == 1 ? true : false);
+            itemMaster.setInspRequiredBoolean((Integer) item[100] == 1 ? true : false);
+            itemMaster.setRiPlanningRequiredBoolean((Integer) item[101] == 1 ? true : false);
+            itemMaster.setItemTypeFullName((String) item[102]);
+            if (!isNull(item[103])) {
+                itemMaster.setTotalCount(((Number) item[103]).longValue());
+            }
+
+            itemMasterList.add(itemMaster);
+        }
+        return itemMasterList;
+    }
+
+
+    public String getItemMasterSelects() {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("PN.ALLOW_DUP_LL_FOR_A_QTY,\n");       //0
+        sql.append("PN.ALLOW_DUP_LL_FOR_QTY,\n");         //1
+        sql.append("PN.ALLOW_QTY_GREATER_THAN_ONE,\n");   //2
+        sql.append("PN.ALLOW_SN_SPECIAL_CHARS,\n");       //3
+        sql.append("PN.APPLIES_TO_FRACAS,\n");            //4
+        sql.append("PN.AUTO_GEN_SERIAL_NUMBER,\n");       //5
+        sql.append("PN.BUSINESS_UNIT,\n");                //6
+        sql.append("PN.CLASS_CODE,\n");                  //7
+        sql.append("PN.CLASS_K_DEFECT_LIMIT,\n");         //8
+        sql.append("PN.COMM_REF_NUM,\n");                 //9
+
+        sql.append("PN.CONFIGURATION_REQUIRED,\n");       //10
+        sql.append("PN.COTS_ITEM,\n");                    //11
+        sql.append("PN.COUNTRY_CODE,\n");                 //12
+        sql.append("PN.CUSTOMER_REPORTABLE,\n");          //13
+        sql.append("PN.DATE_MODIFIED,\n");                //14
+        sql.append("PN.DESIGN_AUTHORITY,\n");             //15
+        sql.append("PN.DFLT_LOCATION_ACCEPT,\n");         //16
+        sql.append("PN.DRAWING_NUMBER,\n");               //17
+        sql.append("PN.ENDING_SERIAL_NUMBER,\n");         //18
+        sql.append("PN.EXCESSIVE_DELIDDING_LIMIT,\n");    //19
+
+        sql.append("PN.EXCESSIVE_REWORK_LIMIT,\n");       //20
+        sql.append("PN.EXTERNALLY_MANAGED,\n");           //21
+        sql.append("PN.FACTORY_CODE,\n");                 //22
+        sql.append("PN.G_ITEM_MASTER_PK,\n");             //23
+        sql.append("PN.HAZMAT_CONTROLLED,\n");            //24
+        sql.append("PN.HOST_LAST_IMPORT_DATE,\n");        //25
+        sql.append("PN.HOST_MRP_TYPE,\n");                //26
+        sql.append("PN.HOST_ORGANIZATION,\n");            //27
+        sql.append("PN.INSP_REQUIRED,\n");                //28
+        sql.append("PN.INV_CODE,\n");                     //29
+
+        sql.append("PN.ITEM_BUY,\n");                     //30
+        sql.append("PN.ITEM_CFE_GFE,\n");                 //31
+        sql.append("PN.ITEM_MAKE,\n");                    //32
+        sql.append("PN.ITEM_TYPE,\n");                    //33
+        sql.append("PN.LAST_SERIAL_NUMBER_USED,\n");      //34
+        sql.append("PN.LIFE_CYCLE_DURATION,\n");          //35
+        sql.append("PN.LINE_REPLACEABLE_UNIT,\n");        //36
+        sql.append("PN.MANAGE_BY_ASSET_NUMBER,\n");       //37
+        sql.append("PN.MODEL_NUMBER,\n");                 //38
+        sql.append("PN.MSDS_NUMBER,\n");                  //39
+
+        sql.append("PN.MSL_LEVEL,\n");                    //40
+        sql.append("PN.NATIONAL_STOCK_NUMBER,\n");        //41
+        sql.append("PN.PART_BUYER,\n");                   //42
+        sql.append("PN.PART_CRITICALITY_CODE,\n");        //43
+        sql.append("PN.PART_DESC,\n");                    //44
+        sql.append("PN.PART_DESC2,\n");                   //45
+        sql.append("PN.PART_FAMILY,\n");                  //46
+        sql.append("PN.PART_GROUP,\n");                   //47
+        sql.append("PN.PART_IS_ON_HOLD,\n");              //48
+        sql.append("PN.PART_NUMBER,\n");                  //49
+
+        sql.append("PN.PART_PLANNER,\n");                 //50
+        sql.append("PN.PART_REVISION,\n");                //51
+        sql.append("PN.PART_STD_COST,\n");                //52
+        sql.append("PN.PART_TYPE,\n");                    //53
+        sql.append("PN.PATTERN_NUMBER,\n");               //54
+        sql.append("PN.PRIMARY_LOCATION,\n");             //55
+        sql.append("PN.PROD_GROUP,\n");                   //56
+        sql.append("PN.PRODUCT_SUBGROUP,\n");             //57
+        sql.append("PN.PROMPT_CUST_SN_INFO,\n");          //58
+        sql.append("PN.PROPRIETARY,\n");                  //59
+
+        sql.append("PN.PRVNT_WO_CLOSE_DEVICE_CONFIG,\n"); //60
+        sql.append("PN.PRVNT_WO_CLOSE_INCOMP_CONFIG,\n"); //61
+        sql.append("PN.PRVNT_WO_CLOSE_MISSING_CONFIG,\n");//62
+        sql.append("PN.PRVNT_WO_CLOSE_OPEN_IP,\n");       //63
+        sql.append("PN.PRVNT_WO_CLOSE_OPEN_NC,\n");       //64
+        sql.append("PN.PRVNT_WO_CLOSE_ROUTED_QTY,\n");    //65
+        sql.append("PN.R_STATUS,\n");                     //66
+        sql.append("PN.RECEIVING_OPPORTUNITY_COUNT,\n");  //67
+        sql.append("PN.RELEASED,\n");                     //68
+        sql.append("PN.REVISION,\n");                     //69
+
+        sql.append("PN.RI_PLANNING_REQUIRED,\n");         //70
+        sql.append("PN.ROUTE_CODE_SN,\n");                //71
+        sql.append("PN.ROUTE_NUMBER,\n");                 //72
+        sql.append("PN.ROUTING_SEQUENCE_ID,\n");          //73
+        sql.append("PN.SERIAL_NUMBER_UNIQUENESS,\n");     //74
+        sql.append("PN.SHELF_LIFE,\n");                   //75
+        sql.append("PN.SOFTWARE_REQUIRED,\n");            //76
+        sql.append("PN.SOFTWARE_TYPE,\n");                //77
+        sql.append("PN.STARTING_SERIAL_NUMBER,\n");       //78
+        sql.append("PN.TARIFF_CODE,\n");                  //79
+
+        sql.append("PN.TIME_CONTROLLED_ITEM,\n");         //80
+        sql.append("PN.TRACE_BY_DATE_CODE,\n");           //81
+        sql.append("PN.TRACE_BY_HEAT_CODE,\n");           //82
+        sql.append("PN.TRACE_BY_LOT_CODE,\n");            //83
+        sql.append("PN.TRACE_BY_RECEIVER_NUMBER,\n");     //84
+        sql.append("PN.TRACE_BY_SERIAL_NUMBER,\n");       //85
+        sql.append("PN.TRACE_BY_SHELF_LIFE,\n");          //86
+        sql.append("PN.TRACE_BY_TRACE_CODE,\n");          //87
+        sql.append("PN.TRACE_BY_UID,\n");                 //88
+        sql.append("PN.TRACE_BY_WORK_ORDER,\n");          //89
+        sql.append("PN.UNIT_OF_MEASURE,\n");              //90
+        sql.append("PN.WHO_MODIFIED,\n");                 //91
+
+        return sql.toString();
+    }
+
+    public String parseFilterOptionsToSqlString (JsonNode filterOptions){
+
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  paginationUtilDAO.isComparisonOperator(filterOptions.get(1).asText())) {
+            StringBuilder dbColumnInfo = new StringBuilder();
+            StringBuilder dbColumnInfo1 = new StringBuilder();
+            StringBuilder baseResultInfo = new StringBuilder();
+            String column = filterOptions.get(0).asText();
+            String operator = filterOptions.get(1).asText();
+            String value = "";
+            String[] splitValue = null;
+
+            Map<String, String> mappedColumn = ItemMasterListCoulmns.getMappedColumn(column);
+
+
+            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
+
+                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
+                dbColumnInfo.append(mappedColumn.get("dbName"));
+                dbColumnInfo.append(".");
+                dbColumnInfo.append(mappedColumn.get("columnName1"));
+            }
+
+            // Handle numbers and strings
+            if (filterOptions.get(2).isNumber()) {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = filterOptions.get(2).asText();
+                }
+            } else {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = "'" + filterOptions.get(2).asText() + "'";
+                }
+            }
+
+            if ("contains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
+            }else{
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
+            }
+
+            return baseResultInfo.toString();
+        }
+        StringBuilder filterString = new StringBuilder();
+
+        for (int i = 0; i < filterOptions.size(); i++) {
+            JsonNode element = filterOptions.get(i);
+
+            if (element.isTextual() && paginationUtilDAO.isLogicalOperator(element.asText())) {
+                // Logical operator (and/or)
+                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
+            } else if (element.isArray()) {
+                // Recursively handle nested arrays
+                filterString.append("(").append(parseFilterOptionsToSqlString(element)).append(")");
+            }
+        }
+
+        return filterString.toString();
+    }
+
+
+    public static enum ItemMasterListCoulmns {
+        partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER")),
+        partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
+        commRefNum(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM")),
+        classCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "AMCLASS_CODESN")),
+        invCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INV_CODE")),
+        partBuyer(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_BUYER")),
+        partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE")),
+        partPlanner(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_PLANNER")),
+        prodGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "V_NAMEPROD_GROUP")),
+        rStatus(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "R_STATUS")),
+        routCodeSn(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_CODE_SN")),
+        shelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "shelfLife")),
+        snPatternNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PATTERN_NUMBER")),
+        tarrifCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TARIFF_CODE")),
+        partGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_GROUP")),
+        partRevision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_REVISION")), // F4
+        itemMake(Map.of("dbName", "G_ITEM_MASTER", "columnName1" , "ITEM_MAKE")),
+        itemBuy(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_BUY")), // F1 & L1
+        inspRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INSP_REQUIRED")),
+        riPlanningRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RI_PLANNING_REQUIRED")),
+        itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE")), // F3 & L3
+        customerReportable(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CUSTOMER_REPORTABLE")),
+        businessUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "BUSINESS_UNIT"));
+
+        private  Map<String, String> itemMasterlistColumnIndicator;
+        private  Map<String, String> columnDetails;
+
+        private ItemMasterListCoulmns( Map<String, String> auditlistColumnIndicator) {
+            this.itemMasterlistColumnIndicator = auditlistColumnIndicator;
+            this.columnDetails = auditlistColumnIndicator;
+        }
+
+        public  Map<String, String> getItemMasterlistColumnIndicator() {
+            return itemMasterlistColumnIndicator;
+        }
+
+        public static  Map<String, String> getMappedColumn(String key){
+            for (ItemDAO.ItemMasterListCoulmns mapper : ItemDAO.ItemMasterListCoulmns.values()) {
+                if (mapper.name().equalsIgnoreCase(key)) {
+                    return mapper.getItemMasterlistColumnIndicator();
+                }
+            }
+            return null;
+        }
+
+
+//        ItemMasterListCoulmns(Map<String, String> columnDetails) {
+//            this.columnDetails = columnDetails;
+//        }
+
+        public Map<String, String> getColumnDetails() {
+            return columnDetails;
+        }
+
+        public static Map<String, Map<String, String>> toMap() {
+            return Arrays.stream(values())
+                    .collect(Collectors.toMap(
+                            Enum::name,
+                            ItemMasterListCoulmns::getColumnDetails // Directly use columnDetails
+                    ));
+        }
+    }
+
+//    private static boolean isComparisonOperator(String operator) {
+//        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+//    }
+//
+//    private static boolean isLogicalOperator(String operator) {
+//        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+//    }
 
     @Transactional
     public List<String> getPartNumberListHavingRelWithSupplier(List<String> businessUnits, Map< String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {

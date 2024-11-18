@@ -11,6 +11,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static java.util.Objects.isNull;
@@ -210,48 +212,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return response;
     }
 
-    // CountCTE: This CTE calculates the total number of rows in FinalResults
-    // It's used to get the total count of records that match the criteria
-    public static CteQueryResponseDTO getTotalResultCountCTE(String lockString, String finalQueryResultsCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        String cteName = "CountCTE";
-        sql.append(" " + cteName + " AS ( \n" +
-                "    SELECT COUNT(*) AS TotalCount \n" +
-                "    FROM " + finalQueryResultsCte + " " + lockString + "\n" +
-                ")");
-        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
-        return response;
-    }
-
-
-    // PaginatedResults: This CTE selects all columns from FinalResults
-    // It's used as the base for our paginated output
-    public static CteQueryResponseDTO getPaginatedResultsCTE(String lockString, String finalQueryResultsCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        String cteName = "PaginatedResults";
-        sql.append(" " + cteName + " AS ( \n" +
-                "    SELECT * \n" +
-                "    FROM " + finalQueryResultsCte + " " + lockString + "\n" +
-                ")");
-        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
-        return response;
-    }
-
-    // Main SELECT statement: This combines the paginated results with the total count
-    public static CteQueryResponseDTO getPaginatedResultsCTE123(String lockString, String paginatedResultsCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        String cteName = "PaginatedResults";
-
-        sql.append("SELECT \n" +
-                "    PR.*,  -- Select all columns from Paginated Results\n" +
-                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
-                "FROM PaginatedResults PR "+lockString+"\n" +
-                "CROSS JOIN CountCTE CC "+lockString+"    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
-        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
-        return response;
-    }
-
-    public String parseFilterOptionsToSqlString (JsonNode filterOptions, Map<String, String> mappedColumn) {
+    public String parseFilterOptionsToSqlString (JsonNode filterOptions,  Map<String, Map<String,String>> result) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
             StringBuilder dbColumnInfo1 = new StringBuilder();
@@ -261,6 +222,7 @@ public class PaginationUtilDAO extends BaseDAO {
             String value = "";
             String[] splitValue = null;
 
+            Map<String, String> mappedColumn = result.get(column);
 
             if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
 
@@ -304,7 +266,7 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
                 // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element, mappedColumn)).append(")");
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, result)).append(")");
             }
         }
 
@@ -340,11 +302,11 @@ public class PaginationUtilDAO extends BaseDAO {
         return result;
     }
 
-    public String getFilterString(String filterOption, Map<String, String> mappedColumn) {
+    public String getFilterString(String filterOption, Map<String, Map<String,String>> result) {
         String filterString = "";
         try{
             JsonNode rootNode = objectMapper.readTree(filterOption);
-            filterString = parseFilterOptionsToSqlString(rootNode, mappedColumn);
+            filterString = parseFilterOptionsToSqlString(rootNode, result);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -387,5 +349,48 @@ public class PaginationUtilDAO extends BaseDAO {
         }
         return column;
     }
+
+
+    // CountCTE: This CTE calculates the total number of rows in FinalResults
+    // It's used to get the total count of records that match the criteria
+    public static CteQueryResponseDTO getTotalResultCountCTE(String lockString, String finalQueryResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "CountCTE";
+        sql.append(" " + cteName + " AS ( \n" +
+                "    SELECT COUNT(*) AS TotalCount \n" +
+                "    FROM " + finalQueryResultsCte + " " + lockString + "\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+
+    // PaginatedResults: This CTE selects all columns from FinalResults
+    // It's used as the base for our paginated output
+    public static CteQueryResponseDTO getPaginatedResultsCTE(String lockString, String finalQueryResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "PaginatedResults";
+        sql.append(" " + cteName + " AS ( \n" +
+                "    SELECT * \n" +
+                "    FROM " + finalQueryResultsCte + " " + lockString + "\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Main SELECT statement: This combines the paginated results with the total count
+    public static CteQueryResponseDTO getPaginatedResultsCTE123(String lockString, String paginatedResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "PaginatedResults";
+
+        sql.append("SELECT \n" +
+                "    PR.*,  -- Select all columns from Paginated Results\n" +
+                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+                "FROM PaginatedResults PR "+lockString+"\n" +
+                "CROSS JOIN CountCTE CC "+lockString+"    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
 
 }
