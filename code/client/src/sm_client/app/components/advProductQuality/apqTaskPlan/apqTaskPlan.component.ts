@@ -13,7 +13,7 @@ import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTaskPlanService } from "./apqTaskPlan.svc";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { compareDateWithoutTime, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -635,8 +635,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                                                 ? (compareDateWithoutTime(taskCopy.dateExtended, row.dateExtended) != 0)
                                                 : !isNullOrEmpty(row.dateExtended);
 
-            if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
-                    updatedDateExtendedIndex = index;
+			if (requireDateExtendedReason && isNullOrEmptyString(row.dateExtended)) {
+				row.reasonDateExtended = '';
+			} else if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
+            	updatedDateExtendedIndex = index;
             }
         });
         
@@ -646,7 +648,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.refocusGridRow(failedRowData, 'dateActionDue', true);                
             });
-        } else if (this.domain.getApqType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
+        } else if ( this.domain.getApqType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
             this.updateDateExtendedReasonFunc = this.saveTaskPlansOnDateExtendedReasonInsertion.bind(this, isSaveButtonClicked, updatedDateExtendedIndex);
             this.taskPlanCommonComponent.loadComponent().then((element) => {
                 element.showReasonDateExtendedCommentModal();
