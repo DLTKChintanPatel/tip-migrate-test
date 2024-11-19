@@ -4714,7 +4714,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         
         dataGrid.beginUpdate();
         dataGrid.refresh();
-        dataGrid.repaint();
         // TWJ-11061: After datasource update grid selection reference is not updating regardless of how much time we wait 
         // hence forcefully selecting the first row after updating lower level
         dataGrid.deselectAll();
@@ -4814,6 +4813,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            e.component.beginUpdate();
             $log.info('onContentReady - getLowerLevelGridConfig', e);
             superOnContentReady(e);
             if (e.component.getSelectedRowsData() && e.component.getSelectedRowsData().length == 0) {
@@ -4830,6 +4830,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.filterChange();
                 }
             }
+            e.component.endUpdate();
         };
 
 
@@ -8259,10 +8260,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.skipLowerLevelValidation = true;
         if (!this.tcLowerLevelGridConfig) {
             this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
-        } else {
-            let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
-            this.tcLowerLevelGridConfig.columns = columns;
-
         }
 
         this.lowerLevelCustomElementIds = [];
@@ -11870,6 +11867,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     addCustomElementColumnsToLowerLevelGrid() {
         let dataGrid = this.tcLowerLevelGrid.getGridInstance();
         let columns: TipGridColumn[] = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
+        dataGrid.beginUpdate();
+        let state = dataGrid.state();
 
         if (this.lowerLevelCustomElementIds) {
             this.lowerLevelCustomElementIds.forEach(key => {
@@ -11956,9 +11955,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             });
         }
 
-        let state = dataGrid.state();
         dataGrid.option("columns", columns as Column[]);
         dataGrid.state(state);
+        dataGrid.endUpdate();
+        dataGrid.refresh();
     }
 
     validateCustomElementRequiredFields(): boolean {
