@@ -52,6 +52,8 @@ import { isNullOrEmpty, isNullOrUndefined } from "../../../../utils/objectUtils"
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import {frmtDateToDate} from "../../../../utils/dateUtils";
+import { Grouping, Sorting } from "devextreme/ui/data_grid";
+import { ItemMasterDTO } from "../../../../common/dataservice/dto/itemMasterDTO.model";
 
 @Component({
     selector: 'item-master-list',
@@ -601,7 +603,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     performMassUpdate() : void {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys: ItemMasterDTO[] = dataGrid.getSelectedRowsData();
 
         if (keys && keys.length > 0) {
             keys = this.convertToDataToSaveForMassUpdate(keys);
@@ -630,15 +632,65 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                     this.showWarningMessage(this.warningMessage);
                 } else {
                     if (data.itemMasterList && data.itemMasterList.length > 0) {
-                        for (let i = 0; i < data.itemMasterList.length; i++) {
-                            this.domain.currentGridResults[dataGrid.getRowIndexByKey(keys[i])] = data.itemMasterList[i] as unknown as GetItemMasterQueryResponseObject;
-                            this.updatePivotDataSource();
-                        }
-                        this.domain.originalGridData = lodash.cloneDeep(this.domain.currentGridResults);
-                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                         this.refreshGridWithStateAndUpdates(data.itemMasterList);
+                         this.updatePivotDataSource();
                     }
                 }
             });
+        }
+    }
+
+    async refreshGridWithStateAndUpdates(updatedRecords: any[]) {
+        const grid = this.dataGrid.getGridInstance();
+        const dataSource = grid.getDataSource();
+        const store = dataSource.store() as CustomStore;
+        
+        // Store current state
+        const state = {
+            pageIndex: dataSource.pageIndex(),
+            pageSize: dataSource.pageSize(),
+            selectedRowKeys: grid.getSelectedRowKeys(),
+            filterValue: grid.option('filterValue'),
+            filterPanel: grid.option('filterPanel'),
+            searchPanel: grid.option('searchPanel'),
+            grouping: (grid.option('grouping') || []) as Grouping,
+            sorting: (grid.option('sorting') || []) as Sorting
+        };
+
+        // Update the store with new values
+        for (const record of updatedRecords) {
+            await store.push([
+                { type: 'update', key: record.id, data: record }
+            ]);
+        }  
+        // Clear any cached data
+        if (store.clearRawDataCache) {
+            store.clearRawDataCache();
+        }
+        
+        // Restore state
+        dataSource.pageIndex(state.pageIndex);
+        grid.option('filterValue', state.filterValue);
+        grid.option('filterPanel', state.filterPanel);
+        grid.option('searchPanel', state.searchPanel);
+        
+        // Restore grouping if any
+        if (state.grouping && Array.isArray(state.grouping) && state.grouping.length > 0) {
+            grid.option('grouping', state.grouping);
+        }
+        
+        // Restore sorting if any
+        if (state.sorting && Array.isArray(state.sorting) && state.sorting.length > 0) {
+            grid.option('sorting', state.sorting);
+        }
+
+        
+        const currentPageItems = dataSource.items();
+        const firstUpdatedRecordOnPage = currentPageItems.find(
+            item => updatedRecords.some(updated => updated.partNumber === item.partNumber)
+        );
+        if (firstUpdatedRecordOnPage) {
+            grid.navigateToRow(firstUpdatedRecordOnPage.partNumber);
         }
     }
 
