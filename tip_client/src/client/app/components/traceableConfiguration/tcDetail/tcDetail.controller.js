@@ -620,8 +620,12 @@ class TcDetailController extends TraceableConfigurationController {
                             angular.element('#warningMess').modal('show');
                         } else {
                             if (result.llCheckRows) {
+                                let rowCheckResult = true;
                                 result.llCheckRows.forEach(row => {
-                                    cont = this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord);
+                                    rowCheckResult = this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord);
+                                    if (rowCheckResult == false) {
+                                        cont = false;
+                                    } 
                                 });
                             }
                         }
