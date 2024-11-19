@@ -494,6 +494,7 @@ public class SnProcDAO extends BaseDAO {
         sb.append( "    and (ROUTE_REV <= " ).append( revision ).append( ") " );  // couldn't get this to bind as a param... why?
         sb.append( "    group by GROUP_ID) " );
         sb.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A') " );
+        sb.append( "and op.OPERATION_STATUS in ('S','W') " );
         sb.append( "order by STEP_ORDER, STEP_ORDER_SUB " );
 
         NativeQuery opQuery = session.createNativeQuery( sb.toString() );
@@ -1109,7 +1110,7 @@ public class SnProcDAO extends BaseDAO {
         GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
         List<GWorkOrderOperationSteps> stepList = null;
         if(wo != null) {
-            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev());
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
         }
         GWorkOrderOperationSteps nextStep = null;
         if(stepList != null && !stepList.isEmpty()) {

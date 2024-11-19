@@ -5569,12 +5569,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         if (gridData) {
             for (let i = 0; i < gridData.length; i++) {
-                if (operationCode == gridData[i].operationCode
-                    && stepOrder == gridData[i].stepOrder
-                    && stepOrderSub == gridData[i].stepOrderSub) {
-                    if ((i + 1) < gridData.length) {
-                        return gridData[i + 1];
-                    }
+                if ((operationCode != gridData[i].operationCode || stepOrder != gridData[i].stepOrder
+                    || stepOrderSub != gridData[i].stepOrderSub) && 
+                    (gridData[i].operationStatus == "S" || gridData[i].operationStatus == "W")) {
+                    return gridData[i]
                 }
             }
         }
