@@ -1,6 +1,6 @@
 import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
 import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn, TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
 
@@ -12,8 +12,7 @@ export class FindFormGridUtils {
 
     }
 
-    getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function) {
-        let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
+    updateGridConfigForFindForm <T> (gridConfig: TipGridConfig<T>, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): void {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -26,7 +25,7 @@ export class FindFormGridUtils {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
+            const keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && gridConfig.selection.mode !== 'multiple') {
                 e.component.selectRowsByIndexes([0]);
                 if (onRowSelected) {
@@ -81,7 +80,21 @@ export class FindFormGridUtils {
                 this.lastRowCLickedId = e.rowIndex;
             };
         }
+    }
+
+    getDefaultFindFormGridConfig (gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function) {
+        let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
+        this.updateGridConfigForFindForm(gridConfig, columns, multiSelect, gridDoubleClickAction, onRowSelected);
+        
         return gridConfig;
+    }
+
+    getDefaultGridConfigWithPagination <T> (dataSource: any, gridContainer: string, columns: TipGridColumn[], 
+        multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): TipGridConfig<T> {
+        const config = GridComponent.getDefaultGridConfigWithPagination(dataSource, gridContainer);
+        this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
+
+        return config;
     }
 
 }

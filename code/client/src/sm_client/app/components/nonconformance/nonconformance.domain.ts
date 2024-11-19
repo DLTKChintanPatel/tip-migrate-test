@@ -15,7 +15,7 @@ import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.c
 import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
 import { GetNcTypeToNcProcessReportTypeDTO } from '../../common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CaPwadmin } from '../../common/dataservice/domain/caPwadmin.model';
 import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -188,7 +188,15 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     popupOkClickedData: popupOkClickType;
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
-
+	
+	loadOptions:  Map<string, string> | { [key: string]: string };
+    currentPageIndex: number;
+    pageSize: number;
+    selectedRowKeys: any[] = [];
+    lastSelectedRowData: any;
+    auditListForDownload: any;
+    pageCount: number;
+    totalCount: number;
 
     constructor () {
         super();
@@ -234,6 +242,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
         this.ncType = {};
+		this.selectedListRow = {};
 
     }
 
