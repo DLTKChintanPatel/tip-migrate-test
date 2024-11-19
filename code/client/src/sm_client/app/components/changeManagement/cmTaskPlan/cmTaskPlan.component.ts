@@ -44,7 +44,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
-import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
@@ -458,8 +458,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                                                 ? (compareDateWithoutTime(taskCopy.dateExtended, row.dateExtended) != 0)
                                                 : !isNullOrEmpty(row.dateExtended);
 
-            if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
-                    updatedDateExtendedIndex = index;
+			if (requireDateExtendedReason && isNullOrEmptyString(row.dateExtended)) {
+				row.reasonDateExtended = '';
+			} else if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
+                updatedDateExtendedIndex = index;
             }
         });
         
