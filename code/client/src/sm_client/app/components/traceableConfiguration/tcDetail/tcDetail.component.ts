@@ -136,8 +136,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     customEditField: any;
     oldDataForCancel: any;
     oldLlSerialNumber: any;
-    lowerRecordReturned: boolean;
-    evaluatedLowerRecord: any;
+    evaluatedLowerRecord: TcLowerLevel;
     isTcLowerUpdated: boolean;
     latestSnUpperLevel: any;
     errorMessageKeyValue: string;
@@ -290,7 +289,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
      @ViewChild("modifytcUpperLevelcomments") modifytcUpperLevelcomments: DxHtmlEditorComponent;
      @ViewChild("newUpperLevelCommentsContainer") newUpperLevelCommentsContainer: DxHtmlEditorComponent;
-     @ViewChild(TipRiTraceSelectComponent) tipRiTraceSelectComponent: TipRiTraceSelectComponent;
+     
+     tipRiTraceSelectComponent = new LazyLoadedChildHelper<TipRiTraceSelectComponent>();
+     @ViewChild(TipRiTraceSelectComponent) set tipRiTraceSelectComponentInit(element: TipRiTraceSelectComponent) {
+         this.tipRiTraceSelectComponent.componentSetter(element);
+     }
 
     constructor ( public tcDetailService:TcDetailService, public snparamsdomain: SnParamsDomain, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public domain:TraceableConfigurationDomain, public notificationService: NotificationService ,  public tipSharedService: TipSharedService) {
         super( "tcDetail", domain, traceableConfigurationService, tipSharedService );
@@ -1412,7 +1415,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.handleLotCodeChange(this.oldTcLowerLevel, rowdata.lotCode);
                 }
                 if (rowdata.receiverNumber != this.oldTcLowerLevel.receiverNumber) {
-                    this.evaluateReceiver(rowdata);
+                    this.tcDetailService.evaluateReceiver(rowdata, this);
                 }
                 rowdata.isModified = true;
                 this.isTcLowerUpdated = true;
@@ -1569,59 +1572,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.lockIfUnlocked();
     }
 
-    evaluateReceiver (lowerRecord) {
-        this.lowerRecordReturned = false;
-        this.evaluatedLowerRecord = lowerRecord;
-        if (this.evaluatedLowerRecord.traceBySerialNumber == 'F' && this.evaluatedLowerRecord.traceByLotCode == 'F'
-                && this.evaluatedLowerRecord.traceByInventoryItemNumber == 'F') {
-            return;
-        }
-        if (!this.evaluatedLowerRecord.receiverNumber &&
-                (this.evaluatedLowerRecord.traceBySerialNumber == 'T' ||
-                 this.evaluatedLowerRecord.traceByLotCode == 'T' ||
-                 this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T')) {
-            this.clearTraceability(this.evaluatedLowerRecord, true);
-        } else if (this.evaluatedLowerRecord.receiverNumber) {
-            if (this.evaluatedLowerRecord.traceBySerialNumber == 'T' && this.evaluatedLowerRecord.llSerialNumber) {
-                if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
-                    this.findFormLoaded.riTraceSelect = true;
-                }
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect( this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'beginningSn', this.evaluatedLowerRecord.llSerialNumber);
-                }, 0);
-            } else if (this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T' && this.evaluatedLowerRecord.inventoryItemNumber) {
-                if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
-                    this.findFormLoaded.riTraceSelect = true;
-                }
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect( this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'inventoryItemNumber', this.evaluatedLowerRecord.inventoryItemNumber);
-                }, 0);
-            } else if (this.evaluatedLowerRecord.traceByLotCode == 'T' && this.evaluatedLowerRecord.lotCode) {
-                if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
-                    this.findFormLoaded.riTraceSelect = true;
-                }
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'lotCode', this.evaluatedLowerRecord.lotCode);
-                }, 0);
-            } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
-                this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.editReceiverNumber();
-                });
-            } else if (this.userData.businessUnitObj.materialTransaction == 'T') {
-                this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_MATERIAL_TRANSACTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.editReceiverNumber();
-                });
-            } else {
-                if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
-                    this.findFormLoaded.riTraceSelect = true;
-                }
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber);
-                }, 0);
-            }
-        }
-    }
-
     riTraceSelectGridClickOK (row) {
         setTimeout(() => {
             if (row) {
@@ -1660,15 +1610,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.lockIfUnlocked();
     }
 
-    editReceiverNumber (lowerRecordReturned = true) {
-        this.lowerRecordReturned = lowerRecordReturned;
-        setTimeout(() => {
-            this.tcLowerLevelGrid.setFocusAndEditCell(this.evaluatedLowerRecord.id, "receiverNumber");
-        }, 250);
+    editReceiverNumber(): void {
+        this.evaluatedLowerRecord.receiverNumber = this.oldTcLowerLevel.receiverNumber;
+        this.tcLowerLevelGrid.setFocusAndEditCell(this.evaluatedLowerRecord.id, "receiverNumber");
     }
 
     riTraceSelectGridClickCancel () {
-        this.editReceiverNumber(false);
+        this.editReceiverNumber();
         this.isTcLowerUpdated = true;
         this.evaluatedLowerRecord.isModified = true;
         this.lockIfUnlocked();
@@ -3843,7 +3791,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.isTcLowerUpdated = true;
                 this.receiverFindFromLowerLevelGrid = false;
                 this.performSnUpperLevelRevValidation();
-                this.evaluateReceiver(this.domain.currentLowerRecord);
+                this.tcDetailService.evaluateReceiver(this.domain.currentLowerRecord, this);
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulReceiverNumber = selectedRow[0].receiverNum;
                 this.newTcRecord.ulPartNumber = selectedRow[0].partNumber;
@@ -6160,12 +6108,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     receiverNumberValueChanged(e, options){
         options.setValue(e.value?.toUpperCase());
-    }
-
-    receiverNumberFocusOut(e, options){
-        if (this.lowerRecordReturned) {
-            this.evaluateReceiver(options.data);
-        }
     }
 
     storedUidValueChanged(e, options){

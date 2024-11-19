@@ -3903,11 +3903,11 @@
     <tip-asset-number-find-form [lang]="vari[0]" *ngIf="domain.assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 
     <nc-work-flow-hold-status-prompt [lang]="vari[0]" *ngIf="domain.ncWorkFlowHoldStatusComponent.componentLoaded" (promptOkClicked)="ncWorkFlowHoldStatusPromptOkClicked()"></nc-work-flow-hold-status-prompt>
-    <tip-ri-trace-select [lang]="vari[0]"
+    <tip-ri-trace-select *ngIf="tipRiTraceSelectComponent.componentLoaded" [lang]="vari[0]"
         (onOkClicked)="riTraceSelectGridClickOK($event)"
         (onCancelClicked)="riTraceSelectGridClickCancel()"
         (onEditReceiverNumber)="editReceiverNumber()">
-    </tip-ri-trace-select>  <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->
+    </tip-ri-trace-select>
 
     <tip-reassignee-find-form *ngIf="domain.reassignFindFormComponent.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="domain.reassignFindFormSettings.fromModule"
