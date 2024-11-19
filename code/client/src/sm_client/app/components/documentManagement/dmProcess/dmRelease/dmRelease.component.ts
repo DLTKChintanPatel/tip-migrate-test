@@ -330,7 +330,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     this.selectedRelationIndex = 0;
                     e.component.selectRowsByIndexes( [0] );
                 } else {
-                    e.component.selectRowsByIndexes([this.notificationSelectedIndex]);
+                    e.component.selectRows([this.notificationSelectedData], false);
                 }
             }
         };
@@ -352,10 +352,12 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (!this.notificationEdited) {
-                this.notificationSelectedData = e.selectedRowsData[0];
-                this.notificationSelectedIndex = this.dmReleaseGridData.indexOf(this.notificationSelectedData);
+                if(e.selectedRowsData?.length > 0) {
+                    this.notificationSelectedData = e.selectedRowsData[0];
+                    this.notificationSelectedIndex = this.dmReleaseGridData.indexOf(this.notificationSelectedData);
+                }
             } else {
-                e.component.selectRowsByIndexes([this.notificationSelectedIndex]);
+                e.component.selectRows([this.notificationSelectedData], false);
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -365,6 +367,15 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     e.row.data.approvalGroup = args.value;
                     this.notificationEdited = true;
                 };
+            }
+        };
+        gridConfig.onCellPrepared = (e) => {
+            if (e?.rowType == "data") {
+                if(!this.isFromCurrentRelease(e.data?.docRev)) {
+                    if(e.cellElement) {
+                        e.cellElement.className = 'readonly'
+                    }
+                }
             }
         };
         return gridConfig;
@@ -384,8 +395,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         }
     }
 
-    openDmCategoryFormView(index: number): void {
+    openDmCategoryFormView(data: DmNotifications): void {
         if (this.domain.selectedListRow.dmStatus != 'VD') {
+            let index: number = this.dmReleaseGridData.indexOf(data);
             this.gridKey = this.dmReleaseGridData[index];
 			this.domain.reassignFindFormSettings = {
 				fromModule: "DM_RELEASE",
@@ -568,6 +580,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     cancelNotification(): void {
         this.notificationEdited = false;
+        this.notificationSelectedIndex = this.dmReleaseGridData.findIndex(item => item.dmNotificationsPk === this.notificationSelectedData.dmNotificationsPk);
         if (this.notificationSelectedData.dmNotificationsPk == 0) {
             this.dmReleaseGridData.splice(this.notificationSelectedIndex, 1);
             if (this.dmReleaseGridData.length > 0) {
@@ -707,5 +720,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 break;
         }
         return doLogout;
+    }
+
+    isFromCurrentRelease(docRev: string): boolean {
+        return this.domain?.dmData?.dmRecord?.docRev == docRev;
     }
 }
