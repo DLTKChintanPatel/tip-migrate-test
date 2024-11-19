@@ -10417,14 +10417,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (fieldName != 'workOrder') {
             return false;
         }
-        const alreadyFetched = this.domain.groupCreationStepsCandidateDetailInfo.map(detailInfo => 
-            detailInfo.workOrder.workOrder).includes(fieldValue);
+        const alreadyFetched = this.domain.groupCreationStepsCandidateDetailInfo.some(detailInfo => 
+            detailInfo.workOrder?.workOrder == fieldValue);
         return !alreadyFetched;
     }
 
-    actionAfterValidatingGroupCreationGridFields(failObj: ValidationFailObj, fieldVerified: string, fieldValue: any, previousFielValue: any): void {
+    actionAfterValidatingGroupCreationGridFields(failObj: ValidationFailObj, fieldVerified: string, fieldValue: any, previousFieldValue: any): void {
         if (failObj) {
-            this.takeValidationFailMeasurementsForSerializedGroupRow(failObj, fieldVerified, previousFielValue);
+            this.takeValidationFailMeasurementsForSerializedGroupRow(failObj, fieldVerified, previousFieldValue);
         } else {
             this.takeValidationPassMeasurementsForSerialziedGroupRow(fieldVerified, fieldValue);
         }
@@ -10445,12 +10445,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    takeValidationFailMeasurementsForSerializedGroupRow(failObj: ValidationFailObj, fieldVerified: string, previousFielValue: any): void {
+    takeValidationFailMeasurementsForSerializedGroupRow(failObj: ValidationFailObj, fieldVerified: string, previousFieldValue: any): void {
         this.messageDialogBoxService.show(failObj.message, MESSAGE_DIALOG_BOX.OK).then(() => {
             if (failObj.failedField == 'dataSegments') {
                 this.initiateDeleteSerializedGroupCreationGridRow(true);
             } else {
-                this.groupManagementGridInfo.selectedRow[fieldVerified] = previousFielValue;
+                this.groupManagementGridInfo.selectedRow[fieldVerified] = previousFieldValue;
             }
         });
     }
