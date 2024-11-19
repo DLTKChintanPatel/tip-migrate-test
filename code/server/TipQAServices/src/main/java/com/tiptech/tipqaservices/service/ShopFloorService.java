@@ -303,6 +303,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -7716,7 +7717,7 @@ public class ShopFloorService {
             List<GWorkOrderOperationSteps> stepsWithSpecificOpCode = workOrderDAO.getOpenWoOpStepsListForASpecificOperationCode(
                     req.getOperationCode(), businessUnitList, req.getWorkOrderList());
 
-            if(stepsWithSpecificOpCode != null && !stepsWithSpecificOpCode.isEmpty()) {
+            if (CollectionUtils.isNotEmpty(stepsWithSpecificOpCode)) {
                 List<OpCodeSpecificSerializedGroupCreateInfoDTO> opStepInfoList = new ArrayList<>();
                 logger.debug(String.format("verifyOpAndGetStepsListForGroupCreation: Login = %s, Record Count = %d",
                         userInfo.getLoginId(), stepsWithSpecificOpCode.size()));
@@ -7754,7 +7755,7 @@ public class ShopFloorService {
         long minStepSn = shopFloorDAO.getMinStepSn(opStep.getWorkOrder(), opStep.getOperationCode(), opStep.getStepOrder(), opStep.getStepOrderSub(), opStep.getBusinessUnit());
         stepSpecificInfo.setMinStepSn(minStepSn);
 
-        if(stepSpecificInfo.getgSerialUnassigned() != null && !stepSpecificInfo.getgSerialUnassigned().isEmpty()) {
+        if (CollectionUtils.isNotEmpty(stepSpecificInfo.getgSerialUnassigned())) {
             List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit(), minStepSn);
             stepSpecificInfo.setExistingGroupsForSerials(existingGroupsForSerials);
         }
@@ -7772,7 +7773,7 @@ public class ShopFloorService {
             workOrderStepReq.setAllowQueryLbu(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint());
             stepSpecificInfo.setWorkOrder(gWorkOrder);
             List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(workOrderStepReq, opStep.getBusinessUnit(), businessUnitList, "F");
-            if(resultList != null && !resultList.isEmpty()) {
+            if (CollectionUtils.isNotEmpty(resultList)) {
                 stepSpecificInfo.setAllStepsInWo(resultList);
             }
             woAndOpStepInfoMap.put(opStep.getWorkOrder(), new Pair<>(gWorkOrder, resultList));
