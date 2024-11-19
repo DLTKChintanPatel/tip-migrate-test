@@ -3967,7 +3967,7 @@ public class DMDocumentService {
     public DmNotificationsListDTO getDmNotificationList(DmNotificationListRequestDTO req){
 
         DmNotificationsListDTO response = new DmNotificationsListDTO();
-        response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(req.getDocRev(), req.getBusinessUnit(), req.getDmsn())); //get API 5
+        response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(req.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
 
         return response;
     }
