@@ -393,4 +393,13 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
 
+    public String getPaginatedResultsQueryString(String lockString, String finalResultCte, String aliasName) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT " + aliasName + ".*, \n");
+        sql.append(" COUNT(*) OVER () AS TotalCount \n");
+        sql.append(" FROM " + finalResultCte + " " + aliasName + " " + lockString + "\n");
+        return sql.toString();
+    }
+
+
 }
