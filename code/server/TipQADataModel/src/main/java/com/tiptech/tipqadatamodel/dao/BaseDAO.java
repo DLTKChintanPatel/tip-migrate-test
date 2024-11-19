@@ -749,4 +749,13 @@ public class BaseDAO {
             session.persist(auditRecord);
         }
     }
+
+    public <T> void evictEntities(List<T> entities) {
+        Session session = sessionFactory.getCurrentSession();
+        if (entities != null && !entities.isEmpty()) {
+            for (T entity : entities) {
+                session.evict(entity);
+            }
+        }
+    }
 }
