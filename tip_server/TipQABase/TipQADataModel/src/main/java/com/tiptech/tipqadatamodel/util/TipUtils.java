@@ -86,7 +86,9 @@ public final class TipUtils {
             //System.out.println("drev = " + drev);
             int plusIdx  = drev.indexOf("+", 1);
             //System.out.println("plusIdx = " + plusIdx);
-            int minusIdx = drev.indexOf("-", 1);
+            //2249279 - Commenting out the handling for "-".  This was in the original enhancement request
+            //but was not in the final enhancement design and never added to the legacy application
+            //int minusIdx = drev.indexOf("-", 1);
             //System.out.println("minusIdx = " + minusIdx);
             String drevBase = null;
             boolean orGreater = (plusIdx > -1);
@@ -94,11 +96,11 @@ public final class TipUtils {
             if (orGreater) {
                 drevBase = drev.substring(0, plusIdx);
             }
-            boolean orLesser = (minusIdx > -1);
+            //boolean orLesser = (minusIdx > -1);
             //System.out.println("orLesser = " + orLesser);
-            if (orLesser) {
-                drevBase = drev.substring(0, minusIdx);
-            }
+            //if (orLesser) {
+            //    drevBase = drev.substring(0, minusIdx);
+            //}
             if (drevBase == null) {
                 drevBase = drev;
             }
@@ -122,8 +124,8 @@ public final class TipUtils {
             if (useExtended) {
                 if (orGreater) {
                     result = compVal <= 0;
-                } else if (orLesser) {
-                    result = compVal >= 0;
+                //} else if (orLesser) {
+                //    result = compVal >= 0;
                 } else {
                     result = (compVal == 0);
                 }
