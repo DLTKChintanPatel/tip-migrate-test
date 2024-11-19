@@ -81,6 +81,7 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
     private String manufacturing;
     private String phantom;
     private String groupNumber;
+    private String nextWorkCenter;
 
     public String getSerialNumber() {
         return serialNumber;
@@ -488,5 +489,13 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
 
     public void setGroupNumber(String groupNumber) {
         this.groupNumber = groupNumber;
+    }
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
     }
 }

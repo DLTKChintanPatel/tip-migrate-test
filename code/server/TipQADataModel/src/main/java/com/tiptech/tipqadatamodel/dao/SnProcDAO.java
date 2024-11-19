@@ -1383,7 +1383,7 @@ public class SnProcDAO extends BaseDAO {
     public TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult (String serialnum, String heatCode, String dateCode, String lotCode, String traceCode, String partNumber, String partRevision, String workOrder, String lastOp, Long stepOrder, Long stepOrderSub, 
                                                                            String opControlInsp, String opControlManuf, String opControlOsp, Long nextOpStepOrder, Long nextOpStepOrderSub, String passFail, String nextOp, String factoryCode, String locationCode, String operator,
                                                                            String workCenter, Date dateOfOperationFrom, Date dateofOperationTo, String itemTypeE, String itemTypeM, String itemTypeP, String priority, String woStatus, String project, String routeTempUsed, Long routeTempRev,
-                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId) throws Exception {
+                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId, String nextWorkCenter) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         List<String> itemTypeList = new ArrayList<>();
         if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
@@ -1457,7 +1457,8 @@ public class SnProcDAO extends BaseDAO {
                     "       G_WORK_ORDERS.JOBDATE,\n" +
                     "       G_WORK_ORDERS.SCH_COMPLETE_DATE,\n" +
                     "       G_WORK_ORDERS.WORK_ORDER_STATUS,\n" +
-                    "       SFE_PRIORITY.PRIORITY\n" +
+                    "       SFE_PRIORITY.PRIORITY,\n" +
+                    "       SN_TRANS_CURR.NEXT_WORK_CENTER\n" +
                     "  FROM SN_TRANS_CURR  SN_TRANS_CURR\n" +
                     "       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
                     "           ON     (SN_TRANS_CURR.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" +
@@ -1665,6 +1666,14 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
             sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
         }
+        if(!isNullorEmpty(nextWorkCenter)){
+            if(nextWorkCenter.contains("%") || nextWorkCenter.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.NEXT_WORK_CENTER like :nextWorkCenter) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.NEXT_WORK_CENTER = :nextWorkCenter) \n");
+            }
+        }
         
         if("T".equals(checkProjectAccess)){
             sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));
@@ -1779,6 +1788,9 @@ public class SnProcDAO extends BaseDAO {
         }
         if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
             query.setParameterList("itemTypeList", itemTypeList);
+        }
+        if(!isNullorEmpty(nextWorkCenter)){
+            query.setParameter("nextWorkCenter", nextWorkCenter);
         }
         
         List<Object[]> qlist = query.list();
