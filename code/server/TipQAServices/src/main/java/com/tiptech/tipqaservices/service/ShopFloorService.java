@@ -749,26 +749,13 @@ public class ShopFloorService {
 
                 workOrderOperationList.add(operationData.getOperationCode()+"@" + workOrderData.getWorkOrder());
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
-//Change now
 
-            Long totalAssignedQty = operationData.getTotalAssignedQty() == null ? 0L : operationData.getTotalAssignedQty();
-            BigDecimal availableQty = new BigDecimal(0);
-            if(operationData.getStepQty() != null) {
-                availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
-            }
-            
-// from 4619    
-//List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), businessUnitList);
-//                BigDecimal availableQty;
-//                if(batchesCreatedForStep != null && batchesCreatedForStep.size() > 0) {
-//                    BigDecimal totalAssignedQty = BigDecimal.ZERO;
-//                    for(SfeBatchRecords stepBatch : batchesCreatedForStep) {
-//                        totalAssignedQty = totalAssignedQty.add(stepBatch.getQuantity());
-//                    }
-//                    availableQty = operationData.getStepQty().subtract(totalAssignedQty);
-//                } else {
-//                    availableQty =  operationData.getStepQty();
-//                }
+                Long totalAssignedQty = operationData.getTotalAssignedQty() == null ? 0L : operationData.getTotalAssignedQty();
+                BigDecimal availableQty = new BigDecimal(0);
+                if(operationData.getStepQty() != null) {
+                    availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
+                }
+
                 operationData.setAvailableQuantity(availableQty);
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
                 operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
