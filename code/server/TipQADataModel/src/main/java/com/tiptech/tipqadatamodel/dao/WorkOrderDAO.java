@@ -4159,7 +4159,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "    GROUP BY \n" +
                 "        SNSN,\n" +
                 "        BUSINESS_UNIT\n" +
-                ")\n");
+                "),\n");
    sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
 
     }
