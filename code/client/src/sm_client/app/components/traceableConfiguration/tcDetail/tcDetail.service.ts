@@ -29,9 +29,9 @@ import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types'
 import { TraceableConfigurationPickListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationPickListRequestDTO.model';
 import { TcFilterItemResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterItemResponseDTO.model';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
-import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
+import { TipBooleanType, TipPair } from 'src/sm_client/app/types/tipBasicTypes';
 import { UlLlDupCheckResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ulLlDupCheckResponseDTO.model';
-import { copyProperties, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { copyProperties, isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import moment from 'moment';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { ValidateLowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validateLowerLevelResponseDTO.model';
@@ -2248,7 +2248,7 @@ export class TcDetailService {
         }
 
         if (e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "") {
-            e.newData.validateWorkOrder = e.oldData.traceByWorkOrder == 'T';
+            e.newData.validateWorkOrder = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateWorkOrder = false;
@@ -2264,7 +2264,7 @@ export class TcDetailService {
         if (e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration === null && e.oldData.shelfLifeExpiration !== null) {
             thisScope.skipLowerLevelValidation = false;
         }
-        e.newData.validateShelfLifeExpire = e.oldData.validateShelfLifeExpire === false ? false : e.oldData.traceByShelfLife == 'T';
+        e.newData.validateShelfLifeExpire = e.oldData.validateShelfLifeExpire !== false;
 
         if (e.newData.shelfLifeWipExpiration || e.newData.shelfLifeWipExpiration === null && e.oldData.shelfLifeWipExpiration !== null) {
             thisScope.skipLowerLevelValidation = false;
@@ -2272,7 +2272,7 @@ export class TcDetailService {
         e.newData.validateShelfLifeWipExpire = e.oldData.validateShelfLifeWipExpire !== false;
 
         if (e.newData.inventoryItemNumber || e.newData.inventoryItemNumber === "" && e.oldData.inventoryItemNumber !== "") {
-            e.newData.validateInventoryItemNumber = e.oldData.traceByInventoryItemNumber == 'T';
+            e.newData.validateInventoryItemNumber = true;
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateInventoryItemNumber = false;
@@ -2677,6 +2677,135 @@ export class TcDetailService {
     //Merge in the work order, business unit and master business unit.
     mergeWithCommonData ( data ) {
         return lodash.merge( {}, this.angularDataService.getUser().getUserData(), data );
+    }
+
+    validateConfigAfterChange(thisScope: TcComponent): boolean {
+        if (thisScope.domain.snSetup.validateConfigAfterChange != 'T') {
+            return true;
+        }
+        let list = thisScope.domain.tcLowerLevelList.filter(element => !thisScope.canIgnoreLowerLevel(element.llComponentType));
+        return this.validateTraceByFields(thisScope, list) && this.validateRevDiffernce(thisScope, list) && this.validateSoftwareReq(thisScope, list);
+    }
+ 
+    validateTraceByFields(thisScope: TcComponent, lowerLevelList: TcLowerLevel[]): boolean {
+        let traceByList: string[] = [];
+        let cellToFocus: TipPair<number, string>;
+        lowerLevelList.forEach(element => {
+            if (element.llSupplyType == 'Bulk' || !element.isModified && !element.isInserted) {
+                return;
+            }
+            if (thisScope.snSetupObj.cnfgLSnValidate == 'V' && element.traceBySerialNumber == 'T' && isNullOrEmpty(element.llSerialNumber)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_SERIAL_NUMBER');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'llSerialNumber'};
+            }
+            if (thisScope.snSetupObj.lotCodeValidate == 'V' && element.traceByLotCode == 'T' && isNullOrEmpty(element.lotCode)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_LOT_CODE');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'lotCode'};
+            }
+            if (thisScope.snSetupObj.dateCodeValidate == 'V' && element.traceByDateCode == 'T' && isNullOrEmpty(element.dateCode)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_DATE_CODE');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'dateCode'};
+            }
+            if (thisScope.snSetupObj.receiverValidate == 'V' && element.traceByReceiverNumber == 'T' && isNullOrEmpty(element.receiverNumber)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_RECEIVER_NUMBER');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'receiverNumber'};
+            }
+            if (thisScope.snSetupObj.heatCodeValidate == 'V' && element.traceByHeatCode == 'T' && isNullOrEmpty(element.heatCode)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_HEAT_CODE');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'heatCode'};
+            }
+            if (thisScope.snSetupObj.traceCodeValidate == 'V' && element.traceByTraceCode == 'T' && isNullOrEmpty(element.traceCode)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_TRACE_CODE');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'traceCode'};
+            }
+            if (thisScope.snSetupObj.lowerWorkOrderValidate == 'V' && element.traceByWorkOrder == 'T' && isNullOrEmpty(element.workOrder)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_WORK_ORDER');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'workOrder'};
+            }
+            if (thisScope.snSetupObj.shelfLifeExpireValidate == 'V' && element.traceByShelfLife == 'T' && isNullOrEmpty(element.shelfLifeExpiration)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_SHELF_LIFE');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'shelfLifeExpiration'};
+            }
+            if (thisScope.snSetupObj.inventoryItemNumberValidate == 'V' && element.traceByInventoryItemNumber == 'T' && isNullOrEmpty(element.inventoryItemNumber)) {
+                let traceby = element.llPartNumber + ': ' + thisScope.getVariMessage('TRACE_BY_INVENTORY_ITEM_NUMBER');
+                traceByList.push(traceby);
+                cellToFocus = cellToFocus ?? {left: element.id, right: 'inventoryItemNumber'};
+            }
+        });
+        if (traceByList.length == 0) {
+            return true;
+        }
+        thisScope.warningMessage = thisScope.getVariMessage('TC_REQUIRED_ASSOCIATED_FIELD');
+        thisScope.warningMessage += '\n\n';
+        for (let item of traceByList) {
+            thisScope.warningMessage += '    - ' + item + '\n';
+        }
+        thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            thisScope.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
+        });
+        return false;
+    }
+
+    validateRevDiffernce(thisScope: TcComponent, lowerLevelList: TcLowerLevel[]): boolean {
+        if (thisScope.snSetupObj.activateRevDiffCheck != 'T') {
+            return true;
+        }
+        let partNumberList: string[] = [];
+        let firstFailedRowKey: number;
+        lowerLevelList.forEach(element => {
+            if (element.llSupplyType == 'Bulk') {
+                return;
+            }
+            if (element.allowRevDifference == 'F') {
+                let llDesignRevision = isNullOrEmptyString(element.llDesignRevision) ? null : element.llDesignRevision;
+                let llPartRevision = isNullOrEmptyString(element.llPartRevision) ? null : element.llPartRevision;
+                if (llDesignRevision != llPartRevision) {
+                    partNumberList.push(element.llPartNumber);
+                    firstFailedRowKey = firstFailedRowKey ?? element.id;
+                }
+            }
+        });
+        if (partNumberList.length == 0) {
+            return true;
+        }
+        let warningMessage = thisScope.getVariMessage('DESIGN_AND_BUILD_REV_MISMATCH');
+        warningMessage = warningMessage.replace('%1%', partNumberList.toString());
+        thisScope.showMessageBox(warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
+            thisScope.tcLowerLevelGrid?.getGridInstance().selectRows([firstFailedRowKey], false);
+        });
+        return false;
+    }
+
+    validateSoftwareReq (thisScope: TcComponent, lowerLevelList: TcLowerLevel[]): boolean {
+            let partNumberList: string[] = [];
+            let firstFailedRowKey: number;
+            lowerLevelList.forEach(element => {
+                if (element.llSupplyType == 'Bulk' || !element.isModified && !element.isInserted) {
+                    return;
+                }
+                if (element.softwareRequired == 'T' && 
+                    (isNullOrEmptyString(element.softwareCscName) || isNullOrEmptyString(element.softwareVersion))) {
+                    partNumberList.push(element.llPartNumber);
+                    firstFailedRowKey = firstFailedRowKey ?? element.id;
+                }
+            });
+            if (partNumberList.length == 0) {
+                return true;
+            }
+            let warningMessage = thisScope.getVariMessage('TC_SOFTWARE_NAME_AND_VERSION_REQUIRED');
+            warningMessage = warningMessage.replace('%1%', partNumberList.toString());
+            thisScope.showMessageBox(warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
+                thisScope.tcLowerLevelGrid?.getGridInstance().selectRows([firstFailedRowKey], false);
+            });
+            return false;
     }
 
     findUpperLevel ( upperLevels, businessUnit, ulsn, ulRev ) {
