@@ -2214,12 +2214,7 @@ public class ValidationService {
             if(inValid && shelfLifeExpirValidationType.equals(ValidationType.Lookup)){
                 shelfLifeExpirValidationResult.setMessage("THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION");
                 shelfLifeExpirValidationResult.setIsSuccessful(false);
-            }
-            if(isNull(shelfLifeExpiration) && !shelfLifeExpirValidationType.equals(ValidationType.NullAllow)) {
-                shelfLifeExpirValidationResult.setMessage("SHELF_LIFE_EXPIRATION_DATE");
-                shelfLifeExpirValidationResult.setIsSuccessful(false);
-            }
-            if(inValid && (shelfLifeExpirValidationType.equals(ValidationType.Validation) || shelfLifeExpirValidationType.equals(ValidationType.NullAllow))){
+            } else if (inValid) {
                 shelfLifeExpirValidationResult.setMessage("SHELF_LIFE_EXPIRATION_DATE");
                 shelfLifeExpirValidationResult.setIsSuccessful(false);
             }
