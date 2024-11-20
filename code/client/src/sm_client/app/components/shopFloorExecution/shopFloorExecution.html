@@ -3404,7 +3404,9 @@
                                 <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">
                                     {{vari[0].OPERATION_CODE}}
                                 </label>
-                                <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" [disabled]="disableOpCodeSerializedGroupCreateRow()" name="none" [(ngModel)]="domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" (blur)="validateOpCodeAndFetchStepsListForGroupCreation(domain.opCodeForGroup)" (keydown)="serializedGroupCreateOpCodeBarCodeEvent($event)" (ngModelChange)="opCodeForGroupCreationChange()">
+                                <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" maxlength="15" capitalize="true" name="none" autocomplete="off" 
+                                    [disabled]="disableOpCodeSerializedGroupCreateRow()" [(ngModel)]="domain.opCodeForGroup"
+                                    (blur)="validateOpCodeForGroupManagementCreation(domain.opCodeForGroup)" (keydown)="serializedGroupCreateOpCodeBarCodeEvent($event)">
                                 <span (click)="openOperationFind(true)" [hidden]="disableOpCodeSerializedGroupCreateRow()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>

@@ -1243,9 +1243,7 @@ public class UserService {
         ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         boolean hasSkill = true;
-        boolean clockOn = false;
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
-        clockOn = sfeClockDao.getClockOnOrOffStateForOperation(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getLoginid());
         if(!hasSkill) {
             List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkill(req.getBusinessUnit(), "SN", req.getStepSn(), req.getLoginid());
             hasSkill = !skillOverrides.isEmpty();
@@ -1280,7 +1278,6 @@ public class UserService {
         }
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
-        response.setClockOn(clockOn);
 
         //Decision on disabling Reverse button on shop floor header
         response.setDisableReverseButton(shopFloorService.decideDisableLogicForReverseFunction(req));

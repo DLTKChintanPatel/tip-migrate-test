@@ -1698,27 +1698,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     getAllOpForGroupCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
-        if (!this.domain.isStepInfoListForGroupCreationWoSpecific) {
-            let stepCandidateDetailsForSpecificWo = this.findWorkOrderSpecificGroupStepCandidate(groupManagementInfo.workOrder);
-            let allStepsForWo = [];
-            if (lodash.size(stepCandidateDetailsForSpecificWo) > 0) {
-                allStepsForWo = stepCandidateDetailsForSpecificWo[0].allStepsInWo;
-            }
-            groupManagementInfo.allOpStepsForWo = allStepsForWo;
-            return Promise.resolve();
+        let stepCandidateDetailsForSpecificWo = this.findWorkOrderSpecificGroupStepCandidate(groupManagementInfo.workOrder);
+        let allStepsForWo = [];
+        if (lodash.size(stepCandidateDetailsForSpecificWo) > 0) {
+            allStepsForWo = stepCandidateDetailsForSpecificWo[0].allStepsInWo;
         }
-        let params: WorkOrderOperationRequestDTO = {
-            "workOrder":     groupManagementInfo.workOrder,
-            "routeRev":      groupManagementInfo.routeRev,
-            "businessUnit":  this.userData.businessUnit,
-            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
-            "partNumber":    groupManagementInfo.partNumber,
-            "planNumber":    groupManagementInfo.planNumber,
-            "planRevision":  groupManagementInfo.planRevision
-        };
-        return firstValueFrom(this.shopFloorExecutionService.getOperationsList(params)).then(data => {
-            groupManagementInfo.allOpStepsForWo = data.workOrderOperationsList;
-        });
+        groupManagementInfo.allOpStepsForWo = allStepsForWo;
+        return Promise.resolve();
     }
 
     loadInstCustomElementsForOpCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
@@ -1816,7 +1802,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getWorkOrderSerialNumbersAndBatchRecordsForOpCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         this.domain.serialNumbersInfoFetchedForCompletion = true;
-        if (objectIsEmpty(groupManagementInfo) || this.domain.isStepInfoListForGroupCreationWoSpecific) {
+        if (objectIsEmpty(groupManagementInfo)) {
             return this.getWorkOrderSerialNumbers(groupManagementInfo, false);
         } else {
             let stepCandidateDetailsForSpecificWo = this.findWorkOrderSpecificGroupStepCandidate(groupManagementInfo.workOrder);
@@ -6203,7 +6189,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.userHasSkill = true;
+                this.domain.userHasSkill = data.hasSkills;
             }
             return data;
         });
