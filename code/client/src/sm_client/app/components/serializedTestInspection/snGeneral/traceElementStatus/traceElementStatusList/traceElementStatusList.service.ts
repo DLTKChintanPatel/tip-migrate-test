@@ -256,6 +256,11 @@ export class TraceElementStatusListService {
             "dataField": 'woPriority',
             "caption":   lang.PRIORITY
         },
+        {
+            "alignment": 'center',
+            "dataField": 'nextWorkCenter',
+            "caption":   lang.NEXT_WORK_CENTER
+        },
         ]
         return columns;
     }
