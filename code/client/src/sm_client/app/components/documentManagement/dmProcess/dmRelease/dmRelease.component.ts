@@ -723,6 +723,6 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 
     isFromCurrentRelease(docRev: string): boolean {
-        return this.domain?.dmData?.dmRecord?.docRev == docRev;
+        return this.domain?.dmData?.dmRecord?.docRev === docRev;
     }
 }

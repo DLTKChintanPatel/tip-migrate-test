@@ -750,9 +750,8 @@ public class BaseDAO {
         }
     }
 
-    public <T> void evictEntities(List<T> entities) {
-        Session session = sessionFactory.getCurrentSession();
-        if (entities != null && !entities.isEmpty()) {
+    public <T> void evictEntities(Session session, List<T> entities) {
+        if (session != null && entities != null && !entities.isEmpty()) {
             for (T entity : entities) {
                 session.evict(entity);
             }
