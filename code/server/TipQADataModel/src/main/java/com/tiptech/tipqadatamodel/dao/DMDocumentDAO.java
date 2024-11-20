@@ -3084,7 +3084,7 @@ public class DMDocumentDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
         }
         List<DmNotifications> result = queryList(DmNotifications.class, conditions, session);
-        evictEntities(result);
+        evictEntities(session, result);
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
 
         if(result != null && result.size() > 0)
