@@ -812,7 +812,7 @@ public class ShopFloorService {
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
             String workOrderOp = row.getOperationCode() + "@" + row.getWorkOrder();
             row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
-                                || (workOrderOperationMap.containsKey(workOrderOp) && workOrderOperationMap.get(workOrderOp)));
+                                || (workOrderOperationMap.getOrDefault(workOrderOp, false)));
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
             //Contains all elements including time controlled
