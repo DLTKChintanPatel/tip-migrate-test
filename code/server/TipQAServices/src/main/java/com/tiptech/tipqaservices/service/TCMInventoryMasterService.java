@@ -355,8 +355,14 @@ public class TCMInventoryMasterService {
 
     public TCMInventoryListFindFormResponseDTO queryTcmInventoryListFindForm(TCMInventoryFindFormQueryRequestDTO req) throws Throwable {
         TCMInventoryListFindFormResponseDTO response = new TCMInventoryListFindFormResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList((userInfo == null || isNullorEmpty(userInfo.getBusinessUnit())) ?
-                req.getBusinessUnit() : userInfo.getBusinessUnit());
+        List<String> buList;
+        if (req.isUseAllMbuCbu()) {
+            buList =  businessUnitService.getRelatedBusinessUnits((userInfo == null || isNullorEmpty(userInfo.getBusinessUnit())) ?
+                    req.getBusinessUnit() : userInfo.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList((userInfo == null || isNullorEmpty(userInfo.getBusinessUnit())) ?
+                    req.getBusinessUnit() : userInfo.getBusinessUnit());
+        }
         List<TCMInventoryListFindFormRecordDTO> tList = null;
         if (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0 ) {
             tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req, userInfo.isActivateSupplierBySiteCode());

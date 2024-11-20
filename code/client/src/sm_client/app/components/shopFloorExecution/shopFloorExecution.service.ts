@@ -98,6 +98,7 @@ import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getS
 import { SplitterSettingsDTO } from "../../common/dataservice/dto/splitterSettingsDTO.model";
 import { ValidateUserSkillsResponseDTO } from "../../common/dataservice/dto/validateUserSkillsResponseDTO.model";
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
+import { TCMInventoryListFindFormResponseDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -353,7 +354,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body));
     }
 
-    findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO) {
+    findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO): Observable<TCMInventoryListFindFormResponseDTO> {
         return this.angularDataService.findInventoryItemNumberList(params);
     }
 

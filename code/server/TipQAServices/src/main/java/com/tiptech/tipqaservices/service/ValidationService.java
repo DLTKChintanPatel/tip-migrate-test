@@ -142,6 +142,7 @@ import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
+import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
@@ -155,6 +156,8 @@ import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.validator.EmailValidator;
@@ -177,6 +180,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -2353,6 +2357,69 @@ public class ValidationService {
         return traceableCodeValidationResult;
     }
 
+    public ValidateLowerLevelResponseDTO validateLowerLevel(ValidateLowerLevelRequestDTO requestDTO) throws Exception {
+        ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
+        responseDTO.setLlCheckRows(new ArrayList<>());
+        Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
+        Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
+        Map<Integer, String> notValidSnPnCombination = new HashMap<>();
+
+        for (LowerConfigurationDTO lowerRec: requestDTO.getLowerConfigurationList()) {
+            TraceableConfigurationPickListRequestDTO validationRequestDTO = getTcLowerValidationRequestDTO(requestDTO, lowerRec);
+            LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validateLowerLevelRowInputs(
+                    validationRequestDTO, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
+            if (!llRowInputValidateResponse.isIsValid()) {
+                responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
+            }
+
+            if (StringUtils.isNotEmpty(lowerRec.getLlSerialNumber())) {
+                ValidateLowerLevelResponseDTO.LlCheckRows llCheckRow = new ValidateLowerLevelResponseDTO.LlCheckRows();
+                llCheckRow.setLowerConfigurationRecord(lowerRec);
+                TraceableConfigurationGetRequestDTO dupCheckRequest = new TraceableConfigurationGetRequestDTO();
+                dupCheckRequest.setUlsn(lowerRec.getLlUlsn());
+                dupCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
+                dupCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
+                dupCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+                dupCheckRequest.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
+                UlLlDupCheckResponseDTO dupCheckResponse = upperLevelLowerLevelDupCheck(dupCheckRequest);
+                llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
+                responseDTO.getLlCheckRows().add(llCheckRow);
+            }
+        }
+
+        return responseDTO;
+    }
+
+    private TraceableConfigurationPickListRequestDTO getTcLowerValidationRequestDTO(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) {
+        TraceableConfigurationPickListRequestDTO validationRequestDTO = new TraceableConfigurationPickListRequestDTO();
+        validationRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+        validationRequestDTO.setWorkOrder(lowerRec.getWorkOrder());
+        validationRequestDTO.setPartNumber(lowerRec.getLlPartNumber());
+        validationRequestDTO.setSerialNumber(lowerRec.getLlSerialNumber());
+        validationRequestDTO.setLotCode(lowerRec.getLotCode());
+        validationRequestDTO.setDateCode(lowerRec.getDateCode());
+        validationRequestDTO.setTraceCode(lowerRec.getTraceCode());
+        validationRequestDTO.setHeatCode(lowerRec.getHeatCode());
+        validationRequestDTO.setComponentBomConfigID(lowerRec.getLlComponentBomConfigId());
+        validationRequestDTO.setValidateLotCode(lowerRec.isValidateLotCode());
+        validationRequestDTO.setValidateDateCode(lowerRec.isValidateDateCode());
+        validationRequestDTO.setValidateTraceCode(lowerRec.isValidateTraceCode());
+        validationRequestDTO.setValidateHeatCode(lowerRec.isValidateHeatCode());
+        validationRequestDTO.setValidateReceiverNumber(lowerRec.isValidateReceiverNumber());
+        validationRequestDTO.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
+        validationRequestDTO.setValidatePartNumber(lowerRec.isValidatePartNumber());
+        validationRequestDTO.setId(lowerRec.getId());
+        validationRequestDTO.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
+        validationRequestDTO.setShelfLifeExpiration(lowerRec.getShelfLifeExpiration());
+        validationRequestDTO.setShelfLifeWipExpiration(lowerRec.getShelfLifeWipExpiration());
+        validationRequestDTO.setInventoryItemNumber(lowerRec.getInventoryItemNumber());
+        validationRequestDTO.setValidateInventoryItemNumber(lowerRec.isValidateInventoryItemNumber());
+        validationRequestDTO.setValidateShelfLifeExpire(lowerRec.isValidateShelfLifeExpire());
+        validationRequestDTO.setValidateShelfLifeWipExpire(lowerRec.isValidateShelfLifeWipExpire());
+        validationRequestDTO.setValidateWorkOrder(lowerRec.isValidateWorkOrder());
+        return validationRequestDTO;
+    }
+
     /**
      * This method validates the non-blank (Not null and not empty) values
      * provided for the partNumber, and serial number inputs. // * @param
@@ -2423,8 +2490,6 @@ public class ValidationService {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
             List<String> relatedBusinessUnits = businessUnitService.getRelatedBusinessUnits(businessUnit);
             GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
-            GItemMasterExt gItemMasterExt;
-            gItemMasterExt = itemDAO.getItemMasterExt(partNumber, businessUnits);
             String traceBySerialNumber = gItemMaster != null ? gItemMaster.getTraceBySerialNumber() : "";
 
             SnSetupDTO snSetup = snSetUpDAO.getSnSetup(businessUnit);
@@ -2611,13 +2676,7 @@ public class ValidationService {
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             responseDTO.setBusinessUnit(businessUnit);
             if(gItemMaster != null) {
-                responseDTO.setTraceBySerialNumber(gItemMaster.getTraceBySerialNumber());
-                responseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());
-                responseDTO.setTraceByLotCode(gItemMaster.getTraceByLotCode());
                 responseDTO.setPartDesc(gItemMaster.getPartDesc());
-                if(gItemMasterExt != null) {
-                    responseDTO.setTraceByInventoryItemNumber(gItemMasterExt.getTraceByInventoryItemNumber());
-                }
             }
 
         } catch (Exception ex) {
