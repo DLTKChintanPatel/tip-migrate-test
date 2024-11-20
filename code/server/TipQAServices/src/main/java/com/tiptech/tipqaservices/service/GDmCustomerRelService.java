@@ -126,12 +126,6 @@ public class GDmCustomerRelService {
 //        com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties(req, gDmCustomerRel); // todo need to remove few varibales for copying orginal bean
         isDeleted = gDmCustomerRelDAO.deleteGDmCustomersRel(req);
         if (isDeleted) {
-            DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            if(dmDocument != null && dmDocument.getDmStatus().equals("WR")) {
-                dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), "", req.getBusinessUnit(), "",  req.getCustomer());
-                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
-            }
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -188,7 +182,7 @@ public class GDmCustomerRelService {
             }
 
         }
-        return dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn());
+        return dmDocumentDAO.getDmNotificationsList(null, req.getBusinessUnit(), req.getDmsn());
     }
 
 }
