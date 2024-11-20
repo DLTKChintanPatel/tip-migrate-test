@@ -689,6 +689,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				if (this.ncListGridData && this.ncListGridData.length == 1 && params.previewQuery != true) {
 					this.autoSelectFirst = true;
 				}
+				if (this.listQueryInitiated) {
+					this.buildAdditionalGridColumns();
+				}
 
 				datagrid.endUpdate();
 				this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
