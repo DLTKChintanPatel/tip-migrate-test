@@ -123,7 +123,7 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static activatePivotGrid(lang: Map<string, string>, component?: TipPivotGridComponent): ToolbarItem {
+    static activatePivotGrid(lang: Map<string, string>, component?: TipPivotGridComponent, onClickCallBackFunc?: Function): ToolbarItem {
         return {
             "location": "after",
             "widget":   "dxButton",
@@ -131,7 +131,10 @@ export class GridHelper extends TipDxListHelper{
                 "hint":    lang["PIVOT_GRID"],
                 "icon":    "toolbox",
                 "onClick": () => {
-                    component.showPivotGrid();
+                    if (onClickCallBackFunc) {
+						onClickCallBackFunc();
+					}
+					component.showPivotGrid();
                 }
             }
         };
