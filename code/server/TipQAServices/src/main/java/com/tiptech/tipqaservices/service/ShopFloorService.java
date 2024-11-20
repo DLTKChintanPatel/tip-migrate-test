@@ -719,7 +719,7 @@ public class ShopFloorService {
         List<Long> timeLapseElements = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
-        List<String> workOrderOperationList = new ArrayList<>();
+        HashSet<String> workOrderOperationList = new HashSet<>();
         if (!isNull(workOrderDTOList) && workOrderDTOList.size() > 0) {
             logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + workOrderDTOList.size());
         }
@@ -747,7 +747,7 @@ public class ShopFloorService {
             List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
 
-                workOrderOperationList.add(operationData.getOperationCode()+"@" + workOrderData.getWorkOrder());
+                workOrderOperationList.add(workOrderData.getWorkOrder()+ "@" + operationData.getOperationCode());
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
 
                 Long totalAssignedQty = operationData.getTotalAssignedQty() == null ? 0L : operationData.getTotalAssignedQty();
@@ -810,7 +810,7 @@ public class ShopFloorService {
 
             CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
-            String workOrderOp = row.getOperationCode() + "@" + row.getWorkOrder();
+            String workOrderOp = row.getWorkOrder() + "@" + row.getOperationCode();
             row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
                                 || (workOrderOperationMap.getOrDefault(workOrderOp, false)));
             //Contains elements other than time controlled

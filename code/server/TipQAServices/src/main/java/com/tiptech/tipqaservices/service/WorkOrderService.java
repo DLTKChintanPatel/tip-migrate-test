@@ -476,11 +476,11 @@ public class WorkOrderService {
         return specInstHasDataSegment;
     }
 
-    public void specInstByWorkOrderAndOperation(List<String> workOrderOperationList, List<String> businessUnitList, Map<String, Boolean> opWorkMap) throws SQLException {
+    public void specInstByWorkOrderAndOperation(HashSet<String> workOrderOperationList, List<String> businessUnitList, Map<String, Boolean> workOrderOperationMap) throws SQLException {
 
         List<String> resultList = shopFloorDAO.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList);
         resultList.forEach(res -> {
-            opWorkMap.put(res, true);
+            workOrderOperationMap.put(res, true);
         });
     }
 
