@@ -64,7 +64,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     selectedCheckedStatus: string = null;
     clickTimer: any = null;
     lastRowCLickedId: number = null;
-    loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
     firstLoad: boolean;
@@ -150,7 +149,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.sfeOperation = {};
         }
 
-        this.loadPivotGrid = true;
         this.listViewType = 'summary';
         this.queryButton = false;
         
@@ -185,6 +183,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.listQueryInitiated  = false;
 		this.selectionUpdated = false;
 		this.isPivotGridUpdated = false;
+		this.domain.isPivotGridUpdated = false;
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
@@ -289,6 +288,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     queryNc($event: QueryParamsType): void {
 		this.listQueryInitiated = true;
+		this.domain.isPivotGridUpdated = false;
         this.loadNcListGrid($event.params, $event.querySource);
     }
 
@@ -450,7 +450,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -494,7 +494,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
+
                     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                         this.listGridSelect(e.data, true);
                     }
@@ -661,19 +661,19 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-	performNcListQuery(params: QueryBuilderQueryType) {
+	performNcListQuery(params: QueryBuilderQueryType, isPrivotGridQuery: boolean = false) {
 		return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO)).then(data => {
 			$log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
 			$log.info('loadNcListGrid Received: ', data);
 			if (data.message && data.messageType != "INFO") {
 				this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-			} else {
+			} else if (!isPrivotGridQuery) {
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				}
-				this.pivotGridConfig = {};
 				const datagrid = this.ncListGrid.getGridInstance();
 				datagrid.beginUpdate();
+
 				this.ncListGridData = data.ncList ? data.ncList : [];
 				this.updateDateGridColumnsToMapSource();
 				this.ncMapSource = new DataSource({
@@ -689,23 +689,17 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				if (this.ncListGridData && this.ncListGridData.length == 1 && params.previewQuery != true) {
 					this.autoSelectFirst = true;
 				}
-				datagrid.endUpdate();
 
-				if(!this.isPivotGridUpdated) {
-					this.loadPivotGrid = true;
-					this.updatePivotDataSource();
-					this.isPivotGridUpdated = true;
-					this.setPivotGridConfig();
-				}
-			}
-			this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
+				datagrid.endUpdate();
+				this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
+			} 			
 
 			return Promise.resolve( {
-				"data":       data.ncList	,
+				"data":       data.ncList,
 				"totalCount": data.totalCount
 			})
 		}).catch(err => {
-			console.log(err);
+			$log.error(err);
 			return Promise.resolve({
 				"data":       [],
 				"totalCount": 0
@@ -738,6 +732,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     refreshData() {
         if (this.domain.lastQuery) {
             this.loadNcListGrid(this.domain.lastQuery);
+			this.domain.isPivotGridUpdated = false;
         }
     }
 
@@ -1241,6 +1236,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.NONCONFORMANCE);
     }
 
+	openPivotGrid() {		
+		if(!this.domain.isPivotGridUpdated) {
+			this.setPivotGridConfig();
+			this.updatePivotDataSource();
+
+			this.domain.isPivotGridUpdated = true;
+		}
+	}
 
     setPivotGridConfig(): void {
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
@@ -1248,8 +1251,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     buildAdditionalGridColumns() {
-        let dataGrid = this.ncListGrid.getGridInstance();
-        let columns = this.ncListService.getListGridColumns(this.vari[0]);
+        const dataGrid = this.ncListGrid.getGridInstance();
+        const columns = this.ncListService.getListGridColumns(this.vari[0]);
 
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.ncListGridData, columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
@@ -1257,8 +1260,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     updatePivotDataSource() {
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.ncListGridData,
-            this.buildAdditionalGridColumns());
+		const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
+
+		this.performNcListQuery(params, true).then((data) => {
+			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+		})
     }
 
     isDisabledFromSFE() {

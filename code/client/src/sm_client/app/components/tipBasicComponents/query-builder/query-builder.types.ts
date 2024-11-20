@@ -101,10 +101,11 @@ export interface PaginatedGridQueryType {
     skipRows?: number;
     takeRows?: number;
     requireTotalCount?: boolean;
-    loadOptions? : Map<string, string> | { [key: string]: string };
-    sortValue? : string;
-    filterValue? : string;
-    exportingData? : boolean;
+    loadOptions?: Map<string, string> | { [key: string]: string };
+    sortValue?: string;
+    filterValue?: string;
+    exportingData?: boolean;
+	isAllDataRequired?: boolean;
 }
 
 export type QuerySourceType = 'QB' | 'QF';

@@ -189,14 +189,14 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
 	
-	loadOptions:  Map<string, string> | { [key: string]: string };
-    currentPageIndex: number;
-    pageSize: number;
-    selectedRowKeys: any[] = [];
-    lastSelectedRowData: any;
-    auditListForDownload: any;
-    pageCount: number;
-    totalCount: number;
+	loadOptions?:  Map<string, string> | { [key: string]: string };
+    currentPageIndex?: number;
+    pageSize?: number;
+    selectedRowKeys?: any[] = [];
+    lastSelectedRowData?: any;
+    pageCount?: number;
+    totalCount?: number;
+	isPivotGridUpdated?: boolean;
 
     constructor () {
         super();
