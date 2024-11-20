@@ -4448,16 +4448,16 @@ public class ShopFloorDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT DISTINCT (ssi.OPERATION_CODE + '@' + ssi.WORK_ORDER) from SN_SPEC_INSTRUCTIONS ssi " + lockString + "\n");
-        sql.append("INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) as maxRev from SN_SPEC_INSTRUCTIONS \n");
+        sql.append("INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) as maxSpcInsRev from SN_SPEC_INSTRUCTIONS \n");
         sql.append("GROUP BY  SPEC_INST_SN, BUSINESS_UNIT) mx on mx.BUSINESS_UNIT = ssi.BUSINESS_UNIT and \n");
-        sql.append("mx.SPEC_INST_SN = ssi.SPEC_INST_SN and ssi.SPEC_INST_REV = mx.maxRev \n");
+        sql.append("mx.SPEC_INST_SN = ssi.SPEC_INST_SN and ssi.SPEC_INST_REV = mx.maxSpcInsRev \n");
         sql.append("INNER JOIN G_UI_CUSTOM_RECORDS gucr  \n");
         sql.append("ON ssi.SN_SPEC_INSTRUCTIONS_PK  = gucr.MODULE_FK and ssi.SPEC_INST_REV = gucr.MODULE_REV and gucr.MODULE_NAME = 'SNS' \n");
-        sql.append("INNER JOIN ( SELECT MODULE_FK, MODULE_NAME, MODULE_REV, MAX(REVISION) maxRev1 \n");
+        sql.append("INNER JOIN ( SELECT MODULE_FK, MODULE_NAME, MODULE_REV, MAX(REVISION) maxRev \n");
         sql.append("FROM G_UI_CUSTOM_RECORDS gucr2 \n");
         sql.append("GROUP BY MODULE_FK, MODULE_NAME, MODULE_REV \n");
         sql.append(") c ON  gucr.MODULE_FK  = c.MODULE_FK AND \n");
-        sql.append("gucr.REVISION = c.maxRev1 AND gucr.MODULE_NAME = c.MODULE_NAME and gucr.MODULE_REV = c.MODULE_REV  \n");
+        sql.append("gucr.REVISION = c.maxRev AND gucr.MODULE_NAME = c.MODULE_NAME and gucr.MODULE_REV = c.MODULE_REV  \n");
         sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS gurte on gurte.G_UI_CUSTOM_RECORDS_PK = gucr.G_UI_CUSTOM_RECORDS_PK and gurte.SCREEN_NAME = 'specificInstructions'  \n");
         sql.append("where ssi.OPERATION_CODE + '@' + ssi.WORK_ORDER in :workOrderOperationList and  ssi.R_STATUS = 'A' and ssi.BUSINESS_UNIT in :businessUnitList");
 
