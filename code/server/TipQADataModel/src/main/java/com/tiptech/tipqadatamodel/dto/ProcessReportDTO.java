@@ -14,6 +14,7 @@ public class ProcessReportDTO {
     private ProcessRepSectDTO sectContent2;
     private ProcessRepSectDTO sectContent3;
     private ProcessRepSectDTO sectContent4;
+    private ProcessRepSectDTO sectContent5;
 
 
     public ProcessReportDTO() {
@@ -59,5 +60,11 @@ public class ProcessReportDTO {
         this.sectContent4 = sectContent4;
     }
 
+    public ProcessRepSectDTO getSectContent5() {
+        return sectContent5;
+    }
 
+    public void setSectContent5(ProcessRepSectDTO sectContent5) {
+        this.sectContent5 = sectContent5;
+    }
 }

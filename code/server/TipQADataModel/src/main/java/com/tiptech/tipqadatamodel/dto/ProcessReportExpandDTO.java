@@ -17,21 +17,25 @@ public class ProcessReportExpandDTO {
     private List<LabelValuePairDTO> contents2;
     private List<LabelValuePairDTO> contents3;
     private List<LabelValuePairDTO> contents4;
+    private List<LabelValuePairDTO> contents5;
 
     private String descriptionText1;
     private String descriptionText2;
     private String descriptionText3;
     private String descriptionText4;
+    private String descriptionText5;
 
     private List<String> attachmentNames1;
     private List<String> attachmentNames2;
     private List<String> attachmentNames3;
     private List<String> attachmentNames4;
+    private List<String> attachmentNames5;
 
     private List<CustomReportFieldDTO> custom1;
     private List<CustomReportFieldDTO> custom2;
     private List<CustomReportFieldDTO> custom3;
     private List<CustomReportFieldDTO> custom4;
+    private List<CustomReportFieldDTO> custom5;
 
 
     public ProcessReportExpandDTO() {
@@ -72,6 +76,13 @@ public class ProcessReportExpandDTO {
             this.custom4 = sect.getCustomData();
         }
 
+        sect = dto.getSectContent5();
+        if (sect != null) {
+            this.contents5 = sect.getContents();
+            this.descriptionText5 = sect.getDescriptionText();
+            this.attachmentNames5 = sect.getAttachmentNames();
+            this.custom5 = sect.getCustomData();
+        }
 
     }
 
@@ -211,5 +222,35 @@ public class ProcessReportExpandDTO {
         this.custom4 = custom4;
     }
 
+    public List<LabelValuePairDTO> getContents5() {
+        return contents5;
+    }
 
+    public void setContents5(List<LabelValuePairDTO> contents5) {
+        this.contents5 = contents5;
+    }
+
+    public String getDescriptionText5() {
+        return descriptionText5;
+    }
+
+    public void setDescriptionText5(String descriptionText5) {
+        this.descriptionText5 = descriptionText5;
+    }
+
+    public List<String> getAttachmentNames5() {
+        return attachmentNames5;
+    }
+
+    public void setAttachmentNames5(List<String> attachmentNames5) {
+        this.attachmentNames5 = attachmentNames5;
+    }
+
+    public List<CustomReportFieldDTO> getCustom5() {
+        return custom5;
+    }
+
+    public void setCustom5(List<CustomReportFieldDTO> custom5) {
+        this.custom5 = custom5;
+    }
 }
