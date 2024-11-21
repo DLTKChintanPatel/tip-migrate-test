@@ -4491,13 +4491,13 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("STEP_ORDER_SUB, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER_SUB \n");
-            sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
+            sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 " + lockString + "WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
             sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
             sql.append(")\n");
 
             sql.append(",SNTransHist AS ( \n");
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION \n");
-            sql.append("FROM SN_TRANS_HIST sth " + lockString + "WHERE (sth.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_HIST sth2 WHERE sth.BUSINESS_UNIT = sth2.BUSINESS_UNIT AND sth.WORK_ORDER = sth2.WORK_ORDER \n");
+            sql.append("FROM SN_TRANS_HIST sth " + lockString + "WHERE (sth.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_HIST sth2 " + lockString + "WHERE sth.BUSINESS_UNIT = sth2.BUSINESS_UNIT AND sth.WORK_ORDER = sth2.WORK_ORDER \n");
             sql.append("GROUP BY sth2.WORK_ORDER, sth2.BUSINESS_UNIT)) \n");
             sql.append(") \n");
         } else {
