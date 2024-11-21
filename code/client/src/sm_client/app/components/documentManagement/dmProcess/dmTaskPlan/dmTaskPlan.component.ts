@@ -25,7 +25,7 @@ import { GTaskLoadRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gT
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { DmRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GTaskPlanUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanUpdateDTO.model';
 import config from 'devextreme/core/config';
 import { GTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanDTO.model';
@@ -543,50 +543,68 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
     }
 
-    saveTaskPlans(hideLoadPanel: boolean = false, fromInsertTask: boolean = false, isSaveButtonClicked: boolean = false): Promise<void> {
+    validateBeforeSave(): Promise<boolean> {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
-            return Promise.resolve();
+            return Promise.resolve(false);
         }
-
-        this.isSaveButtonClicked = isSaveButtonClicked;
-
+        for (let i = 0; i < this.dmTaskPlanGridData.length; i++ ) {
+            if ( this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].dateActionDue ) {
+                let dateExtended = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateExtended ) );
+                let dateActionDue = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateActionDue ) );
+                if ( dateExtended < dateActionDue ) {
+                    this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.dmTaskPlanGridData[i].taskSequence;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return Promise.resolve(false);
+                }
+            }
+        }
         if(this.dmData.dmType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
-            return Promise.resolve();
+            return Promise.resolve(false);
         }
-        $log.info('saveTaskPlans');
-        this.dmTaskPlanGridData.forEach(row => {
-            row.dateActionDue = dateToFrmtDateDetailed(row.dateActionDue);
-            row.dateExtended = dateToFrmtDateDetailed(row.dateExtended);
-        });
+        return Promise.resolve(true);
+    }
 
-        let request: GTaskPlanUpdateDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "sn":           this.domain.dmData.dmRecord.dmsn,
-            "moduleType":   'DM',
-            "loginId":      this.userData.loginId,
-            "gTaskPlans":   this.dmTaskPlanGridData,
-        };
-		return firstValueFrom(this.dmTaskPlanService.saveGTaskPlans(request, hideLoadPanel))
-			.then(data => {
-				$log.info('Received saveDmTaskPlans: ', data);
-				let message = data.message;
-				if (message) {
-					this.showWarningMessage(message);
-				} else {
-					if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-						this.recordIsViewOnly = true;
-						this.addDeleteDisable = true;
-						this.reSeqDisable = true;
-					}
-					this.dmTaskPlanGridData = data.gtaskPlans;
-                    this.isRowUpdated = false;
-					this.prepareDmTaskPlanGridData(isSaveButtonClicked);
-                    this.updateDmWhereUsedList();
-                    this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
-					this.updateViews();
-					this.fillMemoText();
-				}
-			});
+    saveTaskPlans(hideLoadPanel: boolean = false, fromInsertTask: boolean = false, isSaveButtonClicked: boolean = false): Promise<void> {
+        return this.validateBeforeSave().then(isValid => {
+            if (isValid) {
+                this.isSaveButtonClicked = isSaveButtonClicked;
+
+                $log.info('saveTaskPlans');
+                this.dmTaskPlanGridData.forEach(row => {
+                    row.dateActionDue = dateToFrmtDateDetailed(row.dateActionDue);
+                    row.dateExtended = dateToFrmtDateDetailed(row.dateExtended);
+                });
+
+                let request: GTaskPlanUpdateDTO = {
+                    "businessUnit": this.userData.businessUnit,
+                    "sn": this.domain.dmData.dmRecord.dmsn,
+                    "moduleType": 'DM',
+                    "loginId": this.userData.loginId,
+                    "gTaskPlans": this.dmTaskPlanGridData,
+                };
+                firstValueFrom(this.dmTaskPlanService.saveGTaskPlans(request, hideLoadPanel))
+                    .then(data => {
+                        $log.info('Received saveDmTaskPlans: ', data);
+                        let message = data.message;
+                        if (message) {
+                            this.showWarningMessage(message);
+                        } else {
+                            if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
+                                this.recordIsViewOnly = true;
+                                this.addDeleteDisable = true;
+                                this.reSeqDisable = true;
+                            }
+                            this.dmTaskPlanGridData = data.gtaskPlans;
+                            this.isRowUpdated = false;
+                            this.prepareDmTaskPlanGridData(isSaveButtonClicked);
+                            this.updateDmWhereUsedList();
+                            this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
+                            this.updateViews();
+                            this.fillMemoText();
+                        }
+                    });
+            }
+        });
         
     }
 
