@@ -13,6 +13,7 @@ import lodash from 'lodash';
 import { getSerialsFromFile } from 'src/sm_client/app/utils/fileReadUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
 let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',
@@ -127,6 +128,8 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                                 }
                         }
                     } else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.RISerialData.push({
                                 "beginningSn":  serial,
@@ -199,6 +202,8 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
+                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialsList = data.serialNumbers;
                 if (serialsList.length + this.serialNumberParams.numberOfSn <= lotQty) {
                     this.RISerialData = this.RISerialData.concat(serialsList.map(row => {

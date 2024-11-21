@@ -1934,6 +1934,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                         // }
                         // this.totalSerialAssign = this.snRangeGridData.length;
                         //user sn setup validations
+                        this.suppressDuplicateSerials(data.serialNumbers, this.snRangeGridData);
                         this.serialNumbersToAdd = data.serialNumbers;
 
                         if ( this.assignableSerialLotQty < ( this.serialNumbersToAdd.length + this.snRangeGridData.length ) ) {
@@ -2060,6 +2061,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 showModal('#snAssignWarnModel');
                // angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
+                this.suppressDuplicateSerials(data.serialNumbers, this.snRangeGridData);
                 self.serialNumbersToAdd = data.serialNumbers;
 
                 if ( self.assignableSerialLotQty < ( self.serialNumbersToAdd.length + self.snRangeGridData.length ) ) {
