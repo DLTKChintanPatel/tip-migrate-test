@@ -68,6 +68,9 @@ public class AgentScheduleExecutor implements Runnable {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private InterfaceTipQaToSAPService interfaceTipQaToSAPService;
+
     private final InterfaceDAO interfaceDAO;
 
     private static Map<String, Future<?>> threadMap = new HashMap<>();
@@ -187,8 +190,10 @@ public class AgentScheduleExecutor implements Runnable {
                 } else if(EnumTypes.MRP_TYPE.SAP.getValue().equals(agent.getMrpType())
                         && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
                     processAgent = new AgentETLScheduler(interfaceSAPToTipQaService, agent, c);
-                }
-                else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
+                } else if(EnumTypes.MRP_TYPE.SAP.getValue().equals(agent.getMrpType())
+                        && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
+                    processAgent = new AgentETLScheduler(interfaceTipQaToSAPService, agent, c);
+                } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
                     processAgent = new AgentETLScheduler(interfaceCronsService, agent, c);
                 } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
                     processAgent = new AgentETLScheduler(interfaceReportsService, agent, c);

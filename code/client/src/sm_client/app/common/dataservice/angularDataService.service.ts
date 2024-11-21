@@ -10641,10 +10641,6 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsFromBothOpAndSpecInstResponseDTO>('sf/getCustomElementsFromBothOpAndSpecInst', params);
     }
 
-    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
-        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
-    }
-
     getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
         return this.originalOperationGridData;
     }
@@ -10855,13 +10851,14 @@ export class AngularDataService {
         return this.doPut<InspectListResponseDTO>('ip/getIPInspectListForPartNumber', params, true);
     }
 
-    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string, serialList?: string[]) {
         const params: NonconformanceListRequestDTO = {
             "partNum": partNumber,
             "businessUnit": this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
             "showLimitedRecord": isShowLimitedRecord,
-            "ncStatus": ncStatus
+            "ncStatus": ncStatus,
+            "serialsList": serialList
         };
         return this.doPut<NonconformanceListResponseDTO>('getNonconformanceList', params, true);
     }
