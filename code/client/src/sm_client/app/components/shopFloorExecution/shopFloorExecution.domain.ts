@@ -298,7 +298,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     offClockOffWarn: boolean;
     stepOrderChangeNotification: boolean;
     tabSaved: boolean;
-    isStepInfoListForGroupCreationWoSpecific: boolean;
     timeLapseSerializedBatchPromptFirstLoad: boolean;
     allShopToolsGridData: SFEToolUsageDTO[];
     critReqToolListingData: OpCritRequiredToolsExtended[];
@@ -320,7 +319,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     focusWoTabWoCell: boolean;
     focusWoTabSerialCell: boolean;
     groupInfoSet: boolean;
-    serializedGroupOpVerified: boolean;
     allowGroupManagementWoGridCellEdit: boolean;
     woTabWoCellFocusCount: number;
     lastEditedWoTabGridCell: string;
