@@ -277,6 +277,7 @@ public class GTaskService {
 //            setNextEscalationDate(gTaskPlanDTO, gTypeHist, request.getBusinessUnit());
         }else if(isNull(gTaskPlanDTO.getDateExtended())){
             gTaskPlanDTO.setExtendedBy(null);
+            gTaskPlanDTO.setReasonDateExtended("");
         }
         
         //Chnage in date Action

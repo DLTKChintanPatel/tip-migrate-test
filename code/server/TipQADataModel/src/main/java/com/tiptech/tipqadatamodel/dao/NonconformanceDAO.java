@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -342,10 +343,17 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<Nonconform> getNonconformance(Session session, List<Long> ncsnList, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.IN, "ncsn", ncsnList));
-        return queryList(Nonconform.class, conditions, session);
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT NONCONFORM.* FROM NONCONFORM  \n");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" AND ( \n");
+        sql.append(getInClause("ncsn", ncsnList));
+        sql.append(") \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(Nonconform.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        List<Nonconform> nonconformList = query.list();
+        return nonconformList;
     }
     
     public Nonconform getNonconformance(Session session, long ncsn, String businessUnit) {
