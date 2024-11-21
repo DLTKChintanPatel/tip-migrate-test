@@ -154,6 +154,7 @@ public class AgentScheduleExecutor implements Runnable {
                 listOfAgentsToBeProcessed.add(k);
                 logger.log(Level.DEBUG, "The KEY for this agent is : "+k);
                 boolean shouldSkipProcessing = (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agent.getAgentStatus()))
+                        || (EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue().equals(agent.getAgentStatus()))
                         || (Strings.isBlank(scheduleType) || Strings.isBlank(scheduleInterval));
 
                 if (shouldSkipProcessing) {
