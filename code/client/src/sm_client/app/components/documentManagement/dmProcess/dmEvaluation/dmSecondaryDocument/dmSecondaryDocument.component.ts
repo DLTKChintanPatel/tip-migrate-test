@@ -180,7 +180,6 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         };
         let params: DmNotificationListRequestDTO = {
             "dmsn":  data.dmsn,
-            "docRev":  data.docRev,
             "businessUnit": data.businessUnit
         }
         let promise1 = this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});

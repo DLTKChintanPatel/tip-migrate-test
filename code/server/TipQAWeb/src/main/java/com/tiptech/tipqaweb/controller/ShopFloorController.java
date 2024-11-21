@@ -1898,27 +1898,6 @@ public class ShopFloorController {
         return response;
     }
 
-  @RequestMapping(value = "sf/verifyOpAndGetStepsListForGroupCreation", method = RequestMethod.PUT)
-    public GetOpStepsInfoListForGroupCreationResponseDTO setWorkingQuantity(@RequestBody GetOpStepsInfoListForGroupCreationRequestDTO request) {
-        GetOpStepsInfoListForGroupCreationResponseDTO response = null;
-      Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-      String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
-        try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (request != null && request.validate()) {
-                    response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-        } catch(Exception e) {
-            response = new GetOpStepsInfoListForGroupCreationResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-
     @RequestMapping(value = "sf/getAllOpenGroupsByBu", method = RequestMethod.PUT)
     public GetAllOpenGroupsResponseDTO getAllOpenGroupsByBusinessUnit(@RequestBody BaseRequestDTO request) {
         GetAllOpenGroupsResponseDTO response = null;

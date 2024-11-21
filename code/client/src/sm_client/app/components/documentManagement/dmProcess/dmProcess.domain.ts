@@ -94,6 +94,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     viewOnlyMethod: Function;
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
+    isFetchingDmRecord: boolean = false;
     constructor() {
         super();
         this.clear();
