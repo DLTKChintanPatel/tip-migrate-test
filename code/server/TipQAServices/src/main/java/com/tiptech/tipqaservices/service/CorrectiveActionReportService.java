@@ -712,9 +712,10 @@ public class CorrectiveActionReportService {
         parameters.put("caQty", caRecord.getCaLotQty());  // not in report
 
         parameters.put("printUseRiskAssessment", "T".equals(caType.getUseRiskAssessment()));
-        parameters.put("printContainment", "T".equals(caType.getContainment()));
+        parameters.put("printContainment", "T".equals(caType.getContainment()) && "D".equals(caType.getCaTypeExt().getTabOptForContainmentAction()));
         parameters.put("printEmergencyResponse", "T".equals(caType.getEmergencyResponse()));
         parameters.put("printEffectiveness", "T".equals(caType.getEffectiveness()));
+        parameters.put("printContainmentCCA", "T".equals(caType.getContainment()) && "C".equals(caType.getCaTypeExt().getTabOptForContainmentAction()));
         //
         parameters.put("headerDataSource", headerDataSource);
         parameters.put("caIdentDataSource", caIdentDataSource);
@@ -999,6 +1000,7 @@ public class CorrectiveActionReportService {
          *  Section2 - "Root cause analysis/cause description"
          *  Section3 - "Corrective Action section and description"
          *  Section4 - "Preventive action section description section"
+         *  Section5 - "Containment Action"
          */
         String butTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
@@ -1127,6 +1129,36 @@ public class CorrectiveActionReportService {
             if (!isNull(caLetter.getAttachGrpPa()) && (caLetter.getAttachGrpPa() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getAttachGrpPa(), caLetter.getBusinessUnit()),
+                        request.isPrintRelatedAttachments());
+                sect.setAttachmentNames(list);
+            }
+
+            // Section 5 (Containment)
+            sect = new ProcessRepSectDTO();
+            letter.setSectContent5(sect);
+            letterContent = new ArrayList<>();
+            if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject,
+                        "containmentActionView", causeMap, null);
+                // custom data
+                List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject,
+                        "containmentActionView");
+                mergeCustDatatoCustRec(viewCustRec, custLetterData);
+                List<CustomReportFieldDTO> caCustomData = new ArrayList<>();
+                reportService.buildCustFields(caRecord.getBusinessUnit(), viewCustRec, caCustomData, attachMgr,
+                        "CA", request.isPrintRelatedAttachments());
+                sect.setCustomData(caCustomData);
+            } else {
+                reportService.createLableValuePairForReport(letterContent, caLetter, reportLabels, "cca.containment");
+            }
+            sect.setContents(letterContent);
+            //
+            sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO(
+                            "CA", "A", isNull(caLetter.getContainMtsn()) ? 0 : caLetter.getContainMtsn()),
+                    caRecord.getBusinessUnit(), false).getText()));
+            if (!isNull(caLetter.getContainAttachmentGrp()) && (caLetter.getContainAttachmentGrp() > 0)) {
+                List<String> list = reportService.getAttachmentList(session, attachMgr,
+                        new AttachmentRequestDTO("CA", "A", caLetter.getContainAttachmentGrp(), caLetter.getBusinessUnit()),
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
