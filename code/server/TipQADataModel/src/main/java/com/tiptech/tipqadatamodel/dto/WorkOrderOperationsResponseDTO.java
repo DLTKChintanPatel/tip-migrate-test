@@ -120,6 +120,7 @@ public class WorkOrderOperationsResponseDTO {
     private BigDecimal totalRunHours;
     private Long mfgPercentageCmplt;
     private BigDecimal stepQty;
+    private Long totalAssignedQty;
 
 
     //non DB field
@@ -855,6 +856,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setDataCapture(String dataCapture) {
         this.dataCapture = dataCapture;
+    }
+
+    public Long getTotalAssignedQty() {
+        return totalAssignedQty;
+    }
+
+    public void setTotalAssignedQty(Long totalAssignedQty) {
+        this.totalAssignedQty = totalAssignedQty;
     }
 
     @Override
