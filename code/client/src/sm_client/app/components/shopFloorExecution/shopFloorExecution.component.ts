@@ -2288,14 +2288,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         for (let row of rows) {
             if (this.traceableItemSelected == 'lotCode') {
                 row.validateLotCode = true;
-            }
-            if (this.traceableItemSelected == 'heatCode') {
+            } else if (this.traceableItemSelected == 'heatCode') {
                 row.validateHeatCode = true;
-            }
-            if (this.traceableItemSelected == 'dateCode') {
+            } else if (this.traceableItemSelected == 'dateCode') {
                 row.validateDateCode = true;
-            }
-            if (this.traceableItemSelected == 'traceCode') {
+            } else if (this.traceableItemSelected == 'traceCode') {
                 row.validateTraceCode = true;
             }
             row[this.traceableItemSelected] = this.valueSelected;
