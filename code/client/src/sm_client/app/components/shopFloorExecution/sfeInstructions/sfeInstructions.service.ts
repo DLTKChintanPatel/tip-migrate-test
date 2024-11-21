@@ -33,10 +33,6 @@ export class SfeInstructionsService {
         return this.angularDataService.getSfeBatchRecords(params).pipe(map(response => response.body));
     }
 
-    validateUserSkillLevelForOperation(request: TestInspectListRequestDTO) {
-        return this.angularDataService.validateUserSkillLevelForOperation(request).pipe(map(response => response.body));
-    }
-
     saveCustomElementDataForSn(request: CustomElementSaveRequestDto) {
         return this.angularDataService.saveCustomElementDataForSn(request).pipe(map(response => response.body));
     }
