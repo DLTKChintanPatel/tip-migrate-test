@@ -525,22 +525,25 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			if(this.domain.currentPageIndex === 0) {
 				this.listQueryInitiated = false;
 
+				e.component.selectRowsByIndexes([0]);
+				this.ncRowData = e.component.getSelectedRowsData()[0];
+				this.domain.setSelectedListRow(this.ncRowData);
+				this.loadSelectedListRow(this.domain.selectedListRow);
+				this.domain.allSelectedListRows = Array.of(this.domain.selectedListRow);
+
 				setTimeout(() => {
 					e.component.selectRowsByIndexes([0]);
 					this.ncRowData = e.component.getSelectedRowsData()[0];
 					this.domain.setSelectedListRow(this.ncRowData);
 					this.loadSelectedListRow(this.domain.selectedListRow);
 					this.domain.allSelectedListRows = Array.of(this.domain.selectedListRow);
-				}, 100);
+					this.buildAdditionalGridColumns();
+				}, 20);
 			} else {				
 				e.component.pageIndex(0);
 			}
 		} else if (!listNullOrEmpty(this.domain.allSelectedListRows) && !this.selectionUpdated) {
 			this.selectionUpdated = true;
-			// const visibleRowKeys = dataGrid.getVisibleRows().map(visibleRow => visibleRow.data.ncsn);
-			// const selectedRowKeys = this.domain.allSelectedListRows.filter(row => visibleRowKeys.includes(row.ncsn)).map(row => row.ncsn);
-			// const currentSelectedKeys = dataGrid.getSelectedRowKeys();
-			// const selectedRowIndexes = selectedRowKeys.map(key => e.component.getRowIndexByKey(key));
 			const selectedRowKeys = this.domain.allSelectedListRows.map(row => row.ncsn);
 			dataGrid.selectRows(selectedRowKeys, false);
 		}
@@ -688,9 +691,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				this.domain.setNcData({});
 				if (this.ncListGridData && this.ncListGridData.length == 1 && params.previewQuery != true) {
 					this.autoSelectFirst = true;
-				}
-				if (this.listQueryInitiated) {
-					this.buildAdditionalGridColumns();
 				}
 
 				datagrid.endUpdate();
