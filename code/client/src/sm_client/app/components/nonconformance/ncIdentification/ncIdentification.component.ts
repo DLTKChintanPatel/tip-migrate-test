@@ -2067,6 +2067,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
+        this.traceBySerialGridData = this.serialMasterList;
     }
 
     traceBySerialOk(disableValidateSerial: boolean = false, confirm: boolean = false): void {
@@ -2267,6 +2268,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
+                        this.suppressDuplicateSerials(data.serialNumbers, this.traceBySerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
                                 "serialNumber": serial
@@ -2320,6 +2322,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
+                this.suppressDuplicateSerials(data.serialNumbers, this.traceBySerialGridData);
                 let serialNum = '';
                 for (let i = 0; i < data.serialNumbers.length; i++) {
                     serialNum = data.serialNumbers[i];

@@ -12268,3 +12268,4 @@ POPUP_MUST_COMPELETE_BEFORE_COMPLETION=The Associated Pop Up must be completed b
 PLEASE_ENTER_A_VALID_INSTRUCTOR_ID=Please Enter a valid Instructor Id
 APPR_REJECT_COMMENT_MTSN=Approval / Rejection Comments
 APPROVAL_REJECTION_REASON=Approval / Rejection Reason
+THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED=The following duplicate serials were suppressed: %1%

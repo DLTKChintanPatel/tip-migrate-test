@@ -69,6 +69,7 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 import { OperationCodeRequestDTO } from '../../common/dataservice/dto/operationCodeRequestDTO.model';
 import { ItemMasterRequestDTO } from '../../common/dataservice/dto/itemMasterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
+import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -1521,12 +1522,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.disOkRemoveSerialBtn = true;
         showModal(this.traceBySerial.nativeElement);
         this.partNumber = this.newRec.partNumber;
-        this.numberOfSn = null;
         this.clearTraceBySerialFields();
         this.loadTraceBySerialGrid();
-        if (this.isInitiating) {
-            this.loadIpTransactSerialNum();
-        }
+        this.loadIpTransactSerialNum();
     }
 
     addSerialsFromFile () {
@@ -1556,6 +1554,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
                     }
                     else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
                                 "serialNum": serial
@@ -1609,6 +1609,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 }
             } else {
                 if (!this.isSerialNumberExceedsLotQty(data.serialNumbers.length , this.traceBySerialGridData.length)) {
+                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                    this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                     let serialNum = '';
                     for (let i = 0; i < data.serialNumbers.length; i++) {
                         serialNum = data.serialNumbers[i];
@@ -1639,7 +1641,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             } else {
                 this.disOkRemoveSerialBtn = false;
             }
-            this.setSerialNumbersForCreateIP();
+            this.numberOfSn = this.traceBySerialGridData.length;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -1748,10 +1750,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     this.selectedRowIndex = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid.getGridInstance(), e.selectedRowsData[0]);
                 }
                 this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
-            }
+            } 
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes([this.selectedRowIndex]);
             }
+        };
+        gridConfig.onContentReady = (e) => {
+            e.component.selectRowsByIndexes([0]);
+            this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNum;  
         };
 
         return gridConfig;
@@ -1793,7 +1799,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     loadIpTransactSerialNum() {
         if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipsn > 0) {
-            this.traceBySerialGridData = this.domain.ipDto.serialList ? this.domain.ipDto.serialList : [];
+            this.traceBySerialGridData = this.domain.ipDto.serialList ? lodash.cloneDeep(this.domain.ipDto.serialList) : [];
+            this.numberOfSn = this.traceBySerialGridData.length;
+        }
+        if (this.traceBySerialGridData.length == 0) {
+            this.disOkRemoveSerialBtn = true;
+        } else {
+            this.disOkRemoveSerialBtn = false;
         }
     }
 
@@ -2678,5 +2690,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (this.ipCreationResolveFunc) {
             this.ipCreationResolveFunc();
         }
+    }
+
+    traceBySerialCancel(): void {
+        this.traceBySerialGrid = this.domain.ipDto.serialList ? lodash.cloneDeep(this.domain.ipDto.serialList) : [];
+        this.numberOfSn = this.traceBySerialGridData.length;
     }
 }

@@ -34,6 +34,8 @@ import { isValueInList } from '../utils/listUtils';
 import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
 import { NotificationService } from '../common/notification/notification.service';
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
+import { WarningMessageComponent } from '../common/html/global/warningMessage.component';
 
 
 export type StateTransitionInfo = {
@@ -1989,6 +1991,39 @@ class BaseComponentController {
             }
             topicSubscribers.push({topic, scope});
             notificationService.subscribe(topic, scope);
+        }
+    }
+
+    suppressDuplicateSerials(sourceSerialList: any, originalSerialGridData: TraceableElementDTO[]): void {
+        let supressedSerialList: any = [];
+        let validSerialList: any = [];
+    
+        for (let i = 0; i < sourceSerialList.length; i++) {
+            if(originalSerialGridData.findIndex(item => item.serialNumber === sourceSerialList[i]) != -1 
+            || (sourceSerialList.findIndex(item => item === sourceSerialList[i]) !== sourceSerialList.findLastIndex(item => item === sourceSerialList[i])
+                && i != sourceSerialList.findIndex(item => item === sourceSerialList[i]))) {
+                supressedSerialList.push(sourceSerialList[i]);
+            } else {
+                validSerialList.push(sourceSerialList[i]);
+            }
+        }
+    
+        sourceSerialList.splice(0, sourceSerialList.length, ...validSerialList);
+    
+        if (supressedSerialList.length > 0 ) {
+            let suppressMessage: string = this.vari[0].THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED;
+            let suppressedSerials: string = "";
+    
+            for (let supressedSerial of supressedSerialList) {
+                if(!isNullOrEmpty(suppressedSerials)) {
+                    suppressedSerials += ", ";
+                }
+                suppressedSerials += supressedSerial;
+            }
+    
+            suppressMessage = suppressMessage.replace("%1%", suppressedSerials);
+    
+            this.tipSharedService.messageDialogBoxService.show(suppressMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }

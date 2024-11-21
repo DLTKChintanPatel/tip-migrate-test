@@ -13,6 +13,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
 @Component({
     selector: 'ri-serial-number-modal',
     templateUrl: './RISerialNumber.html'
@@ -120,6 +121,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     clickCancel() {
+        this.RISerialData = this.getRiSerialData();
         if (this.parentScope.cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
             this.parentScope.cancelSerialModal();
         }
@@ -173,6 +175,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                 }
                         }
                     } else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.RISerialData.push({
                                 "beginningSn":  serial,
@@ -267,6 +271,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
+                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialsList = data.serialNumbers;
                 if (serialsList.length + this.serialNumberParams.numberOfSn <= this.getLotQuantity()) {
                     this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
