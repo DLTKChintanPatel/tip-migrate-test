@@ -201,6 +201,7 @@ export type SfeCustomElementsInfo = {
 export type ValidationFailObj = {
     message: string;
     failedField: string;
+    isActionRequired: boolean;
 }
 
 export type DataSegmentListingValidationObj = {
