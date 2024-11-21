@@ -2417,6 +2417,7 @@ public class ValidationService {
         validationRequestDTO.setValidateShelfLifeExpire(lowerRec.isValidateShelfLifeExpire());
         validationRequestDTO.setValidateShelfLifeWipExpire(lowerRec.isValidateShelfLifeWipExpire());
         validationRequestDTO.setValidateWorkOrder(lowerRec.isValidateWorkOrder());
+        validationRequestDTO.setReceiverNumber(lowerRec.getReceiverNumber());
         return validationRequestDTO;
     }
 
