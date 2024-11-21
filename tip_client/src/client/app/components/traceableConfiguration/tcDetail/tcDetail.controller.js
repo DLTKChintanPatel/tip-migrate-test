@@ -819,7 +819,26 @@ class TcDetailController extends TraceableConfigurationController {
 
 
             let grid = $("#gridContainer").dxDataGrid('instance');
-            let key = grid.keyOf(rowdata);
+            $log.info('rowData', rowdata);
+            $log.info('dups', dups);
+            let dupRow = {};
+            let key = -1; 
+            if (rowdata.llsn) {
+                dupRow = this.store._array.filter((el) => {
+                    return el.llsn == rowdata.llsn;
+                });
+                $log.info('dupRowLlsn', dupRow);
+                if (dupRow.length > 0) {
+                    key = dupRow[0].id;
+                }
+            } else {
+                if (dups.length > 0) {
+                    dupRow = dups[0];
+                    $log.info('dupRowDups', dupRow);
+                    key = dupRow.id;
+                }
+            }
+            $log.info('key', key);
             /** Clear the duplicate row so the user can re-enter */
             grid.selectRows(key, false);
             let rowDataToClear = grid.getSelectedRowsData()[0];
