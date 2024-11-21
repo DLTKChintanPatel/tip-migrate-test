@@ -4479,21 +4479,25 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public String addSerialTransactionQuery(Boolean returnJoinedQuery) {
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
         StringBuilder sql = new StringBuilder();
         if(!returnJoinedQuery) {
-            sql.append(", SNTransCurr AS (\n");
+            sql.append(",SNTransCurr AS (\n");
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, LAST_OPERATION, \n");
             sql.append("STEP_ORDER, \n");
             sql.append("STEP_ORDER_SUB, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER_SUB \n");
-            sql.append("FROM SN_TRANS_CURR stc WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
+            sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
             sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
             sql.append(")\n");
 
-            sql.append(", SNTransHist AS ( \n");
+            sql.append(",SNTransHist AS ( \n");
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION \n");
-            sql.append("FROM SN_TRANS_HIST sth WHERE (sth.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_HIST sth2 WHERE sth.BUSINESS_UNIT = sth2.BUSINESS_UNIT AND sth.WORK_ORDER = sth2.WORK_ORDER \n");
+            sql.append("FROM SN_TRANS_HIST sth " + lockString + "WHERE (sth.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_HIST sth2 WHERE sth.BUSINESS_UNIT = sth2.BUSINESS_UNIT AND sth.WORK_ORDER = sth2.WORK_ORDER \n");
             sql.append("GROUP BY sth2.WORK_ORDER, sth2.BUSINESS_UNIT)) \n");
             sql.append(") \n");
         } else {
