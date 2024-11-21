@@ -35,7 +35,6 @@ import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUs
 import { NotificationService } from '../common/notification/notification.service';
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
-import { WarningMessageComponent } from '../common/html/global/warningMessage.component';
 
 
 export type StateTransitionInfo = {
