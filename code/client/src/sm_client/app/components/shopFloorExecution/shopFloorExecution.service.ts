@@ -96,6 +96,7 @@ import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryLi
 import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
 import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getSplitterSettingsRequestDTO.model";
 import { SplitterSettingsDTO } from "../../common/dataservice/dto/splitterSettingsDTO.model";
+import { ValidateUserSkillsResponseDTO } from "../../common/dataservice/dto/validateUserSkillsResponseDTO.model";
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 
 @Injectable({
@@ -126,7 +127,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.listSpcCriteria(request).pipe(map(response => response.body));
     }
 
-    validateUserSkillLevelForOperation(request: TestInspectListRequestDTO) {
+    validateUserSkillLevelForOperation(request: TestInspectListRequestDTO): Observable<ValidateUserSkillsResponseDTO> {
         return this.angularDataService.validateUserSkillLevelForOperation(request).pipe(map(response => response.body));
     }
 
@@ -539,10 +540,6 @@ export class ShopFloorExecutionService {
 
     getCustomElementsFromBothOpAndSpecInst(params: SFEInstructionDataRequestDTO) {
         return this.angularDataService.getCustomElementsFromBothOpAndSpecInst(params).pipe(map(response => response.body));
-    }
-
-    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
-        return this.angularDataService.verifyOpAndGetStepsListForGroupCreation(params).pipe(map(response => response.body));
     }
 
     unlockBatchRecord(params: SfeBatchLockRequestDTO, cleanup: boolean = false, hideLoadPanel?: boolean) {
@@ -2810,18 +2807,21 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'groupNumber',
-                "caption":   lang["GROUP_NUMBER"]
+                "caption":   lang["GROUP_NUMBER"],
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang),
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'groupQuantity',
-                "caption":   lang["GROUP_QUANTITY"]
+                "caption":   lang["GROUP_QUANTITY"],
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',
@@ -2833,12 +2833,14 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'workOrderQty',
-                "caption":   lang["WO_QUANTITY"]
+                "caption":   lang["WO_QUANTITY"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
-                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"]
+                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"],
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',
@@ -2849,12 +2851,14 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption":   lang["PART_NUMBER"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption":   lang["DESCRIPTION"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
@@ -2869,17 +2873,20 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   lang["STEP_ORDER_DESC"]
+                "caption":   lang["STEP_ORDER_DESC"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION"]
+                "caption":   lang["OPERATION"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption":   lang["DESCRIPTION"],
+                "allowEditing": false,
             },
         ];
         return columns;
