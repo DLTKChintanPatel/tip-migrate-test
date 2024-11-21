@@ -86,6 +86,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -4437,5 +4438,37 @@ public class ShopFloorDAO extends BaseDAO {
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
         return queryList(ActionItem.class, conditions, orders);
+    }
+
+    public List<String> specInstByWorkOrderAndOperation(HashSet<String> workOrderOperationList, List<String> businessUnitList) throws SQLException {
+
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT DISTINCT (ssi.WORK_ORDER + '@' + ssi.OPERATION_CODE) FROM SN_SPEC_INSTRUCTIONS ssi " + lockString + "\n");
+        sql.append("INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) as maxSpcInsRev FROM SN_SPEC_INSTRUCTIONS " + lockString + "\n");
+        sql.append("GROUP BY  SPEC_INST_SN, BUSINESS_UNIT) mx on mx.BUSINESS_UNIT = ssi.BUSINESS_UNIT and \n");
+        sql.append("mx.SPEC_INST_SN = ssi.SPEC_INST_SN and ssi.SPEC_INST_REV = mx.maxSpcInsRev \n");
+        sql.append("INNER JOIN G_UI_CUSTOM_RECORDS gucr \n");
+        sql.append("ON ssi.SN_SPEC_INSTRUCTIONS_PK  = gucr.MODULE_FK and ssi.SPEC_INST_REV = gucr.MODULE_REV and gucr.MODULE_NAME = 'SNS' \n");
+        sql.append("INNER JOIN ( SELECT MODULE_FK, MODULE_NAME, MODULE_REV, MAX(REVISION) maxRev \n");
+        sql.append("FROM G_UI_CUSTOM_RECORDS gucr2 " + lockString + "\n");
+        sql.append("GROUP BY MODULE_FK, MODULE_NAME, MODULE_REV \n");
+        sql.append(") c ON  gucr.MODULE_FK  = c.MODULE_FK AND \n");
+        sql.append("gucr.REVISION = c.maxRev AND gucr.MODULE_NAME = c.MODULE_NAME and gucr.MODULE_REV = c.MODULE_REV \n");
+        sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS gurte on gurte.G_UI_CUSTOM_RECORDS_PK = gucr.G_UI_CUSTOM_RECORDS_PK and gurte.SCREEN_NAME = 'specificInstructions' \n");
+        sql.append("where ssi.WORK_ORDER + '@' + ssi.OPERATION_CODE in :workOrderOperationList and  ssi.R_STATUS = 'A' and ssi.BUSINESS_UNIT in :businessUnitList");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("workOrderOperationList", workOrderOperationList);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<String> result = query.getResultList();
+
+        return result;
     }
 }
