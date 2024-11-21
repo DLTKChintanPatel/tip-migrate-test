@@ -4443,7 +4443,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT DISTINCT (ssi.WORK_ORDER + '@' + ssi.OPERATION_CODE) FROM SN_SPEC_INSTRUCTIONS ssi " + lockString + "\n");
+        sql.append("SELECT DISTINCT CONCAT(ssi.WORK_ORDER, CONCAT('@',ssi.OPERATION_CODE)) FROM SN_SPEC_INSTRUCTIONS ssi " + lockString + "\n");
         sql.append("INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) as maxSpcInsRev FROM SN_SPEC_INSTRUCTIONS " + lockString + "\n");
         sql.append("GROUP BY  SPEC_INST_SN, BUSINESS_UNIT) mx on mx.BUSINESS_UNIT = ssi.BUSINESS_UNIT and \n");
         sql.append("mx.SPEC_INST_SN = ssi.SPEC_INST_SN and ssi.SPEC_INST_REV = mx.maxSpcInsRev \n");
@@ -4455,7 +4455,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(") c ON  gucr.MODULE_FK  = c.MODULE_FK AND \n");
         sql.append("gucr.REVISION = c.maxRev AND gucr.MODULE_NAME = c.MODULE_NAME and gucr.MODULE_REV = c.MODULE_REV \n");
         sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS gurte on gurte.G_UI_CUSTOM_RECORDS_PK = gucr.G_UI_CUSTOM_RECORDS_PK and gurte.SCREEN_NAME = 'specificInstructions' \n");
-        sql.append("where ssi.WORK_ORDER + '@' + ssi.OPERATION_CODE in :workOrderOperationList and  ssi.R_STATUS = 'A' and ssi.BUSINESS_UNIT in :businessUnitList");
+        sql.append("where CONCAT(ssi.WORK_ORDER, CONCAT('@',ssi.OPERATION_CODE)) in :workOrderOperationList and  ssi.R_STATUS = 'A' and ssi.BUSINESS_UNIT in :businessUnitList");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
