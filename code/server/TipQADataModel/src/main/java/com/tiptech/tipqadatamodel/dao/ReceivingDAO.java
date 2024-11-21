@@ -2671,7 +2671,7 @@ public class ReceivingDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("partNumber"), partNum));
             }
             predicates.add(builder.equal(root.get("RStatus"), "A"));
-            predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
+            predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
             // Build Predicate List Ends
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
