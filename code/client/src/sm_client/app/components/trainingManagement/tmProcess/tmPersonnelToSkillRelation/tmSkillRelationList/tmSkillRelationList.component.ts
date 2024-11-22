@@ -29,7 +29,7 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
 import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/skillToEmpTestRecord.model';
 import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { isNullOrUndefined } from '../../../../../utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
@@ -37,10 +37,6 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export interface FrequencyObject {
     frequency: number;
     frequencyType: string;
-}
-export interface SkillLevelBu {
-    skillLevel: string;
-    businessUnit: string;
 }
 
 @Component({
@@ -1050,33 +1046,27 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     "frequencyType": data.skillLevelList[0].frequencyType,
                 }
                 this.frequencyMap.set(skillLevelBu, frequencyObject);
-                if ((data.skillLevelList && data.skillLevelList.length > 0 && !isNullOrUndefined(data.skillLevelList[0].frequency) && data.skillLevelList[0].frequencyType != 'N') || data.skillLevelList[0].frequencyType == 'N') {
-                    return true;
-                }
-                else {
-                    this.tipSharedService.messageDialogBoxService.show('PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
-                        setTimeout(() => {
-                            this.tmSkillRelationListGridComponent.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, 'dateSkillObtained')
-                         }, 100);
-                    });
-                    return false;
-                }
+                return this.saveFrequencyRecord(frequencyObject);
             });
         }
         else {
             let frequencyObject: FrequencyObject = this.frequencyMap.get(skillLevelBu);
-            if ((!isNullOrUndefined(frequencyObject.frequency) && frequencyObject.frequencyType!= 'N') || frequencyObject.frequencyType == 'N') {
-                return true;
-            }
-            else {
-                this.tipSharedService.messageDialogBoxService.show('PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
-                        setTimeout(() => {
-                            this.tmSkillRelationListGridComponent.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, 'dateSkillObtained')
-                         }, 100);
-                    });
-                return false;
-            }
+            return this.saveFrequencyRecord(frequencyObject);
         }
         return true;
+    }
+
+    saveFrequencyRecord(frequencyObject: FrequencyObject): boolean{
+        if (!isObjectNullOrEmpty(frequencyObject) && ((!isNullOrUndefined(frequencyObject.frequency) && frequencyObject.frequencyType != 'N') || frequencyObject.frequencyType == 'N')) {
+            return true;
+        }
+        else {
+            this.tipSharedService.messageDialogBoxService.show('PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                setTimeout(() => {
+                    this.tmSkillRelationListGridComponent.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, 'dateSkillObtained')
+                 }, 100);
+            });
+            return false;
+        }
     }
 }

@@ -1361,6 +1361,7 @@ public class TrainingManagementService {
         }
         gSkillsToEmpUpdate.setDateSkillExpires(calculatedDateSkillExpires);
     }
+
     private void setSkillExpiryDate(GInspSkillLevel skillLevelRec, GSkillsToEmp gSkillsToEmpUpdate, List<String> busienssUnitList, boolean ignoreExistingExpiry){
         if(isNull(skillLevelRec)){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), busienssUnitList);
