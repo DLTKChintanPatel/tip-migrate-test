@@ -1046,17 +1046,17 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     "frequencyType": data.skillLevelList[0].frequencyType,
                 }
                 this.frequencyMap.set(skillLevelBu, frequencyObject);
-                return this.saveFrequencyRecord(frequencyObject);
+                return this.checkFrequencyRecord(frequencyObject);
             });
         }
         else {
             let frequencyObject: FrequencyObject = this.frequencyMap.get(skillLevelBu);
-            return this.saveFrequencyRecord(frequencyObject);
+            return this.checkFrequencyRecord(frequencyObject);
         }
         return true;
     }
 
-    saveFrequencyRecord(frequencyObject: FrequencyObject): boolean{
+    checkFrequencyRecord(frequencyObject: FrequencyObject): boolean{
         if (!isObjectNullOrEmpty(frequencyObject) && ((!isNullOrUndefined(frequencyObject.frequency) && frequencyObject.frequencyType != 'N') || frequencyObject.frequencyType == 'N')) {
             return true;
         }
