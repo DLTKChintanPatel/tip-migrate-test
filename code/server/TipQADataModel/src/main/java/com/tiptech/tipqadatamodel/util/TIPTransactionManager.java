@@ -24,7 +24,7 @@ public class TIPTransactionManager extends HibernateTransactionManager {
     protected void doBegin(Object transaction, TransactionDefinition definition) {
         try {
             if (ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE) && definition.getIsolationLevel() != TransactionDefinition.ISOLATION_READ_COMMITTED) {
-                // Oracle does not support isolation level READ_COMMITTED
+                // Oracle does not support isolation level READ_UNCOMMITTED
                 DefaultTransactionDefinition customDefinition = new DefaultTransactionDefinition();
                 PropertyHelper.copyProperties(definition, customDefinition);
                 customDefinition.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
