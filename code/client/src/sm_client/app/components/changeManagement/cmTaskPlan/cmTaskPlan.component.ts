@@ -440,16 +440,25 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let failedRowData = null;
         let updatedDateExtendedIndex = -1;
 
-        this.cmTaskPlanGridData.forEach((row, index) => {
+        for (let index = 0; index < this.cmTaskPlanGridData.length; index++) {
+			const row = this.cmTaskPlanGridData[index];
+
             if (this.domain.cmData.cmType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
-                errorMsg += ", " + row.taskCode;
+				errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", row.taskCode);
                 if (!failedRowData) {
                     failedRowData = row;
                 }
+
+				break;
             } 
+
+			if (!isNullOrEmpty(row.dateExtended) && (isNullOrEmpty(row.dateActionDue) || compareDateWithoutTime(row.dateExtended, row.dateActionDue) < 0)) {
+				errorMsg = `${this.getVariMessage('DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE')} ${row.taskCode} ${this.getVariMessage('W_TASKSEQ')} ${row.taskSequence}`;
+				break;
+			}
 			
 			const taskCopy = listNullOrEmpty(this.taskPlanGridDataCopy) 
 							? null 
@@ -463,13 +472,17 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 			} else if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
                 updatedDateExtendedIndex = index;
             }
-        });
+
+			if (isNullOrEmpty(row.dateExtended)) {
+				row.extendedBy = null;
+			}
+        };
         
         if (!isNullOrEmpty(errorMsg)) {
-            errorMsg = errorMsg.slice(2);
-            let warningMsg = this.getVariMessage("INVALID_ACTION_DUE_DATE");
-            this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.refocusGridRow(failedRowData, 'dateActionDue', true);                
+            this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (failedRowData) {
+					this.refocusGridRow(failedRowData, 'dateActionDue', true);                
+				}
             });
         } else if (this.domain.getCmType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
             this.updateDateExtendedReasonFunc = this.saveTaskPlansOnDateExtendedReasonInsertion.bind(this, isSaveButtonClicked, updatedDateExtendedIndex);
@@ -484,19 +497,20 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     saveTaskPlansOnDateExtendedReasonInsertion(isSaveButtonClicked: boolean = false, 
-        dateExtendedUpdatedRowIndex: number = 0, event: ReasonDateExtendedModalClosedEvent): Promise<boolean> {
-    const { okClicked, reason } = event;
-    if (dateExtendedUpdatedRowIndex != -1) {
-        if (okClicked) {
-            this.cmTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
-        } else {
-            this.refocusGridRow(this.cmTaskPlanGridData[dateExtendedUpdatedRowIndex], '', false);
-            return Promise.resolve(false);
-        }             
-    }
+        	dateExtendedUpdatedRowIndex: number = 0, event: ReasonDateExtendedModalClosedEvent): Promise<boolean> {
+		const { okClicked, reason } = event;
+		if (dateExtendedUpdatedRowIndex != -1) {
+			if (okClicked) {
+				this.cmTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
+				this.cmTaskPlanGridData[dateExtendedUpdatedRowIndex].extendedBy = this.userData.loginId;
+			} else {
+				this.refocusGridRow(this.cmTaskPlanGridData[dateExtendedUpdatedRowIndex], '', false);
+				return Promise.resolve(false);
+			}             
+		}
 
-    return this.saveTaskPlans(isSaveButtonClicked);
-}
+		return this.saveTaskPlans(isSaveButtonClicked);
+	}
 
     saveTaskPlans(isSaveButtonClick?: boolean): Promise<boolean> {
         return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
