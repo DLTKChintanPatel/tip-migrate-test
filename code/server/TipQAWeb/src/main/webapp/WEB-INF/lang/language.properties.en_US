@@ -12270,3 +12270,4 @@ APPR_REJECT_COMMENT_MTSN=Approval / Rejection Comments
 APPROVAL_REJECTION_REASON=Approval / Rejection Reason
 VENDOR_APPROVAL=Vendor Approval
 MATERIAL_TRANSACTIONS=Material Transactions
+DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE=Date Extended cannot be before Date Action Due for Line No.
