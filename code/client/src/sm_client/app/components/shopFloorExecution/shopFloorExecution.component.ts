@@ -12,7 +12,7 @@ import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BasicDropdownElement, TipBooleanType } from "../../types/tipBasicTypes";
 import { GROUP_MANAGEMENT_VALIDATION, QEBase, softwareTypes, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
@@ -478,7 +478,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     mfgChangeComments: string;
     mfgPlanComments: string;
     manufacturingPlan: GManufacturingPlan = {};
-    skipLowerLevelValidation: boolean;
     isTcLowerGridFirstLoad: boolean;
     fractionDigits: number = 4;
     highestChangeEvent: number;
@@ -2234,7 +2233,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     applyValueforInvItemNumber(){
                 let params: TCMInventoryFindFormQueryRequestDTO = {
-                    "inventoryItemNumber": this.valueSelected
+                    "inventoryItemNumber": this.valueSelected,
+                    "useAllMbuCbu":        true
                 };
                 this.shopFloorExecutionService.findInventoryItemNumberList(params).subscribe(data => {
                     if (data.message) {
@@ -2271,22 +2271,46 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 });
     }
 
-    actuallyApplyValue(): void {
-        this.messageDialogBoxService.show(this.getVariMessage('ABOUT_TO_APPLY_TRACEABLE_ELEMENT_VALUE_TO_ALL_SELECTED'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-            if (choice == MESSAGE_DIALOG_BOX.YES) {
-                if (this.traceableItemSelected == 'inventoryItemNumber') {
-                    this.applyValueforInvItemNumber();
-                } else {
-
-                let dataGrid = this.tcLowerLevelGrid.getGridInstance();
-                let rows = dataGrid.getSelectedRowsData();
-                for (let row of rows) {
-                    row[this.traceableItemSelected] = this.valueSelected;
-                    row.isModified = true;
-                    this.isTcLowerUpdated = true;
-                }
-            }
+    async actuallyApplyValue(): Promise<void> {
+        const choice = await this.showMessageBox('ABOUT_TO_APPLY_TRACEABLE_ELEMENT_VALUE_TO_ALL_SELECTED', MESSAGE_DIALOG_BOX.YESNO);
+        if (choice != MESSAGE_DIALOG_BOX.YES) {
+            return;
         }
+        
+        if (this.traceableItemSelected == 'inventoryItemNumber') {
+            this.applyValueforInvItemNumber();
+            return;
+        }
+
+        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+        let rows = dataGrid.getSelectedRowsData();
+        const rowsCopy = lodash.cloneDeep(rows);
+        for (let row of rows) {
+            if (this.traceableItemSelected == 'lotCode') {
+                row.validateLotCode = true;
+            } else if (this.traceableItemSelected == 'heatCode') {
+                row.validateHeatCode = true;
+            } else if (this.traceableItemSelected == 'dateCode') {
+                row.validateDateCode = true;
+            } else if (this.traceableItemSelected == 'traceCode') {
+                row.validateTraceCode = true;
+            }
+            row[this.traceableItemSelected] = this.valueSelected;
+            row.isModified = true;
+        }
+
+        const shouldContinue = await this.tcDetailService.validateChanges(this);
+        if (!shouldContinue) {
+            rows.forEach((row, i) =>  copyProperties(rowsCopy[i], row));
+        } else {
+            this.isTcLowerUpdated = true;
+        }
+
+        rows.forEach(row => {
+            row.validateHeatCode = false;
+            row.validateDateCode = false;
+            row.validateTraceCode = false;
+            row.validateLotCode = false;
         });
     }
 
@@ -8129,7 +8153,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.isTcLowerUpdated = false;
-        this.skipLowerLevelValidation = true;
         if (!this.tcLowerLevelGridConfig) {
             this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
         }

@@ -7,15 +7,10 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
 
     boolean isValid;
     String businessUnit;
-    String traceBySerialNumber;
-    String traceByLotCode;
-    String traceByHeatCode;
     String partDesc;
     String invalidFieldMessage;
     String notFoundFieldMessage;
     String notValidSnPnCombination;
-    String traceByInventoryItemNumber;
-    Integer id;
     
 
     public boolean isIsValid() {
@@ -26,44 +21,12 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
         this.isValid = isValid;
     }
 
-    public String getTraceByInventoryItemNumber() {
-        return traceByInventoryItemNumber;
-    }
-
-    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
-        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
-    }
-
     public String getBusinessUnit() {
         return businessUnit;
     }
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-
-    public String getTraceBySerialNumber() {
-        return traceBySerialNumber;
-    }
-
-    public void setTraceBySerialNumber(String traceBySerialNumber) {
-        this.traceBySerialNumber = traceBySerialNumber;
-    }
-
-    public String getTraceByLotCode() {
-        return traceByLotCode;
-    }
-
-    public void setTraceByLotCode(String traceByLotCode) {
-        this.traceByLotCode = traceByLotCode;
-    }
-
-    public String getTraceByHeatCode() {
-        return traceByHeatCode;
-    }
-
-    public void setTraceByHeatCode(String traceByHeatCode) {
-        this.traceByHeatCode = traceByHeatCode;
     }
     public String getPartDesc() {
         return partDesc;
@@ -95,15 +58,4 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
     public void setNotValidSnPnCombination(String notValidSnPnCombination) {
         this.notValidSnPnCombination = notValidSnPnCombination;
     }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-    
-    
-    
 }

@@ -12,4 +12,5 @@ export interface TCMInventoryFindFormQueryRequestDTO extends BaseRequestDTO {
     receiverNumber?: string;
     partNumber?: string;
     statusType?: string;
+    useAllMbuCbu?: boolean;
 }
