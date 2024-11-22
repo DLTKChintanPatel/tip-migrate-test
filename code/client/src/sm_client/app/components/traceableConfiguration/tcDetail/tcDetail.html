@@ -1358,8 +1358,11 @@
 </div>
 
 
-<!-- <tipuidform *ngIf="findFormLoaded.uid" lang="vari[0]" parentscope="vm"></tipuidform>
-<tipritraceselect *ngIf="findFormLoaded.riTraceSelect" lang="vari[0]" pagescope="vm"></tipritraceselect> -->
+<tip-ri-trace-select *ngIf="tipRiTraceSelectComponent.componentLoaded" [lang]="vari[0]"
+    (onOkClicked)="riTraceSelectGridClickOK($event)"
+    (onCancelClicked)="riTraceSelectGridClickCancel()"
+    (onEditReceiverNumber)="editReceiverNumber()">
+</tip-ri-trace-select>
 
 <tip-uid-form [lang]="vari[0]" *ngIf="uidForm.componentLoaded"></tip-uid-form>
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
@@ -1487,7 +1490,6 @@
             [value]="options.value" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="receiverNumberValueChanged($event, options)"
-            (onFocusOut) ="receiverNumberFocusOut($event,options)"
         ></dx-text-box>
         <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"

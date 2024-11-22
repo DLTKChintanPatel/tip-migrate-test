@@ -162,6 +162,7 @@ import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequest
 import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
 import { SplitterSettingsDTO } from '../../common/dataservice/dto/splitterSettingsDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 
 
 @Component({
@@ -430,7 +431,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     lowerLevelComments: string;
     witnessHistGridData: SfeWitnessTrans[];
     witnessHistConfig: TipGridConfig<SfeWitnessTrans>;
-    lowerRecordReturned: boolean;
     evaluatedLowerRecord: TcLowerLevel;
     lowerLevelView: TipQaUiElement[];
     requiredCustomElementWarningMessage: string;
@@ -560,7 +560,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipZoomMemoFormComponent) tipZoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
-    @ViewChild(TipRiTraceSelectComponent) tipRiTraceSelectComponent: TipRiTraceSelectComponent;
     @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
     customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
     @ViewChildren('customDataCalcGridOnShopData') set customDataCalcGridInit(elements: QueryList<GridComponent>) {
@@ -583,6 +582,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.sfeTimeLapseDataGridsOnShopData = elements;
         }
     };
+     
+    tipRiTraceSelectComponent = new LazyLoadedChildHelper<TipRiTraceSelectComponent>();
+    @ViewChild(TipRiTraceSelectComponent) set tipRiTraceSelectComponentInit(element: TipRiTraceSelectComponent) {
+        this.tipRiTraceSelectComponent.componentSetter(element);
+    }
 
 
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFindFormInit(element: ItemMasterControlFindFormComponent) {
@@ -4996,17 +5000,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.onEditorPreparing = (e) => {
             this.tcDetailService.onEditorPreparing(e);
             if (e.parentType == 'dataRow') {
-                if (e.dataField == 'receiverNumber') {
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.setValue(value);
-                    };
-                    e.editorOptions.onFocusOut = (args) => {
-                        if (this.lowerRecordReturned) {
-                            this.evaluateReceiver(e.row.data);
-                        }
-                    };
-                } else if(e.dataField == "allowRevDifference") {
+                if (e.dataField == "allowRevDifference") {
                     e.editorOptions.onValueChanged =  (args) => {
                         let value = args.value ? 'T' : 'F';
                         e.row.data.allowRevDifference = value;
@@ -5089,7 +5083,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.handleLotCodeChange(this.oldTcLowerLevel, rowdata.lotCode);
                 }
                 if (rowdata.receiverNumber != this.oldTcLowerLevel.receiverNumber) {
-                    this.evaluateReceiver(rowdata);
+                    this.tcDetailService.evaluateReceiver(rowdata, this);
                 }
                 Promise.all([ promise1, promise2, promise3 ]).then(() => {
                     rowdata.isModified = true;
@@ -11442,50 +11436,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.isTcLowerUpdated = true;
     }
 
-    evaluateReceiver(lowerRecord: TcLowerLevel): void {
-        this.lowerRecordReturned = false;
-        this.evaluatedLowerRecord = lowerRecord;
-        if (this.evaluatedLowerRecord.traceBySerialNumber == 'F' && this.evaluatedLowerRecord.traceByLotCode == 'F'
-                && this.evaluatedLowerRecord.traceByInventoryItemNumber == 'F') {
-            return;
-        }
-        if (!this.evaluatedLowerRecord.receiverNumber &&
-                (this.evaluatedLowerRecord.traceBySerialNumber == 'T' ||
-                 this.evaluatedLowerRecord.traceByLotCode == 'T' ||
-                 this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T')) {
-            this.clearTraceability(this.evaluatedLowerRecord, true);
-        } else if (this.evaluatedLowerRecord.receiverNumber) {
-            if (this.evaluatedLowerRecord.traceBySerialNumber == 'T' && this.evaluatedLowerRecord.llSerialNumber) {
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'beginningSn',
-                        this.evaluatedLowerRecord.llSerialNumber);
-                }, 0);
-            } else if (this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T' && this.evaluatedLowerRecord.inventoryItemNumber) {
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'inventoryItemNumber',
-                        this.evaluatedLowerRecord.inventoryItemNumber);
-                }, 0);
-            } else if (this.evaluatedLowerRecord.traceByLotCode == 'T' && this.evaluatedLowerRecord.lotCode) {
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'lotCode',
-                        this.evaluatedLowerRecord.lotCode);
-                }, 0);
-            } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
-                this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.editReceiverNumber();
-                });
-            } else if (this.userData.businessUnitObj.materialTransaction == 'T') {
-                this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_MATERIAL_TRANSACTION'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.editReceiverNumber();
-                });
-            } else {
-                setTimeout(() => {
-                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber);
-                }, 0);
-            }
-        }
-    }
-
     riTraceSelectGridClickOK(row: RiTransact): void {
         setTimeout(() => {
             if (row) {
@@ -11522,19 +11472,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.isTcLowerUpdated = true;
     }
 
-    editReceiverNumber(lowerRecordReturned = true): void {
-        this.lowerRecordReturned = lowerRecordReturned;
-        setTimeout(() => {
-            let dataGrid = this.tcLowerLevelGrid.getGridInstance();
-            let rowIndex = dataGrid.getRowIndexByKey(this.evaluatedLowerRecord.id);
-            let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
-            dataGrid.focus(cellElement);
-            dataGrid.editCell(rowIndex, "receiverNumber");
-        }, 250);
+    editReceiverNumber(): void {
+        this.evaluatedLowerRecord.receiverNumber = this.oldTcLowerLevel.receiverNumber;
+        this.tcLowerLevelGrid.setFocusAndEditCell(this.evaluatedLowerRecord.id, "receiverNumber");
     }
 
     riTraceSelectGridClickCancel(): void {
-        this.editReceiverNumber(false);
+        this.editReceiverNumber();
         this.evaluatedLowerRecord.isModified = true;
         this.isTcLowerUpdated = true;
     }

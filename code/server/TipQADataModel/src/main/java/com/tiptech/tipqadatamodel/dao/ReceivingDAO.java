@@ -2658,13 +2658,7 @@ public class ReceivingDAO extends BaseDAO {
         return response;
     }
 
-    @Transactional
-    public List<RiTransact> getRiTransactForList(String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
-        Session session = sessionFactory.getCurrentSession();
-        return getRiTransactForList(session, partNum, buList, receiverNum, serialNums);
-    }
-
-    public List<RiTransact> getRiTransactForList(Session session, String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
+    public List<RiTransact> getRiTransactList(Session session, String partNum, List<String> buList, String receiverNum) {
         List<RiTransact> response = new ArrayList<>();
         if (buList != null && !buList.isEmpty()) {
             CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -2673,20 +2667,14 @@ public class ReceivingDAO extends BaseDAO {
 
             final List<Predicate> predicates = new ArrayList<>(4);
             predicates.add(builder.in(root.get("businessUnit")).value(buList));
-            predicates.add(builder.equal(root.get("partNumber"), partNum));
-            if (serialNums != null && !serialNums.isEmpty()) {
-                predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
+            if (StringUtils.isNotEmpty(partNum)) {
+                predicates.add(builder.equal(root.get("partNumber"), partNum));
             }
             predicates.add(builder.equal(root.get("RStatus"), "A"));
-            if (StringUtils.isNotEmpty(receiverNum)) {
-                predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
-            }
+            predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
             // Build Predicate List Ends
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-            if (serialNums != null && !serialNums.isEmpty()) {
-                criteria.orderBy(builder.asc(root.get("beginningSn")));
-            }
             response = session.createQuery(criteria).getResultList();
         }
         return response;
@@ -4383,6 +4371,7 @@ public class ReceivingDAO extends BaseDAO {
         return riSetupList;
     }
 
+    @Transactional
     public List<RiRecord> getRiRecords(List<String> buList, String receiverNum, String partNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
