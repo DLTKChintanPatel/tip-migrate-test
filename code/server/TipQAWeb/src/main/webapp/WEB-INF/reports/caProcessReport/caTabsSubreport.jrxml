@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caCreatePredispSubreport4" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caCreatePredispSubreport4" pageWidth="555" pageHeight="906" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1"/>
 	<property name="ireport.x" value="0"/>
@@ -9,15 +9,19 @@
 	<parameter name="descriptionLabel2" class="java.lang.String"/>
 	<parameter name="descriptionLabel3" class="java.lang.String"/>
 	<parameter name="descriptionLabel4" class="java.lang.String"/>
+	<parameter name="descriptionLabel5" class="java.lang.String"/>
 	<parameter name="attachmentLabel1" class="java.lang.String"/>
 	<parameter name="attachmentLabel2" class="java.lang.String"/>
 	<parameter name="attachmentLabel3" class="java.lang.String"/>
 	<parameter name="attachmentLabel4" class="java.lang.String"/>
+	<parameter name="attachmentLabel5" class="java.lang.String"/>
 	<parameter name="sectionHeading2" class="java.lang.String"/>
 	<parameter name="sectionHeading3" class="java.lang.String"/>
 	<parameter name="sectionHeading4" class="java.lang.String"/>
+	<parameter name="sectionHeading5" class="java.lang.String"/>
 	<parameter name="printUseRiskAssessment" class="java.lang.Boolean"/>
 	<parameter name="printContainment" class="java.lang.Boolean"/>
+	<parameter name="printContainmentCCA" class="java.lang.Boolean"/>
 	<parameter name="printEmergencyResponse" class="java.lang.Boolean"/>
 	<parameter name="parentReport" class="java.lang.String"/>
 	<parameter name="printEffectiveness" class="java.lang.Boolean"/>
@@ -30,18 +34,22 @@
 	<field name="contents2" class="java.util.List"/>
 	<field name="contents3" class="java.util.List"/>
 	<field name="contents4" class="java.util.List"/>
+	<field name="contents5" class="java.util.List"/>
 	<field name="attachmentNames1" class="java.util.List"/>
 	<field name="attachmentNames2" class="java.util.List"/>
 	<field name="attachmentNames3" class="java.util.List"/>
 	<field name="attachmentNames4" class="java.util.List"/>
+	<field name="attachmentNames5" class="java.util.List"/>
 	<field name="descriptionText1" class="java.lang.String"/>
 	<field name="descriptionText2" class="java.lang.String"/>
 	<field name="descriptionText3" class="java.lang.String"/>
 	<field name="descriptionText4" class="java.lang.String"/>
+	<field name="descriptionText5" class="java.lang.String"/>
 	<field name="custom1" class="java.util.List"/>
 	<field name="custom2" class="java.util.List"/>
 	<field name="custom3" class="java.util.List"/>
 	<field name="custom4" class="java.util.List"/>
+	<field name="custom5" class="java.util.List"/>
 	<field name="popupList" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
@@ -339,6 +347,78 @@
 				<reportElement stretchType="ContainerHeight" x="7" y="4" width="543" height="19" uuid="4025596e-83c2-4fbe-9e69-492cd81f9d27"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caProcessPopupSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="40" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[(($P{printContainmentCCA} == Boolean.TRUE))]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="1" y="18" width="555" height="20" isRemoveLineWhenBlank="true" uuid="030009ce-77b1-4521-b83a-de2759a4c2de">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<subreportParameter name="letter">
+					<subreportParameterExpression><![CDATA[$F{letter}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionText1">
+					<subreportParameterExpression><![CDATA[$F{contents1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents5})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="3" width="539" height="15" backcolor="#CCCCCC" uuid="15219698-aa7e-4102-85ae-42831bec8882">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{sectionHeading5} != null )]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sectionHeading5}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="38" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[LEN( TRIM($F{descriptionText5} )) > 0 && ($P{printContainmentCCA} == Boolean.TRUE )]]></printWhenExpression>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="18" width="555" height="15" isRemoveLineWhenBlank="true" uuid="ce44acf3-f061-4ae9-8139-7582777c971b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descriptionText5}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="3" width="540" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="4e1933ed-f332-4746-bd75-e78888a47b7c">
+					<printWhenExpression><![CDATA[new Boolean($F{contents5} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{descriptionLabel5}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="24" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{attachmentNames5} != null && $F{attachmentNames5}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement stretchType="RelativeToBandHeight" x="30" y="4" width="380" height="18" uuid="c912be80-f78f-4fed-b189-0188ceb93dcc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="attachHeader">
+					<subreportParameterExpression><![CDATA[$P{attachmentLabel5}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachmentNames5})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="26" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{custom5} != null && $F{custom5}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement stretchType="RelativeToBandHeight" x="7" y="4" width="543" height="19" uuid="dd42f4d1-e1c0-4551-8ab6-d6054e146e28"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{custom5})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["customDataSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
