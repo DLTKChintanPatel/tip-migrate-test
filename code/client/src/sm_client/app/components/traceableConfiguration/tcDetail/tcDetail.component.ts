@@ -13,7 +13,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -98,7 +98,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     enableConfirmRow: any;
     showConfirmRow: any;
     showUnconfirmRow: boolean;
-    skipLowerLevelValidation: boolean;
     uidLowerEnabled: boolean;
     uidUpperEnabled: boolean;
     targetRow: TcLowerLevel;
@@ -192,7 +191,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     onlyToleranceVal: any;
     toleranceValidationWarningMessages: any;
     onlyRequiredVal: any;
-    currentLowerIndex: number;
     tcLowerLevelListGridHelper: GridHelper;
     deviceApprovalListGridGenericName: string;
     deviceApprovalListGridContainer: string;
@@ -405,7 +403,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.enableConfirmRow = this.savedEnableConfirmRow;
        this.showConfirmRow = this.allowShowConfirmRow;
        this.showUnconfirmRow = false;
-       this.skipLowerLevelValidation = true;
        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.tipSharedService.stateInfoService.stateInfo.previousState;
        this.uidLowerEnabled = false;
        this.uidUpperEnabled = false;
@@ -897,45 +894,75 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.lowerLevelEntryElements );
     }
 
-    defaultAllSelected () {
-    
-        let rows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
-        for ( let row of rows ) {
-            if ( row.isConfigComplete !== 'T' ) {
-                let changed = false;
-                if ( this.snLowerLevelEntry.lotCode && this.snLowerLevelEntry.lotCode !== row.lotCode ) {
+    async defaultAllSelected() {
+        let rows: TcLowerLevel[] = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
+        const rowsCopy = lodash.cloneDeep(rows);
+        let changed = false;
+        for (let row of rows) {
+            if (row.isConfigComplete !== 'T') {
+                if (this.snLowerLevelEntry.lotCode && this.snLowerLevelEntry.lotCode !== row.lotCode) {
                     this.handleLotCodeChange(row, this.snLowerLevelEntry.lotCode);
                     row.lotCode = this.snLowerLevelEntry.lotCode;
+                    row.validateLotCode = true;
                     changed = true;
-                }
-                if ( this.snLowerLevelEntry.heatCode && this.snLowerLevelEntry.heatCode !== row.heatCode ) {
-                    row.heatCode = this.snLowerLevelEntry.heatCode;
-                    changed = true;
-                }
-                if ( this.snLowerLevelEntry.dateCode && this.snLowerLevelEntry.dateCode !== row.dateCode ) {
-                    row.dateCode = this.snLowerLevelEntry.dateCode;
-                    changed = true;
-                }
-                if ( this.snLowerLevelEntry.workOrder && this.snLowerLevelEntry.workOrder !== row.workOrder ) {
-                    row.workOrder = this.snLowerLevelEntry.workOrder;
-                    changed = true;
-                }
-                if ( this.snLowerLevelEntry.receiverNumber && this.snLowerLevelEntry.receiverNumber !== row.receiverNumber ) {
-                    row.receiverNumber = this.snLowerLevelEntry.receiverNumber;
-                    changed = true;
-                }
-                if ( this.snLowerLevelEntry.traceCode && this.snLowerLevelEntry.traceCode !== row.traceCode ) {
-                    row.traceCode = this.snLowerLevelEntry.traceCode;
-                    changed = true;
-                }
-                if ( changed ) {
-                    this.clearQaConfirmedFields(row);
                     row.isModified = true;
-                    this.isTcLowerUpdated = true;
-                    this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true, false ) );
+                }
+                if (this.snLowerLevelEntry.heatCode && this.snLowerLevelEntry.heatCode !== row.heatCode) {
+                    row.heatCode = this.snLowerLevelEntry.heatCode;
+                    row.validateHeatCode = true;
+                    changed = true;
+                    row.isModified = true;
+                }
+                if (this.snLowerLevelEntry.dateCode && this.snLowerLevelEntry.dateCode !== row.dateCode) {
+                    row.dateCode = this.snLowerLevelEntry.dateCode;
+                    row.validateDateCode = true;
+                    changed = true;
+                    row.isModified = true;
+                }
+                if (this.snLowerLevelEntry.workOrder && this.snLowerLevelEntry.workOrder !== row.workOrder) {
+                    row.workOrder = this.snLowerLevelEntry.workOrder;
+                    row.validateWorkOrder = true;
+                    changed = true;
+                    row.isModified = true;
+                }
+                if (this.snLowerLevelEntry.receiverNumber && this.snLowerLevelEntry.receiverNumber !== row.receiverNumber) {
+                    row.receiverNumber = this.snLowerLevelEntry.receiverNumber;
+                    row.validateReceiverNumber = true;
+                    changed = true;
+                    row.isModified = true;
+                }
+                if (this.snLowerLevelEntry.traceCode && this.snLowerLevelEntry.traceCode !== row.traceCode) {
+                    row.traceCode = this.snLowerLevelEntry.traceCode;
+                    row.validateTraceCode = true;
+                    changed = true;
+                    row.isModified = true;
                 }
             }
         }
+        
+        if (!changed) {
+            return;
+        }
+
+        const shouldContinue = await this.tcDetailService.validateChanges(this);
+        if (!shouldContinue) {
+            rows.forEach((row, i) => copyProperties(rowsCopy[i], row));
+        } else {
+            this.isTcLowerUpdated = true;
+            for (let row of rows) {
+                this.clearQaConfirmedFields(row);
+                this.updateModifiedRow(this.tcDetailService.convertRow(row, false, true, false));
+            }
+        }
+
+        rows.forEach(row => {
+            row.validateHeatCode = false;
+            row.validateDateCode = false;
+            row.validateTraceCode = false;
+            row.validateLotCode = false;
+            row.validateWorkOrder = false;
+            row.validateReceiverNumber = false;
+        });
     }
 
     // separate method because filterChange method expects a scope/context as first param and current tipui will always send an event in that place
@@ -1769,7 +1796,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.addCustomElementColumnsToLowerLevelGrid();
 
               
-                setTimeout( this.filterChange, 1000, true, this );
+                setTimeout( this.filterChange, 1000, this );
                 
                 return Promise.resolve();
             }
