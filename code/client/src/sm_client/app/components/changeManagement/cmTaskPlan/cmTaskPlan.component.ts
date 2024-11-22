@@ -440,7 +440,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let failedRowData = null;
         let updatedDateExtendedIndex = -1;
 
-        this.cmTaskPlanGridData.forEach((row, index) => {
+        for (let index = 0; index < this.cmTaskPlanGridData.length; index++) {
+			const row = this.cmTaskPlanGridData[index];
+
             if (this.domain.cmData.cmType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
@@ -450,12 +452,12 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     failedRowData = row;
                 }
 
-				return;
+				break;
             } 
 
 			if (!isNullOrEmpty(row.dateExtended) && (isNullOrEmpty(row.dateActionDue) || compareDateWithoutTime(row.dateExtended, row.dateActionDue) < 0)) {
 				errorMsg = `${this.getVariMessage('DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE')} ${row.taskCode} ${this.getVariMessage('W_TASKSEQ')} ${row.taskSequence}`;
-				return;
+				break;
 			}
 			
 			const taskCopy = listNullOrEmpty(this.taskPlanGridDataCopy) 
@@ -474,7 +476,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 			if (isNullOrEmpty(row.dateExtended)) {
 				row.extendedBy = null;
 			}
-        });
+        };
         
         if (!isNullOrEmpty(errorMsg)) {
             this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
