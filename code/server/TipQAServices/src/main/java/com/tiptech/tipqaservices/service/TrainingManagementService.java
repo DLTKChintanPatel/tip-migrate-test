@@ -1375,11 +1375,11 @@ public class TrainingManagementService {
                     break;
                 case "W":
                     int weeksToAdd = frequency.intValue();
-                    this.setSkillDate(dateUtils.addOrSubtractWeeks(gSkillsToEmpUpdate.getDateSkillObtained(), weeksToAdd), utilDAO.getCurrentUTCDate(), gSkillsToEmpUpdate);
+                    this.setSkillDate(dateUtils.addDay(gSkillsToEmpUpdate.getDateSkillObtained(), weeksToAdd), utilDAO.getCurrentUTCDate(), gSkillsToEmpUpdate);
                     break;
                 case "M":
                     int monthsToAdd = frequency.intValue();
-                    this.setSkillDate(dateUtils.addOrSubtractMonths(gSkillsToEmpUpdate.getDateSkillObtained(), monthsToAdd), utilDAO.getCurrentUTCDate(), gSkillsToEmpUpdate);
+                    this.setSkillDate(dateUtils.addDay(gSkillsToEmpUpdate.getDateSkillObtained(), monthsToAdd), utilDAO.getCurrentUTCDate(), gSkillsToEmpUpdate);
                     break;
                 default:
                     break;
