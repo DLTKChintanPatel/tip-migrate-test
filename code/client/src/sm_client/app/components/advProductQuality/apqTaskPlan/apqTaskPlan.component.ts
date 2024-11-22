@@ -622,7 +622,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let failedRowData = null;
         let updatedDateExtendedIndex = -1;
 
-        this.apqTaskPlanGridData.forEach((row, index) => {
+        for (let index = 0; index < this.apqTaskPlanGridData.length; index++) {
+			const row = this.apqTaskPlanGridData[index];
+
             if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
@@ -632,12 +634,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     failedRowData = row;
                 }
 				
-				return;
+				break;
             }
 
 			if (!isNullOrEmpty(row.dateExtended) && (isNullOrEmpty(row.dateActionDue) || compareDateWithoutTime(row.dateExtended, row.dateActionDue) < 0)) {
 				errorMsg = `${this.getVariMessage('DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE')} ${row.taskCode} ${this.getVariMessage('W_TASKSEQ')} ${row.taskSequence}`;
-				return;
+				break;
 			}
 
 			const taskCopy = listNullOrEmpty(this.taskPlanGridDataCopy) 
@@ -652,7 +654,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 			} else if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
             	updatedDateExtendedIndex = index;
             }
-        });
+        };
         
         if (!isNullOrEmpty(errorMsg)) {
             this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
