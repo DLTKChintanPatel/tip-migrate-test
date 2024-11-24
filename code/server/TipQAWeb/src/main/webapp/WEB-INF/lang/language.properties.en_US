@@ -12269,4 +12269,6 @@ APPR_REJECT_COMMENT_MTSN=Approval / Rejection Comments
 APPROVAL_REJECTION_REASON=Approval / Rejection Reason
 VENDOR_APPROVAL=Vendor Approval
 MATERIAL_TRANSACTIONS=Material Transactions
+PLEASE_ENTER_A_FREQUENCY=Please enter a Frequency
+PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP=The Frequency has not been established for the Skill Level. Please resolve Skill Level Frequency Setup
 ENTER_VALID_VARIABLE=The %1% entered is not valid. Please enter valid data before continuing.
