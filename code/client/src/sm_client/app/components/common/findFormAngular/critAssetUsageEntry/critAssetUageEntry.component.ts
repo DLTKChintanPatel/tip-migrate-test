@@ -20,6 +20,7 @@ import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'crit-asset-usage-entry',
@@ -251,7 +252,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     clickApply() { //Validate entered Tool Number and save.
-        if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
+        if (isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
             this.messageDialogBoxService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.validateAndSaveToolNumberEntry().then(() => {
@@ -403,6 +404,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                         }
                     });
                 }
+                this.cloneCriteriaAndAssets();
             });
         }
     }
@@ -459,6 +461,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 } else {
                     this.deletedAssetRecordedData = [];
                 }
+                this.cloneCriteriaAndAssets();
             });
         }
     }
@@ -555,8 +558,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     okClicked() {
         this.saveToolNumUsageToDB();
         this.deleteRecordFromDB();
-        this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
-        this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
     }
 
     openAuditTrailModal () {
@@ -623,7 +624,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     disableDefaultBtn() {
-        return this.isNullOrEmpty(this.toolNumEntry.toolNum);
+        return isNullOrEmpty(this.toolNumEntry.toolNum);
     }
 
     selectedIndexInAssetRecorded(data?) {
@@ -794,5 +795,10 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         } else {
             return false;
         }
+    }
+
+    cloneCriteriaAndAssets(): void {
+        this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
+        this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
     }
 }
