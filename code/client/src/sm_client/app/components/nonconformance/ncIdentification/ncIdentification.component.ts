@@ -4090,7 +4090,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         },
         {
             "id":                      "customerNumber",
-            "elementType":             "lowercasesearchableinput",
+            "elementType":             "searchableinput",
             "displayLabelID":          "CUSTOMER",
             "isVisible":               true,
             "drawRedBorder":           false,
