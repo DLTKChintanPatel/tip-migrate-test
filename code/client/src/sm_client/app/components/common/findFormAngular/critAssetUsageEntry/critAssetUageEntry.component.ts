@@ -271,7 +271,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " (" + this.toolNumEntry.toolNum + ")");
                 if (validation.askToContinue) {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
