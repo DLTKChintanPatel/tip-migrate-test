@@ -1359,9 +1359,9 @@
 
 
 <tip-ri-trace-select *ngIf="tipRiTraceSelectComponent.componentLoaded" [lang]="vari[0]"
-    (onOkClicked)="riTraceSelectGridClickOK($event)"
-    (onCancelClicked)="riTraceSelectGridClickCancel()"
-    (onEditReceiverNumber)="editReceiverNumber()">
+    (onOkClicked)="thisContext.tcDetailService.riTraceSelectGridClickOK($event, thisContext)"
+    (onCancelClicked)="thisContext.tcDetailService.riTraceSelectGridClickCancel($event, thisContext)"
+    (onEditReceiverNumber)="thisContext.tcDetailService.editReceiverNumber(thisContext)">
 </tip-ri-trace-select>
 
 <tip-uid-form [lang]="vari[0]" *ngIf="uidForm.componentLoaded"></tip-uid-form>

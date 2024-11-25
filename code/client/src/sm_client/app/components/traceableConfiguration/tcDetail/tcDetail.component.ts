@@ -196,6 +196,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     deviceApprovalListGridContainer: string;
     recordSaved: any;
     oldTcLowerLevel: TcLowerLevel;
+    thisContext = this;
+
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild('tcLowerLevelGrid') tcLowerLevelGrid: GridComponent;
     @ViewChild('tcLowerAuditGrid') tcLowerAuditGrid: GridComponent;
@@ -1443,10 +1445,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }
                 if (rowdata.receiverNumber != this.oldTcLowerLevel.receiverNumber) {
                     this.tcDetailService.evaluateReceiver(rowdata, this);
+                } else {
+                    this.tcDetailService.resolveRowUpdatingFunc(this, rowdata);
                 }
-                rowdata.isModified = true;
-                this.isTcLowerUpdated = true;
-                this.lockIfUnlocked();
             } );
         };
         gridConfig.onRowRemoved = ( e ) => {
@@ -1599,54 +1600,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.lockIfUnlocked();
     }
 
-    riTraceSelectGridClickOK (row) {
-        setTimeout(() => {
-            if (row) {
-                this.setTraceableFields(row);
-            } else {
-                this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                    if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        this.editReceiverNumber();
-                    }
-                    this.isTcLowerUpdated = true;
-                    this.evaluatedLowerRecord.isModified = true;
-                    this.lockIfUnlocked();
-                });
-            }
-        }, 0);
-    }
-
     isTraceabilityReadOnly (data) {
         return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
                 (data.traceByLotCode == 'T' && data.lotCode) ||
                 (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber;
-    }
-
-    setTraceableFields (row) {
-        this.evaluatedLowerRecord.lotCode = row.lotCode;
-        this.evaluatedLowerRecord.llSerialNumber = row.beginningSn;
-        this.evaluatedLowerRecord.dateCode = row.dateCode;
-        this.evaluatedLowerRecord.heatCode = row.heatCode;
-        this.evaluatedLowerRecord.traceCode = row.traceCode;
-        this.evaluatedLowerRecord.inventoryItemNumber = row.inventoryItemNumber;
-        this.evaluatedLowerRecord.container = row.container;
-        this.evaluatedLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
-        this.evaluatedLowerRecord.shelfLifeWipExpiration = null;
-        this.isTcLowerUpdated = true;
-        this.evaluatedLowerRecord.isModified = true;
-        this.lockIfUnlocked();
-    }
-
-    editReceiverNumber(): void {
-        this.evaluatedLowerRecord.receiverNumber = this.oldTcLowerLevel.receiverNumber;
-        this.tcLowerLevelGrid.setFocusAndEditCell(this.evaluatedLowerRecord.id, "receiverNumber");
-    }
-
-    riTraceSelectGridClickCancel () {
-        this.editReceiverNumber();
-        this.isTcLowerUpdated = true;
-        this.evaluatedLowerRecord.isModified = true;
-        this.lockIfUnlocked();
     }
 
     gridValueChanged(field, value) {
@@ -2731,6 +2688,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     cancel () {
+        const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
+        dataGrid.cancelEditData();
         TipAttachmentBarComponent.cancelAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
             this.getTcLowerLevelList();
             this.enableTcLowerApply = false;
@@ -2753,6 +2712,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     cancelGridChanges () {
+        const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
+        dataGrid.cancelEditData();
         TipAttachmentBarComponent.cancelAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
             let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
             if (this.isTcLowerUpdated) {
@@ -3227,20 +3188,20 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (!isSaveable) {
             return;
         }
-        return TipAttachmentBarComponent.saveAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
-            return this.tcLowerLevelGrid.getGridInstance().saveEditData().then(() => {
-                this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
-                this.isTcLowerUpdated = false;
-                this.domain.isNewRow = false;
-                this.enableTcLowerApply = true;
-                if (!this.massDataEntry) {
-                    this.lockIfUnlocked();
-                }
-            });
-        });
+        TipAttachmentBarComponent.saveAttachmentBars( this.domain.allAttachmentBarComponents );
+        this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
+        this.isTcLowerUpdated = false;
+        this.domain.isNewRow = false;
+        this.enableTcLowerApply = true;
+        if (!this.massDataEntry) {
+            this.lockIfUnlocked();
+        }
     }
 
     async isSaveable(): Promise<boolean> {
+        if (!await this.tcDetailService.isUpdatingValueValid(this.tcLowerLevelGrid)) {
+            return false;
+        }
         if (this.domain.currentLowerRecord) {
             let allowEmptyField = await this.checkEmptyFields();
             if (!allowEmptyField) {
