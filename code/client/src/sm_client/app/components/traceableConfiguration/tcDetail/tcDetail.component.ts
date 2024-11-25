@@ -6224,7 +6224,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         (this.domain.externalDomain == null && this.domain.accessType != 'E') || 
         this.isScreenViewOnly || this.snUpperLevel.rstatus == 'D' || this.snUpperLevel.isConfigComplete == 'T'
     }
-}
 
     disableViewIndenture() {
         return this.isFromUIConfig || this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'E';
