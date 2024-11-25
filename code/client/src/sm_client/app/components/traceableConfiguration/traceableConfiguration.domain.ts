@@ -87,7 +87,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     lowerLevelComments: string;
     stateToReturn: string;
     finishedDeviceApproval: boolean;
-    lowerLevelCustomElementIds: any;
+    lowerLevelCustomElementIds: number[];
     lockedByOther: any;
     manageIndenturedList: TraceableIndenturedViewResponseDTO;
     attemptedUpperLevels: any;
