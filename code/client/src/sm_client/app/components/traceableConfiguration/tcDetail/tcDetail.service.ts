@@ -46,6 +46,7 @@ import { traceableConfigurationCompleteRequestDTO } from 'src/sm_client/app/comm
 import { TraceableConfigCustomDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigCustomDataRequestDTO.model';
 import { TraceableConfigCustomDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigCustomDataResponseDTO.model';
 import { ValidateLowerLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateLowerLevelRequestDTO.model';
+import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
 
 type TcComponent = TcDetail | ShopFloorExecutionComponent;
 
@@ -55,6 +56,7 @@ type TcComponent = TcDetail | ShopFloorExecutionComponent;
 export class TcDetailService {
     nextId: number;
     focusId: string;
+    rowUpdatingResolveFunc: (shouldContinue: boolean) => void;
     dataFieldMap: { [key: string]: string } = {
         LOT_CODE: "lotCode",
         DATE_CODE: "dateCode",
@@ -2302,10 +2304,11 @@ export class TcDetailService {
         let d = $.Deferred();
         e.cancel = d.promise();
 
-        const passed = await this.checkSnCharsAndDuplicates(e, thisScope);
-        if (!passed) {
+        let shouldContinue = await this.checkSnCharsAndDuplicates(e, thisScope);
+        if (!shouldContinue) {
             e.component.cancelEditData();
             d.reject('Validation Failed');
+            this.rejectRowUpdatingFunc();
             return;
         }
 
@@ -2319,8 +2322,7 @@ export class TcDetailService {
         let errors = JSON.parse(data.invalidFieldMessage);
         let warnings = JSON.parse(data.notFoundFieldMessage);
         let inValidSnPnCombination = JSON.parse(data.notValidSnPnCombination);
-        thisScope.oldTcLowerLevel = lodash.cloneDeep(e.oldData);
-        const shouldContinue = await this.handleErrorAndWarnings(errors, warnings, inValidSnPnCombination, e.oldData.id, thisScope);
+        shouldContinue = await this.handleErrorAndWarnings(errors, warnings, inValidSnPnCombination, e.oldData.id, thisScope);
 
         if (shouldContinue) {
             this.clearLowerLevelValidationFields(e.newData as TcLowerLevel, thisScope);
@@ -2328,10 +2330,39 @@ export class TcDetailService {
         } else {
             e.component.cancelEditData();
             d.reject('Validation Failed');
+            this.rejectRowUpdatingFunc();
             // The setTimeout() function lets the grid revert the invalid values before focusing on a gridCell.
             setTimeout(() => {
                 thisScope.tcLowerLevelGrid.setFocusAndEditCell(e.oldData.id, this.focusId);
             }, 0);
+        }
+    }
+
+    isUpdatingValueValid(tcLowerLevelGrid: GridComponent): Promise<boolean> {
+        const dataGrid = tcLowerLevelGrid.getGridInstance();
+        let rowUpdatingPromise = Promise.resolve(true);
+        if (dataGrid.hasEditData()) {
+            rowUpdatingPromise = new Promise<boolean>(resolve => this.rowUpdatingResolveFunc = resolve);
+        }
+        return rowUpdatingPromise;
+    }
+
+    resolveRowUpdatingFunc(thisScope: TcComponent, rowdata: TcLowerLevel): void {
+        if (this.rowUpdatingResolveFunc) {
+            this.rowUpdatingResolveFunc(true);
+            this.rowUpdatingResolveFunc = null;
+        }
+        rowdata.isModified = true;
+        thisScope.isTcLowerUpdated = true;
+        if (thisScope instanceof TcDetail) {
+            thisScope.lockIfUnlocked();
+        }
+    }
+
+    rejectRowUpdatingFunc() {
+        if (this.rowUpdatingResolveFunc) {
+            this.rowUpdatingResolveFunc(false);
+            this.rowUpdatingResolveFunc = null;
         }
     }
 
@@ -2471,10 +2502,9 @@ export class TcDetailService {
     async handleInValidSnPnCombination(rowKey: number, thisScope: TcComponent): Promise<boolean> {
         this.addClassToGridCells(thisScope.tcLowerLevelGrid, rowKey, ["llSerialNumber", "llPartNumber"], "tip-red-background");
         let message = thisScope.getVariMessage('THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE') + " \n";
-        return thisScope.showMessageBox(message, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.focusId = "llSerialNumber";
-            return false;
-        });
+        await thisScope.showMessageBox(message, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+        this.focusId = "llSerialNumber";
+        return false;
     }
 
     async handleErrorString(errorString, rowKey: number, thisScope: TcComponent): Promise<boolean> {
@@ -2487,17 +2517,16 @@ export class TcDetailService {
         invalidFields = invalidFields.slice(2);
         thisScope.warningMessage = thisScope.getVariMessage('FOLLOWING_FIELDS_ARE_INVALID') + invalidFields;
         this.showFailedCellRed(invalidFieldsArray, rowKey, thisScope.tcLowerLevelGrid);
-        return thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.focusId = this.dataFieldMap[invalidFieldsArray[0]];
-            return false;
-        });
+        await thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+        this.focusId = this.dataFieldMap[invalidFieldsArray[0]];
+        return false;
     }
 
     async handleWarningString(warningString, rowKey: number, thisScope: TcComponent): Promise<boolean> {
         let notFoundFields = '';
         let notFoundFieldsArray: string[] = [];
         thisScope.warningMessageYesNo = '';
-        this.focusId = '';
+        this.focusId = null;
         for (let key in warningString) {
             if (key == 'SN_PN_COMBO') {
                 this.appendToWarningMessageYesNo(thisScope, 'THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE');
@@ -2522,9 +2551,8 @@ export class TcDetailService {
         } else {
             thisScope.warningMessageYesNo += '\n' + thisScope.getVariMessage('DO_YOU_WISH_TO_CONTINUE');
         }
-        return thisScope.showMessageBox(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
-            return res == thisScope.enums.MESSAGE_DIALOG_BOX.YES;
-        });
+        const chocie = await thisScope.showMessageBox(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+        return chocie == thisScope.enums.MESSAGE_DIALOG_BOX.YES;
     }
 
     appendToWarningMessageYesNo(thisScope: TcComponent, newMessage: string): void {
@@ -2755,35 +2783,37 @@ export class TcDetailService {
         thisScope.evaluatedLowerRecord = lowerRecord;
         if (thisScope.evaluatedLowerRecord.traceBySerialNumber == 'F' && thisScope.evaluatedLowerRecord.traceByLotCode == 'F' && 
             thisScope.evaluatedLowerRecord.traceByInventoryItemNumber == 'F') {
+            this.resolveRowUpdatingFunc(thisScope, thisScope.evaluatedLowerRecord);
             return;
         }
         if (!thisScope.evaluatedLowerRecord.receiverNumber) {
             thisScope.clearTraceability(thisScope.evaluatedLowerRecord, true);
+            this.resolveRowUpdatingFunc(thisScope, thisScope.evaluatedLowerRecord);
         } else if (thisScope.evaluatedLowerRecord.traceBySerialNumber == 'T' && thisScope.evaluatedLowerRecord.llSerialNumber) {
-            thisScope.tipRiTraceSelectComponent.loadComponent().then(element=>{
+            thisScope.tipRiTraceSelectComponent.loadComponent().then(element => {
                 element.openRiTraceSelect(thisScope.evaluatedLowerRecord.llPartNumber, thisScope.evaluatedLowerRecord.receiverNumber, 
                     'beginningSn', thisScope.evaluatedLowerRecord.llSerialNumber);
             });
         } else if (thisScope.evaluatedLowerRecord.traceByInventoryItemNumber == 'T' && thisScope.evaluatedLowerRecord.inventoryItemNumber) {
-            thisScope.tipRiTraceSelectComponent.loadComponent().then(element=>{
+            thisScope.tipRiTraceSelectComponent.loadComponent().then(element => {
                 element.openRiTraceSelect(thisScope.evaluatedLowerRecord.llPartNumber, thisScope.evaluatedLowerRecord.receiverNumber, 
                     'inventoryItemNumber', thisScope.evaluatedLowerRecord.inventoryItemNumber);
             });
         } else if (thisScope.evaluatedLowerRecord.traceByLotCode == 'T' && thisScope.evaluatedLowerRecord.lotCode) {
-            thisScope.tipRiTraceSelectComponent.loadComponent().then(element=>{
+            thisScope.tipRiTraceSelectComponent.loadComponent().then(element => {
                 element.openRiTraceSelect(thisScope.evaluatedLowerRecord.llPartNumber, thisScope.evaluatedLowerRecord.receiverNumber, 
                     'lotCode', thisScope.evaluatedLowerRecord.lotCode);
             });
         } else if (thisScope.userData.businessUnitObj.usePickListCreateConfig == 'T') {
             thisScope.showMessageBox('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST', thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                thisScope.editReceiverNumber();
+                this.editReceiverNumber(thisScope);
             });
         } else if (thisScope.userData.businessUnitObj.materialTransaction == 'T') {
             thisScope.showMessageBox('RECEIVER_CANNOT_BE_ENTERED_NO_MATERIAL_TRANSACTION', thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                thisScope.editReceiverNumber();
+                this.editReceiverNumber(thisScope);
             });
         } else {
-            thisScope.tipRiTraceSelectComponent.loadComponent().then(element=>{
+            thisScope.tipRiTraceSelectComponent.loadComponent().then(element => {
                 element.openRiTraceSelect(thisScope.evaluatedLowerRecord.llPartNumber, thisScope.evaluatedLowerRecord.receiverNumber);
             });
         }
@@ -2792,6 +2822,42 @@ export class TcDetailService {
     editReceiverNumber(thisScope: TcComponent): void {
         thisScope.evaluatedLowerRecord.receiverNumber = thisScope.oldTcLowerLevel.receiverNumber;
         thisScope.tcLowerLevelGrid.setFocusAndEditCell(thisScope.evaluatedLowerRecord.id, "receiverNumber");
+        this.rejectRowUpdatingFunc();
+    }
+
+    riTraceSelectGridClickOK(selectedRiTransact: RiTransact, thisScope: TcComponent): void {
+        if (selectedRiTransact) {
+            this.setTraceableFields(selectedRiTransact, thisScope.evaluatedLowerRecord);
+            this.resolveRowUpdatingFunc(thisScope, thisScope.evaluatedLowerRecord);
+        } else {
+            thisScope.showMessageBox('RECEIVER_IS_NOT_TRACEABLE', thisScope.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                this.takeActionForInvalidReceiver(choice == thisScope.enums.MESSAGE_DIALOG_BOX.NO, thisScope);
+            });
+        }
+    }
+
+    setTraceableFields(selectedRiTransact: RiTransact, lowerLevel: TcLowerLevel): void {
+        lowerLevel.lotCode = selectedRiTransact.lotCode;
+        lowerLevel.llSerialNumber = selectedRiTransact.beginningSn;
+        lowerLevel.dateCode = selectedRiTransact.dateCode;
+        lowerLevel.heatCode = selectedRiTransact.heatCode;
+        lowerLevel.traceCode = selectedRiTransact.traceCode;
+        lowerLevel.inventoryItemNumber = selectedRiTransact.inventoryItemNumber;
+        lowerLevel.container = selectedRiTransact.container;
+        lowerLevel.shelfLifeExpiration = selectedRiTransact.shelfLifeExpire;
+        lowerLevel.shelfLifeWipExpiration = null;
+    }
+
+    riTraceSelectGridClickCancel(isRevertRequired: boolean, thisScope: TcComponent): void {
+        this.takeActionForInvalidReceiver(isRevertRequired, thisScope);
+    }
+
+    takeActionForInvalidReceiver(isRevertRequired: boolean, thisScope: TcComponent): void {
+        if (isRevertRequired) {
+            this.editReceiverNumber(thisScope);
+        } else {
+            this.resolveRowUpdatingFunc(thisScope, thisScope.evaluatedLowerRecord);
+        }
     }
 
     findUpperLevel ( upperLevels, businessUnit, ulsn, ulRev ) {

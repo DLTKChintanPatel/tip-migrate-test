@@ -487,6 +487,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupManagementGridInfo: SfeGridInfo<OperationStepBatchDTO>;
     softwareTypes: { ID: string; Name: string; SOFTREQ: TipBooleanType; }[];
     oldTcLowerLevel: TcLowerLevel;
+    thisContext = this;
     
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
@@ -4068,6 +4069,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     cancelRecordTraceability(): void {
+        const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
+        dataGrid.cancelEditData();
         TipAttachmentBarComponent.cancelAttachmentBars([ this.lowerLevelAttachmentComponent ]).then(() => {
             setTimeout(() => {
                 this.issuedQuantityMap.clear();
@@ -5091,14 +5094,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let rowdata: TcLowerLevel = {};
             e.component.byKey(e.key).then(result => {
                 rowdata = result;
-                let promise1:Promise<any> = Promise.resolve([]);
-                let promise2: Promise<any> = Promise.resolve([]);
-                let promise3: Promise<any> = Promise.resolve([]);
                 if (rowdata.llSerialNumber != this.oldTcLowerLevel.llSerialNumber) {
                     this.handleLlSerialNumberChange(this.oldTcLowerLevel, rowdata.llSerialNumber);
                 }
                 if (rowdata.llPartNumber && rowdata.llPartNumber != this.oldTcLowerLevel.llPartNumber) {
-                    promise3 = this.tcDetailService.updateTraceByFields(rowdata).then(() => {
+                    this.tcDetailService.updateTraceByFields(rowdata).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
@@ -5108,11 +5108,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
                 if (rowdata.receiverNumber != this.oldTcLowerLevel.receiverNumber) {
                     this.tcDetailService.evaluateReceiver(rowdata, this);
+                } else {
+                    this.tcDetailService.resolveRowUpdatingFunc(this, rowdata);
                 }
-                Promise.all([ promise1, promise2, promise3 ]).then(() => {
-                    rowdata.isModified = true;
-                    this.isTcLowerUpdated = true;
-                });
             });
         };
         gridConfig.onRowClick = (e) => {
@@ -5124,7 +5122,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         gridConfig.onCellClick = (e) => {
             if (e.column && !isNullOrEmptyString(e.column.dataField)) {
-                if (!this.isTcLowerUpdated && !e.component.hasEditData()) {
+                if (!this.hasEditData()) {
                     let index = e.component.getVisibleRows().map(x => x.data).indexOf(e.data);
                     e.component.selectRowsByIndexes([index]);
                 }
@@ -7877,22 +7875,25 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     saveResultAttachments (attachmentGrp: number) {
     }
 
-    saveRecordTraceabilityGridChanges(): void {
+    async saveRecordTraceabilityGridChanges(): Promise<void> {
+        if (!await this.tcDetailService.isUpdatingValueValid(this.tcLowerLevelGrid)) {
+            return;
+        }
         if (this.domain.snSetup.validateConfigAfterChange == 'T' && this.validateCustomElementRequiredFields()) {
             return;
         }
-        TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent ]).then(() => {
-            setTimeout(() => {
-                this.tcLowerLevelGrid.getGridInstance().saveEditData().then(() => {
-                    this.enableTcLowerApply = true;
-                    this.isTcLowerUpdated = false;
-                });
-            }, 0);
-        });
+        TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent ]);
+        this.enableTcLowerApply = true;
+        this.isTcLowerUpdated = false;
     }
 
     disableRecordTraceabilityApply(): boolean {
-        return this.domain.sfeViewOnly || this.isTcLowerUpdated || !this.enableTcLowerApply || !this.doesUserHaveSkill();
+        return this.domain.sfeViewOnly || this.hasEditData() || !this.enableTcLowerApply || !this.doesUserHaveSkill();
+    }
+
+    hasEditData(): boolean {
+        const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
+        return dataGrid.hasEditData() || this.isTcLowerUpdated;
     }
 
     timeLapseNonSerializedBatchSelectPromptClickOk(): void {
@@ -8172,7 +8173,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     okRecordTraceability() {
-        if (this.tcLowerLevelGrid.getGridInstance().hasEditData() || this.isTcLowerUpdated || !this.disableRecordTraceabilityApply()) {
+        if (this.hasEditData() || !this.disableRecordTraceabilityApply()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             showModal("#sfeWarningMess");
         } else {
@@ -11459,51 +11460,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.isTcLowerUpdated = true;
     }
 
-    riTraceSelectGridClickOK(row: RiTransact): void {
-        setTimeout(() => {
-            if (row) {
-                this.setTraceableFields(row);
-            } else {
-                this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                    if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        this.editReceiverNumber();
-                    }
-                    this.evaluatedLowerRecord.isModified = true;
-                    this.isTcLowerUpdated = true;
-                });
-            }
-        }, 0);
-    }
-
     isTraceabilityReadOnly(data: TcLowerLevel): boolean {
         return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
                 (data.traceByLotCode == 'T' && data.lotCode) ||
                 (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber != null;
-    }
-
-    setTraceableFields(row: RiTransact): void {
-        this.evaluatedLowerRecord.lotCode = row.lotCode;
-        this.evaluatedLowerRecord.llSerialNumber = row.beginningSn;
-        this.evaluatedLowerRecord.dateCode = row.dateCode;
-        this.evaluatedLowerRecord.heatCode = row.heatCode;
-        this.evaluatedLowerRecord.traceCode = row.traceCode;
-        this.evaluatedLowerRecord.inventoryItemNumber = row.inventoryItemNumber;
-        this.evaluatedLowerRecord.container = row.container;
-        this.evaluatedLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
-        this.evaluatedLowerRecord.shelfLifeWipExpiration = null;
-        this.evaluatedLowerRecord.isModified = true;
-        this.isTcLowerUpdated = true;
-    }
-
-    editReceiverNumber(): void {
-        this.evaluatedLowerRecord.receiverNumber = this.oldTcLowerLevel.receiverNumber;
-        this.tcLowerLevelGrid.setFocusAndEditCell(this.evaluatedLowerRecord.id, "receiverNumber");
-    }
-
-    riTraceSelectGridClickCancel(): void {
-        this.editReceiverNumber();
-        this.evaluatedLowerRecord.isModified = true;
-        this.isTcLowerUpdated = true;
     }
 
     performSnUpperLevelRevValidation(): void {
