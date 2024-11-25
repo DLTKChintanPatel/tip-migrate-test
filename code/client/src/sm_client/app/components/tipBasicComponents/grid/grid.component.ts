@@ -131,18 +131,6 @@ export class GridComponent implements OnInit, OnChanges {
 			"onContentReady": function (e) {
 				console.info(`onContentReady super: ${gridContainer}`);
 				let gridInstance = e.component;
-				let columnChooserView = (e.component as any).getView("columnChooserView");
-				if (!columnChooserView._popupContainer) {
-					columnChooserView._initializePopupContainer();
-					columnChooserView.render();
-					columnChooserView._popupContainer.on("shown", (f: ShownEvent) => {
-						console.info('colum chooser open event');
-						// updateColumnChooserData(gridInstance);
-						TipDxListHelper.initDragging(gridInstance, f.component.content());
-					});
-				} else {
-					TipDxListHelper.initDragging(gridInstance, columnChooserView._popupContainer.content());
-				}
 				// $(".recordNumInfoSelector").hide();
 				if (gridContainer != '{{vm.gridcontainer}}') {
 					$("#" + gridContainer + "recordNumInfo").hide();
