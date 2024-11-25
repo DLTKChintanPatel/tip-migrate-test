@@ -17,6 +17,7 @@ public class ProcessReportDTO {
     private ProcessRepSectDTO sectContent3;
     private ProcessRepSectDTO sectContent4;
     private List<PopupReportDTO> popupList;
+    private ProcessRepSectDTO sectContent5;
 
 
     public ProcessReportDTO() {
@@ -62,10 +63,16 @@ public class ProcessReportDTO {
         this.sectContent4 = sectContent4;
     }
 
+    public ProcessRepSectDTO getSectContent5() {
+        return sectContent5;
+    }
     public List<PopupReportDTO> getPopupList() {
         return popupList;
     }
 
+    public void setSectContent5(ProcessRepSectDTO sectContent5) {
+        this.sectContent5 = sectContent5;
+    }
     public void setPopupList(List<PopupReportDTO> popupList) {
         this.popupList = popupList;
     }

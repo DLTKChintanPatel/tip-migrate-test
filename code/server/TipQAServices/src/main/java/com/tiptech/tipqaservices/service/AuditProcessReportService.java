@@ -196,7 +196,7 @@ public class AuditProcessReportService {
                     }
                 }
             }
-        } else if (request.getReportOption().equals("allAmInCq") || request.getReportOption().equals("selectedAm") || request.getReportOption().equals("currentPageAm")) {
+        } else if (request.getReportOption().equals("allAmInCq") || request.getReportOption().equals("selectedAm") ) {
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
                     "AmProcReport";
