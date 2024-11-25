@@ -2540,6 +2540,7 @@ public class InterfaceService {
                     break;
                 case "ReceiverOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    populateGhostTransPk(req.getSavedOrUpdatedObj().getgHostTransDispData());
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
                     break;
                 case "Operation":
@@ -2597,6 +2598,10 @@ public class InterfaceService {
             return interfaceDAO.saveOrUpdateObjectList(objects);
         }
         return false;
+    }
+
+    private void populateGhostTransPk(List<GHostTransDisp> gHostTransDisps) {
+        gHostTransDisps.stream().forEach(item -> item.getgHostTrans().setGHostTransPk(item.getgHostTransPk()));
     }
 
     public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(SoapConnectionRequestDTO request) throws Exception {
