@@ -202,6 +202,7 @@ export class GridComponent implements OnInit, OnChanges {
 				}
 			},
 			"customizeColumns": (columns) => {
+				console.info('customizeColumns super');
 				columns.sort(function (column1, column2) {
 					return column1.visibleIndex - column2.visibleIndex;
 				});
@@ -229,6 +230,7 @@ export class GridComponent implements OnInit, OnChanges {
 				e.cancel = true;
 			},
 			"onContextMenuPreparing": function (e) {
+				console.info('onContextMenuPreparing super');
 				let dataGrid = e.component;
 				if (e.target == "header" && dataGrid && isGridInGroupMode(dataGrid)) {
 					// e.items can be undefined
