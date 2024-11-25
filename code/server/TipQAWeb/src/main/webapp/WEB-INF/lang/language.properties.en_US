@@ -12272,3 +12272,4 @@ VENDOR_APPROVAL=Vendor Approval
 MATERIAL_TRANSACTIONS=Material Transactions
 PLEASE_ENTER_A_FREQUENCY=Please enter a Frequency
 PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP=The Frequency has not been established for the Skill Level. Please resolve Skill Level Frequency Setup
+DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE=Date Extended cannot be before Date Action Due for Line No.
