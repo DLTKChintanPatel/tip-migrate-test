@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -36,6 +37,7 @@ public class GHostTransDisp  extends DomainBase {
      private String hostOrderNumber;
      private String paymentDisp;
      private Long ncsn;
+    @JsonProperty("ghostTransPk")
      private Long gHostTransPk;//Added in issue 31046.
      @JsonIgnore
      private GHostTrans gHostTrans;
