@@ -4437,6 +4437,10 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<String> specInstByWorkOrderAndOperation(HashSet<String> workOrderOperationList, List<String> businessUnitList) throws SQLException {
 
+        List<String> workOrderOperationsWithQuote = new ArrayList<>();
+        for (String workOrderOperation : workOrderOperationList) {
+            workOrderOperationsWithQuote.add(StringHelper.stringToSQLString(workOrderOperation));
+        }
         String lockString = "";
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             lockString = " WITH (NOLOCK) ";
@@ -4455,12 +4459,11 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(") c ON  gucr.MODULE_FK  = c.MODULE_FK AND \n");
         sql.append("gucr.REVISION = c.maxRev AND gucr.MODULE_NAME = c.MODULE_NAME and gucr.MODULE_REV = c.MODULE_REV \n");
         sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS gurte on gurte.G_UI_CUSTOM_RECORDS_PK = gucr.G_UI_CUSTOM_RECORDS_PK and gurte.SCREEN_NAME = 'specificInstructions' \n");
-        sql.append("where CONCAT(ssi.WORK_ORDER, CONCAT('@',ssi.OPERATION_CODE)) in :workOrderOperationList and  ssi.R_STATUS = 'A' and ssi.BUSINESS_UNIT in :businessUnitList");
+        sql.append("where " + getInClause("CONCAT(ssi.WORK_ORDER, CONCAT('@',ssi.OPERATION_CODE))", workOrderOperationsWithQuote) + " and  ssi.R_STATUS = 'A' and ssi.BUSINESS_UNIT in :businessUnitList");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-        query.setParameterList("workOrderOperationList", workOrderOperationList);
         query.setParameterList("businessUnitList", businessUnitList);
         List<String> result = query.getResultList();
 
