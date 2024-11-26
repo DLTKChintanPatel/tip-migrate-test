@@ -3090,10 +3090,10 @@ public class ReceivingInspectionService {
         List<Long> existingRiNumResultPkList = new ArrayList<>();
         boolean isRiNumResultPartiallyEmpty = false;
         if(!isRiNumResultEmpty) {
-            existingRiNumResultPkList = isRiNumResultEmpty ? new ArrayList<>()
-                    : riResultDAO.getExistingCriteriaPkList(businessUnit, riRecord.getRisn(), "S".equals(riRecord.getInspOrigin()) ? "RI_SRC_RESULT" : "RI_RESULT");
+            existingRiNumResultPkList = riResultDAO.getExistingCriteriaPkList(businessUnit, riRecord.getRisn(),
+                    "S".equals(riRecord.getInspOrigin()) ? "RI_SRC_RESULT" : "RI_RESULT");
             Long expectedRiNumResultCount = receivingDAO.getExpectedRiNumResultCount(buList, req.getRisn(), riRecord.getInspOrigin());
-            isRiNumResultPartiallyEmpty = !isRiNumResultEmpty && expectedRiNumResultCount.compareTo(Long.valueOf(existingRiNumResultPkList.size())) > 0;
+            isRiNumResultPartiallyEmpty = expectedRiNumResultCount.compareTo(Long.valueOf(existingRiNumResultPkList.size())) > 0;
         }
 
         if(isRiNumResultEmpty) {
