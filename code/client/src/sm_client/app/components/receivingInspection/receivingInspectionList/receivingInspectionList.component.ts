@@ -139,7 +139,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     this.autoLoad,
             "addCol":       this.addCol
         };
 

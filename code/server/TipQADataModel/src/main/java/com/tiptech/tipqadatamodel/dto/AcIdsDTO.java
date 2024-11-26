@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 public class AcIdsDTO {
     private long acIdsPk;
     private String loginid;
@@ -420,5 +422,14 @@ public class AcIdsDTO {
 
     public void setReceiveSfeEmail(String receiveSfeEmail) {
         this.receiveSfeEmail = receiveSfeEmail;
+    }
+
+    public void trimFirstAndLastName() {
+        if (!isNullorEmpty(this.getFirstname())) {
+            this.setFirstname(this.getFirstname().trim());
+        }
+        if (!isNullorEmpty(this.getLastname())) {
+            this.setLastname(this.getLastname().trim());
+        }
     }
 }

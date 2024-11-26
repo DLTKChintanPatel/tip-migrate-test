@@ -2915,6 +2915,9 @@ import { CombineAttachmentResponseDTO } from './dto/combineAttachmentResponseDTO
 import { ManufacturingPlanResponseDTO } from './dto/manufacturingPlanResponseDTO.model';
 import { ManufacturingPlanRequestDTO } from './dto/manufacturingPlanRequestDTO.model';
 import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
+import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
+import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
+import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -10638,10 +10641,6 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsFromBothOpAndSpecInstResponseDTO>('sf/getCustomElementsFromBothOpAndSpecInst', params);
     }
 
-    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
-        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
-    }
-
     getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
         return this.originalOperationGridData;
     }
@@ -10852,13 +10851,14 @@ export class AngularDataService {
         return this.doPut<InspectListResponseDTO>('ip/getIPInspectListForPartNumber', params, true);
     }
 
-    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string, serialList?: string[]) {
         const params: NonconformanceListRequestDTO = {
             "partNum": partNumber,
             "businessUnit": this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
             "showLimitedRecord": isShowLimitedRecord,
-            "ncStatus": ncStatus
+            "ncStatus": ncStatus,
+            "serialsList": serialList
         };
         return this.doPut<NonconformanceListResponseDTO>('getNonconformanceList', params, true);
     }
@@ -13568,5 +13568,13 @@ saveOrUpdateAccessControlModule(params) {
 
     getDmViewerGridConfigFromGSetup(params?) {
         return this.doPut<GSetupDTO>("getDmViewerGridConfigFromGSetup", params);
+    }
+
+    getSplitterSettings(params: GetSplitterSettingsRequestDTO) {
+        return this.doPut<SplitterSettingsDTO>("getSplitterSettings", params);
+    }
+
+    setSplitterSettings(params: SplitterSettingsDTO) {
+        return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
     }
 }

@@ -35,7 +35,7 @@ import { RskTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -75,6 +75,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     dateExtendedRecordIndex: number;
+    isRowFocusedAfterWarning: boolean;
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -681,7 +682,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         if (rowIndex >= 0) {
             dataGrid.focus(cellElement);
             dataGrid.editCell(rowIndex, field);
-            dataGrid.selectRowsByIndexes([rowIndex]);
+            this.isRowFocusedAfterWarning = true;
+            //After executing next two lines, the onSelectionChanged event triggers. To prevent re-calling saveTasPlans from onSelectionChanged, we use the isRowFocusedAfterWarning flag.
+            dataGrid.clearSelection();
+            dataGrid.selectRows([taskPlan], false);
+            this.isRowFocusedAfterWarning = false;
         }
     }
 
@@ -874,12 +879,21 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     dateExtendedValidation(): Promise<boolean> {
-        if (this.domain.rskData.rskType.requireCommentOnDateExtended == 'F' ) {
-            return Promise.resolve(true);
-        }
         let isDateExtendedUpdated = false;
         let index = -1;
         for (let i = 0; i < this.rskTaskPlanGridData.length; i++) {
+            if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].dateActionDue) {
+                let dateExtended = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateExtended));
+                let dateActionDue = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateActionDue));
+                if (dateExtended < dateActionDue) {
+                    this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE") + " " + this.rskTaskPlanGridData[i].taskSequence;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    setTimeout(() => {
+                        this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[i]);
+                    })
+                    return Promise.resolve(false);
+                }
+            }
             if (isNullOrUndefined(this.rskTaskPlanGridData[i].rskTaskPlanPk)) {
                 if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
@@ -888,7 +902,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             } else {
                 let rskTaskPlanPk = this.rskTaskPlanGridData[i].rskTaskPlanPk;
                 index = this.originalRskTaskPlanGridData.findIndex(taskPlan => taskPlan.rskTaskPlanPk == rskTaskPlanPk);
-                if (index == -1 || !this.rskTaskPlanGridData[index].isDateExtendedUpdated) {
+                if (index == -1 || !this.rskTaskPlanGridData[i].isDateExtendedUpdated) {
                     continue;
                 }
                 let dateExtendedValue = this.originalRskTaskPlanGridData[index].dateExtended ? dateToFrmtDate(new Date(this.originalRskTaskPlanGridData[index].dateExtended)) : null;
@@ -899,7 +913,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 }   
             }
         }
-        if (isDateExtendedUpdated) {
+        if (this.domain.rskData.rskType.requireCommentOnDateExtended == 'T' && isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.taskPlanCommon.loadComponent().then((element) => {
                 element.showReasonDateExtendedCommentModal();   
@@ -915,7 +929,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             this.rskTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
             this.saveTaskPlans();
         } else {
-            this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[this.dateExtendedRecordIndex])
+            this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[this.dateExtendedRecordIndex]);
             this.selectedRskTaskPlanRowIndex = this.dateExtendedRecordIndex;
             this.isModified = true;
         }

@@ -404,7 +404,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.showSqlDisable = true;
             this.processReport.showSqlQueryOnReport = false;
         } else {
-            this.printRelAttachDisable = false;
+            this.printRelAttachDisable = this.reportTypeList.length > 0 ? false : this.printRelAttachDisable;
             this.showSqlDisable = false;
         }
     }
@@ -527,7 +527,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     validateRequestData(): boolean {
         let isValid = true;
-        if (!this.domain.headerInfo.ncsn || !this.userData.businessUnit) {
+        if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) || !this.userData.businessUnit) {
             $log.info("Select Nonconformance before continue.");
             isValid = false;
         }
@@ -577,7 +577,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
         }
-        params.ncsn = this.domain.headerInfo.ncsn;
+        if(!isNullOrEmptyZeroAsNotNull(this.domain.headerInfo.ncsn)) {
+            params.ncsn = this.domain.headerInfo.ncsn;
+        }
         return params;
     }
 
