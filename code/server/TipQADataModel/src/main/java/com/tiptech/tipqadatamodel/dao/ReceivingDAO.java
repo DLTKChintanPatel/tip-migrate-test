@@ -4380,7 +4380,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     private void joinPortionOfGetCritariaListSQL(StringBuilder sql, String riCommCritTable, String snField) {
-        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES " + snField + " \n");
+        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES." + snField + " \n");
         sql.append("    AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
         sql.append("    AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' \n");
         sql.append("    AND RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN \n");
