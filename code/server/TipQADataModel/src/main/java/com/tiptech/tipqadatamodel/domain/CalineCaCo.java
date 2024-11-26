@@ -135,6 +135,12 @@ public class CalineCaCo  extends DomainBase {
         this.setHumanFactorContribution((String)object[38]);
         this.setCalineCaCoPk(object[39] != null ? ((BigDecimal)object[39]).longValue() : null);
         this.setSubtierSupplier((String)object[40]);
+        this.setContainImplemented(object[41] != null ? (String)object[41] : "F");
+        this.setContainPerformedBy(object[42] != null ? (String)object[42] : "");
+        this.setDateContainComplete((Date)object[43]);
+        this.setDateContainmentDue((Date)object[44]);
+        this.setContainMtsn(object[45] != null ? ((BigDecimal)object[45]).longValue() : null);
+        this.setContainAttachmentGrp(object[46] != null ? ((BigDecimal)object[46]).longValue() : null);
     }
 
 	

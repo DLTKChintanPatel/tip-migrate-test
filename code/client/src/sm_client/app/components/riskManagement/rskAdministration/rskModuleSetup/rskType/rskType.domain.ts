@@ -387,6 +387,7 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
             "useRskTypeToCaTypeRel":       "F",
             "limitTaskPlanComplete":       'N',
             "usingCaTrace":                "F",
+            "requireCommentOnDateExtended":"F",
         };
     }
 }

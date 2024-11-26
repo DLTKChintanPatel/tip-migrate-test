@@ -10644,10 +10644,6 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsFromBothOpAndSpecInstResponseDTO>('sf/getCustomElementsFromBothOpAndSpecInst', params);
     }
 
-    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
-        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
-    }
-
     getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
         return this.originalOperationGridData;
     }

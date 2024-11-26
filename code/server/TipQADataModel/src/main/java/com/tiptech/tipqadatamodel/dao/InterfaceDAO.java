@@ -561,7 +561,7 @@ public class InterfaceDAO extends BaseDAO {
 
     public void selfHealAgents(String agentServer) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
-        Date currentDate = dateUtils.getDateTime();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         sql.append(" UPDATE G_AGENT_STATUS_V SET NEXT_START_TIME = \n" +
                 ":currentDate \n" +
                 "WHERE AGENT_STATUS = :Active " +
