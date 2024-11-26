@@ -980,7 +980,7 @@ public class GageAndToolController {
 
     @RequestMapping(value = "/GTInspection/deleteToolList", method = RequestMethod.PUT)
     public BaseDTO gtDeleteToolList(@RequestBody GtAssetUsageListSaveDeleteRequestDTO req) {
-        BaseDTO resp = null;
+        BaseDTO resp = new BaseDTO();
         //this end-point is being called from generic component crit-asset-usage-entry
         try {
             if (req != null) {
@@ -988,7 +988,6 @@ public class GageAndToolController {
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            resp = new BaseDTO();
             resp.setMessage(th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -381,7 +381,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     saveToolNumUsageToDB() {
         //Save to database
         if (this.newAssetRecordedData.length > 0) {
-            this.saveDataForModulesInBD().subscribe((data: any) => {
+            this.saveDataForModulesInDB().subscribe((data: any) => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -409,7 +409,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         }
     }
 
-    saveDataForModulesInBD() {
+    saveDataForModulesInDB() {
         let params: any = {};
         if (this.module == "RI") {
             params.riResultToolUsageList = this.newAssetRecordedData;
@@ -454,7 +454,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     deleteRecordFromDB() {
         if (this.deletedAssetRecordedData.length > 0) {
-            this.deleteDataForModulesInBD().subscribe(data => {
+            this.deleteDataForModulesInDB().subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -466,7 +466,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         }
     }
 
-    deleteDataForModulesInBD() {
+    deleteDataForModulesInDB() {
         let params: any = {};
         if (this.module == "RI") {
             params.riToolUsageDTOList = this.deletedAssetRecordedData;
@@ -566,7 +566,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             "businessUnit": this.currentSelectedInspectionCriteria?.businessUnit,
         };
         params[this.inspectionSnKey] = this.inspectionSnValue;
-        this.auditTrialForModulesInBD( params ).subscribe( (data: any) =>{
+        this.auditTrialForModulesInDB( params ).subscribe( (data: any) =>{
             if ( data.message ) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -579,7 +579,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         } );
     }
 
-    auditTrialForModulesInBD(params) {
+    auditTrialForModulesInDB(params) {
         if (this.module == "RI") {
             return this.critAssetUsageEntryService.getRiAssteRecordedHistList(params).pipe(map(data => data));
         } else if (this.module == "IP") {
