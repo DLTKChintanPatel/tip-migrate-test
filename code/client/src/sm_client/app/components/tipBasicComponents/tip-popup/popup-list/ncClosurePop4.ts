@@ -190,7 +190,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "dataSourceName":       "currentPopupData",
             "bindValue":            "mtlReqFlag",
             "cssClass":             "col-sm-1",
-            "cssClassLabel":        "col-sm-4 tip-pop-box-width-30 padding-side-none",
+            "cssClassLabel":        "col-sm-4 width-percentage-30 padding-side-none",
             "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
         },
         {
