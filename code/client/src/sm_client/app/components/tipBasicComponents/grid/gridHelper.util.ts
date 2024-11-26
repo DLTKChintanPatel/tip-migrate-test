@@ -223,8 +223,9 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void): void {
+       
         isExportingCallback(true);
-        console.info( 'onExporting super' );
+        console.log( 'onExporting super', e );
 
         // expanding the date/datetime columns temporarily so that excel do not show them as ### after exporting
         const columns = e.component.getVisibleColumns();
