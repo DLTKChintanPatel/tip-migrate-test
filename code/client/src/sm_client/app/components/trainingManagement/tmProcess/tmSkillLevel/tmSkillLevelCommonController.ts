@@ -312,7 +312,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     }
 
     validFrequency(): boolean {
-        if(this.domain.currentSelectedRecord.frequencyType != 'N' && isNullOrEmpty(this.domain.currentSelectedRecord.frequency)) {
+        if(this.domain.currentSelectedRecord.frequencyType != 'N' && this.domain.currentSelectedRecord.frequency) {
              this.tipSharedService.messageDialogBoxService.show('PLEASE_ENTER_A_FREQUENCY', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
                 setTimeout(() => {
                     this.doFocus('tmSkillLevelDetail17');
