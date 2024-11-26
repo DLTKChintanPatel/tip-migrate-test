@@ -67,7 +67,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         this.clearSerialFields();
         this.serialNumberParams.numberOfSn = this.RISerialData.length;
-        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
+        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
     }
 
     clearSerialFields() {
@@ -141,7 +141,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                             });
                         }
                         this.serialNumberParams.numberOfSn = this.RISerialData.length;
-                        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
+                        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                         this.invalidInput = false;
                     }
                 });
@@ -218,7 +218,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                         };
                     }));
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
-                    this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
+                    this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                     this.invalidInput = false;
                 } else {
                     this.invalidSerialRange = true;
@@ -232,7 +232,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         if (!this.objectIsEmpty(this.currentSelectedSNRecord)) {
             this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
-            this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
+            this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
         }
     }
 

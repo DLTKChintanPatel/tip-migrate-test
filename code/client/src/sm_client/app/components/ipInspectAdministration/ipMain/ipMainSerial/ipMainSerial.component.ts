@@ -179,7 +179,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         showModal("#traceBySerial");
         this.partNumber = this.domain.inspectDetails.ipRec.partNumber;
         this.numberOfSn = this.domain.inspectDetails.serialList.length;
-        this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
         this.serialPattern = "";
         this.startSerialNum = "";
         this.endSerialNum = "";
@@ -297,7 +297,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 }
                 this.traceBySerialGridData = lodash.cloneDeep(serialsList);
                 this.numberOfSn = this.traceBySerialGridData.length;
-                this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+                this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             }
         });
     }
@@ -310,7 +310,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 }
             }
             this.numberOfSn = this.traceBySerialGridData.length;
-            this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.traceBySerialGridComponent.getGridInstance().refresh();
         
         } else {
@@ -349,7 +349,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                             });
                         }
                         this.numberOfSn = this.traceBySerialGridData.length;
-                        this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+                        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
                     }
                 });
             }

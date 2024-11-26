@@ -1528,7 +1528,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.loadIpTransactSerialNum();
         }
         this.numberOfSn = this.traceBySerialGridData.length;
-        this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
     }
 
     addSerialsFromFile () {
@@ -1641,7 +1641,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 }
             }
             this.numberOfSn = this.traceBySerialGridData.length;
-            this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;

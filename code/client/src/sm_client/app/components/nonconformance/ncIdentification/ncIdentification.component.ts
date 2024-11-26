@@ -2352,7 +2352,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
             this.traceBySerialGridData = this.traceBySerialGridData.filter(element => !this.traceBySerialGridSelectedData.includes(element.serialNumber));
             this.numberOfSn = this.traceBySerialGridData.length;
-            this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.traceBySerialGrid.getGridInstance().refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -5304,7 +5304,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
         }
         this.numberOfSn = this.traceBySerialGridData.length;
-        this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
     }
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceableElementDTO> {
