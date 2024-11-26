@@ -1053,7 +1053,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     checkFrequencyRecord(frequencyObject: FrequencyObject): boolean{
-        if (!isObjectNullOrEmpty(frequencyObject) && ((!isNullOrUndefined(frequencyObject.frequency) && frequencyObject.frequencyType != 'N') || frequencyObject.frequencyType == 'N')) {
+        if (!isObjectNullOrEmpty(frequencyObject) && ((frequencyObject.frequency && frequencyObject.frequencyType != 'N') || frequencyObject.frequencyType == 'N')) {
             return true;
         }
         else {
