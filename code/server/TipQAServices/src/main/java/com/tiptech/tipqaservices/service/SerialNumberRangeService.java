@@ -326,7 +326,7 @@ public class SerialNumberRangeService {
             }
         }
 
-        if ( isSuccessful) {
+        if ( isSuccessful ) {
             responseDTO.setSerialNumbers( serials );
         } else {
             responseDTO.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
