@@ -215,7 +215,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.ncPwAdmin.allowEditDispTaskInstructions = "F";
             this.ncPwAdmin.allowEditDescTaskPlanTemp = "F";
         }
-        if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
+        if (!this.gridCanEdit || ['WCA', 'WCL', 'CLS'].includes(this.ncRecord.ncStatus) || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
             if(this.ncRecord.ncStatus != 'WCL' || !this.gridCanEdit) {
                 this.saveCancelDisable = true;
@@ -540,7 +540,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.toolbar = this.ncTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
         gridConfig.rowDragging = {
-            allowReordering: this.gridCanEdit,
+            allowReordering: this.gridCanEdit && this.ncRecord.ncStatus !== 'WCL',
             onReorder: this.onReorderTask.bind(this),
             showDragIcons: false
         };
