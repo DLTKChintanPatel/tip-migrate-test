@@ -2352,6 +2352,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
             this.traceBySerialGridData = this.traceBySerialGridData.filter(element => !this.traceBySerialGridSelectedData.includes(element.serialNumber));
             this.numberOfSn = this.traceBySerialGridData.length;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
             this.traceBySerialGrid.getGridInstance().refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -5297,17 +5298,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     loadTraceBySerialGridData() {
         if (this.workOrder) {
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : this.workOrderSerials;
-            this.numberOfSn = this.traceBySerialGridData.length;
         } else if (this.domain.ncData.serialMaster) {
             this.traceBySerialGridData = this.domain.ncData.serialMaster;
         } else {
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
         }
-        if (this.traceBySerialGridData.length == 0) {
-            this.disOkRemoveSerialBtn = true;
-        } else {
-            this.disOkRemoveSerialBtn = false;
-        }
+        this.numberOfSn = this.traceBySerialGridData.length;
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
     }
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceableElementDTO> {
@@ -5345,6 +5342,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         };
+
+        gridConfig.onContentReady = (e) => {
+            if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;  
+            }
+        };
+
         return gridConfig;
     }
 

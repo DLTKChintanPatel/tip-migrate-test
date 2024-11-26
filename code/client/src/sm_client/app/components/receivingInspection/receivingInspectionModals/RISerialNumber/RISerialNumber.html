@@ -76,7 +76,7 @@
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button id='RISerialNumberButton3' type="button" class="btn btn-default"
+                                <button id='RISerialNumberButton3' type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn"
                                     attr.title="{{vari[0].REMOVE }}" (click)="removeSerialNum()">{{
                                     vari[0].REMOVE }} </button>
                             </div>

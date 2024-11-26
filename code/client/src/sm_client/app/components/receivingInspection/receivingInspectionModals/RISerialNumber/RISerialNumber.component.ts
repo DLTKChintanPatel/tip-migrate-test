@@ -39,6 +39,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     invalidInput: boolean;
     infoMessage: string;
     invalidSerialRangeMessage: string;
+    disOkRemoveSerialBtn: boolean;
 
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
@@ -66,6 +67,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
         this.RISerialData = this.getRiSerialData();
+        this.serialNumberParams.numberOfSn = this.RISerialData.length;
+        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
         this.clearSerialFields();
         let dataGrid = this.dataGrid.getGridInstance();
         if (dataGrid) {
@@ -185,6 +188,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                             });
                         }
                         this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
                         this.invalidInput = false;
                     }
                 });
@@ -283,6 +287,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         };
                     }));
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                    this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
                     this.invalidInput = false;
                 } else {
                     this.invalidSerialRange = true;
@@ -296,6 +301,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         if (!this.objectIsEmpty(this.currentSelectedSNRecord)) {
             this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
+            this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
         }
     }
 
@@ -315,7 +321,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                 this.currentSelectedSNRecord  = e.component.getSelectedRowsData()[0];  
             }
         };
-        
+
         return gridConfig;
     }
 

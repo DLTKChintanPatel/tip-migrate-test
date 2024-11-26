@@ -1203,6 +1203,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 }
             }
             this.numberOfSn = this.traceBySerialGridData.length;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
             this.isSerialRemoved = true;
             this.traceBySerialDataGrid.getGridInstance().refresh();
         } else {
@@ -2477,11 +2478,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
         }
         this.numberOfSn = this.traceBySerialGridData.length;
-        if (this.numberOfSn == 0) {
-            this.disOkRemoveSerialBtn = true;
-        } else {
-            this.disOkRemoveSerialBtn = false;
-        }
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0 ? true : false;
     }
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceSerialGridRecod> {
