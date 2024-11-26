@@ -503,12 +503,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.saveButtonClick();
                 }
             };
-            e.editorOptions.onValueChanged = (args: any) => {
-                if(!isNullOrUndefined(e.dataField)) {
-                    e.setValue(args.value);
-                    this.isRowUpdated = true;
-                }
-            };
+            if (e.parentType != 'headerRow') {
+                e.editorOptions.onValueChanged = (args: any) => {
+                    if(!isNullOrUndefined(e.dataField)) {
+                        e.setValue(args.value);
+                        this.isRowUpdated = true;
+                    }
+                };
+            }
         };
 
         gridConfig.onEditingStart = (e) =>{
@@ -565,6 +567,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         gridConfig.onCellPrepared = (e) =>{
+            $log.info('onCellPrepared', e);
             if (e.rowType == "data") {
                 if (e.column.dataField === 'inspectComplete') {
                     if (e.data.taskPlanType.toLowerCase() == "i" || e.data.taskPlanType.toLowerCase() == "b") {
@@ -717,12 +720,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    saveButtonClick(continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
+    saveButtonClick(isSaveButtonClicked: boolean = false): void {
         if (!this.recordIsViewOnly) {
             this.performActionBasedOnSetup = true;
             let dataGrid = this.ncTaskPlanGrid.getGridInstance();
             dataGrid.saveEditData().then(() => {
-                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo, false, false, true).then(() => {
+                this.saveTaskPlans(false, false, false, false, false, false, isSaveButtonClicked).then(() => {
                     if (this.validFail == false) {
                         if (this.ncRecord.ncStatus == 'CLS') {
                             let params = {
@@ -1950,7 +1953,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     refreshMapsource() {
         this.mapSource = new DataSource({
-            "store":    this.ncTaskPlanGridData.slice(),
+            "store":    this.ncTaskPlanGridData? this.ncTaskPlanGridData.slice() : [],
             "paginate": false
         });
     }
