@@ -492,7 +492,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
 
-            this.disOkRemoveSerialBtn = e.component.getSelectedRowKeys().length == 0 ? true : false;
+            this.disOkRemoveSerialBtn = e.component.getSelectedRowKeys().length == 0;
         };
 
         //gridConfig.height = 200;
@@ -1686,7 +1686,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.rangeStart = "";
         this.rangeEnd = "";
         this.totalSerialAssign = 0;
-        this.disOkRemoveSerialBtn = this.totalSerialAssign == 0 ? true : false;
+        this.disOkRemoveSerialBtn = this.totalSerialAssign == 0;
         this.proceedNoUid = false;
         this.rangeLotQty = ( this.isPhantomPart ) ? ( this.headerData.phantomQty * this.workOrderData.orderQty ) : this.workOrderData.orderQty;
         this.assignableSerialLotQty = this.getSerialQtyToAssign();

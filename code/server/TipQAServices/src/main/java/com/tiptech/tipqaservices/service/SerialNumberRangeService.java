@@ -952,13 +952,15 @@ public class SerialNumberRangeService {
                 }
                 break;
             case "G":
+                //We are suppressing duplicate serials and showing different message from now, that is why messagecode 4 is being skipped for SN>Serial Assign screen.
+                /*
                 List<String> duplicateSerials = gSerialAssignDAO.checkForDuplicateSerials( session, serials, req.getSnUniqueOrSnPn(), req.getPartNumber(), req.getBusinessUnit() );
                 if ( !duplicateSerials.isEmpty() ) {
                     isSuccessful = false;
                     messageCode = 4;
                     errMessage = "SERIAL_ALREADY_EXISTS";
                     return;
-                }
+                }*/
                 break;
             case "GCUST":
                 serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, req.getSnUniqueOrSnPn(), req.getPartNumber(), buList );
