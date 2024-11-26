@@ -580,6 +580,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(chsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -613,6 +614,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 } else {
                     this.domain.recordLockStatusMessage = '';
                     this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                 }
                 this.setReassignButton();
                 return result;
@@ -997,9 +1001,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = this.dataSegmentElementModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataSegmentElementModified();
     }
 
     dataSegmentElementModified(): void {
@@ -1476,5 +1485,31 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
             element.openPopup5Why(params);
          });
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+        this.domain.isRecordRefreshing = true;
+
+        let request: ChRecordGetRequestDTO = {
+            "loginId":        self.userData.loginId,
+            "businessUnit":   self.userData.businessUnit,
+            "chsn":           this.domain.chResults[this.domain.currentChRecordIndex].chsn,
+            "chnumber":       this.domain.chResults[this.domain.currentChRecordIndex].chNumber,
+            "securityGroups": self.userData.securityGroups,
+            "isChViewOnly":   this.domain.chResults[this.domain.currentChRecordIndex].isChViewOnly
+        };
+        this.complainthandlingservice.getChRecord(request)
+            .subscribe(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setChData(data);
+                    this.setHeaderInfo(data.chRecord);
+                    this.domain.setChType(data.chRecord.chType);
+                    this.domain.chTypeObject = data.chTypeObject;
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+        });
     }
 }

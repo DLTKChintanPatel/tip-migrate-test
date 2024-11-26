@@ -88,8 +88,9 @@ export class GItemMaster {
     allowDupLlForAQty?: string;
     allowDupLlForQty?: number;
     receivingOpportunityCount?: number;
-    lifeLimitDays?: number;
     dfltLocationAccept?: string;
+    partType?: string;
+    revision?: number;
 
     // Non db fields
     itemMakeBoolean?: boolean;
@@ -102,4 +103,5 @@ export class GItemMaster {
     manufacturingPlanRequired?: string;
     intervalControlledItem?: string;
     availableForMtbfReporting?: string;
+    lifeLimitDays?: number;
 }

@@ -120,7 +120,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -398,6 +398,12 @@ public class RiskManagementService extends BaseDAO {
         resultPair = validationService.validateCustomer(session, rskRecord.getCustomerNumber(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
+        }
+
+        validation = ValidationType.fromString(rskTypeHist.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(rskRecord.getCustomerNumber(), rskRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerName", validation.getText());
         }
     }
 
@@ -1512,6 +1518,10 @@ public class RiskManagementService extends BaseDAO {
 
     private void updateTaskPlan(RskTaskPlanDTO taskPlanFromReq, RskTaskPlan taskPlanOrig, RskTypeHist rskType, String loginId, RskTaskPlan priorTaskPlan) { //NOPMD
         Date dateToday = dateUtils.getCurrentUTCDate();
+
+        if(isNull(taskPlanFromReq.getDateExtended())){
+            taskPlanFromReq.setReasonDateExtended("");
+        }
 
         // Clear escalation fields on clear of assignedTo field
         if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {

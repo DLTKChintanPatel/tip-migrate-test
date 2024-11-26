@@ -28,7 +28,7 @@ export class DmWhereUsedService {
             {
 				"id":	     'dmWhereUsedGrid2',
                 "alignment": 'center',
-                "dataField": 'moduleType',
+                "dataField": 'whereUsedModule',
                 "caption":   lang['MODULE_CODE']
             },
             {

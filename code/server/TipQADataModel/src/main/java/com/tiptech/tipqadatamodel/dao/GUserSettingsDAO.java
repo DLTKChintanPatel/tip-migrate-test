@@ -10,15 +10,16 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.engine.jdbc.ClobProxy;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaDelete;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaDelete;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
@@ -96,7 +97,7 @@ public class GUserSettingsDAO extends BaseDAO{
             // rjw: saving as hibernate, we need to convert to clob
 //                Clob clob = new SerialClob(ldata.toCharArray());
 //                gUserSettings.setLData(clob);
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+            Clob clob = ClobProxy.generateProxy(ldata);
 
             gUserSettings.setLData(clob);
             session.save(gUserSettings);
@@ -188,7 +189,7 @@ public class GUserSettingsDAO extends BaseDAO{
                 gUserSettings.setSpecificName(SplitterSpecificName);
                 gUserSettings.setSData(configName);
                 gUserSettings.setVersion(Version);
-                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+                Clob clob = ClobProxy.generateProxy(ldata);
                 gUserSettings.setLData(clob);
                 session.save(gUserSettings);
                 return true;
@@ -393,7 +394,7 @@ public class GUserSettingsDAO extends BaseDAO{
         gUserSettings.setSpecificName(specificName);
         gUserSettings.setSData(configName);
         gUserSettings.setVersion(version);
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+        Clob clob = ClobProxy.generateProxy(ldata);
         gUserSettings.setLData(clob);
         return gUserSettings;
     }

@@ -20,7 +20,7 @@ public class ItemMasterHoldDAO extends BaseDAO {
     
     public GItemMasterHold getItemMasterOnHold(String partNumber, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("select * from G_ITEM_MASTER_HOLD ");
+        sb.append("select G_ITEM_MASTER_HOLD.* from G_ITEM_MASTER_HOLD ");
         sb.append("where (PART_NUMBER = :partNumber) ");
         sb.append("and (BUSINESS_UNIT in :businessUnits) ");
         sb.append("and (PART_IS_ON_HOLD = 'T')");

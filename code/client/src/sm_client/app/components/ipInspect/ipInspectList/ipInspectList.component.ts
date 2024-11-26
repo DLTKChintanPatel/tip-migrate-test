@@ -29,6 +29,7 @@ import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/i
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     templateUrl: './ipInspectList.html',
@@ -106,10 +107,11 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.disabledMessage = null;
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
-
-        if (this.tipSharedService.stateInfoService.stateInfo?.currentStateParams) {
-            this.passedQuery = this.tipSharedService.stateInfoService.stateInfo.currentStateParams;
+        
+        if (this.tipSharedService.uiRouter.globals.params.data) {
+            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
         }
+        
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
         this.ipListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_GENERIC_NAME;
@@ -164,6 +166,14 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         // this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
         //     this.domain.dispatchEvent('PREP_QUERYBUILDER', this.queryArg);
         // });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.refreshList();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshList();
+            this.domain.isRecordRefreshing = false;
+        }
     }
 
     ngAfterViewInit(): void {
@@ -180,8 +190,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.domain.setCurrentRecordIndex.bind(this.domain)
         );
 
-        this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
         setTimeout(() => {
+            this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
             this.loadPivotGrid = true;
             this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
             this.updatePivotDataSource();
@@ -213,6 +223,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 } );
             })
         }
+
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex].ipsn);
     }
 
     ngOnDestroy(): void {
@@ -508,5 +520,25 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.currentIpInspectInspectionGridData, columns, [ 'IP_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
+    }
+
+    checkRecordLockStatusForRefreshingList(lockSn) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "IP"
+        };
+        return firstValueFrom(this.ipInspectService.recordLockStatus(params)).then( data => {
+            if (data) {
+                if (!(data.isLocked && data.lockedBy != this.userData.loginId) && !(data.isLocked && data.lockedBy == this.userData.loginId) && previouslock) {
+                    this.domain.isRecordRefreshing = true;
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
+                }
+                return data;
+            }
+            return null;
+        });
     }
 }

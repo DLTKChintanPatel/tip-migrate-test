@@ -107,7 +107,6 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
             } else {
                 let modifiedData = data.recordLockList.map(row => {
                     row.lockDateValue = dateToFrmtDateDetailed(row.lockDate);
-                    row.recordLockedValue = row.recordLocked == 'T' ? true : false;
                     row.lockedForOfflineValue = row.lockedForOffline == 'T' ? true : false;
                     return row;
                 });

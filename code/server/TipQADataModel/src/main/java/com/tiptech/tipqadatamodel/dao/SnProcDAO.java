@@ -22,7 +22,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -34,7 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -107,7 +107,7 @@ public class SnProcDAO extends BaseDAO {
 //        sb.append( "        	      from SN_SETUP  " );
 //        sb.append( "		     where BUSINESS_UNIT = :BUSINESS_UNIT) " );
 //
-//        SQLQuery query = session.createSQLQuery( sb.toString() );
+//        SQLQuery query = session.createNativeQuery( sb.toString() );
 //        query.addEntity( SnSetup.class );
 //        query.setParameter( "BUSINESS_UNIT", businessUnit );
 //        SnSetup snSetup = (SnSetup) query.uniqueResult();
@@ -1157,6 +1157,8 @@ public class SnProcDAO extends BaseDAO {
 
             for ( GSerialAssign gSerialAssign : request ) {
                 if ( !isNull( gSerialAssign ) ) {
+                    String partNumberAssociatedToSerial = gSerialAssign.getPartNumber();
+                    gSerialAssign.setPartNumber(partNumber);
                     gSerialAssign.setFromHost(busUnit.getActivateOutSnAssignments());
                     saveGSerialAssign( gSerialAssign, false );
 
@@ -1194,24 +1196,18 @@ public class SnProcDAO extends BaseDAO {
                     }
 
                     //get SN_UPPER_LEVEL TRANSACTION
-                    SnUpperLevel originalSnUpper = itemDAO.getPnBySnUpperLevel( businessUnit, gSerialAssign.getSerialnum() );
+                    SnUpperLevel originalSnUpper = itemDAO.getSnUpperLevel( businessUnit, partNumberAssociatedToSerial, gSerialAssign.getSerialnum(), false);
                     SnUpperLevel newSnUpperLevel = new SnUpperLevel();
                     if ( originalSnUpper != null ) {
                         BeanUtils.copyProperties( originalSnUpper, newSnUpperLevel );
-                        if ( !originalSnUpper.getUlPartNumber().equals( partNumber ) ) {
-                            originalSnUpper.setRStatus( "I" );
-
-                            newSnUpperLevel.setUlPartNumber( partNumber );
-                            newSnUpperLevel.setSnUpperLevelPk( 0 );
-                            newSnUpperLevel.setWorkOrder( workOrder );
-                            BigDecimal newRev = new BigDecimal( ( newSnUpperLevel.getUlRev().intValue() ) ).add( new BigDecimal( "1.001" ) );
-                            newSnUpperLevel.setUlRev( newRev );
-                            newSnUpperLevel.setDeviceApproved( "F" );
-                            newSnUpperLevel.setIsConfigComplete( "F" );
-
-                            snUpperLevelDAO.saveOrUpdateSnUpperLevel( originalSnUpper );
-                            snUpperLevelDAO.saveOrUpdateSnUpperLevel( newSnUpperLevel );
-                        }
+                        originalSnUpper.setRStatus( "I" );
+                        newSnUpperLevel.setUlPartNumber( partNumber );
+                        newSnUpperLevel.setSnUpperLevelPk( 0 );
+                        newSnUpperLevel.setWorkOrder( workOrder );
+                        BigDecimal newRev = new BigDecimal( ( newSnUpperLevel.getUlRev().intValue() ) ).add( new BigDecimal( "1.001" ) );
+                        newSnUpperLevel.setUlRev( newRev );
+                        snUpperLevelDAO.saveOrUpdateSnUpperLevel( originalSnUpper );
+                        snUpperLevelDAO.saveOrUpdateSnUpperLevel( newSnUpperLevel );
                     }
                 }
             }

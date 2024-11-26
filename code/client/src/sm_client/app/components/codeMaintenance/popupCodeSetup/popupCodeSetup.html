@@ -38,7 +38,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-sm-12">
+        <div class="col-sm-5">
             <fieldset>
                 <legend>
                     <div class="pull-left">
@@ -50,6 +50,11 @@
                     </div>
                 </legend>
             </fieldset>
+        </div>
+        <div class="col-sm-2">
+            <button id='popupCodeSetupButton6' type="button" class="btn btn-primary" title="{{vari[0].SET_DEFAULT}}" 
+            [disabled]="screenIsViewOnly || !selectedPopupCode?.codeId" [hidden]="displayActiveRecords == 'F'"
+            (click)="setDefault()">{{ vari[0].SET_DEFAULT}}</button>
         </div>
     </div>
     <div class="row margin-btn-rows">

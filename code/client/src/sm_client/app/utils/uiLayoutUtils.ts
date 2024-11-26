@@ -107,6 +107,9 @@ class UiLayoutUtils {
                         viewElement.attachmentBarComponent = null;
                         viewElement.dataGrid = null;
                     }
+                    if(viewElement.checkBoxGroupOptions && viewElement.checkBoxGroupOptions.length > 0) {
+                        viewElement.checkBoxGroupOptions = this.getViewWithoutDataSources(viewElement.checkBoxGroupOptions);
+                    }
                     viewWithoutDataSources.push(viewElement);
                 }
             }
@@ -194,11 +197,22 @@ class UiLayoutUtils {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
                     if (temp[i]) {
                         lookUpMap.set(temp[i].id, temp[i]);
+                        if (temp[i].elementType == 'checkboxgroup') {
+                           this.addViewDataIntoLookUpMap(lookUpMap, temp[i].checkBoxGroupOptions);
+                        }
                     }
                 }
             }
         }
         return lookUpMap;
+    }
+
+    addViewDataIntoLookUpMap(lookUpMap: Map<string|number, TipQaUiElement>, views: TipQaUiElement[]) {
+        if (views) {
+            views.forEach(element => {
+                lookUpMap.set(element.id, element);
+            });
+        }
     }
 
     // disable changing the validation Icon shown in UI configuration screen

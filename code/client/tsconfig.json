@@ -33,8 +33,7 @@
     "types": [
       "angular",
       "wicg-file-system-access",
-	  "jquery", 
-	  "summernote"
+	  "jquery"
     ], 
     "lib": [
       "ESNext",

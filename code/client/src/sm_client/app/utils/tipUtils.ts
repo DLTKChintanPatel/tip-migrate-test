@@ -1,7 +1,10 @@
 import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
-import {isNullOrEmpty} from "./objectUtils";
+import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { dateToFrmtDate } from "./dateUtils";
+import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -17,8 +20,9 @@ export function getVariMessage(vari, keyFori18nTranslation) {
     return translatedi18nPropertyValue;
 }
 
-export function getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
-    let supplierParamObj: any = {};
+export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean, 
+    includeInternalContact: boolean, forceCloseWhenNoData: boolean): SupplierRestrictOptions {
+    let supplierParamObj: SupplierRestrictOptions = {};
     if (!supplierRestricted) {
         return supplierParamObj;
     }
@@ -177,12 +181,12 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     setter(dataGrid.state());
 }
 
-export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string, 
+export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number, 
     attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
         paramTypeCode: paramTypeCode,
         partAssetNum: partAssetNum,
-        critTaskSerial: critTaskSerial,
+        critTaskSerial: critTaskSerial?.toString(),
         attachBarName: attachBarName,
         seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
     };
@@ -198,3 +202,65 @@ export function isTraceableElement(element: string): boolean {
 
     return false;
 }
+
+export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
+    elementList.forEach(element => {
+        if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
+            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        }
+    });
+    return params;
+}
+
+export function viewMoreViewLessFeature (container: any, options: any, columnName: string, maxLength: number) {
+    // Function to update the content in the grid based on the state
+    const updateContent = () => {
+        let content = options.data[columnName];
+        if (isNullOrUndefined(content)) {
+            content = '';
+        }
+        const rowData = options.data;
+        container.innerHTML = '';
+        const isExpanded = rowData.isExpanded;
+        const displayText = isExpanded ? content : content.slice(0, maxLength);
+        const textElement = document.createElement('span');
+        textElement.style.whiteSpace = 'pre-wrap';
+        textElement.textContent = displayText;
+        container.append(textElement);
+
+        if (content.length > maxLength) {
+            const toggleLink = document.createElement('a');
+            toggleLink.style.marginLeft = '5px';
+            toggleLink.style.setProperty("color", "#000000", "important");
+            toggleLink.style.textDecoration = 'underline';
+            toggleLink.innerText = isExpanded ? 'View Less' : 'View More';
+            toggleLink.href = '#';
+            toggleLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                rowData.isExpanded = !rowData.isExpanded;
+                updateContent();
+            });
+            container.append(toggleLink);
+        }
+    };
+
+    updateContent();
+}
+
+export function prepareSingularMessage(notFoundFieldLabels: string[], vari: any): string {
+    let warningMessage = '';
+    if (notFoundFieldLabels.length > 1) {
+        let fieldList = '';
+        notFoundFieldLabels.forEach(fieldLabel => {
+            fieldList += "\t\t" + fieldLabel + '\n';
+        });
+        fieldList += '\n';
+        let multiFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        warningMessage = multiFieldMessage.replace("%1%", fieldList);
+    } else {
+        let singleFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        warningMessage = singleFieldMessage.replace("%1%", notFoundFieldLabels[0]);
+    }
+    return warningMessage;
+}
+

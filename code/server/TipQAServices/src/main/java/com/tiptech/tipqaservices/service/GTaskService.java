@@ -217,7 +217,7 @@ public class GTaskService {
 //        // rjw 5/2/18: Changes here need to be reviewed for changes also in
 //        //  nonconformanceService.processGToCLS
 //        Nonconform gResponse = null;
-//        if(nonconformanceService.hastaskPlan(ncRecord, gTypeHist)){
+//        if(nonconformanceService.hasTaskPlan(ncRecord, gTypeHist)){
 //            if(nonconformanceService.isTaskPlansCompleted(ncRecord)){
 //                if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
 //                    gRecord.setGWhoResp(ncRecord.getGInspector());
@@ -277,6 +277,7 @@ public class GTaskService {
 //            setNextEscalationDate(gTaskPlanDTO, gTypeHist, request.getBusinessUnit());
         }else if(isNull(gTaskPlanDTO.getDateExtended())){
             gTaskPlanDTO.setExtendedBy(null);
+            gTaskPlanDTO.setReasonDateExtended("");
         }
         
         //Chnage in date Action

@@ -88,10 +88,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -994,7 +994,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
                                                                      boolean forAssigned) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT CH_SERIAL_MASTER.* \n");
         sql.append("FROM CH_SERIAL_MASTER \n");
         sql.append("WHERE \n");
         if(forAssigned) {
@@ -1269,6 +1269,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
 
         logger.debug(sql.toString());
+
+        sql.append(" ORDER BY CH_IDENTIFICATION.CH_IDENTIFICATION_PK \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         if(limit > 0L) {

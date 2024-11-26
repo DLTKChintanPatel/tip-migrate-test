@@ -37,6 +37,7 @@ public class CustomElementDataDTO {
     private long GUiElementsFk;
     private Long pieceSequence;
     private boolean isNewPieceDataRow;
+    private long docRevision;
 
     public String getTextValue() {
         return textValue;
@@ -150,4 +151,11 @@ public class CustomElementDataDTO {
         this.isNewPieceDataRow = isNewPieceDataRow;
     }
 
+    public long getDocRevision() {
+        return docRevision;
+    }
+
+    public void setDocRevision(long docRevision) {
+        this.docRevision = docRevision;
+    }
 }

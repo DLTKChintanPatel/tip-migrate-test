@@ -1,0 +1,258 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2024
+    mods by: Enosis
+       date: 09/26/2024
+   versions: 10.19
+      issue: 2222448
+       desc: Create the following tables if not exist
+			- NC_GENERIC_POP7
+			- CA_CONCLUSION_POPUP
+			- CA_CONCLUSION_POPUP_HIST
+			- NC_FAILURE_LEVEL_POPUP
+			- NC_FAILURE_LEVEL_POPUP_HIST
+			- NC_GENERIC_POP10
+*/
+
+DECLARE @filename varchar(10);
+DECLARE @res int
+DECLARE @ex int
+
+SELECT @filename = 'm240926b';
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
+IF @res = 1
+BEGIN
+	PRINT 'skipped ' + @filename;
+	RETURN;
+END;
+
+ELSE
+BEGIN
+	PRINT 'execute ' + @filename;
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	
+	-- NC_GENERIC_POP7
+	SET @ex = dbo.tableExists('NC_GENERIC_POP7');
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE NC_GENERIC_POP7 (
+			NCSN numeric(10,0) NOT NULL,
+			NC_LETTER nvarchar(2) NOT NULL,
+			LINE_NUMBER numeric(10,0) NOT NULL,
+			SKETCH_REQ nvarchar(1) NOT NULL,
+			DES_CHG_REQ nvarchar(1) NOT NULL,
+			W_O_REQ nvarchar(1) NOT NULL,
+			W_O_NUMBER nvarchar(10) NULL,
+			MAJOR_MINOR nvarchar(7) NULL,
+			CODE nvarchar(2) NULL,
+			HOURS numeric(10,2) NULL,
+			COST numeric(10,2) NULL,
+			SUPPLIER_RESP nvarchar(1) NULL,
+			SUPPLIER nvarchar(30) NULL,
+			PO_NUMBER nvarchar(20) NULL,
+			PO_LINE numeric(10,0) NULL,
+			SITE_CODE nvarchar(1) NULL,
+			INSPECTION_CODE nvarchar(1) NULL,
+			NC_LETTER_ORD numeric(10,0) NULL,
+			BUSINESS_UNIT nvarchar(3) NOT NULL,
+			NC_GENERIC_POP7_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+			CONSTRAINT NC_GENERIC_POP7_PK PRIMARY KEY (NC_GENERIC_POP7_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('NC_GENERIC_POP7', 'NCGENERICPOP7001');
+	IF @ex < 1
+	BEGIN
+	    CREATE UNIQUE NONCLUSTERED INDEX NCGENERICPOP7001 ON NC_GENERIC_POP7 (NCSN ASC, NC_LETTER ASC, LINE_NUMBER ASC, BUSINESS_UNIT ASC);
+	END;
+
+
+	-- CA_CONCLUSION_POPUP
+	SET @ex = dbo.tableExists('CA_CONCLUSION_POPUP');
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE CA_CONCLUSION_POPUP (
+			CASN numeric(10,0) NOT NULL,
+			REVISION numeric(10,0) NOT NULL,
+			BUSINESS_UNIT nvarchar(3) NOT NULL,
+			WHO_MODIFIED nvarchar(8) NULL,
+			DATE_MODIFIED datetime NULL,
+			VALIDATION_REQUIRED nvarchar(6) NULL,
+			VERIFIED nvarchar(6) NULL,
+			CA_EFFECTIVITY_REQUIRED nvarchar(6) NULL,
+			ADVERSE_EFFECT_ON_DEVICE nvarchar(6) NULL,
+			COMMENTS_MTSN numeric(10,0) NULL,
+			ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			CA_CONCLUSION_POPUP_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+			CONSTRAINT CA_CONCLUSION_POPUP_PK PRIMARY KEY (CA_CONCLUSION_POPUP_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('CA_CONCLUSION_POPUP', 'CA_CONCLUSION_POPUP001');
+	IF @ex < 1
+	BEGIN
+	    CREATE UNIQUE NONCLUSTERED INDEX CA_CONCLUSION_POPUP001 ON CA_CONCLUSION_POPUP (CASN ASC, BUSINESS_UNIT ASC);
+	END;
+
+		
+    -- CA_CONCLUSION_POPUP_HIST
+	SET @ex = dbo.tableExists('CA_CONCLUSION_POPUP_HIST');
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE CA_CONCLUSION_POPUP_HIST (
+			CASN numeric(10,0) NOT NULL,
+			REVISION numeric(10,0) NOT NULL,
+			BUSINESS_UNIT nvarchar(3) NOT NULL,
+			WHO_MODIFIED nvarchar(8) NULL,
+			DATE_MODIFIED datetime NULL,
+			VALIDATION_REQUIRED nvarchar(6) NULL,
+			VERIFIED nvarchar(6) NULL,
+			CA_EFFECTIVITY_REQUIRED nvarchar(6) NULL,
+			ADVERSE_EFFECT_ON_DEVICE nvarchar(6) NULL,
+			COMMENTS_MTSN numeric(10,0) NULL,
+			ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			CA_CONCLUSION_POPUP_PK numeric(10,0) NULL,
+			CA_CONCLUSION_POPUP_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+			CONSTRAINT CA_CONCLUSION_POPUP_HIST_PK PRIMARY KEY (CA_CONCLUSION_POPUP_HIST_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('CA_CONCLUSION_POPUP_HIST', 'CA_CONCLUSION_POPUP_HIST001');
+	IF @ex < 1
+	BEGIN
+	    CREATE UNIQUE NONCLUSTERED INDEX CA_CONCLUSION_POPUP_HIST001 ON CA_CONCLUSION_POPUP_HIST (CASN ASC, REVISION ASC, BUSINESS_UNIT ASC);
+	END;
+
+		
+    -- NC_FAILURE_LEVEL_POPUP
+	SET @ex = dbo.tableExists('NC_FAILURE_LEVEL_POPUP');
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE NC_FAILURE_LEVEL_POPUP (
+			NCSN numeric(10,0) NOT NULL,
+			NC_LETTER nvarchar(2) NOT NULL,
+			LINE_NUMBER numeric(10,0) NOT NULL,
+			NC_LETTER_ORD numeric(10,0) NULL,
+			BUSINESS_UNIT nvarchar(3) NOT NULL,
+			SUB_LVL_SERIALNUM nvarchar(40) NULL,
+			SUB_LVL_PART_NUMBER nvarchar(50) NULL,
+			SUB_LVL_DEFECT_CODE nvarchar(8) NULL,
+			SUB_LVL_CAUSE_CODE nvarchar(3) NULL,
+			SUB_LVL_FAILURE_MTSN numeric(10,0) NULL,
+			SUB_LVL_ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			SUB_LVL_FAILURE_REVISED nvarchar(1) NULL,
+			COMP_LVL_PART_NUMBER nvarchar(50) NULL,
+			COMP_LVL_DEFECT_CODE nvarchar(8) NULL,
+			COMP_LVL_REF_DESIGNATOR nvarchar(15) NULL,
+			COMP_LVL_DATE_CODE nvarchar(20) NULL,
+			COMP_LVL_FAULT_CORRECTED nvarchar(1) NOT NULL,
+			COMP_LVL_FAILURE_MTSN numeric(10,0) NULL,
+			COMP_LVL_ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			COMP_LVL_FAILURE_REVISED nvarchar(1) NULL,
+			ADD_COMMENTS_MTSN numeric(10,0) NULL,
+			ADD_ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			ADD_COMMENTS_REVISED nvarchar(1) NULL,
+			REVISION numeric(10,0) NOT NULL,
+			WHO_MODIFIED nvarchar(8) NULL,
+			DATE_MODIFIED datetime NULL,
+			NC_FAILURE_LEVEL_POPUP_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+			CONSTRAINT NC_FAILURE_LEVEL_POPUP_PK PRIMARY KEY (NC_FAILURE_LEVEL_POPUP_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('NC_FAILURE_LEVEL_POPUP', 'NC_FAILURE_LEVEL_POPUP001');
+	IF @ex < 1
+	BEGIN
+	    CREATE UNIQUE NONCLUSTERED INDEX NC_FAILURE_LEVEL_POPUP001 ON NC_FAILURE_LEVEL_POPUP (NCSN ASC, NC_LETTER ASC, LINE_NUMBER ASC, BUSINESS_UNIT ASC);
+	END;
+
+		
+    -- NC_FAILURE_LEVEL_POPUP_HIST
+	SET @ex = dbo.tableExists('NC_FAILURE_LEVEL_POPUP_HIST');
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE NC_FAILURE_LEVEL_POPUP_HIST (
+			NCSN numeric(10,0) NOT NULL,
+			NC_LETTER nvarchar(2) NOT NULL,
+			LINE_NUMBER numeric(10,0) NOT NULL,
+			NC_LETTER_ORD numeric(10,0) NULL,
+			BUSINESS_UNIT nvarchar(3) NOT NULL,
+			SUB_LVL_SERIALNUM nvarchar(40) NULL,
+			SUB_LVL_PART_NUMBER nvarchar(50) NULL,
+			SUB_LVL_DEFECT_CODE nvarchar(8) NULL,
+			SUB_LVL_CAUSE_CODE nvarchar(3) NULL,
+			SUB_LVL_FAILURE_MTSN numeric(10,0) NULL,
+			SUB_LVL_ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			SUB_LVL_FAILURE_REVISED nvarchar(1) NULL,
+			COMP_LVL_PART_NUMBER nvarchar(50) NULL,
+			COMP_LVL_DEFECT_CODE nvarchar(8) NULL,
+			COMP_LVL_REF_DESIGNATOR nvarchar(15) NULL,
+			COMP_LVL_DATE_CODE nvarchar(20) NULL,
+			COMP_LVL_FAULT_CORRECTED nvarchar(1) NOT NULL,
+			COMP_LVL_FAILURE_MTSN numeric(10,0) NULL,
+			COMP_LVL_ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			COMP_LVL_FAILURE_REVISED nvarchar(1) NULL,
+			ADD_COMMENTS_MTSN numeric(10,0) NULL,
+			ADD_ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			ADD_COMMENTS_REVISED nvarchar(1) NULL,
+			REVISION numeric(10,0) NOT NULL,
+			WHO_MODIFIED nvarchar(8) NULL,
+			DATE_MODIFIED datetime NULL,
+			NC_FAILURE_LEVEL_POPUP_PK numeric(10,0) NULL,
+			NC_FAILURE_LEVEL_POP_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+			CONSTRAINT NC_FAILURE_LEVEL_POP_HIST_PK PRIMARY KEY (NC_FAILURE_LEVEL_POP_HIST_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('NC_FAILURE_LEVEL_POPUP_HIST', 'NC_FAILURE_LEVEL_POPUP_HIST001');
+	IF @ex < 1
+	BEGIN
+	    CREATE UNIQUE NONCLUSTERED INDEX NC_FAILURE_LEVEL_POPUP_HIST001 ON NC_FAILURE_LEVEL_POPUP_HIST (NCSN ASC, NC_LETTER ASC, LINE_NUMBER ASC, BUSINESS_UNIT ASC, REVISION ASC);
+	END;
+
+		
+    -- NC_GENERIC_POP10
+	SET @ex = dbo.tableExists('NC_GENERIC_POP10');
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE NC_GENERIC_POP10 (
+			NCSN numeric(10,0) NOT NULL,
+			NC_LETTER nvarchar(2) NOT NULL,
+			LINE_NUMBER numeric(10,0) NOT NULL,
+			NC_LETTER_ORD numeric(10,0) NULL,
+			INHERENT nvarchar(1) NULL,
+			INDUCED nvarchar(1) NULL,
+			[UNKNOWN] nvarchar(1) NULL,
+			CRITICAL nvarchar(1) NULL,
+			MAJOR nvarchar(1) NULL,
+			MINOR nvarchar(1) NULL,
+			COMP_ANALYSIS nvarchar(1) NULL,
+			POST_MORTUM_CODE nvarchar(5) NULL,
+			FAILURE nvarchar(1) NULL,
+			ELAPSED_TIME_IN numeric(5,0) NULL,
+			ELAPSED_TIME_OUT numeric(5,0) NULL,
+			FIELD_A nvarchar(20) NULL,
+			FIELD_B nvarchar(20) NULL,
+			FIELD_C nvarchar(20) NULL,
+			FIELD_D nvarchar(20) NULL,
+			FIELD_E nvarchar(20) NULL,
+			BUSINESS_UNIT nvarchar(3) NOT NULL,
+			NC_GENERIC_POP10_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+			CONSTRAINT NC_GENERIC_POP10_PK PRIMARY KEY (NC_GENERIC_POP10_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('NC_GENERIC_POP10', 'NCGENERICPOP10001');
+	IF @ex < 1
+	BEGIN
+	    CREATE UNIQUE NONCLUSTERED INDEX NCGENERICPOP10001 ON NC_GENERIC_POP10 (NCSN ASC, NC_LETTER ASC, LINE_NUMBER ASC, BUSINESS_UNIT ASC);
+	END;
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+	EXECUTE update_end_step @p_update_filename = @filename;
+END;
+GO

@@ -66,7 +66,7 @@ public class ConnectToDatabaseController implements Initializable {
         newWindow.initOwner(window);
 
         newWindow.setTitle("Connect to a database");
-        Image icon = new Image("/Images/TIPQA.png");
+        Image icon = new Image("/Images/DeltekTip.png");
         if (icon != null) {
             newWindow.getIcons().add(icon);
         }

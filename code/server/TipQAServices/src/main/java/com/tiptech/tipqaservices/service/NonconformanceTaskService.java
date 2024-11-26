@@ -182,7 +182,6 @@ public class NonconformanceTaskService {
         boolean priorTaskCompleted = false;
         List<NcTaskPlanDTO> selectedTaskPlansForPriorTaskCompleteEmail = new ArrayList<>();
         List<NcTaskPlan> selectedTaskPlansForAssignedEmail = new ArrayList<>();
-        ncTaskPlans.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence));
         
         for(NcTaskPlanDTO ncTaskPlanDTO: ncTaskPlans){
             boolean isNew = !ncTaskPlanDTO.isIsExistInDb();
@@ -353,7 +352,7 @@ public class NonconformanceTaskService {
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceService.processNcToCLS
         Nonconform ncResponse = null;
-        if(nonconformanceService.hastaskPlan(ncRecord, ncTypeHist)){
+        if(nonconformanceService.hasTaskPlan(ncRecord, ncTypeHist)){
             if(nonconformanceService.isTaskPlansCompleted(ncRecord, false)){
                 if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                     ncRecord.setNcWhoResp(ncRecord.getNcInspector());
@@ -425,6 +424,7 @@ public class NonconformanceTaskService {
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit());
         }else if(isNull(ncTaskPlanDTO.getDateExtended())){
             ncTaskPlanDTO.setExtendedBy(null);
+            ncTaskPlanDTO.setReasonDateExtended("");
         }
         
         //Chnage in date Action
@@ -496,6 +496,7 @@ public class NonconformanceTaskService {
             ncTaskPlanDTO.setDateActionDue(null);
             ncTaskPlanDTO.setDateExtended(null);
             ncTaskPlanDTO.setExtendedBy("");
+            ncTaskPlanDTO.setReasonDateExtended("");
 //            ncTaskPlanDTO.setLastEscLoginid("");
 //            ncTaskPlanDTO.setNextEscDate(null); 
         }

@@ -134,7 +134,7 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
             case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }

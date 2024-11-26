@@ -80,6 +80,7 @@ public class AuditListResultDTO {
     private BigDecimal totalWeighted;
     private BigDecimal totalPosWeighted;
     private String projectDesc;
+    private String RStatus;
 
 
     public AuditListResultDTO() {
@@ -459,6 +460,14 @@ public class AuditListResultDTO {
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 
     @Override

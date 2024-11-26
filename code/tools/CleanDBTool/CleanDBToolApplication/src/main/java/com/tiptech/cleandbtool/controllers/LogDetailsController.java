@@ -62,7 +62,7 @@ public class LogDetailsController {
         logStage = new Stage();
         Scene scene = new Scene(mainAnchorPane);
         logStage.setScene(scene);
-        Image icon = new Image("/images/TIPQA.png");
+        Image icon = new Image("/images/DeltekTip.png");
         logStage.getIcons().add(icon);
         setLogTopLabelAndLogStageName(tabName);
     }

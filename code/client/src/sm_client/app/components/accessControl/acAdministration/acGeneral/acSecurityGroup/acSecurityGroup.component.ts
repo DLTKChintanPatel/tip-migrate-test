@@ -235,7 +235,8 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
             "lockCustomerReportable":         "F",
             "lockSoftwareRequired":           "F",
             "lockSoftwareType":               "F",
-            "securityGroup":                   ""
+            "securityGroup":                  "",
+            "lockPartType":                   "F"
         };
     }
 

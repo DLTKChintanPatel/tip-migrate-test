@@ -7,10 +7,13 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqaservices.dto.AllCombineAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.dto.CombineAttachmentRequestDTO;
+import com.tiptech.tipqaservices.dto.CombineAttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -20,7 +23,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -47,14 +50,11 @@ import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
-import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 
-import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
-import java.util.ArrayList;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 
 /**
@@ -257,10 +257,19 @@ public class AttachmentsService {
                                                    String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber, boolean isForApprovalGroup) throws Throwable {
 
         DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber, docRev);
-        if(!isNull(dmnotification)){
-            dmnotification.setIsVerified("T");
-            dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());
-            dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
+        if(!isNull(dmnotification)) {
+            boolean isRecordEdited = false;
+            if(!"T".equals(dmnotification.getIsVerified())) {
+                dmnotification.setIsVerified("T");
+                isRecordEdited = true;
+            }
+            if(isNull(dmnotification.getDocReviewDate())) {
+                dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());
+                isRecordEdited = true;
+            }
+            if(isRecordEdited) {
+                dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
+            }
         }else if(isNull(dmnotification) && !isForApprovalGroup){
             DmNotifications dmNotificationNewObj =  new DmNotifications(0, dmsn, loginId,
                     businessUnit, 1L, null, null, dateUtils.getCurrentUTCDate(), docRev, null, "T", supplier, siteCode, customerNumber);
@@ -324,6 +333,24 @@ public class AttachmentsService {
         }
 
         return attachGrp;
+    }
+
+    public CombineAttachmentResponseDTO getCombinedAttachmentGrp(AllCombineAttachmentRequestDTO requestDTO) throws Exception {
+        List<CombineAttachmentRequestDTO> allAttachListToCombine = requestDTO.getAllAttachListToCombine();
+        List<Long> combinedAttachGrpList = new ArrayList<>();
+        CombineAttachmentResponseDTO combineResponse = new CombineAttachmentResponseDTO();
+        for (CombineAttachmentRequestDTO attach : allAttachListToCombine) {
+            long combinedAttachGrp = 0;
+            for (AttachmentRequestDTO aRequest : attach.getAttachListToCombine()) {
+                combinedAttachGrp = attachmentsDAO.copyAttachmentGroup(aRequest.getModuleType(), aRequest.getAttachmentGrp(), aRequest.getBusinessUnit(), aRequest.getModuleType(),
+                    aRequest.getBusinessUnit(), combinedAttachGrp);
+            }
+            combinedAttachGrp =  attachmentsDAO.copyAttachmentGroup(attach.getAttachListToCombine().get(0).getModuleType(), combinedAttachGrp, attach.getAttachListToCombine().get(0).getBusinessUnit(),
+                    attach.getDestModuleType(), attach.getDestBusinessUnit(), 0);
+            combinedAttachGrpList.add(combinedAttachGrp);
+        }
+        combineResponse.setCombinedAttachmentGrpList(combinedAttachGrpList);
+        return combineResponse;
     }
     
     public ReportResponseDTO getSqmUserGuide() throws FileNotFoundException, IOException {

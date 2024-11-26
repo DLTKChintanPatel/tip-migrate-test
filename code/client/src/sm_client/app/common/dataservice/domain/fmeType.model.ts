@@ -89,5 +89,7 @@ export interface FmeType extends BaseInterface {
      preventionControlVal?: string;
      failureModeVal?: string;
      usingCaTrace?: string;
-
+     requireCommentOnDateExtended?: string;
+     lockCustomerName?: string;
+     customerNameValidate?: string;
 }

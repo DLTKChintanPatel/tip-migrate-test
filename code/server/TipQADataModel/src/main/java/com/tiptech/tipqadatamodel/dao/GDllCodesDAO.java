@@ -6,27 +6,24 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDllCodes;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.Tuple;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.Tuple;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -127,18 +124,14 @@ public class GDllCodesDAO extends BaseDAO {
         return response;                
     }
     
-    public List<GDllCodes> checkForDuplicateGDllCodes (long gDllCodesPk, long parentPk, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
-        Root<GDllCodes> root = criteria.from(GDllCodes.class);
-        final List<Predicate> predicates = new ArrayList<>(1);
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("GDllCodesPk"), gDllCodesPk));
-        predicates.add(builder.equal(root.get("parentPk"), gDllCodesPk));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<GDllCodes> response = session.createQuery(criteria).getResultList();
-        return response;                
+    public List<GDllCodes> checkForDuplicateGDllCodes (Long codetypeSn, String codeId, long parentPk, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "codetypeSn", codetypeSn));
+        conditions.add(new QueryCondition(ConditionType.IN, "codeId", codeId));
+        conditions.add(new QueryCondition(ConditionType.IN, "parentPk", parentPk));
+        return queryList( GDllCodes.class, conditions );
     }
     
     public List<GDllCodeTypesDTO> getGDllCodeTypes(String businessUnit) {
@@ -196,5 +189,29 @@ public class GDllCodesDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    public List<GDllCodes> getDefaultGDllCodesByCodeTypeSn(List codeTypeSnList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "codetypeSn", codeTypeSnList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "isDefault","T"));
+        List<GDllCodes> snPwadminList = queryList(GDllCodes.class, conditions, session);
+        return snPwadminList;
+    }
+
+    public GDllCodes getGDllCodesByCodeId (String businessUnit, long codeTypeSn, String codeId) {
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "codetypeSn", codeTypeSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "codeId", codeId));
+
+        GDllCodes response = querySingle(GDllCodes.class, conditions);
+
+        return response;
     }
 }

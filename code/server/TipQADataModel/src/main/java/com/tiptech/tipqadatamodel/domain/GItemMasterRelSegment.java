@@ -34,6 +34,7 @@ public class GItemMasterRelSegment extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
+    private long itemMasterRevision;
 
     public GItemMasterRelSegment() {
     }
@@ -172,5 +173,13 @@ public class GItemMasterRelSegment extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public long getItemMasterRevision() {
+        return itemMasterRevision;
+    }
+
+    public void setItemMasterRevision(long itemMasterRevision) {
+        this.itemMasterRevision = itemMasterRevision;
     }
 }

@@ -1,5 +1,5 @@
 import { BaseDTO } from '../dto/baseDTO.model';
-import { GItemMaster } from '../domain/gItemMaster.model';
+import { ItemMasterDTO } from '../dto/itemMasterDTO.model';
 export interface SaveItemMasterMassUpdateResponseDTO extends BaseDTO {
-    itemMasterList?: GItemMaster[];
+    itemMasterList?: ItemMasterDTO[];
 }

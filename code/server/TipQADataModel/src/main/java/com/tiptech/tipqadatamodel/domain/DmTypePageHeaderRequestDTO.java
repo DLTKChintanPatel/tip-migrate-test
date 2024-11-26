@@ -109,6 +109,7 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
      private String useLocationFactoryRel;
 
     private String validateAssignedToDueDateWe;
+    private String requireCommentOnDateExtended;
 
     public String getValidateAssignedToDueDateWe() {
         return validateAssignedToDueDateWe;
@@ -746,6 +747,14 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
     public void setUseLocationFactoryRel(String useLocationFactoryRel) {
         this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
 

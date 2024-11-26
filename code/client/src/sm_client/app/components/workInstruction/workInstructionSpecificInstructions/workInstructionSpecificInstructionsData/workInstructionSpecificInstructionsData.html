@@ -36,12 +36,11 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button id='workInstructionSpecificInstructionsDataButton2' class="btn btn-md btn-primary" [disabled]="!canEditOrDeleteSpecificInstruction()" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <div #summernoteElementRef id="summernote"
-                [ngxSummernote]="summerNoteConfig"
-                [ngxSummernoteDisabled]="summernoteDisabled"
-                [ngxSummernoteView]="htmlElementTemp"
-                [(summernoteModel)]="htmlElementTemp"
-            ></div>
+            <editor #tinyMceEditor 
+            id="tinymce-editor"
+            [init]="tinyMceConfig"
+            [(ngModel)]="htmlElementTemp"
+            />
             <tip-attachment-bar #specificAttachment
                     [vari]="vari"
                     [(settings)]="specificAttachSettings"
@@ -139,7 +138,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" >{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <div contenteditable="false" style="height: 200px; overflow: auto" id="auditTrialDataSegment" class="form-control" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction" (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:6')"></div>
+                            <div contenteditable="false" style="height: 200px; overflow: auto" id="auditTrialDataSegment" class="form-control" [innerHTML]="specificInstructionAuditTrailSelectedRecord.specificInstruction" (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:6')"></div>
                             <tip-attachment-bar 
                                 [vari]="vari"
                                 [(settings)]="specificInstructionAuditTrailAttachmentSettings"
@@ -151,7 +150,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='workInstructionSpecificInstructionsDataButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='workInstructionSpecificInstructionsDataButton6' type="button" class="btn btn-primary" (click)="closeAuditModal()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -237,6 +236,20 @@
     </div>
 </div>
 </ng-template>
+
+<div class='col-xs-12' [hidden]="true">
+    <tip-grid #customDataCalcGridComponent
+        [gridContainer]="customDataCalcGridContainer"
+        >
+    </tip-grid>
+</div>
+
+<div class='col-xs-12 margin-btn-rows' [hidden]="true">
+    <tip-grid #timeLapseEventListGridComponent
+        [gridContainer]= "timeLapseEventListGridConainer"
+        >
+    </tip-grid>
+</div>
 
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

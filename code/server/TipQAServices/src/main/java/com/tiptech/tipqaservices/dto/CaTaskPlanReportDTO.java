@@ -5,7 +5,6 @@
  */
 
 package com.tiptech.tipqaservices.dto;
-
 import java.util.Date;
 import java.util.List;
 
@@ -138,7 +137,4 @@ public class CaTaskPlanReportDTO {
     public void setFollowUpAttachmentsNames(List<String> followUpAttachmentsNames) {
         this.followUpAttachmentsNames = followUpAttachmentsNames;
     }
-    
-    
-
 }

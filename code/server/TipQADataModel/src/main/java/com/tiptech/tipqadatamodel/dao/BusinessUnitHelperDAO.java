@@ -12,11 +12,14 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -65,7 +68,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         try{
             if(!isNullorEmpty(lData)){
                 //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData);
-                Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+                Blob blob = session.getLobHelper().createBlob(lData.getBytes(Charset.forName("UTF-8")));
                 businessUnitObj.setReportHeaderImage(blob);
             }
             if(businessUnitObj.getNcTransType() == null || businessUnitObj.getNcTransType().isEmpty()) {
@@ -675,7 +678,9 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         "      LATE_SHIP_DAYS, NCP_WEIGHT_PIECES, NCR_WEIGHT_PIECES, Q_NC_REC,  \n" +
         "      Q_CA, R_RI_DEL, R_NC_REC, R_CA, GBL_DLVR_PRFM_TRGT, GBL_QLTY_PRFM_TRGT,  \n" +
         "      BUSINESS_UNIT, R_STATUS, CA_INCLUDE_LATE_TASKS, RI_DATE_SCHEDULED, RI_DATE_PROMISED,  \n" +
-        "      RI_DATE_MRP, PO_DATE_SCHEDULED, PO_DATE_PROMISED, PO_DATE_MRP, PO_NULL_DATE_ONTIME)  \n" +
+        "      RI_DATE_MRP, PO_DATE_SCHEDULED, PO_DATE_PROMISED, PO_DATE_MRP, PO_NULL_DATE_ONTIME, \n" +
+        "      D_RI_DEL, D_PO_DEL, Q_QUAL_ANALYSIS, Q_NC, R_PO_DEL, R_QUAL_ANALYSIS, R_NC, \n" +
+        "      PO_WINDOW_OR_SCALE, PO_EARLY_SHIP_DAYS, PO_LATE_SHIP_DAYS, NC_WEIGHT_PIECES)  \n" +
         "      values (:SR_CATEGORY, :SR_CATEGORY_DESC, :SR_CATEGORY_REV, :REVISED_BY,  \n" +
         "      :REVISION_DATE, :VENDOR_TYPE_VALIDATE, :COMMODITY_VALIDATE,  \n" +
         "      :CAPABILITY_VALIDATE, :PN_VALIDATE, :USE_NC_CCA_CODE, :USE_CA_CCA_CODE,  \n" +
@@ -692,7 +697,10 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         "      :LATE_SHIP_DAYS, :NCP_WEIGHT_PIECES, :NCR_WEIGHT_PIECES, :Q_NC_REC,  \n" +
         "      :Q_CA, :R_RI_DEL, :R_NC_REC, :R_CA, :GBL_DLVR_PRFM_TRGT, :GBL_QLTY_PRFM_TRGT,  \n" +
         "      :BUSINESS_UNIT, :R_STATUS, :CA_INCLUDE_LATE_TASKS, :RI_DATE_SCHEDULED, :RI_DATE_PROMISED,  \n" +
-        "      :RI_DATE_MRP, :PO_DATE_SCHEDULED, :PO_DATE_PROMISED, :PO_DATE_MRP, :PO_NULL_DATE_ONTIME) ");
+        "      :RI_DATE_MRP, :PO_DATE_SCHEDULED, :PO_DATE_PROMISED, :PO_DATE_MRP, :PO_NULL_DATE_ONTIME, \n" +
+        "      :D_RI_DEL, :D_PO_DEL, :Q_QUAL_ANALYSIS, :Q_NC, :R_PO_DEL, :R_QUAL_ANALYSIS, :R_NC, \n" +
+        "      :PO_WINDOW_OR_SCALE, :PO_EARLY_SHIP_DAYS, :PO_LATE_SHIP_DAYS, :NC_WEIGHT_PIECES)  \n");
+
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SR_CATEGORY", "DEFAULT");
@@ -746,7 +754,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("NCR_WEIGHT_PIECES", Long.valueOf(100));
         query.setParameter("Q_NC_REC", BigDecimal.valueOf(80));
         query.setParameter("Q_CA", BigDecimal.valueOf(20));
-        query.setParameter("R_RI_DEL", BigDecimal.valueOf(40));
+        query.setParameter("R_RI_DEL", BigDecimal.valueOf(30));
         query.setParameter("R_NC_REC", BigDecimal.valueOf(50));
         query.setParameter("R_CA", BigDecimal.TEN);
         query.setParameter("GBL_DLVR_PRFM_TRGT", Long.valueOf(95));
@@ -761,6 +769,17 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("PO_DATE_PROMISED", "F");
         query.setParameter("PO_DATE_MRP", "F");
         query.setParameter("PO_NULL_DATE_ONTIME", "F");
+        query.setParameter("D_RI_DEL", Long.valueOf(70));
+        query.setParameter("D_PO_DEL", Long.valueOf(30));
+        query.setParameter("Q_QUAL_ANALYSIS", Long.valueOf(10));
+        query.setParameter("Q_NC", Long.valueOf(70));
+        query.setParameter("R_PO_DEL", Long.valueOf(10));
+        query.setParameter("R_QUAL_ANALYSIS", Long.valueOf(5));
+        query.setParameter("R_NC", Long.valueOf(45));
+        query.setParameter("PO_WINDOW_OR_SCALE", "Window");
+        query.setParameter("PO_EARLY_SHIP_DAYS", Long.valueOf(999));
+        query.setParameter("PO_LATE_SHIP_DAYS", Long.valueOf(3));
+        query.setParameter("NC_WEIGHT_PIECES", Long.valueOf(100));
         query.executeUpdate();
     }
     
@@ -2123,7 +2142,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOSAP.getValue(), conn, creationDate);
 
         String[] agentType= 
-        {"ReceiverOut" , "MaterialTransactions", "Operation"};
+        {"ReceiverOut" , "MaterialTransactions", "Operation", "VendorApproval"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2276,7 +2295,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
     
     private GAgents getAgentSettings(Session session, String businessUnit, String serviceType, String interfaceType, String agentType){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENTS WHERE BUSINESS_UNIT = :businessUnit AND SERVICE_TYPE = :serviceType \n" +
+        sql.append(" SELECT G_AGENTS.* FROM G_AGENTS WHERE BUSINESS_UNIT = :businessUnit AND SERVICE_TYPE = :serviceType \n" +
                     "AND INTERFACE_TYPE = :interfaceType and AGENT_TYPE = :agentType");          
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -2290,7 +2309,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
     
     private GAgentServers getAgentServer(Session session, String serverName){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");          
+        sql.append(" SELECT G_AGENT_SERVERS.* FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("serverName", serverName);
         query.addEntity(GAgentServers.class);
@@ -2566,15 +2585,107 @@ public class BusinessUnitHelperDAO extends BaseDAO{
                 "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
                 "APPLIES_TO_PUR, APPLIES_TO_FLW, BUSINESS_UNIT, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES ) \n" +
                 "SELECT DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, FORM_DESC, R_STATUS, WHO_MODIFIED, \n" +
-                "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
+                ":DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
                 "APPLIES_TO_PUR, APPLIES_TO_FLW, :TO_BU, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES FROM G_DLL_FORMS \n" +
                 "WHERE BUSINESS_UNIT = :FROM_BU");
 
         query = session.createNativeQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
+        query.setParameter("DATE_MODIFIED", dateUtils.getCurrentUTCDate());
         query.executeUpdate();
     }
+
+    public void insertDefaultOperationCodes(Session session, String businessUnit){
+        List<GOperation> defaultOperationCodes = new ArrayList<>();
+        defaultOperationCodes.add(new GOperation("ASBLT", "As-Built Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASDLVD", "As-Delivered Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASMAINT", "As-Maintained Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASRETURN", "As-Returned Configuration", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ASSIGN", "Serial Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("ESS", "Environmental Stress Screening", 1L, "", "T", "T", "T", "T", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("REASSIGN", "Serial Re-Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("SCRAP", "Scrap", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("STOCK", "Stock Transaction", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("UNASSIGN", "Serial Un-Assignment", 1L, "", "T", "F", "F", "F", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+        defaultOperationCodes.add(new GOperation("WAVE", "Wave Solder", 1L, "", "T", "T", "T", "T", null, "F", "F", 0L, "No Pop Up", "T", "F", "F", "F", businessUnit, "N", "F", "F", "T", "F", "F", "T", "A"));
+
+        for (GOperation defaultOperationCode : defaultOperationCodes) {
+            Long gOperationPk = insertOperation(defaultOperationCode, session);
+            insertOperationExt(defaultOperationCode.getOperationCode(), gOperationPk, businessUnit, session);
+        }
+    }
+
+    public void insertOperationExt(String operationCode, long gOperationPk, String businessUnit, Session session){
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("INSERT INTO G_OPERATION_EXT ( " +
+                "OPERATION_CODE, " +
+                "BUSINESS_UNIT, " +
+                "REVISION, " +
+                "REQ_SFE_WITNESS, " +
+                "PLAN_NUMBER, " +
+                "PLAN_REVISION, " +
+                "APPLIES_TO_TC, " +
+                "APPLIES_TO_MFG, " +
+                "CLONE_ASSOCIATED_SPEC_INST, " +
+                "ALLOW_EDIT_PIECE_LEVEL_DATA, " +
+                "WITNESS_EMAIL_TEMPLT, " +
+                "ACTION_ITEM_EMAIL_TEMPLT, " +
+                "ALW_PROC_OPEN_ACTION_ITEM, " +
+                "G_OPERATION_PK " +
+                ") VALUES ( " +
+                ":OPERATION_CODE, " +
+                ":BUSINESS_UNIT, " +
+                ":REVISION, " +
+                ":REQ_SFE_WITNESS, " +
+                ":PLAN_NUMBER, " +
+                ":PLAN_REVISION, " +
+                ":APPLIES_TO_TC, " +
+                ":APPLIES_TO_MFG, " +
+                ":CLONE_ASSOCIATED_SPEC_INST, " +
+                ":ALLOW_EDIT_PIECE_LEVEL_DATA, " +
+                ":WITNESS_EMAIL_TEMPLT, " +
+                ":ACTION_ITEM_EMAIL_TEMPLT, " +
+                ":ALW_PROC_OPEN_ACTION_ITEM, " +
+                ":G_OPERATION_PK " +
+                ") ; ");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("OPERATION_CODE", operationCode);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REVISION", 1L);
+        query.setParameter("REQ_SFE_WITNESS", "N");
+        query.setParameter("PLAN_NUMBER", 0L);
+        query.setParameter("PLAN_REVISION", 0L);
+        query.setParameter("APPLIES_TO_TC", "F");
+        query.setParameter("APPLIES_TO_MFG", "T");
+        query.setParameter("CLONE_ASSOCIATED_SPEC_INST", "T");
+        query.setParameter("ALLOW_EDIT_PIECE_LEVEL_DATA", "F");
+        query.setParameter("WITNESS_EMAIL_TEMPLT", "Shop Floor Witness Notification");
+        query.setParameter("ACTION_ITEM_EMAIL_TEMPLT", "Shop Floor Inspection Notification");
+        query.setParameter("ALW_PROC_OPEN_ACTION_ITEM", "N");
+        query.setParameter("G_OPERATION_PK", gOperationPk);
+
+        query.executeUpdate();
+    }
+
+
+    public Long insertOperation(GOperation operation, Session session){
+        operation.setDefectPopupSn(0L);
+        operation.setPreventIfPriorIncomplete("F");
+        operation.setAttachGrpAppr(0L);
+        operation.setPlanNumber(0L);
+        operation.setPlanRevision(0L);
+
+
+        Long gOperationPk = (Long) session.save(operation);
+
+        GOperationHist gOperationHist = new GOperationHist();
+        BeanUtils.copyProperties(operation, gOperationHist, new String[] {"GOperationHistPk"});
+        session.save(gOperationHist);
+        return gOperationPk;
+    }
+
 
     public void insertDefaultDefectCode(Session session, String businessUnit){
         StringBuilder sb = new StringBuilder(2000);

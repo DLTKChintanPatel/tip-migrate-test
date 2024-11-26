@@ -1,5 +1,5 @@
 <!-- ignore-html-conversion -->
-<div role="tabpanel" class="tab-pane active" id="tab_auditList" style="margin-bottom: 10%">
+<div role="tabpanel" class="tab-pane active" id="tab_auditList">
     <div id="" class="white-bk">
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder 
@@ -13,10 +13,10 @@
     <div class="white-bk">
         <div class="row">
             <div class='col-xs-12'>
-                <tip-grid 
+                <tip-grid #auditListGrid
                     [gridContainer]="gridContainer" 
                     [gridConfig]="gridConfig" 
-                    [results]="domain.auditListGridData"
+                    [results]="customStore"
                     [stateGenericName]="auditListGenericName"
                     [gridHelper]="auditListGridHelper"
                     [lang]="vari[0]">

@@ -189,9 +189,13 @@ where ssh.ATTACHMENT_GRP > 0;
                 } else if (srPnCertAuditMap.containsKey(pair) && isSrAttachmentBelongsToPnCert(pair, srAttachmentScriptCompletionDate)) {
                     SrPnCertAudit srPnCertAudit = srPnCertAuditMap.get(pair).get(0);
                     long pnCertAuditPk = srPnCertAudit.getSrPnCertAuditPk();
-                    long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
-                    SrPnCert pnCert = srPnCertPkMap.get(pnCertPk);
-                    if (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp()) {
+                    SrPnCert pnCert = null;
+                    if (srPnCertAndAuditMap.get(pnCertAuditPk) != null) {
+                        long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
+                        pnCert = srPnCertPkMap.get(pnCertPk);
+                    }
+
+                    if (pnCert == null || (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp())) {
                         if (gVendorHistMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
                             nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
                             nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
@@ -200,7 +204,7 @@ where ssh.ATTACHMENT_GRP > 0;
                             addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
                         }  else if (srGrpToAttachMSet.contains(pair)) {
                             nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = pnCert.getPnCertAttachmentGrp();
+                            nextGroup = srAttachment.getAttachmentGrp();
                             addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
                             addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
                         }
@@ -225,7 +229,7 @@ where ssh.ATTACHMENT_GRP > 0;
         if (gVendorHistMap.containsKey(pair)) {
             List<GVendorHist> gVendorHistList = gVendorHistMap.getOrDefault(pair, new ArrayList<>());
             for (GVendorHist gVendorHist : gVendorHistList) {
-                if (gVendorHist.getDateModified().compareTo(gVendorScriptCompletionDate) <= 0) {
+                if ((gVendorHist.getDateModified() == null) || (gVendorHist.getDateModified().compareTo(gVendorScriptCompletionDate) <= 0)) {
                     return true;
                 }
             }
@@ -237,7 +241,7 @@ where ssh.ATTACHMENT_GRP > 0;
         if (srPnCertAuditMap.containsKey(pair)) {
             List<SrPnCertAudit> srPnCertAuditList = srPnCertAuditMap.getOrDefault(pair, new ArrayList<>());
             for (SrPnCertAudit srPnCertAudit : srPnCertAuditList) {
-                if (srPnCertAudit.getChangeDate().compareTo(srAttachmentScriptCompletionDate) <= 0) {
+                if ((srPnCertAudit.getChangeDate() == null) || (srPnCertAudit.getChangeDate().compareTo(srAttachmentScriptCompletionDate) <= 0)) {
                     return true;
                 }
             }
@@ -358,16 +362,16 @@ where ssh.ATTACHMENT_GRP > 0;
             Transaction tx = session.beginTransaction();
             tx.setTimeout(5000);
             for (GVendor gVendor: gVendorUpdateList) {
-                session.update(gVendor);
+                updateGVendorRecord(gVendor);
             }
             for (GVendorHist gVendorHist: gVendorHistUpdateList) {
-                session.update(gVendorHist);
+                updateGVendorHistRecord(gVendorHist);
             }
             for (SrPnCert srPnCert: srPnCertUpdateList) {
-                session.update(srPnCert);
+                updateSrPnCertRecord(srPnCert);
             }
             for (SrPnCertAudit srPnCertAudit: srPnCertAuditUpdateList) {
-                session.update(srPnCertAudit);
+                updateSrPnCertAuditRecord(srPnCertAudit);
             }
             tx.commit();
         } catch (Exception e) {
@@ -471,13 +475,13 @@ where ssh.ATTACHMENT_GRP > 0;
         sql.append(" WHERE R_STATUS = 'A' \n");
         sql.append(" ORDER BY BUSINESS_UNIT, ATTACHMENT_GRP, AT_SN  \n");
 
-        List<SrAttachments> srAttachmentsList = queryList(connectionSettings, sql.toString(), SrAttachments.class);
+        List<SrAttachments> srAttachmentsList = queryListOfSrAttachments(connectionSettings, sql.toString());
         return srAttachmentsList;
     }
 
     private List<SrGrpToAttach> getSrGrpToAttach(ConnectionSettings connectionSettings) throws Exception {
         StringBuilder sql  = new StringBuilder();
-        sql.append(" SELECT * FROM SR_GRP_TO_ATTACH sgta \n");
+        sql.append(" SELECT SR_GRP_TO_ATTACH_PK, ATTACHMENT_GRP, AT_SN, AT_REV, R_STATUS, BUSINESS_UNIT FROM SR_GRP_TO_ATTACH sgta \n");
         sql.append(" WHERE not exists \n");
         sql.append(" ( SELECT * from SR_SETUP_HIST ssh where sgta.ATTACHMENT_GRP = ssh.ATTACHMENT_GRP and sgta.BUSINESS_UNIT = ssh.BUSINESS_UNIT ) \n");
 
@@ -516,35 +520,24 @@ where ssh.ATTACHMENT_GRP > 0;
 
     private void createDataMapsForMigration(ConnectionSettings connectionSettings, boolean createPnCertAuditExtMap) throws Exception {
         //sql for G_VENDOR
-        StringBuilder sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM G_VENDOR \n");
-        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        StringBuilder sql = selectQueryForGVendor();
         createGVendorsMap(connectionSettings, sql.toString());
+
         //sql for G_VENDOR_HIST
-        sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM G_VENDOR_HIST \n");
-        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        sql = selectQueryForGVendorHist();
         createGVendorHistMap(connectionSettings, sql.toString());
+
         //sql for SR_PN_CERT
-        sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM SR_PN_CERT \n");
-        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        sql = selectQueryForSrPnCert();
         createSrPnCertMap(connectionSettings, sql.toString());
+
         //sql for SR_PN_CERT_AUDIT
-        sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM SR_PN_CERT_AUDIT \n");
-        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        sql = selectQueryForSrPnCertAudit();
         createSrPnCertAuditMap(connectionSettings, sql.toString());
 
         if (createPnCertAuditExtMap) {
             //sql for SR_PN_CERT_AUDIT_EXT
-            sql  = new StringBuilder();
-            sql.append(" SELECT * \n");
-            sql.append(" FROM SR_PN_CERT_AUDIT_EXT \n");
+            sql = selectQueryForSrPnCertAuditExt();
             createSrPnCertAndAuditExtMap(connectionSettings, sql.toString());
         }
     }
@@ -555,8 +548,8 @@ where ssh.ATTACHMENT_GRP > 0;
             session = sessionFactory.openSession();
             session.beginTransaction();
             NativeQuery query = session.createNativeQuery(sql);
-            query.addEntity(domain);
-            return query.list();
+            List<Object[]> queryResponse = query.list();
+            return setDomainFromQueryResponse(domain, queryResponse);
         } catch (Exception e) {
             Log.appendLog("Error occurred while getting session factory", e);
             e.printStackTrace();
@@ -565,6 +558,46 @@ where ssh.ATTACHMENT_GRP > 0;
             session.close();
             sessionFactory.close();
         }
+    }
+
+    private <T> List<T> setDomainFromQueryResponse(Class<T> domain, List<Object[]> queryResponse) throws Exception {
+        String className = domain.getSimpleName();
+        List response = new ArrayList<>();
+        switch (className) {
+            case "GVendor":
+                for (Object[] item : queryResponse) {
+                    response.add(new GVendor(item));
+                }
+                break;
+            case "GVendorHist":
+                for (Object[] item : queryResponse) {
+                    response.add(new GVendorHist(item));
+                }
+                break;
+            case "SrPnCert":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrPnCert(item));
+                }
+                break;
+            case "SrPnCertAudit":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrPnCertAudit(item));
+                }
+                break;
+            case "SrPnCertAuditExt":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrPnCertAuditExt(item));
+                }
+                break;
+            case "SrGrpToAttach":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrGrpToAttach(item));
+                }
+                break;
+            default:
+                return new ArrayList<>();
+        }
+        return response;
     }
 
 
@@ -614,4 +647,144 @@ where ssh.ATTACHMENT_GRP > 0;
         }
     }
 
+    private StringBuilder selectQueryForGVendor() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT G_VENDOR_PK, V_NUMBER, V_NAME, V_STATUS, V_LAST_REC, V_BUSS_CODE, V_LABOR_TYPE, V_QUALITY_RATE, V_DELIVER_RATE, V_PRICE_RATE, \n");
+        sql.append(" V_OTHER_RATE, V_OVERALL, V_OVERALL3, V_OVERALL12, V_QUALITY, V_QUALITY3, V_QUALITY12, V_PERCENT_GOAL, V_NUMBER_GOAL, V_TYPE, \n");
+        sql.append(" SUPPLIER_MTSN, DOCK_DATE, R_STATUS, RATEMONTH, RATEYEAR, V_BUSS_TYPE, ACTIVITY, V_OVERALL6, V_QUALITY6, BUSINESS_UNIT, ATTACHMENT_GRP, \n");
+        sql.append(" SR_CATEGORY, PO_YR_TO_DATE_AMT, PYMNT_YR_TO_DATE_AMT, PREVS_YR_PO_TOTAL_AMT, SUPPLIER_STATUS, APPLIES_TO_FRACAS, PARENT_V_NUMBER, \n");
+        sql.append(" ISSUING_AGENCY_CODE, ENTERPRISE_IDENTIFIER, FROM_HOST, HOST_MRP_TYPE, HOST_ORGANIZATION, HOST_LAST_IMPORT_DATE, DATE_LAST_LOGIN, \n");
+        sql.append(" TOOL_MFG_ONLY, SUBTIER_TYPE, RI_ACTIVITY, PO_ACTIVITY, NC_ACTIVITY \n");
+        sql.append(" FROM G_VENDOR \n");
+        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForGVendorHist() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT G_VENDOR_HIST_PK, G_VENDOR_PK, SUPPLIER_REVISION, WHO_MODIFIED, DATE_MODIFIED, V_NUMBER, V_NAME, V_STATUS, V_LAST_REC, V_BUSS_CODE, V_LABOR_TYPE, V_QUALITY_RATE, V_DELIVER_RATE, V_PRICE_RATE, \n");
+        sql.append(" V_OTHER_RATE, V_OVERALL, V_OVERALL3, V_OVERALL12, V_QUALITY, V_QUALITY3, V_QUALITY12, V_PERCENT_GOAL, V_NUMBER_GOAL, V_TYPE, \n");
+        sql.append(" SUPPLIER_MTSN, DOCK_DATE, R_STATUS, RATEMONTH, RATEYEAR, V_BUSS_TYPE, ACTIVITY, V_OVERALL6, V_QUALITY6, BUSINESS_UNIT, ATTACHMENT_GRP, \n");
+        sql.append(" SR_CATEGORY, PO_YR_TO_DATE_AMT, PYMNT_YR_TO_DATE_AMT, PREVS_YR_PO_TOTAL_AMT, SUPPLIER_STATUS, APPLIES_TO_FRACAS, PARENT_V_NUMBER, \n");
+        sql.append(" ISSUING_AGENCY_CODE, ENTERPRISE_IDENTIFIER, FROM_HOST, HOST_MRP_TYPE, HOST_ORGANIZATION, HOST_LAST_IMPORT_DATE, DATE_LAST_LOGIN, \n");
+        sql.append(" TOOL_MFG_ONLY, SUBTIER_TYPE, RI_ACTIVITY, PO_ACTIVITY, NC_ACTIVITY \n");
+        sql.append(" FROM G_VENDOR_HIST \n");
+        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForSrPnCert() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SR_PN_CERT_PK, SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, \n");
+        sql.append(" PN_CERT_ATTACHMENT_GRP, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION \n");
+        sql.append(" FROM SR_PN_CERT \n");
+        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForSrPnCertAudit() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SR_PN_CERT_AUDIT_PK, SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, \n");
+        sql.append(" PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION \n");
+        sql.append(" FROM SR_PN_CERT_AUDIT \n");
+        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForSrPnCertAuditExt() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SR_PN_CERT_AUDIT_PK, SR_PN_CERT_PK, SUPPLIER_REVISION \n");
+        sql.append(" FROM SR_PN_CERT_AUDIT_EXT \n");
+        return sql;
+    }
+
+    private void insertSrGroupToAttachRecord(SrGrpToAttach srGrpToAttach) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" INSERT INTO SR_GRP_TO_ATTACH (ATTACHMENT_GRP, AT_SN, AT_REV, R_STATUS, BUSINESS_UNIT) \n");
+        sql.append(" VALUES (:attachmentGrp, :atSn, :atRev, :rStatus, :businessUnit) \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("attachmentGrp", srGrpToAttach.getAttachmentGrp());
+        query.setParameter("atSn", srGrpToAttach.getAtSn());
+        query.setParameter("atRev", srGrpToAttach.getAtRev());
+        query.setParameter("rStatus", srGrpToAttach.getRStatus());
+        query.setParameter("businessUnit", srGrpToAttach.getBusinessUnit());
+        query.executeUpdate();
+    }
+
+    private void insertSrCritAttachRecord(SrCritAttach srCritAttach) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" INSERT INTO SR_CRIT_ATTACH (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT, BUSINESS_UNIT, STORE_DOC, DMSN, \n");
+        sql.append(" PROPRIETARY, DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) \n");
+        sql.append(" VALUES (:atSn, :atRev, :filename, :storeFile, :attachment, :businessUnit, :storeDoc, :dmsn, :proprietary, :dmsnBusinessUnit, :docRev, :docViewed, :page) \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("atSn", srCritAttach.getAtSn());
+        query.setParameter("atRev", srCritAttach.getAtRev());
+        query.setParameter("filename", srCritAttach.getFilename());
+        query.setParameter("storeFile", srCritAttach.getStoreFile());
+        query.setParameter("attachment", srCritAttach.getAttachment());
+        query.setParameter("businessUnit", srCritAttach.getBusinessUnit());
+        query.setParameter("storeDoc", srCritAttach.getStoreDoc());
+        query.setParameter("dmsn", srCritAttach.getDmsn());
+        query.setParameter("proprietary", srCritAttach.getProprietary());
+        query.setParameter("dmsnBusinessUnit", srCritAttach.getDmsnBusinessUnit());
+        query.setParameter("docRev", srCritAttach.getDocRev());
+        query.setParameter("docViewed", srCritAttach.getDocViewed());
+        query.setParameter("page", srCritAttach.getPage());
+        query.executeUpdate();
+    }
+
+    private void updateGVendorRecord(GVendor gVendor) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE G_VENDOR SET ATTACHMENT_GRP = :attachmentGrp WHERE G_VENDOR_PK = :gVendorPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("attachmentGrp", gVendor.getAttachmentGrp());
+        query.setParameter("gVendorPk", gVendor.getGVendorPk());
+        query.executeUpdate();
+    }
+
+    private void updateGVendorHistRecord(GVendorHist gVendorHist) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE G_VENDOR_HIST SET ATTACHMENT_GRP = :attachmentGrp WHERE G_VENDOR_HIST_PK = :gVendorHistPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("attachmentGrp", gVendorHist.getAttachmentGrp());
+        query.setParameter("gVendorHistPk", gVendorHist.getGVendorHistPk());
+        query.executeUpdate();
+    }
+
+    private void updateSrPnCertRecord(SrPnCert srPnCert) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE SR_PN_CERT SET PN_CERT_ATTACHMENT_GRP = :pnCertAttachmentGrp WHERE SR_PN_CERT_PK = :srPnCertPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("pnCertAttachmentGrp", srPnCert.getPnCertAttachmentGrp());
+        query.setParameter("srPnCertPk", srPnCert.getSrPnCertPk());
+        query.executeUpdate();
+    }
+
+
+    private void updateSrPnCertAuditRecord(SrPnCertAudit srPnCertAudit) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE SR_PN_CERT_AUDIT SET ATTACHMENT_GRP = :pnCertAttachmentGrp WHERE SR_PN_CERT_AUDIT_PK = :srPnCertAuditPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("pnCertAttachmentGrp", srPnCertAudit.getPnCertAttachmentGrp());
+        query.setParameter("srPnCertAuditPk", srPnCertAudit.getSrPnCertAuditPk());
+        query.executeUpdate();
+    }
+
+    private List<SrAttachments> queryListOfSrAttachments(ConnectionSettings connectionSettings, String sql) throws Exception {
+        try {
+            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            session = sessionFactory.openSession();
+            session.beginTransaction();
+            NativeQuery query = session.createNativeQuery(sql);
+            query.addEntity(SrAttachments.class);
+            return query.list();
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while getting session factory", e);
+            e.printStackTrace();
+            return new ArrayList<>();
+        } finally {
+            session.close();
+            sessionFactory.close();
+        }
+    }
 }

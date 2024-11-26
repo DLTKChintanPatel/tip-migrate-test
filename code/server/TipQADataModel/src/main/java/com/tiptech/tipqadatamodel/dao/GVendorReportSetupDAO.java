@@ -44,8 +44,11 @@ public class GVendorReportSetupDAO extends BaseDAO {
            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
        }
        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
-
-       return querySingle(session, GVendorReportSetup.class, conditions);
+       List<GVendorReportSetup> gVendorReportSetupList = queryList(GVendorReportSetup.class, conditions, session);
+       if(gVendorReportSetupList!= null && gVendorReportSetupList.size() > 0){
+           return gVendorReportSetupList.get(0);
+       }
+       return null;
 
        /*List<GVendorReportSetup> myList = cr.list();
        if (myList.size()  > 0){

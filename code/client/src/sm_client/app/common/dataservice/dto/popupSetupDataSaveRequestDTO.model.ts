@@ -5,4 +5,5 @@ export interface PopupSetupDataSaveRequestDTO {
     isNewRecord?: boolean;
     isReactivation?: boolean;
     allowNestedCodes?: string;
+    previousDefaultGDllCodeRecord?: GDllCodes;
 }

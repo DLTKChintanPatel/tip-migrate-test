@@ -16,6 +16,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -34,14 +38,15 @@ public class GDllFormsDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public GDllForms getGDllFromsRecord(long dllFormSn, String aBusinessUnit, String module) {
+    public List<GDllForms>
+
+    getGDllFromsRecord(List<Long> dllFormSnList, String aBusinessUnit, String module) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "dllFormSn", dllFormSn));
+        conditions.add(new QueryCondition(ConditionType.IN, "dllFormSn", dllFormSnList));
         conditions.add(new QueryCondition(ConditionType.EQ, "module", module));
-        GDllForms response = querySingle(session, GDllForms.class, conditions);
-        return response;
+        return queryList(GDllForms.class, conditions, session);
     }
     
     public List<GDllForms> getGDllForms(String businessUnit) {

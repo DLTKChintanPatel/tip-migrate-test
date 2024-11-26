@@ -1,0 +1,32 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface NcGenericPop13 extends DomainBase {
+    businessUnit?: string;
+    comsec?: string;
+    custFurnishedNc?: string;
+    custNcNumber?: string;
+    custScarNumber?: string;
+    dateEmailSent?: string;
+    dateModified?: string;
+    departmentResp?: string;
+    emailSent?: string;
+    escapeType?: string;
+    gfeDd1149?: string;
+    gfeDd250?: string;
+    machineNumber?: string;
+    ncGenericPop13Pk?: number;
+    ncLetter?: string;
+    ncLetterOrd?: number;
+    ncsn?: number;
+    operationNumber?: string;
+    optional1?: string;
+    optional2?: string;
+    partNumberOut?: string;
+    respForDefect1?: string;
+    respForDefect2?: string;
+    revision?: string;
+    revisionOut?: string;
+    salesOrder?: string;
+    serialNumberOut?: string;
+    whoModified?: string;
+    workCenterResp?: string;
+}

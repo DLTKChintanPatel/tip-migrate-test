@@ -61,6 +61,7 @@ public class GTaskPlan extends DomainBase {
     private long attachGrpTaskResult;
     private String isTaskResultTextRevised;
     private String header;
+    private String reasonDateExtended;
     //nonDB
     private String taskCompletion;
 
@@ -360,5 +361,13 @@ public class GTaskPlan extends DomainBase {
 
     public void setTaskCompletion(String taskCompletion) {
         this.taskCompletion = taskCompletion;
+    }
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
     }
 }

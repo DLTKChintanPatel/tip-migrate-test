@@ -6,6 +6,9 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+import java.util.Map;
+
 import static java.util.Objects.isNull;
 
 /**
@@ -18,6 +21,7 @@ public class AmDeleteScheduledAuditRequestDTO extends BaseDTO{
     private String queryType;
     private String conditions;
     private String loginID;
+    private Map<String, String> loadOptions;
 
     public String getLoginID() {
         return loginID;
@@ -57,10 +61,18 @@ public class AmDeleteScheduledAuditRequestDTO extends BaseDTO{
         return businessUnit;
     }
 
+    public Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
