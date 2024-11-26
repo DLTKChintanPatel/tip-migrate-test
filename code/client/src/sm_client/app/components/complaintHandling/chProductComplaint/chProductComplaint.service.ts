@@ -22,6 +22,11 @@ import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservi
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
+import { ChClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/chClsLetterRequestDTO.model";
+import { ChClsLetterResponseDTO } from "src/sm_client/app/common/dataservice/dto/chClsLetterResponseDTO.model";
+import { Observable } from "rxjs";
+import { ChClosureDTO } from "src/sm_client/app/common/dataservice/dto/chClosureDTO.model";
+import { ChClosureListDTO } from "src/sm_client/app/common/dataservice/dto/chClosureListDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -141,6 +146,14 @@ export class ChProductComplaintService {
 
     getStandardDispData(useChFactoryRelationship: boolean, factoryCode: string) {
         return this.angularDataService.getStandardDispData(useChFactoryRelationship, factoryCode).pipe(map(response => response.body));
+    }
+
+    getChClsLetter(params: ChClsLetterRequestDTO): Observable<ChClsLetterResponseDTO> {
+        return this.angularDataService.getChClsLetter(params).pipe(map(result => result.body));
+    }
+
+    saveChClsLetter(request: ChClosureDTO): Observable<ChClosureListDTO> {
+        return this.angularDataService.saveChClsLetter(request).pipe(map(result => result.body));
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {

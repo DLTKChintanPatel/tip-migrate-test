@@ -282,6 +282,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Root<ChClosure> root = criteria.from(ChClosure.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
                 builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.orderBy(builder.asc(root.get("chLetter")));
         List<ChClosure> chClosures = session.createQuery(criteria).getResultList();
         return chClosures;
     }
