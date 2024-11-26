@@ -1993,17 +1993,16 @@ class BaseComponentController {
         }
     }
 
-    suppressDuplicateSerials(sourceSerialList: any, originalSerialGridData: TraceableElementDTO[]): void {
-        let supressedSerialList: any = [];
-        let validSerialList: any = [];
+    suppressDuplicateSerials(sourceSerialList: string[], originalSerialGridData: TraceableElementDTO[]): void {
+        let supressedSerialList: string[] = [];
+        let validSerialList: Set<string> = new Set();
     
         for (let i = 0; i < sourceSerialList.length; i++) {
-            if(originalSerialGridData.findIndex(item => item.serialNumber === sourceSerialList[i]) != -1 
-            || (sourceSerialList.findIndex(item => item === sourceSerialList[i]) !== sourceSerialList.findLastIndex(item => item === sourceSerialList[i])
-                && i != sourceSerialList.findIndex(item => item === sourceSerialList[i]))) {
+            if(originalSerialGridData.some(item => item.serialNumber === sourceSerialList[i])
+            || validSerialList.has(sourceSerialList[i])) {
                 supressedSerialList.push(sourceSerialList[i]);
             } else {
-                validSerialList.push(sourceSerialList[i]);
+                validSerialList.add(sourceSerialList[i]);
             }
         }
     
@@ -2011,17 +2010,9 @@ class BaseComponentController {
     
         if (supressedSerialList.length > 0 ) {
             let suppressMessage: string = this.vari[0].THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED;
-            let suppressedSerials: string = "";
-    
-            for (let supressedSerial of supressedSerialList) {
-                if(!isNullOrEmpty(suppressedSerials)) {
-                    suppressedSerials += ", ";
-                }
-                suppressedSerials += supressedSerial;
-            }
-    
+            let suppressedSerials: string = supressedSerialList.join(", ");
+
             suppressMessage = suppressMessage.replace("%1%", suppressedSerials);
-    
             this.tipSharedService.messageDialogBoxService.show(suppressMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }

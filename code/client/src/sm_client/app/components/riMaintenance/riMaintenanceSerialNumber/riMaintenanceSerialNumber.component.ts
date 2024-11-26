@@ -240,6 +240,14 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                 this.currentSelectedSNRecord = e.data;
             }
         };
+
+        gridConfig.onContentReady = (e) => {
+            if(this.RISerialData && this.RISerialData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.currentSelectedSNRecord  = e.component.getSelectedRowsData()[0];  
+            }
+        };
+        
         return gridConfig;
     }
 
