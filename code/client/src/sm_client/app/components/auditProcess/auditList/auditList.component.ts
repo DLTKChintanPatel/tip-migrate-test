@@ -54,6 +54,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     isExporting: boolean = false;
     lastSelectedRow: any;
+    firstQuery: boolean = true;
    
     constructor(private auditListService: AuditListService, 
             public auditProcessService: AuditProcessService, 
@@ -363,6 +364,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
         this.domain.currentAuditRecordIndex = 0;
         this.domain.lastQuery = params;
+        this.firstQuery = true;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         if (params) {
             this.customStore = new CustomStore({
@@ -426,6 +428,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                                 this.domain.setQuery(params);
                                 this.domain.auditListGridData = data.auditResponseDTO;
                                 this.domain.currentGridResults = this.domain.auditListGridData;
+
+                                if (this.firstQuery) {
+                                    this.loadPivotGrid = true;
+                                    this.buildAdditionalGridColumns();
+                                    this.updatePivotDataSource();
+                                    this.setPivotGridConfig();
+                                    this.firstQuery = false;
+                                }
                                
                                 this.mapSource =   new DataSource({
                                     "store":    this.domain.auditListGridData,
@@ -463,14 +473,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     
                 }
             });
-             setTimeout(() => {
-                if (this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
-                    this.loadPivotGrid = true;
-                    this.buildAdditionalGridColumns();
-                    this.setPivotGridConfig();
-                    this.setPivotGridConfig();
-                }
-            }, 100);
         }
     }
 

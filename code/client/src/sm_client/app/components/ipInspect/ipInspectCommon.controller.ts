@@ -1426,7 +1426,8 @@ export class IpInspectCommonController extends BaseComponentController {
         let promises = [];
         this.ipInspectGridData = [];
         this.ncGridData = [];
-        let ncStatus = showLimitedRecord ? null : 'CLS';
+        let ncStatus = null;
+        let serialList = this.domain.inspectDetails.serialList?.map(item => item.serialNum);
         let partNumber = null;
         if (this.newRec && this.newRec.partNumber) {
             partNumber = this.newRec.partNumber;
@@ -1447,7 +1448,7 @@ export class IpInspectCommonController extends BaseComponentController {
             promises.push(prom);
         }
         if ( this.displayNCList ) {
-            let prom = firstValueFrom(this.ipInspectService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus )).then( data => {
+            let prom = firstValueFrom(this.ipInspectService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus, serialList)).then( data => {
                 this.ncGridData = data.nonconformanceList;
                 $log.info("ncGridData", this.ncGridData);
             });

@@ -17,6 +17,7 @@ import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.util.Strings;
 import java.net.InetAddress;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import org.apache.logging.log4j.LogManager;
@@ -68,9 +69,12 @@ public class AgentScheduleExecutor implements Runnable {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private InterfaceTipQaToSAPService interfaceTipQaToSAPService;
+
     private final InterfaceDAO interfaceDAO;
 
-    private static Map<String, Future<?>> threadMap = new HashMap<>();
+    private static ConcurrentHashMap<String, Future<?>> threadMap = new ConcurrentHashMap<>();
     private static boolean alreadyInitialized = false;
     @Autowired
     public AgentScheduleExecutor(
@@ -153,13 +157,13 @@ public class AgentScheduleExecutor implements Runnable {
                 listOfAgentsToBeProcessed.add(k);
                 logger.log(Level.DEBUG, "The KEY for this agent is : "+k);
                 boolean shouldSkipProcessing = (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agent.getAgentStatus()))
-                        || (Strings.isBlank(scheduleType) || Strings.isBlank(scheduleInterval))
-                        || (agent.getNextStartTime() == null);
+                        || (EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue().equals(agent.getAgentStatus()))
+                        || (Strings.isBlank(scheduleType) || Strings.isBlank(scheduleInterval));
 
                 if (shouldSkipProcessing) {
                     logger.log(Level.DEBUG, "It has been decided to skip processing this agent : "+agent);
                     if (threadMap.containsKey(k)) {
-                        threadMap.get(k).cancel(true);
+                        threadMap.get(k).cancel(false);
                         threadMap.remove(k);
                     }
                     continue;
@@ -187,8 +191,10 @@ public class AgentScheduleExecutor implements Runnable {
                 } else if(EnumTypes.MRP_TYPE.SAP.getValue().equals(agent.getMrpType())
                         && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
                     processAgent = new AgentETLScheduler(interfaceSAPToTipQaService, agent, c);
-                }
-                else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
+                } else if(EnumTypes.MRP_TYPE.SAP.getValue().equals(agent.getMrpType())
+                        && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
+                    processAgent = new AgentETLScheduler(interfaceTipQaToSAPService, agent, c);
+                } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
                     processAgent = new AgentETLScheduler(interfaceCronsService, agent, c);
                 } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
                     processAgent = new AgentETLScheduler(interfaceReportsService, agent, c);
@@ -217,7 +223,7 @@ public class AgentScheduleExecutor implements Runnable {
                     long maxDelayAllowedInSeconds = 60L * 5L;
 
                     if (Math.abs(scheduleInfo.getLapse() - task.getDelay(scheduleInfo.getUnit())) > maxDelayAllowedInSeconds) {
-                        threadMap.get(k).cancel(true);
+                        threadMap.get(k).cancel(false);
                         threadMap.remove(k);
                     } else {
                         continue;
@@ -241,7 +247,7 @@ public class AgentScheduleExecutor implements Runnable {
         if(threadMap != null && !threadMap.isEmpty()) {
             for (String agentsOfScheduleScope : threadMap.keySet()) {
                 if (!listOfAgentsToBeProcessed.contains(agentsOfScheduleScope)) {
-                    threadMap.get(agentsOfScheduleScope).cancel(true);
+                    threadMap.get(agentsOfScheduleScope).cancel(false);
                     threadMap.remove(agentsOfScheduleScope);
                 }
             }
@@ -253,7 +259,7 @@ public class AgentScheduleExecutor implements Runnable {
             return;
         }
         for (String agentInThreadMap : threadMap.keySet()) {
-            threadMap.get(agentInThreadMap).cancel(true);
+            threadMap.get(agentInThreadMap).cancel(false);
             threadMap.remove(agentInThreadMap);
         }
         return;

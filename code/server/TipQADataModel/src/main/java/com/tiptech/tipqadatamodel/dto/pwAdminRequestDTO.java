@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class pwAdminRequestDTO extends BaseRequestDTO{
     private String loginId;
+    private Boolean forDmViewerQuery;
 
     public String getLoginId() {
         return loginId;
@@ -29,6 +30,14 @@ public class pwAdminRequestDTO extends BaseRequestDTO{
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public Boolean getForDmViewerQuery() {
+        return forDmViewerQuery;
+    }
+
+    public void setForDmViewerQuery(Boolean forDmViewerQuery) {
+        this.forDmViewerQuery = forDmViewerQuery;
     }
     
     @Override
