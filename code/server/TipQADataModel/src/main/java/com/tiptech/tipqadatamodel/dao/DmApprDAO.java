@@ -9,11 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -46,12 +43,15 @@ public class DmApprDAO extends BaseDAO{
         return queryList( DmAppr.class, conditions, orders);
    }
     
-    public DmAppr getDmAppr(long dmsn, List<String> businessUnits) {
+    public List<DmAppr> getDmAppr(long dmsn, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        return querySingle( DmAppr.class, conditions);
+
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        return queryList( DmAppr.class, conditions, orders );
     }
     
     public DmAppr getDmAppr(long dmsn, String presp, String docRev, List<String> businessUnits) {

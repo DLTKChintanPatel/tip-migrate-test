@@ -168,7 +168,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -727,7 +727,7 @@ public class TCMInventoryMasterService {
         List<TcmTransaction> tcmTransactionOutList =
                 temperatureControlledMaterialDAO.getTcmOutTransactionListByInventoryNumber(reqInventory.getInventoryItemNumber(),
                         Arrays.asList(reqInventory.getBusinessUnit()));
-        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && isNullorEmpty(req.getReasonForAdjustmentText())) {
+        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && (isNullorEmpty(inventory.getReasonForAdjustment()) && isNullorEmpty(req.getReasonForAdjustmentText()))) {
             inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
         } else {
             inventory.setRemainingContainerQty(reqInventory.getRemainingContainerQty());
@@ -1954,7 +1954,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.LOT_CODE,")
                 .add("TCM_TRANSACTION.CONTAINER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("WorkOrder".equals(transactionType) ? "TCM_TRANSACTION.REMAINING_ROOM_MINUTES," : "TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES,")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER, ")
                 .add("TCM_INVENTORY.PO_NUMBER, ")
                 .add("TCM_INVENTORY.PO_LINE, ")
@@ -1970,11 +1970,11 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.TOOL_NUM, ")
                 .add("TCM_INVENTORY.REQUALIFICATION_LIMIT, ")
                 .add("TCM_INVENTORY.REQUALIFICATION_PERFORMED, ")
-                .add("TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES, ")
+                .add("TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES, ")
                 .add("TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, ")
                 .add("TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ")
                 .add("TCM_INVENTORY.HANDLING_LIFE_MINUTES, ")
-                .add("TCM_INVENTORY.INVENTORY_STATUS, ")
+                .add("TCM_TRANSACTION.INVENTORY_STATUS, ")
                 .add("TCM_TRANSACTION.ALLOCATION_STATUS, ")
                 .add("TCM_INV_STAT.DESCRIPTION as InvStatDesc, ")
                 .add("TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc, ")
@@ -2104,9 +2104,11 @@ public class TCMInventoryMasterService {
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
             if (itemMasterExt != null) {
                 if (!isNull(itemMasterExt.getRoomLifeMinutes()) && !isNullorEmpty(request.getRemainingRoomMinutes())) {
-                    Long remainingRoomMinutes = Long.valueOf(request.getRemainingRoomMinutes());
-                    Long accumulatedTimeInLong = (itemMasterExt.getRoomLifeMinutes().longValue()) - remainingRoomMinutes;
-                    accumulatedTime = accumulatedTimeInLong.toString() + "minutes(" + Double.toString(Math.round((accumulatedTimeInLong/60) * 10) / 10.0) + "hours)";
+                    BigDecimal remainingRoomMinutesInBigDecimal = new BigDecimal(request.getRemainingRoomMinutes());
+                    BigDecimal remainingRoomMinutes = new BigDecimal(itemMasterExt.getRoomLifeMinutes());
+                    BigDecimal accumulatedTimeInBigDecimal = remainingRoomMinutes.subtract(remainingRoomMinutesInBigDecimal) ;
+                    accumulatedTime = accumulatedTimeInBigDecimal.toString() + " minutes(" +
+                            (accumulatedTimeInBigDecimal.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " hours)";
                 }
 
                 if (itemMasterExt.getRoomLifeMinutes() != null) {
@@ -2296,7 +2298,7 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
-            if (!isNull(inventory.getPartNumber())) {
+            if (!isNullorEmpty(inventory.getPartNumber())) {
                 TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
                 calculateExpirationDates(inventory, partData);
             }
@@ -2650,6 +2652,14 @@ public class TCMInventoryMasterService {
             transactionRecord.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
             isUpdated = true;
         }
+        if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            transactionRecord.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+            isUpdated = true;
+        }
+        if(!isNull(req.getNewHandlingLifeExpirationDate())) {
+            transactionRecord.setHandlingLifeExpirationDate(req.getNewHandlingLifeExpirationDate());
+            isUpdated = true;
+        }
         if(isUpdated) {
             transactionRecord.setRevisedBy(userInfo.getLoginId());
             transactionRecord.setDateRevised(dateUtils.getCurrentUTCDate());
@@ -2836,8 +2846,8 @@ public class TCMInventoryMasterService {
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         String remainingRoomMinutes = "-";
-        if (materialLabelInfo.getRemainingRoomMinutes() != null){
-            remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString() + " minutes.";
+        if (!isNull(materialLabelInfo.getRemainingRoomMinutes())){
+            remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes() + " minutes.";
         }
         label.setRemainingRoomMinutes(remainingRoomMinutes);
         String qrCodeString = "";
@@ -2914,7 +2924,6 @@ public class TCMInventoryMasterService {
         }
 
         label.setShelfLifeCalcDateTypeDisplayValue(materialLabelInfo.getShelfLifeCalcDateTypeDisplayValue());
-
         labelContents.add(label);
         JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();

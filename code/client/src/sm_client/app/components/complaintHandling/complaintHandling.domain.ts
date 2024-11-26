@@ -46,7 +46,8 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "RECORD_CHANGED"
     | "SAVE_CONFIGURATION"
     | "LANGUAGE_READY"
-    | "UI_CONFIG_LANGUAGE_CHANGED";
+    | "UI_CONFIG_LANGUAGE_CHANGED"
+    | "RECORD_REFRESHED";
 
 
 export type FindFormEventPayload = {
@@ -173,6 +174,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     updateChType: () => void;
     allTextFieldOf5WhyPopupPopulated: any;
     firstLetterAdded: boolean;
+    isRecordRefreshing: boolean = false;
 
 
     constructor() {

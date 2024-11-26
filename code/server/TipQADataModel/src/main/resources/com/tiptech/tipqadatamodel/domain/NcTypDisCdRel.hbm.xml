@@ -7,7 +7,7 @@
     <id name="ncTypDisCdRelPk" type="long">
       <column name="NC_TYP_DIS_CD_REL_PK" precision="10" scale="0"/>
       <generator class="native">
-<!--      <generator class="sequence">-->
+<!--      <generator class="native">-->
           <param name="sequence">NC_TYP_DIS_CD_REL_SEQ</param>
       </generator>
     </id>

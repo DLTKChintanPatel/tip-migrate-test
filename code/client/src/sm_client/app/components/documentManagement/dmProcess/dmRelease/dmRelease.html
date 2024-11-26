@@ -210,22 +210,25 @@
 <ng-template #approvalGroupLoginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvalGroup}}
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmCategoryFormView(options.rowIndex)"></i>
+        <i *ngIf="isFromCurrentRelease(options.data.docRev)" class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openDmCategoryFormView(options.data)"></i>
     </div>
 </ng-template>
 
 <ng-template #approvalGroupLoginIdEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.approvalGroup" (onValueChanged)="onCellValueChanged(options, $event)">
+        <span *ngIf="!isFromCurrentRelease(options.data.docRev)">{{options.data.approvalGroup}}</span>
+        <dx-text-box *ngIf="isFromCurrentRelease(options.data.docRev)" [value]="options.data.approvalGroup" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmCategoryFormView(options.rowIndex)"></i>
+        <i *ngIf="isFromCurrentRelease(options.data.docRev)" class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openDmCategoryFormView(options.data)"></i>
     </div>
 </ng-template>
 
 <ng-template #customerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.customer}}
-        <i *ngIf="showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openCustomerFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -235,7 +238,7 @@
         <dx-text-box [value]="options.data.customer"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openCustomerFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -243,7 +246,7 @@
 <ng-template #supplierViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.supplier}}
-        <i *ngIf="showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openSupplierFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -253,7 +256,7 @@
         <dx-text-box [value]="options.data.supplier"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openSupplierFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>

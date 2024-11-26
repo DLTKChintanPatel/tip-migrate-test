@@ -111,6 +111,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.getStandardToolNumberData();
+        });
     }
 
     ngOnDestroy(): void {
@@ -581,6 +586,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
+                    this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

@@ -25,6 +25,7 @@ import { CaActionHistoryModule } from "./caActionHistory/caActionHistory.module"
 import { CaTaskPlanModule } from "./caTaskPlan/caTaskPlan.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
+import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
 
 @NgModule({
     imports: [
@@ -52,6 +53,7 @@ import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
         CaActionHistoryModule,
         CaTaskPlanModule,
         Popup5WhyModule,
+        TipPopupModule,
         UIRouterModule.forChild({
             states: [
                 correctiveActionState

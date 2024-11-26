@@ -5,7 +5,10 @@ import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AllCombineAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.dto.CombineAttachmentResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -34,18 +37,13 @@ import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VAL
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.service.UserInfo;
 
-import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
-import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
-import java.util.HashMap;
-import java.util.Map;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import javax.servlet.http.HttpSession;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import jakarta.servlet.http.HttpSession;
+
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import com.tiptech.tipqaservices.service.ApprovalGroupService;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
 /**
@@ -138,7 +136,7 @@ public class AttachmentController {
                         .filter(f -> f.contains("."))
                         .map(f -> f.substring(filename.lastIndexOf(".") + 1));
                 String extension1 = extension.get();
-                String encodedFileName = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString());
+                String encodedFileName = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString()).replace("+", "%20");
                 if(!isNull(req.getPage()) && !isNull(extension1) && extension1.toLowerCase().equals("pdf")) {
                     headers.setContentType(MediaType.APPLICATION_PDF);
                     headers.setContentDisposition(ContentDisposition.inline().filename(encodedFileName).build());
@@ -375,6 +373,23 @@ public class AttachmentController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getCombinedAttachmentGrp", method = RequestMethod.PUT)
+    public @ResponseBody
+    CombineAttachmentResponseDTO getCombinedAttachmentGrp(@RequestBody AllCombineAttachmentRequestDTO req) {
+        CombineAttachmentResponseDTO response = null;
+        try {
+            if (req != null) {
+                response =  attachmentsService.getCombinedAttachmentGrp(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CombineAttachmentResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

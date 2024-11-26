@@ -11,6 +11,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CmTaskPlanComponent } from "./cmTaskPlan.component";
 import { cmTaskPlanState } from "./cmTaskPlan.state";
+import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
     imports: [
@@ -25,6 +26,7 @@ import { cmTaskPlanState } from "./cmTaskPlan.state";
         DxTextBoxModule,
         DxNumberBoxModule,
         TipAttachmentBarModule,
+        TipTaskPlanCommonModule,
         UIRouterModule.forChild({
           states: [ cmTaskPlanState ]
         }),

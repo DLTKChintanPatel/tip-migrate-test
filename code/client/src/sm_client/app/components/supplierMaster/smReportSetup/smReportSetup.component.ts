@@ -282,7 +282,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     updateSMReportSetup(): void {
         console.log('updateSMReportSetup');
-
+        this.updateCustomElementValidations();
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
         let targetView = uiLayoutUtils.getViewWithoutDataSources(this.targetView, true);
         let printView = uiLayoutUtils.getViewWithoutDataSources(this.printView, true);
@@ -728,6 +728,30 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             isValid = false;
             this.lookUpUIElementById.get("alertUseRate").isRequired = true;
         }
+
+        this.criticalView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        this.targetView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        this.printView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        this.ratingAlertView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        this.destinationView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
+        this.standardView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
 
         if (!isValid) {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];

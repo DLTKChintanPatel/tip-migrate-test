@@ -186,14 +186,13 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             e.component.beginUpdate();
-           // superOnContentReady(e, true);
-
+          
             if (self.domain.operationCodeGridData && self.domain.operationCodeGridData.length > 0) {
                 if (self.domain.firstLoad) {
                     if (!self.objectIsEmpty(self.domain.gridSettings)) {

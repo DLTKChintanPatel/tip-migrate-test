@@ -2,7 +2,6 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
@@ -13,7 +12,9 @@ import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/nc
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { ExtendedNonconform } from "../nonconformanceCommon.controller";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { Observable } from "rxjs";
+import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -48,7 +49,7 @@ export class NcTaskPlanService {
         return this.angularDataService.getNcTaskPlanTemplate(request).pipe(map(result => result.body));
     }
 
-    validateAssignToDataForNc(request: NcBaseDTO) {
+    validateAssignToDataForNc(request: NcBaseDTO): Observable<ValidationAssignToDataResponseDTO> {
         return this.angularDataService.validateAssignToData(request);
     }
 
@@ -155,10 +156,23 @@ export class NcTaskPlanService {
                 "dataType":     "date"
             },
             {
+                "alignment":    'left',
+                "dataField":    'reasonDateExtended',
+                "caption":      lang['REASON_DATE_EXTENDED'],
+                "allowEditing": false,
+                cellTemplate: (container, options) => {
+                    viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
+                }
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang["DATE_EXTENDED"],
-                "dataType":     "date"
+                "dataType":     "date",
+                "setCellValue": function (rowData, value, currentRowData) {
+                    rowData.isDateExtendedUpdated = true;
+                    this.defaultSetCellValue(rowData, value, currentRowData);
+                }
             },
             {
                 "alignment":    'center',

@@ -27,6 +27,7 @@ import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
@@ -116,6 +117,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.subscribeToEventQueueService(this.apqTypeDomain, "APQ_SHOW_HISTORY_CHANGED", () => {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.subscribeForRecordLockNotification();
+            this.initializeApqClosureFields();
         });
 
         this.domain.currentTab = this.name;
@@ -337,10 +343,10 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString = stringifyWithCircularReference(uiLayout);
 
         let params = {
             "loginId":      this.userData.loginId,
@@ -424,11 +430,14 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 }
             } else {
                 this.updateDmWhereUsedList();
-                this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                this.subscribeForRecordLockNotification();
-                this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
-                this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then( () => this.initializeApqClosureFields() );
+				let apqData = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
+				this.saveCustomElementsData(apqData)
+                    .then( () => {
+                        this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                        this.subscribeForRecordLockNotification();
+                        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
+                        this.initializeApqClosureFields() 
+                    });
             }
         });
     }

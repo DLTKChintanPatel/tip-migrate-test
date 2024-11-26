@@ -109,9 +109,11 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
         gridConfig.scrolling = {
             "mode": 'standard'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
 			e.component.beginUpdate();
+            superOnContentReady(e);
 			if (this.domain.originalGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
 					forceSelection: true,

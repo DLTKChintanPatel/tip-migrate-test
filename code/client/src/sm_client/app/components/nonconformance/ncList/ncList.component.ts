@@ -194,6 +194,22 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         });
 
+        this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+            this.domain.setSelectedListRow(null);
+            this.emptyHeaderInfo();
+            if (this.domain.lastQuery) {
+                this.loadNcListGrid(this.domain.lastQuery);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
+
     }
 
     ngOnDestroy(): void {
@@ -253,6 +269,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.getNcTypeKeyList();
         }
         this.conditionFormatComponent.setupConditionFormat();
+        this.lockStatusCheck(this.ncListGridData[this.domain.currentNcRecordIndex].ncsn);
     }
 
     getCurrentModule(current: string): string {
@@ -394,7 +411,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -430,7 +446,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 if (this.ncListGridData && this.ncListGridData.length == 1 && (!this.domain.lastQuery || this.domain.lastQuery.previewQuery != true) 
                     && this.autoSelectFirst) {
                     this.autoSelectFirst = false;
-                    this.listGridSelect(this.ncListGridData[0], true);
+                    if(!this.domain.isRecordRefreshing) {
+                        this.listGridSelect(this.ncListGridData[0], true);
+                    } else {
+                        this.listGridSelect(this.ncListGridData[0], false);
+                    }
                 }
             } 
             if (!listNullOrEmpty(this.domain.getNcList())) {
@@ -459,14 +479,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     }
                 }
             }
-            if (this.userData && this.userData.showPartCost === "T") {
-                e.component.columnOption("ncPnCost", "visible", true);
-                e.component.columnOption("partExtendedCost", "visible", true);
-            } else {
+            if (this.userData && this.userData.showPartCost !== "T") {
                 e.component.columnOption("ncPnCost", "visible", false);
                 e.component.columnOption("partExtendedCost", "visible", false);
-            }
+                e.component.columnOption('ncPnCost', 'showInColumnChooser', false);
+                e.component.columnOption('partExtendedCost', 'showInColumnChooser', false);
+            } 
             e.component.endUpdate();
+
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`ncList onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
@@ -617,7 +637,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
                             this.clearSelectedLetterAndLine();
                             if (data.ncRecord) {
-                                this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, rowData);
+                                this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, rowData);                      
                             }
                         }
                     });
@@ -639,9 +659,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 } else {
                     this.domain.setNcType(data.ncType);
                     this.domain.ncTypeObject = data.ncType;
-                    if (navigateToPage && rowData) {
+                    if (navigateToPage && rowData && !this.domain.isRecordRefreshing) {
                         this.navigateToIdentificationTab(rowData);
                     }
+                    
+                    setTimeout(() => {
+                        this.domain.isRecordRefreshing = false;
+                    },1000);                    
                 }
             });
     }

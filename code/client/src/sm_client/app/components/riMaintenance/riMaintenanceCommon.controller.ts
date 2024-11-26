@@ -135,6 +135,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
                 params.riRecord.dateCreated = params.riRecord.dateCreated ? dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated)) : null;
                 params.calculatedShelfLifeExpirationDate = params.calculatedShelfLifeExpirationDate ? dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate)) : null;
+                params.fromRiMaint = true;
                 let promise;
                 if (params.riRecord.risn) {
                     promise = this.riMaintenanceService.updateRiIdentificationRecord(params).subscribe(data => {

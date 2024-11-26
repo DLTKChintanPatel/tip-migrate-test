@@ -70,6 +70,9 @@ import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
 import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRPrintElement;
+import net.sf.jasperreports.engine.JRPrintPage;
+import net.sf.jasperreports.engine.JRPrintText;
 import net.sf.jasperreports.engine.JRPropertiesUtil;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -95,7 +98,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -173,6 +176,9 @@ public class ReportService {
     
     @Autowired
     private DMDocumentService dmDocumentService;
+
+    @Autowired
+    private UtilService utilService;
 
     /**
      * Convert only one report to pdf stream
@@ -1725,5 +1731,42 @@ public class ReportService {
             outputStream.write(data);
         }
         outputStream.close();
+    }
+
+    public void setJasperReportPageNumber(List<JasperPrint> jasperPrintList, String pageNumberMarker, String pageCountMarker) {
+        int totPageNumber=0;
+        for (JasperPrint jp : jasperPrintList) {
+            totPageNumber += jp.getPages().size();
+        }
+        int currentPage = 1;
+        for (JasperPrint jp : jasperPrintList) {
+            List<JRPrintPage> pages = jp.getPages();
+            for (JRPrintPage jpp : pages) {
+                List<JRPrintElement> elements = jpp.getElements();
+                for (JRPrintElement jpe : elements) {
+                    if (jpe instanceof JRPrintText){
+                        JRPrintText jpt = (JRPrintText) jpe;
+                        if (pageNumberMarker.equals(jpt.getValue())){
+                            jpt.setText("Page " + currentPage + " of");
+                            continue;
+                        }
+                        if (pageCountMarker.equals(jpt.getValue())){
+                            jpt.setText(" " + totPageNumber);
+                        }
+                    }
+                }
+                currentPage++;
+            }
+        }
+    }
+
+    public String getPrintableTextFromMtsn(String moduleType, String businessUnit, long mtsn) {
+        if(mtsn == 0) {
+            return null;
+        }
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
+        String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
+        return utilService.removeImageTagFromHtml(text);
     }
 }

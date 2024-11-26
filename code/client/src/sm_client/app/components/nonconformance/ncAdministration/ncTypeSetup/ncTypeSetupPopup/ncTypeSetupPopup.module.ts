@@ -6,6 +6,7 @@ import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopu
 import { NcTypeSetupPopup }  from './ncTypeSetupPopup.component';
 import { ncTypeSetupPopupState } from '././ncTypeSetupPopup.state';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.module";
 
 
 @NgModule({
@@ -14,6 +15,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     FormsModule,
     TipAttributeDirectivesModule,
     Popup5WhyModule,
+    TipPopupModule,
     UIRouterModule.forChild({
       states: [
         ncTypeSetupPopupState

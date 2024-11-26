@@ -294,12 +294,8 @@ public class TestInspectService {
         TestInspectCreateSetupResponseDTO response = new TestInspectCreateSetupResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setSnSetup(snSetupDAO.getSnSetup(request.getBusinessUnit()));
-
-        GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode("0",businessUnits,request.getBusinessUnit());
         List<GDefectCodes> defectCodesList = new ArrayList<>();
-        if(!isNull(gDefectCodes)) {
-            defectCodesList.add(gDefectCodes);
-        }
+        defectCodesList = defectCodesDAO.getGDefectCodes(businessUnits, "appliesToSn", "A");
         response.setDefectCodeList(defectCodesList);
         response.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(businessUnits, "SN"));
         response.setSkillsToEmpList(userService.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit()));
@@ -782,6 +778,17 @@ public class TestInspectService {
                 errors = errors.concat(",");
             }
             errors = errors.concat("ENTER_OP_CODE_FOR_SCRAP");
+        }
+
+        if (!isNullorEmpty(request.getSnSetupRecord().getDefaultOpcodeConfig())) {
+            OperationCodeResponseDTO defaultOpcodeConfig = operationCodeService.getOperationCode(
+                    request.getSnSetupRecord().getDefaultOpcodeConfig(), request.getBusinessUnit());
+            if (!isNullorEmpty(defaultOpcodeConfig.getMessage())) {
+                if (!isNullorEmpty(errors)) {
+                    errors = errors.concat(",");
+                }
+                errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_CONFIG");
+            }
         }
 
         return errors;

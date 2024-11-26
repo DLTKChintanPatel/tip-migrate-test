@@ -16,10 +16,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -66,7 +66,7 @@ public class SpcSetupDAO extends BaseDAO {
         if(!isNull(spcsetupSn)) {
             predicates.add(builder.equal(wecoRoot.get("spcsetupSn"), spcsetupSn));
         }
-        wecoCriteria.orderBy(builder.desc(root.get("spcsetupSn")));
+        wecoCriteria.orderBy(builder.desc(wecoRoot.get("spcsetupSn")));
 
         wecoCriteria.select(wecoRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcWecoSetup> spcWecoSetups = session.createQuery(wecoCriteria).getResultList();
@@ -92,7 +92,7 @@ public class SpcSetupDAO extends BaseDAO {
         Root<SpcWecoSetup> wecoRoot = wecoCriteria.from(SpcWecoSetup.class);
         predicates = new ArrayList<>(2);
         predicates.add(builder.in(wecoRoot.get("businessUnit")).value(businessUnits));
-        wecoCriteria.orderBy(builder.desc(root.get("spcsetupSn")));
+        wecoCriteria.orderBy(builder.desc(wecoRoot.get("spcsetupSn")));
         
         wecoCriteria.select(wecoRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcWecoSetup> spcWecoSetups = session.createQuery(wecoCriteria).setMaxResults(1).getResultList();
@@ -191,7 +191,7 @@ public class SpcSetupDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM SPC_SETUP A" );
         sb.append( " WHERE A.SPCSETUP_SN = " );
         sb.append( " (SELECT MAX(B.SPCSETUP_SN) " );
@@ -212,7 +212,7 @@ public class SpcSetupDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM SPC_WECO_SETUP A" );
         sb.append( " WHERE A.SPCSETUP_SN = " );
         sb.append( " (SELECT MAX(B.SPCSETUP_SN) " );

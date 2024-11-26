@@ -172,7 +172,6 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             $log.info('onSelectionChanged', e);
             GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

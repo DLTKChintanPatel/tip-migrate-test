@@ -51,14 +51,15 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
         if (lodash.size(rows)>0) {
             let selectedRowData = rows[0];
             this.domain.currentSelectedLoginIdDetail.personnelId = selectedRowData.personnelId;
-            this.domain.currentSelectedLoginIdDetail.loginid = selectedRowData.loginId;
-            this.domain.currentSelectedLoginIdDetail.firstname = selectedRowData.firstname;
-            this.domain.currentSelectedLoginIdDetail.lastname = selectedRowData.lastname;
-            this.domain.currentSelectedLoginIdDetail.phone = selectedRowData.phone;
-            this.domain.currentSelectedLoginIdDetail.email = selectedRowData.email;
-            this.domain.currentSelectedLoginIdDetail.inspStampId = selectedRowData.inspStampId;
-            this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit = selectedRowData.businessUnit;
-            this.domain.currentSelectedLoginIdDetail.firstInitial = selectedRowData.firstInitial;
+            if (this.domain.isCreatingNew) {
+                this.domain.currentSelectedLoginIdDetail.firstname = selectedRowData.firstname;
+                this.domain.currentSelectedLoginIdDetail.lastname = selectedRowData.lastname;
+                this.domain.currentSelectedLoginIdDetail.phone = selectedRowData.phone;
+                this.domain.currentSelectedLoginIdDetail.email = selectedRowData.email;
+                this.domain.currentSelectedLoginIdDetail.inspStampId = selectedRowData.inspStampId;
+                this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit = selectedRowData.businessUnit;
+                this.domain.currentSelectedLoginIdDetail.firstInitial = selectedRowData.firstInitial;
+            }
             this.domain.loginIdDataModified = true;
             this.dataModified();
         }

@@ -93,6 +93,10 @@ import { TcmInventoryWorkOrderDataDTO } from "../../common/dataservice/dto/TcmIn
 import { Observable } from "rxjs";
 import { ItemMasterResponseDTO } from "../../common/dataservice/dto/itemMasterResponseDTO.model";
 import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryListDTO.model";
+import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
+import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getSplitterSettingsRequestDTO.model";
+import { SplitterSettingsDTO } from "../../common/dataservice/dto/splitterSettingsDTO.model";
+import { ValidateUserSkillsResponseDTO } from "../../common/dataservice/dto/validateUserSkillsResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -122,7 +126,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.listSpcCriteria(request).pipe(map(response => response.body));
     }
 
-    validateUserSkillLevelForOperation(request: TestInspectListRequestDTO) {
+    validateUserSkillLevelForOperation(request: TestInspectListRequestDTO): Observable<ValidateUserSkillsResponseDTO> {
         return this.angularDataService.validateUserSkillLevelForOperation(request).pipe(map(response => response.body));
     }
 
@@ -364,8 +368,8 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getShopRecordToolsData(params).pipe(map(response => response.body));
     }
 
-    validateToolNumber(toolNum: string, gageValidate: string) {
-        return this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(map(response => response.body));
+    validateToolNumber(toolNum: string, gageValidate: string, preventInactiveRecords?: boolean) {
+        return this.angularDataService.validateToolNumber(toolNum, gageValidate, preventInactiveRecords).pipe(map(response => response.body));
     }
 
     sfeSaveTool(params: SFEToolUsageDTO) {
@@ -537,10 +541,6 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getCustomElementsFromBothOpAndSpecInst(params).pipe(map(response => response.body));
     }
 
-    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
-        return this.angularDataService.verifyOpAndGetStepsListForGroupCreation(params).pipe(map(response => response.body));
-    }
-
     unlockBatchRecord(params: SfeBatchLockRequestDTO, cleanup: boolean = false, hideLoadPanel?: boolean) {
         return this.angularDataService.unlockBatchRecord(params, cleanup, hideLoadPanel).pipe(map(response => response.body));
     }
@@ -575,6 +575,18 @@ export class ShopFloorExecutionService {
 
     changeWorkOrderStatusToWIPIfRel(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
         return this.angularDataService.changeWorkOrderStatusToWIPIfRel(params).pipe(map(response => response.body));
+    }
+
+    getManufacturingPlan (params: ManufacturingPlanRequestDTO) {
+        return this.angularDataService.getManufacturingPlan(params).pipe(map(response => response.body ));
+    }
+
+    getSplitterSettings(params: GetSplitterSettingsRequestDTO) {
+        return this.angularDataService.getSplitterSettings(params).pipe(map(response => response.body ));
+    }
+
+    setSplitterSettings(params: SplitterSettingsDTO) {
+        return this.angularDataService.setSplitterSettings(params).pipe(map(response => response.body ));
     }
     
     getTimeLapseNonSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -1135,6 +1147,16 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
+    filterAllowRevDifferenceColumnBasedOnSnParms(columns: Array<TipGridColumn>, snSetup?:any): Array<TipGridColumn> {
+        columns = columns.filter((column) => {
+            if (column["dataField"] === "allowRevDifference" && !(snSetup && snSetup.activateRevDiffCheck == 'T')) {
+                return false; // Exclude this column
+            }
+            return true; // Include this column
+        });
+        return columns;
+    }
+
     // merge problem?
     getLowerLevelGridColumns(self: any, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
         let lang: Map<string, string> = self.vari[0];
@@ -1562,6 +1584,8 @@ export class ShopFloorExecutionService {
                 "caption":   lang["COMPONENT_TYPE"],
             },
         ];
+
+        columns = this.filterAllowRevDifferenceColumnBasedOnSnParms(columns, self.snSetup);
         return columns;
     }
 
@@ -2776,18 +2800,21 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'groupNumber',
-                "caption":   lang["GROUP_NUMBER"]
+                "caption":   lang["GROUP_NUMBER"],
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang),
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'groupQuantity',
-                "caption":   lang["GROUP_QUANTITY"]
+                "caption":   lang["GROUP_QUANTITY"],
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',
@@ -2799,12 +2826,14 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'workOrderQty',
-                "caption":   lang["WO_QUANTITY"]
+                "caption":   lang["WO_QUANTITY"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
-                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"]
+                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"],
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',
@@ -2815,12 +2844,14 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption":   lang["PART_NUMBER"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption":   lang["DESCRIPTION"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
@@ -2835,17 +2866,20 @@ export class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   lang["STEP_ORDER_DESC"]
+                "caption":   lang["STEP_ORDER_DESC"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION"]
+                "caption":   lang["OPERATION"],
+                "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption":   lang["DESCRIPTION"],
+                "allowEditing": false,
             },
         ];
         return columns;

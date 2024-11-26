@@ -291,6 +291,12 @@ export class WOListService {
                 "alignment": 'center',
                 "dataField": 'bldProjAbbvr',
                 "caption":   lang.PROJECT_ABBREV
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModifiedRouting',
+                "caption":   lang.DATE_REVISED,
+                "dataType": 'datetime'
             }
         ];
         if (!isBUOracleERPIntegrated) {

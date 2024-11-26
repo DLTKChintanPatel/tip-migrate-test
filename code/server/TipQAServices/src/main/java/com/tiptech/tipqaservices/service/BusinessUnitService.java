@@ -653,6 +653,7 @@ public class BusinessUnitService {
         this.handleAgentsDefaultData(businessUnit, session, null); // TODO
         this.handleLegacyPopupData(businessUnit, session);
         this.insertDefaultDefectCode(businessUnit, session);
+        this.insertDefaultOperationCodes(businessUnit, session);
         session.flush();
 
         String gtType = request.getGtType();
@@ -767,7 +768,10 @@ public class BusinessUnitService {
     }
     
     private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{
-        this.handleSamplePlanDefaultData(businessUnit, session);
+        if(businessUnit.getBusinessUnit().equalsIgnoreCase(businessUnit.getParentBu())) {
+            // since we are now allowing MBU data to flow down to CBU, do not create the default records for CBU
+            this.handleSamplePlanDefaultData(businessUnit, session);
+        }
         businessUnitHelperDao.insertDefaultSampleLevels(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefaultStandardDeviation(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefault1916AQLSample(session, businessUnit.getBusinessUnit());
@@ -967,6 +971,14 @@ public class BusinessUnitService {
             return;
         }
         businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
+    }
+
+    private void insertDefaultOperationCodes(GBusinessUnit businessUnitObj, Session session){
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        if(isChildBusinessUnit(businessUnitObj)) {
+            return;
+        }
+        businessUnitHelperDao.insertDefaultOperationCodes(session, businessUnit);
     }
 
     private boolean isChildBusinessUnit(GBusinessUnit businessUnitObj) {

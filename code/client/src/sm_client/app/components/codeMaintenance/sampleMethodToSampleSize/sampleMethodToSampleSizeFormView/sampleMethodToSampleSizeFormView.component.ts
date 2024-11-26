@@ -163,6 +163,27 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                 e.cancel = true;
             }
         };
+        gridConfig.onEditorPreparing = (e) => {
+            if(e.parentType == 'dataRow') {
+                if(e.dataField == "sampleCode") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.sampleCode = args.value;
+                        this.domain.recordEdited = true;
+                    };
+                    e.editorOptions.maxLength = 1;
+                }
+                if(e.dataField == "aql") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        if(args.value > 99999999) {
+                            return;
+                        }
+                        e.row.data.aql = args.value;
+                        this.domain.recordEdited = true;
+                    };
+                    e.editorOptions.maxLength = 8;
+                }
+            }
+        }
         gridConfig.onRowUpdating = (e) => {
             if (e.newData.sampleCode) {
                 e.newData.sampleCode = e.newData.sampleCode.toUpperCase().substring(0, 1);
@@ -244,16 +265,28 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         this.changeSelectedRow();
     }
 
+    isBuDifferent(): boolean {
+        return this.userData?.businessUnit != this.domain.currentSelectedRecord?.businessUnit;
+    }
+
     canAddSize(): boolean {
-        return !this.domain.screenReadOnly && this.domain.saveDataDisable && ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T');
+        return !this.domain.screenReadOnly && this.domain.saveDataDisable
+            && !this.isBuDifferent()
+            && (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T');
     }
 
     canDeleteSize(): boolean {
-        return !this.domain.screenReadOnly && !isNullOrEmpty(this.domain.currentSampleSizeRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.tipDefault != 'T' && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && this.domain.saveDataDisable
+            && !isNullOrEmpty(this.domain.currentSampleSizeRecord)
+            && !this.isBuDifferent()
+            && this.domain.currentSelectedRecord.tipDefault != 'T' && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
     }
 
     canSaveOrCancelSize(): boolean {
-        return !this.domain.screenReadOnly && !this.domain.saveDataDisable && ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T') && this.domain.currentSampleSizeRecord && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && !this.domain.saveDataDisable
+            && !this.isBuDifferent()
+            && (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T')
+            && this.domain.currentSampleSizeRecord && this.domain.currentSampleSizeRecord.businessUnit == this.userData.businessUnit;
     }
 
     allowNextSize(): boolean {

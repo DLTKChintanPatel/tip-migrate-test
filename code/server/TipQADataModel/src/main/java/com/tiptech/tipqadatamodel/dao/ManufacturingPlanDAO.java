@@ -35,10 +35,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -502,7 +502,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public GManufacturingPlan getLatestManufacturingPlanByPlanNumber(Long planNumber, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append(" SELECT * FROM G_MANUFACTURING_PLAN A  ");
+        sql.append(" SELECT A.* FROM G_MANUFACTURING_PLAN A  ");
         sql.append(" INNER JOIN ( ");
         sql.append(" SELECT MAX(PLAN_REVISION) PLAN_REVISION, PLAN_NUMBER, BUSINESS_UNIT FROM G_MANUFACTURING_PLAN ");
         sql.append(" GROUP BY PLAN_NUMBER, BUSINESS_UNIT ");

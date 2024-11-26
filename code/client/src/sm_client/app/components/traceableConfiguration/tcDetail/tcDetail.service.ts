@@ -193,11 +193,15 @@ export class TcDetailService {
         return this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => response.body));
     }
 
-
-
-
-
-
+    filterAllowRevDifferenceColumnBasedOnSnParms(columns: Array<TipGridColumn>, domain?:any): Array<TipGridColumn> {
+        columns = columns.filter((column) => {
+            if (column["dataField"] === "allowRevDifference" && !(domain.snSetup && domain.snSetup.activateRevDiffCheck == 'T')) {
+                return false; // Exclude this column
+            }
+            return true; // Include this column
+        });
+        return columns;
+    }
 
 
     getLowerLevelGridColumns ( lang: Map<string, string>, userCanEdit?:any, domain?:any, isMassDataEntry?:any ) {
@@ -300,7 +304,7 @@ export class TcDetailService {
                 "dataField":          'allowRevDifference',
                 "allowEditing":       userCanEdit && domain.snPwadmin &&  domain.snPwadmin.allowEditRevDiffInConfig == 'T',
                 "caption":            lang['ALLOW_REVISION_DIFFERENCE'],
-                "visible":            domain.snSetup && domain.snSetup.activateRevDeffCheck == 'T',
+                "visible":            true,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data?.allowRevDifference == 'T' || data?.allowRevDifference == true ) ? true : false;
@@ -978,6 +982,7 @@ export class TcDetailService {
                 "caption": lang['BUTTONS']
             }
         ];
+        columns = this.filterAllowRevDifferenceColumnBasedOnSnParms(columns, domain);
         return columns;
     }
 

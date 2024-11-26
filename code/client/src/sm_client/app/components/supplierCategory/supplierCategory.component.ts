@@ -115,6 +115,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     certValue: Record<string, string>;
     ratingOptions: Record<string, string>;
     SkipLotRatingOptions: Record<string, string>;
+    integrateSmPartStatusDm: string;
 
     // correctiveActionTab
     caPoints: number;
@@ -967,6 +968,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.caStatusRate = this.srCategorySpecificData?.supplierCategory?.caStatusRate;
         this.useCaCcaCode = this.srCategorySpecificData?.supplierCategory?.useCaCcaCode;
         this.ncAllowNegative = this.srCategorySpecificData?.supplierCategory?.ncAllowNegative;
+        this.integrateSmPartStatusDm = this.srCategorySpecificData?.supplierCategory?.integrateSmPartStatusDm ;
 
         // History
         this.historyGridData = this.srCategorySpecificData?.supplierCategoryHist;
@@ -1166,6 +1168,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.caStatusRate = "";
         this.useCaCcaCode = "F";
         this.ncAllowNegative = "F";
+        this.integrateSmPartStatusDm = "F";
 
         // caTab
         this.caPoints = null;
@@ -1476,7 +1479,8 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
             "lockParentVNumberFld":             this.lockParentVNumberFld,
             "parentVNumberValidate":            this.parentVNumberValidate,
-            "ncAllowNegative":                  this.ncAllowNegative
+            "ncAllowNegative":                  this.ncAllowNegative,
+            "integrateSmPartStatusDm":          this.integrateSmPartStatusDm
         };
 
         let isValidSrCategory: boolean = this.validateSrcategorySetup();

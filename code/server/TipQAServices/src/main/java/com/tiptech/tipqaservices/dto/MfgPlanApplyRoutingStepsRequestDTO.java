@@ -19,6 +19,7 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private boolean overwritePlanAlternate;
     private String copyAsHostForNonMatchingStepsFromHost;
     private List<GRouteOperationSteps> nonMatchingStepsFromHost;
+    private boolean useHistory;
 
     public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
@@ -114,6 +115,14 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
 
     public void setNonMatchingStepsFromHost(List<GRouteOperationSteps> nonMatchingStepsFromHost) {
         this.nonMatchingStepsFromHost = nonMatchingStepsFromHost;
+    }
+
+    public boolean isUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(boolean useHistory) {
+        this.useHistory = useHistory;
     }
 
     @Override

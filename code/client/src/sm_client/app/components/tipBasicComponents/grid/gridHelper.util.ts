@@ -9,10 +9,15 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
+import { ColumnMappingUtil } from './columnMappingUtil.util';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 export class GridHelper extends TipDxListHelper{
+  
+   
     constructor(angularDataService: AngularDataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(angularDataService, gridContainer, genericConfigName, gridInstance)
+       
     }
     static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey?: any) {
         if ( rowIndex >= 0 ) {
@@ -60,7 +65,6 @@ export class GridHelper extends TipDxListHelper{
         if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
             addon = gridDataList[0].additionalFields;
         }
-
         if (!addon) {
             return gridColumns;
         }
@@ -88,10 +92,12 @@ export class GridHelper extends TipDxListHelper{
                 "caption":   display
             };
             gridColumns.push(column);
+            if(isNullOrEmpty(ColumnMappingUtil.getMapping(field))){
+                ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});
+            } 
         }
 
         dataGrid.option("columns", gridColumns as Column[]);
-
         dataGrid.state(state);
 
         for (let i = 0; i < addon.length; i++) {
@@ -105,6 +111,9 @@ export class GridHelper extends TipDxListHelper{
             if (colopt) {
                 let index = colopt.index;
                 dataGrid.columnOption(index, 'dataField', field);
+            }
+            if(isNullOrEmpty(ColumnMappingUtil.getMapping(field))){
+                ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: ''});
             }
         }
         return gridColumns;
@@ -214,13 +223,14 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void): void {
+       
         isExportingCallback(true);
-        console.info( 'onExporting super' );
+        console.log( 'onExporting super', e );
 
         // expanding the date/datetime columns temporarily so that excel do not show them as ### after exporting
         const columns = e.component.getVisibleColumns();
         columns.forEach((column)=>{
-            if(column.dataType.includes("date")){
+            if(column?.dataType?.includes("date")){
                 column.width = 200;
             }
         });
@@ -262,4 +272,10 @@ export class GridHelper extends TipDxListHelper{
             }
         }
     }
+
+    // static saveGridConfigOkClick(confirm) {
+    //     super.saveGridConfigOkClick(confirm);
+    // }
+
+    
 }

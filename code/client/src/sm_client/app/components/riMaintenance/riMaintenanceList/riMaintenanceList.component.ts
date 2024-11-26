@@ -21,6 +21,8 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { UIRouter } from '@uirouter/core';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
@@ -74,7 +76,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     !listNullOrEmpty(this.domain.getCurrentGridResults()) ? false : true,
             "addCol":       this.addCol
         };
 
@@ -194,7 +196,6 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -292,9 +293,22 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         let dataGrid = this.dataGrid.getGridInstance();
         let columns = this.riMaintenanceListService.getListGridColumns(this.vari[0]);
 
+        this.updateCustomColumnNames();
+
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.riMaintenanceListData, columns, [ 'RI_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 
+    updateCustomColumnNames(): void {
+        this.domain.riMaintenanceListData[0].additionalFields.forEach(field => {
+            if(field.name == 'CUSTOM1' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom1Label)) {
+                field.displayName = this.domain.riSetup.custom1Label;
+            } else if(field.name == 'CUSTOM2' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom2Label)) {
+                field.displayName = this.domain.riSetup.custom2Label;
+            } else if(field.name == 'CUSTOM3' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom3Label)) {
+                field.displayName = this.domain.riSetup.custom3Label;
+            }
+        })
+    }
 }

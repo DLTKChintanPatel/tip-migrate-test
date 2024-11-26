@@ -24,6 +24,8 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 interface DisabledState {
 	dateModified: boolean; approvalType: boolean; approvalDesc: boolean; businessUnit: boolean; revisedBy: boolean; dateRevised: boolean; 
@@ -53,9 +55,17 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	openFindFormIndex: any;
 	gridConfig: TipGridConfig<GPlanApprTypeApprGrp>;
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
+	templateFindFormDataField: string;
+	alreadySelectedTemplateDescription: string;
+	notificationTemplateType: string;
 
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 	originalGridData: GPlanApprTypeApprGrp[];
+
+	notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
+    @ViewChild(NotificationTemplateFindFormComponent) set causeCorrectiveFindFormInit(element: NotificationTemplateFindFormComponent) {
+        this.notificationTemplateFindForm.componentSetter(element);
+    }
 
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
@@ -110,7 +120,11 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"planningApprovalType": '',
 			"planningApprovalDesc": '',
 			"businessUnit": '',
-			"requireCompleteCm": "F"
+			"requireCompleteCm": "F",
+			"sendEmailAtStatusWaiting": "F",
+			"activateParallelEmail": "F",
+			"mfgPlanNotiTemplt": "Default Mfg. Plan Template",
+			"workOrderNotiTemplt": "Default Work Order Template"
 		};
 	}
 
@@ -193,7 +207,11 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"planningApprovalDesc": '',
 			"requireCompleteCm": "F",
 			"rStatus": 'A',
-			"businessUnit": this.userData.businessUnit
+			"businessUnit": this.userData.businessUnit,
+			"sendEmailAtStatusWaiting": "F",
+			"activateParallelEmail": "F",
+			"mfgPlanNotiTemplt": "Default Mfg. Plan Template",
+			"workOrderNotiTemplt": "Default Work Order Template"
 		};
 
 		//Disable/Clear the grid.
@@ -737,6 +755,28 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	isValidForEditingApprovalGroup(index, isNewlyInsertedRow) {
 		return !this.readOnly && ((this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && isNewlyInsertedRow == 0)
 			|| (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
+	}
+
+	openNotificationTemplateFindForm(dataField?: string, templateType?: string): void {
+        this.templateFindFormDataField = dataField;
+		this.notificationTemplateType = templateType;
+		this.alreadySelectedTemplateDescription = this.record[this.templateFindFormDataField];
+		setTimeout(() => {
+			this.notificationTemplateFindForm.loadComponent().then(element => {
+				element.showFindForm();
+			})
+		}, 0);
+    }
+
+	notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
+        if (template) {
+            this.record[this.templateFindFormDataField] = template.description;
+            this.valueChanged();
+        }
+    }
+
+	isDisable(): boolean {
+		return this.readOnly || !this.record || this.record.rStatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
 	}
 
 	cleanup(eventType, event) {

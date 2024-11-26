@@ -50,7 +50,10 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         this.subscribeToEventQueueService(this.domain, 'WORK_INSTRUCTIONS_CLEARED', () => {
             this.specificListGridData = [];
         });
-
+        
+        this.subscribeToEventQueueService(this.domain, 'SPECIFIC_LIST_GRID_DATA_CLEARED', () => {
+            this.specificListGridData = [];
+        });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_CHANGED', () => {
             this.changeSeletedRow();

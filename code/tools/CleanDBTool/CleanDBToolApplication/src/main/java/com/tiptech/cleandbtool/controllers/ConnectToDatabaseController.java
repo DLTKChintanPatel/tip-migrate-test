@@ -187,7 +187,7 @@ public class ConnectToDatabaseController{
         newWindow.initOwner(primaryStage);
         newWindow.initModality(Modality.WINDOW_MODAL);
         newWindow.setTitle("Connect to a database");
-        Image icon = new Image("/images/TIPQA.png");
+        Image icon = new Image("/images/DeltekTip.png");
         if (icon != null) {
             newWindow.getIcons().add(icon);
         }

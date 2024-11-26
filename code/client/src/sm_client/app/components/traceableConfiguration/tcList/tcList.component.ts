@@ -203,6 +203,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         );
         this.loadMapSource();
         this.tcListGridConfig = this.getListGridConfig();
+        this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
     }
    
 
@@ -528,7 +529,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcCompletionApprovalGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
         gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -900,6 +900,31 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
        
        }
+
+       checkRecordLockStatus(lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "SN"
+        };
+        return firstValueFrom(this.tcListService.recordLockStatus(params)).then( result => {
+            if (result && result) {
+                if ( !(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
+                    this.refreshData();
+                } 
+                return result;
+            }
+
+            return null;
+        });
+    }
+
+    refreshData() {
+        if(this.domain.lastQuery) {
+            this.getTcList(this.domain.lastQuery);
+        }
+    }
 }
 
 

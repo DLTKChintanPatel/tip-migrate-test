@@ -43,6 +43,9 @@
             </button>
             <button id='mdWorkOrderButton9' class="btn btn-md btn-primary" [disabled]="domain.active || !domain.getCurrentGridResults() || domain.getCurrentGridResults().length == 0 || domain.screenIsViewOnly == true" [hidden]="domain.active" (click)="!domain.screenIsViewOnly && reactiveWorkOrder()">{{vari[0].REACTIVATE}}
             </button>
+            <button id='mdWorkOrderButton10' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showWoAuditTrails()">
+                <i class="fa fa-history"></i>
+            </button>
         </div>
     </div>
     <div class="row">
@@ -125,4 +128,4 @@
     <ui-view></ui-view>
 </div>
 
-
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
