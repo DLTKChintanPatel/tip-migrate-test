@@ -77,6 +77,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     adjustmentQty: number;
     newRemainingContainerQty: number;
     updateRemQtyFromAdjustModal: boolean = false;
+	isCommentModified: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -605,7 +606,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "storageLifeExpirationDate": dateToFrmtDate(this.record.storageLifeExpirationDate),
             },
             "businessUnit":            this.userData.businessUnit,
-            "commentUpdated":          this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
+            "commentUpdated":          this.isCommentModified || this.domain.copyRecordWIP,
             "commentText":             this.removeHeadAndBodyTagsFromHTML(this.memoText),
             "isNew":                   this.domain.newRecord,
             "validationSuppress":      validationSuppress ? true : false,
@@ -1773,5 +1774,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         return (this.disableEditRecord() || this.domain.newRecord);
     }
 
-
+	onCommentUpdated() {
+		this.isCommentModified = true;
+	}
 }
