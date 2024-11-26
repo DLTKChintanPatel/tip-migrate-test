@@ -365,53 +365,6 @@ public class SfeClockDAO extends BaseDAO {
             return null;
         }
     }
-
-    public boolean getClockOnOrOffStateForOperation ( String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String loginid ) {
-        boolean clockOn = false;
-        StringBuilder sb = new StringBuilder( 1048 );
-        sb.append( "SELECT COUNT (*) AS CLOCKED_ON_COUNT\n"
-                + "  FROM SFE_CLOCK\n"
-                + " WHERE     (WORK_ORDER = :workOrder)\n"
-                + "       AND (OPERATION_CODE = :operationCode)\n"
-                + "       AND (STEP_ORDER = :stepOrder)\n"
-                + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
-                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
-                + "       AND (LOGINID = :loginId)\n"
-                + "       AND (TRANSACT_TYPE = 'I')" );
-        // Session session = sessionFactory.openSession();
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.setParameter( "workOrder", workOrder );
-        query.setParameter( "operationCode", operationCode );
-        query.setParameter( "stepOrder", Long.valueOf( stepOrder ) );
-        query.setParameter( "stepOrderSub", Long.valueOf( stepOrderSub ) );
-        query.setParameter( "businessUnit", businessUnit );
-        query.setParameter( "loginId", loginid );
-        long clockOnCount = ( (Number) query.uniqueResult() ).longValue();
-
-        StringBuilder sb2 = new StringBuilder( 1048 );
-        sb2.append( "SELECT COUNT (*) AS CLOCKED_OFF_COUNT\n"
-                + "  FROM SFE_CLOCK\n"
-                + " WHERE     (WORK_ORDER = :workOrder)\n"
-                + "       AND (OPERATION_CODE = :operationCode)\n"
-                + "       AND (STEP_ORDER = :stepOrder)\n"
-                + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
-                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
-                + "       AND (LOGINID = :loginId)\n"
-                + "       AND (TRANSACT_TYPE = 'O')" );
-        NativeQuery query2 = session.createNativeQuery( sb2.toString() );
-        query2.setParameter( "workOrder", workOrder );
-        query2.setParameter( "operationCode", operationCode );
-        query2.setParameter( "stepOrder", Long.valueOf( stepOrder ) );
-        query2.setParameter( "stepOrderSub", Long.valueOf( stepOrderSub ) );
-        query2.setParameter( "businessUnit", businessUnit );
-        query2.setParameter( "loginId", loginid );
-        long clockOffCount = ( (Number) query2.uniqueResult() ).longValue();
-        if ( !isNull( clockOnCount ) && !isNull( clockOffCount ) ) {
-            clockOn = clockOnCount > clockOffCount;
-        }
-        return clockOn;
-    }
     
     public List<SfeClockSubDTO> getClockedInForWOStep(String busUnit, String wo, String opCode, Long step, Long stepSub, String machine, String allowAllWorkOrderTime, String loginId) {
         List<SfeClockSubDTO> sfeClockList = new ArrayList<>();

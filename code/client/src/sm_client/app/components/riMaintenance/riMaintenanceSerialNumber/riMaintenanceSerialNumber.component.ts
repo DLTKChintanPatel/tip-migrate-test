@@ -13,6 +13,7 @@ import lodash from 'lodash';
 import { getSerialsFromFile } from 'src/sm_client/app/utils/fileReadUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
 let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',
@@ -36,6 +37,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     invalidInput:boolean;
     infoMessage:string;
     invalidSerialRangeMessage:string;
+    disOkRemoveSerialBtn: boolean;
     @ViewChild('confirmModalRiSerial', { static: false }) confirmModal: ElementRef;
     @ViewChild('rimaintenanceserialnumber', { static: false }) riMaintenanceSerialNumber: ElementRef;
     @ViewChild('warningModalRiSerial', { static: false }) warningModalRiSerial: ElementRef;
@@ -64,6 +66,8 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         this.serialGridConfig = this.getSerialGridConfig();
         this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         this.clearSerialFields();
+        this.serialNumberParams.numberOfSn = this.RISerialData.length;
+        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
     }
 
     clearSerialFields() {
@@ -127,6 +131,8 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                                 }
                         }
                     } else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.RISerialData.push({
                                 "beginningSn":  serial,
@@ -135,6 +141,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                             });
                         }
                         this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                         this.invalidInput = false;
                     }
                 });
@@ -199,6 +206,8 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
+                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialsList = data.serialNumbers;
                 if (serialsList.length + this.serialNumberParams.numberOfSn <= lotQty) {
                     this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
@@ -209,6 +218,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                         };
                     }));
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                    this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                     this.invalidInput = false;
                 } else {
                     this.invalidSerialRange = true;
@@ -222,6 +232,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         if (!this.objectIsEmpty(this.currentSelectedSNRecord)) {
             this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
+            this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
         }
     }
 
@@ -235,6 +246,14 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                 this.currentSelectedSNRecord = e.data;
             }
         };
+
+        gridConfig.onContentReady = (e) => {
+            if(this.RISerialData && this.RISerialData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.currentSelectedSNRecord  = e.component.getSelectedRowsData()[0];  
+            }
+        };
+        
         return gridConfig;
     }
 

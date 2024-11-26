@@ -40,13 +40,14 @@ public class DmNotificationDAO extends BaseDAO{
        return queryList(DmNotifications.class, conditions);
    }
    
-   public List<DmNotificationsHist> getDmNotificationHistList(List<String> businessUnits, String approvalGroup, long dmsn) {
+   public List<DmNotificationsHist> getDmNotificationHistList(List<String> businessUnits, String approvalGroup, long dmsn, String docRev) {
        List<QueryCondition> conditions = new ArrayList<>();
        List<OrderCondition> orders = new ArrayList<>();
 
        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
+       conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
 
        return queryList(DmNotificationsHist.class, conditions, orders);
@@ -83,7 +84,7 @@ public class DmNotificationDAO extends BaseDAO{
         return true;
     }
 
-    public DmNotifications getDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits) {
+    public DmNotifications getDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits, String docRev) {
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
@@ -91,6 +92,7 @@ public class DmNotificationDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
 
         return querySingle(DmNotifications.class, conditions);
     }
@@ -118,7 +120,7 @@ public class DmNotificationDAO extends BaseDAO{
         return true;
     }
 
-    public Boolean deleteDmNotificationsWithSupplierCustomer(long dmsn,String approvalGroup,String businessUnit, String supplier, String customer) {
+    public Boolean deleteDmNotificationsWithSupplierCustomer(long dmsn,String approvalGroup,String businessUnit, String supplier, String customer, String docRev) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
@@ -133,6 +135,7 @@ public class DmNotificationDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(customer)){
             sb.append(" AND CUSTOMER_NUMBER = :CUSTOMER");
         }
+        sb.append(" AND DOC_REV = :DOCREV");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("DMSN", dmsn);
@@ -145,6 +148,7 @@ public class DmNotificationDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(customer)){
             query.setParameter("CUSTOMER", customer);
         }
+        query.setParameter("DOCREV", docRev);
 
         query.setParameter("BUSINESSUNIT", businessUnit);
         query.executeUpdate();
@@ -193,7 +197,12 @@ public class DmNotificationDAO extends BaseDAO{
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
 
-        return querySingle(DmNotifications.class, conditions);
+        List<DmNotifications> results = queryList(DmNotifications.class, conditions);
+
+        if (results != null && !results.isEmpty()) {
+            return results.get(0);
+        }
+        return null;
     }
 
 }
