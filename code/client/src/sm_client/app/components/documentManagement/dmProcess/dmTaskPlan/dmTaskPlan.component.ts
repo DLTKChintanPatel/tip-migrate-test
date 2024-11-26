@@ -121,13 +121,14 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     dateExtendedRecordIndex: number;
     reasonDateExtended: string;
     isSaveButtonClicked: boolean;
+    isRowFocusedAfterWarning: boolean = false;
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService);
-        this.domain = dmProcessDomain;
+            super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService);
+            this.domain = dmProcessDomain;
         this.notificationService = notificationService;
-
+        
         this.taskElement = {
             "id":            "taTask",
             "isReadOnly":    false,
@@ -323,7 +324,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (e.currentDeselectedRowKeys[0]) {
+            if (e.currentDeselectedRowKeys[0] && !this.isRowFocusedAfterWarning) {
                 if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                     this.saveTaskPlans(true);
                 }
@@ -543,29 +544,11 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
     }
 
-    validateBeforeSave(): Promise<boolean> {
-        if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
-            return Promise.resolve(false);
-        }
-        for (let i = 0; i < this.dmTaskPlanGridData.length; i++ ) {
-            if ( this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].dateActionDue ) {
-                let dateExtended = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateExtended ) );
-                let dateActionDue = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateActionDue ) );
-                if ( dateExtended < dateActionDue ) {
-                    this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.dmTaskPlanGridData[i].taskSequence;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return Promise.resolve(false);
-                }
-            }
-        }
-        if(this.dmData.dmType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
-            return Promise.resolve(false);
-        }
-        return Promise.resolve(true);
-    }
-
     saveTaskPlans(hideLoadPanel: boolean = false, fromInsertTask: boolean = false, isSaveButtonClicked: boolean = false): Promise<void> {
-        return this.validateBeforeSave().then(isValid => {
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
+            return Promise.resolve();
+        }
+        return this.dateExtendedValidation().then(isValid => {
             if (isValid) {
                 this.isSaveButtonClicked = isSaveButtonClicked;
 
@@ -608,10 +591,22 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         
     }
 
-    dateExtendedValidation () {
+    dateExtendedValidation (): Promise<boolean> {
         let isDateExtendedUpdated = false;
         let index = -1;
         for (let i = 0;i < this.dmTaskPlanGridData.length;i++) {
+            if ( this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].dateActionDue ) {
+                let dateExtended = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateExtended ) );
+                let dateActionDue = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateActionDue ) );
+                if ( dateExtended < dateActionDue ) {
+                    this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.dmTaskPlanGridData[i].taskSequence;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    setTimeout(() => {
+                        this.refocusGridRow(this.dmTaskPlanGridData[i], "dateExtended");
+                    })
+                    return Promise.resolve(false);
+                }
+            }
             if (isNullOrUndefined(this.dmTaskPlanGridData[i].tpsn)) {
                 if (this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
@@ -631,15 +626,15 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 }
             }
         }
-        if (isDateExtendedUpdated) {
+        if (this.dmData.dmType.requireCommentOnDateExtended == 'T' && isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.reasonDateExtended = '';
             this.taskPlanCommon.loadComponent().then((element) => {
                 element.showReasonDateExtendedCommentModal();   
             });
-            return false;
+            return Promise.resolve(false);
         }
-        return true;
+        return Promise.resolve(true);
     }
 
     reasonDateExtendedModalClosed(reasonDateExtendedModalEvent: ReasonDateExtendedModalClosedEvent): void {
@@ -656,7 +651,11 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         let index = dataGrid.getRowIndexByKey(focusedRowData);
         this.selectedRowIndex = index;
-        dataGrid.selectRowsByIndexes([index]);
+        this.isRowFocusedAfterWarning = true;
+        //After executing next two lines, the onSelectionChanged event triggers. To prevent re-calling saveTasPlans from onSelectionChanged, we use the isRowFocusedAfterWarning flag.
+        dataGrid.clearSelection();
+        dataGrid.selectRows([focusedRowData], false);
+        this.isRowFocusedAfterWarning = false;
 
         if(!isNullOrEmpty(focusedCellKey)) {
             dataGrid.focus(dataGrid.getCellElement(index, focusedCellKey));

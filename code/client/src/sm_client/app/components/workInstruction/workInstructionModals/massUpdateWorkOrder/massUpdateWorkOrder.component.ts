@@ -138,7 +138,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                                 this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
                             } else {
                                 let instruction = this.instructionData.instructionConcatenated.memoText;
-                                instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                                instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:'Open Sans',sans-serif;color:#000000;font-size:14px;\">*************************************************</span></p>";
                                 this.specificInstructionText = instruction + this.instructionToUpdate;
                             }
                         } else {
