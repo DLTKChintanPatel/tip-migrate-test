@@ -76,6 +76,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     reasonDateExtended: any;
     dateExtendedRecordIndex: number;
+    isRowFocusedAfterWarning: boolean;
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
     } 
@@ -623,6 +624,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         let dataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
         let rowIndex = dataGrid.getRowIndexByKey(taskPlan);
         if (rowIndex >= 0) {
+            this.isRowFocusedAfterWarning = true;
+            //After executing next two lines, the onSelectionChanged event triggers. To prevent re-calling saveTasPlans from onSelectionChanged, we use the isRowFocusedAfterWarning flag.
+            dataGrid.clearSelection();
+            dataGrid.selectRows([taskPlan], false);
+            this.isRowFocusedAfterWarning = false;
             dataGrid.focus(dataGrid.getCellElement(rowIndex, field));
             dataGrid.editCell(rowIndex, field);
         }
@@ -963,6 +969,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         let isDateExtendedUpdated = false;
         let index = -1;
         for (let i = 0;i < this.fmeTaskPlanGridData.length;i++) {
+            if (this.fmeTaskPlanGridData[i].dateExtended && this.fmeTaskPlanGridData[i].dateActionDue) {
+                let dateExtended = frmtDateToDate(lodash.clone(this.fmeTaskPlanGridData[i].dateExtended));
+                let dateActionDue = frmtDateToDate(lodash.clone(this.fmeTaskPlanGridData[i].dateActionDue));
+                if (dateExtended < dateActionDue) {
+                    this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE") + " " + this.fmeTaskPlanGridData[i].taskSequence;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    setTimeout( ()=> {
+                        this.focusCellByTaskPlan("dateExtended", this.fmeTaskPlanGridData[i]);
+                    })
+                    return false;
+                }
+            }
             if (isNullOrUndefined(this.fmeTaskPlanGridData[i].fmeTaskPlanPk)) {
                 if (this.fmeTaskPlanGridData[i].dateExtended && this.fmeTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
@@ -982,7 +1000,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 }   
             }
         }
-        if (isDateExtendedUpdated) {
+        if (this.domain.fmeData.fmeType.requireCommentOnDateExtended == 'T' && isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.reasonDateExtended = '';
             this.taskPlanCommon.loadComponent().then((element) => {
@@ -1005,7 +1023,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     saveTaskPlans() {
-        if (this.domain.fmeData.fmeType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
+        if(!this.dateExtendedValidation()) {
             return Promise.resolve(false);
         }
         let request: FmeTaskPlanSaveRequestDTO = {
