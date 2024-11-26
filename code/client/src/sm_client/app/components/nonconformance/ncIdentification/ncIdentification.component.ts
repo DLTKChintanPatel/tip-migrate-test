@@ -2067,7 +2067,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
-        this.traceBySerialGridData = this.serialMasterList;
+        this.traceBySerialGridData = this.serialMasterList ? [...this.serialMasterList] : [];
     }
 
     traceBySerialOk(disableValidateSerial: boolean = false, confirm: boolean = false): void {

@@ -2477,7 +2477,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
         }
         this.numberOfSn = this.traceBySerialGridData.length;
-        if (this.traceBySerialGridData.length == 0) {
+        if (this.numberOfSn == 0) {
             this.disOkRemoveSerialBtn = true;
         } else {
             this.disOkRemoveSerialBtn = false;
@@ -2544,6 +2544,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             //     }
             // });
         };
+
+        gridConfig.onContentReady = (e) => {
+            if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;  
+            }
+        };
+
         return gridConfig;
     }
 
@@ -2869,6 +2877,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     }
 
-    
+    traceBySerialCancel(): void {
+        this.traceBySerialGridData = [...this.serialMasterList];
+        this.numberOfSn = this.traceBySerialGridData.length;
+    }
     
 }

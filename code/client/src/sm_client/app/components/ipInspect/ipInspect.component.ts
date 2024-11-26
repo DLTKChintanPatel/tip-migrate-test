@@ -1524,7 +1524,15 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.partNumber = this.newRec.partNumber;
         this.clearTraceBySerialFields();
         this.loadTraceBySerialGrid();
-        this.loadIpTransactSerialNum();
+        if(this.isInitiating) {
+            this.loadIpTransactSerialNum();
+        }
+        this.numberOfSn = this.traceBySerialGridData.length;
+        if (this.numberOfSn == 0) {
+            this.disOkRemoveSerialBtn = true;
+        } else {
+            this.disOkRemoveSerialBtn = false;
+        }
     }
 
     addSerialsFromFile () {
@@ -1636,12 +1644,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     this.traceBySerialGridData.splice(i, 1);
                 }
             }
-            if (this.traceBySerialGridData.length == 0) {
+            this.numberOfSn = this.traceBySerialGridData.length;
+            if (this.numberOfSn == 0) {
                 this.disOkRemoveSerialBtn = true;
             } else {
                 this.disOkRemoveSerialBtn = false;
             }
-            this.numberOfSn = this.traceBySerialGridData.length;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -1755,9 +1763,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 e.component.selectRowsByIndexes([this.selectedRowIndex]);
             }
         };
+        
         gridConfig.onContentReady = (e) => {
-            e.component.selectRowsByIndexes([0]);
-            this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNum;  
+            if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNum;  
+            }
         };
 
         return gridConfig;
@@ -1799,14 +1810,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     loadIpTransactSerialNum() {
         if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipsn > 0) {
-            this.traceBySerialGridData = this.domain.ipDto.serialList ? lodash.cloneDeep(this.domain.ipDto.serialList) : [];
-            this.numberOfSn = this.traceBySerialGridData.length;
-        }
-        if (this.traceBySerialGridData.length == 0) {
-            this.disOkRemoveSerialBtn = true;
-        } else {
-            this.disOkRemoveSerialBtn = false;
-        }
+            this.traceBySerialGridData = this.domain.ipDto.serialList ? [...this.domain.ipDto.serialList] : [];
+        }       
     }
 
     createIpCancel(event: MouseEvent): void {
@@ -2693,7 +2698,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     traceBySerialCancel(): void {
-        this.traceBySerialGrid = this.domain.ipDto.serialList ? lodash.cloneDeep(this.domain.ipDto.serialList) : [];
+        this.traceBySerialGridData = this.domain.ipDto.serialList ? [...this.domain.ipDto.serialList] : [];
         this.numberOfSn = this.traceBySerialGridData.length;
     }
 }
