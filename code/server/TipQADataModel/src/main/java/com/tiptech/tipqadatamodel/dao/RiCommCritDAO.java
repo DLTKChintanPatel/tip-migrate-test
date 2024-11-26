@@ -400,29 +400,30 @@ public class RiCommCritDAO extends BaseDAO {
     }
 
     public List<RiCommCritHist> getRiCommCritHistList(long risn, List<String> critCodeList, String businessUnit) {
-        List<RiCommCritHist> response = new ArrayList<>();
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append( "SELECT A.BUSINESS_UNIT, A.CRIT_CODE, A.CRIT_REV, B.CRIT_SN, A.MEASUREMENT_TYPE, A.NUMBER_ROWS_PER_PIECE, A.PRELOAD_QTY_TYPE\n" +
-                    "FROM RI_COMM_CRIT_HIST A \n" +
-                    "INNER JOIN \n" +
-                    "( \n" +
-                    "    SELECT \n" +
-                    "        CRIT_CODE, CRIT_REV, CRIT_SN \n" +
-                    "    FROM RI_RESULT \n" +
-                    "    WHERE \n" +
-                    "        RI_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
-                    "        AND RI_RESULT.RISN = :risn \n" +
-                    "        AND " + getInClause("CRIT_CODE", critCodeList) +
-                    ") B ON \n" +
-                    "    A.CRIT_CODE = B.CRIT_CODE \n" +
-                    "    AND A.CRIT_REV = B.CRIT_REV \n" +
-                    "    ORDER BY B.CRIT_SN \n"
-        );
         Session session = sessionFactory.getCurrentSession();
+        List<RiCommCritHist> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append( "SELECT A.BUSINESS_UNIT, A.CRIT_CODE, A.CRIT_REV, B.CRIT_SN, A.MEASUREMENT_TYPE, A.NUMBER_ROWS_PER_PIECE, A.PRELOAD_QTY_TYPE \n");
+        sql.append( "FROM RI_COMM_CRIT_HIST A \n");
+        sql.append( "INNER JOIN \n");
+        sql.append( "( \n");
+        sql.append( "    SELECT \n");
+        sql.append( "        CRIT_CODE, CRIT_REV, CRIT_SN \n");
+        sql.append( "    FROM RI_RESULT \n");
+        sql.append( "    WHERE \n");
+        sql.append( "        RI_RESULT.BUSINESS_UNIT = :businessUnit \n");
+        sql.append( "        AND RI_RESULT.RISN = :risn \n");
+        sql.append( "        AND " + getInClause("CRIT_CODE", critCodeList));
+        sql.append( ") B ON \n");
+        sql.append( "    A.CRIT_CODE = B.CRIT_CODE \n");
+        sql.append( "    AND A.CRIT_REV = B.CRIT_REV \n");
+        sql.append( "    ORDER BY B.CRIT_SN \n");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("risn", risn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> querylist = query.list();
+
         for(Object obj[] : querylist) {
             RiCommCritHist tempCrit = new RiCommCritHist();
             tempCrit.setBusinessUnit((String) obj[0]);

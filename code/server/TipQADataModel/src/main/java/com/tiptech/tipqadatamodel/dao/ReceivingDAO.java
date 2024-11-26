@@ -4362,25 +4362,15 @@ public class ReceivingDAO extends BaseDAO {
     public Long getExpectedRiNumResultCount(List<String> buList, Long risn, String inspOrigin) {
         Session session = sessionFactory.getCurrentSession();
         String riCommCritTable = "RI_COMM_CRIT_HIST";
-        String resultTable;
-        String snField;
-        String pkField;
-        if ("S".equals(inspOrigin)) {
-            resultTable = "RI_SRC_RESULT";
-            snField = "SRCSN";
-            pkField = "RI_SRC_RESULT_PK";
-        } else {
-            resultTable = "RI_RESULT";
-            snField = "RISN";
-            pkField = "RI_RESULT_PK";
-        }
+        String resultTable = "S".equals(inspOrigin) ? "RI_SRC_RESULT" : "RI_RESULT";
+        String snField = "S".equals(inspOrigin) ? "SRCSN" : "RISN";
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append( " SELECT COUNT(*) \n" );
-        sql.append(String.format("FROM %s RES \n", resultTable));
+        sql.append("FROM " + resultTable + " RES \n");
         joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);
         query.setParameter("risn", risn);
@@ -4390,13 +4380,21 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     private void joinPortionOfGetCritariaListSQL(StringBuilder sql, String riCommCritTable, String snField) {
-        sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
-        sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN " + riCommCritTable + " ON " + riCommCritTable + ".CRIT_CODE = RES.CRIT_CODE AND " + riCommCritTable + ".CRIT_REV = RES.CRIT_REV AND " + riCommCritTable + ".BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES " + snField + " \n");
+        sql.append("    AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN \n");
+        sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV \n");
+        sql.append("    AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER \n");
+        sql.append("    AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN " + riCommCritTable + " ON " + riCommCritTable + ".CRIT_CODE = RES.CRIT_CODE \n");
+        sql.append("    AND " + riCommCritTable + ".CRIT_REV = RES.CRIT_REV \n");
+        sql.append("    AND " + riCommCritTable + ".BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN \n");
+        sql.append("    AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
         sql.append("WHERE RES.BUSINESS_UNIT = :busUnit \n");
-        sql.append(String.format("AND RES.%s = :risn \n", snField));
+        sql.append("AND RES." + snField + " = :risn \n");
 
     }
 }
