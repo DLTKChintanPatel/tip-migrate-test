@@ -163,6 +163,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     NO_TRACEABLE_BOM_FOR_PN: boolean;
     zoomElement: any;
     lookupParams: any;
+    disOkRemoveSerialBtn: boolean;
    
     constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         super("serialAssign", angularDataService, uiRouter, serialAssignDomain,  tipSharedService);
@@ -487,6 +488,13 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.scrolling = {
             "mode": 'standard'
         };
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+
+            this.disOkRemoveSerialBtn = e.component.getSelectedRowKeys().length == 0 ? true : false;
+        };
+
         //gridConfig.height = 200;
         return gridConfig;
     }
@@ -1678,6 +1686,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.rangeStart = "";
         this.rangeEnd = "";
         this.totalSerialAssign = 0;
+        this.disOkRemoveSerialBtn = this.totalSerialAssign == 0 ? true : false;
         this.proceedNoUid = false;
         this.rangeLotQty = ( this.isPhantomPart ) ? ( this.headerData.phantomQty * this.workOrderData.orderQty ) : this.workOrderData.orderQty;
         this.assignableSerialLotQty = this.getSerialQtyToAssign();
@@ -1891,6 +1900,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 this.totalSerialAssign--;
             }
         }
+        this.totalSerialAssign = this.snRangeGridData.length;
     }
 
     addSerialsFromFile () {

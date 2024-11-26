@@ -37,6 +37,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     invalidInput:boolean;
     infoMessage:string;
     invalidSerialRangeMessage:string;
+    disOkRemoveSerialBtn: boolean;
     @ViewChild('confirmModalRiSerial', { static: false }) confirmModal: ElementRef;
     @ViewChild('rimaintenanceserialnumber', { static: false }) riMaintenanceSerialNumber: ElementRef;
     @ViewChild('warningModalRiSerial', { static: false }) warningModalRiSerial: ElementRef;
@@ -65,6 +66,8 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         this.serialGridConfig = this.getSerialGridConfig();
         this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         this.clearSerialFields();
+        this.serialNumberParams.numberOfSn = this.RISerialData.length;
+        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
     }
 
     clearSerialFields() {
@@ -138,6 +141,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                             });
                         }
                         this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
                         this.invalidInput = false;
                     }
                 });
@@ -214,6 +218,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                         };
                     }));
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                    this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
                     this.invalidInput = false;
                 } else {
                     this.invalidSerialRange = true;
@@ -227,6 +232,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         if (!this.objectIsEmpty(this.currentSelectedSNRecord)) {
             this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
+            this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0 ? true : false;
         }
     }
 

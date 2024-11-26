@@ -837,7 +837,8 @@ public class SerialNumberRangeService {
                 maxTriesReached = true;
             }
 
-            /*if (session != null  && "G".equals(requestDTO.getModuleType())) { //We are suppressing duplicate serials and showing different message from now, that is why duplicate check is being skipped.
+            //We are suppressing duplicate serials and showing different message from now, that is why duplicate check is being skipped.
+            /*if (session != null  && "G".equals(requestDTO.getModuleType())) {
                 duplicateSerials.clear();
                 List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, response, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
                 duplicateSerials.addAll(duplicateSerialTemp);
@@ -847,6 +848,7 @@ public class SerialNumberRangeService {
                     response.removeAll(duplicateSerials);
                 }
             }*/
+
             if (startingQuantity > 0) {
                 if (response.size() == startingQuantity) {
                     quantityReached = true;
@@ -910,6 +912,7 @@ public class SerialNumberRangeService {
                 }
                 break;
             case "G":
+                //We are suppressing duplicate serials and showing different message from now, that is why messagecode 4 is being skipped for SN>Serial Assign screen.
                 /*List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
                 duplicateSerials.addAll(duplicateSerialTemp);
                 if ( !duplicateSerials.isEmpty() ) {
@@ -917,7 +920,7 @@ public class SerialNumberRangeService {
                     messageCode = 4;
                     errMessage = "SERIAL_ALREADY_EXISTS";
                     return;
-                }*/ //We are suppressing duplicate serials and showing different message from now, that is why messagecode 4 is being skipped for SN>Serial Assign screen.
+                }*/
                 break;
             case "GCUST":
                 serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), buList );
