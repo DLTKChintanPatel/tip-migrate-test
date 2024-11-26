@@ -497,19 +497,20 @@ public class RiResultDAO extends BaseDAO {
         String pkField = tableName.equals("RI_RESULT") ? "RI_RESULT_PK" : "RI_SRC_RESULT_PK";
         String snField = tableName.equals("RI_RESULT") ? "RISN" : "SRCSN";
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("    SELECT " + pkField + " FROM " + tableName + " RES \n");
-        sql.append(String.format("RIGHT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
-        sql.append("    WHERE RES.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("        AND RES.RISN = :risn \n");
+        sql.append("SELECT " + pkField + " FROM " + tableName + " RES \n");
+        sql.append("RIGHT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES." + snField + " \n");
+        sql.append("    AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN \n");
+        sql.append("WHERE RES.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND RES.RISN = :risn \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("risn", risn);
+
         List<BigDecimal> pkList = query.getResultList();
-        List<Long> response = new ArrayList<>();
-        for(BigDecimal pk : pkList) {
-            response.add(pk.longValue());
-        }
+        List<Long> response = pkList.stream().map(pk -> pk.longValue()).toList();
         return response;
     }
 }
