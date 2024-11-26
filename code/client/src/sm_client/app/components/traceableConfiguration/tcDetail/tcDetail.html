@@ -24,7 +24,7 @@
             </div>
             <div>
                 <button id='tcDetailButton1' class="btn btn-primary btn-sm btn-inline" type="button" name="viewIdenture"  
-                    (click)="getIndenturedList()" [disabled]="isFromUIConfig || isScreenViewOnly">{{vari[0].VIEW_INDENTURE}}</button>
+                    (click)="getIndenturedList()" [disabled]="disableViewIndenture()">{{vari[0].VIEW_INDENTURE}}</button>
             </div>
             <div>
                 <button id='tcDetailButton2' class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" 

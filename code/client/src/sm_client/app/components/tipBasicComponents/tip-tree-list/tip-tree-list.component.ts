@@ -8,6 +8,7 @@ import { TipTreeListConfig } from './tip-tree-list.types';
 import { Workbook } from 'exceljs';
 import { exportTreeList } from './tip-tree-list-excelExporter';
 import { saveAs } from 'file-saver';
+import { off, on } from 'devextreme/events';
 @Component({
   selector: 'tip-tree-list',
   templateUrl: './tip-tree-list.component.html',
@@ -98,19 +99,13 @@ export class TipTreeListComponent implements OnInit {
       "wordWrapEnabled": true,
       "onContentReady": (e) => {
         console.info('onContentReady super');
-        let gridInstance = e.component;
-        let columnChooserView = (e.component as any).getView("columnChooserView");
-        if (!columnChooserView._popupContainer) {
-          columnChooserView._initializePopupContainer();
-          columnChooserView.render();
-          columnChooserView._popupContainer.on("shown", (f: ShownEvent) => {
-            console.info('colum chooser open event');
-            // updateColumnChooserData(gridInstance);
-            TipDxListHelper.initDragging(gridInstance, f.component.content());
-          });
-        } else {
-          TipDxListHelper.initDragging(gridInstance, columnChooserView._popupContainer.content());
-        }
+        
+        let headers = e.element.querySelectorAll(".dx-header-row > td");
+        headers.forEach((element) => {
+          off(element, "dxdrag", dragHandler);
+          on(element, "dxdrag", { component: e.component }, dragHandler);
+        });
+
       },
       "customizeColumns": (columns) => {
         columns.sort(function (column1, column2) {
@@ -163,4 +158,74 @@ export class TipTreeListComponent implements OnInit {
     return false;
 }
 
+
+
 }
+
+// https://supportcenter.devexpress.com/ticket/details/t921393/treelist-reorder-columns-using-drag-and-drop-does-scroll-the-grid-horizontally
+let timerId;
+function dragHandler(e) {
+    let component = e.data.component;
+    let header = component.element().querySelectorAll(".dx-treelist-headers");
+    let headerContent = header[0].querySelectorAll(
+      ".dx-treelist-content:not(.dx-treelist-content-fixed)"
+    )[0];
+
+    let headerContentWidth = parseFloat(
+      getComputedStyle(headerContent, null).width.replace("px", "")
+    );
+
+    let boundingClientRect = getBoundingRect(headerContent);
+    clearInterval(timerId);
+    if (e.pageX > boundingClientRect.right) {
+      scrollTo(component, headerContentWidth);
+    } else if (e.pageX < boundingClientRect.left) {
+      scrollTo(component, 0);
+    }
+  }
+
+function getBoundingRect(headerContent) {
+    let transparentCell = headerContent.parentNode;
+    let boundingElement = transparentCell.length
+      ? transparentCell[0]
+      : headerContent;
+
+    return boundingElement.getBoundingClientRect();
+  }
+
+function scrollTo(component, diff) {
+      let scrollable = component.getScrollable(),
+      scrollLeft = scrollable.scrollLeft(),
+      scrollWidth = scrollable.scrollWidth(),
+      separator = component
+        .element()
+        .querySelectorAll(".dx-treelist-columns-separator")[0],
+      step = diff === 0 ? -10 : 10;
+    if (separator !== undefined)
+      separator.classList.add("dx-treelist-columns-separator-transparent");
+
+    timerId = setInterval(() => {
+      let elems = document.getElementsByClassName("dx-treelist-drag-header")[0];
+
+      if (
+        scrollWidth - scrollLeft === diff ||
+        getComputedStyle(elems).visibility === "hidden"
+      ) {
+        clearInterval(timerId);
+      } else {
+        scrollLeft += step;
+
+        let dragOptions = component.getView("draggingHeaderView")._dragOptions;
+
+        if (dragOptions) {
+          dragOptions.pointsByTarget = null;
+        }
+
+        component.getController("draggingHeader").hideSeparators();
+
+        setTimeout(() => {
+            scrollable.scrollTo({ left: scrollLeft });
+        })
+      }
+    });
+  }
