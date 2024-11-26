@@ -12273,3 +12273,4 @@ PLEASE_ENTER_A_FREQUENCY=Please enter a Frequency
 PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP=The Frequency has not been established for the Skill Level. Please resolve Skill Level Frequency Setup
 ENTER_VALID_VARIABLE=The %1% entered is not valid. Please enter valid data before continuing.
 DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE=Date Extended cannot be before Date Action Due for Line No.
+THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED=The following duplicate serials were suppressed: %1%
