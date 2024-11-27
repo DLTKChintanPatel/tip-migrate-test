@@ -31,9 +31,11 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button 
                             id='preFillClosureCommentsButtonId' 
-                            class="bbtn btn-sm btn-primary btn-md" type="button" name="button" 
-                            (click)="openClosureComments()" 
+                            class="btn btn-sm btn-primary btn-md" 
+                            type="button" name="button" 
                             *ngIf="isPreFillClosureButtonVisible()"
+                            [disabled]="isPreFillClosureButtonDisabled()"
+                            (click)="openClosureComments()" 
                         >{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                         <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
@@ -432,7 +434,7 @@
                 <div class="row">
                     <dx-html-editor id='closureCommentsHTMLEditor' #closureCommentsEditorComponent
                         [(value)]="closureCommentsModel"
-                        [readOnly]="false"
+                        [readOnly]="getIsStatusViewOnly()"
                     ></dx-html-editor>
                 </div>
                 <div class="row">
