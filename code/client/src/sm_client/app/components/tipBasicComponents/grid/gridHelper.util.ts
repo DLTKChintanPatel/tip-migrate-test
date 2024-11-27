@@ -90,12 +90,9 @@ export class GridHelper extends TipDxListHelper{
                 "dataField": field,
                 "dataType":  type,
                 "caption":   display,
-                "dbField":   addon[i].name
             };
             gridColumns.push(column);
-            if(isNullOrEmpty(ColumnMappingUtil.getMapping(field))){
-                ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});
-            } 
+            ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});             
         }
 
         dataGrid.option("columns", gridColumns as Column[]);
@@ -277,45 +274,120 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static preprocessLoadOptions(loadOptions, columns) {
-        // Process filter
-        if (loadOptions.filter) {
-            let result = GridHelper.splitFiltersByField(loadOptions.filter);
-            loadOptions.filter = result.mainFilter;
-            loadOptions.filterOnAdditionalColumn = GridHelper.processFilterOptionForCustomSegment(result.additionalFilter, columns);
-        }
+    static processSortSelectors(optionValue) {
+		optionValue.map((sortOption) => {
+			if (sortOption.selector.startsWith('additionalFields')) {
+				const newSelector = ColumnMappingUtil.getMapping(sortOption.selector);
+				if (newSelector && newSelector.name && typeof newSelector.name === 'string') { 
+					sortOption.selector = newSelector.name;
+				}
+			}
+			return sortOption;
+		});
+		return optionValue;
+	}
 
-        // Process sort
-        if (loadOptions.sort) {
-            loadOptions.sort = GridHelper.processSortOptionForCustomSegment(loadOptions.sort, columns);
-            
-        }
-
-        return loadOptions;
-    }
-
-    /**
-     * Recursively process the filter to replace `dataField` with `dbField`.
-     */
-    static processFilterOptionForCustomSegment(filter, columns) {
-        if (Array.isArray(filter)) {
-            // Check if it's a condition like ["dataField", "=", "value"]
-            if (typeof filter[0] === 'string' && filter.length === 3) {
-                // Match the dataField to a column and replace with dbField
-                const column = columns.find(col => col['dataField'] === filter[0]);
-                if (column && column.dbField) {
-                    // Replace dataField with the dbField
-                    filter[0] = column.dbField;
-                }
-            } else {
+    static replaceFilterSelectors(filterArray: any[]) {
+		if (Array.isArray(filterArray)) {
+			if (typeof filterArray[0] === 'string' && filterArray[0].startsWith('additionalFields')) {
+				const newSelector = ColumnMappingUtil.getMapping(filterArray[0]);
+				if (newSelector && newSelector.name && typeof newSelector.name === 'string') {
+					filterArray[0] = newSelector.name;
+					if (newSelector.type === 'datetime') {
+						const unixTimestamp = filterArray[2]; 
+						const dateTime = new Date(unixTimestamp).toISOString().slice(0, 19).replace("T", " ");
+						filterArray[2] = dateTime;
+					}
+				}
+			} else {
                 // Recursively process nested filters
-                for (let i = 0; i < filter.length; i++) {
-                    filter[i] = GridHelper.processFilterOptionForCustomSegment(filter[i], columns);
+                for (let i = 0; i < filterArray.length; i++) {
+                    filterArray[i] = GridHelper.replaceFilterSelectors(filterArray[i]);
                 }
             }
+		}
+        return filterArray;
+    }
+
+    static handleNotEqualOperation(filter) {
+        const isNotEqualOperator = (item) => {
+            return (Array.isArray(item) && item[0] === "!") || (typeof item === "string" && item === "!");
+        };
+
+        const applyNegation = (item) => {
+            if (isNullOrUndefined(item)) {
+                return;
+            }
+            for (let i = 0; i < item.length; i++) {
+                if (Array.isArray(item[i])) {
+                    applyNegation(item[i]);
+                } else if (typeof item[i] === "string") {
+                    item[i] = item[i] === "or" ? "and" : item[i] === "=" ? "<>" : item[i];
+                }
+            }
+        };
+
+        for (let i = 0; i < filter.length; i++) {
+            let item = filter[i];
+            if (isNotEqualOperator(item)) {
+                if (Array.isArray(item)) {
+                    applyNegation(item[1]);
+                    item.shift(); // Remove the "!" operator
+                } else {
+                    applyNegation(filter[i + 1]);    
+                }
+            }
+
+            // if (Array.isArray(item) && isNotEqualOperation(item)) {
+            //     applyNegation(item[1]);
+            //     item.shift(); // Remove the "!" operator
+            // } else if (typeof item === "string" && item === "!") {
+            //     applyNegation(filter[i + 1]);
+            // }
         }
         return filter;
     }
+
+
+    // static preprocessLoadOptions(loadOptions, columns) {
+    //     // Process filter
+    //     if (loadOptions.filter) {
+    //         let result = GridHelper.splitFiltersByField(loadOptions.filter);
+    //         loadOptions.filter = result.mainFilter;
+    //         loadOptions.filterOnAdditionalColumn = GridHelper.processFilterOptionForCustomSegment(result.additionalFilter, columns);
+    //     }
+
+    //     // Process sort
+    //     if (loadOptions.sort) {
+    //         loadOptions.sort = GridHelper.processSortOptionForCustomSegment(loadOptions.sort, columns);
+            
+    //     }
+
+    //     return loadOptions;
+    // }
+
+    // /**
+    //  * Recursively process the filter to replace `dataField` with `dbField`.
+    //  */
+    // static processFilterOptionForCustomSegment(filter, columns) {
+    //     if (Array.isArray(filter)) {
+    //         // Check if it's a condition like ["dataField", "=", "value"]
+    //         if (typeof filter[0] === 'string' && filter.length === 3) {
+    //             // Match the dataField to a column and replace with dbField
+    //             const column = columns.find(col => col['dataField'] === filter[0]);
+    //             if (column && column.dbField) {
+    //                 // Replace dataField with the dbField
+    //                 filter[0] = column.dbField;
+    //             }
+    //         } else {
+    //             // Recursively process nested filters
+    //             for (let i = 0; i < filter.length; i++) {
+    //                 filter[i] = GridHelper.processFilterOptionForCustomSegment(filter[i], columns);
+    //             }
+    //         }
+    //     }
+    //     return filter;
+    // }
 
     static splitFiltersByField(filter) {
         let mainFilter = [];
@@ -411,15 +483,15 @@ export class GridHelper extends TipDxListHelper{
     }
  
     
-    static processSortOptionForCustomSegment(sortOptions, columns) {
-        sortOptions.forEach((sortOption: any) => {
-            const column = columns.find(col => col['dataField'] === sortOption.selector);
-            if (column && column.dbField) {
-                sortOption.selector = column.dbField;
-            }
-        });
-        return sortOptions;
-    }
+    // static processSortOptionForCustomSegment(sortOptions, columns) {
+    //     sortOptions.forEach((sortOption: any) => {
+    //         const column = columns.find(col => col['dataField'] === sortOption.selector);
+    //         if (column && column.dbField) {
+    //             sortOption.selector = column.dbField;
+    //         }
+    //     });
+    //     return sortOptions;
+    // }
 
     
 }

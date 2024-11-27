@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -272,23 +273,21 @@ public class PaginationUtilDAO extends BaseDAO {
                                                                           boolean isForAdditionalColumn) {
         String tableName = "";
         List<String> columnNames = new ArrayList<>();
-        if (isForAdditionalColumn) {
-            if (filterOptions != null) {
-                tableName = columnMapping.get("additionalColumns").get("dbName");
-                columnNames.add(filterOptions.asText());
-            }
-        } else {
-            Map<String, String> mappedColumn = columnMapping.get(filterOptions.asText());
-            if (mappedColumn == null) {
-                System.out.println("Invalid column name: " + filterOptions.asText());
-            }
-            for (Map.Entry<String, String> pair : mappedColumn.entrySet()) {
-                if (pair.getKey().contains("columnName")) {
-                    columnNames.add(pair.getValue());
-                } else if (pair.getKey().equals("dbName")) {
-                    tableName = pair.getValue();
-                }
-            }
+        Map<String, String> tempMappedColumn = columnMapping.get(filterOptions.asText());
+        if (tempMappedColumn == null) {
+            tempMappedColumn = DynamicColumnManager.getDynamicColumnProperties(filterOptions.asText());
+        }
+        if (tempMappedColumn!= null) {
+            final Map<String, String> mappedColumn = tempMappedColumn;
+            tableName = mappedColumn.get("dbName");
+            mappedColumn.keySet()
+                    .stream()
+                    .sorted()
+                    .forEach(key -> {
+                        if (key.contains("columnName")) {
+                            columnNames.add(mappedColumn.get(key));
+                        }
+                    });
         }
         return new Pair<>(tableName, columnNames);
     }
@@ -334,7 +333,6 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias) {
-
         Pair<List<String>, List<String>> aliasAndColumnNames = getAliasAndColumnNames(columnInfo);
         List<String> sortingColumn = aliasAndColumnNames.getRight();
         if (aliasAndColumnNames.getLeft().size() > 0) {
@@ -362,13 +360,17 @@ public class PaginationUtilDAO extends BaseDAO {
     private Pair<List<String>, List<String>> getAliasAndColumnNames(Map<String, String> columnInfo) {
         List<String> aliasNames = new ArrayList<>();
         List<String> columnNames = new ArrayList<>();
-
-        for (Map.Entry<String, String> pair : columnInfo.entrySet()) {
-            if (pair.getKey().contains("aliasName")) {
-                aliasNames.add(pair.getValue());
-            } else if (pair.getKey().contains("columnName")) {
-                columnNames.add(pair.getValue());
-            }
+        if (columnInfo != null) {
+            columnInfo.keySet()
+                    .stream()
+                    .sorted()
+                    .forEach(key -> {
+                        if (key.contains("aliasName")) {
+                            aliasNames.add(columnInfo.get(key));
+                        } else if (key.contains("columnName")) {
+                            columnNames.add(columnInfo.get(key));
+                        }
+                    });
         }
         return new Pair<>(aliasNames, columnNames);
     }
@@ -389,6 +391,20 @@ public class PaginationUtilDAO extends BaseDAO {
         sql.append(" COUNT(*) OVER () AS TotalCount \n");
         sql.append(" FROM " + finalResultCte + " " + aliasName + " " + lockString + "\n");
         return sql.toString();
+    }
+
+    public void updateEnumWithCustomFields(List<SelectDTO> selectDTOList) {
+        for (SelectDTO entry: selectDTOList) {
+            String[] dbProperties = entry.getDbField().split("\\.");
+            System.out.println("entry dbProperties"+dbProperties[0]);
+            System.out.println("entry dbProperties"+dbProperties[1]);
+            if (dbProperties.length == 2) {
+                String dbField = dbProperties[0];
+                String dbColumn = dbProperties[1];
+                DynamicColumnManager.addDynamicColumn(entry.getDisplayKey(), Map.of("dbName", dbField, "columnName1", dbColumn, "aliasName1", entry.getSelectAs()));
+            }
+        }
+
     }
 
 }

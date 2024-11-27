@@ -715,7 +715,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.customStore = new CustomStore({
 			"key": "ncsn",
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = GridComponent.extractValidLoadOptionsAsPlainObject(loadOptions, dataGrid.option("columns"));
+				const plainObject: { [key: string]: string } = GridComponent.extractValidLoadOptionsAsPlainObject(loadOptions);
 				if (plainObject) {
 					params.loadOptions = plainObject;
 					this.domain.loadOptions = plainObject; 
