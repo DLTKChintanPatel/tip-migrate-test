@@ -47,7 +47,6 @@ export class TipGridDataSource<T> {
             let keys = dataGrid.getSelectedRowKeys();
             if (this.firstLoad) {
                 this.firstLoad = false;
-
                 const resultantList = this.getStoredArrayInMapSource();
                 this.setResultantList(resultantList);
                 if (!objectIsEmpty(resultantList)) {

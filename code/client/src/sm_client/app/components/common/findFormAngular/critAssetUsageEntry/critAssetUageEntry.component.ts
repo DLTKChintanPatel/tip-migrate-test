@@ -20,6 +20,7 @@ import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'crit-asset-usage-entry',
@@ -251,7 +252,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     clickApply() { //Validate entered Tool Number and save.
-        if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
+        if (isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
             this.messageDialogBoxService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.validateAndSaveToolNumberEntry().then(() => {
@@ -270,7 +271,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " (" + this.toolNumEntry.toolNum + ")");
                 if (validation.askToContinue) {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -380,7 +381,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     saveToolNumUsageToDB() {
         //Save to database
         if (this.newAssetRecordedData.length > 0) {
-            this.saveDataForModulesInBD().subscribe((data: any) => {
+            this.saveDataForModulesInDB().subscribe((data: any) => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -403,11 +404,12 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                         }
                     });
                 }
+                this.cloneCriteriaAndAssets();
             });
         }
     }
 
-    saveDataForModulesInBD() {
+    saveDataForModulesInDB() {
         let params: any = {};
         if (this.module == "RI") {
             params.riResultToolUsageList = this.newAssetRecordedData;
@@ -452,18 +454,19 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     deleteRecordFromDB() {
         if (this.deletedAssetRecordedData.length > 0) {
-            this.deleteDataForModulesInBD().subscribe(data => {
+            this.deleteDataForModulesInDB().subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.deletedAssetRecordedData = [];
                 }
+                this.cloneCriteriaAndAssets();
             });
         }
     }
 
-    deleteDataForModulesInBD() {
+    deleteDataForModulesInDB() {
         let params: any = {};
         if (this.module == "RI") {
             params.riToolUsageDTOList = this.deletedAssetRecordedData;
@@ -555,8 +558,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     okClicked() {
         this.saveToolNumUsageToDB();
         this.deleteRecordFromDB();
-        this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
-        this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
     }
 
     openAuditTrailModal () {
@@ -565,7 +566,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             "businessUnit": this.currentSelectedInspectionCriteria?.businessUnit,
         };
         params[this.inspectionSnKey] = this.inspectionSnValue;
-        this.auditTrialForModulesInBD( params ).subscribe( (data: any) =>{
+        this.auditTrialForModulesInDB( params ).subscribe( (data: any) =>{
             if ( data.message ) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -578,7 +579,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         } );
     }
 
-    auditTrialForModulesInBD(params) {
+    auditTrialForModulesInDB(params) {
         if (this.module == "RI") {
             return this.critAssetUsageEntryService.getRiAssteRecordedHistList(params).pipe(map(data => data));
         } else if (this.module == "IP") {
@@ -623,7 +624,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     disableDefaultBtn() {
-        return this.isNullOrEmpty(this.toolNumEntry.toolNum);
+        return isNullOrEmpty(this.toolNumEntry.toolNum);
     }
 
     selectedIndexInAssetRecorded(data?) {
@@ -794,5 +795,10 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         } else {
             return false;
         }
+    }
+
+    cloneCriteriaAndAssets(): void {
+        this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
+        this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
     }
 }

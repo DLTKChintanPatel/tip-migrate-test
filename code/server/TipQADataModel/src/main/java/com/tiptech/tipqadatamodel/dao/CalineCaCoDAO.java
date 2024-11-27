@@ -92,7 +92,13 @@ public class CalineCaCoDAO extends BaseDAO {
         sql.append(" HUMAN_FACTOR_CATEGORY,");
         sql.append(" HUMAN_FACTOR_CONTRIBUTION,");
         sql.append(" CALINE_CA_CO_PK,");
-        sql.append(" SUBTIER_SUPPLIER \n");
+        sql.append(" SUBTIER_SUPPLIER, \n");
+        sql.append(" CONTAIN_IMPLEMENTED, \n");
+        sql.append(" CONTAIN_PERFORMED_BY, \n");
+        sql.append(" DATE_CONTAIN_COMPLETE, \n");
+        sql.append(" DATE_CONTAINMENT_DUE, \n");
+        sql.append(" CONTAIN_MTSN, \n");
+        sql.append(" CONTAIN_ATTACHMENT_GRP \n");
         sql.append("FROM CALINE_CA_CO \n");
         sql.append("WHERE BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND CASN = :casn \n");

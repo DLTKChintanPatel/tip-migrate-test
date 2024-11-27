@@ -51,6 +51,7 @@ import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.do
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { stringifyWithCircularReference } from "src/sm_client/app/utils/stringUtils";
+import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -1035,6 +1036,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.domain.serialsAddedToCh = true;
         }
         if (this.isSerialRemoved) {
+            this.domain.isChUpdating = true;
             if (this.traceBySerialGridData.length == 0) {
                 this.disOkRemoveSerialBtn = true;
             } else {
@@ -1097,6 +1099,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
                                 "serialNumber": serial
@@ -1153,6 +1157,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 }
             } else {
                 if (!this.chRecord.chLotQty || data.serialNumbers.length + this.numberOfSn <= this.chRecord.chLotQty) {
+                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
+                    this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                     let serialNum = '';
                     for (let i = 0; i < data.serialNumbers.length; i++) {
                         serialNum = data.serialNumbers[i];
@@ -1196,7 +1202,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     }
                 }
             }
-
+            this.numberOfSn = this.traceBySerialGridData.length;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.isSerialRemoved = true;
             this.traceBySerialDataGrid.getGridInstance().refresh();
         } else {
@@ -2465,17 +2472,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
         if (!lodash.isEmpty(this.workOrder)) {
             this.traceBySerialGridData = this.workOrderSerials;
-            this.numberOfSn = this.traceBySerialGridData.length;
         // } else if (this.domain.chData.serialMaster) {
         //     this.traceBySerialGridData = this.domain.chData.serialMaster;
         } else {
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
         }
-        if (this.traceBySerialGridData.length == 0) {
-            this.disOkRemoveSerialBtn = true;
-        } else {
-            this.disOkRemoveSerialBtn = false;
-        }
+        this.numberOfSn = this.traceBySerialGridData.length;
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
     }
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceSerialGridRecod> {
@@ -2538,6 +2541,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             //     }
             // });
         };
+
+        gridConfig.onContentReady = (e) => {
+            if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;  
+            }
+        };
+
         return gridConfig;
     }
 
@@ -2863,6 +2874,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     }
 
-    
+    traceBySerialCancel(): void {
+        this.traceBySerialGridData = [...this.serialMasterList];
+        this.numberOfSn = this.traceBySerialGridData.length;
+    }
     
 }
