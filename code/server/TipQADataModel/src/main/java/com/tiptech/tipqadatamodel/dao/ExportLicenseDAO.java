@@ -549,7 +549,9 @@ public class ExportLicenseDAO extends BaseDAO {
         return acExportLicenseList;        
     }
 
-    public String filterExportUnrestrictedQueryString(String lockString, String exportControlActiveCteName, String securityGroupInfoCteName, String countryCodesByLoginIdCteName, String exportLicensesCteName) {
+    public String filterExportUnrestrictedQueryString(String lockString, String itemMasterAlias, String exportControlActiveCteName,
+                                                      String securityGroupInfoCteName, String countryCodesByLoginIdCteName,
+                                                      String exportLicensesCteName) {
         // apply export control and proprietary logic
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" (\n" +
@@ -558,7 +560,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 "        WHEN NOT EXISTS (SELECT 1 FROM " + exportControlActiveCteName + ") THEN \n" +
                 "            CASE \n" +
                 "                -- Check proprietary status\n" +
-                "                WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                WHEN "+ itemMasterAlias +".PROPRIETARY = 'T' THEN\n" +
                 "                    -- Check if user is allowed to view proprietary attachments\n" +
                 "                    CASE \n" +
                 "                        WHEN EXISTS (\n" +
@@ -579,22 +581,22 @@ public class ExportLicenseDAO extends BaseDAO {
                 "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
                 "                CASE\n" +
                 "                    -- Item Master has Country Code\n" +
-                "                    WHEN IMI.HAS_COUNTRY_CODE = 1 THEN\n" +
+                "                    WHEN "+ itemMasterAlias +".HAS_COUNTRY_CODE = 1 THEN\n" +
                 "                        CASE\n" +
                 "\t                        \n" +
                 "                            -- Login ID / Country Match\n" +
-                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + ") THEN\n" +
+                "\t                               WHEN "+ itemMasterAlias +".COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + ") THEN\n" +
                 "\t\t                                CASE\n" +
                 "\t\t\t                                \n" +
                 "\t\t\t                             --Item Master is Proprietary    \n" +
-                "\t\t                                 WHEN IMI.PROPRIETARY ='T' THEN\n" +
+                "\t\t                                 WHEN "+ itemMasterAlias +".PROPRIETARY ='T' THEN\n" +
                 "                        \t\t\t\t\tCASE\n" +
                 "\t\t                                    -- Export License Relation exists\n" +
                 "\t\t\t\t                                    WHEN EXISTS (\n" +
                 "\t\t\t\t                                        SELECT 1 \n" +
                 "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
                 "\t\t\t\t                                        WHERE ((EL.LOGINID = :loginId OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
-                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = "+ itemMasterAlias +".COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = "+ itemMasterAlias +".PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )\n" +
                 "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
@@ -609,7 +611,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 "\t\t\t\t                                         SELECT 1 \n" +
                 "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
                 "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
-                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = "+ itemMasterAlias +".COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = "+ itemMasterAlias +".PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )\n" +
                 "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
@@ -620,13 +622,13 @@ public class ExportLicenseDAO extends BaseDAO {
                 "                    ELSE\n" +
                 "                        CASE\n" +
                 "                            -- Item Master Proprietary / Restricted = On\n" +
-                "                            WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                            WHEN "+ itemMasterAlias +".PROPRIETARY = 'T' THEN\n" +
                 "                                CASE\n" +
                 "                                    -- Security Group Proprietary On\n" +
                 "                                    WHEN EXISTS (  SELECT 1 \n" +
                 "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
                 "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
-                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = "+ itemMasterAlias +".COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = "+ itemMasterAlias +".PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
                 "                                    ELSE 0 -- Do Not Show Part\n" +
@@ -638,7 +640,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 "            ELSE\n" +
                 "                CASE\n" +
                 "                    -- Item Master Proprietary / Restricted = On\n" +
-                "                    WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                    WHEN "+ itemMasterAlias +".PROPRIETARY = 'T' THEN\n" +
                 "                        CASE\n" +
                 "                            -- Security Group Proprietary On\n" +
                 "                            WHEN EXISTS (SELECT 1 FROM " + securityGroupInfoCteName + " " + lockString + " WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +

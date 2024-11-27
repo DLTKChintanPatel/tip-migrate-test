@@ -1254,4 +1254,97 @@ public class NonconformanceListService {
         response.setNcList(list);
         return response;
     }
+
+    private NcSQMListResponseDTO queryListPagination(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
+                                                     Boolean limitToLevelOne, Map<String, Set<String>> supplierSiteCodeMap,
+                                                     Boolean includeFailChain, Map<String, String> loadOptions, Boolean exportingData) throws Throwable {
+
+        logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
+
+        NcSQMListResponseDTO response = new NcSQMListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+        List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
+
+        logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
+
+        // handle showLine
+        if (showLine != null && showLine) {
+            addShowLineJoins(qOptions);
+            // handle showTrace
+            if(showTrace != null && showTrace) {
+                addShowTrace(qOptions);
+                addShowTraceJoins(qOptions);
+            }
+            addShowLine(qOptions);
+        }
+
+        if (limitToLevelOne != null && limitToLevelOne == true) {
+            qOptions.getCriteria().add(" AND NONCONFORM.NC_FAIL_CHAIN_LVL = 1 ");
+        }
+
+        logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
+
+        if (!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
+
+        //Project Access
+        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        Map<Long, List<NcSQMListDTO>> resultMap = nonconformanceListDAO.getListNcForPagination(supplierSiteCodeMap ,
+                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
+                buList, utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(),
+                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), loadOptions, exportingData);
+
+        List<NcSQMListDTO> ncRecords = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!resultMap.isEmpty()) {
+            Map.Entry<Long, List<NcSQMListDTO>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            ncRecords = entry.getValue();
+        }
+
+        for (NcSQMListDTO ncRecord : ncRecords) {
+            System.out.println("HABIB NCSN: " + ncRecord.getNcsn());
+        }
+        response.setTotalCount(totalCount);
+
+        logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
+
+        HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
+
+        //NcTypes which are available to view and/or edit
+        for(String key: ncTypesToView){
+            ncTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+
+        //Keep NcTypes which are available to view only(not available for edit)
+        for(String key: ncTypesToEdit){
+            ncTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+
+        //Mark flag in read only CAs.
+        for(NcSQMListDTO ncRecord : ncRecords){
+            if (ncTypesAvailableToViewOnly.containsKey(ncRecord.getNcType())) {
+                ncRecord.setIsNcViewOnly(Boolean.TRUE);
+            } else {
+                ncRecord.setIsNcViewOnly(Boolean.FALSE);
+            }
+        }
+
+        logger.debug("queryList pwAdmin: " + Long.toString(System.currentTimeMillis()));
+
+        NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
+        response.setNcPwadmin(ncPwAdmin);
+        response.setNcList(ncRecords);
+        logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
+
+        return response;
+    }
 }

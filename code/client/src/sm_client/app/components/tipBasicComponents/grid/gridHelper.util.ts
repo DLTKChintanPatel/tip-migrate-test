@@ -10,7 +10,7 @@ import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
-import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 
 export class GridHelper extends TipDxListHelper{
   
@@ -89,7 +89,8 @@ export class GridHelper extends TipDxListHelper{
                 "alignment": 'center',
                 "dataField": field,
                 "dataType":  type,
-                "caption":   display
+                "caption":   display,
+                "dbField":   addon[i].name
             };
             gridColumns.push(column);
             if(isNullOrEmpty(ColumnMappingUtil.getMapping(field))){
@@ -276,9 +277,149 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    // static saveGridConfigOkClick(confirm) {
-    //     super.saveGridConfigOkClick(confirm);
-    // }
+    static preprocessLoadOptions(loadOptions, columns) {
+        // Process filter
+        if (loadOptions.filter) {
+            let result = GridHelper.splitFiltersByField(loadOptions.filter);
+            loadOptions.filter = result.mainFilter;
+            loadOptions.filterOnAdditionalColumn = GridHelper.processFilterOptionForCustomSegment(result.additionalFilter, columns);
+        }
+
+        // Process sort
+        if (loadOptions.sort) {
+            loadOptions.sort = GridHelper.processSortOptionForCustomSegment(loadOptions.sort, columns);
+            
+        }
+
+        return loadOptions;
+    }
+
+    /**
+     * Recursively process the filter to replace `dataField` with `dbField`.
+     */
+    static processFilterOptionForCustomSegment(filter, columns) {
+        if (Array.isArray(filter)) {
+            // Check if it's a condition like ["dataField", "=", "value"]
+            if (typeof filter[0] === 'string' && filter.length === 3) {
+                // Match the dataField to a column and replace with dbField
+                const column = columns.find(col => col['dataField'] === filter[0]);
+                if (column && column.dbField) {
+                    // Replace dataField with the dbField
+                    filter[0] = column.dbField;
+                }
+            } else {
+                // Recursively process nested filters
+                for (let i = 0; i < filter.length; i++) {
+                    filter[i] = GridHelper.processFilterOptionForCustomSegment(filter[i], columns);
+                }
+            }
+        }
+        return filter;
+    }
+
+    static splitFiltersByField(filter) {
+        let mainFilter = [];
+        let additionalFilter = [];
+        let currentLogicalOperator = null;
+    
+        const addCondition = (condition, target) => {
+            if (target.length > 0 && currentLogicalOperator) {
+                const lastElement = target[target.length - 1];
+                if (lastElement !== "and" && lastElement !== "or") {
+                    target.push(currentLogicalOperator);
+                }
+            }
+            target.push(condition);
+        };
+    
+        const isAdditionalField = (item) => {
+            if (Array.isArray(item)) {
+                return item.some(
+                    (subItem) =>
+                        (Array.isArray(subItem) && subItem[0]?.includes("additionalFields")) ||
+                        (!Array.isArray(subItem) && typeof subItem === "string" && subItem.includes("additionalFields"))
+                );
+            }
+            // Flat condition
+            return typeof item === "string" && item.includes("additionalFields");
+        };
+
+        const isNotEqualOperation = (item) => {
+            return (Array.isArray(item) && item[0] === "!") || (typeof item === "string" && item === "!");
+        };
+
+        const applyNegation = (item) => {
+            if (isNullOrUndefined(item)) {
+                return;
+            }
+            for (let i = 0; i < item.length; i++) {
+                if (Array.isArray(item[i])) {
+                    applyNegation(item[i]);
+                } else if (typeof item[i] === "string") {
+                    item[i] = item[i] === "or" ? "and" : item[i] === "=" ? "<>" : item[i];
+                }
+            }
+        };
+    
+        for (let i = 0; i < filter.length; i++) {
+            const item = filter[i];
+
+            if (Array.isArray(item)) {
+                if (isNotEqualOperation(item)) {
+                    applyNegation(item[1]);
+                    item.shift(); // Remove the "!" operator
+                }
+
+                if (isAdditionalField(item)) {
+                    addCondition(item, additionalFilter);
+                } else {
+                    addCondition(item, mainFilter);
+                }
+                currentLogicalOperator = null;
+            } else if (typeof item === "string" && (item === "and" || item === "or")) {
+                currentLogicalOperator = item;
+            } else if (typeof item === "string" && item === "!") {
+                applyNegation(filter[i + 1]);
+            } else {
+                // Handle flat conditions (all elements processed together)
+                if (i + 2 < filter.length) {
+                    const condition = [filter[i], filter[i + 1], filter[i + 2]];
+                    if (isAdditionalField(condition)) {
+                        addCondition(condition, additionalFilter);
+                    } else {
+                        addCondition(condition, mainFilter);
+                    }
+                    i += 2; // Skip the next two elements as they are part of the condition
+                    currentLogicalOperator = null; 
+                }
+            }
+        }
+    
+        const cleanUpFilter = (filter) => {
+            if (filter.length > 0 && (filter[filter.length - 1] === "and" || filter[filter.length - 1] === "or")) {
+                filter.pop();
+            }
+        };
+    
+        cleanUpFilter(mainFilter);
+        cleanUpFilter(additionalFilter);
+    
+        console.log("Main Filter:", mainFilter);
+        console.log("Additional Filter:", additionalFilter);
+    
+        return { mainFilter, additionalFilter };
+    }
+ 
+    
+    static processSortOptionForCustomSegment(sortOptions, columns) {
+        sortOptions.forEach((sortOption: any) => {
+            const column = columns.find(col => col['dataField'] === sortOption.selector);
+            if (column && column.dbField) {
+                sortOption.selector = column.dbField;
+            }
+        });
+        return sortOptions;
+    }
 
     
 }
