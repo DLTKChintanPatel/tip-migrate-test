@@ -4410,10 +4410,21 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     getChClosure(): ChClosure {
-        if (this.isClosureAlreadyExist()) {
-            return lodash.cloneDeep(this.chData.chClosures[this.currentNumber]);
-        } 
-        let chClosure: ChClosure = {
+        let chClosure: ChClosure = this.getExistingChColsure();
+        if(!chClosure) {
+            chClosure =  this.getNewChColsure();
+        }
+        return chClosure;
+    }
+
+    getExistingChColsure(): ChClosure {
+        return lodash.cloneDeep(this.chData?.chClosures?.find(
+            item => item.chLetter === this.chProductComplaint.product.chLetter)
+        );
+    }
+
+    getNewChColsure(): ChClosure {
+        return {
             chsn: this.chRecord.chsn,
             businessUnit: this.chRecord.businessUnit,
             chLetter: this.chProductComplaint.product.chLetter,
@@ -4421,10 +4432,5 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             isTextRevised: 'F',
             isAttachmentRevised: 'F'
         };
-        return chClosure;
-    }
-
-    isClosureAlreadyExist(): boolean {
-        return this.chData?.chClosures?.length > this.currentNumber;
     }
 }
