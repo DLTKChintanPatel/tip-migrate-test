@@ -318,8 +318,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 	closureCommentsModel: string;
 	closureAttachmentSettings: TipAttachmentSettings;
     prevClsAttachGrp: number;
-    chClosure: ChClosure = {};
     isClosureTextAttachmentEdited: boolean;
+    chClosure: ChClosure = {};
 
     constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public chTypeDomain: ChTypeDomain) {
