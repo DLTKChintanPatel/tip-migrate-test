@@ -3378,24 +3378,26 @@ public class GageAndToolService {
         List<String> errorMessages = new ArrayList<>();
         String errorMessage = "";
         Date today = dateUtils.getCurrentUTCDate();
-        if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()){
+        if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()) {
             String failureType = "";
             String listOfFailedTools = "";
+            String listOfNonStdTools = "";
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap = new HashMap<>();
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap1 = new HashMap<>();
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap2 = new HashMap<>();
-            for(GtCalStdUsed record : gtCalStdUsedList){
+            for(GtCalStdUsed record : gtCalStdUsedList) {
                 GtMaster toolRecord = toolDAO.getToolNumber(record.getToolNum(), record.getBusinessUnit());
-                if(isNull(toolRecord)){
-                    if(listOfFailedTools.length() == 0){
+                if (isNull(toolRecord)) {
+                    if (listOfFailedTools.length() == 0) {
                         listOfFailedTools = listOfFailedTools + record.getToolNum();
                         failureType = "STD_TOOL_INVALID_FAILED=";
-                    }
-                    else{
+                    } else {
                         listOfFailedTools = listOfFailedTools + ", " + record.getToolNum();
                     }
-                }
-                else {
+                } else if (!("T".equals(toolRecord.getCalStandard())) && isNullorEmpty(listOfFailedTools)) {
+                    listOfNonStdTools = listOfNonStdTools + record.getToolNum();
+                    failureType = "ENTER_STANDARD_ASSET_NUMBER";
+                } else {
                     toolMap.put(toolRecord.getToolNum(), new ImmutablePair<GtCalStdUsed, GtMaster>(record, toolRecord));
                 }
 
@@ -3407,6 +3409,17 @@ public class GageAndToolService {
                 errorMessage = "";
                 failureType = "";
                 listOfFailedTools = "";
+                if(!fullValidate) {
+                    return errorMessages;
+                }
+            }
+
+            if(!listOfNonStdTools.isEmpty()){
+                errorMessage = failureType;
+                errorMessages.add(errorMessage);
+                errorMessage = "";
+                failureType = "";
+                listOfNonStdTools = "";
                 if(!fullValidate) {
                     return errorMessages;
                 }
