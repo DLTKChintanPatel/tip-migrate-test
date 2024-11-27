@@ -1536,15 +1536,15 @@ public class ItemDAO extends BaseDAO {
         String currentDate = "";
 
         if(loadOptions.containsKey("sort")){
-            Pair<String, String> pair = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
-            sortSelector = pair.getLeft();
-            sortOrder = pair.getRight();
+            Pair<String, String> sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+            sortSelector = sortOptions.getLeft();
+            sortOrder = sortOptions.getRight();
         }
 
         if(loadOptions.containsKey("filter")){
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = ItemDAO.ItemMasterListCoulmns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            filterString = paginationUtilDAO.getFilterString(filterOptions, result, false);
             filterString = filterString.replaceAll("G_ITEM_MASTER", "PN");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
@@ -1570,15 +1570,15 @@ public class ItemDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("With  ");
-        CteQueryResponseDTO businessUnitsCTE = paginationUtilDAO.getBusinessUnitsCTE(lockString);
+        CteQueryResponseDTO businessUnitsCTE = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
         sql.append(businessUnitsCTE.getQueryString() + ",");
-        CteQueryResponseDTO LoginCountryCodesCTE = paginationUtilDAO.getCountryCodeByLoginIdCTE(lockString);
+        CteQueryResponseDTO LoginCountryCodesCTE = paginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
         sql.append(LoginCountryCodesCTE.getQueryString() + ",");
-        CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE(lockString, businessUnitsCTE.getCteName());
+        CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString, businessUnitsCTE.getCteName());
         sql.append(securityGroupInfoCTE.getQueryString() + ",");
-        CteQueryResponseDTO exportControlActiveCTE = paginationUtilDAO.getExportControlActiveCTE(lockString);
+        CteQueryResponseDTO exportControlActiveCTE = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
         sql.append(exportControlActiveCTE.getQueryString() + ",");
-        CteQueryResponseDTO exportLicensesCTE = paginationUtilDAO.getExportLicensesCTE(lockString, currentDate, businessUnitsCTE.getCteName());
+        CteQueryResponseDTO exportLicensesCTE = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCTE.getCteName());
         sql.append(exportLicensesCTE.getQueryString() + ",");
 
         sql.append("FinalResults AS (");
@@ -1830,11 +1830,11 @@ public class ItemDAO extends BaseDAO {
                 "    CountCTE CC "+lockString+"\n" +
                 "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
 
-        if(sortSelector.isEmpty()){
+        if(StringUtils.isEmpty(sortSelector)) {
             sql.append("ORDER BY PART_NUMBER ASC \n");
-        }else if(!sortSelector.isEmpty()){
+        } else {
             Map<String, String> columnInfo = ItemMasterListCoulmns.getMappedColumn(sortSelector);
-            paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, sql);
+            sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR"));
         }
 
         if(exportingData != null && !exportingData) {
@@ -2166,7 +2166,7 @@ public class ItemDAO extends BaseDAO {
         return sql.toString();
     }
 
-    public String parseFilterOptionsToSqlString (JsonNode filterOptions){
+    public String parseFilterOptionsToSqlString2 (JsonNode filterOptions){
 
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  paginationUtilDAO.isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();

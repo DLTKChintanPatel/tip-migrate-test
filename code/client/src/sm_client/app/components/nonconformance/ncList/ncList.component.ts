@@ -711,14 +711,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+        let dataGrid = this.ncListGrid.getGridInstance();
 		this.customStore = new CustomStore({
 			"key": "ncsn",
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = GridComponent.extractValidLoadOptionsAsPlainObject(loadOptions);
-				if(plainObject){
+				const plainObject: { [key: string]: string } = GridComponent.extractValidLoadOptionsAsPlainObject(loadOptions, dataGrid.option("columns"));
+				if (plainObject) {
 					params.loadOptions = plainObject;
 					this.domain.loadOptions = plainObject; 
-				}                  
+				}   
+                
 				if(this.isExporting) {
 					params.exportingData = true;
 				}else{
@@ -1351,4 +1353,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         });
     }
+
+    
 }

@@ -14,7 +14,7 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
 import CustomStore from 'devextreme/data/custom_store';
-import { LoadOptions } from 'devextreme/data';
+import { FilterDescriptor, LoadOptions } from 'devextreme/data';
 
 export type TipGridDxTemplates = {
 	templateName: string,
@@ -122,7 +122,12 @@ export class GridComponent implements OnInit, OnChanges {
 		return config;
 	}
 
-	static extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
+	static extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions, columns): { [key: string]: string } {
+		type LoadOptionsType = LoadOptions & {
+			'filterOnAdditionalColumn'?: FilterDescriptor | Array<FilterDescriptor>
+		};
+		const updatedLoadOptions = GridHelper.preprocessLoadOptions(loadOptions, columns);	
+		// const updatedLoadOptions = loadOptions;
 		let map = new Map<string, string>();
 		[
 			'filter',
@@ -141,9 +146,10 @@ export class GridComponent implements OnInit, OnChanges {
 			'totalSummary',
 			'userData',
 			'isExport',
-		].forEach(function (i) {
-			const optionValue = loadOptions[i as keyof LoadOptions];
-			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
+			'filterOnAdditionalColumn'
+		].forEach((i) => {
+			const optionValue = updatedLoadOptions[i as keyof LoadOptionsType];
+			if (i in updatedLoadOptions && !isNullOrEmpty(optionValue)) {
 					map.set(i, JSON.stringify(optionValue));
 			}
 		});
