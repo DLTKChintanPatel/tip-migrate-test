@@ -686,6 +686,10 @@ public class NonconformanceListDAO extends BaseDAO {
         String lockString = "";
         String currentDate = "";
 
+        if (selects != null && selects.size() > 0) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
+
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             lockString = "WITH (NOLOCK)";
             currentDate = "GETDATE()";
@@ -798,26 +802,26 @@ public class NonconformanceListDAO extends BaseDAO {
             final String queryAlias = "PR";
             sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, finalNcListCte.getCteName(), queryAlias));
 
-            if (loadOptions.containsKey("filterOnAdditionalColumn")) {
-                Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
-                columnMapping.get("additionalColumns").put("dbName", queryAlias);
-                filterString = paginationUtilDAO.getFilterString(loadOptions.get("filterOnAdditionalColumn"),
-                        columnMapping, true);
-
-                if (!filterString.isEmpty()) {
-                    sql.append(" WHERE 1 = 1 \n");
-                    sql.append(" AND ( \n");
-                    sql.append(filterString);
-                    sql.append(" )\n");
-                }
-            }
+//            if (loadOptions.containsKey("filterOnAdditionalColumn")) {
+//                Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
+//                columnMapping.get("additionalColumns").put("dbName", queryAlias);
+//                filterString = paginationUtilDAO.getFilterString(loadOptions.get("filterOnAdditionalColumn"),
+//                        columnMapping, true);
+//
+//                if (!filterString.isEmpty()) {
+//                    sql.append(" WHERE 1 = 1 \n");
+//                    sql.append(" AND ( \n");
+//                    sql.append(filterString);
+//                    sql.append(" )\n");
+//                }
+//            }
 
             if (StringUtils.isEmpty(sortSelector)) {
                 sql.append("ORDER BY " + queryAlias + ".NCSN");
             } else {
                 Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
                 if (columnInfo == null) {
-                    columnInfo = new HashMap<>(Map.of("columnName", sortSelector));
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
                 }
                 sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias));
             }

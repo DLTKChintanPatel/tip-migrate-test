@@ -24,7 +24,7 @@ public enum NcRecordColumns {
     ncPartNumber (Map.of("dbName", "NONCONFORM", "columnName1", "NC_PN")),
     partDescription (Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
     ncDateCreated (Map.of("dbName", "NONCONFORM", "columnName1", "NC_DATE_CREAT")),
-    delayMin (Map.of("dbName", "NONCONFORM", "columnName1", "DELAY_MIN")),
+    delayMin (Map.of("dbName", "NC_AGING", "columnName1", "DELAY_MIN")),
     ncDateClosed (Map.of("dbName", "NONCONFORM", "columnName1", "NC_DATE_CLS")),
     ncSummary (Map.of("dbName", "NONCONFORM", "columnName1", "NC_SUMMARY")),
     ncPo (Map.of("dbName", "NONCONFORM", "columnName1", "NC_PO")),
@@ -41,9 +41,9 @@ public enum NcRecordColumns {
     ncLotQty (Map.of("dbName", "NONCONFORM", "columnName1", "NC_LOT_QTY")),
     ncQtyNc (Map.of("dbName", "NONCONFORM", "columnName1", "NC_QTY_NC")),
     ncWhoResp (Map.of("dbName", "NONCONFORM", "columnName1", "NC_WHO_RESP")),
-    assignedToName (Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "columnName2", "LASTNAME")),
+    assignedToName (Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "aliasName1" ,"ASSIGNED_TO_FIRSTNAME", "columnName2", "LASTNAME", "aliasName2" ,"ASSIGNED_TO_LASTNAME")),
     ncInspector (Map.of("dbName", "NONCONFORM", "columnName1", "NC_INSPECTOR")),
-    authorName (Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "columnName2", "LASTNAME")),
+    authorName (Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1" ,"AUTHOR_FIRSTNAME", "columnName2", "LASTNAME", "aliasName2" ,"AUTHOR_LASTNAME")),
     ncPnRev (Map.of("dbName", "NONCONFORM", "columnName1", "NC_PN_REV")),
     ncBuyer (Map.of("dbName", "NONCONFORM", "columnName1", "NC_BUYER")),
     ncRecNum (Map.of("dbName", "NONCONFORM", "columnName1", "NC_REC_NUM")),
@@ -84,10 +84,7 @@ public enum NcRecordColumns {
     ncEndItemSn (Map.of("dbName", "NONCONFORM", "columnName1", "NC_END_ITEM_SN")),
     ncModelNumber (Map.of("dbName", "NONCONFORM", "columnName1", "NC_MODEL_NUMBER")),
     ncHold (Map.of("dbName", "NC_HOLD_REL", "columnName1", "IS_ON_HOLD")),
-    assetNumber (Map.of("dbName", "NONCONFORM", "columnName1", "ASSET_NUMBER")),
-    additionalColumns(new HashMap<>() {{
-        put("dbName", "");
-    }}); //This is for additional columns of grid (e.g. CUSTOM SEGMENTS).
+    assetNumber (Map.of("dbName", "NONCONFORM", "columnName1", "ASSET_NUMBER"));
 
 
     private Map<String, String> ncRecordListColumnIndicator;

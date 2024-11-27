@@ -12,7 +12,6 @@ import DevExpress from "devextreme";
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
     id?: string;
-    dbField?: string;
   };
 
 export type ColumnChooser = {
