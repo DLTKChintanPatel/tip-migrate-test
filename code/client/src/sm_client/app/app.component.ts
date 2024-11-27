@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef } from '@angular/core';
+import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef, AfterContentChecked } from '@angular/core';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
 import BaseComponentController from './components/baseComponent.controller';
@@ -39,7 +39,7 @@ import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
     selector: 'app',
     templateUrl: './app.html',
 })
-export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit {
+export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked  {
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -149,6 +149,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
     sidebarClosed: boolean = false;
     firstUpdatePwAdminForGt: boolean;
+    moduleAccessMap: Map<string, boolean>;
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.tipSfeClockComponent.componentSetter(element);
     }
@@ -191,7 +192,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.domain.dispatchEvent('ESCAPE_PRESSED_MODAL_CLOSED');
             console.log('Modal closing success');
         } else {
-            console.log('Key : ' + event.key);
             switch (event.key) {
                 case "F5": //F5 button
                 event.preventDefault();
@@ -228,12 +228,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
-        this.vari = this.angularDataService.returnLanguage();
         this.domain = appDomain;
         this.context = this;
         context1 = this;
-        this.vari = [];
-        this.vari.push({});
+        this.vari = [{}];
     }
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM" ];
@@ -889,8 +887,10 @@ export default class AppComponent extends BaseComponentController implements OnI
                         }
                         this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
                     }
+                    this.prepareModuleAccessMap();
                 }
             });
+
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
             $('#dashboard').addClass('active');
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
@@ -1110,6 +1110,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 self.updateAssetTypeStockRoom();
                 this.angularDataService.updateLoggedInUsers("ServiceCall", true);
                 this.uiRouter.stateService.go("app.transfer", {}, { "reload": 'app.transfer' });
+                this.prepareModuleAccessMap();
             }
         });
         $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -1398,7 +1399,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                 if (this.vari) {
                     this.updateAssetTypeStockRoom();
                 }
-            })
+                this.prepareModuleAccessMap();
+            });
         } else {
             //If userData does not returned from the server try again
             setTimeout(this.waitForUserData, 1000);
@@ -1738,6 +1740,29 @@ export default class AppComponent extends BaseComponentController implements OnI
         } else {
             return false;
         }
+    }
+
+    prepareModuleAccessMap(): void {
+        this.moduleAccessMap = new Map<string, boolean>();
+        let isNotSFE = this.userData.moduleId != this.enums.MODULE_NAME.SFE;
+        this.moduleAccessMap.set('AC', this.hasModuleAccess('AC') && !this.userData.restrictSupplier && this.userData.licenseInfo.ac);
+        this.moduleAccessMap.set('AM', this.hasModuleAccess('AM') && isNotSFE && this.userData.licenseInfo.am && this.isAMEnabled);
+        this.moduleAccessMap.set('APQ', this.hasModuleAccess('APQ') && isNotSFE && this.userData.licenseInfo.apq && this.isAPQEnabled);
+        this.moduleAccessMap.set('CA', this.hasModuleAccess('CA') && isNotSFE && this.userData.licenseInfo.ca && this.isCAEnabled);
+        this.moduleAccessMap.set('CH', this.hasModuleAccess('CH') && isNotSFE && this.userData.licenseInfo.ch && this.isCHEnabled);
+        this.moduleAccessMap.set('CM', this.hasModuleAccess('CM') && isNotSFE && this.userData.licenseInfo.cm && this.isCMEnabled);
+        this.moduleAccessMap.set('DM', this.hasModuleAccess('DM') && isNotSFE && this.userData.licenseInfo.dm && this.isDMEnabled);
+        this.moduleAccessMap.set('FME', this.hasModuleAccess('FME') && isNotSFE && this.userData.licenseInfo.fme && this.isFMEEnabled);
+        this.moduleAccessMap.set('IP', this.hasModuleAccess('IP') && isNotSFE && this.userData.licenseInfo.ip && this.isIPEnabled);
+        this.moduleAccessMap.set('MD', this.hasModuleAccess('MD') && !this.userData.restrictSupplier);
+        this.moduleAccessMap.set('NC', this.hasModuleAccess('NC') && isNotSFE && this.userData.licenseInfo.nc && this.isNCEnabled);
+        this.moduleAccessMap.set('RI', this.hasModuleAccess('RI') && isNotSFE && this.userData.licenseInfo.ri && this.isRIEnabled);
+        this.moduleAccessMap.set('RSK', this.hasModuleAccess('RSK') && isNotSFE && this.userData.licenseInfo.rsk && this.isRSKEnabled);
+        this.moduleAccessMap.set('SM', this.hasModuleAccess('SM') && isNotSFE && this.userData.licenseInfo.sm);
+        this.moduleAccessMap.set('SN', this.hasModuleAccess('SN') && isNotSFE && this.userData.licenseInfo.sn && this.isSNEnabled);
+        this.moduleAccessMap.set('SPC', this.hasModuleAccess('SPC') && isNotSFE && this.userData.licenseInfo.spc && this.isSPCEnabled);
+        this.moduleAccessMap.set('TCM', this.hasModuleAccess('TCM') && this.userData.licenseInfo.tcm && this.isTCMEnabled && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu != 'T');
+        this.moduleAccessMap.set('TM', this.hasModuleAccess('TM') && isNotSFE && this.userData.licenseInfo.tm && this.isTMEnabled);
     }
 
     megaMenu(menuName, clickedItemIconUri, elemId) {
