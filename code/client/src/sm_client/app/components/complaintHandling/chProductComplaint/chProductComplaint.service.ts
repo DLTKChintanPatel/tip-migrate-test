@@ -21,7 +21,6 @@ import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/r
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
 import { ChClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/chClsLetterRequestDTO.model";
 import { ChClsLetterResponseDTO } from "src/sm_client/app/common/dataservice/dto/chClsLetterResponseDTO.model";
 import { Observable } from "rxjs";
