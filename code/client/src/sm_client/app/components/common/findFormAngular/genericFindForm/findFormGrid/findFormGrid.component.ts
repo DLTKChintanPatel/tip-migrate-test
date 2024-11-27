@@ -34,6 +34,7 @@ export class FindFormGridComponent implements AfterViewInit {
       if (changes.multiSelect && this.dataGrid && !changes.multiSelect.isFirstChange()) {
         this.dataGrid.getGridInstance().option( 'selection.mode', changes.multiSelect.currentValue ? 'multiple' : 'single');
         this.dataGrid.getGridInstance().option( 'selection.showCheckBoxesMode', changes.multiSelect.currentValue ? 'always' : 'none');
+        this.dataGrid.getGridInstance().option('selection.allowSelectAll', changes.multiSelect.currentValue ? true : false);
         this.dataGrid.getGridInstance().refresh();
       }
     }
