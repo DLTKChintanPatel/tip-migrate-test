@@ -5,7 +5,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import angular from 'angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
@@ -553,7 +552,7 @@ class BaseComponentController {
                 }
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !lodash.isEqual(this.securityGroups[gridContainer], {});
     }
 
     onValueChangedGridConfig(gridContainer, gridInstance, selectedValue) {
@@ -572,7 +571,7 @@ class BaseComponentController {
                 this.securityGroups[gridContainer][securityGroup] = isEnabled;
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !lodash.isEqual(this.securityGroups[gridContainer], {});
         //Get the grid config from map
         gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
     }
@@ -588,7 +587,7 @@ class BaseComponentController {
         //Update the map with changed configuration
         delete self.configListMap[gridContainer][newConfig.configPk];
         self.configListMap[gridContainer][newConfig.configPk] = newConfig;
-        self.selectedGridLayoutConfig[gridContainer] = angular.copy(newConfig);
+        self.selectedGridLayoutConfig[gridContainer] = lodash.cloneDeep(newConfig);
 
         self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(x) {
             if (x.value !== newConfig.configPk) {
@@ -812,9 +811,9 @@ class BaseComponentController {
     performActionFromBarcode(id, isClickable) {
         setTimeout(() => {
             if (isClickable) {
-                angular.element('#' + id).trigger('click');
+                $('#' + id).trigger('click');
             } else {
-                angular.element('#' + id).focus();
+                $('#' + id).focus();
             }
         }, 50);
     }
@@ -1054,7 +1053,7 @@ class BaseComponentController {
         $log.info("tip:logout");
         this.removeOrAddListeners(false);
         let doLogout = this.cleanup("tip:logout");
-        if (angular.isUndefined(doLogout)) {
+        if (isNullOrUndefined(doLogout)) {
             doLogout = true;
         }
         if (doLogout) {

@@ -2,7 +2,6 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
-import angular from "angular";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ConfigHistReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/configHistReportRequestDTO.model";
