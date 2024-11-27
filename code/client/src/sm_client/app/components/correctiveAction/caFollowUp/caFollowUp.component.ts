@@ -1853,7 +1853,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     shouldDisableTaskPlanningButton() {
-        return this.caLineItem.detailTaskPlanReq == 'F';
+        return isNullOrUndefined(this.caLineItem.detailTaskPlanReq) || this.caLineItem.detailTaskPlanReq == 'F';
     }
 
     shouldHideTaskPlanningButton() {
