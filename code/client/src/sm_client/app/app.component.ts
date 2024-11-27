@@ -1203,6 +1203,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 self.updateAssetTypeStockRoom();
                 this.angularDataService.updateLoggedInUsers("ServiceCall", true);
                 this.uiRouter.stateService.go("app.transfer", {"workFlowChangedFromFavorite": fromFavorite}, { "reload": 'app.transfer' });
+                this.prepareModuleAccessMap();
             }
         });
         $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -1770,7 +1771,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.moduleAccessMap = new Map<string, boolean>();
         let isNotSFE = this.userData.moduleId != this.enums.MODULE_NAME.SFE;
         this.moduleAccessMap.set('AC', this.hasModuleAccess('AC') && !this.userData.restrictSupplier && this.userData.licenseInfo.ac);
-        this.moduleAccessMap.set('AM', this.hasModuleAccess('AM')) && isNotSFE && this.userData.licenseInfo.am && this.isAMEnabled;
+        this.moduleAccessMap.set('AM', this.hasModuleAccess('AM') && isNotSFE && this.userData.licenseInfo.am && this.isAMEnabled);
         this.moduleAccessMap.set('APQ', this.hasModuleAccess('APQ') && isNotSFE && this.userData.licenseInfo.apq && this.isAPQEnabled);
         this.moduleAccessMap.set('CA', this.hasModuleAccess('CA') && isNotSFE && this.userData.licenseInfo.ca && this.isCAEnabled);
         this.moduleAccessMap.set('CH', this.hasModuleAccess('CH') && isNotSFE && this.userData.licenseInfo.ch && this.isCHEnabled);
