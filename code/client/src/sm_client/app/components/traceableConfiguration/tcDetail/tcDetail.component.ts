@@ -44,7 +44,7 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
-import { ColumnEditCellTemplateData, EditorPreparingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
+import { CellClickEvent, ColumnEditCellTemplateData, EditorPreparingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
@@ -129,7 +129,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     lowerLevelAttachSettings: any;
     currentLowerRecord: any;
     lowerRowData: any;
-    currentRecordIndex: number;
     currentLowerRecordOrig: TcLowerLevel;
     lowerGridResults: any;
     customEditField: any;
@@ -1255,14 +1254,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.domain.tcLowerLevelListGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
             });
- 
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
-                e.component.selectRowsByIndexes( [0] );
-            }
-             
-             e.component.endUpdate();
-             this.domain.tcLowerLevelListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+            
+            e.component.endUpdate();
+            this.domain.tcLowerLevelListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
        
@@ -1296,7 +1290,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             this.uidLowerEnabled = false;
                         }
                         this.domain.currentLowerRecord = row;
-                        this.currentRecordIndex = this.domain.tcLowerLevelList.indexOf(e.selectedRowsData[0]);
                         this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
                     } else {
                         this.loadLowerLevelCommentAttachments(null);
@@ -1376,12 +1369,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
         };
 
-        gridConfig.onCellClick = (e) => {
+        gridConfig.onCellClick = (e: CellClickEvent<TcLowerLevel, number>) => {
             if (!self.hasEditData()) {
                 if (e.rowType != "header") {
                     if (e.column && e.column.type != "selection" && e.rowType && e.rowType == "data" && e.rowIndex >= 0) {
                         e.component.selectRowsByIndexes([e.rowIndex]);
                         self.domain.currentLowerRecord = e.data;
+                        self.domain.currentLowerIndex = this.domain.lowerGridResults.findIndex(record => record.id == e.key);
                     }
                     self.customEditField = e.data;
                     self.oldDataForCancel = lodash.cloneDeep(e.data);
@@ -1854,15 +1848,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( data.message ) {
             return data.message;
         } else {
-            self.domain.currentLowerRecord = null;
             self.domain.tcLowerLevelList = data.lowerConfigurationList;
-            self.domain.tcLowerLevelListCopy = lodash.cloneDeep(self.domain.tcLowerLevelList);
-            
-            self.domain.tcLowerLevelList.forEach( function ( element ) {
-             
-                 element.id = this.nextId++;
-            }, this );
-            this.populateDataSource();
+            this.updateLowerLevelAfterFetchingData();
             self.tcModifiedLowerLevelList = [];
             for ( let row of self.domain.tcLowerLevelList ) {
                 self.tcModifiedLowerLevelList.push( self.tcDetailService.convertRow( row, false, false, false ) );
@@ -1901,19 +1888,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
             if (!self.tcLowerLevelGridConfig) {
                 self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
-            } else {
-                let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-                dataGrid.refresh();
-                dataGrid.repaint();
             }
            
             self.domain.tcSelectedRow = self.domain.snUpperLevel;
             // wait to apply filter so all is prepped before we do
            setTimeout(() => {
-                let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-                
                 this.filterChange();
-                dataGrid.selectRowsByIndexes([ 0 ]);
             }, 1000, true, self );
             if (self.snUpperLevel && self.snUpperLevel.ulsn > 0) {
                 if (!self.isScreenViewOnly || self.userCanEditLower) {
@@ -2645,10 +2625,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
 
-    changeSelectedRow () {
-        
-        let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-        dataGrid.selectRows(  [this.domain.currentLowerRecord.id], false );
+    changeSelectedRow(): void {
+        const dataGrid = this.tcLowerLevelGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentLowerRecord.id], false).then(() => {
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentLowerIndex, this.domain.currentLowerRecord.id);
+        });
     }
 
     lowerLevelAudit () {
@@ -2690,14 +2671,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
         dataGrid.cancelEditData();
         TipAttachmentBarComponent.cancelAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
-            this.getTcLowerLevelList();
+            this.domain.tcLowerLevelList = lodash.cloneDeep(this.domain.tcLowerLevelListCopy);
             this.enableTcLowerApply = false;
             this.confirmRowButtonClicked = false;
             this.isTcDetailFromChange = false;
             if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
                 this.unlockRecord(this.snUpperLevel.ulsn);
             }
-            this.loadCustomElementsData();
         });
     }
 
@@ -2713,34 +2693,33 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     cancelGridChanges () {
         const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
         dataGrid.cancelEditData();
-        TipAttachmentBarComponent.cancelAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
-            let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-            if (this.isTcLowerUpdated) {
-                if (this.domain.isNewRow) {
-                    this.domain.tcLowerLevelList.splice(this.currentRecordIndex, 1);
-                    this.domain.tcLowerLevelListGridDataSource.refreshMapSource();
-                    dataGrid.refresh();
-                    if (this.domain.tcLowerLevelList.length > 0) {
-                        let selectedRow: any = {};
-                        if (this.currentRecordIndex == 0) {
-                            selectedRow = this.domain.tcLowerLevelList[this.currentRecordIndex];
-                        } else {
-                            selectedRow = this.domain.tcLowerLevelList[this.currentRecordIndex - 1];
-                        }
-                        if (!isNullOrUndefined(selectedRow)) {
-                            dataGrid.selectRows( [ selectedRow.id ], false );
-                        }
-                    }
-                } else {
-                    this.domain.currentLowerRecord = lodash.cloneDeep(this.currentLowerRecordOrig);
-                    this.domain.tcLowerLevelList[this.currentRecordIndex] = lodash.cloneDeep(this.currentLowerRecordOrig);
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents);
+        if (this.isTcLowerUpdated) {
+            const index = this.domain.tcLowerLevelList.findIndex(record => record.id == this.domain.currentLowerRecord.id);
+            if (this.domain.isNewRow) {
+                if (index != -1) {
+                    this.domain.tcLowerLevelList.splice(index, 1);
                 }
-                this.isTcLowerUpdated = false;
-                this.domain.isNewRow = false;
-                this.latestSnUpperLevel = null;
-                this.confirmRowButtonClicked = false;
+                if (this.domain.lowerGridResults.length > this.domain.currentLowerIndex) {
+                    this.domain.lowerGridResults.splice(this.domain.currentLowerIndex, 1);
+                    if (this.domain.currentLowerIndex > 0) {
+                        this.domain.currentLowerIndex--;
+                    }
+                    this.domain.currentLowerRecord = this.domain.lowerGridResults[this.domain.currentLowerIndex];
+                }
+                this.changeSelectedRow();
+            } else {
+                if (index != -1) {
+                    this.domain.tcLowerLevelList[index] = lodash.cloneDeep(this.currentLowerRecordOrig);
+                }
+                this.domain.lowerGridResults[this.domain.currentLowerIndex] = lodash.cloneDeep(this.currentLowerRecordOrig);
+                this.domain.currentLowerRecord = lodash.cloneDeep(this.currentLowerRecordOrig);
             }
-        });
+            this.isTcLowerUpdated = false;
+            this.domain.isNewRow = false;
+            this.latestSnUpperLevel = null;
+            this.confirmRowButtonClicked = false;
+        }
     }
 
     confirmRow () {
@@ -2965,12 +2944,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.tcLowerLevelList = data.lowerConfigurationList;
-                                    self.domain.tcLowerLevelListCopy = lodash.cloneDeep(self.domain.tcLowerLevelList);
-                                    self.domain.tcLowerLevelList.forEach( row => {
-                                        row.id = self.nextId++;
-                                    });
-                                   
-                                    this.populateDataSource();
+                                    this.updateLowerLevelAfterFetchingData();
                                     self.snUpperLevel = lodash.merge(self.snUpperLevel, data.snUpperLevel);
                                     self.domain.tcSelectedRow = lodash.merge(self.domain.tcSelectedRow, data.snUpperLevel);
                                     if ( self.snUpperLevel.isConfigComplete == 'T' ) {
@@ -4401,14 +4375,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         $log.info("clickAddLower");
         let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.domain.tcLowerLevelList.push(this.setNewRowValues());
-            setTimeout(() => {
-                dataGrid.selectRowsByIndexes([ this.domain.tcLowerLevelList.length - 1 ]);
-                
-            }, 100);
+            const newRecord = this.setNewRowValues();
+            this.domain.tcLowerLevelList.push(lodash.cloneDeep(newRecord));
+            this.domain.lowerGridResults.push(lodash.cloneDeep(newRecord));
+            this.domain.currentLowerIndex = this.domain.lowerGridResults.length - 1;
+            this.domain.currentLowerRecord = this.domain.lowerGridResults[this.domain.currentLowerIndex];
+            this.changeSelectedRow();
             this.isTcLowerUpdated = true;
             this.domain.isNewRow = true;
-            dataGrid.refresh();
             this.lockIfUnlocked();
         });
     }
@@ -5289,14 +5263,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                     this.domain.tcLowerLevelList = data.lowerLevelList ? data.lowerLevelList : [];
-                    this.domain.tcLowerLevelListCopy = lodash.cloneDeep(this.domain.tcLowerLevelList);
-                    this.domain.tcLowerLevelList.forEach(row => {
-                        row.id = this.nextId++;
-                    });
                     this.addCustomElementDataToLowerLevelRecords();
                     this.addCustomElementColumnsToLowerLevelGrid();
-                  
-                    this.populateDataSource();
+                    this.updateLowerLevelAfterFetchingData();
                 }
             });
         } else {
@@ -5755,7 +5724,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     addCustomElementColumnsToLowerLevelGrid() {
-        let customElementIds = this.domain.lowerLevelCustomElementIds;
+        const customElementIds = this.domain.lowerLevelCustomElementIds;
 
         if (customElementIds?.length) {
             let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
@@ -6196,6 +6165,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     isLowerLevelApplyDisabled(): boolean {
         return this.hasEditData() || !this.enableTcLowerApply || (this.domain.externalDomain == null && this.domain.accessType != 'E') || 
             this.isScreenViewOnly || this.snUpperLevel.rstatus == 'D'
+    }
+
+    updateLowerLevelAfterFetchingData(): void {
+        this.domain.tcLowerLevelList.forEach(row => row.id = this.nextId++);
+        this.domain.tcLowerLevelListCopy = lodash.cloneDeep(this.domain.tcLowerLevelList);
+        this.domain.currentLowerRecord = this.domain.tcLowerLevelList.find(row => row.llsn == this.domain.currentLowerRecord?.llsn);
+        this.populateDataSource();
     }
 }
 
