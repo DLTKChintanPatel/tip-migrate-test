@@ -128,6 +128,7 @@ public class QueryService {
     @Autowired
     private RiSetupDAO riSetupDAO;
 
+
     private final Map<String, Long> RI_CUSTOM_FIELD_IDS = Map.ofEntries(
             entry("CUSTOM1", 1430L),
             entry("CUSTOM2", 1431L),

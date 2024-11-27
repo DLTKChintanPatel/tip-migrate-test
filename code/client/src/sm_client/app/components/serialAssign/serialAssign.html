@@ -232,7 +232,7 @@
                         <div class="row">
                             <button id='serialAssignButton13' type="button" class="btn btn-default" (click)="serialRangeClear()" attr.title="{{vari[0].CLEAR}}">{{
                                 vari[0].CLEAR }}</button>
-                            <button id='serialAssignButton14' type="button" class="btn btn-default" (click)="serialRangeRemove()" attr.title="{{vari[0].REMOVE}}">{{
+                            <button id='serialAssignButton14' type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn" (click)="serialRangeRemove()" attr.title="{{vari[0].REMOVE}}">{{
                                 vari[0].REMOVE }}</button>
                             <button id='serialAssignButton15' type="button" class="btn btn-default" (click)="serialRangeAdd()" attr.title="{{vari[0].ADD}}">{{
                                 vari[0].ADD }}</button>
