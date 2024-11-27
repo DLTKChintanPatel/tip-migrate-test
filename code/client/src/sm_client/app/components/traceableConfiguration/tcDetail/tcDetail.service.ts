@@ -1963,7 +1963,7 @@ export class TcDetailService {
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
         thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList);
         if (thisScope instanceof TcDetail) {
-            thisScope.domain.tcLowerLevelListGridDataSource?.refreshMapSource();
+            thisScope.updateLowerLevelAfterFetchingData();
         }
     }
 
