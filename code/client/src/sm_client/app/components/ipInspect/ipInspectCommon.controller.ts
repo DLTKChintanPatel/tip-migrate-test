@@ -1426,8 +1426,8 @@ export class IpInspectCommonController extends BaseComponentController {
         let promises = [];
         this.ipInspectGridData = [];
         this.ncGridData = [];
-        let ncStatus = showLimitedRecord ? null : 'CLS';
-        let serialList = this.domain.inspectDetails.serialList.map(item => item.serialNum);
+        let ncStatus = null;
+        let serialList = this.domain.inspectDetails.serialList?.map(item => item.serialNum);
         let partNumber = null;
         if (this.newRec && this.newRec.partNumber) {
             partNumber = this.newRec.partNumber;
