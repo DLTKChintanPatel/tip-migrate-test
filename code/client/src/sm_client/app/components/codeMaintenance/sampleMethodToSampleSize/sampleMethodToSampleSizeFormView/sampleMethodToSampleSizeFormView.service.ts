@@ -32,7 +32,12 @@ export class SampleMethodToSampleSizeFormViewService {
             "dataField":    'aql',
             "caption":      lang['AQL'],
             "allowEditing": true,
-            "dataType":     'number'
+            "dataType":     'number',
+            "format":          "#,####0.####",
+            "editorOptions": {
+                "min": -9999.9999,
+                "max": 9999.9999
+            }
         },
         {
 				"id":	'sampleMethodToSampleSizeFormViewGrid1',
