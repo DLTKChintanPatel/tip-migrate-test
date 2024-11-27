@@ -206,6 +206,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -473,6 +474,14 @@ public class WorkOrderService {
             }
         }
         return specInstHasDataSegment;
+    }
+
+    public void specInstByWorkOrderAndOperation(HashSet<String> workOrderOperationList, List<String> businessUnitList, Map<String, Boolean> workOrderOperationMap) throws SQLException {
+
+        List<String> resultList = shopFloorDAO.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList);
+        resultList.forEach(res -> {
+            workOrderOperationMap.put(res, true);
+        });
     }
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) throws Exception {

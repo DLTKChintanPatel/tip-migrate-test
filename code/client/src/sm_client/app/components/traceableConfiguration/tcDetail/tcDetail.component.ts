@@ -6545,7 +6545,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     canModifyKeyData() {
-        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && !this.isScreenViewOnly;
+        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == 'E';
     }
     
     isUpperLevelElementsReadonly() {
@@ -6618,6 +6618,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return this.hasEditData() || this.domain.snPwadmin.lowerConfigDel != 'T' || 
         (this.domain.externalDomain == null && this.domain.accessType != 'E') || 
         this.isScreenViewOnly || this.snUpperLevel.rstatus == 'D' || this.snUpperLevel.isConfigComplete == 'T'
+    }
+
+    disableViewIndenture() {
+        return this.isFromUIConfig || this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'E';
     }
 }
 

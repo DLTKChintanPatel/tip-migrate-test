@@ -13,7 +13,7 @@ import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTaskPlanService } from "./apqTaskPlan.svc";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { compareDateWithoutTime, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -602,12 +602,17 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         return dateToFrmtDateDetailed(currentDate);
     }
 
-    populateManualCompletionTaskCompleteFlag() {
+    updateTaskDataBeforeSave() {
         this.apqTaskPlanGridData = this.apqTaskPlanGridData.map( (taskPlan) => {
             if ( taskPlan.dateCompleted && taskPlan.taskComplete != 'T' ) {
                 taskPlan.taskReopening = 'F';
                 taskPlan.taskCompleting = 'T';
             }
+
+			if (isNullOrEmpty(taskPlan.dateExtended)) {
+				taskPlan.extendedBy = null;
+			}
+
             return taskPlan;
         });
     }
@@ -617,16 +622,25 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let failedRowData = null;
         let updatedDateExtendedIndex = -1;
 
-        this.apqTaskPlanGridData.forEach((row, index) => {
+        for (let index = 0; index < this.apqTaskPlanGridData.length; index++) {
+			const row = this.apqTaskPlanGridData[index];
+
             if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
-                errorMsg += ", " + row.taskCode;
+                errorMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", row.taskCode);
                 if (!failedRowData) {
                     failedRowData = row;
                 }
-            } 
+				
+				break;
+            }
+
+			if (!isNullOrEmpty(row.dateExtended) && (isNullOrEmpty(row.dateActionDue) || compareDateWithoutTime(row.dateExtended, row.dateActionDue) < 0)) {
+				errorMsg = `${this.getVariMessage('DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE')} ${row.taskCode} ${this.getVariMessage('W_TASKSEQ')} ${row.taskSequence}`;
+				break;
+			}
 
 			const taskCopy = listNullOrEmpty(this.taskPlanGridDataCopy) 
 							? null 
@@ -635,18 +649,20 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                                                 ? (compareDateWithoutTime(taskCopy.dateExtended, row.dateExtended) != 0)
                                                 : !isNullOrEmpty(row.dateExtended);
 
-            if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
-                    updatedDateExtendedIndex = index;
+			if (requireDateExtendedReason && isNullOrEmptyString(row.dateExtended)) {
+				row.reasonDateExtended = '';
+			} else if (updatedDateExtendedIndex === -1 && requireDateExtendedReason) {
+            	updatedDateExtendedIndex = index;
             }
-        });
+        };
         
         if (!isNullOrEmpty(errorMsg)) {
-            errorMsg = errorMsg.slice(2);
-            let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
-            this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.refocusGridRow(failedRowData, 'dateActionDue', true);                
+            this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (failedRowData) {
+					this.refocusGridRow(failedRowData, 'dateActionDue', true);                
+				}
             });
-        } else if (this.domain.getApqType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
+        } else if ( this.domain.getApqType().requireCommentOnDateExtended === 'T' && updatedDateExtendedIndex != -1) {
             this.updateDateExtendedReasonFunc = this.saveTaskPlansOnDateExtendedReasonInsertion.bind(this, isSaveButtonClicked, updatedDateExtendedIndex);
             this.taskPlanCommonComponent.loadComponent().then((element) => {
                 element.showReasonDateExtendedCommentModal();
@@ -664,6 +680,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (dateExtendedUpdatedRowIndex != -1) {
             if(okClicked) {
                 this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].reasonDateExtended = reason;
+				this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex].extendedBy = this.userData.loginId;
             } else {
                 this.refocusGridRow(this.apqTaskPlanGridData[dateExtendedUpdatedRowIndex], '', false);
                 return Promise.resolve(false);
@@ -674,7 +691,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<boolean> {
-        this.populateManualCompletionTaskCompleteFlag();
+        this.updateTaskDataBeforeSave();
         return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             let request: ApqTaskPlanSaveRequestDTO = {
                 "apqsn":              this.apqRecord.apqsn,
