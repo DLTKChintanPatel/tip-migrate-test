@@ -2722,7 +2722,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldDisableTaskPlanningButton() {
-        return this.caLineItem.detailTaskPlanReq == 'F' || this.isStatusViewOnly;
+        return this.caLineItem.detailTaskPlanReq == 'F';
     }
 
     shouldHideTaskPlanningButton() {
