@@ -77,9 +77,6 @@ import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataserv
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { Popup5WhyComponent } from "../../5WhyPopup/5WhyPopup.component";
-import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { ChClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/chClsLetterRequestDTO.model";
 import { ChClosure } from "src/sm_client/app/common/dataservice/domain/chClosure.model";
