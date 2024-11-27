@@ -17,7 +17,7 @@ import { Enums } from '../enums-angular';
 export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<RiTransact>();
-    @Output() onCancelClicked = new EventEmitter<any>();
+    @Output() onCancelClicked = new EventEmitter<boolean>();
     @Output() onEditReceiverNumber = new EventEmitter<any>();
     @ViewChild('riTraceSelect', { static: false }) riTraceSelect: ElementRef;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -127,6 +127,8 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
                         ($(this.riTraceSelect.nativeElement) as any).modal('show');
                     }
                 });
+            } else {
+                this.riTraceGridClickCancel(false);
             }
         });
     }
@@ -166,9 +168,9 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         }
     }
 
-    riTraceGridClickCancel() {
+    riTraceGridClickCancel(isRevertRequired = true): void {
         this.clearFields();
-        this.riTraceSelectGridClickCancel();
+        this.riTraceSelectGridClickCancel(isRevertRequired);
     }
 
     hideRiTraceSelect() {
@@ -188,7 +190,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         this.onOkClicked.emit(rows);
     }
 
-    riTraceSelectGridClickCancel() {
-        this.onCancelClicked.emit();
+    riTraceSelectGridClickCancel(isRevertRequired = true): void {
+        this.onCancelClicked.emit(isRevertRequired);
     }
 }
