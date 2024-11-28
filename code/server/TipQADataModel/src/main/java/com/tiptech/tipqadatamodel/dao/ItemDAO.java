@@ -1544,7 +1544,7 @@ public class ItemDAO extends BaseDAO {
         if(loadOptions.containsKey("filter")){
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = ItemDAO.ItemMasterListCoulmns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result, false);
+            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
             filterString = filterString.replaceAll("G_ITEM_MASTER", "PN");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
