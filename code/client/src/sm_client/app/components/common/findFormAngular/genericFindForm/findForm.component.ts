@@ -56,7 +56,7 @@ export class FindFormComponent implements AfterViewInit {
 
 	showFindForm() {
 		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
-		else this.navigateToQueryTab(true);
+		else this.navigateToQueryTab();
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
@@ -99,19 +99,13 @@ export class FindFormComponent implements AfterViewInit {
 		addClassToElement(this.gridOnlyMenuElement.nativeElement, 'active');
 	}
 
-	navigateToQueryTab(clearGridData?: boolean) {
+	navigateToQueryTab() {
 		if(!this.gridOnlyFindForm) {
 			if (this.additionalTab) {
 				this.hideAdditionalTab();
 			}
 			this.hideListTab();
 			this.showQueryTab();
-
-			//clear grid Data Source if user opens the modal
-			const dataGrid = this.findFormService.getGridInstance();
-			if (clearGridData && dataGrid && dataGrid.getGridInstance()) {
-				dataGrid.getGridInstance().option('dataSource', []);
-			}
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
@@ -129,9 +123,9 @@ export class FindFormComponent implements AfterViewInit {
 			this.selectFirstRow = !ignoreSelection;
 			const dataGrid = this.findFormService.getGridInstance();
 			dataGrid.getGridInstance().option("onContentReady", (e) => {
-				var keys = e.component.getSelectedRowKeys();
-				if (keys.length === 0 && this.selectFirstRow) {
-					GridHelper.selectFirstRow(dataGrid);
+				let keys = e.component.getSelectedRowKeys();
+				if (keys.length == 0 && this.selectFirstRow) {
+					dataGrid.getGridInstance().selectRowsByIndexes([0]);
 				}
 				this.selectFirstRow = false;
 			});
