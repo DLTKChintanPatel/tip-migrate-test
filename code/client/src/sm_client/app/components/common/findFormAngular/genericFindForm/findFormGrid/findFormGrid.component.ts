@@ -3,6 +3,7 @@ import { GridComponent, TipGridDxTemplates } from '../../../../tipBasicComponent
 import { FindFormGridInfo } from '../findForm.types';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { FindFormService } from '../findForm.service';
 
 @Component({
 	selector: 'find-form-grid',
@@ -17,16 +18,22 @@ export class FindFormGridComponent implements AfterViewInit {
     @Input() gridContainer?: string;
     @Input() gridGenericName?: string;
     angularDataService: AngularDataService;
-    gridHelper: GridHelper
+    gridHelper: GridHelper;
+    findFormService: FindFormService;
     
-    constructor(angularDataService: AngularDataService) {
+    constructor(angularDataService: AngularDataService, findFormService: FindFormService) {
       this.angularDataService = angularDataService;
+      this.findFormService = findFormService;
     }
 
     ngAfterViewInit(): void {
       if(this.gridContainer && this.gridGenericName) {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.getGridInstance());
         this.setGridConfigSateStoring();
+      }
+
+      if (this.dataGrid) {
+        this.findFormService.setGridInstance(this.dataGrid);
       }
     }
     

@@ -11,6 +11,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { LoadResult } from 'devextreme/common/data/custom-store';
 
 export class GridHelper extends TipDxListHelper{
   
@@ -276,6 +277,25 @@ export class GridHelper extends TipDxListHelper{
     // static saveGridConfigOkClick(confirm) {
     //     super.saveGridConfigOkClick(confirm);
     // }
+
+    //select first row and scroll to top - virtual scrolling enabled
+    static selectFirstRow(gridComponent: GridComponent) {
+        const gridInstance = gridComponent.getGridInstance();
+        const dataSource = gridInstance.getDataSource();
+        if (!dataSource) return;
+        dataSource.store().load({ skip: 0, take: 1 }).then((result: LoadResult<any>) => {
+            // Access the `data` property if it's available
+            const data = Array.isArray(result) ? result : (result as any).data;
+            if (data && data.length > 0) {
+                const firstRow = data[0];
+                // Select and scroll to the first row
+                gridInstance.selectRows([firstRow], false);
+                setTimeout(() => {
+                    gridInstance.getScrollable().scrollTo(0);
+                }, 100);
+            }
+        });
+    }
 
     
 }

@@ -1,6 +1,9 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
+import { FindFormService } from './findForm.service';
+import { LoadResult } from 'devextreme/common/data/custom-store';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'find-form',
@@ -27,8 +30,11 @@ export class FindFormComponent implements AfterViewInit {
 	@ViewChild('gridOnly', { static: false }) gridOnlyElement: ElementRef;
 	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
-	constructor() {
-		
+	findFormService: FindFormService;
+	selectFirstRow: boolean = true;
+
+	constructor(findFormService: FindFormService) {
+		this.findFormService = findFormService;
 	}
 
 	ngAfterViewInit(): void {
@@ -50,7 +56,7 @@ export class FindFormComponent implements AfterViewInit {
 
 	showFindForm() {
 		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
-		else this.navigateToQueryTab();
+		else this.navigateToQueryTab(true);
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
@@ -93,25 +99,42 @@ export class FindFormComponent implements AfterViewInit {
 		addClassToElement(this.gridOnlyMenuElement.nativeElement, 'active');
 	}
 
-	navigateToQueryTab() {
+	navigateToQueryTab(clearGridData?: boolean) {
 		if(!this.gridOnlyFindForm) {
 			if (this.additionalTab) {
 				this.hideAdditionalTab();
 			}
 			this.hideListTab();
 			this.showQueryTab();
+
+			//clear grid Data Source if user opens the modal
+			const dataGrid = this.findFormService.getGridInstance();
+			if (clearGridData && dataGrid && dataGrid.getGridInstance()) {
+				dataGrid.getGridInstance().option('dataSource', []);
+			}
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
 	}
 
-	navigateToListTab() {
+	navigateToListTab(ignoreSelection?: boolean) {
 		if(!this.gridOnlyFindForm) {
 			if (this.additionalTab) {
 				this.hideAdditionalTab();
 			}
 			this.hideQueryTab();
 			this.showListTab();
+
+			//select first row if user queries and navigates to list tab and no row is selected
+			this.selectFirstRow = !ignoreSelection;
+			const dataGrid = this.findFormService.getGridInstance();
+			dataGrid.getGridInstance().option("onContentReady", (e) => {
+				var keys = e.component.getSelectedRowKeys();
+				if (keys.length === 0 && this.selectFirstRow) {
+					GridHelper.selectFirstRow(dataGrid);
+				}
+				this.selectFirstRow = false;
+			});
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 		}
