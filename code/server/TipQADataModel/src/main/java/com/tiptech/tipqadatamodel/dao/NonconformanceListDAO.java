@@ -563,8 +563,8 @@ public class NonconformanceListDAO extends BaseDAO {
 
 
     public Map<Long, List<NcSQMListDTO>> getListNcForPagination(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes,
-                                                                QueryOptionsDTO qOptions, List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginid,
-                                                                Boolean isRestrictedSupplier, Map<String, String> loadOptions, Boolean exportingData) {
+                                                                QueryOptionsDTO qOptions, List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginId,
+                                                                Boolean hasRestrictedSupplier, Boolean includeFailChain, Map<String, String> loadOptions, Boolean exportingData) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -579,6 +579,7 @@ public class NonconformanceListDAO extends BaseDAO {
         String filterString = "";
         String lockString = "";
         String currentDate = "";
+        boolean applyCauseCodeFiltering = hasRestrictedSupplier && !isSupplierRestricted;
 
         if (selects != null && selects.size() > 0) {
             paginationUtilDAO.updateEnumWithCustomFields(selects);
@@ -614,24 +615,18 @@ public class NonconformanceListDAO extends BaseDAO {
             CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
             CteQueryResponseDTO exportControlActiveCte = PaginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
             CteQueryResponseDTO securityGroupCte = PaginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString, businessUnitsCte.getCteName());
-            CteQueryResponseDTO proprietaryPartCheckCte = getProprietaryPartCheckCTE(lockString);
-            CteQueryResponseDTO managedBySiteCodeCte = PaginationUtilDAO.getManageBySiteCodeCTE("ManageBySiteCode", lockString, businessUnitsCte.getCteName());
-            CteQueryResponseDTO restrictSupplierCte = PaginationUtilDAO.getRestrictSupplierCTE("RestrictSupplier", lockString, businessUnitsCte.getCteName());
-            CteQueryResponseDTO supplierSiteCodesCte = PaginationUtilDAO.getSupplierSiteCodesCTE("SupplierSiteCodes", lockString, businessUnitsCte.getCteName());
 
             // Get Base NC list result
             CteQueryResponseDTO initialNcListCte = getBaseSelectionNcListCTE("InitialNcListCte", lockString, qOptions, supplierSiteCodeMap, customer,
-                    businessUnit, isSupplierRestricted, siteCodeActivated, loginid, filterString);
+                    businessUnit, isSupplierRestricted, siteCodeActivated, loginId, filterString);
             CteQueryResponseDTO ncListResultsCte = initialNcListCte;
 
-
-            Boolean includeFailChain = false; // TODO: habib remove
             CteQueryResponseDTO ncRecordsCorrespondingFailChainsCte = null;
             CteQueryResponseDTO ncListIncludingFailChainCte = null;
-            if (includeFailChain) {
+            if (includeFailChain != null && includeFailChain) {
                 QueryOptionsDTO includeFailChainQueryOption = getQueryOptionForFailChain(lockString, initialNcListCte.getCteName());
                 ncRecordsCorrespondingFailChainsCte = getBaseSelectionNcListCTE("NcRecordsCorrespondingFailChainsCte", lockString, includeFailChainQueryOption, supplierSiteCodeMap,
-                        customer, businessUnit, isSupplierRestricted, siteCodeActivated, loginid, filterString);
+                        customer, businessUnit, isSupplierRestricted, siteCodeActivated, loginId, filterString);
                 ncListIncludingFailChainCte = getNcListIncludingFailChainCTE(lockString, initialNcListCte.getCteName(), ncRecordsCorrespondingFailChainsCte.getCteName());
                 ncListResultsCte = ncListIncludingFailChainCte;
             }
@@ -642,9 +637,7 @@ public class NonconformanceListDAO extends BaseDAO {
             CteQueryResponseDTO finalNcListCte = exportUnrestrictedNcListCte;
             CteQueryResponseDTO causeCodeLineDataCte = null;
             CteQueryResponseDTO ncRecordsWithCauseCodeAccessCte = null;
-            // cause code filtering
-            isRestrictedSupplier = false; //TODO: habib remove
-            if (isRestrictedSupplier) {
+            if (applyCauseCodeFiltering) {
                 causeCodeLineDataCte = getCauseCodePortableParametersCTE(lockString, exportUnrestrictedNcListCte.getCteName());
                 ncRecordsWithCauseCodeAccessCte = getNcRecordsWithCauseCodeAccessCTE(lockString, causeCodeLineDataCte.getCteName(), exportUnrestrictedNcListCte.getCteName());
                 finalNcListCte = ncRecordsWithCauseCodeAccessCte;
@@ -658,10 +651,6 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            sql.append(proprietaryPartCheckCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            sql.append(managedBySiteCodeCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            sql.append(restrictSupplierCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            sql.append(supplierSiteCodesCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(initialNcListCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             if (includeFailChain != null && includeFailChain) {
                 sql.append(ncRecordsCorrespondingFailChainsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
@@ -669,7 +658,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
             sql.append(exportUnrestrictedNcListCte.getQueryString() + NEW_LINE_SEPARATOR);
 
-            if (isRestrictedSupplier) {
+            if (applyCauseCodeFiltering) {
                 sql.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
                 sql.append(causeCodeLineDataCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
                 sql.append(ncRecordsWithCauseCodeAccessCte.getQueryString() + NEW_LINE_SEPARATOR);
@@ -693,7 +682,6 @@ public class NonconformanceListDAO extends BaseDAO {
 
 
             logger.debug( "getListNc: " + sql.toString() );
-            System.out.println("Habib NC Pagination: " + sql.toString());
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
@@ -709,7 +697,7 @@ public class NonconformanceListDAO extends BaseDAO {
             query.setParameter("businessUnit", businessUnit);
             query.setParameterList("buList", businessUnitList);
             query.setParameterList("buListWithParent", buListWithParent);
-            query.setParameter("loginId", loginid);
+            query.setParameter("loginId", loginId);
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
                 query.setParameterList(key, vars.get(key));
@@ -727,12 +715,10 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             logger.debug("getListNc run query: " + Long.toString(System.currentTimeMillis()));
-            System.out.println("HABIB: getListNc run query: " + Long.toString(System.currentTimeMillis()));
 
             List<Object[]> queryResponse = query.list();
 
             logger.debug("getListNc build dto: " + Long.toString(System.currentTimeMillis()));
-            System.out.println("HABIB: getListNc build dto: " + Long.toString(System.currentTimeMillis()));
 
             for (Object item[] : queryResponse) {
                 NcSQMListDTO ncRecord = new NcSQMListDTO();
@@ -838,10 +824,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setAppliesToMassReverse((String) item[87]);
                 ncRecord.setLockedBy((String) item[88]);
                 ncRecord.setAssetNumber((String) item[89]);
-                int i = 90; //TODO: habib
-                if (isRestrictedSupplier) {
-                    i = 92;
-                }
+                int i = 90;
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
@@ -853,6 +836,9 @@ public class NonconformanceListDAO extends BaseDAO {
                         data.setCustomValue(item[i]);
                         addFields.add(data);
                     }
+                }
+                if (applyCauseCodeFiltering) {
+                    i += 2; // ignoring 2 additional fields for cause code filtering
                 }
                 ncRecord.setAdditionalFields(addFields);
                 ncSqmListDto.add(ncRecord);
