@@ -78,9 +78,9 @@ import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.m
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
-import { ChClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/chClsLetterRequestDTO.model";
 import { ChClosure } from "src/sm_client/app/common/dataservice/domain/chClosure.model";
-import { ChClosureDTO } from "src/sm_client/app/common/dataservice/dto/chClosureDTO.model";
+import { map } from "rxjs";
+import { ChClosureListDTO } from "src/sm_client/app/common/dataservice/dto/chClosureListDTO.model";
 
 export interface TraceOrAssignGridRecord extends ChSerialMaster {
     chsn?:            number;
@@ -315,7 +315,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 	closureCommentsModel: string;
 	closureAttachmentSettings: TipAttachmentSettings;
     prevClsAttachGrp: number;
-    isClosureTextAttachmentEdited: boolean;
     chClosure: ChClosure = {};
 
     constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService,
@@ -4293,7 +4292,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.chClosure.isTextRevised = 'T'
-                    this.isClosureTextAttachmentEdited = true;
                 }
             });
         };
@@ -4301,112 +4299,35 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     openClosureComments(): void {
-        this.initializeClosureData();
-        this.chClosure = this.getChClosure();
-
+        this.configureClosureDetails();
         showModal('#closureCommentsModal');
-
-        let params: ChClsLetterRequestDTO = {
-            "businessUnit": this.chRecord.businessUnit,
-            "chsn":         this.chRecord.chsn,
-            "chLetter":     this.chProductComplaint.complaint.chLetter
-        };
-
-        this.chProductComplaintService.getChClsLetter( params )
-            .subscribe( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
-                } else {
-                    if (data && data.chClosure) {
-                        this.closureAttachmentSettings.attachmentGrp = data.chClosure.attachmentGrp;
-                        this.prevClsAttachGrp = data.chClosure.attachmentGrp;
-                        this.closureAttachmentSettings.businessUnit = data.chClosure.businessUnit;
-                        let params1: MemoRequestDTO = {
-                            "moduleType":   "CH",
-                            "rStatus":      "A",
-                            "mtsn":         data.chClosure.closeMtsn,
-                            "businessUnit": data.chClosure.businessUnit
-                        };
-                        if (params1.mtsn != null && params1.mtsn != 0) {
-                            this.chProductComplaintService.getMemoText(params1).subscribe(data1 => {
-                                if ( data1.message ) {
-                                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data1.message });
-                                } else {
-                                    this.closureCommentsModel = data1.text;
-                                }
-                            });
-                        }
-                    }
-                }
-            } );
-    }
-
-    saveClosureComments(): void {
-		hideModal('#closureCommentsModal');
-
-        if(!this.isClosureTextAttachmentEdited) {
-            return;
-        }
-
-        this.chClosure.clsCommentsText = this.closureCommentsModel;
-        this.chClosure.attachmentGrp = this.closureAttachmentSettings.attachmentGrp;
-
-        let request: ChClosureDTO = {
-            chsn: this.chRecord.chsn,
-            businessUnit: this.chRecord.businessUnit,
-            loginId: this.userData.loginId,
-            chClosure: this.chClosure
-        };
-
-        this.chProductComplaintService.saveChClsLetter(request)
-            .subscribe(data => {
+        if(this.chClosure.closeMtsn) {
+            let params: MemoRequestDTO = {
+                "moduleType":   "CH",
+                "rStatus":      "A",
+                "mtsn":         this.chClosure.closeMtsn,
+                "businessUnit": this.chClosure.businessUnit
+            };
+            this.chProductComplaintService.getMemoText(params).subscribe(data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else { 
-                    this.updateDMwhereUsedForClsComments();
-                    if(data.chClosures) {
-                        this.chData.chClosures = data.chClosures;
-                    }
-                };
-            })
+                } else {
+                    this.closureCommentsModel = data.text;
+                }
+            });
+        }
     }
 
-    cancelClosureComments(): void {
-        hideModal('#closureCommentsModal');
-    }
-
-    isPreFillClosureButtonVisible(): boolean {
-        return this.chPwAdmin?.allowEarlyEditWclComments === 'T';
-    }
-
-    isPreFillClosureButtonDisabled(): boolean {
-        return !this.chProductComplaint?.product?.chProductPk;
-    }
-
-    saveClosureAttachment(attach: number): void {
-        this.closureAttachmentSettings.attachmentGrp = attach;
-        this.chClosure.isAttachmentRevised = 'T';
-        this.isClosureTextAttachmentEdited = true;
-    }
-
-    updateDMwhereUsedForClsComments(): void {
-        let settings: TipAttachmentSettings = this.closureAttachmentBarComponent.settings;
-        settings.prevAttachGrp = this.prevClsAttachGrp;
-        settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(
-            null, null, null, "Closure Comments", this.chRecord.chsn?.toString()
-        );
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.closureAttachmentBarComponent]);
-    }
-
-    initializeClosureData(): void {
-        this.chClosure = {};
-        this.closureCommentsModel = "";
-        this.closureAttachmentSettings.attachmentGrp = 0;
-        this.prevClsAttachGrp = 0;
-        this.isClosureTextAttachmentEdited = false;
+    configureClosureDetails(): void {
+        this.chClosure = this.getChClosure();
+        this.chClosure.isTextRevised = 'F';
+        this.chClosure.isAttachmentRevised = 'F';
+        this.prevClsAttachGrp = this.chClosure.attachmentGrp;
+        this.closureAttachmentSettings.attachmentGrp = this.chClosure.attachmentGrp;
+        this.closureAttachmentSettings.businessUnit = this.chClosure.businessUnit;
         this.closureAttachmentSettings.isViewOnly = this.getIsStatusViewOnly();
+        this.closureCommentsModel = "";
     }
 
     getChClosure(): ChClosure {
@@ -4429,8 +4350,101 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             businessUnit: this.chRecord.businessUnit,
             chLetter: this.chProductComplaint.product.chLetter,
             lineQty: this.chProductComplaint.product.lineQty,
+            closeMtsn: 0,
+            attachmentGrp: 0,
+            popupComplete: 'F',
+            isPopupRevised: 'F',
             isTextRevised: 'F',
-            isAttachmentRevised: 'F'
+            isAttachmentRevised: 'F',
+            isLetterDeleted: 'F',
+            customerNotified: 'F',
         };
+    }
+
+    saveClosureComments(): void {
+		hideModal('#closureCommentsModal');
+
+        if(this.chClosure.isTextRevised === 'F' && this.chClosure.isAttachmentRevised === 'F') {
+            return;
+        }
+
+        this.chClosure.clsCommentsText = this.closureCommentsModel;
+        this.chClosure.attachmentGrp = this.closureAttachmentSettings.attachmentGrp;
+
+        let params: ChClosureListDTO = this.prepareClosureSaveParams();
+
+        this.angularDataService.saveChClosure(params).pipe(map(result => result.body))
+            .subscribe(data => {
+                if ( data.message ) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else { 
+                    this.updateDMwhereUsedForClsComments();
+                    if(data.chClosures) {
+                        this.chData.chClosures = data.chClosures;
+                    }
+                };
+            })
+    }
+
+    prepareClosureSaveParams(): ChClosureListDTO {
+        let chClosureList: ChClosure[] = lodash.cloneDeep(this.chData.chClosures);
+
+        if (!chClosureList) {
+            chClosureList = [];
+        }
+
+        chClosureList.forEach(closure => {
+            closure.isTextRevised = 'F';
+            closure.isAttachmentRevised = 'F';
+        });
+
+        let existingClosure = chClosureList.find(item => item.chLetter === this.chClosure.chLetter);
+
+        if (existingClosure) {
+            existingClosure.clsCommentsText = this.chClosure.clsCommentsText;
+            existingClosure.closeMtsn = this.chClosure.closeMtsn;
+            existingClosure.attachmentGrp = this.chClosure.attachmentGrp;
+            existingClosure.isTextRevised = this.chClosure.isTextRevised;
+            existingClosure.isAttachmentRevised = this.chClosure.isAttachmentRevised;
+        } else {
+            chClosureList.push(this.chClosure);
+        }
+
+        chClosureList = lodash.sortBy(chClosureList, 'chLetter');
+
+        return {
+            "chClosures":   chClosureList,
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+
+    }
+
+    cancelClosureComments(): void {
+        hideModal('#closureCommentsModal');
+    }
+
+    isPreFillClosureButtonVisible(): boolean {
+        return this.chPwAdmin?.allowEarlyEditWclComments === 'T';
+    }
+
+    isPreFillClosureButtonDisabled(): boolean {
+        return !this.chProductComplaint?.product?.chProductPk;
+    }
+
+    saveClosureAttachment(attach: number): void {
+        this.closureAttachmentSettings.attachmentGrp = attach;
+        this.chClosure.isAttachmentRevised = 'T';
+    }
+
+    updateDMwhereUsedForClsComments(): void {
+        let settings: TipAttachmentSettings = this.closureAttachmentBarComponent.settings;
+        settings.prevAttachGrp = this.prevClsAttachGrp;
+        settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(
+            null, null, null, "Closure Comments", this.chRecord.chsn?.toString()
+        );
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.closureAttachmentBarComponent]);
     }
 }
