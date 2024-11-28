@@ -1524,6 +1524,10 @@ public class FailureModeEffectsService extends BaseDAO {
     private void updateTaskPlan(FmeTaskPlanDTO taskPlanFromReq, FmeTaskPlan taskPlanOrig, FmeTypeHist fmeType, String loginId, FmeTaskPlan priorTaskPlan) { //NOPMD
         Date dateToday = dateUtils.getCurrentUTCDate();
 
+        if(isNull(taskPlanFromReq.getDateExtended())){
+            taskPlanFromReq.setReasonDateExtended("");
+        }
+
         // Clear escalation fields on clear of assignedTo field
         if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {
             taskPlanFromReq.setNextEscDate(null);
