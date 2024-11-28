@@ -1063,10 +1063,6 @@ public class NonconformanceListService {
             }
         }
 
-//        List<NcSQMListDTO> ncRecordsUsingPagination = nonconformanceListDAO.getListNcForPagination(supplierSiteCodeMap ,
-//                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
-//                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId());
-
         logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
         
         HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
@@ -1121,8 +1117,10 @@ public class NonconformanceListService {
     
     public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(),
-                request.getLimitToLevelOne(), request.getSupplierSiteCodeMap(), request.getIncludeFailChain());
+        NcSQMListResponseDTO responseDTO = queryListPagination(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(),
+                request.getLimitToLevelOne(), request.getSupplierSiteCodeMap(), request.getIncludeFailChain(), request.getLoadOptions(), request.getExportingData());
+
+        return responseDTO;
     }
     
     private String getStringQuery(String name, String val) {
@@ -1214,12 +1212,6 @@ public class NonconformanceListService {
 
     }
 
-    // TODO Remove
-    public NcSQMListResponseDTO getListNc() throws Throwable {
-        QueryOptionsDTO qOptions = new QueryOptionsDTO();
-        return queryList(qOptions, false, false, false, null);
-    }
-
     public String getSpcialHandlingTableAndColumn(String specialFieldName) {
         String tableAndColumn="";
         switch (specialFieldName) {
@@ -1245,14 +1237,6 @@ public class NonconformanceListService {
             }
         }
         return tabColNameMap;
-    }
-
-    //TODO: Only Testing purpose. Remove this method.
-    public NcSQMListResponseDTO testingAPI(QueryRequestDTO request) throws Throwable {
-        List<NcSQMListDTO> list = nonconformanceListDAO.testingAPI(request);
-        NcSQMListResponseDTO response = new NcSQMListResponseDTO();
-        response.setNcList(list);
-        return response;
     }
 
     private NcSQMListResponseDTO queryListPagination(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
@@ -1299,7 +1283,7 @@ public class NonconformanceListService {
         Map<Long, List<NcSQMListDTO>> resultMap = nonconformanceListDAO.getListNcForPagination(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
                 buList, utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(),
-                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), loadOptions, exportingData);
+                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), includeFailChain, loadOptions, exportingData);
 
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
         Long totalCount = 0L;
