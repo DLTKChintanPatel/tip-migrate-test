@@ -1493,8 +1493,12 @@ public class ComplaintHandlingService {
         }
         chClosure.setPopupComplete("F");
         chClosure.setIsPopupRevised("F");
-        chClosure.setIsAttachmentRevised("F");
-        chClosure.setIsTextRevised("F");
+        if(isNullorEmpty(chClosure.getIsAttachmentRevised())) {
+            chClosure.setIsAttachmentRevised("F");
+        }
+        if(isNullorEmpty(chClosure.getIsTextRevised())) {
+            chClosure.setIsTextRevised("F");
+        }
         chClosure.setIsLetterDeleted("F");
     }
     
