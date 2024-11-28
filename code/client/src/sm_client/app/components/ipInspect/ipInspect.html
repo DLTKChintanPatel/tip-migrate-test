@@ -13,7 +13,7 @@
             </div>
 
             <div class="pull-right">
-                <button id="offlineButton" (click)="clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" [disabled]="isOfflineDisabled()" *ngIf="vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
+                <button [hidden]="true" id="offlineButton" (click)="clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" [disabled]="isOfflineDisabled()" *ngIf="vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
                     <i class="fa fa-dashboard"></i>
                 </button>
                 <button id='ipInspectButton1' class="btn btn-md btn-primary" type="button" (click)="showModifyKeyData()"
