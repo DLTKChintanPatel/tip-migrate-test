@@ -3143,10 +3143,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             return this.validateSnUpperLevelRevision().then(passed => {
                 if (passed) {
                     this.latestSnUpperLevel = null;
-                    for (let row of this.domain.tcLowerLevelList) {
-                         row.validateSerialNumber = row?.traceBySerialNumber == 'T';
-                        this.checkAndClearQaConfirmedFields(row);
-                    }
                     this.confirmRowButtonClicked = false;
                     return this.validateRowChanges();
                 } else {

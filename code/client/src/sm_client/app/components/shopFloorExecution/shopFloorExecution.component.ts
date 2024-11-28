@@ -5187,9 +5187,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     return;
                 }
 
-                for (let row of this.domain.tcLowerLevelList) {
-                    row.validateSerialNumber = row.traceBySerialNumber == 'T';
-                }
                 this.tcDetailService.validateChanges(this).then(result => { //mob 7/15/16 #32909
                     if (result) {
                         if (!this.massDataEntry) {
