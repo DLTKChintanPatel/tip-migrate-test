@@ -1146,4 +1146,10 @@ public class NonconformanceListService {
 
         return response;
     }
+
+    // TODO Remove
+    public NcSQMListResponseDTO getListNc() throws Throwable {
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();
+        return queryListPagination(qOptions, false, false, false, null, null, null, null, false);
+    }
 }
