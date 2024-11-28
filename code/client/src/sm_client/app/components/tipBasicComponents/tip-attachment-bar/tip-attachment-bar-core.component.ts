@@ -189,6 +189,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
       } catch (ex) {
         console.log(ex);
       }
+    } else if(this.attachmentGrp == 0) {
+      this.loadedAttachmentCoreSettings.attachmentGrp = 0;
     }
     this.attachments = attachments;
     return attachments;

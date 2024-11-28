@@ -543,9 +543,6 @@ public class AccessControlService {
     @Transactional
     public SaveLoginIdResponseDTO saveOrUpdateLoginId(SaveLoginIdRequestDTO request) throws Exception {
         SaveLoginIdResponseDTO response = new SaveLoginIdResponseDTO();
-        if(!isNull(request.getAcIds())){
-            request.getAcIds().trimFirstAndLastName();
-        }
         AcIdsDTO acIdsDTO = request.getAcIds();
         boolean createNew = false;
         boolean isValid = true;
@@ -558,6 +555,7 @@ public class AccessControlService {
 
             //Validation
             if(!isNull(acIdsDTO)){
+                acIdsDTO.trimFirstAndLastName();
                 existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
                 if(acIdsDTO.getAcIdsPk() == 0) {
                     if(!isNull(existingAcIds)) {
