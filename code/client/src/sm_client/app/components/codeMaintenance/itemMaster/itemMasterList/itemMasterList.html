@@ -8,10 +8,10 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12 col-xs-12">
-            <tip-grid
+            <tip-grid #itemMasterGrid
                     [gridContainer]="gridContainer"
                     [gridConfig]="gridConfig"
-                    [results]="domain.originalGridData"
+                    [results]="customStore"
                     [lang]="vari[0]"
                     [stateGenericName]="gridGenericName"
                     [gridHelper]="gridHelper">

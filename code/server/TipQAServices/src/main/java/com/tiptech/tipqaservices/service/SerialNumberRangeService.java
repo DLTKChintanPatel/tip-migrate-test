@@ -457,25 +457,20 @@ public class SerialNumberRangeService {
             
             serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), intRange, requestDTO, session );
 
-            if (serials.isEmpty()) {
-                isSuccessful = false;
-                messageCode = 4;
-                errMessage = "SERIAL_ALREADY_EXISTS";
-                return serials;
-            }
-
-            String lastSn = serials.get( serials.size() - 1 );
-            if (!isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
-                isSuccessful = false;
-                if ( serials.size() == 1000) {
-                    errMessage = "START_END_SERIAL_INVALID";
-                    messageCode = 0;
-                } else {
-                    messageCode = 1;
-                    messageText = lastSn;
-                    errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+            if (!serials.isEmpty()) {
+                String lastSn = serials.get(serials.size() - 1);
+                if (!isNullorEmpty(endingSn) && !lastSn.equals(endingSn)) {
+                    isSuccessful = false;
+                    if (serials.size() == 1000) {
+                        errMessage = "START_END_SERIAL_INVALID";
+                        messageCode = 0;
+                    } else {
+                        messageCode = 1;
+                        messageText = lastSn;
+                        errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+                    }
+                    serials.clear();
                 }
-                serials.clear();
             }
         }
 
@@ -575,20 +570,15 @@ public class SerialNumberRangeService {
 
             serials = getSerialNumbers( midstr, endingSn, quantity, prefix, suffix, intRange, requestDTO, session );
 
-            if (serials.isEmpty()) {
-                isSuccessful = false;
-                messageCode = 4;
-                errMessage = "SERIAL_ALREADY_EXISTS";
-                return serials;
-            }
-
-            String lastSn = serials.get( serials.size() - 1 );
-            if ( !isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
-                serials.clear();
-                isSuccessful = false;
-                messageCode = 1;
-                messageText = lastSn;
-                errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+            if (!serials.isEmpty()) {
+                String lastSn = serials.get(serials.size() - 1);
+                if (!isNullorEmpty(endingSn) && !lastSn.equals(endingSn)) {
+                    serials.clear();
+                    isSuccessful = false;
+                    messageCode = 1;
+                    messageText = lastSn;
+                    errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+                }
             }
         }
 
@@ -847,7 +837,8 @@ public class SerialNumberRangeService {
                 maxTriesReached = true;
             }
 
-            if (session != null  && "G".equals(requestDTO.getModuleType())) {
+            //We are suppressing duplicate serials and showing different message from now, that is why duplicate check is being skipped.
+            /*if (session != null  && "G".equals(requestDTO.getModuleType())) {
                 duplicateSerials.clear();
                 List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, response, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
                 duplicateSerials.addAll(duplicateSerialTemp);
@@ -856,7 +847,8 @@ public class SerialNumberRangeService {
                 } else {
                     response.removeAll(duplicateSerials);
                 }
-            }
+            }*/
+
             if (startingQuantity > 0) {
                 if (response.size() == startingQuantity) {
                     quantityReached = true;
@@ -920,14 +912,15 @@ public class SerialNumberRangeService {
                 }
                 break;
             case "G":
-                List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
+                //We are suppressing duplicate serials and showing different message from now, that is why messagecode 4 is being skipped for SN>Serial Assign screen.
+                /*List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
                 duplicateSerials.addAll(duplicateSerialTemp);
                 if ( !duplicateSerials.isEmpty() ) {
                     isSuccessful = false;
                     messageCode = 4;
                     errMessage = "SERIAL_ALREADY_EXISTS";
                     return;
-                }
+                }*/
                 break;
             case "GCUST":
                 serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), buList );
@@ -959,13 +952,15 @@ public class SerialNumberRangeService {
                 }
                 break;
             case "G":
+                //We are suppressing duplicate serials and showing different message from now, that is why messagecode 4 is being skipped for SN>Serial Assign screen.
+                /*
                 List<String> duplicateSerials = gSerialAssignDAO.checkForDuplicateSerials( session, serials, req.getSnUniqueOrSnPn(), req.getPartNumber(), req.getBusinessUnit() );
                 if ( !duplicateSerials.isEmpty() ) {
                     isSuccessful = false;
                     messageCode = 4;
                     errMessage = "SERIAL_ALREADY_EXISTS";
                     return;
-                }
+                }*/
                 break;
             case "GCUST":
                 serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, req.getSnUniqueOrSnPn(), req.getPartNumber(), buList );

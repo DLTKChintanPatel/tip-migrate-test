@@ -695,7 +695,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     getConcatSeparator() {
-        return "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+        return "<p style=\"margin-bottom:11px;\"><span style=\"font-family:'Open Sans',sans-serif;color:#000000;font-size:14px;\">*************************************************</span></p>";
     }
 
     suppressElementIfNeeded(text) {
