@@ -30,9 +30,9 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button 
-                            id='preFillClosureCommentsButtonId' 
+                            id='preFillClosureCommentsButtonId'
                             class="btn btn-sm btn-primary btn-md" 
-                            type="button" name="button" 
+                            type="button" 
                             *ngIf="isPreFillClosureButtonVisible()"
                             [disabled]="isPreFillClosureButtonDisabled()"
                             (click)="openClosureComments()" 
@@ -446,8 +446,12 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='saveClosureCommentsButton' type="button" class="btn btn-default" (click)="saveClosureComments()">{{vari[0].OK}}</button>
-                <button id='cancelClosureCommentsButton' type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="cancelClosureComments()">{{vari[0].CANCEL}}</button>
+                <button id='saveClosureCommentsButtonId' type="button" class="btn btn-default" 
+                    (click)="saveClosureComments()"
+                >{{vari[0].OK}}</button>
+                <button id='cancelClosureCommentsButtonId' type="button" class="btn btn-primary" 
+                    data-dismiss="modal" ng-mousedown="cancelClosureComments()"
+                >{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
