@@ -711,7 +711,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        let dataGrid = this.ncListGrid.getGridInstance();
 		this.customStore = new CustomStore({
 			"key": "ncsn",
 			"load": (loadOptions) => {
