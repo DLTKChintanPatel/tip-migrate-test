@@ -281,20 +281,18 @@ export class GridHelper extends TipDxListHelper{
     //select first row and scroll to top - virtual scrolling enabled
     static selectFirstRow(gridComponent: GridComponent) {
         const gridInstance = gridComponent.getGridInstance();
-        const dataSource = gridInstance.getDataSource();
-        if (!dataSource) return;
-        dataSource.store().load({ skip: 0, take: 1 }).then((result: LoadResult<any>) => {
-            // Access the `data` property if it's available
-            const data = Array.isArray(result) ? result : (result as any).data;
-            if (data && data.length > 0) {
-                const firstRow = data[0];
-                // Select and scroll to the first row
-                gridInstance.selectRows([firstRow], false);
-                setTimeout(() => {
-                    gridInstance.getScrollable().scrollTo(0);
-                }, 100);
-            }
-        });
+        gridInstance.selectRowsByIndexes([0]);
+        // const dataSource = gridInstance.getDataSource();
+        // if (!dataSource) return;
+        // dataSource.store().load({ skip: 0, take: 1 }).then((result: LoadResult<any>) => {
+        //     // Access the `data` property if it's available
+        //     const data = Array.isArray(result) ? result : (result as any).data;
+        //     if (data && data.length > 0) {
+        //         const firstRow = data[0];
+        //         // Select the first row
+        //         gridInstance.selectRows([firstRow], false);
+        //     }
+        // });
     }
 
     
