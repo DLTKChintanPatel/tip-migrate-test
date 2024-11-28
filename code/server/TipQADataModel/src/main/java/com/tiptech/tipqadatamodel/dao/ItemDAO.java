@@ -97,14 +97,14 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
-        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber, includeInactive);
+    public SnUpperLevel getSnUpperLevel(List<String> businessUnitList, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnitList, partNumber, serialNumber, includeInactive);
     }
 
-    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+    public SnUpperLevel getSnUpperLevel(Session session, List<String> businessUnitList, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
         List<String> status = new ArrayList<>();
@@ -115,11 +115,12 @@ public class ItemDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
         List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
-        if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
-            return snUpperLevelList.get(0);
-        } else {
+        if (snUpperLevelList.isEmpty()) {
             return null;
         }
+        return snUpperLevelList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0)))
+                .findFirst().orElse(snUpperLevelList.get(0));
     }
 
     @Transactional
@@ -667,7 +668,13 @@ public class ItemDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gItemMasterExtId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gItemMasterExtId"));
-        return querySingle(session, GItemMasterExt.class, conditions);
+        List<GItemMasterExt> gItemMasterExtList = queryList(GItemMasterExt.class, conditions, session);
+        if (gItemMasterExtList.isEmpty()) {
+            return null;
+        }
+        return gItemMasterExtList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnits.get(0)))
+                .findFirst().orElse(gItemMasterExtList.get(0));
     }
 
     @Transactional

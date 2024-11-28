@@ -2861,7 +2861,7 @@ public class ValidationService {
          */
         if(isManufacturedPart || (!isPurchasedPart)) {
 
-            List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, businessUnit);
+            List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, List.of(businessUnit));
 
             if(gSerialAssignRecords != null && !gSerialAssignRecords.isEmpty()) {
                 List<String> workOrderListFromGSerialAssign = new ArrayList<>();

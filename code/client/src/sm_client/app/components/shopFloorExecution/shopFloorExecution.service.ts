@@ -99,6 +99,7 @@ import { SplitterSettingsDTO } from "../../common/dataservice/dto/splitterSettin
 import { ValidateUserSkillsResponseDTO } from "../../common/dataservice/dto/validateUserSkillsResponseDTO.model";
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TCMInventoryListFindFormResponseDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormResponseDTO.model";
+import { TraceableConfigurationLotCodeResponseDTO } from "../../common/dataservice/dto/traceableConfigurationLotCodeResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -478,8 +479,8 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getInventoryList(params).pipe(map(response => response.body));
     }
 
-    lookupLotCode (params: TraceableConfigurationLotCodeRequestDTO, hideLoadPanel: boolean = false) {
-        return this.angularDataService.lookupLotCode(params).pipe(map(response => response.body));
+    lookupLotCode (params: TraceableConfigurationLotCodeRequestDTO, hideLoadPanel: boolean = false): Observable<TraceableConfigurationLotCodeResponseDTO> {
+        return this.angularDataService.lookupLotCode(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
     //TODO: migration: double check while using the method
