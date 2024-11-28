@@ -277,23 +277,5 @@ export class GridHelper extends TipDxListHelper{
     // static saveGridConfigOkClick(confirm) {
     //     super.saveGridConfigOkClick(confirm);
     // }
-
-    //select first row and scroll to top - virtual scrolling enabled
-    static selectFirstRow(gridComponent: GridComponent) {
-        const gridInstance = gridComponent.getGridInstance();
-        gridInstance.selectRowsByIndexes([0]);
-        // const dataSource = gridInstance.getDataSource();
-        // if (!dataSource) return;
-        // dataSource.store().load({ skip: 0, take: 1 }).then((result: LoadResult<any>) => {
-        //     // Access the `data` property if it's available
-        //     const data = Array.isArray(result) ? result : (result as any).data;
-        //     if (data && data.length > 0) {
-        //         const firstRow = data[0];
-        //         // Select the first row
-        //         gridInstance.selectRows([firstRow], false);
-        //     }
-        // });
-    }
-
     
 }
