@@ -5,6 +5,9 @@
  */
 
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+
 import java.util.Date;
 import java.util.List;
 
@@ -25,6 +28,8 @@ public class CaTaskPlanReportDTO {
     private String followUpText;
     private List<String> taskPlanAttachmentNames;
     private List<String> followUpAttachmentsNames;
+    private List<MemoTextForReportDTO> taskPlanMemoText;
+    private List<MemoTextForReportDTO> followUpMemoText;
 
     public String getCorrectCode() {
         return correctCode;
@@ -137,4 +142,21 @@ public class CaTaskPlanReportDTO {
     public void setFollowUpAttachmentsNames(List<String> followUpAttachmentsNames) {
         this.followUpAttachmentsNames = followUpAttachmentsNames;
     }
+
+    public List<MemoTextForReportDTO> getTaskPlanMemoText() {
+        return taskPlanMemoText;
+    }
+
+    public void setTaskPlanMemoText(List<MemoTextForReportDTO> taskPlanMemoText) {
+        this.taskPlanMemoText = taskPlanMemoText;
+    }
+
+    public List<MemoTextForReportDTO> getFollowUpMemoText() {
+        return followUpMemoText;
+    }
+
+    public void setFollowUpMemoText(List<MemoTextForReportDTO> followUpMemoText) {
+        this.followUpMemoText = followUpMemoText;
+    }
+
 }
