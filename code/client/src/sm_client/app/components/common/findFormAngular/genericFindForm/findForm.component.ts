@@ -2,8 +2,6 @@ import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
-import { LoadResult } from 'devextreme/common/data/custom-store';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'find-form',

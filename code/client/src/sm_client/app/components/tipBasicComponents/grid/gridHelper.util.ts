@@ -11,7 +11,6 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
-import { LoadResult } from 'devextreme/common/data/custom-store';
 
 export class GridHelper extends TipDxListHelper{
   
