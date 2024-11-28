@@ -81,6 +81,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     remainingContainerQtyUpdate: number;
     increaseRemContainerQty: boolean;
     decreaseRemContainerQty: boolean;
+	massReasonForAdjustmentOfContainerQty: string;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -395,6 +396,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.remainingContainerQtyUpdate = null;
         this.increaseRemContainerQty = false;
         this.decreaseRemContainerQty = true;
+		this.massReasonForAdjustmentOfContainerQty = null;
     }
 
     getInventoryMasterMassUpdateListGridConfig(self) {
@@ -493,7 +495,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     massUpdateClickOk() {
-        if ((this.newRemainingContainerQty || this.remainingContainerQtyUpdate) && isNullOrEmptyString(this.massCommentsText)) {
+        if (this.isReasonForAdjustmentRequired() && isNullOrEmptyString(this.massReasonForAdjustmentOfContainerQty)) {
             let warningMessage: string = this.getVariMessage("PLEASE_ENTER_REASON_FOR_ADJUSTMENT");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.massCommentsEditorComponent.instance.focus();
@@ -531,6 +533,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate) ?
                                                      null : (this.increaseRemContainerQty ? 
                                                         Number(this.remainingContainerQtyUpdate) : (-1 * Number(this.remainingContainerQtyUpdate))),
+					"massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty,
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
@@ -708,6 +711,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMassUpdateAttachementComponent]);
         }
     }
+
+	isReasonForAdjustmentRequired(): boolean {
+		return !isNullOrEmptyZeroAsNotNull(this.newRemainingContainerQty) || !isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate);
+	}
 
     triggerContainerQtyIncDec() {
         this.increaseRemContainerQty = !this.increaseRemContainerQty;
