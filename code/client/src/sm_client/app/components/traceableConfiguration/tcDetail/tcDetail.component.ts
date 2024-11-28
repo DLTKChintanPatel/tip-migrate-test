@@ -1278,7 +1278,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             promise.then(() => {
                 setTimeout(() => {
                     if (e.selectedRowsData.length > 0) {
-                        let valeuee = null;
                         let row = this.getSelectedRow();
                         if (row) {
                             this.loadLowerLevelCommentAttachments(row);
@@ -1291,6 +1290,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         }
                         this.domain.currentLowerRecord = row;
                         this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
+                        this.domain.currentLowerIndex = this.domain.lowerGridResults.findIndex(record => record.id == row.id);
+                        GridHelper.scrollToSelectedListRowAndPage(e.component, this.domain.currentLowerIndex, this.domain.currentLowerRecord.id);
                     } else {
                         this.loadLowerLevelCommentAttachments(null);
                     }

@@ -243,9 +243,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     tempInventoryItemData: any = {};
     selectedLotCode: string = null;
     selectedLotCodeDisabled: boolean = true;
-    warnMultipleLl: boolean = false;
-    warnInvalidPnSnV: boolean = false;
-    warnInvalidPnSnL: boolean = false;
     productIdentReport: ProductIdentReportType = {};
     issuedQuantityMap: Map<number, IssuedQuantityMapEntry> = new Map();
     ignoreActionItemValidationWhenCompleting: boolean = false;
@@ -2234,8 +2231,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     applyValueforInvItemNumber(){
                 let params: TCMInventoryFindFormQueryRequestDTO = {
-                    "inventoryItemNumber": this.valueSelected,
-                    "useAllMbuCbu":        true
+                    "inventoryItemNumber": this.valueSelected
                 };
                 this.shopFloorExecutionService.findInventoryItemNumberList(params).subscribe(data => {
                     if (data.message) {
@@ -6519,6 +6515,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     openTransactMaterialModal(): void {
+        if (this.hasEditData() || !this.disableRecordTraceabilityApply()) {
+            this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
@@ -7416,7 +7416,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    selectTransactMaterialLotCode(): void {
+    async selectTransactMaterialLotCode(): Promise<void> {
         if (isNullOrEmpty(this.selectedLotCode) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.messageDialogBoxService.show(this.vari[0].A_LOT_CODE_IS_REQUIRED_TO_BE_ENTERED, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openTransactMaterialLotCodePrompt();
@@ -7424,8 +7424,25 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             });
             return;
         }
-        this.appliedThroughInventoryItemNumber = false;
-        this.actualOpenTransactMaterialModal(this.selectedLotCode);
+
+        let rowdata = this.currentLowerRecord;
+        rowdata.validateLotCode = !rowdata.lotCode || this.selectedLotCode != rowdata.lotCode;
+        let shouldContinue = true;
+        if (rowdata.validateLotCode) {
+            const savedLotCode = rowdata.lotCode;
+            rowdata.lotCode = this.selectedLotCode;
+            rowdata.validateLotCode = true;
+            rowdata.isModified = true;
+            shouldContinue = await this.tcDetailService.validateChanges(this);
+            rowdata.lotCode = savedLotCode;
+            rowdata.validateLotCode = false;
+            rowdata.isModified = false;
+        }
+        if (shouldContinue) {
+            this.appliedThroughInventoryItemNumber = false;
+            this.actualOpenTransactMaterialModal(this.selectedLotCode);
+            hideModal('#transactMaterialLotCodePrompt');
+        }
     }
 
     dateContainerOpenedChanged(): void {
@@ -7438,9 +7455,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.selectedSerialNumber = this.currentLowerRecord.llSerialNumber;
         this.hasSelectedLotCode = true;
         this.selectedLotCodeDisabled = true;
-        this.warnMultipleLl = false;
-        this.warnInvalidPnSnV = false;
-        this.warnInvalidPnSnL = false;
         this.selectedSerialNumberChanged().then(() => {
             showModal('#transactMaterialSerialLotCodePrompt');
             this.selectInput("selectedTransactMaterialSerialNumber");
@@ -7448,7 +7462,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     selectedSerialNumberChanged(): Promise<void> {
-        if (this.currentLowerRecord && this.currentLowerRecord.llPartNumber) {
+        if (this.currentLowerRecord?.llPartNumber) {
             let params: TraceableConfigurationLotCodeRequestDTO = {
                 "serialNumber": this.selectedSerialNumber,
                 "partNumber":   this.currentLowerRecord.llPartNumber,
@@ -7456,38 +7470,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             return firstValueFrom(this.shopFloorExecutionService.lookupLotCode(params, true)).then(data => {
                 if (data.message) {
-                    if (data.message == "PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS") {
-                        this.warnMultipleLl = true;
-                        this.warnInvalidPnSnV = false;
-                        this.warnInvalidPnSnL = false;
-                        this.selectedLotCodeDisabled = true;
-                        this.selectedLotCode = null;
-                    } else if (data.message == "INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION") {
-                        this.warnMultipleLl = false;
-                        this.warnInvalidPnSnV = true;
-                        this.warnInvalidPnSnL = false;
-                        this.selectedLotCodeDisabled = true;
-                        this.selectedLotCode = null;
-                    } else if (data.message == "INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO") {
-                        this.warnMultipleLl = false;
-                        this.warnInvalidPnSnV = false;
-                        this.warnInvalidPnSnL = true;
-                        this.selectedLotCodeDisabled = false;
-                        this.selectedLotCode = null;
-                    } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                    }
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else if (lodash.size(data.lotCodes)) {
+                    this.selectedLotCodeDisabled = true;
+                    this.selectedLotCode = data.lotCodes[0];
                 } else {
-                    this.warnMultipleLl = false;
-                    this.warnInvalidPnSnV = false;
-                    this.warnInvalidPnSnL = false;
-                    if (data.lotCodes && data.lotCodes.length > 0) {
-                        this.selectedLotCodeDisabled = true;
-                        this.selectedLotCode = data.lotCodes[0];
-                    } else {
-                        this.selectedLotCodeDisabled = false;
-                        this.selectedLotCode = null;
-                    }
+                    this.selectedLotCodeDisabled = this.currentLowerRecord.traceByLotCode != 'T';
+                    this.selectedLotCode = null;
                 }
             });
         } else {
@@ -7501,12 +7490,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.selectedSerialNumber = null;
         this.selectedLotCode = null;
         this.selectedLotCodeDisabled = true;
-        this.warnMultipleLl = false;
-        this.warnInvalidPnSnV = false;
-        this.warnInvalidPnSnL = false;
     }
 
-    selectTransactMaterialSerialLotCode(): void {
+    async selectTransactMaterialSerialLotCode(): Promise<void> {
         if (isNullOrEmpty(this.selectedSerialNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.messageDialogBoxService.show(this.vari[0].A_SERIAL_NUMBER_IS_REQUIRED_TO_BE_ENTERED, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openTransactMaterialSerialLotCodePrompt();
@@ -7515,46 +7501,37 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return;
         }
 
-        if (this.warnMultipleLl) {
-            this.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS"), MESSAGE_DIALOG_BOX.OK);
-            return;
-        } else if (this.warnInvalidPnSnV) {
-            let message = this.getVariMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION");
-            message = message.replace('%1%', this.currentLowerRecord.llPartNumber);
-            message = message.replace('%2%', this.selectedSerialNumber);
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
-            return;
-        } else if (this.warnInvalidPnSnL) {
-            let message = this.getVariMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO");
-            message = message.replace('%1%', this.currentLowerRecord.llPartNumber);
-            message = message.replace('%2%', this.selectedSerialNumber);
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                if (choice == MESSAGE_DIALOG_BOX.YES) {
-                    this.warnInvalidPnSnL = false;
-                    this.selectTransactMaterialSerialLotCode();
-                }
-            });
-            return;
-        }
         if ((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) {
             this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_SERIAL_NUMBER'), MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     $('#selectedTransactMaterialSerialNumber').focus();
                 }, 100);
             });
-        }  else {
-            let rowdata = this.currentLowerRecord;
-            let savedLlSerialNumber = rowdata.llSerialNumber;
+            return;
+        }
+
+        let rowdata = this.currentLowerRecord;
+        rowdata.validateSerialNumber = !rowdata.llSerialNumber || this.selectedSerialNumber != rowdata.llSerialNumber;
+        rowdata.validateLotCode = !this.selectedLotCodeDisabled && 
+            (!rowdata.lotCode || this.selectedLotCode != rowdata.lotCode);
+        let shouldContinue = true;
+        if (rowdata.validateSerialNumber || rowdata.validateLotCode) {
+            const savedLlSerialNumber = rowdata.llSerialNumber;
+            const savedLotCode = rowdata.lotCode;
             rowdata.llSerialNumber = this.selectedSerialNumber;
-            this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                let cont = this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                rowdata.llSerialNumber = savedLlSerialNumber;
-                if (cont) {
-                    this.appliedThroughInventoryItemNumber = false;
-                    this.actualOpenTransactMaterialModal(this.selectedLotCode);
-                }
-                hideModal('#transactMaterialSerialLotCodePrompt');
-            });
+            rowdata.lotCode = this.selectedLotCode;
+            rowdata.isModified = true;
+            shouldContinue = await this.tcDetailService.validateChanges(this);
+            rowdata.llSerialNumber = savedLlSerialNumber;
+            rowdata.lotCode = savedLotCode;
+            rowdata.validateSerialNumber = false;
+            rowdata.validateLotCode = false;
+            rowdata.isModified = false;
+        }
+        if (shouldContinue) {
+            this.appliedThroughInventoryItemNumber = false;
+            this.actualOpenTransactMaterialModal(this.selectedLotCode);
+            hideModal('#transactMaterialSerialLotCodePrompt');
         }
     }
 
