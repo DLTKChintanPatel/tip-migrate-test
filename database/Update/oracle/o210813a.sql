@@ -7,6 +7,9 @@
    issue: TWJ-2264
    desc: Update notification template content for DATE_ACTION_DUE and DATE_EXTENDED coming from CA_TASK_PLAN
 */
+
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
