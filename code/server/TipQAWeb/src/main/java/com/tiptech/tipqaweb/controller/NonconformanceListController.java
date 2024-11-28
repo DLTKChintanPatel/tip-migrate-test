@@ -129,4 +129,20 @@ public class NonconformanceListController {
         }
         return response;
     }
+
+    // TODO Remove
+    @RequestMapping(value = "/nc/list", method = RequestMethod.PUT)
+    public NcSQMListResponseDTO getListNc() {
+        NcSQMListResponseDTO response = null;
+        //This end-point is not being called from front-end
+        try {
+            response = nonconformanceListService.getListNc();
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new NcSQMListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
