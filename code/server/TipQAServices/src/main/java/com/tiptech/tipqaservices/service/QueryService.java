@@ -720,6 +720,15 @@ public class QueryService {
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
 
+        //converts datetime to date
+        if ("DATE_IS_BETWEEN".equals(op.getDisplayKey()) && value != null && value.size() > 0) {
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                template = template.replaceAll("col", "CAST(col AS DATE)");
+            } else {
+                template = template.replaceAll("col", "TRUNC(col)");
+            }
+        }
+
         // Do for Case insensitive query for summary field
         if ("SUMMARY".equals(field.getDisplayKey()) && value != null && value.size() > 0) {
             template = template.replaceAll("col", "LOWER(col)");
