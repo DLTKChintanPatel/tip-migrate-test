@@ -88,7 +88,6 @@ public enum NcRecordColumns {
 
 
     private Map<String, String> ncRecordListColumnIndicator;
-    private  Map<String, String> columnDetails;
 
     private NcRecordColumns(Map<String, String> ncRecordListColumnIndicator) {
         this.ncRecordListColumnIndicator = ncRecordListColumnIndicator;
@@ -105,10 +104,6 @@ public enum NcRecordColumns {
             }
         }
         return null;
-    }
-
-    public Map<String, String> getColumnDetails() {
-        return columnDetails;
     }
 
     public static Map<String, Map<String, String>> toMap() {

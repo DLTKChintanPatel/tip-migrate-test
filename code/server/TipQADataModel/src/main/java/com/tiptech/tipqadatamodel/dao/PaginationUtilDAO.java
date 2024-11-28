@@ -188,15 +188,14 @@ public class PaginationUtilDAO extends BaseDAO {
         return response;
     }
 
-    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, boolean isForAdditionalColumn) {
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
 
-            Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(columnMapping,
-                    filterOptions.get(0), isForAdditionalColumn);
+            Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(columnMapping, filterOptions.get(0));
 
             dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
             String filterValue = getFilterValue(operator, filterOptions.get(2));
@@ -222,7 +221,7 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
                 // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping, isForAdditionalColumn)).append(")");
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping)).append(")");
             }
         }
 
@@ -269,8 +268,7 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     private Pair<String, List<String>> getTableAndColumnsNameForFiltering(Map<String, Map<String, String>> columnMapping,
-                                                                          JsonNode filterOptions,
-                                                                          boolean isForAdditionalColumn) {
+                                                                          JsonNode filterOptions) {
         String tableName = "";
         List<String> columnNames = new ArrayList<>();
         Map<String, String> tempMappedColumn = columnMapping.get(filterOptions.asText());
@@ -321,11 +319,11 @@ public class PaginationUtilDAO extends BaseDAO {
         return result;
     }
 
-    public String getFilterString(String filterOption, Map<String, Map<String,String>> columnMapping, boolean isForAdditionalColumn) {
+    public String getFilterString(String filterOption, Map<String, Map<String,String>> columnMapping) {
         String filterString = "";
         try {
             JsonNode rootNode = objectMapper.readTree(filterOption);
-            filterString = parseFilterOptionsToSqlString(rootNode, columnMapping, isForAdditionalColumn);
+            filterString = parseFilterOptionsToSqlString(rootNode, columnMapping);
         } catch (IOException e) {
             e.printStackTrace();
         }
