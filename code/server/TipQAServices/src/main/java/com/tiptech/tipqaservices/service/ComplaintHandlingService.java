@@ -90,8 +90,6 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChClosureRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChClosureResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
@@ -136,7 +134,6 @@ import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
-import com.tiptech.tipqaservices.dto.ChClosureDTO;
 import com.tiptech.tipqaservices.dto.ChClosureListDTO;
 import com.tiptech.tipqaservices.dto.ChComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
@@ -1496,8 +1493,12 @@ public class ComplaintHandlingService {
         }
         chClosure.setPopupComplete("F");
         chClosure.setIsPopupRevised("F");
-        chClosure.setIsAttachmentRevised("F");
-        chClosure.setIsTextRevised("F");
+        if(isNullorEmpty(chClosure.getIsAttachmentRevised())) {
+            chClosure.setIsAttachmentRevised("F");
+        }
+        if(isNullorEmpty(chClosure.getIsTextRevised())) {
+            chClosure.setIsTextRevised("F");
+        }
         chClosure.setIsLetterDeleted("F");
     }
     
@@ -4951,51 +4952,5 @@ public class ComplaintHandlingService {
             return false;
         }
         return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CH");
-    }
-
-    public ChClosureResponseDTO getChClsLetter(ChClosureRequestDTO req) {
-        ChClosureResponseDTO response = new ChClosureResponseDTO();
-        ChClosure chClosure = complaintHandlingDAO.getChClosureLetter(req.getChsn(), req.getBusinessUnit(), req.getChLetter());
-        response.setChClosure(chClosure);
-        return response;
-    }
-
-    public ChClosureListDTO saveChClsLetter(ChClosureDTO req) throws Exception {
-        ChClosureListDTO response = new ChClosureListDTO();
-
-        ChClosure chClosureFromReq = req.getChClosure();
-        ChClosure chClosureFromDb = complaintHandlingDAO.getChClosureLetter(chClosureFromReq.getChsn(), chClosureFromReq.getBusinessUnit(), chClosureFromReq.getChLetter());
-
-        ChClosure chClosureUpdate = new ChClosure();
-
-        if (isNull(chClosureFromDb)) {
-            setDefaultFieldsInChClosure(chClosureUpdate);
-            BeanUtils.copyProperties(chClosureFromReq, chClosureUpdate, PropertyHelper.getNullPropertyNames(chClosureFromReq));
-            chClosureUpdate.setRevision(1);
-            complaintHandlingDAO.saveChClosure(chClosureUpdate, chClosureUpdate.getClsCommentsText());
-        } else {
-            Date now = dateUtils.getCurrentUTCDate();
-
-            BeanUtils.copyProperties(chClosureFromDb, chClosureUpdate);
-            setClosureCommentsData(chClosureFromReq, chClosureUpdate);
-
-            List<ChClosure> chClosureList = new ArrayList<>();
-            chClosureList.add(chClosureUpdate);
-
-            List<ChClosure> chClosureListFromDb = new ArrayList<>();
-            chClosureListFromDb.add(chClosureFromDb);
-
-            this.saveChClosure(chClosureList, chClosureListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), new ArrayList<>());
-        }
-        response.setChClosures(complaintHandlingDAO.getChClosures(req.getChsn(), req.getBusinessUnit()));
-        return response;
-    }
-
-    private void setClosureCommentsData(ChClosure chClosureFrom, ChClosure chClosureTo) {
-        chClosureTo.setClsCommentsText(chClosureFrom.getClsCommentsText());
-        chClosureTo.setCloseMtsn(chClosureFrom.getCloseMtsn());
-        chClosureTo.setAttachmentGrp(chClosureFrom.getAttachmentGrp());
-        chClosureTo.setIsTextRevised(chClosureFrom.getIsTextRevised());
-        chClosureTo.setIsAttachmentRevised(chClosureFrom.getIsAttachmentRevised());
     }
 }

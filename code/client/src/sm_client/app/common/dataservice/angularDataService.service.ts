@@ -2918,9 +2918,6 @@ import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventRespons
 import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
 import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
 import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
-import { ChClosureDTO } from './dto/chClosureDTO.model';
-import { ChClsLetterRequestDTO } from './dto/chClsLetterRequestDTO.model';
-import { ChClsLetterResponseDTO } from './dto/chClsLetterResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13579,13 +13576,5 @@ saveOrUpdateAccessControlModule(params) {
 
     setSplitterSettings(params: SplitterSettingsDTO) {
         return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
-    }
-
-    getChClsLetter(params: ChClsLetterRequestDTO) {
-        return this.doPut<ChClsLetterResponseDTO>('ch/getChClsLetter', params);
-    }
-
-    saveChClsLetter(params: ChClosureDTO) {
-        return this.doPut<ChClosureListDTO>('ch/saveChClsLetter', params);
     }
 }
