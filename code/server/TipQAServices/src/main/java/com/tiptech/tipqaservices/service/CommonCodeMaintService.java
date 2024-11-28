@@ -9359,7 +9359,7 @@ public class CommonCodeMaintService {
         whyPopUpDTO.setWhyMemoText3(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText3()));
         whyPopUpDTO.setWhyMemoText4(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText4()));
         whyPopUpDTO.setWhyMemoText5(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText5()));
-        whyPopUpDTO.setRootMemoCauseText(utilService.getMemoTextForReportDTO(whyPopUpDTO.getRootCauseText()));
+        whyPopUpDTO.setRootCauseMemoText(utilService.getMemoTextForReportDTO(whyPopUpDTO.getRootCauseText()));
         return whyPopUpDTO;
     }
 
