@@ -4419,7 +4419,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-
     }
 
     cancelClosureComments(): void {
