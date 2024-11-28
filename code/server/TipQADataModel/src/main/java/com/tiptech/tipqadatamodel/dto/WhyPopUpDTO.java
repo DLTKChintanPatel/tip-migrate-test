@@ -27,7 +27,7 @@ public class WhyPopUpDTO {
     private List<MemoTextForReportDTO> whyMemoText3;
     private List<MemoTextForReportDTO> whyMemoText4;
     private List<MemoTextForReportDTO> whyMemoText5;
-    private List<MemoTextForReportDTO> rootMemoCauseText;
+    private List<MemoTextForReportDTO> rootCauseMemoText;
 
 
     public Long getRevision() {
@@ -152,11 +152,11 @@ public class WhyPopUpDTO {
         this.whyMemoText5 = whyMemoText5;
     }
 
-    public List<MemoTextForReportDTO> getRootMemoCauseText() {
-        return rootMemoCauseText;
+    public List<MemoTextForReportDTO> getRootCauseCauseText() {
+        return rootCauseMemoText;
     }
 
-    public void setRootMemoCauseText(List<MemoTextForReportDTO> rootMemoCauseText) {
-        this.rootMemoCauseText = rootMemoCauseText;
+    public void setRootCauseMemoText(List<MemoTextForReportDTO> rootCauseMemoText) {
+        this.rootCauseMemoText = rootCauseMemoText;
     }
 }

@@ -23,7 +23,7 @@
 	<field name="whyMemoText2" class="java.util.List"/>
 	<field name="whyMemoText5" class="java.util.List"/>
 	<field name="whyMemoText4" class="java.util.List"/>
-	<field name="rootMemoCauseText" class="java.util.List"/>
+	<field name="rootCauseMemoText" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -152,7 +152,7 @@
 			</subreport>
 			<subreport>
 				<reportElement positionType="Float" x="16" y="400" width="530" height="15" isRemoveLineWhenBlank="true" uuid="0a674f63-3e19-47ca-b59b-2d7eb6fcfa96"/>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rootMemoCauseText})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rootCauseMemoText})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["descriptionSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
