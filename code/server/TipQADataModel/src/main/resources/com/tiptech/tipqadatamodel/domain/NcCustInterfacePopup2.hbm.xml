@@ -59,13 +59,13 @@
             <column name="CLASS_CHARACTERISTICS" length="40"/>
         </property>
         <property name="classCode" type="string">
-            <column name="CLASS_CODE" length="8"/>
+            <column name="CLASS_CODE" length="10"/>
         </property>
         <property name="clifsAffected" type="string">
             <column name="CLIFS_AFFECTED" length="3"/>
         </property>
         <property name="clifscode" type="string">
-            <column name="CLIFS_CODE" length="8"/>
+            <column name="CLIFS_CODE" length="10"/>
         </property>
         <property name="contractMaterial" type="string">
             <column name="CONTRACT_MATERIAL" length="3"/>
@@ -80,7 +80,7 @@
             <column name="CUST_INT_REQUIRED" length="3"/>
         </property>
         <property name="endCategory" type="string">
-            <column name="END_CATEGORY" length="8"/>
+            <column name="END_CATEGORY" length="10"/>
         </property>
         <property name="customField1" type="string">
             <column name="FIELD_1" length="40"/>
