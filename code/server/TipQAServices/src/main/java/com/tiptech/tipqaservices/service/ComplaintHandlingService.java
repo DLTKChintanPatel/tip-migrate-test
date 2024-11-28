@@ -3679,10 +3679,6 @@ public class ComplaintHandlingService {
         chClosure.setChLetter(chProductComplaint.getProduct().getChLetter());
         chClosure.setBusinessUnit(chProductComplaint.getProduct().getBusinessUnit());
         chClosure.setLineQty(chProductComplaint.getProduct().getLineQty());
-        setDefaultFieldsInChClosure(chClosure);
-    }
-
-    private void setDefaultFieldsInChClosure(ChClosure chClosure) {
         chClosure.setAttachmentGrp(0);
         chClosure.setCloseMtsn(new Long(0));
         chClosure.setPopupComplete("F");
