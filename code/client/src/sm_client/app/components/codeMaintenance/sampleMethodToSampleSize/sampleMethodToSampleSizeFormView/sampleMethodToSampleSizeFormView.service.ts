@@ -33,7 +33,7 @@ export class SampleMethodToSampleSizeFormViewService {
             "caption":      lang['AQL'],
             "allowEditing": true,
             "dataType":     'number',
-            "format":          "#,####0.####",
+            "format":          "###0.####",
             "editorOptions": {
                 "min": -9999.9999,
                 "max": 9999.9999
