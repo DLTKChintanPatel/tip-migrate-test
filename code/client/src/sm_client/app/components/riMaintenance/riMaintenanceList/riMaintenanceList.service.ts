@@ -522,6 +522,12 @@ export class RiMaintenanceListService {
             "caption":   lang["CUSTOMER"]
         },
         {
+            "alignment": 'center',
+            "dataField": 'customerName',
+            "dataType":  'string',
+            "caption":   lang["CUSTOMER_NAME"]
+        },
+        {
 				"id":	'riMaintenanceListGrid73',
             "alignment": 'center',
             "dataField": 'hostOrganization',

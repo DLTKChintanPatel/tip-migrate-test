@@ -69,7 +69,7 @@ export class TipTreeListComponent implements OnInit {
       "showRowLines": true,
       "columnChooser": {
         "enabled": true,
-        "height": 180,
+        "height": 550,
         "width": 400,
         "mode": 'select',
         "emptyPanelText": 'A place to hide the columns'
