@@ -3,7 +3,7 @@
     <div id="NCTaskPlanParentId" class="white-bk">
         <div class="tipitem">
             <div class="row pull-right">
-                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable" (click)="saveButtonClick(true)">{{vari[0].SAVE}}</button>
                 <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
                 <button id='ncTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
                 <button id='ncTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openNcTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>

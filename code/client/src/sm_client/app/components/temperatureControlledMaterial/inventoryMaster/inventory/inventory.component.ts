@@ -77,6 +77,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     adjustmentQty: number;
     newRemainingContainerQty: number;
     updateRemQtyFromAdjustModal: boolean = false;
+	isCommentModified: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -605,7 +606,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "storageLifeExpirationDate": dateToFrmtDate(this.record.storageLifeExpirationDate),
             },
             "businessUnit":            this.userData.businessUnit,
-            "commentUpdated":          this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
+            "commentUpdated":          this.isCommentModified || this.domain.copyRecordWIP,
             "commentText":             this.removeHeadAndBodyTagsFromHTML(this.memoText),
             "isNew":                   this.domain.newRecord,
             "validationSuppress":      validationSuppress ? true : false,
@@ -660,44 +661,19 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.clearRecordMultipleCopyChanges();
                                         $('#containerInput').focus();
                                     } else if (data.inventory) {
-                                        this.updateDmWhereUsedList([data.inventory]);
-                                        if (this.locationCodeEdited && data.inventory.transactionSn) {
-                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                                if(response == MESSAGE_DIALOG_BOX.YES) {
-                                                    this.printSheetList([data.inventory.transactionSn]);
-                                                } else {
-                                                    return;
-                                                }
-                                            });
-                                        }
-                                        this.handleLastSavedInventory(data);
-                                        this.domain.partNumberOnly = this.isPartNumberOnly();
-                                        this.clearAndHideAdjustModalData();
+										data.inventoryList = [data.inventory];
+                                        this.updateDataAfterInventorySaved(data);
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
-                                        this.updateDmWhereUsedList(data.inventoryList);
-                                        const transactionSnList:number[] = data.inventoryList.map(obj => obj.transactionSn);
-                                        if (this.locationCodeEdited && transactionSnList) {
-                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                                if(response == MESSAGE_DIALOG_BOX.YES) {
-                                                    this.printSheetList(transactionSnList);
-                                                } else {
-                                                    return;
-                                                }
-                                            });
-                                        }
-                                        this.inventoryList = lodash.cloneDeep(data.inventoryList);
-                                        for ( let inventoryItem = 0 ; inventoryItem <  this.inventoryList.length; inventoryItem++) {
-                                            this.inventoryList[inventoryItem].siteCode = this.record.siteCode;
-                                        }
+                                        this.inventoryList = data.inventoryList.map(inventory => ({...inventory, siteCode: this.record.siteCode} as TcmInventoryExtenedType));
                                         if (this.domain.addCol.showLine.val) {
                                             this.domain.currentInventoryMasterListGridResults.push(...this.inventoryList);
                                             this.domain.inventoryMasterListGridData.push(...this.inventoryList);
                                         }
+
                                         data.inventory = this.inventoryList.slice(-1)[0];
                                         this.domain.numberOfCopies = 1;
-                                        this.handleLastSavedInventory(data);
-                                        this.domain.partNumberOnly = this.isPartNumberOnly();
-                                        this.clearAndHideAdjustModalData();
+
+										this.updateDataAfterInventorySaved(data);
                                     }
                                 });
                             }
@@ -720,6 +696,26 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             }
         });
     }
+
+	updateDataAfterInventorySaved (data : TCMInventorySaveOrUpdateResponseDTO) {
+		this.isCommentModified = false;
+		this.updateDmWhereUsedList(data.inventoryList);
+
+		const transactionSnList:number[] = data.inventoryList.map(obj => obj.transactionSn);
+		if (this.locationCodeEdited && transactionSnList) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+				if(response == MESSAGE_DIALOG_BOX.YES) {
+					this.printSheetList(transactionSnList);
+				} else {
+					return;
+				}
+			});
+		}
+
+		this.handleLastSavedInventory(data);
+		this.domain.partNumberOnly = this.isPartNumberOnly();
+		this.clearAndHideAdjustModalData();
+	}
 
     clearRecordMultipleCopyChanges() {
         if (this.domain.numberOfCopies != 1 && this.domain.copyRecordWIP) {
@@ -1773,5 +1769,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         return (this.disableEditRecord() || this.domain.newRecord);
     }
 
-
+	onCommentUpdated() {
+		this.isCommentModified = true;
+	}
 }
