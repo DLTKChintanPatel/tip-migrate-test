@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 public class RiRecordRequestDTO extends BaseRequestDTO {
     private String receiverNumber;
+    private String partNumber;
+    private boolean useAllMbuCbu;
 
     public String getReceiverNumber() {
         return receiverNumber;
@@ -10,5 +12,21 @@ public class RiRecordRequestDTO extends BaseRequestDTO {
 
     public void setReceiverNumber(String receiverNumber) {
         this.receiverNumber = receiverNumber;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public boolean isUseAllMbuCbu() {
+        return useAllMbuCbu;
+    }
+
+    public void setUseAllMbuCbu(boolean useAllMbuCbu) {
+        this.useAllMbuCbu = useAllMbuCbu;
     }
 }
