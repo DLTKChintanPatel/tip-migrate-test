@@ -2306,9 +2306,7 @@ export class TcDetailService {
 
         let shouldContinue = await this.checkSnCharsAndDuplicates(e, thisScope);
         if (!shouldContinue) {
-            e.component.cancelEditData();
-            d.reject('Validation Failed');
-            this.rejectRowUpdatingFunc();
+            this.cancelRowUpdating(e, d, thisScope.tcLowerLevelGrid);
             return;
         }
 
@@ -2328,14 +2326,18 @@ export class TcDetailService {
             this.clearLowerLevelValidationFields(e.newData as TcLowerLevel, thisScope);
             d.resolve();
         } else {
-            e.component.cancelEditData();
-            d.reject('Validation Failed');
-            this.rejectRowUpdatingFunc();
-            // The setTimeout() function lets the grid revert the invalid values before focusing on a gridCell.
-            setTimeout(() => {
-                thisScope.tcLowerLevelGrid.setFocusAndEditCell(e.oldData.id, this.focusId);
-            }, 0);
+            this.cancelRowUpdating(e, d, thisScope.tcLowerLevelGrid);
         }
+    }
+
+    cancelRowUpdating(e: RowUpdatingEvent<TcLowerLevel>, deferred: JQueryDeferred<string>, tcLowerLevelGrid: GridComponent) {
+        e.component.cancelEditData();
+        deferred.reject('Validation Failed');
+        this.rejectRowUpdatingFunc();
+        // The setTimeout() function lets the grid revert the invalid values before focusing on a gridCell.
+        setTimeout(() => {
+            tcLowerLevelGrid.setFocusAndEditCell(e.oldData.id, this.focusId);
+        }, 0);
     }
 
     isUpdatingValueValid(tcLowerLevelGrid: GridComponent): Promise<boolean> {
@@ -2406,9 +2408,8 @@ export class TcDetailService {
         if (regExp.test(rowData.llSerialNumber)) {
             thisScope.warningMessage = thisScope.getVariMessage('INVALID_SPECIAL_CHARS_IN_SN');
             thisScope.warningMessage = thisScope.warningMessage.replace("%1%", businessUnitObj.specialCharacters);
-            thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowData.id, "llSerialNumber");
-            });
+            await thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+            this.focusId = 'llSerialNumber';
             return false;
         }
         return true;
@@ -2424,7 +2425,8 @@ export class TcDetailService {
         return firstValueFrom(this.checkTcLlDups(qryParms));
     }
 
-    checkDupCount(dupCheckResponse: UlLlDupCheckResponseDTO, rowdData: TcLowerLevel, thisScope: TcComponent, rowUpdating?: boolean): boolean {
+    async checkDupCount(dupCheckResponse: UlLlDupCheckResponseDTO, rowdData: TcLowerLevel, 
+        thisScope: TcComponent, rowUpdating?: boolean): Promise<boolean> {
         let duplicates = thisScope.domain.tcLowerLevelList.filter(lower => 
             lower.llSerialNumber == rowdData.llSerialNumber && lower.llPartNumber == rowdData.llPartNumber);
         let allowedMaxDuplicates = 1;
@@ -2452,10 +2454,9 @@ export class TcDetailService {
         }
         thisScope.warningMessage = thisScope.warningMessage.concat("Please re-enter the correct data on the selected row.");
         
-        thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            thisScope.tcLowerLevelGrid.setFocusAndEditCell(rowdData.id,  "llSerialNumber");
-        });
-        return false;                   
+        await thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+        this.focusId = 'llSerialNumber';
+        return false;           
     }
 
     validateLowerLevelRowInputs(e: RowUpdatingEvent<TcLowerLevel, number>): Promise<LowerLevelRowValidationResponseDTO> {
@@ -2489,6 +2490,7 @@ export class TcDetailService {
     }
 
     async handleErrorAndWarnings(errorString, warningString, inValidSnPnCombination, rowKey: number, thisScope: TcComponent): Promise<boolean> {
+        thisScope.warningMessageYesNo = '';
         if (inValidSnPnCombination) {
             return this.handleInValidSnPnCombination(rowKey, thisScope);
         } else if (errorString) {
@@ -2525,7 +2527,6 @@ export class TcDetailService {
     async handleWarningString(warningString, rowKey: number, thisScope: TcComponent): Promise<boolean> {
         let notFoundFields = '';
         let notFoundFieldsArray: string[] = [];
-        thisScope.warningMessageYesNo = '';
         this.focusId = null;
         for (let key in warningString) {
             if (key == 'SN_PN_COMBO') {
@@ -2625,11 +2626,14 @@ export class TcDetailService {
         let result = await firstValueFrom(this.validateLowerLevel(qryParms));
         $log.info("validateLowerLevel", result);
 
-        shouldContinue = result.llCheckRows.every(row => 
-            this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope)
-        );
+        for (const row of result.llCheckRows) {
+            shouldContinue = await this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope);
+            if (!shouldContinue) {
+                return false;
+            }
+        }
 
-        if (shouldContinue && result.lowerLevelRowValidationResponseDTO && !result.lowerLevelRowValidationResponseDTO.isValid) {
+        if (result.lowerLevelRowValidationResponseDTO && !result.lowerLevelRowValidationResponseDTO.isValid) {
             let errors = JSON.parse(result.lowerLevelRowValidationResponseDTO.invalidFieldMessage);
             let warning = JSON.parse(result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage);
             let inValidSnPnCombination = JSON.parse(result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination);

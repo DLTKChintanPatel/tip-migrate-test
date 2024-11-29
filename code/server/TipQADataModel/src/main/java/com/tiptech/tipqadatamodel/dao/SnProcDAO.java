@@ -709,13 +709,13 @@ public class SnProcDAO extends BaseDAO {
         return gSerialAssignAudit;
     }
 
-    public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination ( String partNumber, String serialNumber, String businessUnit ) {
+    public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination ( String partNumber, String serialNumber, List<String> businessUnitList ) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         List<GSerialAssign> gSerialAssign = queryList(GSerialAssign.class, conditions, session);
         return gSerialAssign;
@@ -1203,7 +1203,7 @@ public class SnProcDAO extends BaseDAO {
                     }
 
                     //get SN_UPPER_LEVEL TRANSACTION
-                    SnUpperLevel originalSnUpper = itemDAO.getSnUpperLevel( businessUnit, partNumberAssociatedToSerial, gSerialAssign.getSerialnum(), false);
+                    SnUpperLevel originalSnUpper = itemDAO.getSnUpperLevel( List.of(businessUnit), partNumberAssociatedToSerial, gSerialAssign.getSerialnum(), false);
                     SnUpperLevel newSnUpperLevel = new SnUpperLevel();
                     if ( originalSnUpper != null ) {
                         BeanUtils.copyProperties( originalSnUpper, newSnUpperLevel );

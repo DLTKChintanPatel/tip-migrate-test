@@ -27,7 +27,6 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     private String rStatus;
     private String businessUnit;
     private String statusType;
-    private boolean useAllMbuCbu;
     
     public TCMInventoryFindFormQueryRequestDTO() {
     
@@ -151,14 +150,6 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
 
     public void setStatusType(String statusType) {
         this.statusType = statusType;
-    }
-
-    public boolean isUseAllMbuCbu() {
-        return useAllMbuCbu;
-    }
-
-    public void setUseAllMbuCbu(boolean useAllMbuCbu) {
-        this.useAllMbuCbu = useAllMbuCbu;
     }
 
     @Override
