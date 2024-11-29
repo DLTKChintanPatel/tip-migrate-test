@@ -37,7 +37,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "dataSourceName":       "currentPopupData",
                 "bindValue":            "serialNmbr",
                 "cssClass":             "col-sm-1",
-                "cssClassLabel":        "col-sm-6 tip-pop-box-width-55",
+                "cssClassLabel":        "col-sm-6 width-percentage-55",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
             },
             {
