@@ -62,7 +62,7 @@ public class DynamicReportService {
                 AbstractColumn columnBuilder = ColumnBuilder.getNew()
                         .setColumnProperty(columnName.get(i), String.class.getName())
                         .setTitle(columnName.get(i))
-                        .setWidth(tableWidth <= 550 ? (int)Math.floor(columnWidths.get(i)) : (int)Math.floor((columnWidths.get(i) * 550) / tableWidth))  // Adjusting width for large tables
+                        .setWidth(tableWidth <= 500 ? (int)Math.floor(columnWidths.get(i)) : (int)Math.floor((columnWidths.get(i) * 500) / tableWidth))  // Adjusting width for large tables
                         .setStyle(columnStyles)
                         .setHeaderStyle(columnStyles)
                         .setMarkup("html")

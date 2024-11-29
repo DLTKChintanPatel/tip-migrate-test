@@ -36,6 +36,7 @@ public class ProcessReportExpandDTO {
     private List<MemoTextForReportDTO> descText2;
     private List<MemoTextForReportDTO> descText3;
     private List<MemoTextForReportDTO> descText4;
+    private List<MemoTextForReportDTO> descText5;
 
     public ProcessReportExpandDTO() {
     }
@@ -85,6 +86,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText5 = sect.getDescriptionText();
             this.attachmentNames5 = sect.getAttachmentNames();
             this.custom5 = sect.getCustomData();
+            this.descText5 = sect.getDescText();
         }
 
         this.setPopupList(dto.getPopupList());
@@ -294,5 +296,13 @@ public class ProcessReportExpandDTO {
 
     public void setDescText4(List<MemoTextForReportDTO> descText4) {
         this.descText4 = descText4;
+    }
+
+    public List<MemoTextForReportDTO> getDescText5() {
+        return descText5;
+    }
+
+    public void setDescText5(List<MemoTextForReportDTO> descText5) {
+        this.descText5 = descText5;
     }
 }
