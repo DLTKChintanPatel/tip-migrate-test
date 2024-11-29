@@ -597,7 +597,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     private void setMethodInCriteria(RiCriteria riCriteria) {
-        if(!isNullorEmpty(riCriteria.getPlanCode())) {
+        if(!isNull(riCriteria) && !isNullorEmpty(riCriteria.getPlanCode())) {
             GSamplePlans samplePlan = gSamplePlanDAO.getSamplePlan(riCriteria.getBusinessUnit(), riCriteria.getPlanCode());
             if(!isNull(samplePlan)) {
                 riCriteria.setMethod(generateMethod(samplePlan.getPlanCode(), samplePlan.getPlanName()));
