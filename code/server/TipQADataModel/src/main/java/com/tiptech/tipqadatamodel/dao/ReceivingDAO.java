@@ -1083,13 +1083,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         sql.append(String.format("FROM %s RES \n", resultTable));
-        sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
-        sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN " + riCommCritTable + " ON " + riCommCritTable + ".CRIT_CODE = RES.CRIT_CODE AND " + riCommCritTable + ".CRIT_REV = RES.CRIT_REV AND " + riCommCritTable + ".BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
-        sql.append("WHERE RES.BUSINESS_UNIT = :busUnit \n");
-        sql.append(String.format("AND RES.%s = :risn \n", snField));
+        joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
         sql.append("ORDER BY CRIT_CODE_ORDER, RI_NUM_RESULT.NUM_RESULT_SN ASC ");
 
         logger.debug("getRiCriteriaRecords: " + sql.toString());
@@ -4371,6 +4365,45 @@ public class ReceivingDAO extends BaseDAO {
         return riSetupList;
     }
 
+    public Long getExpectedRiNumResultCount(List<String> buList, Long risn, String inspOrigin) {
+        Session session = sessionFactory.getCurrentSession();
+        String riCommCritTable = "RI_COMM_CRIT_HIST";
+        String resultTable = "S".equals(inspOrigin) ? "RI_SRC_RESULT" : "RI_RESULT";
+        String snField = "S".equals(inspOrigin) ? "SRCSN" : "RISN";
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append( " SELECT COUNT(*) \n" );
+        sql.append("FROM " + resultTable + " RES \n");
+        joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", buList.get(0));
+        query.setParameterList("buList", buList);
+        query.setParameter("risn", risn);
+
+        Long response = Long.valueOf(((Integer)query.uniqueResult()).longValue());
+        return response;
+    }
+
+    private void joinPortionOfGetCritariaListSQL(StringBuilder sql, String riCommCritTable, String snField) {
+        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES." + snField + " \n");
+        sql.append("    AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN \n");
+        sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV \n");
+        sql.append("    AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER \n");
+        sql.append("    AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN " + riCommCritTable + " ON " + riCommCritTable + ".CRIT_CODE = RES.CRIT_CODE \n");
+        sql.append("    AND " + riCommCritTable + ".CRIT_REV = RES.CRIT_REV \n");
+        sql.append("    AND " + riCommCritTable + ".BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN \n");
+        sql.append("    AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
+        sql.append("WHERE RES.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND RES." + snField + " = :risn \n");
+
+    }
+
     @Transactional
     public List<RiRecord> getRiRecords(List<String> buList, String receiverNum, String partNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -4382,5 +4415,4 @@ public class ReceivingDAO extends BaseDAO {
         }
         return queryList(RiRecord.class, conditions);
     }
-
 }

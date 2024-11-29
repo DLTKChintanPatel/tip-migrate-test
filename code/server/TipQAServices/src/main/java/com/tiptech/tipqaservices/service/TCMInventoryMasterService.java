@@ -2473,10 +2473,6 @@ public class TCMInventoryMasterService {
                     existingMemoText = existingMemoText.concat(req.getMassComments());
                     long mtsn = memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
                     inventory.setCommentMtsn(mtsn);
-                    
-                    if (!isNull(req.getRemainingContainerQtyUpdate()) || !BigDecimal.ZERO.equals(req.getRemainingContainerQtyUpdate())) {
-                        inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getMassComments()));
-                    }
                 }
 
                 if(!isNull(req.getAttachmentGroup()) && req.getAttachmentGroup() > 0 ){
@@ -2498,6 +2494,10 @@ public class TCMInventoryMasterService {
                     copyAttachmentReq.setCopyToAttachmentDTO(copyToAttachmentDTO);
                     Long  newAttachment = attachmentService.copyAttachments(copyAttachmentReq);
                     inventory.setAttachmentGrp(newAttachment);
+                }
+
+                if (shouldUpdateReasonForAdjustment(req.getRemainingContainerQtyUpdate(), req.getNewRemainingContainerQty(), req.getMassReasonForAdjustmentOfContainerQty())) {
+                    inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getMassReasonForAdjustmentOfContainerQty()));
                 }
 
                 if ("T".equals(req.getClearPreReleaseNumber())){
@@ -2528,6 +2528,10 @@ public class TCMInventoryMasterService {
         }
         response.setUpdatedInfo(updatedInfo);
         return response;
+    }
+
+    private boolean shouldUpdateReasonForAdjustment (BigDecimal updatedRemainingContainerQty, BigDecimal newContainerQty, String reason) {
+        return (!isNull(updatedRemainingContainerQty) || !isNull(newContainerQty)) && !isNullorEmpty(reason);
     }
     
     private String getHtmlRemovedReasonForAdjustment(String comment) {

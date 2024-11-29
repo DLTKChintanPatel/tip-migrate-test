@@ -51,6 +51,7 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     private Date newStorageLifeExpirationDate;
     private Long newRemainingHandlingLifeMinutes;
     private Long remainingHandlingLifeMinutesUpdate;
+    private String massReasonForAdjustmentOfContainerQty;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -210,5 +211,13 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setRemainingHandlingLifeMinutesUpdate(Long remainingHandlingLifeMinutesUpdate) {
         this.remainingHandlingLifeMinutesUpdate = remainingHandlingLifeMinutesUpdate;
+    }
+
+    public String getMassReasonForAdjustmentOfContainerQty() {
+        return massReasonForAdjustmentOfContainerQty;
+    }
+
+    public void setMassReasonForAdjustmentOfContainerQty(String massReasonForAdjustmentOfContainerQty) {
+        this.massReasonForAdjustmentOfContainerQty = massReasonForAdjustmentOfContainerQty;
     }
 }
