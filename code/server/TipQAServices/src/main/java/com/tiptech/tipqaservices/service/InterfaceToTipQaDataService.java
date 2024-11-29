@@ -11224,11 +11224,11 @@ stgSpecificCriteria.getSiteCode() : null,
         Long receivedQuantity;
         List<StgSerialNum> stgSerialNums;
 
-        if("T".equals(stgReceiver.getIsSerialized()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
+        if("T".equals(stgReceiver.getIsSerialControlled()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
             stgSerialNums = stgSerialNumDAO.getSerialNumList(stgReceiver.getReceiverNum(), businessUnit);
             if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
                 return false;
-            } else if("T".equals(stgReceiver.getIsSerialized())) {
+            } else if("T".equals(stgReceiver.getIsSerialControlled())) {
                 receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
             } else {
                 receivedQuantity = stgSerialNums.stream()
