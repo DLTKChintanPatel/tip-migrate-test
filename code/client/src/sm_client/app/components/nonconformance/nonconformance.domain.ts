@@ -197,6 +197,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     pageCount?: number;
     totalCount?: number;
 	isPivotGridUpdated?: boolean;
+    ncListForDownload: NcSQMListDTO[];
 
     constructor () {
         super();
