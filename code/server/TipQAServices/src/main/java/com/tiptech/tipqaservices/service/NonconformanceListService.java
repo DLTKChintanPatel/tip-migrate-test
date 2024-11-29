@@ -1108,10 +1108,6 @@ public class NonconformanceListService {
             totalCount = entry.getKey();
             ncRecords = entry.getValue();
         }
-
-        for (NcSQMListDTO ncRecord : ncRecords) {
-            System.out.println("HABIB NCSN: " + ncRecord.getNcsn());
-        }
         response.setTotalCount(totalCount);
 
         logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));

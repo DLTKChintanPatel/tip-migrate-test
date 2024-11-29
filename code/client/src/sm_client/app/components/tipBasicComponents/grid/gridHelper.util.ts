@@ -334,7 +334,7 @@ export class GridHelper extends TipDxListHelper{
                     applyNegation(item[1]);
                     item.shift(); // Remove the "!" operator
                 } else {
-                    applyNegation(filter[i + 1]);    
+                    applyNegation(filter[i + 1]);
                 }
             }
         }
