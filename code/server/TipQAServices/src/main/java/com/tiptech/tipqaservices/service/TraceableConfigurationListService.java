@@ -457,27 +457,16 @@ public class TraceableConfigurationListService {
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
-        List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(req.getPartNumber(), req.getSerialNumber(), req.getBusinessUnit());
+        List<String> relatedBusinessUnits = businessUnitService.getRelatedBusinessUnits(req.getBusinessUnit());
         List<String> lotCodes = new ArrayList<>();
-        response.setLotCodes(lotCodes);
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
-        ValidationType validateSn = !isNullorEmpty(snSetup.getCnfgLSnValidate()) ? ValidationType.fromString(snSetup.getCnfgLSnValidate()) : ValidationType.Off;
-        boolean foundSn = false;
-        if (gSerialAssignRecords.size() > 1 && "F".equals(snSetup.getAllowDupLl())) {
-            response.setMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS");
-            return response;
-        }
-        if (!gSerialAssignRecords.isEmpty()) {
-            foundSn = true;
-            SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getPartNumber(), req.getSerialNumber(), false);
-            if (!isNull(snUpperLevel) && !isNullorEmpty(snUpperLevel.getUlLotCode())) {
-                lotCodes.add(snUpperLevel.getUlLotCode());
-            }
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(relatedBusinessUnits, req.getPartNumber(), req.getSerialNumber(), false);
+        if (!isNull(snUpperLevel) && !isNullorEmpty(snUpperLevel.getUlLotCode())) {
+            lotCodes.add(snUpperLevel.getUlLotCode());
         }
         if (lotCodes.isEmpty() && "T".equals(snSetup.getUseSnFromRi())) {
-            List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(req.getBusinessUnit(), req.getSerialNumber(), req.getPartNumber());
+            List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(relatedBusinessUnits, req.getSerialNumber(), req.getPartNumber());
             if (!riTransactList.isEmpty()) {
-                foundSn = true;
                 String lotCode = null;
                 Date riTransactDate = null;
                 for (RiTransact riTransact : riTransactList) {
@@ -491,13 +480,7 @@ public class TraceableConfigurationListService {
                 }
             }
         }
-        if(!foundSn) {
-            if(ValidationType.Lookup.equals(validateSn)) {
-                response.setMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION_YES_NO");
-            } else if(ValidationType.Validation.equals(validateSn) || ValidationType.NullAllow.equals(validateSn)) {
-                response.setMessage("INVALID_PART_NUMBER_SERIAL_NUMBER_COMBINATION");
-            }
-        }
+        response.setLotCodes(lotCodes);
         return response;
     }
 
@@ -524,7 +507,7 @@ public class TraceableConfigurationListService {
                 currentList.remove(item);
                 if (!prevSet.contains(item)) {
                     prevSet.add(item);
-                    snUpperLevel = itemDAO.getSnUpperLevel(session, item.getRight(), item.getLeft(), item.getMiddle(), false);
+                    snUpperLevel = itemDAO.getSnUpperLevel(session, List.of(item.getRight()), item.getLeft(), item.getMiddle(), false);
                     if (!isNull(snUpperLevel)) {
                         lowerLevels = itemDAO.getSnLowerLevel(session, req.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnitList, null);
                         SnUpperLevel newSnUpperLevel = new SnUpperLevel();
@@ -4058,7 +4041,7 @@ public class TraceableConfigurationListService {
             GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(requestDTO.getUlSerialNumber(), requestDTO.getUlPartNumber(), businessUnit);
             if(isNull(gSerialAssign)) {
                 if(snSetup.getUseSnFromRi().equals("T")) {
-                    List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(businessUnit, requestDTO.getUlSerialNumber(), requestDTO.getUlPartNumber());
+                    List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(List.of(businessUnit), requestDTO.getUlSerialNumber(), requestDTO.getUlPartNumber());
                     if(riTransactList != null && !riTransactList.isEmpty()) {
                         isMatchFound = true;
                     }
@@ -5458,7 +5441,7 @@ public class TraceableConfigurationListService {
 
     public ValidateInventoryForSingleUseItemNumberResponseDTO validateLowerTcForSingleUseItemNumber(ValidateInventoryForSingleUseItemNumberRequestDTO request) {
         ValidateInventoryForSingleUseItemNumberResponseDTO response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
-        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getRelatedBusinessUnits(request.getBusinessUnit());
         GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
         List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
         if(!isNull(itemMasterExt) && "T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {

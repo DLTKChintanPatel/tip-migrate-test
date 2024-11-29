@@ -97,6 +97,9 @@ import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufa
 import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getSplitterSettingsRequestDTO.model";
 import { SplitterSettingsDTO } from "../../common/dataservice/dto/splitterSettingsDTO.model";
 import { ValidateUserSkillsResponseDTO } from "../../common/dataservice/dto/validateUserSkillsResponseDTO.model";
+import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
+import { TCMInventoryListFindFormResponseDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormResponseDTO.model";
+import { TraceableConfigurationLotCodeResponseDTO } from "../../common/dataservice/dto/traceableConfigurationLotCodeResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -352,7 +355,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body));
     }
 
-    findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO) {
+    findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO): Observable<TCMInventoryListFindFormResponseDTO> {
         return this.angularDataService.findInventoryItemNumberList(params);
     }
 
@@ -476,8 +479,8 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getInventoryList(params).pipe(map(response => response.body));
     }
 
-    lookupLotCode (params: TraceableConfigurationLotCodeRequestDTO, hideLoadPanel: boolean = false) {
-        return this.angularDataService.lookupLotCode(params).pipe(map(response => response.body));
+    lookupLotCode (params: TraceableConfigurationLotCodeRequestDTO, hideLoadPanel: boolean = false): Observable<TraceableConfigurationLotCodeResponseDTO> {
+        return this.angularDataService.lookupLotCode(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
     //TODO: migration: double check while using the method
@@ -1158,7 +1161,7 @@ export class ShopFloorExecutionService {
     }
 
     // merge problem?
-    getLowerLevelGridColumns(self: any, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
+    getLowerLevelGridColumns(self: ShopFloorExecutionComponent, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
         let lang: Map<string, string> = self.vari[0];
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
@@ -1291,6 +1294,12 @@ export class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
+                "dataField":    'receiverNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang["RECEIVER_NUMBER"]
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": userCanEdit,
                 "caption":      lang["WORK_ORDER"]
@@ -1310,7 +1319,7 @@ export class ShopFloorExecutionService {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                     if (newValue !== old) {
-                        self.traceabilityEdited = true;
+                        self.isTcLowerUpdated = true;
                         if (newValue === 'F') {
                             rowData.softwareType = 'N';
                         }
@@ -1357,7 +1366,7 @@ export class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang["SHELF_LIFE_WIP_EXPIRATION"],
