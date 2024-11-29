@@ -584,15 +584,15 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     private void setMethodInCriteriaList(List<RiCriteria> riCriteriaList, List<String> businessUnitList) {
-        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI");
-        if(!isNull(samplePlans)) {
-            Map<String, String> planNameMap = new HashMap<>();
-            samplePlans.forEach(plans -> {
-                planNameMap.put(plans.getPlanCode(), plans.getPlanName());
-            });
-            riCriteriaList.forEach( criteria -> {
-                criteria.setMethod(generateMethod(criteria.getPlanCode(), planNameMap.get(criteria.getPlanCode())));
-            });
+        if(!isNull(riCriteriaList) && !riCriteriaList.isEmpty()) {
+            List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI");
+            if(!isNull(samplePlans) && !samplePlans.isEmpty()) {
+                Map<String, String> planNameMap = samplePlans.stream()
+                        .collect(Collectors.toMap(GSamplePlans::getPlanCode, GSamplePlans::getPlanName));
+                riCriteriaList.forEach( criteria -> {
+                    criteria.setMethod(generateMethod(criteria.getPlanCode(), planNameMap.get(criteria.getPlanCode())));
+                });
+            }
         }
     }
 
@@ -608,7 +608,8 @@ public class ReceivingInspectionCodeMaintenanceService {
     private String generateMethod(String planCode, String planName) {
         if(!isNullorEmpty(planCode) && !isNullorEmpty(planName)) {
             return planCode + " - " + planName;
-        } else if(!isNullorEmpty(planCode)) {
+        }
+        if(!isNullorEmpty(planCode)) {
             return planCode;
         }
         return "";
