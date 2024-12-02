@@ -484,7 +484,7 @@ public class SnProcDAO extends BaseDAO {
         }
 
         sb.setLength( 0 );
-        sb.append( "select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB " );
+        sb.append( "select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB, op.OPERATION_STATUS, op.WORK_CENTER " );
         sb.append( "from G_WORK_ORDER_OPERATION_STEPS op " );
         sb.append( "where STEP_SN in ( " );
         sb.append( "  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos " );
@@ -494,7 +494,7 @@ public class SnProcDAO extends BaseDAO {
         sb.append( "    and (ROUTE_REV <= " ).append( revision ).append( ") " );  // couldn't get this to bind as a param... why?
         sb.append( "    group by GROUP_ID) " );
         sb.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A') " );
-        sb.append( "and op.OPERATION_STATUS in ('S','W') " );
+        sb.append( "and op.WORK_ORDER = :WORK_ORDER " );
         sb.append( "order by STEP_ORDER, STEP_ORDER_SUB " );
 
         NativeQuery opQuery = session.createNativeQuery( sb.toString() );
@@ -1128,6 +1128,7 @@ public class SnProcDAO extends BaseDAO {
         String nextOp = "";
         long nextStepOrder = 0L;
         long nextStepOrderSub = 0L;
+        String nextWorkCenter = null;
 
         if ( !isNull( gOperation ) ) {
             //opCode = gOperation.getOperationCode();
@@ -1141,6 +1142,7 @@ public class SnProcDAO extends BaseDAO {
             nextOp = nextStep.getOperationCode();
             nextStepOrder = nextStep.getStepOrder();
             nextStepOrderSub = nextStep.getStepOrderSub();
+            nextWorkCenter = nextStep.getWorkCenter();
         }
 
         try {
@@ -1186,6 +1188,7 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurrRecord.setNextOperation( nextOp );
                     snTransCurrRecord.setNextOperationStepOrder( nextStepOrder );
                     snTransCurrRecord.setNextOperationStepOrderSub( nextStepOrderSub );
+                    snTransCurrRecord.setNextWorkCenter(nextWorkCenter);
                     if(revision == 0){
                         snTransCurrRecord.setOperresp(loginId);
                         snTransCurrRecord.setWorkShift(workShift);
@@ -2422,6 +2425,7 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setWhoModified(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
+        snTransCurr.setNextWorkCenter(nextOp.getWorkCenter());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         if (EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue().equals(nextOp.getOperationCode())
                 || isNullorEmpty(nextOp.getOperationCode())) {
@@ -2502,12 +2506,17 @@ public class SnProcDAO extends BaseDAO {
         
 //        nextOpStepOrder = 0L;
 //        nextOpStepOrderSub = 0L;
-        
-        if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
+        operationSteps = this.getNextOperations(aRequest, overrideWorkOrder);
+        OperationStepDTO currentOperation = operationSteps.stream().filter(operation -> Objects.equals(aRequest.getOperationCode(), operation.getOperationCode()) &&
+                (isNull(aRequest.getStepOrder()) || Objects.equals(aRequest.getStepOrder(), operation.getStepOrder())) &&
+                (isNull(aRequest.getStepOrderSub()) || Objects.equals(aRequest.getStepOrderSub(), operation.getStepOrderSub()))).findFirst().orElse(null);
+        if (!isNull(currentOperation) && "C".equals(currentOperation.getOperationStatus())) {
+            return operationSteps.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())).findFirst().orElse(new OperationStepDTO());
+        } else if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
             if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
                 result.setOperationCode("IN STOCK");
             } else {
-                operationSteps = this.getNextOperations(aRequest, overrideWorkOrder);
+
                 if (operationSteps.isEmpty()) {
                     result.setOperationCode("NOWO FOUND");
                 } else {
