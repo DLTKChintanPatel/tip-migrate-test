@@ -4598,7 +4598,7 @@ public class InterfaceToTipQaDataService {
                                         "DOES_CONFIG_EXIST")).intValue() : 0;
                             }
                             if (configExist > 0) {
-                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(transTmp.getBusinessUnit(),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
+                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(List.of(transTmp.getBusinessUnit()),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
                                 agentLog.addNextAgentLog(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format(
                                                 "Duplicate Traceable Configuration exist for Part Number %s, Work Order %s, for Serial Number %s",

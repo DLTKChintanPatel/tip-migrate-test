@@ -34,6 +34,7 @@ import { isValueInList } from '../utils/listUtils';
 import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
 import { NotificationService } from '../common/notification/notification.service';
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
 
 
 export type StateTransitionInfo = {
@@ -1976,8 +1977,8 @@ class BaseComponentController {
         }
    }
 
-   showMessageBox(message: string, option: string): Promise<string> {
-       return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option);
+   showMessageBox(message: string, modalMode: string): Promise<string> {
+       return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), modalMode);
    }
 
    manageSubscription(topic: string , scope: any, topicSubscribers: any[], notificationService: NotificationService) {
@@ -1989,6 +1990,30 @@ class BaseComponentController {
             }
             topicSubscribers.push({topic, scope});
             notificationService.subscribe(topic, scope);
+        }
+    }
+
+    suppressDuplicateSerials(sourceSerialList: string[], originalSerialGridData: TraceableElementDTO[]): void {
+        let supressedSerialList: string[] = [];
+        let validSerialList: Set<string> = new Set();
+    
+        for (let i = 0; i < sourceSerialList.length; i++) {
+            if(originalSerialGridData.some(item => item.serialNumber === sourceSerialList[i])
+            || validSerialList.has(sourceSerialList[i])) {
+                supressedSerialList.push(sourceSerialList[i]);
+            } else {
+                validSerialList.add(sourceSerialList[i]);
+            }
+        }
+    
+        sourceSerialList.splice(0, sourceSerialList.length, ...validSerialList);
+    
+        if (supressedSerialList.length > 0 ) {
+            let suppressMessage: string = this.vari[0].THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED;
+            let suppressedSerials: string = supressedSerialList.join(", ");
+
+            suppressMessage = suppressMessage.replace("%1%", suppressedSerials);
+            this.tipSharedService.messageDialogBoxService.show(suppressMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }
