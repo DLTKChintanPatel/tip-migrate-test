@@ -351,7 +351,7 @@ export class GridComponent implements OnInit, OnChanges {
 	getPaginatedListGridSelectionConfigs<T>(params: TipGridConfigPreparationParams, superOnContentReady: Function): TipGridConfig<T> {
 		const gridConfig: TipGridConfig<T> = {
 			"onRowClick": (e) => this.paginatedListGridRowClickHandler(e),
-			"onSelectionChanged": (e) => this.paginatedListGridSelectionChangeHandler(e, params.onSelectionChangedFunc),
+			"onSelectionChanged": (e) => this.paginatedListGridSelectionChangeHandler(e),
 			"onContentReady": (e) => this.paginatedListGridContentReadyHandler(e, superOnContentReady),
 		}
 
@@ -395,7 +395,7 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 	}
 
-	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent, onSelectionChangedFunc: Function): void {
+	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('onSelectionChanged', e);
 
 		const deselectedRowIndexes = this.getRowIndexesByRowKeys(e.currentDeselectedRowKeys);
@@ -412,10 +412,6 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 
 		selectedRowIndexesInPage.set(currentPageIndex, currentPageSelectedRowIndexes);
-
-		if (onSelectionChangedFunc) {
-			onSelectionChangedFunc(e);
-		}
 	}
 
 	selectGridRowsByIndex(selectedRowIndexes: number[], keepPreviousSelections?: boolean, navigateToRecord?: boolean): void {
