@@ -7,8 +7,8 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
     EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
-import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
-import DevExpress from "devextreme";
+import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
+import { GridHelper } from "./gridHelper.util";
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
     id?: string;
@@ -175,4 +175,30 @@ export type TipGridConfig<TRowData> = {
 export type TipGridDropdownDTO = {
     "key": string,
     "value": string
+}
+
+export type TipGridRowCickTrackerType = {
+	"clickTimerId"?: number,
+	"lastRowClickedId"?: number,
+}
+
+export type TipGridConfigPreparationParams = {
+	"dataSource": any, 
+	"gridContainer"?: string, 
+	"gridHelper"?: GridHelper,
+	"isListGrid"?: boolean,
+	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
+	"onSelectionChangedFunc"?: (event: SelectionChangedEvent) => void,
+}
+
+export type TipPaginatedGridStateInfo = {
+	"currentPageIndex"?: number,
+    "pageSize"?: number,
+    "pageCount"?: number,
+    "totalCount"?: number,
+	"pageData"?: Map<number, any[]>,
+	"selectedRowIndexesInPage"?: Map<number, number[]>,
+	"selectedHeaderRowPageIndex"?: number,
+	"selectedHeaderRowIndex"?: number,
+	"shouldUpdateSelectionOnNextLoad"?: boolean,
 }
