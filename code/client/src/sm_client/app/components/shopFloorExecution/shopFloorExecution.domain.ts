@@ -20,7 +20,7 @@ import {
     SfeTipQaUiElement,
     SetWorkingQuantityParam,
     SfeTimeLapseBatchSelectListRecordDTO,
-    SfeTcLowerLevel
+    TcLowerLevel
 } from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
@@ -428,8 +428,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     showDataCapture?: boolean = false;
 
-    tcLowerLevelList: SfeTcLowerLevel[];
-    tcLowerLevelListCopy: SfeTcLowerLevel[];
+    tcLowerLevelList: TcLowerLevel[];
+    tcLowerLevelListCopy: TcLowerLevel[];
     firstPaneSize: number;
     secondPaneSize: number;
 

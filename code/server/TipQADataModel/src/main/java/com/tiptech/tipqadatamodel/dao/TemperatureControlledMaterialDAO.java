@@ -467,7 +467,15 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
-        return session == null ? querySingle(TCMInventoryStatus.class, conditions) : querySingle(session, TCMInventoryStatus.class, conditions);
+        List<TCMInventoryStatus> inventoryStatusList =  session == null ?
+                queryList(TCMInventoryStatus.class, conditions) :
+                queryList(TCMInventoryStatus.class, conditions, session);
+        if (inventoryStatusList.isEmpty()) {
+            return null;
+        }
+        return inventoryStatusList.stream()
+                .filter(x -> x.getBusinessUnit().equals(buList.get(0)))
+                .findFirst().orElse(inventoryStatusList.get(0));
     }
     
     public TcmTransaction getTcmOutTransactionRecordByInvetoryNumber(String inventoryItemNumber, List<String> buList) {
@@ -518,7 +526,15 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
-        return session == null ? querySingle(TcmTransaction.class, conditions) : querySingle(session, TcmTransaction.class, conditions);
+        List<TcmTransaction> transactionList =  session == null ?
+                queryList(TcmTransaction.class, conditions) :
+                queryList(TcmTransaction.class, conditions, session);
+        if (transactionList.isEmpty()) {
+            return null;
+        }
+        return transactionList.stream()
+                .filter(x -> x.getBusinessUnit().equals(buList.get(0)))
+                .findFirst().orElse(transactionList.get(0));
     }
 
     public void saveOrUpdateTcmTransactionRecord(TcmTransaction transactionRecord, boolean isRecordNew) {

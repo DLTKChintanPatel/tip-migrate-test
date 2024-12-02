@@ -3130,9 +3130,9 @@ public class ReceivingInspectionService {
                 }
                 if(!isNewCriteria) {
                     copyProperties(riSrcResult, receiverResult, PropertyHelper.getNullPropertyNames(riSrcResult));
-                }
-                if(shouldPopulateAdditionalCrit) {
-                    fetchedReceiverResultPkList.add(riSrcResult.getRiSrcResultPk());
+                    if(shouldPopulateAdditionalCrit) {
+                        fetchedReceiverResultPkList.add(riSrcResult.getRiSrcResultPk());
+                    }
                 }
             } else {
                 receiverResult = new RiResult();
@@ -3143,9 +3143,9 @@ public class ReceivingInspectionService {
                 }
                 if(!isNewCriteria) {
                     copyProperties(riResult, receiverResult, PropertyHelper.getNullPropertyNames(riResult));
-                }
-                if(shouldPopulateAdditionalCrit) {
-                    fetchedReceiverResultPkList.add(riResult.getRiResultPk());
+                    if(shouldPopulateAdditionalCrit) {
+                        fetchedReceiverResultPkList.add(riResult.getRiResultPk());
+                    }
                 }
             }
             if(isNewCriteria) {
@@ -7150,7 +7150,11 @@ public class ReceivingInspectionService {
     public GetRiTransactListResponseDTO getRiTransactList(GetRiTransactListRequestDTO req) throws Exception {
         GetRiTransactListResponseDTO response = new GetRiTransactListResponseDTO();
         Session session = sessionFactory.getCurrentSession();
-        List<RiTransact> riTransactList = receivingDAO.getRiTransactList(session, req.getReceiverNum(), req.getBusinessUnit());
+        List<String> buList = List.of(req.getBusinessUnit());
+        if (req.isUseAllMbuCbu()) {
+            buList = businessUnitService.getRelatedBusinessUnits(session, req.getBusinessUnit());
+        }
+        List<RiTransact> riTransactList = receivingDAO.getRiTransactList(session, req.getPartNumber(), buList, req.getReceiverNum());
         response.setRiTransactList(riTransactList);
         return response;
     }
@@ -11109,7 +11113,16 @@ public class ReceivingInspectionService {
 
     public RiRecordResponseDTO getRiRecord(RiRecordRequestDTO request) {
         RiRecordResponseDTO response = new RiRecordResponseDTO();
-        response.setRiRecord(riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit(), "A"));
+        List<String> buList = List.of(request.getBusinessUnit());
+        if (request.isUseAllMbuCbu()) {
+            buList = businessUnitService.getRelatedBusinessUnits(request.getBusinessUnit());
+        }
+        List<RiRecord> riRecordList = receivingDAO.getRiRecords(buList, request.getReceiverNumber(), request.getPartNumber());
+        if (riRecordList.isEmpty()) {
+            response.setRiRecord(null);
+        } else {
+            response.setRiRecord(riRecordList.get(0));
+        }
         return response;
     }
 
