@@ -23,6 +23,7 @@ import { GtRrResults } from "src/sm_client/app/common/dataservice/domain/gtRrRes
 import lodash from "lodash";
 import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRrAnalysisReportRequestDTO";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'gage-rr',
@@ -103,7 +104,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
             $log.info("GageRRController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if (this.isNullOrUndefined(doLogout) ) {
+            if (isNullOrUndefined(doLogout) ) {
                 doLogout = true;
             }
             if (doLogout) {
