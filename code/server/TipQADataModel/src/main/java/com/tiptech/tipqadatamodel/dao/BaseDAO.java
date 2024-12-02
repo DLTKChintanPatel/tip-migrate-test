@@ -757,4 +757,19 @@ public class BaseDAO {
             }
         }
     }
+
+    public String getNotInClause(String property, List<?> values) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" ( \n");
+        if (property != null && values!= null && !values.isEmpty()) {
+            for (List<?> chunkList: ListUtils.partition(values, 999)) {
+                sql.append(" "+ property +" NOT IN (" + StringUtils.join(chunkList, ",") + ") AND \n");
+            }
+            sql.append(" 1 = 1 \n");
+        } else {
+            sql.append(" 1 = 1 \n");
+        }
+        sql.append(" ) \n");
+        return sql.toString();
+    }
 }
