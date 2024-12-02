@@ -72,7 +72,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
     saveDataToDb (isDeleting?: boolean, isReactivating?: boolean): void {
         $log.info( "saveDataToDb" );
-        if (this.domain.currentSelectedRecord && this.validFrequency()) {
+        if (this.domain.currentSelectedRecord && (isDeleting || isReactivating || this.validFrequency())) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.currentSelectedRecord.commentText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 this.domain.currentSelectedRecord.trainingText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.trainingText);
@@ -312,6 +312,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     }
 
     validFrequency(): boolean {
+        this.domain.currentSelectedRecord.frequency = this.domain.currentSelectedRecord.frequency ? Number(this.domain.currentSelectedRecord.frequency) : this.domain.currentSelectedRecord.frequency;
         if(this.domain.currentSelectedRecord.frequencyType != 'N' && !this.domain.currentSelectedRecord.frequency) {
              this.tipSharedService.messageDialogBoxService.show('PLEASE_ENTER_A_FREQUENCY', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
                 setTimeout(() => {
