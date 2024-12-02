@@ -1240,4 +1240,12 @@ public class NonconformanceListService {
         }
         return tabColNameMap;
     }
+
+    //TODO: Only Testing purpose. Remove this method.
+    public NcSQMListResponseDTO testingAPI(QueryRequestDTO request) throws Throwable {
+        List<NcSQMListDTO> list = nonconformanceListDAO.testingAPI(request);
+        NcSQMListResponseDTO response = new NcSQMListResponseDTO();
+        response.setNcList(list);
+        return response;
+    }
 }
