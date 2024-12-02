@@ -257,49 +257,23 @@
                             <button id='tcDetailButton26' class="btn btn-primary btn-sm btn-inline" type="button"
                                 [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly"
                                 (click)="completeTc()">{{vari[0].COMPLETE}}</button>
-                        </div>                    <!-- <div>
-                            <button id='tcDetailButton27' class="btn btn-primary btn-sm btn-inline" type="button" (click)="saveGridChanges()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].SAVE}}</button>
                         </div>
+    
                         <div>
-                            <button id='tcDetailButton28' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].CANCEL}}</button>
-                        </div> -->
-    
-                        <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
-    
-                        <div class="">
-                            <!-- <button id='tcDetailButton29' class="btn btn-default btn-sm" (click)="clickFirst()">
-                                <span class="glyphicon glyphicon-step-backward "></span>
-                            </button>
-                            <button id='tcDetailButton30' class="btn btn-default btn-sm" (click)="clickPrevious()">
-                                <span class="glyphicon glyphicon-backward "></span>
-                            </button>
-                            <button id='tcDetailButton31' class="btn btn-default btn-sm" (click)="clickNext()">
-                                <span class="glyphicon glyphicon-forward "></span>
-                            </button>
-                            <button id='tcDetailButton32' class="btn btn-default btn-sm" (click)="clickLast()">
-                                <span class="glyphicon glyphicon-step-forward "></span>
-                            </button> -->
                             <button id='tcDetailButton33' *ngIf="!massDataEntry" class="btn btn-default btn-md" [disabled]="isLowerLevelAddDisable()"  (click)="clickAddLower()">
                                 <span class="glyphicon glyphicon-plus"></span>
                             </button>
                             <button id='tcDetailButton34' class="btn btn-default btn-md" [disabled]="isLowerLevelDeleteDisable()"  (click)="clickDeleteLower()">
                                 <span class="glyphicon glyphicon-minus"></span>
                             </button>
-                            <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="!hasEditData() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">
+                            <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
                                 <span class="glyphicon glyphicon-ok"></span>
                             </button>
-                            <button id='tcDetailButton36' class="btn btn-default btn-md" (click)="cancelGridChanges()" [disabled]="!hasEditData() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">
+                            <button id='tcDetailButton36' class="btn btn-default btn-md" (click)="cancelGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
                                 <span class="glyphicon glyphicon-remove"></span>
                             </button>
-                            <button id='tcDetailButton37' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="hasEditData() || !haveChangesBeenMade || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">{{vari[0].CANCEL}}</button>
-                            <button id='tcDetailButton38' class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" [disabled]="hasEditData() || !haveChangesBeenMade || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">{{vari[0].APPLY}}</button>
-                        
-                            <!-- <button id='tcDetailButton39' class="btn btn-default btn-sm" [disabled]=""  (click)="clickSave()">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </button>
-                            <button id='tcDetailButton40' class="btn btn-default btn-sm" [disabled]=""  (click)="clickCancel()">
-                                <span class="glyphicon glyphicon-remove"></span>
-                            </button> -->
+                            <button id='tcDetailButton37' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].CANCEL}}</button>
+                            <button id='tcDetailButton38' class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].APPLY}}</button>
                         </div>
                 </div>
             </div>
@@ -321,10 +295,6 @@
                         {templateName: 'receiverNumberViewTemplate', template: receiverNumberViewTemplate}, 
                         {templateName: 'workOrderEditTemplate', template: workOrderEditTemplate},
                         {templateName: 'workOrderViewTemplate', template: workOrderViewTemplate}, 
-                        {templateName: 'shelfLifeWipExpirationEditTemplate', template: shelfLifeWipExpirationEditTemplate},
-                        {templateName: 'shelfLifeWipExpirationViewTemplate', template: shelfLifeWipExpirationViewTemplate}, 
-                        {templateName: 'shelfLifeExpirationEditTemplate', template: shelfLifeExpirationEditTemplate},
-                        {templateName: 'shelfLifeExpirationViewTemplate', template: shelfLifeExpirationViewTemplate}, 
                         {templateName: 'containerEditTemplate', template: containerEditTemplate},
                         {templateName: 'containerViewTemplate', template: containerViewTemplate}, 
                         {templateName: 'inventoryItemNumberEditTemplate', template: inventoryItemNumberEditTemplate},
@@ -369,37 +339,6 @@
             </div>
             <div class="modal-footer">
                 <button id='tcDetailButton43' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-<!-- General warning model -->
-<div class="modal2" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton44' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningMessageOk && warningMessageOk()" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes No warning model -->
-<div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessageYesNo}}
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton45' type="button" class="btn btn-default" data-dismiss="modal" (click)="clickNo()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
-                <button id='tcDetailButton46' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickYes()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
             </div>
         </div>
     </div>
@@ -475,21 +414,6 @@
             <div class="modal-footer">
                 <button id='tcDetailButton52' type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 <button id='tcDetailButton53' type="button" class="btn btn-sm btn-primary" (click)="validateUserPassword()">{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- continue model -->
-<div class="modal" #continueMessageTcDetail id="continueMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton54' type="button" class="btn btn-primary" (click)="modelContinue()" data-dismiss="modal" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
-                <button id='tcDetailButton55' type="button" class="btn btn-primary" (click)="modelCancel()" data-dismiss="modal" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -1434,8 +1358,11 @@
 </div>
 
 
-<!-- <tipuidform *ngIf="findFormLoaded.uid" lang="vari[0]" parentscope="vm"></tipuidform>
-<tipritraceselect *ngIf="findFormLoaded.riTraceSelect" lang="vari[0]" pagescope="vm"></tipritraceselect> -->
+<tip-ri-trace-select *ngIf="tipRiTraceSelectComponent.componentLoaded" [lang]="vari[0]"
+    (onOkClicked)="thisContext.tcDetailService.riTraceSelectGridClickOK($event, thisContext)"
+    (onCancelClicked)="thisContext.tcDetailService.riTraceSelectGridClickCancel($event, thisContext)"
+    (onEditReceiverNumber)="thisContext.tcDetailService.editReceiverNumber(thisContext)">
+</tip-ri-trace-select>
 
 <tip-uid-form [lang]="vari[0]" *ngIf="uidForm.componentLoaded"></tip-uid-form>
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
@@ -1459,10 +1386,9 @@
 
 <ng-template #llPartNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.llPartNumber" [maxLength]="20"
+        <dx-text-box [value]="options.value" [maxLength]="50"
                      [inputAttr]="{'style': 'text-transform: uppercase'}"
                      (onValueChanged)="partNumberValueChanged($event, options)"
-                     (onFocusOut)="partNumberFocusOut($event, options)"
                      >
         </dx-text-box>
         <i  *ngIf="gridCanEdit"
@@ -1482,7 +1408,8 @@
 <ng-template #traceCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.traceCode" [maxLength]="20"
+            [value]="options.value" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="traceCodeValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1498,7 +1425,8 @@
 <ng-template #inventoryItemNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.inventoryItemNumber" [maxLength]="20"
+            [value]="options.value" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1513,39 +1441,8 @@
 <ng-template #containerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box
-            [value]="options.data.container" [maxLength]="20"
+            [value]="options.value" [maxLength]="50"
             (onValueChanged)="containerValueChanged($event, options)"
-        ></dx-text-box>
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeExpirationEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.shelfLifeExpiration" [maxLength]="20"
-            (onValueChanged)="shelfLifeExpirationValueChanged($event, options)"
-        ></dx-text-box>
-    </div>
-</ng-template>
-
-
-<ng-template #shelfLifeWipExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeWipExpirationEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.shelfLifeWipExpiration" [maxLength]="20"
-            (onValueChanged)="shelfLifeWipExpirationValueChanged($event, options)"
         ></dx-text-box>
     </div>
 </ng-template>
@@ -1564,10 +1461,9 @@
 <ng-template #workOrderEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.workOrder" [maxLength]="20"
+            [value]="options.value" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="workOrderValueChanged($event, options)"
-            (onFocusOut) = "workOrderFocusOut($event,options)"
         ></dx-text-box>
         <i  *ngIf="gridCanEdit"
             class="fa fa-ellipsis-v pull-right form-control-feedback"
@@ -1591,10 +1487,9 @@
 <ng-template #receiverNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.receiverNumber" [maxLength]="20"
+            [value]="options.value" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="receiverNumberValueChanged($event, options)"
-            (onFocusOut) ="receiverNumberFocusOut($event,options)"
         ></dx-text-box>
         <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
@@ -1614,7 +1509,7 @@
     <div class="cell-findform-editbox"
     [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByUid, options.data.llComponentType)}">
         <dx-text-box 
-            [value]="options.data.storedUid" [maxLength]="20"
+            [value]="options.value" [maxLength]="90"
             (onValueChanged)="storedUidValueChanged($event, options)"
         ></dx-text-box>
     </div>

@@ -225,14 +225,14 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
-        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber, includeInactive);
+    public SnUpperLevel getSnUpperLevel(List<String> businessUnitList, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnitList, partNumber, serialNumber, includeInactive);
     }
 
-    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+    public SnUpperLevel getSnUpperLevel(Session session, List<String> businessUnitList, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
         List<String> status = new ArrayList<>();
@@ -243,11 +243,12 @@ public class ItemDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
         List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
-        if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
-            return snUpperLevelList.get(0);
-        } else {
+        if (snUpperLevelList.isEmpty()) {
             return null;
         }
+        return snUpperLevelList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0)))
+                .findFirst().orElse(snUpperLevelList.get(0));
     }
 
     @Transactional
@@ -795,7 +796,13 @@ public class ItemDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gItemMasterExtId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gItemMasterExtId"));
-        return querySingle(session, GItemMasterExt.class, conditions);
+        List<GItemMasterExt> gItemMasterExtList = queryList(GItemMasterExt.class, conditions, session);
+        if (gItemMasterExtList.isEmpty()) {
+            return null;
+        }
+        return gItemMasterExtList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnits.get(0)))
+                .findFirst().orElse(gItemMasterExtList.get(0));
     }
 
     @Transactional
@@ -1243,8 +1250,12 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevelList;
     }
 
-    @Transactional
     public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber, long ulsn) {
+        return getUlLlDupCount(serialNumber, List.of(businessUnit), partNumber, ulsn);
+    }
+
+    @Transactional
+    public BigDecimal getUlLlDupCount(String serialNumber, List<String> buList, String partNumber, long ulsn) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT COUNT(*) AS QTY ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L  ");
@@ -1252,7 +1263,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("  AND (U.ULSN = L.LL_ULSN)  ");
         sb.append("  AND (U.UL_REV = L.UL_REV)  ");
         sb.append("  AND (U.BUSINESS_UNIT = L.BUSINESS_UNIT)  ");
-        sb.append("  AND (U.BUSINESS_UNIT = :businessUnit)  ");
+        sb.append("  AND (U.BUSINESS_UNIT IN (:buList))  ");
         sb.append("  AND (U.R_STATUS = 'A')  ");
         sb.append("  AND (LL_PART_NUMBER = :llPartNumber) ");
         sb.append("  AND (U.ULSN <> :ulsn) ");
@@ -1260,7 +1271,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("llSerialNumber", serialNumber);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("buList", buList);
         query.setParameter("llPartNumber", partNumber);
         query.setParameter("ulsn", ulsn);
 //        BigDecimal dupCount = (BigDecimal) query.uniqueResult();

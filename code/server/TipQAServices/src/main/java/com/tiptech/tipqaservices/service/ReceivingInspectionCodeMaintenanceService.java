@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
@@ -572,9 +573,46 @@ public class ReceivingInspectionCodeMaintenanceService {
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
-                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
+
+        List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId());
+
+        setMethodInCriteriaList(riCriteriaList, businessUnitList);
+
+        response.setRiSpecCritList(riCriteriaList);
         return response;
+    }
+
+    private void setMethodInCriteriaList(List<RiCriteria> riCriteriaList, List<String> businessUnitList) {
+        if(!isNull(riCriteriaList) && !riCriteriaList.isEmpty()) {
+            List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI");
+            if(!isNull(samplePlans) && !samplePlans.isEmpty()) {
+                Map<String, String> planNameMap = samplePlans.stream()
+                        .collect(Collectors.toMap(GSamplePlans::getPlanCode, GSamplePlans::getPlanName));
+                riCriteriaList.forEach( criteria -> {
+                    criteria.setMethod(generateMethod(criteria.getPlanCode(), planNameMap.get(criteria.getPlanCode())));
+                });
+            }
+        }
+    }
+
+    private void setMethodInCriteria(RiCriteria riCriteria) {
+        if(!isNull(riCriteria) && !isNullorEmpty(riCriteria.getPlanCode())) {
+            GSamplePlans samplePlan = gSamplePlanDAO.getSamplePlan(riCriteria.getBusinessUnit(), riCriteria.getPlanCode());
+            if(!isNull(samplePlan)) {
+                riCriteria.setMethod(generateMethod(samplePlan.getPlanCode(), samplePlan.getPlanName()));
+            }
+        }
+    }
+
+    private String generateMethod(String planCode, String planName) {
+        if(!isNullorEmpty(planCode) && !isNullorEmpty(planName)) {
+            return planCode + " - " + planName;
+        }
+        if(!isNullorEmpty(planCode)) {
+            return planCode;
+        }
+        return "";
     }
 
     //API Call
@@ -778,6 +816,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteriaHist, true, null);  //Update RStatus and Mtsn in old record
             }
             riCriteria.setIsInstTextRevised("F");
+
+            setMethodInCriteria(riCriteria);
 
             request.setCritRecord(riCriteria);
 
