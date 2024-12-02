@@ -1977,8 +1977,8 @@ class BaseComponentController {
         }
    }
 
-   showMessageBox(message: string, option: string): Promise<string> {
-       return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option);
+   showMessageBox(message: string, modalMode: string): Promise<string> {
+       return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), modalMode);
    }
 
    manageSubscription(topic: string , scope: any, topicSubscribers: any[], notificationService: NotificationService) {
