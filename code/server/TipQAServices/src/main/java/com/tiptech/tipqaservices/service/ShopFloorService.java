@@ -2806,10 +2806,8 @@ public class ShopFloorService {
                     assignStep = step;
                     continue;
                 }
-                if(assignStep == null) {
-                    nextStep = step;
-                    break;
-                }
+                nextStep = step;
+                break;
             }
         }
 
@@ -2825,6 +2823,7 @@ public class ShopFloorService {
         long nextStepOrder = 0L;
         long nextStepOrderSub = 0L;
         long mfgPercentageCmplt = 0L;
+        String nextWorkCenter = null;
 
         if ( assignStep != null ) {
             op = assignStep.getOperationCode();
@@ -2858,6 +2857,7 @@ public class ShopFloorService {
             nextOp = nextStep.getOperationCode();
             nextStepOrder = nextStep.getStepOrder();
             nextStepOrderSub = nextStep.getStepOrderSub();
+            nextWorkCenter = nextStep.getWorkCenter();
         }
 
         serialUids(request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), aList, session);
@@ -2898,6 +2898,7 @@ public class ShopFloorService {
             transCurr.setNextOperation( nextOp );
             transCurr.setNextOperationStepOrder( nextStepOrder );
             transCurr.setNextOperationStepOrderSub( nextStepOrderSub );
+            transCurr.setNextWorkCenter(nextWorkCenter);
             transCurr = snProcDAO.saveSnTransCurr( transCurr, session, userInfo.getLoginId() );
 
             // build SN_TRANS_HIST
@@ -4249,6 +4250,7 @@ public class ShopFloorService {
         snTransCurrRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
         snTransCurrRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransCurrRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
+        snTransCurrRecord.setNextWorkCenter(request.getNextWoOperationStep().getWorkCenter());
         snTransCurrRecord.setLastOperation(request.getCurrentWoOperationStep().getOperationCode());
         snTransCurrRecord.setWhoModified(userInfo.getLoginId());
         snTransCurrRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
@@ -4891,6 +4893,7 @@ public class ShopFloorService {
         snTransHistRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
         snTransHistRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransHistRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
+        snTransHistRecord.setNextWorkCenter(request.getNextWoOperationStep().getWorkCenter());
         snTransHistRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
         snTransHistRecord.setOpdatetime(dateUtils.getCurrentUTCDate());
         snTransHistRecord.setOperation(request.getCurrentWoOperationStep().getOperationCode());
