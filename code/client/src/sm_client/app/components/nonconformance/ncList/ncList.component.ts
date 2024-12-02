@@ -405,7 +405,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			"gridContainer": this.ncListGridContainer,
 			"gridHelper": this.ncListGridHelper,
 			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
-			"onSelectionChangedFunc": (event) => this.onSelectionChangedProcess(event),
 		} as TipGridConfigPreparationParams;
 	}
 
@@ -441,6 +440,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			
             e.component.endUpdate();
         };
+
+		const superOnSelectionChanged = gridConfig.onSelectionChanged;
+		gridConfig.onSelectionChanged = (e) => {
+			superOnSelectionChanged(e);
+			this.onSelectionChangedProcess(e);
+		}
 
         gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);                
         gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);

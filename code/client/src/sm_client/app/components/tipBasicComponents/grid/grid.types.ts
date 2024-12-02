@@ -188,7 +188,6 @@ export type TipGridConfigPreparationParams = {
 	"gridHelper"?: GridHelper,
 	"isListGrid"?: boolean,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
-	"onSelectionChangedFunc"?: (event: SelectionChangedEvent) => void,
 }
 
 export type TipPaginatedGridStateInfo = {
