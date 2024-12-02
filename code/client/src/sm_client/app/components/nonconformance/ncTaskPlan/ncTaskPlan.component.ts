@@ -227,7 +227,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.ncPwAdmin = this.ncDomainData.ncPwadminObject;
         this.ncType = this.ncDomainData.ncTypeObject;
         this.ncRecord = this.ncDomainData.ncRecord;
-        if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
+		if(this.ncRecord.ncStatus == 'WCL'){
+            this.ncPwAdmin.allowTaskPlanSequence = "F";
+            this.ncPwAdmin.allowEditDescTaskPlan = "F";
+            this.ncPwAdmin.allowEditDispTaskInstructions = "F";
+            this.ncPwAdmin.allowEditDescTaskPlanTemp = "F";
+        }
+		if (!this.gridCanEdit || ['WCA', 'WCL', 'CLS'].includes(this.ncRecord.ncStatus) || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
             if(this.ncRecord.ncStatus != 'WCL' || !this.gridCanEdit) {
                 this.saveCancelDisable = true;
@@ -340,6 +346,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(params);
+        gridConfig.rowDragging.allowReordering = this.gridCanEdit && this.ncRecord.ncStatus !== 'WCL';
+
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox

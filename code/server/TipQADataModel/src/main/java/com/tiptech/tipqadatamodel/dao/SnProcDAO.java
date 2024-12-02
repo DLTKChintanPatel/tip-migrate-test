@@ -532,17 +532,24 @@ public class SnProcDAO extends BaseDAO {
             String partNumber,
             String businessUnit,
             String snSetUpSnUniqueOrSnPn ) {
+        return gSerialAssignExists( serialNum, partNumber, List.of(businessUnit), snSetUpSnUniqueOrSnPn);
+    }
 
+    public boolean gSerialAssignExists (
+            String serialNum,
+            String partNumber,
+            List<String> buList,
+            String snSetUpSnUniqueOrSnPn ) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 200 );
         sql.append( " SELECT G_SERIAL_ASSIGN_PK FROM G_SERIAL_ASSIGN " );
-        sql.append( " WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT = :BUSINESS_UNIT " );
+        sql.append( " WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT IN (:buList) " );
 //        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
         sql.append( " AND PART_NUMBER = :PART_NUMBER" );
 //        }
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "SERIALNUM", serialNum );
-        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "buList", buList );
 //        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
         query.setParameter( "PART_NUMBER", partNumber );
 //        }
@@ -703,13 +710,13 @@ public class SnProcDAO extends BaseDAO {
         return gSerialAssignAudit;
     }
 
-    public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination ( String partNumber, String serialNumber, String businessUnit ) {
+    public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination ( String partNumber, String serialNumber, List<String> businessUnitList ) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         List<GSerialAssign> gSerialAssign = queryList(GSerialAssign.class, conditions, session);
         return gSerialAssign;
@@ -1200,7 +1207,7 @@ public class SnProcDAO extends BaseDAO {
                     }
 
                     //get SN_UPPER_LEVEL TRANSACTION
-                    SnUpperLevel originalSnUpper = itemDAO.getSnUpperLevel( businessUnit, partNumberAssociatedToSerial, gSerialAssign.getSerialnum(), false);
+                    SnUpperLevel originalSnUpper = itemDAO.getSnUpperLevel( List.of(businessUnit), partNumberAssociatedToSerial, gSerialAssign.getSerialnum(), false);
                     SnUpperLevel newSnUpperLevel = new SnUpperLevel();
                     if ( originalSnUpper != null ) {
                         BeanUtils.copyProperties( originalSnUpper, newSnUpperLevel );

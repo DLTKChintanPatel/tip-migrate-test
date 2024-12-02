@@ -192,12 +192,10 @@ public class GHostTransDisp  extends DomainBase {
         this.ncsn = ncsn;
     }
 
-    @JsonIgnore
     public Long getgHostTransPk() {
         return gHostTransPk;
     }
 
-    @JsonIgnore
     public void setgHostTransPk(Long gHostTransPk) {
         this.gHostTransPk = gHostTransPk;
         if (!isNull(this.gHostTrans)) {

@@ -11,6 +11,9 @@ import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,7 +35,7 @@ import org.hibernate.query.NativeQuery;
  */
 @Repository(value = "RiCommCritDAO")
 @Transactional
-public class RiCommCritDAO {
+public class RiCommCritDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(RiCommCritDAO.class);
     
@@ -389,6 +392,45 @@ public class RiCommCritDAO {
         query.setParameter("critCode", critCode);
         response = query.list();
         
+        return response;
+    }
+
+    public List<RiCommCritHist> getRiCommCritHistList(long risn, List<String> critCodeList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<RiCommCritHist> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append( "SELECT A.BUSINESS_UNIT, A.CRIT_CODE, A.CRIT_REV, B.CRIT_SN, A.MEASUREMENT_TYPE, A.NUMBER_ROWS_PER_PIECE, A.PRELOAD_QTY_TYPE \n");
+        sql.append( "FROM RI_COMM_CRIT_HIST A \n");
+        sql.append( "INNER JOIN \n");
+        sql.append( "( \n");
+        sql.append( "    SELECT \n");
+        sql.append( "        CRIT_CODE, CRIT_REV, CRIT_SN \n");
+        sql.append( "    FROM RI_RESULT \n");
+        sql.append( "    WHERE \n");
+        sql.append( "        RI_RESULT.BUSINESS_UNIT = :businessUnit \n");
+        sql.append( "        AND RI_RESULT.RISN = :risn \n");
+        sql.append( "        AND " + getInClause("CRIT_CODE", critCodeList));
+        sql.append( ") B ON \n");
+        sql.append( "    A.CRIT_CODE = B.CRIT_CODE \n");
+        sql.append( "    AND A.CRIT_REV = B.CRIT_REV \n");
+        sql.append( "    ORDER BY B.CRIT_SN \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("risn", risn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> querylist = query.list();
+
+        for(Object obj[] : querylist) {
+            RiCommCritHist tempCrit = new RiCommCritHist();
+            tempCrit.setBusinessUnit((String) obj[0]);
+            tempCrit.setCritCode(!isNull(obj[1]) ? (String) obj[1] : null);
+            tempCrit.setCritRev(!isNull(obj[2]) ? ((BigDecimal) obj[2]).longValue() : null);
+            tempCrit.setCritSn(!isNull(obj[3]) ? ((BigDecimal) obj[3]).longValue() : null);
+            tempCrit.setMeasurementType(!isNull(obj[4]) ? (String) obj[4] : null);
+            tempCrit.setNumberRowsPerPiece(!isNull(obj[5]) ? ((BigDecimal) obj[5]).longValue() : null);
+            tempCrit.setPreloadQtyType(!isNull(obj[6]) ? (String) obj[6] : null);
+            response.add(tempCrit);
+        }
         return response;
     }
     

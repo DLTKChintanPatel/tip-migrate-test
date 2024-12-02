@@ -6470,11 +6470,12 @@ public class ShopFloorService {
     private boolean isSerialNumberFromHost(String serialNumber, String partNumber, String businessUnit) {
         List<GSerialAssign> gSerialAssignRecords = new ArrayList<>();
         List<RiTransact> riTransactList  = new ArrayList<>();
+        List<String> relatedBusinessUnits = businessUnitService.getRelatedBusinessUnits(businessUnit);
 
         boolean isSerialFromHost = false;
         if(!isNullorEmpty(serialNumber)) {
-            gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, businessUnit);
-            riTransactList = riTransactDAO.getRiTransactList(businessUnit, serialNumber, partNumber);
+            gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, relatedBusinessUnits);
+            riTransactList = riTransactDAO.getRiTransactList(relatedBusinessUnits, serialNumber, partNumber);
         }
 
         for(GSerialAssign gSerialAssign : gSerialAssignRecords) {
