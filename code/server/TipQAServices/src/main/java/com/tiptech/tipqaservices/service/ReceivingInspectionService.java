@@ -3130,9 +3130,9 @@ public class ReceivingInspectionService {
                 }
                 if(!isNewCriteria) {
                     copyProperties(riSrcResult, receiverResult, PropertyHelper.getNullPropertyNames(riSrcResult));
-                    if(shouldPopulateAdditionalCrit) {
-                        fetchedReceiverResultPkList.add(riSrcResult.getRiSrcResultPk());
-                    }
+                }
+                if(shouldPopulateAdditionalCrit && !isNull(riSrcResult)) {
+                    fetchedReceiverResultPkList.add(riSrcResult.getRiSrcResultPk());
                 }
             } else {
                 receiverResult = new RiResult();
