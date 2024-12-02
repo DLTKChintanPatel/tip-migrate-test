@@ -3079,9 +3079,9 @@ public class ReceivingInspectionService {
                 }
                 if(!isNewCriteria) {
                     copyProperties(riSrcResult, receiverResult, PropertyHelper.getNullPropertyNames(riSrcResult));
-                }
-                if(shouldPopulateAdditionalCrit) {
-                    fetchedReceiverResultPkList.add(riSrcResult.getRiSrcResultPk());
+                    if(shouldPopulateAdditionalCrit) {
+                        fetchedReceiverResultPkList.add(riSrcResult.getRiSrcResultPk());
+                    }
                 }
             } else {
                 receiverResult = new RiResult();
@@ -3091,9 +3091,9 @@ public class ReceivingInspectionService {
                 }
                 if(!isNewCriteria) {
                     copyProperties(riResult, receiverResult, PropertyHelper.getNullPropertyNames(riResult));
-                }
-                if(shouldPopulateAdditionalCrit) {
-                    fetchedReceiverResultPkList.add(riResult.getRiResultPk());
+                    if(shouldPopulateAdditionalCrit) {
+                        fetchedReceiverResultPkList.add(riResult.getRiResultPk());
+                    }
                 }
             }
             if(isNewCriteria) {
