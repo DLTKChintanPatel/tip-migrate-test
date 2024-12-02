@@ -8278,7 +8278,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                //angular.element('#sfeWarningMess');
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 if (message === "TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO"
                     || message === "TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO") {
                     this.recordTraceability();
@@ -8375,7 +8375,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     okRecordTraceability() {
         if (this.tcLowerLevelGrid.getGridInstance().hasEditData() || this.traceabilityEdited || !this.disableRecordTraceabilityApply()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            //angular.element('#sfeWarningMess');
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             hideModal("#recordTraceabilityModal");
             this.setFocusToBarcodeInput("barCodeInput");
