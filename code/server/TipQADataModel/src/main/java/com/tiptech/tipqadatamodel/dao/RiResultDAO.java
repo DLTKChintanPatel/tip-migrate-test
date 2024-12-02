@@ -503,7 +503,7 @@ public class RiResultDAO extends BaseDAO {
         sql.append("    AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' \n");
         sql.append("    AND RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN \n");
         sql.append("WHERE RES.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("    AND RES.RISN = :risn \n");
+        sql.append("    AND RES." + snField + "= :risn \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
