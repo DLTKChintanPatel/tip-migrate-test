@@ -4375,8 +4375,11 @@ public class ReceivingDAO extends BaseDAO {
         query.setParameterList("buList", buList);
         query.setParameter("risn", risn);
 
-        Long response = Long.valueOf(((Integer)query.uniqueResult()).longValue());
-        return response;
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            return ((BigDecimal) query.uniqueResult()).longValue();
+        } else {
+            return ((Integer) query.uniqueResult()).longValue();
+        }
     }
 
     private void joinPortionOfGetCritariaListSQL(StringBuilder sql, String riCommCritTable, String snField) {
