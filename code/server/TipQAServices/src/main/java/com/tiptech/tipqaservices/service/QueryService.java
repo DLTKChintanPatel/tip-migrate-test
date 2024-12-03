@@ -78,12 +78,9 @@ import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.DateUtils.getLastTimeOfDate;
 import static java.util.Map.entry;
 import static java.util.Objects.isNull;
-import static java.util.stream.Collectors.groupingBy;
-import static java.util.stream.Collectors.toList;
-import static org.apache.commons.collections4.CollectionUtils.collect;
-import static org.hibernate.internal.util.config.ConfigurationHelper.toMap;
 
 /**
  *
@@ -485,12 +482,15 @@ public class QueryService {
                 // opGroup: date, valueType: doubledate
                 ds = value.get(0).toString();
                 dres = df.parse(ds);
+                dres = dateUtils.convertToUTCTimezone(dres);
                 varCnt++;
                 key = keyBase + Integer.toString(varCnt);
                 dates.put(key, dres);
                 temp = ":" + key;
                 ds2 = value.get(1).toString();
                 dres2 = df.parse(ds2);
+                dres2 = getLastTimeOfDate(dres2);
+                dres2 = dateUtils.convertToUTCTimezone(dres2);
                 varCnt++;
                 key = keyBase + Integer.toString(varCnt);
                 dates.put(key, dres2);
@@ -719,15 +719,6 @@ public class QueryService {
         String template = op.getTemplate();
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
-
-        //converts datetime to date
-        if ("DATE_IS_BETWEEN".equals(op.getDisplayKey()) && value != null && value.size() > 0) {
-            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                template = template.replaceAll("col", "CAST(col AS DATE)");
-            } else {
-                template = template.replaceAll("col", "TRUNC(col)");
-            }
-        }
 
         // Do for Case insensitive query for summary field
         if ("SUMMARY".equals(field.getDisplayKey()) && value != null && value.size() > 0) {
