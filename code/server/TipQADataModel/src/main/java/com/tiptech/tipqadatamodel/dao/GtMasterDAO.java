@@ -868,6 +868,7 @@ public class GtMasterDAO extends BaseDAO {
         
         List<GtMasterDTO> records = new ArrayList<>();
 
+        sql.append("WITH GtMasterQuery AS ( ");
         gtMasterSelect( sql, limit);
         sql.append(", \n");
         sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
@@ -928,7 +929,14 @@ public class GtMasterDAO extends BaseDAO {
         if(!isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.GTYPE = :toolType \n" );
         }
+
+        sql.append(" )\n");
+        sql.append(" SELECT * FROM GtMasterQuery \n");
+        sql.append(" WHERE 1 = 1 \n");
         for(String crit : qOptions.getCriteria()) {
+            if(crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")){
+                crit = crit.replaceAll("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE");
+            }
             sql.append(crit);
             sql.append("\n");
         }
