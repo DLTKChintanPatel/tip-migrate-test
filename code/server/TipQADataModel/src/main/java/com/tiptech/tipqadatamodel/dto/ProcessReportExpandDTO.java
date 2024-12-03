@@ -32,6 +32,11 @@ public class ProcessReportExpandDTO {
     private List<CustomReportFieldDTO> custom5;
 
     private List<PopupReportDTO> popupList;
+    private List<MemoTextForReportDTO> descText1;
+    private List<MemoTextForReportDTO> descText2;
+    private List<MemoTextForReportDTO> descText3;
+    private List<MemoTextForReportDTO> descText4;
+    private List<MemoTextForReportDTO> descText5;
 
     public ProcessReportExpandDTO() {
     }
@@ -45,6 +50,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText1 = sect.getDescriptionText();
             this.attachmentNames1 = sect.getAttachmentNames();
             this.custom1 = sect.getCustomData();
+            this.descText1 = sect.getDescText();
         }
 
         sect = dto.getSectContent2();
@@ -53,6 +59,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText2 = sect.getDescriptionText();
             this.attachmentNames2 = sect.getAttachmentNames();
             this.custom2 = sect.getCustomData();
+            this.descText2 = sect.getDescText();
         }
 
         sect = dto.getSectContent3();
@@ -61,6 +68,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText3 = sect.getDescriptionText();
             this.attachmentNames3 = sect.getAttachmentNames();
             this.custom3 = sect.getCustomData();
+            this.descText3 = sect.getDescText();
         }
 
         sect = dto.getSectContent4();
@@ -69,6 +77,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText4 = sect.getDescriptionText();
             this.attachmentNames4 = sect.getAttachmentNames();
             this.custom4 = sect.getCustomData();
+            this.descText4 = sect.getDescText();
         }
 
         sect = dto.getSectContent5();
@@ -77,6 +86,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText5 = sect.getDescriptionText();
             this.attachmentNames5 = sect.getAttachmentNames();
             this.custom5 = sect.getCustomData();
+            this.descText5 = sect.getDescText();
         }
 
         this.setPopupList(dto.getPopupList());
@@ -254,5 +264,45 @@ public class ProcessReportExpandDTO {
 
     public void setCustom5(List<CustomReportFieldDTO> custom5) {
         this.custom5 = custom5;
+    }
+
+    public List<MemoTextForReportDTO> getDescText1() {
+        return descText1;
+    }
+
+    public void setDescText1(List<MemoTextForReportDTO> descText1) {
+        this.descText1 = descText1;
+    }
+
+    public List<MemoTextForReportDTO> getDescText2() {
+        return descText2;
+    }
+
+    public void setDescText2(List<MemoTextForReportDTO> descText2) {
+        this.descText2 = descText2;
+    }
+
+    public List<MemoTextForReportDTO> getDescText3() {
+        return descText3;
+    }
+
+    public void setDescText3(List<MemoTextForReportDTO> descText3) {
+        this.descText3 = descText3;
+    }
+
+    public List<MemoTextForReportDTO> getDescText4() {
+        return descText4;
+    }
+
+    public void setDescText4(List<MemoTextForReportDTO> descText4) {
+        this.descText4 = descText4;
+    }
+
+    public List<MemoTextForReportDTO> getDescText5() {
+        return descText5;
+    }
+
+    public void setDescText5(List<MemoTextForReportDTO> descText5) {
+        this.descText5 = descText5;
     }
 }
