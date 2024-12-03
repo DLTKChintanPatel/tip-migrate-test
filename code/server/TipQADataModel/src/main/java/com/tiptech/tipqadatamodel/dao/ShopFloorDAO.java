@@ -306,18 +306,19 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
         sb.append(" G_PROJECT.PROJECT_DESC, \n ");
         sb.append(" sth.NEXT_OPERATION, \n"); // sth = SERIAL_TRANS_HIST table
-        sb.append(" stc.LAST_OPERATION, \n"); // stc = SERIAL_TRANS_CURRENT table
-        sb.append(" stc.STEP_ORDER, \n");
-        sb.append(" stc.STEP_ORDER_SUB, \n");
-        sb.append(" stc.NEXT_OPERATION_STEP_ORDER, \n");
-        sb.append(" stc.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+        sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n");
         if (loadAdditionalField) {
             sb.append("  gwoos.STEP_SN, \n");
         }
         // open Nc Count
         sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
         sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
-        sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS \n" );
+        sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
 
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -696,7 +697,8 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setChangeCommentsMtsn(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
             index++;
             dto.setAttachGrpChangeComments(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
-
+            index ++;
+            dto.setNextWorkCenter((String) item[index]);
             response.add( dto );
         }
         return response;
@@ -767,7 +769,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_NUMBER, \n" );
-        sb.append( "G_PROJECT.PROJECT_DESC \n" );
+        sb.append( "G_PROJECT.PROJECT_DESC, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
@@ -904,6 +907,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setBusinessUnit((String) item[52]);
             dto.setRouteNumber(isNull(item[53]) ? 1L : ((BigDecimal) item[53]).longValue());
             dto.setProjectDesc((String) item[54]);
+            dto.setNextWorkCenter((String) item[55]);
             response.add( dto );
         }
 
@@ -2187,7 +2191,8 @@ public class ShopFloorDAO extends BaseDAO {
                 + "             AS PRIORITY,\n"
                 +"           SN_TRANS_HIST.BATCH_NUMBER,\n"
                 +"           SFE_WORK_ORDER_GROUPS.GROUP_NUMBER, \n"
-                +"           SN_TRANS_HIST.MFG_PCT_COMPLETE \n"
+                +"           SN_TRANS_HIST.MFG_PCT_COMPLETE, \n"
+                +"           SN_TRANS_HIST.NEXT_WORK_CENTER \n"
                 + "    FROM SN_TRANS_HIST SN_TRANS_HIST\n"
                 + "         LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n"
                 + "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n"
@@ -2338,6 +2343,7 @@ public class ShopFloorDAO extends BaseDAO {
             } else {
                 temp.setMfgPercentageCmplt(0L);
             }
+            temp.setNextWorkCenter((String) item[93]);
             response.add( temp );
         }
 
@@ -4493,7 +4499,8 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("STEP_ORDER, \n");
             sql.append("STEP_ORDER_SUB, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER, \n");
-            sql.append("NEXT_OPERATION_STEP_ORDER_SUB \n");
+            sql.append("NEXT_OPERATION_STEP_ORDER_SUB,  \n");
+            sql.append("NEXT_WORK_CENTER  \n");
             sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 " + lockString + "WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
             sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
             sql.append(")\n");
@@ -4504,7 +4511,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("GROUP BY sth2.WORK_ORDER, sth2.BUSINESS_UNIT)) \n");
             sql.append(") \n");
         } else {
-            sql.append("LEFT JOIN SNTransCurr stc ON stc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND stc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN SNTransCurr SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN SNTransHist sth ON sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
         }
 
