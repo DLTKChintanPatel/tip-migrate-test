@@ -239,7 +239,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
             $log.info('SI record added');
             this.domain.currentSelectedRI = arg.payload ?? {};
-            this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
             this.initializeRiIdentificationFields();
         });
     
