@@ -1340,7 +1340,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS,\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE,\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY,\n");  // 65
-        sb.append("br.totalQuantity as TOTAL_QUANTITY\n");  // 66
+        sb.append("br.totalQuantity as TOTAL_QUANTITY,\n");  // 66
+        sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER\n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
@@ -1362,7 +1363,7 @@ public class WorkOrderDAO extends BaseDAO {
                 if(!crit.contains("G_WORK_ORDER_OPERATION_STEPS")) {
                     sb.append(crit);
                     sb.append("\n");
-                } else if (crit.contains("G_WORK_ORDER_OPERATION_STEPS") && (crit.contains("gwoplwc") || crit.contains("gwopnwc"))) {
+                } else if (crit.contains("G_WORK_ORDER_OPERATION_STEPS") && crit.contains("gwoplwc")) {
                     sb.append(crit);
                     sb.append("\n");
                     nextOrLastWorkCenterQuery = true;

@@ -1992,8 +1992,8 @@ public class SnProcDAO extends BaseDAO {
             i++;
             snTransCurrAudit.setAttachmentGrp((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
             i++;
-            snTransCurrAudit.setWorkOrderStatus((String) item[i]);
-
+            snTransCurrAudit.setWorkOrderStatus((String) item[i++]);
+            snTransCurrAudit.setNextWorkCenter((String) item[i]);
             snTransCurrAuditList.add(snTransCurrAudit);
         }
         return snTransCurrAuditList;
@@ -2076,7 +2076,8 @@ public class SnProcDAO extends BaseDAO {
         sql.append("SN_TRANS_HIST_AUDIT.DATE_CODE, \n");
         sql.append("SN_TRANS_HIST_AUDIT.LOT_CODE, \n");
         sql.append("SN_TRANS_HIST_AUDIT.TRACE_CODE, \n");
-        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS \n");
+        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.NEXT_WORK_CENTER \n");
         sql.append("FROM  SN_TRANS_HIST_AUDIT");
         sql.append(" LEFT JOIN G_WORK_ORDERS ON ( ");
         sql.append("SN_TRANS_HIST_AUDIT.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
@@ -2133,6 +2134,7 @@ public class SnProcDAO extends BaseDAO {
             snTransHistAudit.setLotCode((String) item[i++]);
             snTransHistAudit.setTraceCode((String) item[i++]);
             snTransHistAudit.setWorkOrderStatus((String) item[i++]);
+            snTransHistAudit.setNextWorkCenter((String) item[i]);
             snTransHistAuditList.add(snTransHistAudit);
         }
 
