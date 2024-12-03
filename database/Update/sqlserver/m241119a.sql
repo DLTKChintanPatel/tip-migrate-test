@@ -33,11 +33,23 @@ Begin
 	  ALTER TABLE SN_TRANS_CURR ADD NEXT_WORK_CENTER nvarchar(30);
 	end;
 
+	set @ex = dbo.columnExists('SN_TRANS_CURR_AUDIT', 'NEXT_WORK_CENTER');
+	if @ex < 1
+	begin
+	  ALTER TABLE SN_TRANS_CURR_AUDIT ADD NEXT_WORK_CENTER nvarchar(30);
+	end;
+
     --SN_TRANS_HIST--
     set @ex = dbo.columnExists('SN_TRANS_HIST', 'NEXT_WORK_CENTER');
 	if @ex < 1
 	begin
 	  ALTER TABLE SN_TRANS_HIST ADD NEXT_WORK_CENTER nvarchar(30);
+	end;
+
+    set @ex = dbo.columnExists('SN_TRANS_HIST_AUDIT', 'NEXT_WORK_CENTER');
+	if @ex < 1
+	begin
+	  ALTER TABLE SN_TRANS_HIST_AUDIT ADD NEXT_WORK_CENTER nvarchar(30);
 	end;
 	
 	BEGIN

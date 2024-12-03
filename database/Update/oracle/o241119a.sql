@@ -13,6 +13,10 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  table_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o241119a';
   res := update_begin_step(filename, '10.19');
@@ -35,9 +39,23 @@ BEGIN
                     NULL;
         END;
 
+        BEGIN
+            EXECUTE IMMEDIATE 'ALTER TABLE SN_TRANS_CURR_AUDIT ADD NEXT_WORK_CENTER VARCHAR2(30 CHAR)';
+            EXCEPTION
+                WHEN column_exists THEN
+                    NULL;
+        END;
+
         --SN_TRANS_HIST--
         BEGIN
             EXECUTE IMMEDIATE 'ALTER TABLE SN_TRANS_HIST ADD NEXT_WORK_CENTER VARCHAR2(30 CHAR)';
+            EXCEPTION
+                WHEN column_exists THEN
+                    NULL;
+        END;
+
+        BEGIN
+            EXECUTE IMMEDIATE 'ALTER TABLE SN_TRANS_HIST_AUDIT ADD NEXT_WORK_CENTER VARCHAR2(30 CHAR)';
             EXCEPTION
                 WHEN column_exists THEN
                     NULL;
