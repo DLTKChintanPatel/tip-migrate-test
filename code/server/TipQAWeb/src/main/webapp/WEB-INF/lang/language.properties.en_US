@@ -6194,8 +6194,8 @@ NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE=Require Task Code(s) to include Assigned to In
 NCTYPE_RESTRICT_TASK_COMPLETE=Restrict Task/Inspection Complete editing to Assigned To Login ID / Approval Group
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN=When splitting an NC with a Task Plan
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A=Auto copy the Task Plan to each new Split NC record and give message
-NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K=Keep the original NC open with no warning about Task Plan integration
-NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P=Prompt the user with an option to migrate the Task Plan to Split NCs
+NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K=Ignore Task Plans when Splitting NCs
+NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P=Prompt the user with an option to copy the Task Plan to Split NCs
 NCTYPE_SR_USE_NC_TYPE_STATUS=Supplier Rating Will Use NC Type with Status >\=
 NCTYPE_SUPPRESS_MRP_DISP_UPDATES=Suppress NC Disposition Updates Back to Mod Linked Module
 NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION=Test / Inspection / Configuration Integration
@@ -12271,3 +12271,5 @@ DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE=Date Extended cannot be before
 THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED=The following duplicate serials were suppressed: %1%
 THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION = The Shelf Life Expiration Date entered is past expiration.
 THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION = The Shelf Life WIP Expiration Date entered is past expiration.
+NONCONFORMANCE_SPLIT_ONE_OR_MORE_NC_LETTER=The Nonconformance that you are about to Split has an attached Task Plan at one or more NC Letters: %1%\n\nAfter the split process do you want the system to copy the Task Plan to each of the newly-created Nonconformances?
+NONCONFORMANCE_SPLIT_AUTO=The Task Plan from original Nonconformance have been copied to the newly-created Nonconformances.
