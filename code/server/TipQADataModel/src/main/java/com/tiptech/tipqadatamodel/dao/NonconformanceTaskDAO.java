@@ -500,7 +500,41 @@ public class NonconformanceTaskDAO extends BaseDAO{
         //Execute query:
         return (Timestamp)query.uniqueResult();
     }
-    
+
+    public List<NcTaskPlanHist> getNcTaskPlanHistsFromDb(String businessUnit, long ncsn, List<String> letters, long[] lineNumbers ){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcTaskPlanHist> criteriaQuery = builder.createQuery(NcTaskPlanHist.class);
+        Root<NcTaskPlanHist> root = criteriaQuery.from(NcTaskPlanHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+
+        if(!isNull(letters) && letters.size() > 0){
+            if(letters.size() > 1){
+                Predicate rest1 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(0)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[0])
+                );
+                Predicate rest2 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(1)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[1])
+                );
+                predicates.add(builder.or(rest1, rest2));
+            }else{
+                predicates.add(builder.equal(root.get("ncLetter"), letters.get(0)));
+                predicates.add(builder.equal(root.get("lineNumber"), lineNumbers[0]));
+            }
+        }
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        //If there is no letter in list, then return task plan for all letter
+
+        List<NcTaskPlanHist> ncTaskPlanHistList = session.createQuery(criteriaQuery).getResultList();
+        return ncTaskPlanHistList;
+    }
+
     public List<NcTaskPlan> getNcTaskPlansFromDb(String businessUnit, long ncsn, List<String> letters, long[] lineNumbers ){
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();

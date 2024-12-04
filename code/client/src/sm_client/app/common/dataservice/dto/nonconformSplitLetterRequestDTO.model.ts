@@ -6,4 +6,5 @@ export interface NonconformSplitLetterRequestDTO extends RequestDTO {
     splitList?: Ncline[];
     splitFromDisposition?: boolean;
     newNcQuantity?: number;
+    copyNcTaskPlan?: boolean;
 }
