@@ -336,7 +336,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                         e.component.columnOption("designationAchieved", "allowEditing", false);
                     } else if (e.data && e.data.gskillsToEmpPk > 0) {
                         e.component.columnOption("skillLevel", "allowEditing", false);
-                    } else if (e.data && e.data.GSkillsToEmpPk == 0) {
+                    } else if (e.data && e.data.gskillsToEmpPk == 0) {
                         e.component.columnOption("skillLevel", "allowEditing", true);
                     }
                 }
@@ -348,7 +348,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                
                 if (e.data && e.data.gskillsToEmpPk > 0) {
                     e.component.columnOption("skillLevel", "allowEditing", false);
-                } else if (e.data && e.data.GSkillsToEmpPk == 0) {
+                } else if (e.data && e.data.gskillsToEmpPk == 0) {
                     e.component.columnOption("skillLevel", "allowEditing", true);
                 }
                 if (e.data && this.tmSkillRelationListGridData.length > 0) {
@@ -557,7 +557,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     checkIfSameRecordExist(valueToBeMatched) {
         for (let i = 0;i < this.tmSkillRelationListGridData.length;i++) {
-            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && this.tmSkillRelationListGridData[i].GSkillsToEmpPk > 0) {
+            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && this.tmSkillRelationListGridData[i].gskillsToEmpPk > 0) {
                 return true;
             }
         }
