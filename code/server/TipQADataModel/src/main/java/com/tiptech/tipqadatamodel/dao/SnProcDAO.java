@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -133,19 +134,36 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public SnTransCurr getSnTransCurr ( SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum ) {
+        List<SnTransCurr> snTransCurrList = getSnTransCurr(aRequest, dfltReAsgnOpcde, Arrays.asList(serialnum));
+        if (!snTransCurrList.isEmpty()) {
+            return snTransCurrList.get(0);
+        } else {
+            return null;
+        }
+    }
+
+    public List<SnTransCurr> getSnTransCurr ( SnProcRequestDTO aRequest, String dfltReAsgnOpcde, List<String> serialnumList ) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
         GroupQueryCondition groupQueryCondition = null;
 
-        if ( !isNullorEmpty( serialnum ) ) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
+        if (!ListUtils.isListNullOrEmpty(serialnumList)) {
+            conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serialnumList));
             if ( Objects.equals( dfltReAsgnOpcde, aRequest.getOperationCode() ) ) {
                 conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", aRequest.getComponentPart()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", aRequest.getPartNumber()));
             }
+            if ( !isNullorEmpty( aRequest.getWorkOrder() ) ) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", aRequest.getWorkOrder()));
+            }
+            if ( !isNullorEmpty( aRequest.getOperationCode() ) ) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "lastOperation", aRequest.getOperationCode()));
+            }
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", aRequest.getStepOrder()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", aRequest.getStepOrderSub()));
         } else {
             if ( !isNullorEmpty( aRequest.getWorkOrder() ) ) {
                 conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", aRequest.getWorkOrder()));
@@ -196,13 +214,7 @@ public class SnProcDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aRequest.getBusinessUnit()));
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snsn"));
 
-        List<SnTransCurr> snTransCurrList = queryList(SnTransCurr.class, conditions, session, orders, groupQueryConditionList);
-
-        if (!snTransCurrList.isEmpty()) {
-            return snTransCurrList.get(0);
-        } else {
-            return null;
-        }
+        return queryList(SnTransCurr.class, conditions, session, orders, groupQueryConditionList);
     }
     
     private void setSnTransCurrDefault( SnTransCurr snTransCurr ) throws Exception {
@@ -2877,5 +2889,18 @@ public class SnProcDAO extends BaseDAO {
             session.flush();
         }
 
+    }
+    public List<SnTransHist> getSnTransHistList ( String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", subStepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operation));
+
+        List<SnTransHist> snTranHist = queryList(SnTransHist.class, conditions, session);
+        return snTranHist;
     }
 }

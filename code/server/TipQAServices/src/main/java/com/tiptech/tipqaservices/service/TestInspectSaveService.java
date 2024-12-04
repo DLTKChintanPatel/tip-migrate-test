@@ -4,16 +4,24 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
 import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
@@ -37,7 +45,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -49,53 +59,60 @@ public class TestInspectSaveService {
 
     @Autowired
     TestInspectService testInspectService;
-    
+
     @Autowired
     TestInspectValidateService testInspectValidateService;
-    
+
     @Autowired
     SnProcService snProcService;
-    
+
     @Autowired
     ToolUsageService toolUsageService;
-    
+
     @Autowired
     NonconformanceDAO nonconformanceDAO;
-    
+
     @Autowired
     WorkOrderDAO workOrderDAO;
 
     @Autowired
     MemoService memoService;
-    
+
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;    
+    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private ToolDAO toolDAO;
 
     @Autowired
     DateUtils dateUtils;
-    
+
     @Autowired
     TestInspectDAO testInspectDAO;
-    
-    @Autowired 
+
+    @Autowired
     InspectionUtilService inspectionUtilService;
-    
+
     @Autowired
     CustomDataCaptureService customDataCaptureService;
 
     @Autowired
     WorkOrderService workOrderService;
-    
+
+    @Autowired
+    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
+
+    @Autowired
+    private SnProcDAO snProcDAO;
+
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
         TestInspectSaveResponseDTO responseDTO = new TestInspectSaveResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
         boolean activateOutboundTestInsp = "T".equals(gBusinessUnit.getActivateOutboundTestInsp());
-        
-        boolean doOutbound = activateOutboundTestInsp && !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record. 
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
+        GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(requestDTO.getWorkOrder(), gWorkOrder.getRouteRev(), requestDTO.getOperationCode(), requestDTO.getStepOrder(), requestDTO.getStepOrderSub(), requestDTO.getBusinessUnit());
+        boolean doOutbound = activateOutboundTestInsp && !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record.
 
         if(isNull(requestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
@@ -110,17 +127,17 @@ public class TestInspectSaveService {
 
         //Calculate inspection quantity before writing into SN_TRANS_HIST table
         BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemove(
-        requestDTO.getWorkOrder(), 
-        requestDTO.getOperationCode(), 
-        ((requestDTO.getStepOrder() != null) ? requestDTO.getStepOrder(): 0), 
-        ((requestDTO.getStepOrderSub() != null) ? requestDTO.getStepOrderSub(): 0), 
-        requestDTO.getSelectedSerials(), 
-        requestDTO.getBusinessUnit(), 
+        requestDTO.getWorkOrder(),
+        requestDTO.getOperationCode(),
+        ((requestDTO.getStepOrder() != null) ? requestDTO.getStepOrder(): 0),
+        ((requestDTO.getStepOrderSub() != null) ? requestDTO.getStepOrderSub(): 0),
+        requestDTO.getSelectedSerials(),
+        requestDTO.getBusinessUnit(),
         requestDTO.isIsPass());
-        
-        
+
+
         SnProcRequestDTO snProcDTO = getSnProcRequest(requestDTO);
-        setFailChainValues(requestDTO, responseDTO, snProcDTO); 
+        setFailChainValues(requestDTO, responseDTO, snProcDTO);
         SnProcResponseDTO procResponse = null;
 
         for (TestInspectComponentsDTO component : requestDTO.getComponents()) {
@@ -145,11 +162,11 @@ public class TestInspectSaveService {
                 return responseDTO;
             }
             /** Intention is to write only one outbound record for an inspection */
-            doOutbound = false; 
+            doOutbound = false;
         }
-        
-        
-        
+
+
+
         //Save Custom Elements Data(not traditional custom popup)
 //        if(procResponse != null && procResponse.getSnTransSnDTOList() != null && !procResponse.getSnTransSnDTOList().isEmpty()){
 //            List<SnTransSnDTO> snTransRecords = procResponse.getSnTransSnDTOList();
@@ -157,9 +174,9 @@ public class TestInspectSaveService {
 //            for(int i =0; i<snTransRecords.size(); i++){
 //                customDataCaptureService.saveCustomElementData(customElementData, requestDTO.getLoginId(), snTransRecords.get(i).getSnTransHistSn());
 //            }
-//        }     
-        
-        
+//        }
+
+
 //        if (requestDTO.isIsPass() == true) {
 //            procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
 //            if (procResponse.isIsSuccess()) {
@@ -185,7 +202,7 @@ public class TestInspectSaveService {
 //                }
 //                doOutbound = false;
 //            }
-//        }        
+//        }
         if(requestDTO.getSelectedSerials() == null || requestDTO.getSelectedSerials().isEmpty()){
             if(inspectionQtyToAddOrRemove.equals(BigDecimal.ONE)){
                 inspectionQtyToAddOrRemove = requestDTO.getInspectionQty();
@@ -198,19 +215,19 @@ public class TestInspectSaveService {
             }
         }
         Date currentDBDate = dateUtils.getCurrentUTCDate();
-        
+
         //if not a re-inspection or
         // a re-inspection and not an NC linked sn-test inpection exists (any record with ncn > 0 in sn_trans_hist)
         // NC will be the owner and will updateRelation the qty in WO Operation
         requestDTO.setRetestInsp(snProcDTO.getReinspect());
         boolean updateQty = (requestDTO.isIsPass() && !requestDTO.getRetestInsp())
                 || (!requestDTO.isIsPass() && requestDTO.getRetestInsp())
-                || (requestDTO.isIsPass() && requestDTO.getRetestInsp() && !testInspectDAO.isNcLinkedSnTestInsp(requestDTO.getBusinessUnit(), 
+                || (requestDTO.isIsPass() && requestDTO.getRetestInsp() && !testInspectDAO.isNcLinkedSnTestInsp(requestDTO.getBusinessUnit(),
                                                         !isListNullOrEmpty(requestDTO.getSelectedSerials()) ? requestDTO.getSelectedSerials().get(0) : null,
-                                                        requestDTO.getPartNumber(), 
-                                                        requestDTO.getWorkOrder(), 
-                                                        requestDTO.getOperationCode(), 
-                                                        requestDTO.getStepOrder(), 
+                                                        requestDTO.getPartNumber(),
+                                                        requestDTO.getWorkOrder(),
+                                                        requestDTO.getOperationCode(),
+                                                        requestDTO.getStepOrder(),
                                                         requestDTO.getStepOrderSub()));
 
         BigDecimal scrapSerialCount = BigDecimal.ZERO;
@@ -233,13 +250,13 @@ public class TestInspectSaveService {
         }
 
         String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(
-                requestDTO.getWorkOrder(), 
-                requestDTO.getBusinessUnit(), 
-                ((requestDTO.getMasterBusinessUnit() != null) ? requestDTO.getMasterBusinessUnit(): ""), 
-                requestDTO.getOperationCode(), 
-                ((requestDTO.getStepOrder() != null) ? Math.toIntExact(requestDTO.getStepOrder()): 0), 
+                requestDTO.getWorkOrder(),
+                requestDTO.getBusinessUnit(),
+                ((requestDTO.getMasterBusinessUnit() != null) ? requestDTO.getMasterBusinessUnit(): ""),
+                requestDTO.getOperationCode(),
+                ((requestDTO.getStepOrder() != null) ? Math.toIntExact(requestDTO.getStepOrder()): 0),
                 ((requestDTO.getStepOrderSub() != null) ? Math.toIntExact(requestDTO.getStepOrderSub()): 0),
-                updateQty, 
+                updateQty,
                 inspectionQtyToAddOrRemove,
                 BigDecimal.ZERO,    //No need to update scrap qty from T/I. Linked NC is responsible to update the scrap serial
                 requestDTO.getLoginId(),
@@ -255,7 +272,7 @@ public class TestInspectSaveService {
                     null, null, null, requestDTO.getBusinessUnit(), "");
             boolean allOpStepsCompleted = inspectionUtilService.isAllOpStepsAreCompletedForWO(gWorkOrderOperationStepsList);
             responseDTO.setAllOpStepsCompleted(allOpStepsCompleted);
-
+            updateSnTransCurrAndTransHist(gWorkOrderOperationStepsList, requestDTO, gWorkOrderOperationStepsOld, snProcDTO);
         }
         return responseDTO;
     }
@@ -490,6 +507,46 @@ public class TestInspectSaveService {
             responseDTO.setFailureGrouping(requestDTO.getFailureGrouping());
             snProcDTO.setFailureGrouping(requestDTO.getFailureGrouping());
             snProcDTO.setFailureParent(requestDTO.getFailureParent());
+        }
+    }
+
+    private void updateSnTransCurrAndTransHist(List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList, TestInspectSaveRequestDTO requestDTO, GWorkOrderOperationSteps gWorkOrderOperationStepsOld, SnProcRequestDTO snProcDTO) throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
+        GWorkOrderOperationSteps opStepFromRequest = gWorkOrderOperationStepsList.stream().filter(opStep -> opStep.getOperationCode().equals(requestDTO.getOperationCode()
+        ) && opStep.getStepOrder() == requestDTO.getStepOrder() && opStep.getStepOrderSub() == requestDTO.getStepOrderSub()).findAny().orElse(null);
+        if (!isNull(opStepFromRequest) && !gWorkOrderOperationStepsOld.getOperationStatus().equals(opStepFromRequest.getOperationStatus())
+                && "C".equals(opStepFromRequest.getOperationStatus())) {
+            SnSetup snSetup = snProcDAO.getSnSetup(requestDTO.getBusinessUnit());
+            List<SnTransCurr> snTransCurrList = snProcDAO.getSnTransCurr(snProcDTO, StringHelper.denull(snSetup.getDfltReAsgnOpcde()), snProcDTO.getSerialnum());
+            List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), requestDTO.getOperationCode(),
+                    requestDTO.getStepOrder(), requestDTO.getStepOrderSub());
+            GWorkOrderOperationSteps nextOp = gWorkOrderOperationStepsList.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
+                    && (!operationStep.getOperationCode().equals(opStepFromRequest.getOperationCode())
+                    || operationStep.getStepOrder() != opStepFromRequest.getStepOrder()
+                    || operationStep.getStepOrderSub() != opStepFromRequest.getStepOrderSub())).findFirst().orElse(null);
+            String nextOpCode = isNull(nextOp) ? null : nextOp.getOperationCode();
+            long nextStepOrder = isNull(nextOp) ? 0 : nextOp.getStepOrder();
+            long nextStepOrderSub = isNull(nextOp) ? 0 : nextOp.getStepOrderSub();
+            String nextWorkCenter = isNull(nextOp) ? null : nextOp.getWorkCenter();
+            for (SnTransCurr snTransCurr: snTransCurrList) {
+                snTransCurr.setNextOperation(nextOpCode);
+                snTransCurr.setNextOperationStepOrder(nextStepOrder);
+                snTransCurr.setNextOperationStepOrderSub(nextStepOrderSub);
+                snTransCurr.setNextWorkCenter(nextWorkCenter);
+                snTransCurr.setRevision(snTransCurr.getRevision() + 1);
+                snTransCurr.setWhoModified(requestDTO.getLoginId());
+                snTransCurr.setDateModified(dateUtils.getCurrentUTCDate());
+            }
+            for (SnTransHist snTransHist: snTransHistList) {
+                snTransHist.setNextOperation(nextOpCode);
+                snTransHist.setNextOperationStepOrder(nextStepOrder);
+                snTransHist.setNextOperationStepOrderSub(nextStepOrderSub);
+                snTransHist.setNextWorkCenter(nextWorkCenter);
+                snTransHist.setRevision(snTransHist.getRevision() + 1);
+                snTransHist.setWhoModified(requestDTO.getLoginId());
+                snTransHist.setDateModified(dateUtils.getCurrentUTCDate());
+            }
+            snProcDAO.saveOrUpdateWithAudit(snTransCurrList, false, SnTransCurrAudit.class);
+            snProcDAO.saveOrUpdateWithAudit(snTransHistList, false, SnTransHistAudit.class);
         }
     }
 }
