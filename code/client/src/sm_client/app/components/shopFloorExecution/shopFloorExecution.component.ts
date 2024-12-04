@@ -7865,9 +7865,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.sfeViewOnly || this.hasEditData() || !this.enableTcLowerApply || !this.doesUserHaveSkill();
     }
 
-    hasEditData(): boolean {
-        const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
-        return dataGrid.hasEditData() || this.isTcLowerUpdated;
+    hasEditData () {
+        const dataGrid = this.tcLowerLevelGrid?.getGridInstance();
+        if (dataGrid) {
+            return dataGrid.hasEditData() || this.isTcLowerUpdated;
+        } else {
+            return false;
+        }
     }
 
     timeLapseNonSerializedBatchSelectPromptClickOk(): void {
