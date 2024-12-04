@@ -765,7 +765,7 @@ public class BaseDAO {
             for (List<?> chunkList: ListUtils.partition(values, 999)) {
                 sql.append(" "+ property +" NOT IN (" + StringUtils.join(chunkList, ",") + ") AND \n");
             }
-            sql.append(" 1 = 1 \n");
+            sql.setLength(sql.length() - 6);
         } else {
             sql.append(" 1 = 1 \n");
         }
