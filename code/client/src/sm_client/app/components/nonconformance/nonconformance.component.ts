@@ -2194,7 +2194,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataFirst(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid && !this.keyDataModified) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2209,7 +2209,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataPrev(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid && !this.keyDataModified) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2224,7 +2224,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataNext(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid && !this.keyDataModified) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2239,7 +2239,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataLast(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid && !this.keyDataModified) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2315,6 +2315,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.keyDataModified = false;
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
+            this.firstKeyData();
         }
     }
 
