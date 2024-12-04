@@ -143,8 +143,13 @@ public class SfeClockDAO extends BaseDAO {
                 "WHERE \n" +
                 "    sc.LOGINID = :loginId\n" +
                 "    AND sc.BUSINESS_UNIT = :businessUnit\n" +
-                "    AND sc.TRANSACT_TYPE = :transactType\n" +
-                "    And sc.clock_in_out_time > dateadd(day, :clockoutDate, getutcdate());\n");
+                "    AND sc.TRANSACT_TYPE = :transactType\n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append("    And sc.clock_in_out_time > dateadd(day, :clockoutDate, getutcdate())\n");
+        } else if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("    And sc.clock_in_out_time > (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - :clockoutDate)\n");
+        }
+
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
