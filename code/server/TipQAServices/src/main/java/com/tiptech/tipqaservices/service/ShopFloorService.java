@@ -9569,7 +9569,25 @@ public class ShopFloorService {
         WorkOrderOperationsResponseDTO currentStep = new WorkOrderOperationsResponseDTO();
         PropertyHelper.copyProperties( opStep, currentStep );
         req.setCurrentWoOperationStep(currentStep);
-        req.setNextWoOperationStep(currentStep);
+        List<GWorkOrderOperationSteps> stepList = null;
+        if(wo != null) {
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
+        }
+        GWorkOrderOperationSteps nextStep = null;
+        if(stepList != null && !stepList.isEmpty()) {
+            for(GWorkOrderOperationSteps step : stepList) {
+                if (!step.getOperationCode().equals(opStep.getOperationCode()) || step.getStepOrder() != opStep.getStepOrder()
+                        || step.getStepOrderSub() != opStep.getStepOrderSub())
+                nextStep = step;
+                break;//NOPMD
+            }
+        }
+        WorkOrderOperationsResponseDTO nextOpStep = new WorkOrderOperationsResponseDTO();
+        if (nextStep != null) {
+            PropertyHelper.copyProperties( nextStep, nextOpStep );
+        }
+
+        req.setNextWoOperationStep(nextOpStep);
         UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep = new UpdateWorkOrderOperationStepsRequestDTO();
         PropertyHelper.copyProperties( opStep, workOrderOperationStep );
         req.setWorkOrderOperationStep(workOrderOperationStep);
