@@ -65,8 +65,8 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang["TASK_CODE_DESC"],
-                "allowEditing": ncPwAdmin.allowEditDescTaskPlanTemp == 'T',
-                "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
+                "allowEditing": ncPwAdmin.allowEditDescTaskPlan == 'T',
+                "cssClass":     (ncPwAdmin.allowEditDescTaskPlan == 'F') ? 'readonly' : ''
             },
             {
                 "alignment":        'center',
