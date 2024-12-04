@@ -9,7 +9,7 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li #queryTabMenuItem role="presentation" class="tablinks active" [hidden]="gridOnlyFindForm">
-                        <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab()">
+                        <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab(true)">
                             {{lang["QUERY"]}}
                         </a>
                     </li>

@@ -2,6 +2,7 @@ import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'find-form',
@@ -30,6 +31,7 @@ export class FindFormComponent implements AfterViewInit {
 
 	findFormService: FindFormService;
 	selectFirstRow: boolean = true;
+	preserveSelection: boolean = false;
 
 	constructor(findFormService: FindFormService) {
 		this.findFormService = findFormService;
@@ -97,13 +99,17 @@ export class FindFormComponent implements AfterViewInit {
 		addClassToElement(this.gridOnlyMenuElement.nativeElement, 'active');
 	}
 
-	navigateToQueryTab() {
+	navigateToQueryTab(preserveSelection?: boolean) {
 		if(!this.gridOnlyFindForm) {
 			if (this.additionalTab) {
 				this.hideAdditionalTab();
 			}
 			this.hideListTab();
 			this.showQueryTab();
+
+			this.preserveSelection = preserveSelection;
+
+			
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
@@ -123,10 +129,17 @@ export class FindFormComponent implements AfterViewInit {
 			dataGrid.getGridInstance().option("onContentReady", (e) => {
 				let keys = e.component.getSelectedRowKeys();
 				if (keys.length == 0 && this.selectFirstRow) {
-					dataGrid.getGridInstance().selectRowsByIndexes([0]);
+					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
 				}
 				this.selectFirstRow = false;
 			});
+
+			if(!this.preserveSelection) {
+				const dataGrid = this.findFormService.getGridInstance();
+				dataGrid.getGridInstance().clearSelection();
+				GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+				this.preserveSelection = true;
+			}
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 		}
