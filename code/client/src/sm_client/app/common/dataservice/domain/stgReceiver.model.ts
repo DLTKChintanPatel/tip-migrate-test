@@ -49,6 +49,6 @@ export interface StgReceiver extends StgMasterBase {
     inspectionStatusCode?: string;
     partGroup?: string;
     purchasingUom?: string;
-    isSerialized?: string;
+    isSerialControlled?: string;
     isTraceableControlled?: string;
 }
