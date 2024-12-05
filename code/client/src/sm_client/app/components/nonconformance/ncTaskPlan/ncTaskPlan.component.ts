@@ -227,7 +227,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.ncPwAdmin = this.ncDomainData.ncPwadminObject;
         this.ncType = this.ncDomainData.ncTypeObject;
         this.ncRecord = this.ncDomainData.ncRecord;
-        if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
+		if(this.ncRecord.ncStatus == 'WCL'){
+            this.ncPwAdmin.allowTaskPlanSequence = "F";
+            this.ncPwAdmin.allowEditDescTaskPlan = "F";
+            this.ncPwAdmin.allowEditDispTaskInstructions = "F";
+            this.ncPwAdmin.allowEditDescTaskPlanTemp = "F";
+        }
+		if (!this.gridCanEdit || ['WCA', 'WCL', 'CLS'].includes(this.ncRecord.ncStatus) || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
             if(this.ncRecord.ncStatus != 'WCL' || !this.gridCanEdit) {
                 this.saveCancelDisable = true;
@@ -340,6 +346,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(params);
+        gridConfig.rowDragging.allowReordering = this.gridCanEdit && this.ncRecord.ncStatus !== 'WCL';
+
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
@@ -503,12 +511,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.saveButtonClick();
                 }
             };
-            e.editorOptions.onValueChanged = (args: any) => {
-                if(!isNullOrUndefined(e.dataField)) {
-                    e.setValue(args.value);
-                    this.isRowUpdated = true;
-                }
-            };
+            if (e.parentType != 'headerRow') {
+                e.editorOptions.onValueChanged = (args: any) => {
+                    if(!isNullOrUndefined(e.dataField)) {
+                        e.setValue(args.value);
+                        this.isRowUpdated = true;
+                    }
+                };
+            }
         };
 
         gridConfig.onEditingStart = (e) =>{
@@ -565,6 +575,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         gridConfig.onCellPrepared = (e) =>{
+            $log.info('onCellPrepared', e);
             if (e.rowType == "data") {
                 if (e.column.dataField === 'inspectComplete') {
                     if (e.data.taskPlanType.toLowerCase() == "i" || e.data.taskPlanType.toLowerCase() == "b") {
@@ -717,12 +728,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    saveButtonClick(continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
+    saveButtonClick(isSaveButtonClicked: boolean = false): void {
         if (!this.recordIsViewOnly) {
             this.performActionBasedOnSetup = true;
             let dataGrid = this.ncTaskPlanGrid.getGridInstance();
             dataGrid.saveEditData().then(() => {
-                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo, false, false, true).then(() => {
+                this.saveTaskPlans(false, false, false, false, false, false, isSaveButtonClicked).then(() => {
                     if (this.validFail == false) {
                         if (this.ncRecord.ncStatus == 'CLS') {
                             let params = {
@@ -1950,7 +1961,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     refreshMapsource() {
         this.mapSource = new DataSource({
-            "store":    this.ncTaskPlanGridData.slice(),
+            "store":    this.ncTaskPlanGridData? this.ncTaskPlanGridData.slice() : [],
             "paginate": false
         });
     }

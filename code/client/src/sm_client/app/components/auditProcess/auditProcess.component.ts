@@ -78,7 +78,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
     
     @ViewChild(AuditListComponent, { static: false }) auditListComponent: AuditListComponent;
-    private navigationSubscription: Subscription | null = null;;
+    private navigationSubscription: Subscription | null = null;
     private isNavigating: boolean = false;
     
     constructor(public auditProcessService: AuditProcessService, 
@@ -93,7 +93,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.processReport = {
             useEmail: false,
             headerImage: true,
-            reportOption: "currentPageAm",
+            reportOption: "selectedAm",
             printRelatedAttachments: false,
             businessUnit: this.userData.businessUnit
         };
@@ -132,7 +132,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         
     ngOnDestroy(): void {
         super.onDestroy();
-         this.cleanupNavigationSubscription();
+        this.cleanupNavigationSubscription();
     }
 
     setupNavigationSubscription() {
@@ -730,10 +730,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             let selectedRows = this.domain.allSelectedListRows;
             params.amsnList = selectedRows.map(item => item.amsn);
             
-        }else if(this.processReport.reportOption == "currentPageAm") {
-            let selectedRows = this.domain.currentGridResults;
-            params.amsnList = selectedRows.map(item => item.amsn);
-        } else if (!this.processReport || !this.processReport.reportOption) {
+        }
+        else if (!this.processReport || !this.processReport.reportOption) {
             params.amsn = this.domain.selectedListRow.amsn;
         } else {
             if(this.domain.lastQuery){

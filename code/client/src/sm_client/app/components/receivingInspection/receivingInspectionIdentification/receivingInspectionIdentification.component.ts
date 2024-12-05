@@ -234,7 +234,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.subscribeToEventQueueService(this.domain, 'EDIT_RECEIVING_INSPECTION_IDENTIFICATION', () => {
               this.setIdentificationToEditMode()
-        })
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
+            $log.info('SI record added');
+            this.domain.currentSelectedRI = arg.payload ?? {};
+            this.initializeRiIdentificationFields();
+        });
     
     }
 

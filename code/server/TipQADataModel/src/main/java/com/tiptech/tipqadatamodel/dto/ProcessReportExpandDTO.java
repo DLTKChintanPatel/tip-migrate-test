@@ -11,23 +11,32 @@ public class ProcessReportExpandDTO {
     private List<LabelValuePairDTO> contents2;
     private List<LabelValuePairDTO> contents3;
     private List<LabelValuePairDTO> contents4;
+    private List<LabelValuePairDTO> contents5;
 
     private String descriptionText1;
     private String descriptionText2;
     private String descriptionText3;
     private String descriptionText4;
+    private String descriptionText5;
 
     private List<String> attachmentNames1;
     private List<String> attachmentNames2;
     private List<String> attachmentNames3;
     private List<String> attachmentNames4;
+    private List<String> attachmentNames5;
 
     private List<CustomReportFieldDTO> custom1;
     private List<CustomReportFieldDTO> custom2;
     private List<CustomReportFieldDTO> custom3;
     private List<CustomReportFieldDTO> custom4;
+    private List<CustomReportFieldDTO> custom5;
 
     private List<PopupReportDTO> popupList;
+    private List<MemoTextForReportDTO> descText1;
+    private List<MemoTextForReportDTO> descText2;
+    private List<MemoTextForReportDTO> descText3;
+    private List<MemoTextForReportDTO> descText4;
+    private List<MemoTextForReportDTO> descText5;
 
     public ProcessReportExpandDTO() {
     }
@@ -41,6 +50,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText1 = sect.getDescriptionText();
             this.attachmentNames1 = sect.getAttachmentNames();
             this.custom1 = sect.getCustomData();
+            this.descText1 = sect.getDescText();
         }
 
         sect = dto.getSectContent2();
@@ -49,6 +59,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText2 = sect.getDescriptionText();
             this.attachmentNames2 = sect.getAttachmentNames();
             this.custom2 = sect.getCustomData();
+            this.descText2 = sect.getDescText();
         }
 
         sect = dto.getSectContent3();
@@ -57,6 +68,7 @@ public class ProcessReportExpandDTO {
             this.descriptionText3 = sect.getDescriptionText();
             this.attachmentNames3 = sect.getAttachmentNames();
             this.custom3 = sect.getCustomData();
+            this.descText3 = sect.getDescText();
         }
 
         sect = dto.getSectContent4();
@@ -65,6 +77,16 @@ public class ProcessReportExpandDTO {
             this.descriptionText4 = sect.getDescriptionText();
             this.attachmentNames4 = sect.getAttachmentNames();
             this.custom4 = sect.getCustomData();
+            this.descText4 = sect.getDescText();
+        }
+
+        sect = dto.getSectContent5();
+        if (sect != null) {
+            this.contents5 = sect.getContents();
+            this.descriptionText5 = sect.getDescriptionText();
+            this.attachmentNames5 = sect.getAttachmentNames();
+            this.custom5 = sect.getCustomData();
+            this.descText5 = sect.getDescText();
         }
 
         this.setPopupList(dto.getPopupList());
@@ -206,11 +228,81 @@ public class ProcessReportExpandDTO {
         this.custom4 = custom4;
     }
 
+    public List<LabelValuePairDTO> getContents5() {
+        return contents5;
+    }
+
+    public void setContents5(List<LabelValuePairDTO> contents5) {
+        this.contents5 = contents5;
+    }
+
+    public String getDescriptionText5() {
+        return descriptionText5;
+    }
+
+    public void setDescriptionText5(String descriptionText5) {
+        this.descriptionText5 = descriptionText5;
+    }
+
+    public List<String> getAttachmentNames5() {
+        return attachmentNames5;
+    }
     public List<PopupReportDTO> getPopupList() {
         return popupList;
     }
 
     public void setPopupList(List<PopupReportDTO> popupList) {
         this.popupList = popupList;
+    }
+    public void setAttachmentNames5(List<String> attachmentNames5) {
+        this.attachmentNames5 = attachmentNames5;
+    }
+
+    public List<CustomReportFieldDTO> getCustom5() {
+        return custom5;
+    }
+
+    public void setCustom5(List<CustomReportFieldDTO> custom5) {
+        this.custom5 = custom5;
+    }
+
+    public List<MemoTextForReportDTO> getDescText1() {
+        return descText1;
+    }
+
+    public void setDescText1(List<MemoTextForReportDTO> descText1) {
+        this.descText1 = descText1;
+    }
+
+    public List<MemoTextForReportDTO> getDescText2() {
+        return descText2;
+    }
+
+    public void setDescText2(List<MemoTextForReportDTO> descText2) {
+        this.descText2 = descText2;
+    }
+
+    public List<MemoTextForReportDTO> getDescText3() {
+        return descText3;
+    }
+
+    public void setDescText3(List<MemoTextForReportDTO> descText3) {
+        this.descText3 = descText3;
+    }
+
+    public List<MemoTextForReportDTO> getDescText4() {
+        return descText4;
+    }
+
+    public void setDescText4(List<MemoTextForReportDTO> descText4) {
+        this.descText4 = descText4;
+    }
+
+    public List<MemoTextForReportDTO> getDescText5() {
+        return descText5;
+    }
+
+    public void setDescText5(List<MemoTextForReportDTO> descText5) {
+        this.descText5 = descText5;
     }
 }

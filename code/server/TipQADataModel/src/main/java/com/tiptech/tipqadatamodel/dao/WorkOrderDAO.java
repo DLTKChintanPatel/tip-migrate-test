@@ -1325,7 +1325,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE,\n");  // 62
         sb.append("G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS,\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE,\n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY\n");  // 65
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY,\n");  // 65
+        sb.append("br.totalQuantity as TOTAL_QUANTITY\n");  // 66
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
@@ -4147,7 +4148,18 @@ public class WorkOrderDAO extends BaseDAO {
                 "        WORK_ORDER,\n" +
                 "        BUSINESS_UNIT\n" +
                 "),\n");
-        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
+        sb.append("BatchRecords AS (\n" +
+                "    SELECT \n" +
+                "        SNSN,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        COALESCE(SUM(quantity),0) AS totalQuantity\n" +
+                "    FROM SFE_BATCH_RECORDS " + lockString + "\n" +
+                "    GROUP BY \n" +
+                "        SNSN,\n" +
+                "        BUSINESS_UNIT\n" +
+                "),\n");
+   sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
+
     }
 
     private void addWoOpStepItemsSubQueriesJoin(StringBuffer sb) {
@@ -4178,6 +4190,25 @@ public class WorkOrderDAO extends BaseDAO {
                 "    AND msn.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
                 "    AND msn.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
                 "    AND msn.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append("LEFT JOIN BatchRecords br ON\n" +
+                "    msn.MIN_SN = br.SNSN\n" +
+                "    AND msn.BUSINESS_UNIT IN (:businessUnitList)\n");
 
+    }
+
+    public List<GWorkOrders> getWorkOrders(List<String> businessUnits, String workOrder, String partNumber, String lotCode) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if (!isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        }
+        if (!isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        if (!isNullorEmpty(lotCode)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", lotCode));
+        }
+        return queryList(GWorkOrders.class, conditions);
     }
 }

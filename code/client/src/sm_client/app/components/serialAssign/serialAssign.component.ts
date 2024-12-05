@@ -29,6 +29,7 @@ import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
 
 @Component({
     selector: 'serial-assign',
@@ -162,6 +163,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     NO_TRACEABLE_BOM_FOR_PN: boolean;
     zoomElement: any;
     lookupParams: any;
+    disOkRemoveSerialBtn: boolean;
    
     constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         super("serialAssign", angularDataService, uiRouter, serialAssignDomain,  tipSharedService);
@@ -486,6 +488,13 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.scrolling = {
             "mode": 'standard'
         };
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+
+            this.disOkRemoveSerialBtn = e.component.getSelectedRowKeys().length == 0;
+        };
+
         //gridConfig.height = 200;
         return gridConfig;
     }
@@ -1677,6 +1686,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.rangeStart = "";
         this.rangeEnd = "";
         this.totalSerialAssign = 0;
+        this.disOkRemoveSerialBtn = this.totalSerialAssign == 0;
         this.proceedNoUid = false;
         this.rangeLotQty = ( this.isPhantomPart ) ? ( this.headerData.phantomQty * this.workOrderData.orderQty ) : this.workOrderData.orderQty;
         this.assignableSerialLotQty = this.getSerialQtyToAssign();
@@ -1890,6 +1900,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 this.totalSerialAssign--;
             }
         }
+        this.totalSerialAssign = this.snRangeGridData.length;
     }
 
     addSerialsFromFile () {
@@ -1934,6 +1945,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                         // }
                         // this.totalSerialAssign = this.snRangeGridData.length;
                         //user sn setup validations
+                        let originalSerialGridData: TraceableElementDTO[] = this.snRangeGridData.concat(this.assignGridData.map(item => ({ serialNumber: item.serialNum })));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         this.serialNumbersToAdd = data.serialNumbers;
 
                         if ( this.assignableSerialLotQty < ( this.serialNumbersToAdd.length + this.snRangeGridData.length ) ) {
@@ -2060,6 +2073,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 showModal('#snAssignWarnModel');
                // angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
+                let originalSerialGridData: TraceableElementDTO[] = this.snRangeGridData.concat(this.assignGridData.map(item => ({ serialNumber: item.serialNum })));
+                this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 self.serialNumbersToAdd = data.serialNumbers;
 
                 if ( self.assignableSerialLotQty < ( self.serialNumbersToAdd.length + self.snRangeGridData.length ) ) {
@@ -2087,27 +2102,12 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     addSerialRangeToGrid () {
-        let snRangeGridMap = new Map<string, boolean>();
-        this.snRangeGridData.forEach( data => {
-            snRangeGridMap.set(data.serialNumber, true);
-        })
-        
-        let isInserted: boolean = false;
-
         this.serialNumbersToAdd.forEach( serialNum => {
             let serialNumObj = {
                 "serialNumber": serialNum
             };
-            if(!snRangeGridMap.get(serialNum)) {
-                this.snRangeGridData.push( serialNumObj );
-                isInserted = true;
-            } 
+            this.snRangeGridData.push( serialNumObj );
         } );
-
-        if(!isInserted) {
-            this.warningMessage = this.vari[0].SERIAL_ALREADY_EXISTS;
-            showModal('#snAssignWarnModel');
-        }
 
         this.totalSerialAssign = this.snRangeGridData.length;
         this.serialNumbersToAdd = [];

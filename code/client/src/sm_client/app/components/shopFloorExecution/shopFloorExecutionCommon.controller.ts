@@ -4,7 +4,7 @@ import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloo
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
-import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData, ValidateToolNumberPromiseType } from "./shopFloorExecution.types";
+import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, TcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData, ValidateToolNumberPromiseType } from "./shopFloorExecution.types";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import lodash from "lodash";
 import { AttachmentResponseDTO } from "../../common/dataservice/dto/attachmentResponseDTO.model";
@@ -189,7 +189,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     drawRedBorder: boolean;
     materialExpirSupOverrideFlag: boolean;
     hideAvailableQuantity: boolean;
-    currentLowerRecord: SfeTcLowerLevel;
+    currentLowerRecord: TcLowerLevel;
     llQuantity: number;
     lowerLevelTransactMaterialGridConfig: TipGridConfig<any>;
     appliedThroughInventoryItemNumber: boolean;
@@ -239,7 +239,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     skillLevelWarning: string;
     opValidateSkillFor: string = "";
     allowSupervisorOverride: boolean = true;
-    traceabilityEdited: boolean;
+    isTcLowerUpdated: boolean;
     isOperationNotesEdited: boolean;
     hasDestroyedSerial: boolean;
     timeLapseCommencementGridData: SfeTimeLapseOperationDataRowDTO[];
@@ -6163,7 +6163,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 customDataEdited = true;
             }
         }
-        if (this.traceabilityEdited || this.isOperationNotesEdited
+        if (this.isTcLowerUpdated || this.isOperationNotesEdited
             || (!objectIsEmpty(this.domain.currentSelectedBatch) && (this.isCustomElementEdited || customDataEdited || this.domain.isBatchRecordEdited))) {
             return true;
         }

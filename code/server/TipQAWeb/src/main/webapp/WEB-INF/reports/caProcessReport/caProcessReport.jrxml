@@ -16,7 +16,7 @@
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="caNumber" class="java.lang.String"/>
-	<parameter name="caApprovalText" class="java.lang.String"/>
+	<parameter name="caApprovalText" class="java.util.List"/>
 	<parameter name="caApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="caIdentDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -55,6 +55,7 @@
 	<parameter name="caApprovalData" class="com.tiptech.tipqadatamodel.dto.ProcessReportDTO" isForPrompting="false"/>
 	<parameter name="printUseRiskAssessment" class="java.lang.Boolean"/>
 	<parameter name="printContainment" class="java.lang.Boolean"/>
+	<parameter name="printContainmentCCA" class="java.lang.Boolean"/>
 	<parameter name="printEmergencyResponse" class="java.lang.Boolean"/>
 	<parameter name="printEffectiveness" class="java.lang.Boolean"/>
 	<parameter name="caIdentAssocPartsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -329,6 +330,18 @@
 				</subreportParameter>
 				<subreportParameter name="sectionHeading3">
 					<subreportParameterExpression><![CDATA["Corrective Action"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel5">
+					<subreportParameterExpression><![CDATA["Containment Attachments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sectionHeading5">
+					<subreportParameterExpression><![CDATA["Containment Action"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel5">
+					<subreportParameterExpression><![CDATA["Containment Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="printContainmentCCA">
+					<subreportParameterExpression><![CDATA[$P{printContainmentCCA}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{caCauseCorrectiveDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caTabsSubreport.jasper"]]></subreportExpression>
