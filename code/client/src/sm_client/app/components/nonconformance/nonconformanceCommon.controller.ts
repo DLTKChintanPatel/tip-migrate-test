@@ -947,10 +947,12 @@ export class NonconformanceCommonController extends BaseComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            if (this.domain.currentGridResults !== this.domain.ncResults) {
-                this.domain.currentGridResults.push(row);
-            }
-            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            // if (this.domain.currentGridResults !== this.domain.ncResults) {
+            //     this.domain.currentGridResults.push(row);
+            // }
+            // this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;	
+			this.domain.currentNcRecordIndex = 0;		
+			this.domain.gridStateInfo.selectedHeaderRowIndex = 0;
             this.domain.setSelectedListRow(row);
         }
     }
