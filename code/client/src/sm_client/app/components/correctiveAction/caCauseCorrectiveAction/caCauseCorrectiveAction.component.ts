@@ -2530,7 +2530,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
-        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', this.assignToTemp );
+        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp });
     }
 
 	contWithoutSave(): void {
