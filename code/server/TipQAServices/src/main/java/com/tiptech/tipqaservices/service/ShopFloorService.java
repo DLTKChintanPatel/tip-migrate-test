@@ -737,7 +737,8 @@ public class ShopFloorService {
         }
 
         List<String> workOrderString = workOrderDTOList.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList());
-        List<List<String>> workOrderChunks = IntStream.range(0, workOrderString.size() / chunkSize + 1).mapToObj(i -> workOrderString.subList(i * chunkSize,
+        int chunkRange = workOrderString.size()/chunkSize + workOrderString.size()%chunkSize > 0 ? 1 : 0;
+        List<List<String>> workOrderChunks = IntStream.range(0, chunkRange).mapToObj(i -> workOrderString.subList(i * chunkSize,
                 Math.min((i + 1) * chunkSize, workOrderString.size()))).collect(Collectors.toList());
 
         for(int i = 0; i< workOrderChunks.size(); i++) {
