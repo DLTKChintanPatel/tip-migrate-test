@@ -189,8 +189,8 @@
         <property name="purchasingUom" type="string">
             <column length="4" name="PURCHASING_UOM"/>
         </property>
-        <property name="isSerialized" type="string">
-            <column name="IS_SERIALIZED" length="1">
+        <property name="isSerialControlled" type="string">
+            <column name="IS_SERIAL_CONTROLLED" length="1">
                 <comment>Denotes if the StgReceiver record is serialized or not</comment>
             </column>
         </property>

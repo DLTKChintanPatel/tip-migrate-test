@@ -7866,8 +7866,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     hasEditData(): boolean {
-        const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
-        return dataGrid.hasEditData() || this.isTcLowerUpdated;
+        const dataGrid = this.tcLowerLevelGrid?.getGridInstance();
+        if (dataGrid) {
+            return dataGrid.hasEditData() || this.isTcLowerUpdated;
+        } else {
+            return false;
+        }
     }
 
     timeLapseNonSerializedBatchSelectPromptClickOk(): void {
