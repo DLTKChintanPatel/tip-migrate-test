@@ -16,7 +16,7 @@
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="caNumber" class="java.lang.String"/>
-	<parameter name="caApprovalText" class="java.lang.String"/>
+	<parameter name="caApprovalText" class="java.util.List"/>
 	<parameter name="caApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="caIdentDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>

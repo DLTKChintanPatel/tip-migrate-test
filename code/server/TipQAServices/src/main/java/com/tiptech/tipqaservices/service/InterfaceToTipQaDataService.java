@@ -4598,7 +4598,7 @@ public class InterfaceToTipQaDataService {
                                         "DOES_CONFIG_EXIST")).intValue() : 0;
                             }
                             if (configExist > 0) {
-                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(transTmp.getBusinessUnit(),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
+                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(List.of(transTmp.getBusinessUnit()),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
                                 agentLog.addNextAgentLog(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format(
                                                 "Duplicate Traceable Configuration exist for Part Number %s, Work Order %s, for Serial Number %s",
@@ -11224,11 +11224,11 @@ stgSpecificCriteria.getSiteCode() : null,
         Long receivedQuantity;
         List<StgSerialNum> stgSerialNums;
 
-        if("T".equals(stgReceiver.getIsSerialized()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
+        if("T".equals(stgReceiver.getIsSerialControlled()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
             stgSerialNums = stgSerialNumDAO.getSerialNumList(stgReceiver.getReceiverNum(), businessUnit);
             if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
                 return false;
-            } else if("T".equals(stgReceiver.getIsSerialized())) {
+            } else if("T".equals(stgReceiver.getIsSerialControlled())) {
                 receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
             } else {
                 receivedQuantity = stgSerialNums.stream()

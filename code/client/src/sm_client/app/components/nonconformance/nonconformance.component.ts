@@ -1333,6 +1333,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.splitBySerial = false;
                 this.splitByLot = false;
                 this.splitByLetter = false;
+
                 showModal("#splitTypeChoice");
             }
         });
@@ -1717,34 +1718,69 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             hideModal("#splitLetterChoose");
             // show NEW message
             let warningMessage = this.getVariMessage("SPLIT_NC_REVERSED_TO_NEW");
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                let params: NonconformSplitLetterRequestDTO = {};
-                params.ncsn = this.domain.selectedListRow.ncsn;
-                params.businessUnit = this.userData.businessUnit;
-                if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
-                    params.splitFromDisposition = true;
-                } else {
-                    params.splitFromDisposition = false;
-                }
-                params.splitList = selected;
-                params.newNcQuantity = newNcQty;
-                this.nonconformanceService.splitNcLetter(params).subscribe(data => {
-                    $log.info("splitNcLetter result: ", data);
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.setNcData(data.nonconformanceDTO);
-                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
-                        this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
-                        this.clearSelectedLetterAndLine();
-                        this.domain.dispatchEvent('NC_RECORD_CHANGED');
-                        this.navigateToIdentification(null, true);
-                        this.splitByChoices();
-                        this.letterLists = null;
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                // prompt user for task planning copy based on nc type setup
+                if (this.domain.ncData.nclinesD.length > 0) {
+                    if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "P") {
+                        // Will prompt with yes/no and all lines associated
+                        
+                        // Build replacement string based on ncLinesD with required task planning
+                        var linesWithTaskPlan = "";
+                        for (var i = 0; i < this.domain.ncData.nclinesD.length; i++) {
+                            linesWithTaskPlan += this.domain.ncData.nclinesD[i].ncLetter;
+                            if (i != this.domain.ncData.nclinesD.length - 1) linesWithTaskPlan += ", ";
+                        }
+
+                        // Display NC Split Yes/No prompt
+                        let message = this.getVariMessage("NONCONFORMANCE_SPLIT_ONE_OR_MORE_NC_LETTER").replace('%1%', linesWithTaskPlan);
+                        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.domain.copyNcTaskPlan = true;
+                            }
+                            this.ncLetterSplit(selected, newNcQty);
+                        });
+
+                    } else if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "A") {
+                        this.domain.copyNcTaskPlan = true;
+                        let message = this.getVariMessage("NONCONFORMANCE_SPLIT_AUTO");
+                        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {   
+                            this.ncLetterSplit(selected, newNcQty);
+                        });
                     }
-                    this.unlockNc(this.domain.ncData.ncsn, false);
-                });
+                } else {
+                    this.ncLetterSplit(selected, newNcQty);
+                }
             });
+        });
+    }
+    
+    ncLetterSplit(selected, newNcQty) {
+        let params: NonconformSplitLetterRequestDTO = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
+            params.splitFromDisposition = true;
+        } else {
+            params.splitFromDisposition = false;
+        }
+        params.splitList = selected;
+        params.newNcQuantity = newNcQty;
+        params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
+        this.nonconformanceService.splitNcLetter(params).subscribe(data => {
+            $log.info("splitNcLetter result: ", data);
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.setNcData(data.nonconformanceDTO);
+                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
+                this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
+                this.clearSelectedLetterAndLine();
+                this.domain.dispatchEvent('NC_RECORD_CHANGED');
+                this.navigateToIdentification(null, true);
+                this.splitByChoices();
+                this.letterLists = null;
+            }
+            this.unlockNc(this.domain.ncData.ncsn, false);
         });
     }
 
