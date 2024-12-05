@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,6 +9,11 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
+import CustomStore from 'devextreme/data/custom_store';
+import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-part-number-find-form',
@@ -34,6 +39,8 @@ export class PartNumberFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
+    pnFindFormCustomStore: CustomStore;
+	isExporting: boolean = false;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -58,11 +65,26 @@ export class PartNumberFindFormComponent implements OnInit {
 		let gridContainer = 'partNumberFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickPartNumberOkFunction.bind(this)),
-            "gridData":         []
+            "gridConfig":       this.getGridConfig(gridContainer),
+            "gridData":         this.pnFindFormCustomStore
         }
     }
+
+    getGridConfig (gridContainer: string): TipGridConfig<GItemMaster> {
+        const gridConfig = new FindFormGridUtils()
+							.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
+
+		gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
+		return gridConfig;
+    }
+
+	prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": false,
+			"dataSource": this.pnFindFormCustomStore,
+			"gridContainer": gridContainer,
+		} as TipGridConfigPreparationParams;
+	}
 
     getGridColumns() {
         // Add grid columns here
@@ -194,14 +216,21 @@ export class PartNumberFindFormComponent implements OnInit {
 
     findPartNumbers() {
         // Add query method here
-        this.gridInfo.gridData = [];
         if ( this.findFormData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
         if ( this.findFormData.commodityCode ) {
             this.angularDataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
         }
-        let params = {
+
+        const params = this.getFindPartNumberQueryParams();
+        this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
+        this.findFormComponent.navigateToListTab();
+            
+    }
+
+    getFindPartNumberQueryParams (): FindPartNumberRequestDTO {
+        const params: FindPartNumberRequestDTO = {
             "partNumber":             this.findFormData.partNumber,
             "partGroup":              this.findFormData.partGroup,
             "partDesc":               this.findFormData.partDesc,
@@ -218,18 +247,74 @@ export class PartNumberFindFormComponent implements OnInit {
             "availableForMtbf":       prepareCheckboxParams(this.findFormData, "availableForMtbf"),
             "itemType":               this.findFormData.itemType,
             "businessUnit":           this.userData.businessUnit,
-            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap,
+			"exportingData":		  this.isExporting
         };
-        this.angularDataService.getPartNumberList( params ).subscribe( data =>{
-            if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.gItemMasterList;
-                this.findFormComponent.navigateToListTab();
-            }
-        } );
+
+        return params;
     }
+
+    getCustomStoreForPartNumberQuery (params: FindPartNumberRequestDTO): CustomStore {
+        // const customStore = new CustomStore({
+        //     "key": "partNumber",
+        //     "load": (loadOptions) => {
+        //         const plainObject: { [key: string]: string } = GridComponent.extractValidLoadOptionsAsPlainObject(loadOptions);
+                
+        //         if (plainObject) {
+        //             params.loadOptions = plainObject;
+        //         }                  
+        //         params.requireTotalCount = true;
+		// 		params.exportingData = this.isExporting;
+                
+        //         return firstValueFrom(this.angularDataService.getPartNumberList(params))
+        //             .then((data) => {
+        //                 if (data.message) {
+        //                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+        //                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+        //                 } else {
+        //                     // this.gridInfo.gridData = data.gItemMasterList;							
+        //                 }
+
+		// 				return Promise.resolve({
+		// 					"data":       data.gItemMasterList,
+		// 					"totalCount": data.totalCount
+		// 				});
+                     
+        //             }) .catch(err => {
+        //                     console.log(err);
+        //                     return Promise.resolve({
+        //                         "data":       [],
+        //                         "totalCount": 0
+        //                     });
+        //                 });               
+        //     }
+        // });
+
+		const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performPartNumberQuery(params));
+
+        return customStore;
+    }
+
+	performPartNumberQuery(params: FindPartNumberRequestDTO) {
+		firstValueFrom(this.angularDataService.getPartNumberList(params)).then((data) => {
+			if (data.message) {
+				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+			}
+
+			return Promise.resolve({
+				"data":       data.gItemMasterList,
+				"totalCount": data.totalCount
+			});
+			
+		}).catch(err => {
+			console.log(err);
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+		});  
+	}
 
     clickPartNumberOkFunction() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
@@ -243,7 +328,6 @@ export class PartNumberFindFormComponent implements OnInit {
 
     clearFields() {
         this.findFormData = {};
-        this.gridInfo.gridData = [];
         this.handleParameterConditions(this.params);
     }
 
@@ -257,7 +341,7 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
 
     checkBoxToggled(event: any): void {
