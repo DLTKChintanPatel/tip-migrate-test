@@ -27,7 +27,6 @@ public class ValidateLowerLevelResponseDTO extends BaseDTO {
     }
     
     LowerLevelRowValidationResponseDTO lowerLevelRowValidationResponseDTO;
-    String llPartNumber; 
     List<LlCheckRows> llCheckRows;
 
     public LowerLevelRowValidationResponseDTO getLowerLevelRowValidationResponseDTO() {
@@ -36,14 +35,6 @@ public class ValidateLowerLevelResponseDTO extends BaseDTO {
 
     public void setLowerLevelRowValidationResponseDTO(LowerLevelRowValidationResponseDTO lowerLevelRowValidationResponseDTO) {
         this.lowerLevelRowValidationResponseDTO = lowerLevelRowValidationResponseDTO;
-    }
-    
-    public String getLlPartNumber() {
-        return llPartNumber;
-    }
-
-    public void setLlPartNumber(String llPartNumber) {
-        this.llPartNumber = llPartNumber;
     }
     
     public List<LlCheckRows> getLlCheckRows() {

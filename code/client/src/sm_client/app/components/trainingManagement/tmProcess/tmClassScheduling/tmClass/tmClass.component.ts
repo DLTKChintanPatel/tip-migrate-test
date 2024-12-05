@@ -544,12 +544,15 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     clearData(): void {
         this.showMessageBox('CLEARING_THE_FORM_WILL_ABANDON_YOUR_CHANGES_ARE_YOU_SURE_YOU_WANT_TO_CLEAR_THE_FORM', MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
-                this.record = this.domain.getNewRecord(this.userData);
                 this.prevClassPurposeAttachGrp = this.record.attachmentGrp;
                 this.prevInstructorAttachGrp = this.record.attachmentGrp2;
-                this.record.revision = this.domain.originalRecord.revision;
-                this.record.dateModified = this.domain.originalRecord.dateModified;
-                this.record.whoModified = this.domain.originalRecord.whoModified;
+
+                this.record = this.domain.getNewRecord(this.userData);
+                this.record.tmTrainingClassPk = this.domain.currentSelectedRecord.tmTrainingClassPk;
+                this.record.trainingClassSn = this.domain.currentSelectedRecord.trainingClassSn;
+                this.record.revision = this.domain.currentSelectedRecord.revision;
+                this.record.dateModified = this.domain.currentSelectedRecord.dateModified;
+                this.record.whoModified = this.domain.currentSelectedRecord.whoModified;
                 this.disableCourseId = false;
                 this.domain.recordIsEdited();
             }

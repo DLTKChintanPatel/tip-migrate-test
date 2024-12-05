@@ -695,7 +695,7 @@ public class IPInspectionController {
 
     @RequestMapping(value = "/IPInspection/deleteToolList", method = RequestMethod.PUT)
     public BaseDTO ipDeleteToolList(@RequestBody DeleteAssetsListRequestDTO req) {
-        BaseDTO resp = null;
+        BaseDTO resp = new BaseDTO();
         //this end-point is being called from a generic component crit-asset-usage-entry
         try {
             if (req != null) {
@@ -703,7 +703,6 @@ public class IPInspectionController {
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            resp = new BaseDTO();
             resp.setMessage(th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

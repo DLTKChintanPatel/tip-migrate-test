@@ -46,6 +46,7 @@ import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper"
 import {map} from "rxjs/operators";
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -74,6 +75,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     dateReleased: string;
 
     stateInfoService: StateInfoService;
+    isSubscribed: boolean = false;
 
     @ViewChild('updTcBomModal', {static: false}) updTcBomModal: ElementRef;
     @ViewChild('itemMasterControlHoldModal', {static: false}) itemMasterControlHoldModal: ElementRef;
@@ -90,9 +92,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
-
+    private navigationSubscription: Subscription | null = null;
+    private isNavigating: boolean = false;
+    
     constructor(itemMasterService: ItemMasterService, itemMasterDomain: ItemMasterDomain,
-                tipSharedService: TipSharedService) {
+                public tipSharedService: TipSharedService) {
         super("ItemMaster", itemMasterDomain, tipSharedService);
 
         this.domain = itemMasterDomain;
@@ -124,10 +128,12 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, "OPEN_HOLD_MODAL", (data: any) => {
             this.openItemMasterRecordHoldModal(data.payload.gItemMasterHold, data.payload.isScreenReadOnly);
         });
+        this.setupNavigationSubscription();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+        this.cleanupNavigationSubscription();
     }
 
     ngAfterViewInit(): void {
@@ -136,6 +142,24 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.setupGrid();
     }
 
+    setupNavigationSubscription() {
+        if (this.navigationSubscription) {
+            return; // Subscription already exists
+        }
+
+        this.navigationSubscription = this.itemMasterService.navigate$.pipe().subscribe(navAction => { 
+                console.log('Navigation started:', navAction);
+                 this.setupNavigation(navAction);
+                console.log('Navigation finished:', navAction);
+        });
+    }
+
+    cleanupNavigationSubscription() {
+        if (this.navigationSubscription) {
+            this.navigationSubscription.unsubscribe();
+            this.navigationSubscription = null;
+          }
+    }
     setupGrid(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.updateTcBomGridContainer, this.updateTcBomGridGenericName, this.tcBomDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
@@ -198,14 +222,15 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "isCreating": false,
                 "isUpdating": false,
-                "isActivate": isReactivating ? isReactivating : false
+                "isActivate": isReactivating ? isReactivating : false,
+                "loadOptions": this.domain.loadOptions
             };
             params.gItemMaster.dateModified = dateToFrmtDate(params.gItemMaster.dateModified);
             this.itemMasterService.activateDeactivateItemMasterRecord(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.removeFromGrid();
+                    this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
                 }
             });
         }
@@ -276,28 +301,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             this.domain.isTraceByRecordChanged = false;
             this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
         });
-    }
-
-
-    removeFromGrid(): void {
-        let index = this.domain.originalGridData.findIndex(record => record.gitemMasterPk == this.domain.currentSelectedRecord.gitemMasterPk);
-        if (index != -1) {
-            this.domain.originalGridData.splice(index, 1);
-        }
-        if (this.domain.currentGridResults.length > 0) {
-            this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-            if (this.domain.currentRecordIndex > 0) {
-                this.domain.currentRecordIndex--;
-            }
-            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        }
-        if (this.domain.originalGridData.length == 0) {
-            this.domain.currentSelectedRecord = null;
-            this.domain.currentRecordIndex = -1;
-        }
-        this.domain.modifiedItemMasterRecord = null;
-        this.updateHeaderInfo(null);
-        this.navToTab('app.itemmaster.itemmasterlist');
     }
 
     saveRecord(): void {
@@ -397,6 +400,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                         this.domain.dispatchEvent('SAVE_RELATED_SEGMENTS', data.gItemMaster.revision);
                         this.domain.dispatchEvent('SAVE_CUSTOM_ELEMENT_DATA', data.gItemMaster);
                         this.setRecord(data.gItemMaster);
+                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
                     }
                     this.domain.dispatchEvent('UPDATE_DOMAIN_OBJ');
                 });
@@ -947,4 +951,88 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 this.domain.currentSelectedRecord.businessUnit, customDataParams);
         });
     }
+
+    isHidden(){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.itemmaster.itemmasterlist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.itemmaster.itemmasterquery'){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    async goToFirstRecord(event: MouseEvent) {
+        if (!this.isNavigating) {
+          this.isNavigating = true;
+          await this.itemMasterService.navigate({ action : 'first'}, event);
+          this.isNavigating = false;
+        }
+    }
+    
+      async goToPreviousRecord(event: MouseEvent) {
+        if (!this.isNavigating) {
+            this.isNavigating = true;
+            await this.itemMasterService.navigate({ action : 'previous'}, event);
+            this.isNavigating = false;
+        }
+      }
+    
+     async goToNextRecord(event: MouseEvent) {
+        if (!this.isNavigating) {
+            this.isNavigating = true;
+            await this.itemMasterService.navigate({ action : 'next'}, event);
+            this.isNavigating = false;
+        }
+      }
+    
+      async goToLastRecord(event: MouseEvent) {
+        if (!this.isNavigating) {
+            this.isNavigating = true;
+            await this.itemMasterService.navigate({ action: 'last'}, event);
+            this.isNavigating = false;
+        }
+      }
+
+      async setupNavigation(navAction) {
+        if (this.isSubscribed) {
+            console.log('Navigation in progress, skipping');
+            return;
+        }
+
+        this.isSubscribed = true;
+        console.log('setupNavigation started', navAction);
+        try {
+            const pageSize = this.domain.pageSize;
+            switch (navAction.action) {
+                case 'first':
+                    this.domain.currentRecordIndex = 0;
+                    break;
+
+                case 'previous':
+                    if (this.domain.currentRecordIndex !== 0) {
+                        this.domain.currentRecordIndex = this.domain.currentRecordIndex - 1;
+                    }
+                    break;
+
+                case 'next':
+                    if (this.domain.currentRecordIndex !== (pageSize - 1)) {
+                        this.domain.currentRecordIndex = this.domain.currentRecordIndex + 1;
+                    }
+                    break;
+
+                case 'last':
+                    this.domain.currentRecordIndex = pageSize - 1;
+                    break;
+
+            }
+
+            await this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
+                this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
+            }
+        } finally {
+            this.isSubscribed = false;
+            console.log('setupNavigation finished', navAction);
+        }
+    }
+
 }

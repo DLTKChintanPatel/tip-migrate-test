@@ -230,7 +230,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	bindDataToScreen(): void {
 		this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
         this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
-		this.loadUILayoutCaFollowUp();
+		this.caLineItem = this.getCALine(this.caData.calineCaCo, 'A');
+        this.loadUILayoutCaFollowUp();
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
 		}
@@ -1852,7 +1853,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     shouldDisableTaskPlanningButton() {
-        return this.caLineItem.detailTaskPlanReq == 'F' || this.isStatusViewOnly;
+        return isNullOrUndefined(this.caLineItem.detailTaskPlanReq) || this.caLineItem.detailTaskPlanReq == 'F';
     }
 
     shouldHideTaskPlanningButton() {
