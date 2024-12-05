@@ -55,7 +55,7 @@ public class StgReceiver extends StgMasterBase {
     private String inspectionStatusCode;
     private String partGroup;
     private String purchasingUom;
-    private String isSerialized;
+    private String isSerialControlled;
     private String isTraceableControlled;
 
     public String getWorkOrder() {
@@ -450,12 +450,12 @@ public class StgReceiver extends StgMasterBase {
         this.purchasingUom = purchasingUom;
     }
 
-    public String getIsSerialized() {
-        return isSerialized;
+    public String getIsSerialControlled() {
+        return isSerialControlled;
     }
 
-    public void setIsSerialized(String isSerialized) {
-        this.isSerialized = isSerialized;
+    public void setIsSerialControlled(String isSerialControlled) {
+        this.isSerialControlled = isSerialControlled;
     }
 
     public String getIsTraceableControlled() {

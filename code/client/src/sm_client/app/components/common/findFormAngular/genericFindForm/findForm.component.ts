@@ -1,6 +1,8 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
+import { FindFormService } from './findForm.service';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'find-form',
@@ -27,8 +29,12 @@ export class FindFormComponent implements AfterViewInit {
 	@ViewChild('gridOnly', { static: false }) gridOnlyElement: ElementRef;
 	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
-	constructor() {
-		
+	findFormService: FindFormService;
+	selectFirstRow: boolean = true;
+	preserveSelection: boolean = false;
+
+	constructor(findFormService: FindFormService) {
+		this.findFormService = findFormService;
 	}
 
 	ngAfterViewInit(): void {
@@ -93,25 +99,47 @@ export class FindFormComponent implements AfterViewInit {
 		addClassToElement(this.gridOnlyMenuElement.nativeElement, 'active');
 	}
 
-	navigateToQueryTab() {
+	navigateToQueryTab(preserveSelection?: boolean) {
 		if(!this.gridOnlyFindForm) {
 			if (this.additionalTab) {
 				this.hideAdditionalTab();
 			}
 			this.hideListTab();
 			this.showQueryTab();
+
+			this.preserveSelection = preserveSelection;
+
+			
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
 	}
 
-	navigateToListTab() {
+	navigateToListTab(ignoreSelection?: boolean) {
 		if(!this.gridOnlyFindForm) {
 			if (this.additionalTab) {
 				this.hideAdditionalTab();
 			}
 			this.hideQueryTab();
 			this.showListTab();
+
+			//select first row if user queries and navigates to list tab and no row is selected
+			this.selectFirstRow = !ignoreSelection;
+			const dataGrid = this.findFormService.getGridInstance();
+			dataGrid.getGridInstance().option("onContentReady", (e) => {
+				let keys = e.component.getSelectedRowKeys();
+				if (keys.length == 0 && this.selectFirstRow) {
+					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+				}
+				this.selectFirstRow = false;
+			});
+
+			if(!this.preserveSelection) {
+				const dataGrid = this.findFormService.getGridInstance();
+				dataGrid.getGridInstance().clearSelection();
+				GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+				this.preserveSelection = true;
+			}
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 		}
