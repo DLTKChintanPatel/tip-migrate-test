@@ -31,6 +31,8 @@ import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
+
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
@@ -50,6 +52,7 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -272,7 +275,7 @@ public class TestInspectSaveService {
                     null, null, null, requestDTO.getBusinessUnit(), "");
             boolean allOpStepsCompleted = inspectionUtilService.isAllOpStepsAreCompletedForWO(gWorkOrderOperationStepsList);
             responseDTO.setAllOpStepsCompleted(allOpStepsCompleted);
-            updateSnTransCurrAndTransHist(gWorkOrderOperationStepsList, requestDTO, gWorkOrderOperationStepsOld, snProcDTO);
+            updateSnTransCurrAndTransHist(gWorkOrderOperationStepsList, requestDTO, gWorkOrderOperationStepsOld, procResponse);
         }
         return responseDTO;
     }
@@ -510,15 +513,19 @@ public class TestInspectSaveService {
         }
     }
 
-    private void updateSnTransCurrAndTransHist(List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList, TestInspectSaveRequestDTO requestDTO, GWorkOrderOperationSteps gWorkOrderOperationStepsOld, SnProcRequestDTO snProcDTO) throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
+    private void updateSnTransCurrAndTransHist(List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList, TestInspectSaveRequestDTO requestDTO, GWorkOrderOperationSteps gWorkOrderOperationStepsOld, SnProcResponseDTO procResponse) throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
+        if (isNull(procResponse) || ListUtils.isListNullOrEmpty(procResponse.getSnTransSnDTOList())) {
+            return;
+        }
         GWorkOrderOperationSteps opStepFromRequest = gWorkOrderOperationStepsList.stream().filter(opStep -> opStep.getOperationCode().equals(requestDTO.getOperationCode()
         ) && opStep.getStepOrder() == requestDTO.getStepOrder() && opStep.getStepOrderSub() == requestDTO.getStepOrderSub()).findAny().orElse(null);
         if (!isNull(opStepFromRequest) && !gWorkOrderOperationStepsOld.getOperationStatus().equals(opStepFromRequest.getOperationStatus())
                 && "C".equals(opStepFromRequest.getOperationStatus())) {
             SnSetup snSetup = snProcDAO.getSnSetup(requestDTO.getBusinessUnit());
-            List<SnTransCurr> snTransCurrList = snProcDAO.getSnTransCurr(snProcDTO, StringHelper.denull(snSetup.getDfltReAsgnOpcde()), snProcDTO.getSerialnum());
-            List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), requestDTO.getOperationCode(),
-                    requestDTO.getStepOrder(), requestDTO.getStepOrderSub());
+            List<SnTransCurr> snTransCurrList = snProcDAO.getSnTransCurrList(procResponse.getSnTransSnDTOList().stream().map(snTransCurrInfo -> snTransCurrInfo.getSnTransCurrSn()).collect(Collectors.toList()),
+                    requestDTO.getBusinessUnit());
+            List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(procResponse.getSnTransSnDTOList().stream().map(snTransCurrInfo -> snTransCurrInfo.getSnTransHistSn()).collect(Collectors.toList()),
+                    requestDTO.getBusinessUnit());
             GWorkOrderOperationSteps nextOp = gWorkOrderOperationStepsList.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
                     && (!operationStep.getOperationCode().equals(opStepFromRequest.getOperationCode())
                     || operationStep.getStepOrder() != opStepFromRequest.getStepOrder()
