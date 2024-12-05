@@ -3378,15 +3378,21 @@ public class GageAndToolService {
         List<String> errorMessages = new ArrayList<>();
         String errorMessage = "";
         Date today = dateUtils.getCurrentUTCDate();
+        List<GtCalStdUsed> gtCalStdUsedListFromDb = new ArrayList<>();
+        if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()){
+            gtCalStdUsedListFromDb = gstCalStdUsedDAO.getCalStdUsedList(gtCalStdUsedList.get(0).getGtsn(), gtCalStdUsedList.get(0).getBusinessUnit());
+        }
         if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()) {
             String failureType = "";
             String listOfFailedTools = "";
-            String listOfNonStdTools = "";
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap = new HashMap<>();
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap1 = new HashMap<>();
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap2 = new HashMap<>();
+            boolean nonStdRecordFound = false;
             for(GtCalStdUsed record : gtCalStdUsedList) {
                 GtMaster toolRecord = toolDAO.getToolNumber(record.getToolNum(), record.getBusinessUnit());
+                boolean isNew = !gtCalStdUsedListFromDb.stream()
+                        .anyMatch(item -> item.getToolNum().equals(record.getToolNum()));
                 if (isNull(toolRecord)) {
                     if (listOfFailedTools.length() == 0) {
                         listOfFailedTools = listOfFailedTools + record.getToolNum();
@@ -3394,8 +3400,8 @@ public class GageAndToolService {
                     } else {
                         listOfFailedTools = listOfFailedTools + ", " + record.getToolNum();
                     }
-                } else if (!("T".equals(toolRecord.getCalStandard())) && isNullorEmpty(listOfFailedTools)) {
-                    listOfNonStdTools = listOfNonStdTools + record.getToolNum();
+                } else if (isNew && !("T".equals(toolRecord.getCalStandard()))) {
+                    nonStdRecordFound = true;
                     failureType = "ENTER_STANDARD_ASSET_NUMBER";
                 } else {
                     toolMap.put(toolRecord.getToolNum(), new ImmutablePair<GtCalStdUsed, GtMaster>(record, toolRecord));
@@ -3414,12 +3420,11 @@ public class GageAndToolService {
                 }
             }
 
-            if(!listOfNonStdTools.isEmpty()){
+            if(nonStdRecordFound){
                 errorMessage = failureType;
                 errorMessages.add(errorMessage);
                 errorMessage = "";
                 failureType = "";
-                listOfNonStdTools = "";
                 if(!fullValidate) {
                     return errorMessages;
                 }
