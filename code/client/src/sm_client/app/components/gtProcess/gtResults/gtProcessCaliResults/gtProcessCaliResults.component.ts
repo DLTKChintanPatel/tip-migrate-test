@@ -1264,8 +1264,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     break;
                 } else if (gtRecord.calStandard != 'T') {
                     this.warningMessage = this.getVariMessage('ENTER_STANDARD_ASSET_NUMBER');
-                    //this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[i].toolNum);
-                    showModal("#gtCalibResultsWarningModal");
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
                 this.addToolToGridDataSource(response.selectedRows[i]);

@@ -383,7 +383,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     // params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
                     this.duplicateWarningMessage = this.getVariMessage('DUPLICATE_STANDARD_TOOL_NUM_WARN');
-                    //this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 let exists = true;
