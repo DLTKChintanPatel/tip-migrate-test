@@ -247,9 +247,6 @@ public class NonconformanceTaskService {
                 ncTaskPlan.setDateModified(dateUtils.getCurrentUTCDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
 
-                if("T".equals(ncTypeHistObj.getSendTaskEmailAssigned()) && !isNullorEmpty(ncTaskPlan.getAssignTo())) {
-                    selectedTaskPlansForAssignedEmail.add(ncTaskPlan);
-                }
 
                 //We do not need to do this here since we are already doing it in updateTaskPlan
 //                if("P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
@@ -294,7 +291,7 @@ public class NonconformanceTaskService {
         return response;
     }
     
-    private boolean isTaskPlanCompleted(NcTaskPlanDTO ncTaskPlanDTO) {
+    public boolean isTaskPlanCompleted(NcTaskPlanDTO ncTaskPlanDTO) {
         boolean isTaskPlanCompleted = false;
         if ("t".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType()) && "T".equals(ncTaskPlanDTO.getTaskComplete())) {
             isTaskPlanCompleted = true;
@@ -309,6 +306,7 @@ public class NonconformanceTaskService {
 
     private void initiateAssigneeEmailNotification(List<NcTaskPlanDTO> selectedTaskPlansForPriorTaskCompleteEmail, List<NcTaskPlan> selectedTaskPlansForAssignedEmail,
                                                    Nonconform ncRecord, NcTypeHistDTO ncTypeHistObj) {
+        selectedTaskPlansForPriorTaskCompleteEmail.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence));
         selectedTaskPlansForPriorTaskCompleteEmail.stream().collect(groupingBy(NcTaskPlanDTO::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
             List<String> taskCodeList = new ArrayList<>();
             for (NcTaskPlanDTO ncTaskPlan : ncTaskPlanGroup) {
@@ -486,10 +484,6 @@ public class NonconformanceTaskService {
         //Set last escalation id on assignedTo field change
         if(((ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())) || (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit());
-            //NC Type - Send Email when Assigned
-            if(ncTypeHist.getSendTaskEmailAssigned().equals("T") && ((ncTypeHist.getStatusForTaskEmail().equals("P") && !ncRecord.getNcStatus().equals("WCL") && !ncRecord.getNcStatus().equals("WA")) || (ncTypeHist.getStatusForTaskEmail().equals("W") && ncRecord.getNcStatus().equals("WCL")))){
-                createNcTaskPlanEmail(ncRecord, ncTypeHist, ncTaskPlanDTO);
-            }
         }
         //Clear escalation fields on clear of assigned to field
         if(isNullorEmpty(ncTaskPlanDTO.getAssignTo()) && !isNullorEmpty(ncTaskPlanOrig.getAssignTo())){
