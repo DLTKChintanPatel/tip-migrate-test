@@ -88,7 +88,7 @@ import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import jakarta.persistence.Tuple;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -979,32 +979,20 @@ public class DashboardService {
 
             combinedApprovalGroupsModuleMap = getCombinedApprovalGroupsModuleMap(user.getLoginid(), user.getBusinessUnit(), combinedApprovalGroup, allowedApprovalGroupsList, matchedApprovalGrpWithLoginIdForSfe);
 
-            if(combinedApprovalGroupsModuleMap != null && combinedApprovalGroupsModuleMap.size() > 0) {
-                for(String allowedApprovalGroup : combinedApprovalGroupsModuleMap.get("SFE")) {
-                    //For Plan
-                    List <String> approvalGroups = new ArrayList<>();
-                    approvalGroups.add(allowedApprovalGroup);
-                    List<ManufacturingPlanDTO> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(approvalGroups,
-                            user.getBusinessUnit(),
-                            businessUnitList);
+            if(!combinedApprovalGroupsModuleMap.isEmpty()) {
+                List<String> approvalGroupsForSfe =  combinedApprovalGroupsModuleMap.get("SFE").stream().toList();
 
-                    if (approvalListForPlan.size() > 0) {
-                        DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), allowedApprovalGroup, result);
-                        dto.setManufacturingPlanCount(approvalListForPlan.size());
-                    }
+                List<Tuple> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(approvalGroupsForSfe, user.getBusinessUnit());
+                approvalListForPlan.forEach(tuple -> {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), tuple.get("approvalGroup", String.class), result);
+                            dto.setManufacturingPlanCount(tuple.get("planCount", Integer.class));
+                        });
 
-                    //For Work Order
-                    List<GPlanAppr> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList("WORK ORDER",
-                            null, null, businessUnitList, false, null, null,
-                             approvalGroups)
-                            .stream()
-                            .filter(item -> item.getPlanApprovalStatus() == null)
-                            .collect(Collectors.toList());
-                    if (approvalListForWorkOrder.size() > 0) {
-                        DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), allowedApprovalGroup, result);
-                        dto.setWorkOrderCount(approvalListForWorkOrder.size());
-                    }
-                }
+                List<Tuple> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList(approvalGroupsForSfe, user.getBusinessUnit());
+                approvalListForWorkOrder.forEach(tuple -> {
+                    DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), tuple.get("approvalGroup", String.class), result);
+                    dto.setWorkOrderCount(tuple.get("woCount", Integer.class));
+                });
 
                 if(combinedApprovalGroupsModuleMap.get("NC") != null && combinedApprovalGroupsModuleMap.get("NC").size() > 0) {
                     mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCCounts(session, combinedApprovalGroupsModuleMap.get("NC").stream().toList(), user.getBusinessUnit(), ncTypesToView);
@@ -1388,9 +1376,9 @@ public class DashboardService {
                     }
                 }
 
-                if(combinedApprovalGroupsModuleMap.get("SFE") != null && combinedApprovalGroupsModuleMap.get("SFE").size() > 0) {
+                if (!approvalGroupsForSfe.isEmpty()) {
                     List<String> buList = businessUnitService.getBusinessUnitList(session, user.getBusinessUnit()); // MBU's Operation Code can be added to CBU's Work Order Operation Steps
-                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeWitnessCounts(session, combinedApprovalGroupsModuleMap.get("SFE").stream().toList(), user.getBusinessUnit(), buList);
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeWitnessCounts(session, approvalGroupsForSfe, user.getBusinessUnit(), buList);
                     if (!mapMap.isEmpty()) {
                         for (String bu : mapMap.keySet()) {
                             userMap = mapMap.get(bu);
@@ -1469,7 +1457,7 @@ public class DashboardService {
         
         List<AcIds> users;
         
-        if(logins == null || logins.isEmpty()) {
+        if(logins.isEmpty()) {
             users = new ArrayList<>();
         } else {
             users = accessControlDAO.getLoginIdRecords(session, logins);
@@ -1480,40 +1468,22 @@ public class DashboardService {
         List<DashboardActionCountDTO> result = new ArrayList<>();
         instantiateDtoForAllBuAndLogin(acIdsBums, result);
         
-        if(logins != null && !logins.isEmpty()) {
+        if(!logins.isEmpty()) {
             Map<String,Map<String,Integer>> mapMap;
             Map<String,Integer> userMap;
-            
-            List<String> allowedApprovalGroupsList = null;
-            if(acIdsBums != null ) {
-                for(AcIdsBum user : acIdsBums) {
-                    allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(user.getLoginid(), user.getBusinessUnit());
-                    List<String> businessUnitList = new ArrayList();
-                    businessUnitList.add(user.getBusinessUnit());
-                    
-                    //For Plan
-                    List<ManufacturingPlanDTO> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(allowedApprovalGroupsList, user.getBusinessUnit(),
-                            businessUnitList);
-                      
-                    if(approvalListForPlan.size() > 0) {
-                        DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);
-                        dto.setManufacturingPlanCount(approvalListForPlan.size());
-                    }
-                    
-                    //For Work Order
-                    List<GPlanAppr> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList("WORK ORDER", null, null, 
-                    businessUnitList, false, null, null, allowedApprovalGroupsList)
-                            .stream()
-                            .filter(item -> item.getPlanApprovalStatus()==null)
-                            .filter(ListUtils.distinctByKey(GPlanAppr::getItemValue))
-                            .collect(Collectors.toList());
-                    if(approvalListForWorkOrder.size() > 0) {
-                        DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);
-                        dto.setWorkOrderCount(approvalListForWorkOrder.size());
-                    }
-                }
-            }
-            
+
+            List<Tuple> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(logins);
+            approvalListForPlan.forEach(tuple -> {
+                DashboardActionCountDTO dto = getDACDTO(tuple.get("businessUnit", String.class), tuple.get("loginId", String.class), result);
+                dto.setManufacturingPlanCount(tuple.get("planCount", Integer.class));
+            });
+
+            List<Tuple> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList(logins);
+            approvalListForWorkOrder.forEach(tuple -> {
+                DashboardActionCountDTO dto = getDACDTO(tuple.get("businessUnit", String.class), tuple.get("loginId", String.class), result);
+                dto.setWorkOrderCount(tuple.get("woCount", Integer.class));
+            });
+
             mapMap = gDashboardAssignedUsersDAO.getAssignedNcCounts(session, logins);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
