@@ -391,12 +391,14 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             }
         }
 
-        if (!isNullOrEmpty(this.duplicateWarningMessage)) {
-            this.tipSharedService.messageDialogBoxService.show(this.duplicateWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
 
-        if (!isNullOrEmpty(this.warningForAssetStandard)) {
-            this.tipSharedService.messageDialogBoxService.show(this.warningForAssetStandard, this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (!isNullOrEmpty(this.duplicateWarningMessage)||!isNullOrEmpty(this.warningForAssetStandard)) {
+            let warningMessage = isNullOrEmpty(this.duplicateWarningMessage) ? this.warningForAssetStandard : this.duplicateWarningMessage;
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (!isNullOrEmpty(this.duplicateWarningMessage) && !isNullOrEmpty(this.warningForAssetStandard)) {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningForAssetStandard, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
 
         if (params.gtStdUsedRequestList.length > 0) {
