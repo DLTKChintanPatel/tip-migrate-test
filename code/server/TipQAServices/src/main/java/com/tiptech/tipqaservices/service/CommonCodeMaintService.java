@@ -6873,10 +6873,13 @@ public class CommonCodeMaintService {
         if (response.size() == 0) {
             responseList.setMessage("INVALID_ASSET_NUMBER");
             return false;
-        } else if (!("T".equals(response.get(0).getCalStandard()))) {
+        }
+
+        if (!("T".equals(response.get(0).getCalStandard()))) {
             responseList.setMessage("ENTER_STANDARD_ASSET_NUMBER");
             return false;
         }
+
         if (!response.get(0).getGtype().equals(req.getGtype()) || !response.get(0).getStockRoom().equals(req.getStockRoom())) {
             responseList.setMessage("PLEASE_ENTER_A_VALID_STANDARD_ASSET_NUMBER_FROM_THE_CURRENTLY_SELECTED_STOCK_ROOM_ASSET_TYPE_COMBINATION");
             return false;
