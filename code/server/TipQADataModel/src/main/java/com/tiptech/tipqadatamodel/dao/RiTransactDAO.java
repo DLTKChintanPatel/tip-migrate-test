@@ -336,12 +336,13 @@ public class RiTransactDAO extends BaseDAO {
         }
         return response;
     }
+
     @Transactional
-    public List<RiTransact> getRiTransactList(String businessUnit, String serialNumber, String partNumber) {
+    public List<RiTransact> getRiTransactList(List<String> businessUnitList, String serialNumber, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", serialNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));

@@ -227,7 +227,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.ncPwAdmin = this.ncDomainData.ncPwadminObject;
         this.ncType = this.ncDomainData.ncTypeObject;
         this.ncRecord = this.ncDomainData.ncRecord;
-        if (!this.gridCanEdit || ['WCA', 'WCL', 'CLS'].includes(this.ncRecord.ncStatus) || this.ncPwAdmin.allowTaskPlanSequence == "F") {
+		if(this.ncRecord.ncStatus == 'WCL'){
+            this.ncPwAdmin.allowTaskPlanSequence = "F";
+            this.ncPwAdmin.allowEditDescTaskPlan = "F";
+            this.ncPwAdmin.allowEditDispTaskInstructions = "F";
+            this.ncPwAdmin.allowEditDescTaskPlanTemp = "F";
+        }
+		if (!this.gridCanEdit || ['WCA', 'WCL', 'CLS'].includes(this.ncRecord.ncStatus) || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
             if(this.ncRecord.ncStatus != 'WCL' || !this.gridCanEdit) {
                 this.saveCancelDisable = true;
