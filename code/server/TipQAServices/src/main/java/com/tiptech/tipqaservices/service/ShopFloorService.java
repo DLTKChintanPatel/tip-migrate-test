@@ -172,6 +172,7 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -740,8 +741,28 @@ public class ShopFloorService {
         if (!isNull(workOrderDTOList) && workOrderDTOList.size() > 0) {
             logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + workOrderDTOList.size());
         }
-        List<WorkOrderOperationsResponseDTO> operationListForAllWorkOrders = workOrderDAO.getWorkOrderOperationsItems(
-                workOrderDTOList.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList()), userInfo.getBusinessUnit(), businessUnitList, workOrderDTOList.size() == 1 ? workOrderDTOList.get(0).getRouteRev() : 0L, false, 0, showBatchOp, null, qOptions);
+        List<WorkOrderOperationsResponseDTO> operationListForAllWorkOrders = new ArrayList<>();
+
+        int chunkSize;
+        if(workOrderDTOList.size() == 0) {
+            chunkSize = 1;
+        } else if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            chunkSize = workOrderDTOList.size();
+        } else {
+            chunkSize = 1000;
+        }
+
+        List<String> workOrderString = workOrderDTOList.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList());
+        int chunkRange = workOrderString.size()/chunkSize + workOrderString.size()%chunkSize > 0 ? 1 : 0;
+        List<List<String>> workOrderChunks = IntStream.range(0, chunkRange).mapToObj(i -> workOrderString.subList(i * chunkSize,
+                Math.min((i + 1) * chunkSize, workOrderString.size()))).collect(Collectors.toList());
+
+        for(int i = 0; i< workOrderChunks.size(); i++) {
+            List<WorkOrderOperationsResponseDTO> results = workOrderDAO.getWorkOrderOperationsItems(
+                    workOrderChunks.get(i), userInfo.getBusinessUnit(), businessUnitList, workOrderDTOList.size() == 1 ? workOrderDTOList.get(0).getRouteRev() : 0L, false, 0, showBatchOp, null, qOptions);
+            operationListForAllWorkOrders.addAll(results);
+        }
+
         for(SFEWorkOrderDTO workOrderData : workOrderDTOList) {
 
             List<WorkOrderOperationsResponseDTO> operationListByWoTemp = operationListForAllWorkOrders.stream().filter(rec ->
@@ -6467,11 +6488,12 @@ public class ShopFloorService {
     private boolean isSerialNumberFromHost(String serialNumber, String partNumber, String businessUnit) {
         List<GSerialAssign> gSerialAssignRecords = new ArrayList<>();
         List<RiTransact> riTransactList  = new ArrayList<>();
+        List<String> relatedBusinessUnits = businessUnitService.getRelatedBusinessUnits(businessUnit);
 
         boolean isSerialFromHost = false;
         if(!isNullorEmpty(serialNumber)) {
-            gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, businessUnit);
-            riTransactList = riTransactDAO.getRiTransactList(businessUnit, serialNumber, partNumber);
+            gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, relatedBusinessUnits);
+            riTransactList = riTransactDAO.getRiTransactList(relatedBusinessUnits, serialNumber, partNumber);
         }
 
         for(GSerialAssign gSerialAssign : gSerialAssignRecords) {

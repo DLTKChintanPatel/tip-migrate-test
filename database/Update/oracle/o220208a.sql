@@ -8,6 +8,8 @@
    desc: Add new D365 version
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

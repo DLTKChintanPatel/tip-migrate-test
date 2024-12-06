@@ -2545,6 +2545,8 @@ public class InterfaceService {
                     break;
                 case "ReceiverOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    req.getSavedOrUpdatedObj().getgHostTransDispData().stream().forEach(
+                            item -> item.getgHostTrans().setGHostTransPk(item.getgHostTransPk()));
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
                     break;
                 case "Operation":

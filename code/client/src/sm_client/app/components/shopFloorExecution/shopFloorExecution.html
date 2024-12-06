@@ -2870,10 +2870,10 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="transactMaterialLotCodeOk" class="btn btn-primary" data-dismiss="modal"  (click)="selectTransactMaterialLotCode()" attr.title="{{vari[0].OK }}">
+                    <button type="button" id="transactMaterialLotCodeOk" class="btn btn-primary" (click)="selectTransactMaterialLotCode()" attr.title="{{vari[0].OK }}">
                         <div>{{vari[0].OK }}</div>
                     </button>
-                    <button id='shopFloorExecutionButton168' type="button" class="btn btn-primary" data-dismiss="modal"  (click)="clearTransactMaterialLotCodedata()"  attr.title="{{vari[0].CANCEL }}">
+                    <button id='shopFloorExecutionButton168' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clearTransactMaterialLotCodedata()" attr.title="{{vari[0].CANCEL }}">
                         <div>{{vari[0].CANCEL }}</div>
                     </button>
                 </div>
@@ -2910,7 +2910,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled" capitalize="true" readonly autocomplete="off">
+                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled" capitalize="true" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -3347,12 +3347,12 @@
                                 </button>
                                 <button id='shopFloorExecutionButton191' class="btn btn-md btn-sm btn-default btn-inline" title="save"
                                     (click)="saveRecordTraceabilityGridChanges()"
-                                    [disabled]="domain.sfeViewOnly || !traceabilityEdited || !doesUserHaveSkill()">
+                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-ok noMargin"></i>
                                 </button>
                                 <button id='shopFloorExecutionButton192' class="btn btn-md btn-sm btn-default btn-inline" title="cancel"
                                     (mousedown)="cancelRecordTraceability()"
-                                    [disabled]="domain.sfeViewOnly || !traceabilityEdited || !doesUserHaveSkill()">
+                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                 </button>
                             </div>
@@ -3397,21 +3397,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Yes No warning model Tracibility -->
-    <div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{warningMessageYesNo}}
-                </div>
-                <div class="modal-footer">
-                    <button id='shopFloorExecutionButton193' type="button" class="btn btn-default" data-dismiss="modal" (click)="clickNoTracability()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
-                    <button id='shopFloorExecutionButton194' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickYesTracability()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
                 </div>
             </div>
         </div>
@@ -3920,11 +3905,11 @@
     <tip-asset-number-find-form [lang]="vari[0]" *ngIf="domain.assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 
     <nc-work-flow-hold-status-prompt [lang]="vari[0]" *ngIf="domain.ncWorkFlowHoldStatusComponent.componentLoaded" (promptOkClicked)="ncWorkFlowHoldStatusPromptOkClicked()"></nc-work-flow-hold-status-prompt>
-    <tip-ri-trace-select [lang]="vari[0]"
-        (onOkClicked)="riTraceSelectGridClickOK($event)"
-        (onCancelClicked)="riTraceSelectGridClickCancel()"
-        (onEditReceiverNumber)="editReceiverNumber()">
-    </tip-ri-trace-select>  <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->
+    <tip-ri-trace-select *ngIf="tipRiTraceSelectComponent.componentLoaded" [lang]="vari[0]"
+        (onOkClicked)="thisContext.tcDetailService.riTraceSelectGridClickOK($event, thisContext)"
+        (onCancelClicked)="thisContext.tcDetailService.riTraceSelectGridClickCancel($event, thisContext)"
+        (onEditReceiverNumber)="thisContext.tcDetailService.editReceiverNumber(thisContext)">
+    </tip-ri-trace-select>
 
     <tip-reassignee-find-form *ngIf="domain.reassignFindFormComponent.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="domain.reassignFindFormSettings.fromModule"
@@ -3944,8 +3929,8 @@
 
     <ng-template #inventoryItemNumberEditTemplate let-options="options" class="cell-findform-editbox">
         <div class="cell-findform-editbox">
-            <dx-text-box [value]="options.data.inventoryItemNumber"
-                [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="inventoryItemNumberChanged($event)">
+            <dx-text-box [value]="options.value"
+                [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="inventoryItemNumberChanged($event, options)">
             </dx-text-box>
             <i *ngIf="options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle" class="fa fa-ellipsis-v absolute-icon-middle-right"
                 (click)="openItemNumberFindForm(options.rowIndex)"></i>
