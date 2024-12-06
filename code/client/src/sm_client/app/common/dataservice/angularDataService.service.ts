@@ -13579,7 +13579,7 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
     }
 
-    sendTaskPlanAssignEmails(params: TaskPlanEmailRequestDTO, hideLoadPanel?: boolean) {
-        return this.doPut<BaseDTO>('sendTaskPlanAssignEmails', params, hideLoadPanel);
+    sendTaskPlanAssignEmails(params: TaskPlanEmailRequestDTO) {
+        return this.doPut<BaseDTO>('sendTaskPlanAssignEmails', params);
     }
 }

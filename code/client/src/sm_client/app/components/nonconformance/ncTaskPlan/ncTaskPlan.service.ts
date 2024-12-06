@@ -364,7 +364,7 @@ export class NcTaskPlanService {
         return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
     }
 
-    sendTaskPlanAssignEmails(request: TaskPlanEmailRequestDTO, hideLoadPanel: boolean = false) {
-        return this.angularDataService.sendTaskPlanAssignEmails(request, hideLoadPanel).pipe(map(result => result.body));
+    sendTaskPlanAssignEmails(request: TaskPlanEmailRequestDTO) {
+        return this.angularDataService.sendTaskPlanAssignEmails(request).pipe(map(result => result.body));
     }
 }
