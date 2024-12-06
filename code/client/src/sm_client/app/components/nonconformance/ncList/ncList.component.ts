@@ -477,7 +477,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
 				this.listQueryInitiated = false;
 				
-				this.ncListGrid.selectGridCurrentPageRowsByIndex([this.domain.gridStateInfo.selectedHeaderRowIndex], false, false);
+				setTimeout(() => {
+					e.component.selectRowsByIndexes([this.domain.gridStateInfo.selectedHeaderRowIndex]);				
+					this.ncListGrid.selectGridCurrentPageRowsByIndex([this.domain.gridStateInfo.selectedHeaderRowIndex], false, false);
+				}, 1000);
 			}
 		} else if (this.listQueryInitiated) {
 			if (this.domain.gridStateInfo.currentPageIndex === 0) {
