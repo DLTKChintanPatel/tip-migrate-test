@@ -980,13 +980,13 @@ public class DashboardService {
             combinedApprovalGroupsModuleMap = getCombinedApprovalGroupsModuleMap(user.getLoginid(), user.getBusinessUnit(), combinedApprovalGroup, allowedApprovalGroupsList, matchedApprovalGrpWithLoginIdForSfe);
 
             if(!combinedApprovalGroupsModuleMap.isEmpty()) {
-                List<String> approvalGroupsForSfe =  combinedApprovalGroupsModuleMap.get("SFE").stream().toList();
+                List<String> approvalGroupsForSfe = combinedApprovalGroupsModuleMap.get("SFE").stream().toList();
 
                 List<Tuple> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(approvalGroupsForSfe, user.getBusinessUnit());
                 approvalListForPlan.forEach(tuple -> {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), tuple.get("approvalGroup", String.class), result);
-                            dto.setManufacturingPlanCount(tuple.get("planCount", Integer.class));
-                        });
+                    DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), tuple.get("approvalGroup", String.class), result);
+                    dto.setManufacturingPlanCount(tuple.get("planCount", Integer.class));
+                });
 
                 List<Tuple> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList(approvalGroupsForSfe, user.getBusinessUnit());
                 approvalListForWorkOrder.forEach(tuple -> {

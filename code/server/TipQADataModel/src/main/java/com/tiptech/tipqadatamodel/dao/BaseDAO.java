@@ -774,16 +774,14 @@ public class BaseDAO {
     }
 
     public String getCaseSensitiveCollation() {
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            return " COLLATE SQL_Latin1_General_Cp1_CS_AS ";
-        }
-        return " ";
+        return isMSSQLDatabase() ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : " ";
     }
 
     public String getNolockString() {
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            return " WITH (NOLOCK) ";
-        }
-        return " ";
+        return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
+    }
+
+    public boolean isMSSQLDatabase() {
+        return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
     }
 }
