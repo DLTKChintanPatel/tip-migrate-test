@@ -384,23 +384,43 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         switch (state) {
             case "PENDING":
                 this.showPendingRecords = !this.showPendingRecords;
+                this.turnShowAllOff(this.showPendingRecords);
                 break;
             case "SENT":
                 this.showSentRecords = !this.showSentRecords;
+                this.turnShowAllOff(this.showSentRecords);
                 break;
             case "TIMEOUTS":
                 this.showTimeoutsRecords = !this.showTimeoutsRecords;
+                this.turnShowAllOff(this.showTimeoutsRecords);
                 break;
             case "ERROR":
                 this.showErrorRecords = !this.showErrorRecords;
+                this.turnShowAllOff(this.showErrorRecords);
                 break;
             case "SHOWALL":
                 this.showAllRecords = !this.showAllRecords;
+                this.turnFiltersOffWhenShowAllIsOn();
                 break;
             default:
                 break;
         }
         this.refreshGrids();
+    }
+
+    turnShowAllOff(isFilteringOn: boolean): void {
+        if(isFilteringOn) {
+            this.showAllRecords = false;
+        }
+    }
+
+    turnFiltersOffWhenShowAllIsOn(): void {
+        if(this.showAllRecords) {
+            this.showPendingRecords = false;
+            this.showSentRecords = false;
+            this.showTimeoutsRecords = false;
+            this.showErrorRecords = false;
+        }
     }
 
     getUpdatedRowsValidationResult(row) {
