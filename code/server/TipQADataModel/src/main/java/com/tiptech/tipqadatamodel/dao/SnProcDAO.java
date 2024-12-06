@@ -2517,12 +2517,15 @@ public class SnProcDAO extends BaseDAO {
         
 //        nextOpStepOrder = 0L;
 //        nextOpStepOrderSub = 0L;
+        Boolean checkOperation = !isNull(aRequest.getDefectCode()) && (!"0".equals(aRequest.getDefectCode()));
         operationSteps = this.getNextOperations(aRequest, overrideWorkOrder);
         OperationStepDTO currentOperation = operationSteps.stream().filter(operation -> Objects.equals(aRequest.getOperationCode(), operation.getOperationCode()) &&
                 (isNull(aRequest.getStepOrder()) || Objects.equals(aRequest.getStepOrder(), operation.getStepOrder())) &&
                 (isNull(aRequest.getStepOrderSub()) || Objects.equals(aRequest.getStepOrderSub(), operation.getStepOrderSub()))).findFirst().orElse(null);
-        if (!isNull(currentOperation) && "C".equals(currentOperation.getOperationStatus())) {
-            return operationSteps.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())).findFirst().orElse(new OperationStepDTO());
+        if (!checkOperation && !isNull(currentOperation) && "C".equals(currentOperation.getOperationStatus())) {
+            return operationSteps.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
+            && (!operationStep.getOperationCode().equals(aRequest.getOperationCode()) || operationStep.getStepOrder() != aRequest.getStepOrder()
+            || operationStep.getStepOrderSub() != aRequest.getStepOrderSub())).findFirst().orElse(new OperationStepDTO());
         } else if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
             if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
                 result.setOperationCode("IN STOCK");
@@ -2539,7 +2542,7 @@ public class SnProcDAO extends BaseDAO {
             }
             
             if (result.getOperationCode() == null && (operationSteps != null) && (woOperationStep != null)) {
-                Boolean checkOperation = !isNull(aRequest.getDefectCode()) && (!"0".equals(aRequest.getDefectCode()));
+
         
                 // Look for condition where the last operation was Assign, but Assign is not
                 // the first sn_routing record.  This will happen where the administrator
