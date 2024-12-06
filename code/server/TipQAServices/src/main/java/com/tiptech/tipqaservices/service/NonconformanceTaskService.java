@@ -306,7 +306,7 @@ public class NonconformanceTaskService {
 
     private void initiateAssigneeEmailNotification(List<NcTaskPlanDTO> selectedTaskPlansForPriorTaskCompleteEmail, List<NcTaskPlan> selectedTaskPlansForAssignedEmail,
                                                    Nonconform ncRecord, NcTypeHistDTO ncTypeHistObj) {
-        selectedTaskPlansForPriorTaskCompleteEmail.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence));
+        selectedTaskPlansForPriorTaskCompleteEmail.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence).thenComparing(NcTaskPlanDTO::getTaskCode));
         selectedTaskPlansForPriorTaskCompleteEmail.stream().collect(groupingBy(NcTaskPlanDTO::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
             List<String> taskCodeList = new ArrayList<>();
             for (NcTaskPlanDTO ncTaskPlan : ncTaskPlanGroup) {

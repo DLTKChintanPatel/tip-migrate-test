@@ -4943,7 +4943,7 @@ public class NonconformanceService {
 
     private void initiateAssigneeEmailNotification(List<NcTaskPlanDTO> ncTaskPlansFromDb, Nonconform nonconformRes, NcTypeHistDTO ncTypeHistObj) {
         if ("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
-            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence));
+            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence).thenComparing(NcTaskPlanDTO::getTaskCode));
             ncTaskPlansFromDb.stream().filter(ncTaskPlan -> !isNullorEmpty(ncTaskPlan.getAssignTo()))
                     .collect(groupingBy(NcTaskPlanDTO::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
                 List<String> taskCodeList = new ArrayList<>();
@@ -4955,7 +4955,7 @@ public class NonconformanceService {
         }
 
         if ("T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
-            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence));
+            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence).thenComparing(NcTaskPlanDTO::getTaskCode));
             NcTaskPlanDTO firstNcTaskPlan = ncTaskPlansFromDb.stream()
                     .filter(ncTaskPlanDTO -> !isNullorEmpty(ncTaskPlanDTO.getAssignTo()) && !nonconformanceTaskService.isTaskPlanCompleted(ncTaskPlanDTO))
                     .findFirst().orElse(null);
