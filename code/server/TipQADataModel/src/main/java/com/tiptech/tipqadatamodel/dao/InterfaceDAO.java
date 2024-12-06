@@ -1631,10 +1631,8 @@ public class InterfaceDAO extends BaseDAO {
 
     public List<StgBomLower> getStgBomLowerWithOrphanData(AgentMaintenanceGridDataQueryDTO<StgBomLower> agentMaintenanceGridDataQueryDTO) {
         agentMaintenanceGridDataQueryDTO.setFilterWhenShowAllEnabled(true);
-        List<StgBomLower> bomLowersWithParent = getStgGridDataByBuAndHostMrpTypeForSubAgents(agentMaintenanceGridDataQueryDTO);
-        List<StgBomLower> bomLowersOrphan = getOrphanStgBomLower(agentMaintenanceGridDataQueryDTO);
-        List<StgBomLower> allBomLowers = new ArrayList<>(bomLowersWithParent);
-        allBomLowers.addAll(bomLowersOrphan);
+        List<StgBomLower> allBomLowers = getStgGridDataByBuAndHostMrpTypeForSubAgents(agentMaintenanceGridDataQueryDTO);
+        allBomLowers.addAll(getOrphanStgBomLower(agentMaintenanceGridDataQueryDTO));
         allBomLowers.sort((a, b) -> b.getHostLastImportDate().compareTo(a.getHostLastImportDate()));
         return allBomLowers;
     }
