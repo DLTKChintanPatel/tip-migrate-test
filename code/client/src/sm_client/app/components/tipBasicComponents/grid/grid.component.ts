@@ -500,21 +500,21 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	shouldUpdateHeaderWithCurrentPagesSelection(): boolean {
-		const currentPage = this.currentGridState.currentPageIndex;
+		if (this.currentGridState.shouldUpdateSelectionOnNextLoad == true) {
+			return false;
+		}
 
-		return !(this.currentGridState.shouldUpdateSelectionOnNextLoad 
-				|| this.isSelectedHeaderInCurrentPage() 
-				|| this.isHeaderRowSelectedInPage()
-				|| listNullOrEmpty(this.getSelectedRowsInPage(currentPage)));
+ 		const currentPage = this.currentGridState.currentPageIndex;
+		return (!this.isSelectedHeaderInCurrentPage() && !this.isHeaderRowSelectedInPage() && !listNullOrEmpty(this.getSelectedRowsInPage(currentPage)));
 	}
 
 	isSelectedHeaderInCurrentPage(): boolean {
-		return this.currentGridState.selectedHeaderRowPageIndex && this.currentGridState.currentPageIndex == this.currentGridState.selectedHeaderRowPageIndex
+		return (this.currentGridState.selectedHeaderRowPageIndex != null && this.currentGridState.currentPageIndex == this.currentGridState.selectedHeaderRowPageIndex);
 	}
 
 	isHeaderRowSelectedInPage(): boolean {
 		const headerPageIndex = this.currentGridState.selectedHeaderRowPageIndex;
-		if (!headerPageIndex || !this.currentGridState.selectedRowIndexesInPage.has(headerPageIndex)) {
+		if (headerPageIndex == null || !this.currentGridState.selectedRowIndexesInPage.has(headerPageIndex)) {
 			return false;
 		}
 
