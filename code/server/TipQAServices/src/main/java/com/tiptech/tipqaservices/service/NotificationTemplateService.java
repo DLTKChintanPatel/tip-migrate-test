@@ -1231,7 +1231,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<ncsn>", String.valueOf(ncRecord.getNcsn()));
                 recordLink = recordLink.replace("<businessUnit>", ncRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
@@ -2173,7 +2173,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<casn>", String.valueOf(caRecord.getCasn()));
                 recordLink = recordLink.replace("<businessUnit>", caRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
@@ -2355,7 +2355,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<chsn>", String.valueOf(chRecord.getChsn()));
                 recordLink = recordLink.replace("<businessUnit>", chRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
@@ -2499,7 +2499,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<dmsn>", String.valueOf(dmRecord.getDmsn()));
                 recordLink = recordLink.replace("<businessUnit>", dmRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
@@ -3522,7 +3522,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<amsn>", String.valueOf(amRecord.getAmsn()));
                 recordLink = recordLink.replace("<businessUnit>", amRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
@@ -4549,7 +4549,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<cmsn>", String.valueOf(cmRecord.getCmsn()));
                 recordLink = recordLink.replace("<businessUnit>", cmRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
@@ -4953,7 +4953,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
                 recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
@@ -5504,7 +5504,7 @@ public class NotificationTemplateService {
 //                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
 //                recordLink = recordLink.replace("<fmesn>", String.valueOf(fmeRecord.getFmesn()));
 //                recordLink = recordLink.replace("<businessUnit>", fmeRecord.getBusinessUnit());
-//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+//                text = populateRecordLink(text, recordLink);
 //            } else {
                 text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
 //            }
@@ -5591,7 +5591,7 @@ public class NotificationTemplateService {
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<rsksn>", String.valueOf(rskRecord.getRsksn()));
                 recordLink = recordLink.replace("<businessUnit>", rskRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+                text = populateRecordLink(text, recordLink);
             } else {
                 text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
             }
@@ -6676,5 +6676,9 @@ public class NotificationTemplateService {
     public String replaceNonBreakingSpaces(String contentText) {
         contentText = contentText.replaceAll("\u00A0", " ");
         return contentText;
+    }
+
+    public String populateRecordLink(String text, String recordLink) {
+        return text.replace(generateKeyForFields("Record Link"), "<a  href= \"" + recordLink + "\">" + recordLink + "</a>");
     }
 }
