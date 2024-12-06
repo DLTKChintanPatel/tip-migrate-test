@@ -1168,22 +1168,42 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return disableFlag;
     }
 
-    toggleShowPendingRecords() {
+    toggleShowPendingRecords(): void {
         this.showPendingRecords = !this.showPendingRecords;
-        this.refreshGrids();
-    }
-    toggleShowSentRecords() {
-        this.showSentRecords = !this.showSentRecords;
-        this.refreshGrids();
-    }
-    toggleShowErrorRecords() {
-        this.showErrorRecords = !this.showErrorRecords;
+        this.turnShowAllOff(this.showPendingRecords);
         this.refreshGrids();
     }
 
-    toggleShowAllRecords() {
-        this.showAllRecords = !this.showAllRecords;
+    toggleShowSentRecords(): void {
+        this.showSentRecords = !this.showSentRecords;
+        this.turnShowAllOff(this.showSentRecords);
         this.refreshGrids();
+    }
+
+    toggleShowErrorRecords(): void {
+        this.showErrorRecords = !this.showErrorRecords;
+        this.turnShowAllOff(this.showErrorRecords);
+        this.refreshGrids();
+    }
+
+    toggleShowAllRecords(): void {
+        this.showAllRecords = !this.showAllRecords;
+        this.turnFiltersOffWhenShowAllIsOn();
+        this.refreshGrids();
+    }
+
+    turnShowAllOff(isFilteringOn: boolean): void {
+        if (isFilteringOn) {
+            this.showAllRecords = false;
+        }
+    }
+
+    turnFiltersOffWhenShowAllIsOn(): void {
+        if(this.showAllRecords) {
+            this.showPendingRecords = false;
+            this.showSentRecords = false;
+            this.showErrorRecords = false;
+        }
     }
 
     getUpdatedRowsValidationResult(row: any) {

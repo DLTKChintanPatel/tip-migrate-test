@@ -1897,7 +1897,9 @@ public class InterfaceService {
                         bomLowerGridDataQueryDTO.setHostMrpType(null);
                         bomChildTableFilterOptions.add(childFilter);
                         bomLowerGridDataQueryDTO.setFilterOptions(bomChildTableFilterOptions);
-                        List<StgBomLower> stgBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(bomLowerGridDataQueryDTO);
+                        List<StgBomLower> stgBomLowerData = shouldShowAllRecords
+                                ? interfaceDAO.getStgBomLowerWithOrphanData(bomLowerGridDataQueryDTO)
+                                : interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(bomLowerGridDataQueryDTO);
                         gridResults.setStgBomLowerData(stgBomLowerData);
                     } else {
                         gridResults.setStgBomLowerData(new ArrayList<>());
@@ -2192,7 +2194,9 @@ public class InterfaceService {
                                 bomChildTableFilterOptions.add(childFilterForBomLower);
                                 workOrderBomLowerGridDataQueryDTO.setFilterOptions(bomChildTableFilterOptions);
                                 workOrderBomLowerGridDataQueryDTO.setHostMrpType(null);
-                                List<StgBomLower> stgWorBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderBomLowerGridDataQueryDTO);
+                                List<StgBomLower> stgWorBomLowerData = shouldShowAllRecords
+                                        ? interfaceDAO.getStgBomLowerWithOrphanData(workOrderBomLowerGridDataQueryDTO)
+                                        : interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderBomLowerGridDataQueryDTO);
                                 gridResults.setStgBomLowerData(stgWorBomLowerData);
                             } else {
                                 gridResults.setStgBomLowerData(new ArrayList<>());
