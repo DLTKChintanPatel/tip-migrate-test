@@ -1288,7 +1288,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
-                element.dataSource[element.bindValue] = "";
+                if (["date", "doubledate"].includes(op.valueType)) {
+                    element.dataSource[element.bindValue] = null;
+                } else {
+                    element.dataSource[element.bindValue] = "";
+                }
                 this.setCriteriaElementType(element, op);
                 if (!["date", "number", "doubledate", "doublenumber"].includes(op.valueType)) {
                     switch (op.valueType) {
