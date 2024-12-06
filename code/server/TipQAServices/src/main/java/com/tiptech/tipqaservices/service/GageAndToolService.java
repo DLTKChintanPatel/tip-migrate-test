@@ -3379,9 +3379,6 @@ public class GageAndToolService {
         String errorMessage = "";
         Date today = dateUtils.getCurrentUTCDate();
         List<GtCalStdUsed> gtCalStdUsedListFromDb = new ArrayList<>();
-        if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()){
-            gtCalStdUsedListFromDb = gstCalStdUsedDAO.getCalStdUsedList(gtCalStdUsedList.get(0).getGtsn(), gtCalStdUsedList.get(0).getBusinessUnit());
-        }
         if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()) {
             String failureType = "";
             String listOfFailedTools = "";
@@ -3389,6 +3386,7 @@ public class GageAndToolService {
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap1 = new HashMap<>();
             HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap2 = new HashMap<>();
             boolean nonStdRecordFound = false;
+            gtCalStdUsedListFromDb = gstCalStdUsedDAO.getCalStdUsedList(gtCalStdUsedList.get(0).getGtsn(), gtCalStdUsedList.get(0).getBusinessUnit());
             for(GtCalStdUsed record : gtCalStdUsedList) {
                 GtMaster toolRecord = toolDAO.getToolNumber(record.getToolNum(), record.getBusinessUnit());
                 boolean isNew = !gtCalStdUsedListFromDb.stream()
@@ -3402,7 +3400,6 @@ public class GageAndToolService {
                     }
                 } else if (isNew && !("T".equals(toolRecord.getCalStandard()))) {
                     nonStdRecordFound = true;
-                    failureType = "ENTER_STANDARD_ASSET_NUMBER";
                 } else {
                     toolMap.put(toolRecord.getToolNum(), new ImmutablePair<GtCalStdUsed, GtMaster>(record, toolRecord));
                 }
@@ -3421,7 +3418,7 @@ public class GageAndToolService {
             }
 
             if(nonStdRecordFound){
-                errorMessage = failureType;
+                errorMessage = "ENTER_STANDARD_ASSET_NUMBER";
                 errorMessages.add(errorMessage);
                 errorMessage = "";
                 failureType = "";
