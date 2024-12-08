@@ -555,6 +555,7 @@ public class AccessControlService {
 
             //Validation
             if(!isNull(acIdsDTO)){
+                acIdsDTO.trimFirstAndLastName();
                 existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
                 if(acIdsDTO.getAcIdsPk() == 0) {
                     if(!isNull(existingAcIds)) {

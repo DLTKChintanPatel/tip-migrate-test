@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -85,6 +86,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -133,6 +135,9 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer,
                                                     QueryOptionsDTO qOptions, String rStatus, int limit, String showBatchOp ) {
@@ -216,6 +221,9 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp) {
+        sb.append("WITH \n");
+        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
+        sb.append(addSerialTransactionQuery(false));
         sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
@@ -297,53 +305,17 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
         sb.append(" G_PROJECT.PROJECT_DESC, \n ");
-        sb.append(" SN_TRANS_HIST.NEXT_OPERATION, \n");
-        sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
-        sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
-        sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
-        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n");
-        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+        sb.append(" sth.NEXT_OPERATION, \n"); // sth = SERIAL_TRANS_HIST table
+        sb.append(" stc.LAST_OPERATION, \n"); // stc = SERIAL_TRANS_CURRENT table
+        sb.append(" stc.STEP_ORDER, \n");
+        sb.append(" stc.STEP_ORDER_SUB, \n");
+        sb.append(" stc.NEXT_OPERATION_STEP_ORDER, \n");
+        sb.append(" stc.NEXT_OPERATION_STEP_ORDER_SUB, \n");
         if (loadAdditionalField) {
             sb.append("  gwoos.STEP_SN, \n");
         }
         // open Nc Count
-        sb.append("         (SELECT COUNT (*)\n");
-        sb.append("          FROM NONCONFORM\n");
-        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n");
-        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
-        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
-        sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n");
-        sb.append("          AND (NONCONFORM.NCNUMBER IN\n");
-        sb.append("                (SELECT NCNUMBER\n");
-        sb.append("                 FROM SN_TRANS_HIST\n");
-        sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n");
-        sb.append(")\n");
-        sb.append("              OR (NONCONFORM.NCSN IN\n");
-        sb.append("                      (SELECT NCSN\n");
-        sb.append("                       FROM SN_TRANS_HIST\n");
-        sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n");
-        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = '')\n");
-        sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n");
-        sb.append("                   AND Nonconform.MOD_LINK_SN IN \n");
-        sb.append("                            (SELECT IPSN\n");
-        sb.append("                             FROM IP_RECORD\n");
-        sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
-        sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
-        sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append(")\n");
-        sb.append("             AS OPEN_NC_COUNT, \n");
+        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
         sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
         sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS \n" );
 
@@ -363,14 +335,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER " +
                 "AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION " +
                 "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
-        sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
-                "AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND SN_TRANS_CURR.OPDATETIME = " +
-                "(Select MAX(SN.OPDATETIME) From SN_TRANS_CURR SN Where SN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
-                "AND SN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" );
-        sb.append( "LEFT JOIN SN_TRANS_HIST ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
-                "AND SN_TRANS_HIST.OPDATETIME = (Select MAX(SN_HIST.OPDATETIME) From SN_TRANS_HIST SN_HIST Where SN_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
-                "AND SN_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" );
-
+        sb.append(addSerialTransactionQuery(true));
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql());
         if("T".equals(showBatchOp)) {
             sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON " +
                     "gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
@@ -4478,5 +4444,70 @@ public class ShopFloorDAO extends BaseDAO {
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
         return queryList(ActionItem.class, conditions, orders);
+    }
+
+    public List<String> specInstByWorkOrderAndOperation(HashSet<String> workOrderOperationList, List<String> businessUnitList) throws SQLException {
+
+        List<String> workOrderOperationsWithQuote = new ArrayList<>();
+        for (String workOrderOperation : workOrderOperationList) {
+            workOrderOperationsWithQuote.add(StringHelper.stringToSQLString(workOrderOperation));
+        }
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT DISTINCT CONCAT(ssi.WORK_ORDER, CONCAT('@',ssi.OPERATION_CODE)) FROM SN_SPEC_INSTRUCTIONS ssi " + lockString + "\n");
+        sql.append("INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) as maxSpcInsRev FROM SN_SPEC_INSTRUCTIONS " + lockString + "\n");
+        sql.append("GROUP BY  SPEC_INST_SN, BUSINESS_UNIT) mx on mx.BUSINESS_UNIT = ssi.BUSINESS_UNIT and \n");
+        sql.append("mx.SPEC_INST_SN = ssi.SPEC_INST_SN and ssi.SPEC_INST_REV = mx.maxSpcInsRev \n");
+        sql.append("INNER JOIN G_UI_CUSTOM_RECORDS gucr \n");
+        sql.append("ON ssi.SN_SPEC_INSTRUCTIONS_PK  = gucr.MODULE_FK and ssi.SPEC_INST_REV = gucr.MODULE_REV and gucr.MODULE_NAME = 'SNS' \n");
+        sql.append("INNER JOIN ( SELECT MODULE_FK, MODULE_NAME, MODULE_REV, MAX(REVISION) maxRev \n");
+        sql.append("FROM G_UI_CUSTOM_RECORDS gucr2 " + lockString + "\n");
+        sql.append("GROUP BY MODULE_FK, MODULE_NAME, MODULE_REV \n");
+        sql.append(") c ON  gucr.MODULE_FK  = c.MODULE_FK AND \n");
+        sql.append("gucr.REVISION = c.maxRev AND gucr.MODULE_NAME = c.MODULE_NAME and gucr.MODULE_REV = c.MODULE_REV \n");
+        sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS gurte on gurte.G_UI_CUSTOM_RECORDS_PK = gucr.G_UI_CUSTOM_RECORDS_PK and gurte.SCREEN_NAME = 'specificInstructions' \n");
+        sql.append("where " + getInClause("CONCAT(ssi.WORK_ORDER, CONCAT('@',ssi.OPERATION_CODE))", workOrderOperationsWithQuote) + " and  ssi.R_STATUS = 'A' and ssi.BUSINESS_UNIT in :businessUnitList");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<String> result = query.getResultList();
+
+        return result;
+    }
+
+    public String addSerialTransactionQuery(Boolean returnJoinedQuery) {
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+        StringBuilder sql = new StringBuilder();
+        if(!returnJoinedQuery) {
+            sql.append(",SNTransCurr AS (\n");
+            sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, LAST_OPERATION, \n");
+            sql.append("STEP_ORDER, \n");
+            sql.append("STEP_ORDER_SUB, \n");
+            sql.append("NEXT_OPERATION_STEP_ORDER, \n");
+            sql.append("NEXT_OPERATION_STEP_ORDER_SUB \n");
+            sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 " + lockString + "WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
+            sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
+            sql.append(")\n");
+
+            sql.append(",SNTransHist AS ( \n");
+            sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION \n");
+            sql.append("FROM SN_TRANS_HIST sth " + lockString + "WHERE (sth.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_HIST sth2 " + lockString + "WHERE sth.BUSINESS_UNIT = sth2.BUSINESS_UNIT AND sth.WORK_ORDER = sth2.WORK_ORDER \n");
+            sql.append("GROUP BY sth2.WORK_ORDER, sth2.BUSINESS_UNIT)) \n");
+            sql.append(") \n");
+        } else {
+            sql.append("LEFT JOIN SNTransCurr stc ON stc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND stc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN SNTransHist sth ON sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        }
+
+        return sql.toString();
     }
 }

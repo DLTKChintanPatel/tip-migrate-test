@@ -414,8 +414,13 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
-        TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
-        return inventory;
+        List<TcmInventory> inventoryList = queryList(TcmInventory.class, conditions);
+        if (inventoryList.isEmpty()) {
+            return null;
+        }
+        return inventoryList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0)))
+                .findFirst().orElse(inventoryList.get(0));
     }
 
 

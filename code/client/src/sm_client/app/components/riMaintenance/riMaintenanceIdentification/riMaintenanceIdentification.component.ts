@@ -33,7 +33,7 @@ import { PartCriticalityFindFormComponent } from '../../common/findFormAngular/p
 import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
@@ -41,6 +41,7 @@ import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { RiPoLineItemDTO } from 'src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model';
 import { PartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model';
+import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -235,23 +236,29 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         });
         this.initializeUILayout();
 
+        let customerNamePromise: Promise<String> = Promise.resolve(
+            isNullOrUndefined(this.domain.modifiedRiIdentRec.riRecord.customerName) || this.stateParams.createNewRecord ? 
+                            null : this.domain.modifiedRiIdentRec.riRecord.customerName);
         if (this.stateParams?.createNewRecord && this.stateParams?.createInspOrigin) {
-            this.actuallyCreateNewRecord(this.stateParams.createInspOrigin);
+            customerNamePromise = this.actuallyCreateNewRecord(this.stateParams.createInspOrigin);
         }
 
-        if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
-            this.initializeRiIdentificationFields();
-        }
-
-        if (this.stateParams?.focusId) {
-            setTimeout(() => {
-                $(`#${this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId}`).focus();
-            }, 500);
-        }
-
-        this.findFormLoaded = {
-            "infoDrillDown": true
-        };
+        customerNamePromise.then((customerName) => {
+            this.domain.modifiedRiIdentRec.riRecord.customerName = customerName;
+            if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
+                this.initializeRiIdentificationFields();
+            }
+    
+            if (this.stateParams?.focusId) {
+                setTimeout(() => {
+                    $(`#${this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId}`).focus();
+                }, 500);
+            }
+    
+            this.findFormLoaded = {
+                "infoDrillDown": true
+            };
+        });
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -262,7 +269,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.initializeUILayout();
     }
 
-    actuallyCreateNewRecord(createInspOrigin) {
+    actuallyCreateNewRecord(createInspOrigin): Promise<String> {
         this.domain.modifiedRiIdentRec = {
             "riRecord": {
                 "inspOrigin":         createInspOrigin,
@@ -306,6 +313,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "usedIn1916Samp":     'F',
                 "snPattern":          '',
                 "customerNumber":     this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
+                "customerName":       null,
                 "inspRequired":       'T',
                 "businessUnit":       this.userData.businessUnit
             },
@@ -320,6 +328,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         };
         this.domain.recordNew = true;
         this.valueChanged();
+        if(!isNullOrEmptyString(this.userData.restrictCustomer)) {
+            return getCustomerName(this.userData.restrictCustomer, this.userData.businessUnit, this.angularDataService);
+        } else {
+            return Promise.resolve("");
+        }
     }
 
     initializeUILayout() {
@@ -2135,6 +2148,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "maxlength":               30,
                 "bindValue":               "customerNumber",
                 "ngChangeEvent":      this.valueChanged.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.domain.modifiedRiIdentRec.riRecord, this.angularDataService),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2144,6 +2158,28 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "drilldownClickEvent": this.customerNumberDrillDownOpen.bind(this),
                 "ngClickEvent":        this.openCustomerFindForm.bind(this),
                 "helpdoc_key":             "CUSTOMER_NUM"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               80,
+                "bindValue":               "customerName",
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "isDrilldown":             true,
+                "drilldownClickEvent":     this.customerNumberDrillDownOpen.bind(this),
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "helpdoc_key":             "CUSTOMER_NAME"
             },
             {
                 "id":                      "whoResp",
@@ -2641,6 +2677,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         
         if (selectedRow && selectedRow[0] && selectedRow[0].customer) {
             this.domain.modifiedRiIdentRec.riRecord.customerNumber = selectedRow[0].customer;
+            this.domain.modifiedRiIdentRec.riRecord.customerName = selectedRow[0].customerName;
             this.valueChanged();
         }
     }
@@ -2857,8 +2894,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.lineNumber = selectedRow[0].poLine;
         this.domain.modifiedRiIdentRec.riRecord.releaseNum = selectedRow[0].releaseNum;
         this.domain.modifiedRiIdentRec.riRecord.partNumber = selectedRow[0].partNumber;
-        this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
+        this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
+        this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
         this.updateSiteCode();
         this.valueChanged();
     }

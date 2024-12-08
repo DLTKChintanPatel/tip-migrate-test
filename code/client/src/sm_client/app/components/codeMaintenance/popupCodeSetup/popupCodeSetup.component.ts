@@ -9,7 +9,7 @@ import { PopupCodeSetupService } from "./popupCodeSetup.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { GDllCodes } from "src/sm_client/app/common/dataservice/domain/gDllCodes.model";
 import { TipTreeListConfig } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { GDllForms } from "src/sm_client/app/common/dataservice/domain/gDllForms.model";
@@ -233,23 +233,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             });
     }
 
-    updatePopupName(): void {
-        this.currentSelectedPopupName = this.listOfPopupForms.find(forms => forms.formDesc == this.currentSelectedPopupNameDesc);
-        this.currentSelectedPopupCode = {};
-        this.selectedPopupCode = {};
-        this.popupCodeSetupGridData = [];
-        this.enableAdd = false;
-        this.enableDelete = false;
-        this.populateListOfPopupCodes();
-    }
-
-    updatePopupCode(): void {
-        this.currentSelectedPopupCode = this.listOfPopupCodes.find(code => code.codeName == this.currentSelectedPopupCodeName);
-        this.selectedPopupCode = {};
-        this.enableAdd = true;
-        this.populatePopupCodeSetupGridData();
-    }
-
     populateListOfPopupForms(): void {
         this.listOfPopupForms = [];
         let popupIds = this.popupCodeSetupService.getAvailablePopupIds(); 
@@ -258,6 +241,17 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             this.listOfPopupForms.push(item);
         });
         this.listOfPopupForms.sort((a, b) => (a.formDesc > b.formDesc) ? 1 : -1);
+    }
+
+    updatePopupName(): void {
+        this.currentSelectedPopupName = this.listOfPopupForms.find(forms => forms.formDesc == this.currentSelectedPopupNameDesc);
+        this.currentSelectedPopupCode = {};
+        this.currentSelectedPopupCodeName = null;
+        this.selectedPopupCode = {};
+        this.popupCodeSetupGridData = [];
+        this.enableAdd = false;
+        this.enableDelete = false;
+        this.populateListOfPopupCodes();
     }
 
     populateListOfPopupCodes(): void {
@@ -269,6 +263,13 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.listOfPopupCodes.sort((a, b) => (a.codeName > b.codeName) ? 1 : -1);
     }
 
+    updatePopupCode(): void {
+        this.currentSelectedPopupCode = this.listOfPopupCodes.find(code => code.codeName == this.currentSelectedPopupCodeName);
+        this.selectedPopupCodeIndex = 0;
+        this.enableAdd = true;
+        this.populatePopupCodeSetupGridData();
+    }
+
     populatePopupCodeSetupGridData(): void {
         this.popupCodeSetupGridData = [];
         let recordStatus = this.displayActiveRecords == "T" ? "A" : "I";
@@ -276,6 +277,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         filteredCodeData.forEach(item => {
             this.popupCodeSetupGridData.push(item);
         });
+        this.enableDelete = this.popupCodeSetupGridData.length > 0;
+        this.selectedPopupCode = this.popupCodeSetupGridData.length > 0 ? this.popupCodeSetupGridData[this.selectedPopupCodeIndex] : {};
     }
 
     addPopupCode(): void {
@@ -344,7 +347,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             }
         } else {
             this.selectedPopupCode = this.selectedPopupCodeCopy;
-            this.popupCodeSetupGridData[this.selectedPopupCodeIndex] = this.selectedPopupCodeCopy[0];
+            this.popupCodeSetupGridData[this.selectedPopupCodeIndex] = this.selectedPopupCodeCopy;
         }
 
         this.popupCodeSetupDataEdited = false;
@@ -424,7 +427,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                 this.parentIndex = 0;
                 this.gDllCodesData = response.gDllCodes;
                 this.populatePopupCodeSetupGridData();
-                this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
+                this.enableDelete = this.popupCodeSetupGridData.length > 0;
             }
         });
     }

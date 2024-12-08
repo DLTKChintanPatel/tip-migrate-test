@@ -13,6 +13,8 @@ import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
+import CustomStore from 'devextreme/data/custom_store';
+import { LoadOptions } from 'devextreme/data';
 
 export type TipGridDxTemplates = {
 	templateName: string,
@@ -68,6 +70,100 @@ export class GridComponent implements OnInit, OnChanges {
 			showPane: false,
 			text: ""
 		}
+	}
+
+	static getDefaultGridConfigWithPagination <T> (dataSource: any, gridContainer?: string, gridHelper?: GridHelper, showRecordNum?: boolean): TipGridConfig<T> {
+		const config: TipGridConfig<T> = {
+			... GridComponent.getGridDefaultConfig<T>(gridContainer, showRecordNum),
+			"dataSource": dataSource,
+			"remoteOperations": {
+				"paging": true,
+				"filtering": true,
+				"sorting": true
+			},
+			"paging": {
+				"enabled" : true,
+				"pageSize": 20
+			},
+			"pager": {
+				"visible": true,
+				"showInfo": true,
+				"showNavigationButtons": true,
+				"allowedPageSizes": [20, 50, 100],
+				"displayMode": 'compact'
+			},
+			"scrolling": {
+				"mode": 'standard',
+				"showScrollbar": 'always',
+				"useNative": false,
+				"scrollByContent": true,
+				"scrollByThumb": true
+			},
+			"onInitialized": (e) => {
+				if(gridHelper) {
+					gridHelper.getGridLayout().then((state) => {
+						if (!isNullOrUndefined(state)) {
+							e.component?.state(state);
+						}
+					});
+				}
+
+				const state = e.component?.state();
+				if (!state.pageSize) {
+					e.component?.pageSize(20); 
+				}
+			},
+		}
+
+		if(gridHelper) {
+			config.stateStoring = gridHelper.initGridStateStoringForPagination();
+		}
+
+		return config;
+	}
+
+	static extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {
+		let map = new Map<string, string>();
+		[
+			'filter',
+			'group',
+			'groupSummary',
+			'parentIds',
+			'requireGroupCount',
+			'requireTotalCount',
+			'searchExpr',
+			'searchOperation',
+			'searchValue',
+			'select',
+			'sort',
+			'skip',
+			'take',
+			'totalSummary',
+			'userData',
+			'isExport',
+		].forEach((i) => {
+			let optionValue = loadOptions[i as keyof LoadOptions];
+			if (i === 'sort' && Array.isArray(optionValue)) {
+				optionValue = GridHelper.processSortSelectors(optionValue);
+			}
+
+			if (i === 'filter' && Array.isArray(optionValue)) {
+				optionValue = GridHelper.replaceFilterSelectors(optionValue);
+				optionValue = GridHelper.handleNotEqualOperation(optionValue);
+			}
+
+			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
+				map.set(i, JSON.stringify(optionValue));
+			}
+		});
+
+		const plainObject: { [key: string]: string } = {};
+
+		map.forEach((value, key) => {
+			plainObject[key] = value;
+		});
+
+		return plainObject;
 	}
 
 	static getGridDefaultConfig<T>(gridContainer?: string, showRecordNum?: boolean) {
@@ -131,18 +227,6 @@ export class GridComponent implements OnInit, OnChanges {
 			"onContentReady": function (e) {
 				console.info(`onContentReady super: ${gridContainer}`);
 				let gridInstance = e.component;
-				let columnChooserView = (e.component as any).getView("columnChooserView");
-				if (!columnChooserView._popupContainer) {
-					columnChooserView._initializePopupContainer();
-					columnChooserView.render();
-					columnChooserView._popupContainer.on("shown", (f: ShownEvent) => {
-						console.info('colum chooser open event');
-						// updateColumnChooserData(gridInstance);
-						TipDxListHelper.initDragging(gridInstance, f.component.content());
-					});
-				} else {
-					TipDxListHelper.initDragging(gridInstance, columnChooserView._popupContainer.content());
-				}
 				// $(".recordNumInfoSelector").hide();
 				if (gridContainer != '{{vm.gridcontainer}}') {
 					$("#" + gridContainer + "recordNumInfo").hide();
@@ -202,6 +286,7 @@ export class GridComponent implements OnInit, OnChanges {
 				}
 			},
 			"customizeColumns": (columns) => {
+				console.info('customizeColumns super');
 				columns.sort(function (column1, column2) {
 					return column1.visibleIndex - column2.visibleIndex;
 				});
@@ -229,6 +314,7 @@ export class GridComponent implements OnInit, OnChanges {
 				e.cancel = true;
 			},
 			"onContextMenuPreparing": function (e) {
+				console.info('onContextMenuPreparing super');
 				let dataGrid = e.component;
 				if (e.target == "header" && dataGrid && isGridInGroupMode(dataGrid)) {
 					// e.items can be undefined
@@ -322,6 +408,16 @@ export class GridComponent implements OnInit, OnChanges {
 
 	static getCellElement(e: ColumnEditCellTemplateData) {
 		return (e as any).cellTemplate as HTMLElement;
+	}
+
+	setFocusAndEditCell(key: any, dataField: string): void {
+		const gridInstance = this.getGridInstance();
+		gridInstance.selectRows([key], false).then(() => {
+			const index = gridInstance.getRowIndexByKey(key);
+			const cellElement = gridInstance.getCellElement(index, dataField);
+			gridInstance.focus(cellElement);
+			gridInstance.editCell(index, dataField);
+		});
 	}
 
 }

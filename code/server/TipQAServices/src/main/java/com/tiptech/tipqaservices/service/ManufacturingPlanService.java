@@ -833,14 +833,24 @@ public class ManufacturingPlanService {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GRouteCode routeCode = gRouteCodeDAO.getRouteCode(
-                req.getRouteCode().getRouteCode(),
-                businessUnitList, req.getRouteCode().getRoutingSequenceId(),
-                req.getRouteCode().getRouteNumber(),
-                req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision(),
-                req.getRouteCode().getMrpRouteRev(), 
-                req.getRouteCode().getAlternate());
+
+        GRouteCode routeCode;
+        if(req.isUseHistory()) {
+            routeCode = gRouteCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(),
+                    req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(),
+                    businessUnitList, "I", req.getRouteCode().getRouteNumber(), req.getRouteCode().getMrpRouteRev(),
+                    req.getRouteCode().getAlternate());
+            routeCode.setRStatus("A");
+        } else {
+            routeCode = gRouteCodeDAO.getRouteCode(
+                    req.getRouteCode().getRouteCode(),
+                    businessUnitList, req.getRouteCode().getRoutingSequenceId(),
+                    req.getRouteCode().getRouteNumber(),
+                    req.getRouteCode().getPlanNumber(),
+                    req.getRouteCode().getPlanRevision(),
+                    req.getRouteCode().getMrpRouteRev(),
+                    req.getRouteCode().getAlternate());
+        }
 
         logger.error("TEMP : Route Code Record retrieved from DB is : "+routeCode);
 

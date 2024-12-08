@@ -117,6 +117,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -137,7 +138,7 @@ public class InterfaceToTipQaDataService {
 
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDataService.class);
 
-    int woBomRecordCount = 0; // Helper variable, will be removed after completion of Bom performance issue.
+    AtomicInteger woBomRecordCount = new AtomicInteger(0); // Helper variable, will be removed after completion of Bom performance issue.
     final String LOCK_ACQUISITION_EXP = "LockAcquisitionException";
 
     @Autowired
@@ -811,7 +812,7 @@ public class InterfaceToTipQaDataService {
         String agentRecordType = isWOSubAgent ? "Work Order Bom" : "Bom";
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
         int agentRecordProcessCount = 0;
-        woBomRecordCount = 0;
+        woBomRecordCount.set(0);
         long  time = System.currentTimeMillis(); // Starting time.
         AtomicBoolean isErrorFromBOMLower = new AtomicBoolean(false);
 
@@ -835,7 +836,11 @@ public class InterfaceToTipQaDataService {
             if(stgBomUppers != null) {
                 agentRecordProcessCount = stgBomUppers.size();
                 logger.debug("Total Upper BOM: " + agentRecordProcessCount);
-                woBomRecordCount = isWOSubAgent? stgBomUppers.size() : 0;
+                if(isWOSubAgent) {
+                    woBomRecordCount.set(stgBomUppers.size());
+                } else {
+                    woBomRecordCount.set(0);
+                }
             }
 
             Map<Map.Entry<String, String>, List<StgBomUpper>>  bomListGroupByUlPart = getMappedBomUpperList(stgBomUppers);
@@ -880,7 +885,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentRecordType, logs);
                 }
                 logger.error("Total time taken for WOBOM " + ": " + (System.currentTimeMillis() - time) + " ms");
-                logger.error("Total Upper + Lower Record completed by WOBOM : " + woBomRecordCount);
+                logger.error("Total Upper + Lower Record completed by WOBOM : " + woBomRecordCount.get());
             }
         }
         return response;
@@ -1115,7 +1120,9 @@ public class InterfaceToTipQaDataService {
         
         BigDecimal previousUlRevIfUpdatedOnce = null;
         logger.debug("Initial BOM Lower Count: " + stgBomLowers.size());
-        woBomRecordCount += (isWOSubAgent? stgBomLowers.size() : 0);
+        if(isWOSubAgent) {
+            woBomRecordCount.getAndAdd(stgBomLowers.size());
+        }
         for (StgBomLower stgBomlower : stgBomLowers) {
             uniqueIdentifier = "BOM Lower record - Lower Id: " + stgBomlower.getBomLowerId();
     
@@ -1455,7 +1462,9 @@ public class InterfaceToTipQaDataService {
                                      "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()))) {
                     String llRefDesignator = shouldExplodeBom ? "N/A" : null;
                     snBomLower.setLlRefDesignator(llRefDesignator);
-                    woBomRecordCount += (isWOSubAgent? numberOfLowerToAdd : 0);
+                    if(isWOSubAgent) {
+                        woBomRecordCount.getAndAdd(numberOfLowerToAdd);
+                    }
 
                     for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
                         SnBomLower newSnBomLower = new SnBomLower();
@@ -4589,7 +4598,7 @@ public class InterfaceToTipQaDataService {
                                         "DOES_CONFIG_EXIST")).intValue() : 0;
                             }
                             if (configExist > 0) {
-                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(transTmp.getBusinessUnit(),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
+                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(List.of(transTmp.getBusinessUnit()),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
                                 agentLog.addNextAgentLog(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format(
                                                 "Duplicate Traceable Configuration exist for Part Number %s, Work Order %s, for Serial Number %s",

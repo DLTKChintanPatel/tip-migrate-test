@@ -1519,6 +1519,10 @@ public class RiskManagementService extends BaseDAO {
     private void updateTaskPlan(RskTaskPlanDTO taskPlanFromReq, RskTaskPlan taskPlanOrig, RskTypeHist rskType, String loginId, RskTaskPlan priorTaskPlan) { //NOPMD
         Date dateToday = dateUtils.getCurrentUTCDate();
 
+        if(isNull(taskPlanFromReq.getDateExtended())){
+            taskPlanFromReq.setReasonDateExtended("");
+        }
+
         // Clear escalation fields on clear of assignedTo field
         if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {
             taskPlanFromReq.setNextEscDate(null);

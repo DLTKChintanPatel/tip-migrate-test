@@ -4,7 +4,7 @@ import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloo
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
-import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData, ValidateToolNumberPromiseType } from "./shopFloorExecution.types";
+import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, TcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData, ValidateToolNumberPromiseType } from "./shopFloorExecution.types";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import lodash from "lodash";
 import { AttachmentResponseDTO } from "../../common/dataservice/dto/attachmentResponseDTO.model";
@@ -112,6 +112,7 @@ import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservic
 import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
 import { ManufacturingPlanRequestDTO } from "../../common/dataservice/dto/manufacturingPlanRequestDTO.model";
 import { priorStepOrdersIncomplete } from "../../utils/priorStepOrdersIncompleteUtils";
+import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getSplitterSettingsRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -188,7 +189,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     drawRedBorder: boolean;
     materialExpirSupOverrideFlag: boolean;
     hideAvailableQuantity: boolean;
-    currentLowerRecord: SfeTcLowerLevel;
+    currentLowerRecord: TcLowerLevel;
     llQuantity: number;
     lowerLevelTransactMaterialGridConfig: TipGridConfig<any>;
     appliedThroughInventoryItemNumber: boolean;
@@ -238,7 +239,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     skillLevelWarning: string;
     opValidateSkillFor: string = "";
     allowSupervisorOverride: boolean = true;
-    traceabilityEdited: boolean;
+    isTcLowerUpdated: boolean;
     isOperationNotesEdited: boolean;
     hasDestroyedSerial: boolean;
     timeLapseCommencementGridData: SfeTimeLapseOperationDataRowDTO[];
@@ -439,7 +440,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 this.domain.selectedWoRows = [ rowData ];
                                 this.domain.dispatchEvent('LAUNCH_GROUP_MANAGEMENT');
                             } else {
-                                this.dontViewGroupRecords(rowData);
+                                this.dontViewGroupRecords();
                             }
                         });
                     }
@@ -492,7 +493,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return Promise.resolve();
     }
 
-    dontViewGroupRecords(workOrderListRow: ShopFloorWorkOrderItem): void {
+    dontViewGroupRecords(): void {
         if (!this.domain.completeGroupListingData || this.domain.completeGroupListingData.length == 0) {
             this.populateStepsToColorForGroups();
         } else {
@@ -1721,27 +1722,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     getAllOpForGroupCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
-        if (!this.domain.isStepInfoListForGroupCreationWoSpecific) {
-            let stepCandidateDetailsForSpecificWo = this.findWorkOrderSpecificGroupStepCandidate(groupManagementInfo.workOrder);
-            let allStepsForWo = [];
-            if (lodash.size(stepCandidateDetailsForSpecificWo) > 0) {
-                allStepsForWo = stepCandidateDetailsForSpecificWo[0].allStepsInWo;
-            }
-            groupManagementInfo.allOpStepsForWo = allStepsForWo;
-            return Promise.resolve();
+        let stepCandidateDetailsForSpecificWo = this.findWorkOrderSpecificGroupStepCandidate(groupManagementInfo.workOrder);
+        let allStepsForWo = [];
+        if (lodash.size(stepCandidateDetailsForSpecificWo) > 0) {
+            allStepsForWo = stepCandidateDetailsForSpecificWo[0].allStepsInWo;
         }
-        let params: WorkOrderOperationRequestDTO = {
-            "workOrder":     groupManagementInfo.workOrder,
-            "routeRev":      groupManagementInfo.routeRev,
-            "businessUnit":  this.userData.businessUnit,
-            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
-            "partNumber":    groupManagementInfo.partNumber,
-            "planNumber":    groupManagementInfo.planNumber,
-            "planRevision":  groupManagementInfo.planRevision
-        };
-        return firstValueFrom(this.shopFloorExecutionService.getOperationsList(params)).then(data => {
-            groupManagementInfo.allOpStepsForWo = data.workOrderOperationsList;
-        });
+        groupManagementInfo.allOpStepsForWo = allStepsForWo;
+        return Promise.resolve();
     }
 
     loadInstCustomElementsForOpCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
@@ -1839,7 +1826,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getWorkOrderSerialNumbersAndBatchRecordsForOpCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         this.domain.serialNumbersInfoFetchedForCompletion = true;
-        if (objectIsEmpty(groupManagementInfo) || this.domain.isStepInfoListForGroupCreationWoSpecific) {
+        if (objectIsEmpty(groupManagementInfo)) {
             return this.getWorkOrderSerialNumbers(groupManagementInfo, false);
         } else {
             let stepCandidateDetailsForSpecificWo = this.findWorkOrderSpecificGroupStepCandidate(groupManagementInfo.workOrder);
@@ -2406,7 +2393,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             stepNotComplete = (operationStep.operationStatus != "C") &&
                 !this.completedSteps.some(step => step.stepOrder == operationStep.stepOrder && step.stepOrderSub == operationStep.stepOrderSub);
         } else {
-            stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
+            stepNotComplete = (operationStep.operationStatus != "C");
         }
         return (!this.isAlternateGroupComplete(operationStep, operationStepList, completeAll) && stepNotComplete
                     && operationStep.launchExternalType != "P" && !(operationStep.altOperation == 'Y' && isNullOrEmpty(operationStep.alternateGrp)));
@@ -2451,14 +2438,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    priorStepOrdersIncomplete(groupManagementInfo?: OperationStepBatchDTO, completeAll?: boolean): boolean {
+    priorStepOrdersIncomplete(groupManagementInfo?: OperationStepBatchDTO, completeAll?: boolean, doNotShowMessageWithGrid?: boolean): boolean {
         let failedOpCodeList = this.getIncompleteOperationsList(groupManagementInfo, completeAll);
         if (failedOpCodeList && failedOpCodeList.length > 0) {
             this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             this.domain.sfeIncompleteOpGridData = failedOpCodeList;
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
-            } else {
+            } else if(!doNotShowMessageWithGrid) {
                 showModal("#sfeWarningMessWithGrid");
             }
         }
@@ -6176,7 +6163,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 customDataEdited = true;
             }
         }
-        if (this.traceabilityEdited || this.isOperationNotesEdited
+        if (this.isTcLowerUpdated || this.isOperationNotesEdited
             || (!objectIsEmpty(this.domain.currentSelectedBatch) && (this.isCustomElementEdited || customDataEdited || this.domain.isBatchRecordEdited))) {
             return true;
         }
@@ -6222,7 +6209,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.userHasSkill = true;
+                this.domain.userHasSkill = data.hasSkills;
             }
             return data;
         });
@@ -8543,17 +8530,41 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
         // document.getElementById("operationQuickView").style.width = "";
-        this.domain.firstPaneVisible = true;
-        let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
-        if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
-            setTimeout(() => {
-                dataGrid.getScrollable().scrollTo(0);
-                dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
-                dataGrid.refresh();
-            }, 1000);
-        } else if (dataGrid) {
-            dataGrid.selectRowsByIndexes([0]);
+        this.domain.firstPaneSize = this.domain.secondPaneSize = 50; // default value in percent
+     
+        let params: GetSplitterSettingsRequestDTO = {
+            "loginId": this.userData.loginId,
+            "moduleId": 'WEB',
+            "screenName": "ShopFloorSplitter",
         }
+       
+        firstValueFrom(this.shopFloorExecutionService.getSplitterSettings(params)).then(data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if(ldata?.size) {
+                    this.domain.firstPaneSize = ldata.size > 90 ? 50 : ldata.size; //In angular.js, size was saved in pixels. However,it is better to save the size in percent because of responsiveness. 
+                    this.domain.secondPaneSize = 100 - this.domain.firstPaneSize;
+                }
+    
+                this.domain.firstPaneVisible = true; 
+                let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
+                if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
+                    setTimeout(() => {
+                        dataGrid.getScrollable().scrollTo(0);
+                        dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
+                        dataGrid.refresh();
+                    }, 1000);
+                } else if (dataGrid) {
+                    dataGrid.selectRowsByIndexes([0]);
+                }
+                
+            
+            }
+        })
+
+     
     }
 
     hideSideBar(): void {
@@ -9407,12 +9418,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             (this.domain.currentSelectedBatch.status == 'O' && !this.domain.batchLockedByOther);
     }
 
-    shouldPreventCurrentOperationToComplete(): boolean {
+    shouldPreventCurrentOperationToComplete(doNotShowMessageWithGrid?: boolean): boolean {
         let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
         if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
             this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
             this.domain.sfeIncompleteOpGridData = failedOpCodeList;
-            showModal("#sfeWarningMessWithGrid");
+            if(!doNotShowMessageWithGrid) {
+                showModal("#sfeWarningMessWithGrid");
+            }
             return true;
         }
         return false;

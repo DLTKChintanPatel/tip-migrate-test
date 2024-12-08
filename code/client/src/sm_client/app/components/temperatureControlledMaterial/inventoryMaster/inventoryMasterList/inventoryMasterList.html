@@ -261,6 +261,15 @@
                                     </div>
                                 </fieldset>
                             </div>
+							<div class="margin-btn-rows width-percentage-80">
+								<label class="wrap-lablel" attr.title="{{vari[0].REASON_FOR_ADJUSTMENT}}" >{{vari[0].REASON_FOR_ADJUSTMENT}}</label>
+								<textarea id="massUpdateReasonForAdjustmentTextId" 
+									[ngClass]="{'required-field': isReasonForAdjustmentRequired()}"
+									[(ngModel)]="massReasonForAdjustmentOfContainerQty" 
+									rows="5" maxlength="200"
+									class="form-control textarea-smaller">
+								</textarea>
+							</div>
                         </fieldset>
                     </div>
                 </div>
