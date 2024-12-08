@@ -374,9 +374,6 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public void getSkipAndTakeRowQueryString(Map<String, String> loadOptions,StringBuilder sql) {
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
-            Long skipRows = Long.parseLong(loadOptions.get("skip"));
-        }
         sql.append(" OFFSET :skipRows ROWS ");
         if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
