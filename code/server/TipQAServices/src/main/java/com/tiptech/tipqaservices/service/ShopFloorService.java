@@ -303,6 +303,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -728,19 +729,21 @@ public class ShopFloorService {
         return response;
     }
 
-    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response, String showBatchOp, QueryOptionsDTO qOptions, Set<Long> stepSnSet, boolean isFromDashboard, boolean isShowRouteOperations) throws SQLException, IOException, ParseException {
+    private void updateRouteOperation (List<SFEWorkOrderDTO> workOrderDTOList, SFEWorkOrderListResponseDTO response, String showBatchOp, QueryOptionsDTO qOptions, Set<Long> stepSnSet, boolean isFromDashboard, boolean isShowRouteOperations) throws SQLException, IOException, ParseException {
         List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<Long> timeControlledElements = new ArrayList<>();
         List<Long> timeLapseElements = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
-        if (!isNull(pass) && pass.size() > 0) {
-            logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + pass.size());
+        HashSet<String> workOrderOperationList = new HashSet<>();
+        if (!isNull(workOrderDTOList) && workOrderDTOList.size() > 0) {
+            logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + workOrderDTOList.size());
         }
         List<WorkOrderOperationsResponseDTO> operationListForAllWorkOrders = workOrderDAO.getWorkOrderOperationsItems(
-                pass.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList()), userInfo.getBusinessUnit(), businessUnitList, pass.size() == 1 ? pass.get(0).getRouteRev() : 0L, false, 0, showBatchOp, null, qOptions);
-        for(SFEWorkOrderDTO workOrderData : pass) {
+                workOrderDTOList.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList()), userInfo.getBusinessUnit(), businessUnitList, workOrderDTOList.size() == 1 ? workOrderDTOList.get(0).getRouteRev() : 0L, false, 0, showBatchOp, null, qOptions);
+        for(SFEWorkOrderDTO workOrderData : workOrderDTOList) {
+
             List<WorkOrderOperationsResponseDTO> operationListByWoTemp = operationListForAllWorkOrders.stream().filter(rec ->
                     rec.getWorkOrder().equals(workOrderData.getWorkOrder())).collect(Collectors.toList());
             List<WorkOrderOperationsResponseDTO> operationListByWo = new ArrayList<>();
@@ -760,26 +763,16 @@ public class ShopFloorService {
             woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
             List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
+
+                workOrderOperationList.add(workOrderData.getWorkOrder()+ "@" + operationData.getOperationCode());
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
-//Change now
-            Long totalAssignedQty = shopFloorDAO.getSumOfBatchRecordBySnsnQuantity(operationData.getMinStepSn(), businessUnitList);
-            BigDecimal availableQty = new BigDecimal(0);
-            if(operationData.getStepQty() != null) {
-                availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
-            }
-            
-// from 4619    
-//List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), businessUnitList);
-//                BigDecimal availableQty;
-//                if(batchesCreatedForStep != null && batchesCreatedForStep.size() > 0) {
-//                    BigDecimal totalAssignedQty = BigDecimal.ZERO;
-//                    for(SfeBatchRecords stepBatch : batchesCreatedForStep) {
-//                        totalAssignedQty = totalAssignedQty.add(stepBatch.getQuantity());
-//                    }
-//                    availableQty = operationData.getStepQty().subtract(totalAssignedQty);
-//                } else {
-//                    availableQty =  operationData.getStepQty();
-//                }
+
+                Long totalAssignedQty = operationData.getTotalAssignedQty() == null ? 0L : operationData.getTotalAssignedQty();
+                BigDecimal availableQty = new BigDecimal(0);
+                if(operationData.getStepQty() != null) {
+                    availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
+                }
+
                 operationData.setAvailableQuantity(availableQty);
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
                 operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
@@ -818,6 +811,9 @@ public class ShopFloorService {
         }
         response.setWorkOrderBatchs(woBatchRecords);
         Date currentTime = dateUtils.getCurrentUTCDate();
+
+        Map<String, Boolean> workOrderOperationMap = new HashMap<>();
+        workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
         //Get custom elements
         for(SFEWorkOrderDTO row : newResponse) {
             //If WO routing is at revision 1 then stepSn will be minimum
@@ -831,8 +827,9 @@ public class ShopFloorService {
 
             CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
+            String workOrderOp = row.getWorkOrder() + "@" + row.getOperationCode();
             row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
-                                || workOrderService.specificInstructionHasDataSegment(row.getWorkOrder(), row.getOperationCode(),businessUnitList ));
+                                || (workOrderOperationMap.getOrDefault(workOrderOp, false)));
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
             //Contains all elements including time controlled
@@ -6470,11 +6467,12 @@ public class ShopFloorService {
     private boolean isSerialNumberFromHost(String serialNumber, String partNumber, String businessUnit) {
         List<GSerialAssign> gSerialAssignRecords = new ArrayList<>();
         List<RiTransact> riTransactList  = new ArrayList<>();
+        List<String> relatedBusinessUnits = businessUnitService.getRelatedBusinessUnits(businessUnit);
 
         boolean isSerialFromHost = false;
         if(!isNullorEmpty(serialNumber)) {
-            gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, businessUnit);
-            riTransactList = riTransactDAO.getRiTransactList(businessUnit, serialNumber, partNumber);
+            gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, relatedBusinessUnits);
+            riTransactList = riTransactDAO.getRiTransactList(relatedBusinessUnits, serialNumber, partNumber);
         }
 
         for(GSerialAssign gSerialAssign : gSerialAssignRecords) {
@@ -7706,20 +7704,23 @@ public class ShopFloorService {
         GetOpStepsInfoListForGroupCreationResponseDTO response = new GetOpStepsInfoListForGroupCreationResponseDTO();
         if(req.getOperationCode() != null) {
             GetOperationRecordResponseDTO opValidationResponse = validateOperationCodeForGroupCreation(req.getOperationCode(), req.getBusinessUnit());
-            GOperation operationRecord = opValidationResponse.getOperationCodeRecord();
-            if (operationRecord == null || !opValidationResponse.isSuccess()) {
-                response.setMessage("PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION");
+            if (!isNullorEmpty(opValidationResponse.getMessage())) {
+                response.setMessage(opValidationResponse.getMessage());
                 return response;
             }
+            response.setOperationRecord(opValidationResponse.getOperationCodeRecord());
 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            response.setOperationRecord(operationRecord);
-            List<GWorkOrderOperationSteps> stepsWithSpecificOpCode = workOrderDAO.getOpenWoOpStepsListForASpecificOperationCode(req.getOperationCode(), businessUnitList, req.getWorkOrder());
-            if(stepsWithSpecificOpCode != null && stepsWithSpecificOpCode.size() > 0) {
+            List<GWorkOrderOperationSteps> stepsWithSpecificOpCode = workOrderDAO.getOpenWoOpStepsListForASpecificOperationCode(
+                    req.getOperationCode(), businessUnitList, req.getWorkOrderList());
+
+            if (CollectionUtils.isNotEmpty(stepsWithSpecificOpCode)) {
                 List<OpCodeSpecificSerializedGroupCreateInfoDTO> opStepInfoList = new ArrayList<>();
-                logger.debug("verifyOpAndGetStepsListForGroupCreation: Login = " + userInfo.getLoginId() + " Record Count = " + stepsWithSpecificOpCode.size());
+                logger.debug(String.format("verifyOpAndGetStepsListForGroupCreation: Login = %s, Record Count = %d",
+                        userInfo.getLoginId(), stepsWithSpecificOpCode.size()));
+                Map<String, Pair<GWorkOrders, List<WorkOrderOperationsResponseDTO>>> woAndOpStepInfoMap = new HashMap<>();
                 for(GWorkOrderOperationSteps opStep : stepsWithSpecificOpCode) {
-                    OpCodeSpecificSerializedGroupCreateInfoDTO opStepInfo = populateSerializedGroupCreateInfoForOpStep(opStep);
+                    OpCodeSpecificSerializedGroupCreateInfoDTO opStepInfo = populateSerializedGroupCreateInfoForOpStep(opStep, woAndOpStepInfoMap);
                     opStepInfoList.add(opStepInfo);
                 }
                 response.setStepsInfoList(opStepInfoList);
@@ -7728,7 +7729,8 @@ public class ShopFloorService {
         return response;
     }
 
-    public OpCodeSpecificSerializedGroupCreateInfoDTO populateSerializedGroupCreateInfoForOpStep(GWorkOrderOperationSteps opStep) throws Exception {
+    public OpCodeSpecificSerializedGroupCreateInfoDTO populateSerializedGroupCreateInfoForOpStep(GWorkOrderOperationSteps opStep,
+            Map<String, Pair<GWorkOrders, List<WorkOrderOperationsResponseDTO>>> woAndOpStepInfoMap) throws Exception {
         OpCodeSpecificSerializedGroupCreateInfoDTO stepSpecificInfo = new OpCodeSpecificSerializedGroupCreateInfoDTO();
         stepSpecificInfo.setWorkOrderOperationStep(opStep);
 
@@ -7750,38 +7752,32 @@ public class ShopFloorService {
         long minStepSn = shopFloorDAO.getMinStepSn(opStep.getWorkOrder(), opStep.getOperationCode(), opStep.getStepOrder(), opStep.getStepOrderSub(), opStep.getBusinessUnit());
         stepSpecificInfo.setMinStepSn(minStepSn);
 
-        //Fetch Batch info
-//        GetSfeBatchRecordsRequestDTO batchReq = new GetSfeBatchRecordsRequestDTO();
-//        batchReq.setBusinessUnit(opStep.getBusinessUnit());
-//        batchReq.setSnsn(minStepSn);
-//        batchReq.setWorkOrderSerializable(serialResponse != null && serialResponse.isSerializedWorkOrder());
-//
-//        GetSfeBatchRecordsResponseDTO batchResponse = getSfeBatchRecords(batchReq);
-//        if(batchResponse != null) {
-//            stepSpecificInfo.setBatchRecods(batchResponse.getBatchRecods());
-//        }
-
-        if(stepSpecificInfo.getgSerialUnassigned() != null && !stepSpecificInfo.getgSerialUnassigned().isEmpty()) {
+        if (CollectionUtils.isNotEmpty(stepSpecificInfo.getgSerialUnassigned())) {
             List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit(), minStepSn);
             stepSpecificInfo.setExistingGroupsForSerials(existingGroupsForSerials);
         }
 
         //Fetch all operation steps in the wo
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(opStep.getWorkOrder(), opStep.getBusinessUnit());
-        WorkOrderOperationRequestDTO workOrderStepReq = new WorkOrderOperationRequestDTO();
-        workOrderStepReq.setWorkOrder(opStep.getWorkOrder());
-        workOrderStepReq.setBusinessUnit(opStep.getBusinessUnit());
-        workOrderStepReq.setPlanNumber(opStep.getPlanNumber());
-        workOrderStepReq.setPlanRevision(opStep.getPlanRevision());
-        if(gWorkOrder.getRouteRev() != null) {
-            workOrderStepReq.setRouteRev(gWorkOrder.getRouteRev().longValue());
-        }
-        workOrderStepReq.setAllowQueryLbu(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint());
-        stepSpecificInfo.setWorkOrder(gWorkOrder);
-        List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(workOrderStepReq, opStep.getBusinessUnit(), businessUnitList, "F");
-        if(resultList != null && resultList.size() > 0) {
-            stepSpecificInfo.setAllStepsInWo(resultList);
+        if (woAndOpStepInfoMap.get(opStep.getWorkOrder()) == null) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(opStep.getWorkOrder(), opStep.getBusinessUnit());
+            WorkOrderOperationRequestDTO workOrderStepReq = new WorkOrderOperationRequestDTO();
+            workOrderStepReq.setWorkOrder(opStep.getWorkOrder());
+            workOrderStepReq.setBusinessUnit(opStep.getBusinessUnit());
+            if(gWorkOrder.getRouteRev() != null) {
+                workOrderStepReq.setRouteRev(gWorkOrder.getRouteRev());
+            }
+            workOrderStepReq.setAllowQueryLbu(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint());
+            stepSpecificInfo.setWorkOrder(gWorkOrder);
+            List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(workOrderStepReq, opStep.getBusinessUnit(), businessUnitList, "F");
+            if (CollectionUtils.isNotEmpty(resultList)) {
+                stepSpecificInfo.setAllStepsInWo(resultList);
+            }
+            woAndOpStepInfoMap.put(opStep.getWorkOrder(), new Pair<>(gWorkOrder, resultList));
+        } else {
+            Pair<GWorkOrders, List<WorkOrderOperationsResponseDTO>> woAndOpStepInfo = woAndOpStepInfoMap.get(opStep.getWorkOrder());
+            stepSpecificInfo.setWorkOrder(woAndOpStepInfo.getLeft());
+            stepSpecificInfo.setAllStepsInWo(woAndOpStepInfo.getRight());
         }
 
         return stepSpecificInfo;
@@ -9327,6 +9323,7 @@ public class ShopFloorService {
         response.setSuccess(true);
         if (operationRecord == null || operationRecord.getAllowGroupOpCompletion() == null || !"T".equals(operationRecord.getAllowGroupOpCompletion())) {
             response.setSuccess(false);
+            response.setMessage("PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION");
         }
         return response;
     }

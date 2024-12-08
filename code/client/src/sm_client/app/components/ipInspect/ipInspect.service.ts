@@ -83,8 +83,8 @@ export class IpInspectService {
         );
     }
 
-    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
-        return this.angularDataService.getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus).pipe(
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string, serialList?: string[]) {
+        return this.angularDataService.getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus, serialList).pipe(
             map(response => response.body)
         );
     }

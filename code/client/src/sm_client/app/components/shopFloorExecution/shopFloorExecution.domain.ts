@@ -20,7 +20,7 @@ import {
     SfeTipQaUiElement,
     SetWorkingQuantityParam,
     SfeTimeLapseBatchSelectListRecordDTO,
-    SfeTcLowerLevel
+    TcLowerLevel
 } from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
@@ -298,7 +298,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     offClockOffWarn: boolean;
     stepOrderChangeNotification: boolean;
     tabSaved: boolean;
-    isStepInfoListForGroupCreationWoSpecific: boolean;
     timeLapseSerializedBatchPromptFirstLoad: boolean;
     allShopToolsGridData: SFEToolUsageDTO[];
     critReqToolListingData: OpCritRequiredToolsExtended[];
@@ -320,7 +319,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     focusWoTabWoCell: boolean;
     focusWoTabSerialCell: boolean;
     groupInfoSet: boolean;
-    serializedGroupOpVerified: boolean;
     allowGroupManagementWoGridCellEdit: boolean;
     woTabWoCellFocusCount: number;
     lastEditedWoTabGridCell: string;
@@ -430,8 +428,10 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     showDataCapture?: boolean = false;
 
-    tcLowerLevelList: SfeTcLowerLevel[];
-    tcLowerLevelListCopy: SfeTcLowerLevel[];
+    tcLowerLevelList: TcLowerLevel[];
+    tcLowerLevelListCopy: TcLowerLevel[];
+    firstPaneSize: number;
+    secondPaneSize: number;
 
     constructor() {
         super();

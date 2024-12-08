@@ -945,7 +945,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         };
         let paramsNotification: DmNotificationListRequestDTO = {
             "dmsn":  this.domain.dmData.dmRecord.dmsn,
-            "docRev":  this.domain.dmData.dmRecord.docRev,
             "businessUnit": this.userData.businessUnit
         }
         if (this.isFromUIConfiguration) {
@@ -1198,7 +1197,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             let params: DmNotificationListRequestDTO = {
                 "dmsn":  this.domain.dmData.dmRecord.dmsn,
-                "docRev":  this.domain.dmData.dmRecord.docRev,
                 "businessUnit": this.domain.dmData.dmRecord.businessUnit
             }
             this.refreshNotificationListAfterDownload(params);

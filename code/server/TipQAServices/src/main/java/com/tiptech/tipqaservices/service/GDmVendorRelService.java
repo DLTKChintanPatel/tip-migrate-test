@@ -180,11 +180,6 @@ public class GDmVendorRelService {
         long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
         boolean isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
         if (isDeleted) {
-            DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-            if(dmDocument != null && dmDocument.getDmStatus().equals("WR")) {
-                dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), "", req.getBusinessUnit(), req.getSupplier(),  "");
-                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
-            }
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -243,7 +238,7 @@ public class GDmVendorRelService {
                 }
             }
         }
-        return dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn());
+        return dmDocumentDAO.getDmNotificationsList(null, req.getBusinessUnit(), req.getDmsn());
     }
 
 }

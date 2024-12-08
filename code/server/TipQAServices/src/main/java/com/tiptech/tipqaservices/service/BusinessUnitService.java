@@ -383,7 +383,8 @@ public class BusinessUnitService {
             List<String> res = businessUnitDao.getChildBusinessUnits(session, businessUnit);
             bus.addAll(res);
             String parent = bu.getParentBu();
-            if(StringUtils.isNotEmpty(parent) ) { 
+            if(StringUtils.isNotEmpty(parent) ) {
+                bus.add(parent);
                 res = businessUnitDao.getChildBusinessUnits(session, parent);
                 bus.addAll(res);
             }
@@ -653,6 +654,7 @@ public class BusinessUnitService {
         this.handleAgentsDefaultData(businessUnit, session, null); // TODO
         this.handleLegacyPopupData(businessUnit, session);
         this.insertDefaultDefectCode(businessUnit, session);
+        this.insertDefaultOperationCodes(businessUnit, session);
         session.flush();
 
         String gtType = request.getGtType();
@@ -970,6 +972,14 @@ public class BusinessUnitService {
             return;
         }
         businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
+    }
+
+    private void insertDefaultOperationCodes(GBusinessUnit businessUnitObj, Session session){
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        if(isChildBusinessUnit(businessUnitObj)) {
+            return;
+        }
+        businessUnitHelperDao.insertDefaultOperationCodes(session, businessUnit);
     }
 
     private boolean isChildBusinessUnit(GBusinessUnit businessUnitObj) {
