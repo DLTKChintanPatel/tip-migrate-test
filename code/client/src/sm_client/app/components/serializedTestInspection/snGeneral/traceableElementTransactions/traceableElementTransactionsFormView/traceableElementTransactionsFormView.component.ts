@@ -169,6 +169,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.workCenterFindForm.componentSetter(e);
     }
 
+    nextWorkCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild('nextWorkCenterFindFormComponentId') set nextWorkCenterFindFormInit(e: WorkCenterFindFormComponent) {
+        this.nextWorkCenterFindFormComponent.componentSetter(e);
+    }
+
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
         this.factoryFindFormComponent.componentSetter(element);
@@ -1917,6 +1922,18 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             isViewOnly = true;
         }
         return isViewOnly;
+    }
+
+    openNextWorkCenterFindFormModal() {
+        this.nextWorkCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+    nextWorkCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
+        if (selectedListRow) {
+            this.record.nextWorkCenter = selectedListRow[0].workCenter;
+            this.domain.recordIsEdited();
+        }
     }
 }
 

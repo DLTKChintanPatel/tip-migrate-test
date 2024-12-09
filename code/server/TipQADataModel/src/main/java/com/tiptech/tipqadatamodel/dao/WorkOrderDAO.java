@@ -148,7 +148,15 @@ public class WorkOrderDAO extends BaseDAO {
         return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, ignoreAltOperationFilter);
     }
 
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev,  List<String> operationStatusList) {
+        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, false, operationStatusList);
+    }
+
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {
+        return getGWorkOrderOperationSteps(session, workOrder, businessUnit, routeRev, ignoreAltOperationFilter, null);
+    }
+
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter, List<String> operationStatusList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
@@ -160,6 +168,9 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append(" and (ROUTE_REV <= :ROUTE_REV)");
         sql.append(" group by GROUP_ID) ");
         sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A')");
+        if (!ListUtils.isListNullOrEmpty(operationStatusList)) {
+            sql.append(" and OPERATION_STATUS in :operationStatusList ");
+        }
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -167,6 +178,9 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("ROUTE_REV", routeRev);
+        if (!ListUtils.isListNullOrEmpty(operationStatusList)) {
+            query.setParameter("operationStatusList", operationStatusList);
+        }
         List<GWorkOrderOperationSteps> responseList = query.list();
 
         return responseList;
@@ -1326,7 +1340,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS,\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE,\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY,\n");  // 65
-        sb.append("br.totalQuantity as TOTAL_QUANTITY\n");  // 66
+        sb.append("br.totalQuantity as TOTAL_QUANTITY,\n");  // 66
+        sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER\n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
@@ -1348,7 +1363,7 @@ public class WorkOrderDAO extends BaseDAO {
                 if(!crit.contains("G_WORK_ORDER_OPERATION_STEPS")) {
                     sb.append(crit);
                     sb.append("\n");
-                } else if (crit.contains("G_WORK_ORDER_OPERATION_STEPS") && (crit.contains("gwoplwc") || crit.contains("gwopnwc"))) {
+                } else if (crit.contains("G_WORK_ORDER_OPERATION_STEPS") && crit.contains("gwoplwc")) {
                     sb.append(crit);
                     sb.append("\n");
                     nextOrLastWorkCenterQuery = true;
