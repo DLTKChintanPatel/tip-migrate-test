@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -23,7 +25,7 @@ public class ChProductStdAudit  extends DomainBase {
      private String returnAuthNumber;
      private String orgSalesOrderNumber;
      private String orgSalesLineItemNumber;
-     private Long value;
+     private BigDecimal value;
      private Long quantityShipped;
      private String invoiceDocNumber;
      private String customerQarNumber;
@@ -46,7 +48,7 @@ public class ChProductStdAudit  extends DomainBase {
         this.revision = revision;
         this.chLetter = chLetter;
     }
-    public ChProductStdAudit(long chProductStdAuditPk, long chsn, String businessUnit, String project, String contract, String returnAuthNumber, String orgSalesOrderNumber, String orgSalesLineItemNumber, Long value, Long quantityShipped, String invoiceDocNumber, String customerQarNumber, String whoModified, Date dateModified, long revision, String chLetter, Long chProductStdPk) {
+    public ChProductStdAudit(long chProductStdAuditPk, long chsn, String businessUnit, String project, String contract, String returnAuthNumber, String orgSalesOrderNumber, String orgSalesLineItemNumber, BigDecimal value, Long quantityShipped, String invoiceDocNumber, String customerQarNumber, String whoModified, Date dateModified, long revision, String chLetter, Long chProductStdPk) {
        this.chProductStdAuditPk = chProductStdAuditPk;
        this.chsn = chsn;
        this.businessUnit = businessUnit;
@@ -122,13 +124,15 @@ public class ChProductStdAudit  extends DomainBase {
     public void setOrgSalesLineItemNumber(String orgSalesLineItemNumber) {
         this.orgSalesLineItemNumber = orgSalesLineItemNumber;
     }
-    public Long getValue() {
+
+    public BigDecimal getValue() {
         return this.value;
     }
-    
-    public void setValue(Long value) {
+
+    public void setValue(BigDecimal value) {
         this.value = value;
     }
+
     public Long getQuantityShipped() {
         return this.quantityShipped;
     }
