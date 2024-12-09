@@ -43,8 +43,8 @@
     <property name="orgSalesLineItemNumber" type="string">
       <column length="10" name="ORG_SALES_LINE_ITEM_NUMBER"/>
     </property>
-    <property name="value" type="java.lang.Long">
-      <column name="VALUE" precision="10" scale="0">
+    <property name="value" type="big_decimal">
+      <column name="VALUE" precision="12" scale="2">
         <comment>The value of the executed query.</comment>
       </column>
     </property>
