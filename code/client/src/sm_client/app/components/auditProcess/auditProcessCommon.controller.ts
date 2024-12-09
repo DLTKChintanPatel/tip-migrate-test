@@ -9,7 +9,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -93,6 +93,10 @@ export class AuditProcessCommonController extends BaseComponentController {
             this.domain.assignedTo = rowData.assignedTo;
             this.domain.dateAuditDue = dateToFrmtDate(rowData.scheduledDate);
         }
+    }
+
+    getHeaderInfo(){
+        return this.domain.sequenceNumber;
     }
 
     clearHeaderInfo() {

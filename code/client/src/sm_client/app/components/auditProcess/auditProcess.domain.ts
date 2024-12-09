@@ -103,6 +103,9 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
     popupOkClickedData: popupOkClickType;
     isRecordRefreshing: boolean = false;
+    headerRecordPageIndex: any;
+    headerSelectedRecord: any;
+    
     
     constructor() {
         super();
@@ -221,5 +224,9 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
 
     getAmType() {
         return this.amType;
+    }
+
+    setPageIdexforIndetification(pageIndex: any){
+        return this.currentPageIndex = pageIndex;
     }
 }

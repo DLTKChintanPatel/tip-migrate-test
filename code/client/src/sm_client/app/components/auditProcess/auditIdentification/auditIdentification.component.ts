@@ -427,6 +427,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.initAttachmentBars();
         this.initUISortingOptions();
         //Do not load data if fromState is UI config
+        console.log("auditIdentification auditParams", this.auditParams);
+        console.log("auditIdentification this.auditamsn", this.auditamsn);
+        console.log("auditIdentification this.domain.getAuditIdentificationParams", this.domain.getAuditIdentificationParams());
         if (this.auditParams && this.showRecordLinkData == false) {
             this.loadAuditIdentificationData(this.auditParams);
             this.domain.setAuditIdentificationParams(this.auditParams);
