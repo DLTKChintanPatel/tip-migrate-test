@@ -1256,10 +1256,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         if (response.multiSelect && lodash.size(response.selectedRows) > 0) {
             for (let i = 0;i < response.selectedRows.length;i++) {
                 let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+                let gtRecord : any = response.selectedRows[i];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
                     this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[i].toolNum);
                     showModal("#gtCalibResultsWarningModal");
+                    break;
+                } else if (gtRecord.calStandard != 'T') {
+                    this.warningMessage = this.getVariMessage('ENTER_STANDARD_ASSET_NUMBER');
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
                 this.addToolToGridDataSource(response.selectedRows[i]);
