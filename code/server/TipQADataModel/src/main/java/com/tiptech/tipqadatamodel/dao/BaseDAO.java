@@ -34,6 +34,7 @@ import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -320,7 +321,12 @@ public class BaseDAO {
             case NULL:
                 return builder.isNull(getExpressionConsideringCompositeId(queryCondition, root));
             case NOT_IN:
-               return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in(queryCondition.fieldValue));
+                if(queryCondition.fieldValue instanceof Collection<?>){
+                    return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in((Collection<?>) queryCondition.fieldValue));
+                }
+                else{
+                    return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in(queryCondition.fieldValue));
+                }
             case NOT_NULL:
                 return builder.isNotNull(getExpressionConsideringCompositeId(queryCondition, root));
             case GE:
