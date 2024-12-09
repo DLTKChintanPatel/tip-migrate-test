@@ -155,21 +155,10 @@ public class LicenseService {
 
                 Long modSeats = "SFE".equals(moduleId) ? licenseInfo.qaLicense.sfeSeats : licenseInfo.qaLicense.modSeats;
 
+                //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
                 //7.  The application shall add a 1 min delay to the warning message per user exceeding the 10% buffer
                 if (Boolean.FALSE.equals(isOverageCountExceeded)) {
-                    if (licenseInfo.getUserCount() > Math.round(modSeats * 1.1)) {  //Warning with delay count and continue
-                        licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
-                        resp = String.format("User Count Exceeded");
-                        licenseResponseDTO.setMessage(resp);
-                        licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds(modSeats));
-                        isOverageCountExceeded = true;
-                        //let it continue with warning and delay
-                    }
-                }
-
-                //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
-                if (Boolean.FALSE.equals(isOverageCountExceeded)) {
-                    if (licenseInfo.getUserCount() > modSeats && licenseInfo.getUserCount() <= Math.round(modSeats * 1.1)) {  //Warning with delay count and continue
+                    if (licenseInfo.getUserCount() > modSeats) {  //Warning with delay count and continue
                         licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
                         resp = String.format("User Count Exceeded");
                         licenseResponseDTO.setMessage(resp);
