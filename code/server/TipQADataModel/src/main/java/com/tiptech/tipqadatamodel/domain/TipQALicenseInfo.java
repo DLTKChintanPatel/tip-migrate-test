@@ -534,7 +534,7 @@ public class TipQALicenseInfo {
 
     @JsonIgnore
     public boolean isOverageCountExceeded() {
-        return (overageCount > 3);
+        return (overageCount >= 3);
     }
 
     @JsonIgnore
