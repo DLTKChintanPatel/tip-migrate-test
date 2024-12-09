@@ -3,6 +3,9 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { Observable } from "rxjs";
+import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
+import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
 
 
 @Injectable({
@@ -12,10 +15,10 @@ export class ChartWizardService {
 
     constructor(private angularDataService: AngularDataService) {}
 
-    getCharts(params: DashboardQueryDTO) {
+    getCharts(params: DashboardQueryDTO): Observable<DashboardResponseDTO[]> {
         return this.angularDataService.getCharts(params).pipe(
             map(response => response.body)
-        )
+        );
     }
 
     getQueries() {
@@ -24,16 +27,16 @@ export class ChartWizardService {
         )
     }
 
-    getQueryDetails(params: DashboardQueryDTO) {
+    getQueryDetails(params: DashboardQueryDTO): Observable<DashboardResponseDTO> {
         return this.angularDataService.getQueryDetails(params).pipe(
             map(response => response.body)
-        )
+        );
     }
 
-    getFieldsForQueryType(params: DashboardQueryDTO) {
+    getFieldsForQueryType(params: DashboardQueryDTO): Observable<QFieldDTO[]> {
         return this.angularDataService.getFieldsForQueryType(params).pipe(
             map(response => response.body)
-        )
+        );
     }
 
     deactivateChart(params: DashboardQueryDTO) {
@@ -42,9 +45,7 @@ export class ChartWizardService {
         )
     }
 
-   
-
-    getChart(params: DashboardQueryDTO) {
+    getChart(params: DashboardQueryDTO): Observable<DashboardResponseDTO> {
         return this.angularDataService.getChart(params).pipe(
             map(response => response.body)
         )
