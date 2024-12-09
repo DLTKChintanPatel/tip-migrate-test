@@ -39,7 +39,6 @@
     "@uirouter/angular": "^14.0.0",
     "@uirouter/core": "^6.1.0",
     "@uirouter/rx": "^1.0.0",
-    "@uirouter/visualizer": "^7.2.1",
     "angular-mocks": "^1.8.2",
     "angular-post-message": "^1.4.1",
     "angular-split": "^13.2.0",
@@ -94,7 +93,8 @@
     "tesseract.js": "^4.0.6",
     "tinymce": "^7.3.0",
     "toastr": "^2.1.2",
-    "zone.js": "^0.14.7"
+    "zone.js": "^0.14.7",
+    "lodash": "^4.17.21"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^18.0.6",
@@ -109,9 +109,9 @@
     "@types/node": "^17.0.31",
     "@types/wicg-file-system-access": "^2023.10.5",
     "@webpack-cli/generators": "^3.0.1",
-    "babel-core": "^4.7.16",
+    "@babel/core": "^7.26.0",
     "babel-loader": "^8.2.5",
-    "babel-runtime": "^5.8.38",
+    "@babel/runtime": "^7.26.0",
     "bardjs": "^0.1.8",
     "browser-sync": "^3.0.2",
     "chai": "^3.4.1",
@@ -144,7 +144,6 @@
     "karma-safari-launcher": "^0.1.1",
     "method-override": "^2.3.5",
     "minimist": "^1.2.5",
-    "lodash": "^4.17.21",
     "mocha": "^10.2.0",
     "node-notifier": "^10.0.1",
     "nodemon": "^3.1.7",
@@ -171,9 +170,5 @@
         }
       ]
     ]
-  }, 
-  "overrides": {
-    "lodash": "^4.17.21",
-    "d3-interpolate": "^3.0.1"
   }
 }
