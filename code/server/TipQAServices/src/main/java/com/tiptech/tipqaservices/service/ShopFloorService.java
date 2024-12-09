@@ -753,7 +753,8 @@ public class ShopFloorService {
         }
 
         List<String> workOrderString = workOrderDTOList.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList());
-        List<List<String>> workOrderChunks = IntStream.range(0, workOrderString.size() / chunkSize + 1).mapToObj(i -> workOrderString.subList(i * chunkSize,
+        int chunkRange = workOrderString.size()/chunkSize + workOrderString.size()%chunkSize > 0 ? 1 : 0;
+        List<List<String>> workOrderChunks = IntStream.range(0, chunkRange).mapToObj(i -> workOrderString.subList(i * chunkSize,
                 Math.min((i + 1) * chunkSize, workOrderString.size()))).collect(Collectors.toList());
 
         for(int i = 0; i< workOrderChunks.size(); i++) {
@@ -2812,7 +2813,7 @@ public class ShopFloorService {
         GWorkOrders wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), buList);
         List<GWorkOrderOperationSteps> stepList = null;
         if(wo != null) {
-            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev());
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
         }
 
         List<GSerialAssignDTO> aList = request.getSerialAssignments();
@@ -2826,10 +2827,8 @@ public class ShopFloorService {
                     assignStep = step;
                     continue;
                 }
-                if(assignStep == null) {
-                    nextStep = step;
-                    break;
-                }
+                nextStep = step;
+                break;
             }
         }
 
@@ -2845,6 +2844,7 @@ public class ShopFloorService {
         long nextStepOrder = 0L;
         long nextStepOrderSub = 0L;
         long mfgPercentageCmplt = 0L;
+        String nextWorkCenter = null;
 
         if ( assignStep != null ) {
             op = assignStep.getOperationCode();
@@ -2878,6 +2878,7 @@ public class ShopFloorService {
             nextOp = nextStep.getOperationCode();
             nextStepOrder = nextStep.getStepOrder();
             nextStepOrderSub = nextStep.getStepOrderSub();
+            nextWorkCenter = nextStep.getWorkCenter();
         }
 
         serialUids(request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), aList, session);
@@ -2918,6 +2919,7 @@ public class ShopFloorService {
             transCurr.setNextOperation( nextOp );
             transCurr.setNextOperationStepOrder( nextStepOrder );
             transCurr.setNextOperationStepOrderSub( nextStepOrderSub );
+            transCurr.setNextWorkCenter(nextWorkCenter);
             transCurr = snProcDAO.saveSnTransCurr( transCurr, session, userInfo.getLoginId() );
 
             // build SN_TRANS_HIST
@@ -4269,6 +4271,7 @@ public class ShopFloorService {
         snTransCurrRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
         snTransCurrRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransCurrRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
+        snTransCurrRecord.setNextWorkCenter(request.getNextWoOperationStep().getWorkCenter());
         snTransCurrRecord.setLastOperation(request.getCurrentWoOperationStep().getOperationCode());
         snTransCurrRecord.setWhoModified(userInfo.getLoginId());
         snTransCurrRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
@@ -4911,6 +4914,7 @@ public class ShopFloorService {
         snTransHistRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
         snTransHistRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransHistRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
+        snTransHistRecord.setNextWorkCenter(request.getNextWoOperationStep().getWorkCenter());
         snTransHistRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
         snTransHistRecord.setOpdatetime(dateUtils.getCurrentUTCDate());
         snTransHistRecord.setOperation(request.getCurrentWoOperationStep().getOperationCode());
@@ -9566,7 +9570,20 @@ public class ShopFloorService {
         WorkOrderOperationsResponseDTO currentStep = new WorkOrderOperationsResponseDTO();
         PropertyHelper.copyProperties( opStep, currentStep );
         req.setCurrentWoOperationStep(currentStep);
-        req.setNextWoOperationStep(currentStep);
+        List<GWorkOrderOperationSteps> stepList = null;
+        if(wo != null) {
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
+        }
+        GWorkOrderOperationSteps nextStep = null;
+        if(stepList != null && !stepList.isEmpty()) {
+            nextStep = stepList.get(0);
+        }
+        WorkOrderOperationsResponseDTO nextOpStep = new WorkOrderOperationsResponseDTO();
+        if (nextStep != null) {
+            PropertyHelper.copyProperties( nextStep, nextOpStep );
+        }
+
+        req.setNextWoOperationStep(nextOpStep);
         UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep = new UpdateWorkOrderOperationStepsRequestDTO();
         PropertyHelper.copyProperties( opStep, workOrderOperationStep );
         req.setWorkOrderOperationStep(workOrderOperationStep);

@@ -22,7 +22,7 @@ import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtStdUsedResponeDTO } from './../../../../common/dataservice/dto/gtStdUsedResponeDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     totalNumUses?: any;
@@ -56,6 +56,8 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     gridDataCopyBeforeInserting: GtStdUsedResponeDTO[];
     stnCurrentSelectedRecord: GtStdUsedResponeDTOExtendedType;
     stnCurrentSelectedRecordCopy: GtStdUsedResponeDTOExtendedType;
+    warningForAssetStandard: String;
+    duplicateWarningMessage: String;
 
     @ViewChild(GridComponent) gridStandardListGridComponent: GridComponent;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -330,6 +332,9 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             "businessUnit":         this.userData.businessUnit
         };
 
+        this.warningForAssetStandard = null;
+        this.duplicateWarningMessage = null;
+
         for (let i = 0; i < data.length; i++) {
             if (this.multiSelectProgramFindForm) {
                 data[i].stdToolNum = lodash.cloneDeep(data[i].toolNum);
@@ -355,6 +360,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     }
                 }
                 if (!exists) {
+                    if (data[i].calStandard != 'T' && this.multiSelectProgramFindForm) {
+                        this.warningForAssetStandard = this.getVariMessage('ENTER_STANDARD_ASSET_NUMBER');
+                        continue;
+                    }
+
                     let gtStandardToolRequest: GtStdUsedRequestDTO = {
                         // "gtMasterPk":           data[i].gtMasterPk ? data[i].gtMasterPk : 0,
                         "gtStdUsedPk":          data[i].gtStdUsedPk,
@@ -372,8 +382,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     params.gtStdUsedRequestList.push(gtStandardToolRequest);
                     // params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_WARN;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.duplicateWarningMessage = this.getVariMessage('DUPLICATE_STANDARD_TOOL_NUM_WARN');
                 }
             } else {
                 let exists = true;
@@ -381,6 +390,17 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
+
+
+        if (!isNullOrEmpty(this.duplicateWarningMessage)||!isNullOrEmpty(this.warningForAssetStandard)) {
+            let warningMessage = isNullOrEmpty(this.duplicateWarningMessage) ? this.warningForAssetStandard : this.duplicateWarningMessage;
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (!isNullOrEmpty(this.duplicateWarningMessage) && !isNullOrEmpty(this.warningForAssetStandard)) {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningForAssetStandard, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
+
         if (params.gtStdUsedRequestList.length > 0) {
             this.gtMasterStandardToolNumberRelationService.saveAndUpdareGtStdUsed(params).subscribe(data => {
                 if (data.message) {
