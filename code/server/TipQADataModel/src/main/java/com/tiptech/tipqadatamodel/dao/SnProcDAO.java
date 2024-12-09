@@ -2522,10 +2522,9 @@ public class SnProcDAO extends BaseDAO {
         OperationStepDTO currentOperation = operationSteps.stream().filter(operation -> Objects.equals(aRequest.getOperationCode(), operation.getOperationCode()) &&
                 (isNull(aRequest.getStepOrder()) || Objects.equals(aRequest.getStepOrder(), operation.getStepOrder())) &&
                 (isNull(aRequest.getStepOrderSub()) || Objects.equals(aRequest.getStepOrderSub(), operation.getStepOrderSub()))).findFirst().orElse(null);
-        if (!checkOperation && !isNull(currentOperation) && "C".equals(currentOperation.getOperationStatus())) {
-            return operationSteps.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
-            && (!operationStep.getOperationCode().equals(aRequest.getOperationCode()) || operationStep.getStepOrder() != aRequest.getStepOrder()
-            || operationStep.getStepOrderSub() != aRequest.getStepOrderSub())).findFirst().orElse(new OperationStepDTO());
+        if (!checkOperation && !isNull(currentOperation)) {
+            return operationSteps.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())).
+                    findFirst().orElse(new OperationStepDTO());
         } else if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
             if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
                 result.setOperationCode("IN STOCK");

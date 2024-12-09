@@ -9576,12 +9576,7 @@ public class ShopFloorService {
         }
         GWorkOrderOperationSteps nextStep = null;
         if(stepList != null && !stepList.isEmpty()) {
-            for(GWorkOrderOperationSteps step : stepList) {
-                if (!step.getOperationCode().equals(opStep.getOperationCode()) || step.getStepOrder() != opStep.getStepOrder()
-                        || step.getStepOrderSub() != opStep.getStepOrderSub())
-                nextStep = step;
-                break;//NOPMD
-            }
+            nextStep = stepList.get(0);
         }
         WorkOrderOperationsResponseDTO nextOpStep = new WorkOrderOperationsResponseDTO();
         if (nextStep != null) {
