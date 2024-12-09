@@ -1934,7 +1934,7 @@ export class TcDetailService {
                     "ulWorkOrder":           item.snUpperLevel.workOrder
                 };
                 for ( let key in snLowerLevel ) {
-                    entry[key] = snLowerLevel[key];
+                    entry[key] = (key !== "customElementDataMap") ? snLowerLevel[key] : new Map(Array.from(new Map(Object.entries(snLowerLevel[key])), ([key, value]) => [Number(key), value]));
                 }
                 tcLowerLevelListForResultList.push( entry );
                 if (!thisScope.isOperationalizedBom && snLowerLevel.stepOrder && snLowerLevel.stepOrder != 0) {
