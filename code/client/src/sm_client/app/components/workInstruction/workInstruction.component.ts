@@ -538,6 +538,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.workInstructions.header.planNumber == 0 && isNullOrEmpty(this.domain.planningApprovalType)) {
+                        this.domain.planningApprovalTypeForChangeEvent = null;
                         showModal("#planApprovalTypeSelectModal");
                     } else {
                         this.initChangeEvent();

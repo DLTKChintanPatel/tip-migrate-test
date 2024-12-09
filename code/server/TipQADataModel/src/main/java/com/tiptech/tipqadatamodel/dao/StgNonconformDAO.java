@@ -148,13 +148,15 @@ public class StgNonconformDAO extends BaseDAO{
         }
     }
 
-    public List<StgNcDetail> getStgDetails(List<Long> headerIds) {
+    public List<StgNcDetail> getStgDetails(List<Long> headerIds, boolean shouldShowAllRecords) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<StgNcDetail> criteria = builder.createQuery(StgNcDetail.class);
         Root<StgNcDetail> root = criteria.from(StgNcDetail.class);
         List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.in(root.get("headerId")).value(headerIds));
+        if(!shouldShowAllRecords) {
+            predicates.add(builder.in(root.get("headerId")).value(headerIds));
+        }
         List<Order> orders = new ArrayList<>();
         orders.add(builder.asc(root.get("detailType")));
         criteria.select(root).where(predicates.toArray(new Predicate[predicates.size()])).orderBy(orders);
@@ -162,16 +164,20 @@ public class StgNonconformDAO extends BaseDAO{
         return result;
     }
 
-    public List<StgNcSerial> getStgSerials(List<Long> headerIds) {
+    public List<StgNcSerial> getStgSerials(List<Long> headerIds, boolean shouldShowAllRecords) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder();
-        sb.append("SELECT * FROM STG_NC_SERIAL INS \n");
-        sb.append("INNER JOIN STG_NC_DETAIL IND  \n");
-        sb.append("ON IND.DETAIL_ID = INS.DETAIL_ID  \n");
-        sb.append("AND IND.HEADER_ID in (:headerIds) ");
+        sb.append("SELECT INS.* FROM STG_NC_SERIAL INS \n");
+        if(!shouldShowAllRecords) {
+            sb.append("INNER JOIN STG_NC_DETAIL IND  \n");
+            sb.append("ON IND.DETAIL_ID = INS.DETAIL_ID  \n");
+            sb.append("AND IND.HEADER_ID in (:headerIds) ");
+        }
 
         NativeQuery<StgNcSerial> query = session.createNativeQuery(sb.toString(), StgNcSerial.class);
-        query.setParameterList("headerIds", headerIds);
+        if(!shouldShowAllRecords) {
+            query.setParameterList("headerIds", headerIds);
+        }
         List<StgNcSerial> result = query.list();
         return result;
     }
