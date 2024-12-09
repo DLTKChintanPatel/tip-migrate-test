@@ -341,7 +341,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.standardRemarkModalValue = null;
         this.tiToolUsageGridConfiguration = null;
         this.parentSerialNumber = null;
-        this.isRetest = false;
+        this.dataObject.isRetest = false;
         this.uniqueId = 0;
         this.siteCodesList = [ "", " ", "  " ];
         this.lastSupplier = null;
@@ -456,13 +456,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.tipSharedService.stateInfoService.getPreviousState().includes("app.testinspect.testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
-                this.ncCreationDone = true;
                 this.operation = this.domain.operation;
                 // this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
-
+                
                 if (!isNullOrUndefined(this.stateParams.ncsn)
                     && this.stateParams.ncsn > 0) {
+                    this.ncCreationDone = true;
                     this.dataObject.ncsn = this.stateParams.ncsn;
                     this.isAfterNcCreation = true;
                     this.doTestInspectComplete();
@@ -554,6 +554,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
         this.disableRetestCheckbox = !value;
+        this.dataObject.selectedSerials = [];
+        this.dataObject.inspQty = 0;
     }
 
     clickSelectSite(): void {
@@ -808,7 +810,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "stepOrderSub":           this.dataObject.stepOrderSub,
             "selectedSerials":        this.dataObject.selectedSerials,
             "components":             componentArr,
-            "retestInsp":             this.isRetest,
+            "retestInsp":             this.dataObject.isRetest,
             "partNumber":             this.dataObject.partNumber,
             "isPass":                 this.dataObject.isPass,
             "inspectionPartRev":      this.dataObject.inspPartRevision,
@@ -1045,11 +1047,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                             }
                         }
                         if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
-                            this.isRetest = true;
+                            this.dataObject.isRetest = true;
                             this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T" ? true : false;
                         } else {
                             this.disableRetestCheckbox = false;
-                            this.isRetest = false;
+                            this.dataObject.isRetest = false;
                         }
                     }
                 }
@@ -1136,7 +1138,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     clearPartial(): void {
         $log.info('Reset Partial Data');
-        this.isRetest = false;
+        this.dataObject.isRetest = false;
         this.disableRetestCheckbox = false;
         this.dataObject.serialNumberList = null;
         this.dataObject.workCenter = null;
@@ -1203,6 +1205,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.defectQty = 0;
         this.dataObject.component = [];
         this.isOperationFail = false;
+        this.ncCreationDone = false;
     }
 
     okButtonDisable(): boolean {
@@ -1317,7 +1320,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         params.partNumber = this.dataObject.partNumber ? this.dataObject.partNumber : "";
         params.defectCode = this.dataObject.selectedDefectCode.defectCode ? this.dataObject.selectedDefectCode.defectCode : "";
         params.defectDesc = this.dataObject.selectedDefectCode.defLongDesc ? this.dataObject.selectedDefectCode.defLongDesc : "";
-        params.retest = this.isRetest ? "T" : "F";
+        params.retest = this.dataObject.isRetest ? "T" : "F";
         params.comments = this.dataObject.resultRemarks ? this.dataObject.resultRemarks : "";
 
         return params;
@@ -1630,8 +1633,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "modLinkSn":         null,
             "modLinkFrom":       "SN",
             "isSerialized":      this.isSerialized,
-            "lotQty":            this.dataObject.inspQty,
-            "ncQtyNc":           this.dataObject.inspQty,
+            "lotQty":            this.workOrder.orderQty,
+            "ncQtyNc":           this.dataObject.isSerialOnly ? this.dataObject.selectedSerials.length : this.dataObject.defectQty,
             "ncQtyInsp":         this.dataObject.inspQty,
             "traceableElements": traceableElements,
             "defects":           defects,
@@ -2482,10 +2485,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     setRetestReinspect(serials: any): void {
         if (this.dataObject.snSetup) {
             this.testInspectCreateService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject).then(result => {
-                this.isRetest = result;
+                this.dataObject.isRetest = result;
             });
         } else {
-            this.isRetest = false;
+            this.dataObject.isRetest = false;
         }
     }
 
