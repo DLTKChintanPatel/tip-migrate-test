@@ -1634,59 +1634,59 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
-                sql.append("    AND PART_NUMBER LIKE :partNumber \n");
+                sql.append("    AND PN.PART_NUMBER LIKE :partNumber \n");
             }else{
-                sql.append("    AND PART_NUMBER = :partNumber \n");
+                sql.append("    AND PN.PART_NUMBER = :partNumber \n");
             }
         }
         if(!isNullorEmpty(request.getPartDesc())){
             if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
-                sql.append("    AND PART_DESC LIKE :partDesc \n");
+                sql.append("    AND PN.PART_DESC LIKE :partDesc \n");
             }else{
-                sql.append("    AND PART_DESC = :partDesc \n");
+                sql.append("    AND PN.PART_DESC = :partDesc \n");
             }
         }
         if(!isNullorEmpty(commodityCode)){
             if(commodityCode.contains("%") || commodityCode.contains("_")){
-                sql.append("    AND COMM_REF_NUM LIKE :commRefNum \n");
+                sql.append("    AND PN.COMM_REF_NUM LIKE :commRefNum \n");
             }else{
-                sql.append("    AND COMM_REF_NUM = :commRefNum \n");
+                sql.append("    AND PN.COMM_REF_NUM = :commRefNum \n");
             }
         }
         if(!isNullorEmpty(partGroup)){
             if(partGroup.contains("%") || partGroup.contains("_")){
-                sql.append("    AND PART_GROUP LIKE :partGroup \n");
+                sql.append("    AND PN.PART_GROUP LIKE :partGroup \n");
             }else{
-                sql.append("    AND PART_GROUP = :partGroup \n");
+                sql.append("    AND PN.PART_GROUP = :partGroup \n");
             }
         }
         if(!isNullorEmpty(routeCode) ){
             if(routeCode.contains("%") || routeCode.contains("_")){
-                sql.append("    AND ROUTE_CODE_SN LIKE :routeCode \n");
+                sql.append("    AND PN.ROUTE_CODE_SN LIKE :routeCode \n");
             }else{
-                sql.append("    AND ROUTE_CODE_SN = :routeCode \n");
+                sql.append("    AND PN.ROUTE_CODE_SN = :routeCode \n");
             }
         }
         if(!isNullorEmpty(request.getItemMake()) ){
-            sql.append("    AND ITEM_MAKE = :itemMake \n");
+            sql.append("    AND PN.ITEM_MAKE = :itemMake \n");
         }
         if(!isNullorEmpty(request.getItemBuy()) ){
-            sql.append("    AND ITEM_BUY = :itemBuy \n");
+            sql.append("    AND PN.ITEM_BUY = :itemBuy \n");
         }
         if(!isNullorEmpty(request.getInspRequired()) ){
-            sql.append("    AND INSP_REQUIRED = :inspRequired \n");
+            sql.append("    AND PN.INSP_REQUIRED = :inspRequired \n");
         }
         if(!isNullorEmpty(request.getRiPlanningRequired()) ){
-            sql.append("    AND RI_PLANNING_REQUIRED = :riPlanningRequired \n");
+            sql.append("    AND PN.RI_PLANNING_REQUIRED = :riPlanningRequired \n");
         }
         if(!isNullorEmpty(request.getItemType())){
-            sql.append("    AND ITEM_TYPE = :itemType \n");
+            sql.append("    AND PN.ITEM_TYPE = :itemType \n");
         }
         if(supplierRestricted) {
-            sql.append("    AND PART_NUMBER IN :pnlist \n");
+            sql.append("    AND PN.PART_NUMBER IN :pnlist \n");
         }
         if(!isNullorEmpty(altMfgPart)){
-            sql.append("    AND PART_NUMBER IN ( \n");
+            sql.append("    AND PN.PART_NUMBER IN ( \n");
             sql.append("        SELECT PART_NUMBER \n");
             sql.append("        FROM G_ALT_ITEM \n");
             sql.append("        WHERE \n");
@@ -1700,13 +1700,13 @@ public class ItemDAO extends BaseDAO {
             sql.append("        GROUP BY PART_NUMBER ) \n");
         }
         if ( StringUtils.isNotEmpty( request.getPartFamily() ) ) {
-            sql.append("    AND PART_FAMILY = :partFamily \n");
+            sql.append("    AND PN.PART_FAMILY = :partFamily \n");
         }
         if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
-            sql.append("    AND SERIAL_NUMBER_UNIQUENESS = :serialNumberUniqueness \n");
+            sql.append("    AND PN.SERIAL_NUMBER_UNIQUENESS = :serialNumberUniqueness \n");
         }
         if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
-            sql.append("    AND TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
+            sql.append("    AND PN.TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
         }
 
         if ( StringUtils.isNotEmpty( request.getIntervalControlledItem() ) ) {
@@ -1716,7 +1716,7 @@ public class ItemDAO extends BaseDAO {
             sql.append("    AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbf \n");
         }
 
-        sql.append("    AND R_STATUS = :rStatus \n");
+        sql.append("    AND PN.R_STATUS = :rStatus \n");
         if(!filterString.isEmpty()){
             sql.append(" AND ( \n");
             sql.append(filterString);
