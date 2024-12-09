@@ -778,4 +778,20 @@ public class BaseDAO {
         sql.append(" ) \n");
         return sql.toString();
     }
+
+    /**
+     * Checks if a trimmed string starts with "AND " or "OR " (case-insensitive).
+     *
+     * @param input The string to check. Can be null or contain leading/trailing spaces.
+     * @return true if the trimmed string starts with "AND" or "OR" (case-insensitive), false otherwise.
+     *         Returns false if the input is null.
+     */
+    public static boolean startsWithAndOr(String input) {
+        if (input == null) {
+            return false;
+        }
+        input = input.trim();
+        String lowerInput = input.toLowerCase();
+        return lowerInput.startsWith("and ") || lowerInput.startsWith("or ");
+    }
 }
