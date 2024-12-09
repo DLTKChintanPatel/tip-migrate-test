@@ -549,14 +549,15 @@ public class TipQALicenseInfo {
     @JsonIgnore
     public int getOverageDelayInSeconds(long modSeats) {
         //modSeats is actually an integer but hibernate is setting as long in the class
-        int overage = Integer.max((this.userCount - (int)modSeats), 0) + 1;  //doesn't count current user, so +1 // sanity check to ensure it's not a negative
+        int totalUserCount = (this.userCount + 1);  //doesn't count current user, so +1
+        int overage = Integer.max((totalUserCount - (int)modSeats), 0);// sanity check to ensure it's not a negative
         int buffer10p = (int)Math.round(modSeats * 1.1);  //10% buffer, how far you can go over with just a 3sec per delay, the rest are a 1 min per delay
-        if (this.userCount <= buffer10p) {
+        if (totalUserCount <= buffer10p) {
             return (overage * 3);
         }
         else {
-            return ((overage - (int)modSeats) * 3)  //the number of users over in the 10% range get a 3 sec delay
-                    + ((overage - (overage - (int)modSeats)) * 60);  //the rest get a 1 min delay.
+            return ((buffer10p - (int)modSeats) * 3)  //the number of users over in the 10% range get a 3 sec delay
+                    + ((totalUserCount - buffer10p) * 60);  //the rest get a 1 min delay.
         }
     }
 
