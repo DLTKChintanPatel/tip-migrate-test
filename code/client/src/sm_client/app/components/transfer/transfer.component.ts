@@ -20,7 +20,7 @@ import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
 import { ChIdentification } from '../../common/dataservice/domain/chIdentification.model';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { INFO_DRILLDOWN_TYPE } from '../common/enums-angular';
 
 
 @Component({
