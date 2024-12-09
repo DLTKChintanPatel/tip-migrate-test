@@ -2323,18 +2323,10 @@ public class GageAndToolService {
         //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
         gtToolUse.setToolNumStatus("O");
         gtToolUse.setOutEmployee(request.getEmployee());
-        if(!isNull(request.getEmployeeScreenInfo().getDateTaken())) {
-            request.getEmployeeScreenInfo().setDateTaken(dateUtils.formatToCurrentBuTimeZoneTime(request.getEmployeeScreenInfo().getDateTaken(),request.getBusinessUnit()));
-            request.getEmployeeScreenInfo().setDateTaken(dateUtils.convertToUTCTimezone(request.getEmployeeScreenInfo().getDateTaken(), businessUnitDAO.getBuTimeZone(request.getBusinessUnit())));
-        }
         gtToolUse.setOutDate(request.getEmployeeScreenInfo().getDateTaken() == null ? currentDbDate : request.getEmployeeScreenInfo().getDateTaken());
         gtToolUse.setBusinessUnit(gtMaster.getBusinessUnit());
         gtToolUse.setOutLocation(gtMaster.getLocation());
         gtToolUse.setOutStockRoom(stockRoom);
-        if(!isNull(newDueDate)) {
-            newDueDate = dateUtils.formatToCurrentBuTimeZoneTime(newDueDate, request.getBusinessUnit());
-            newDueDate = dateUtils.convertToUTCTimezone(newDueDate, businessUnitDAO.getBuTimeZone(request.getBusinessUnit()));
-        }
         gtToolUse.setDueDate(newDueDate);
         gtToolUse.setFactoryCode(request.getEmployeeScreenInfo().getFactoryCode());
         gtToolUse.setWorkCenter(request.getEmployeeScreenInfo().getWorkCenter());
@@ -2386,17 +2378,9 @@ public class GageAndToolService {
         gtVendUse.setLineNumber(request.getSupplierScreenInfo().getPoLineNumber());
         gtVendUse.setReleaseNum(request.getSupplierScreenInfo().getPoReleaseNum());
         gtVendUse.setOutEmployee(request.getEmployee());
-        if(!isNull(request.getSupplierScreenInfo().getDateSent())) {
-            request.getSupplierScreenInfo().setDateSent(dateUtils.formatToCurrentBuTimeZoneTime(request.getSupplierScreenInfo().getDateSent(), request.getBusinessUnit()));
-            request.getSupplierScreenInfo().setDateSent(dateUtils.convertToUTCTimezone(request.getSupplierScreenInfo().getDateSent(), businessUnitDAO.getBuTimeZone(request.getBusinessUnit())));
-        }
         gtVendUse.setOutDate(request.getSupplierScreenInfo().getDateSent() == null ? currentDbDate : request.getSupplierScreenInfo().getDateSent());
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
         gtVendUse.setOutStockRoom(stockRoom); //Need to ask
-        if(!isNull(newDueDate)) {
-            newDueDate = dateUtils.formatToCurrentBuTimeZoneTime(newDueDate, request.getBusinessUnit());
-            newDueDate = dateUtils.convertToUTCTimezone(newDueDate, businessUnitDAO.getBuTimeZone(request.getBusinessUnit()));
-        }
         gtVendUse.setDueDate(newDueDate);
         if(!isNullorEmpty(request.getSupplierScreenInfo().getCommentsText())){
             gtVendUse.setVendUseOutMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
@@ -2432,17 +2416,9 @@ public class GageAndToolService {
         gtCustTrans.setShipperAuthDate(request.getCustomerScreenInfo().getShipperAuthDate());
         gtCustTrans.setSendProgramNotification(request.getCustomerScreenInfo().isSendNotifToProgram() ? "T" : "F");
         gtCustTrans.setOutEmployee(request.getEmployee());
-        if(!isNull(request.getCustomerScreenInfo().getDateSent())) {
-            request.getCustomerScreenInfo().setDateSent(dateUtils.formatToCurrentBuTimeZoneTime(request.getCustomerScreenInfo().getDateSent(), request.getBusinessUnit()));
-            request.getCustomerScreenInfo().setDateSent(dateUtils.convertToUTCTimezone(request.getCustomerScreenInfo().getDateSent(), businessUnitDAO.getBuTimeZone(request.getBusinessUnit())));
-        }
         gtCustTrans.setOutDate(request.getCustomerScreenInfo().getDateSent() == null ? currentDbDate : request.getCustomerScreenInfo().getDateSent());
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
         gtCustTrans.setOutStockRoom(stockRoom); //Need to ask
-        if(!isNull(newDueDate)) {
-            newDueDate = dateUtils.formatToCurrentBuTimeZoneTime(newDueDate, request.getBusinessUnit());
-            newDueDate = dateUtils.convertToUTCTimezone(newDueDate, businessUnitDAO.getBuTimeZone(request.getBusinessUnit()));
-        }
         gtCustTrans.setDueDate(newDueDate);
         if(!isNullorEmpty(request.getCustomerScreenInfo().getCommentsText())){
             gtCustTrans.setCustUseOutMtsn(memoService.saveMemo("GT", gtCustTrans.getBusinessUnit(), request.getCustomerScreenInfo().getCommentsText(), gtCustTrans.getCustUseOutMtsn()));
@@ -2715,7 +2691,6 @@ public class GageAndToolService {
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), request.getBusinessUnit(), businessUnitList);
-        updateSentDateAndDateOfExpectedReturnWithCurrDateTime(request);
         if(fails.isEmpty()){
             fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
@@ -3029,6 +3004,12 @@ public class GageAndToolService {
         List<GtTransactionInFromSupplierDTO> transactionList = gtMasterDAO.getTransactionInFromSupplierList(
                 request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
                 request.getGtype(), request.getStockRoom());
+        //convert UTC time zone to BU time zone
+        String buTimeZone = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
+        for(GtTransactionInFromSupplierDTO dto: transactionList) {
+            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), buTimeZone, "UTC"): null);
+            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), buTimeZone, "UTC"): null);
+        }
         List<String> toolNumList = transactionList.stream().map(GtTransactionInFromSupplierDTO::getToolNum)
                 .distinct().toList();
         Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
@@ -3045,6 +3026,12 @@ public class GageAndToolService {
         List<GtTransactionInByEmployeeRequestDTO> transactionList = gtMasterDAO.getTransactionInByEmployeeList(
                 request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
                 request.getGtype(), request.getStockRoom());
+        //convert UTC time zone to BU time zone
+        String buTimeZone = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
+        for(GtTransactionInByEmployeeRequestDTO dto: transactionList) {
+            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), buTimeZone, "UTC"): null);
+            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), buTimeZone, "UTC"): null);
+        }
         List<String> toolNumList = transactionList.stream().map(GtTransactionInByEmployeeRequestDTO::getToolNum)
                 .distinct().toList();
         Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
@@ -6524,20 +6511,6 @@ public class GageAndToolService {
         } else {
             return calibrationCost;
         }
-    }
-
-    void updateSentDateAndDateOfExpectedReturnWithCurrDateTime(SaveGtTransactionOutRequestDTO request){
-        Date currentDate = dateUtils.getCurrentUTCDate();
-        if(!isNull((request.getCustomerScreenInfo().getDateSent())) ) {
-            Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateSent());
-            request.getCustomerScreenInfo().setDateSent( dateUtils.addDay(currentDate, dateDifference.intValue()) );
-        }
-
-        if(!isNull((request.getCustomerScreenInfo().getDateOfExpectedReturn()))) {
-           Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateOfExpectedReturn());
-            request.getCustomerScreenInfo().setDateOfExpectedReturn( dateUtils.addDay(currentDate, dateDifference.intValue()));
-        }
-
     }
 
     private void insertRecordOnDmWhere(GtMaster gtMaster, String critCode, long prevAttGrp, long currAttGrp) throws SQLException {
