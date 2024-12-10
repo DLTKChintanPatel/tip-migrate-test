@@ -3007,8 +3007,8 @@ public class GageAndToolService {
         //convert UTC time zone to BU time zone
         String buTimeZone = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         for(GtTransactionInFromSupplierDTO dto: transactionList) {
-            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), buTimeZone, "UTC"): null);
-            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), buTimeZone, "UTC"): null);
+            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), "UTC", buTimeZone): null);
+            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), "UTC", buTimeZone): null);
         }
         List<String> toolNumList = transactionList.stream().map(GtTransactionInFromSupplierDTO::getToolNum)
                 .distinct().toList();
@@ -3029,8 +3029,8 @@ public class GageAndToolService {
         //convert UTC time zone to BU time zone
         String buTimeZone = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         for(GtTransactionInByEmployeeRequestDTO dto: transactionList) {
-            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), buTimeZone, "UTC"): null);
-            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), buTimeZone, "UTC"): null);
+            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), "UTC", buTimeZone): null);
+            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), "UTC", buTimeZone): null);
         }
         List<String> toolNumList = transactionList.stream().map(GtTransactionInByEmployeeRequestDTO::getToolNum)
                 .distinct().toList();
