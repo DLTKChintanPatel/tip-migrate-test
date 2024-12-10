@@ -124,20 +124,19 @@ public class PaginationUtilDAO extends BaseDAO {
         return response;
     }
 
-
-    // Retrieve security group information for the logged-in user
-    public static CteQueryResponseDTO getSecurityGroupInfoCTE(String cteName, String lockString, String businessUnitsCte) {
+    public static CteQueryResponseDTO getSecurityGroupInfoCTE(String cteName, String lockString) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" " + cteName + " AS (\n" +
                 "    SELECT \n" +
                 "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS \n" +
                 "    FROM AC_SECURITY_GROUP " + lockString + "\n" +
                 "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL " + lockString + " WHERE LOGINID = :loginId) \n" +
-                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ") \n" +
+                "    AND BUSINESS_UNIT =:businessUnit AND R_Status = 'A' \n" +
                 ")");
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
+
 
     // Determine if access is managed by site code
     public static CteQueryResponseDTO getManageBySiteCodeCTE(String cteName, String lockString, String businessUnitsCte) {
