@@ -1589,7 +1589,7 @@ public class ItemDAO extends BaseDAO {
         sql.append(businessUnitsCTE.getQueryString() + ",");
         CteQueryResponseDTO LoginCountryCodesCTE = paginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
         sql.append(LoginCountryCodesCTE.getQueryString() + ",");
-        CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString, businessUnitsCTE.getCteName());
+        CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
         sql.append(securityGroupInfoCTE.getQueryString() + ",");
         CteQueryResponseDTO exportControlActiveCTE = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
         sql.append(exportControlActiveCTE.getQueryString() + ",");
@@ -1725,10 +1725,6 @@ public class ItemDAO extends BaseDAO {
        sql.append( "AND " + exportLicenseDAO.filterExportUnrestrictedQueryString( lockString,  "PN",  exportControlActiveCTE.getCteName(),
                 securityGroupInfoCTE.getCteName(),  LoginCountryCodesCTE.getCteName(), exportLicensesCTE.getCteName(), true) + ",");
 
-        sql.append("CountCTE AS (\n" +
-                "    SELECT COUNT(*) AS totalCount\n" +
-                "    FROM FinalResults "+lockString+"\n" +
-                "),\n");
 
         //-- PaginatedResults: This CTE selects all columns from FinalResults
         //-- It's used as the base for our paginated output
@@ -1737,15 +1733,11 @@ public class ItemDAO extends BaseDAO {
                 "    FROM FinalResults "+lockString+"\n" +
                 ")");
 
-        //-- Main SELECT statement: This combines the paginated results with the total count
         sql.append("SELECT \n" +
                 "    PR.*,  -- Select all columns from PaginatedResults\n" +
-                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+                "    COUNT(*) OVER () AS TotalCount \n" +
                 "FROM \n" +
-                "    PaginatedResults PR "+lockString+"\n" +
-                "CROSS JOIN \n" +
-                "    CountCTE CC "+lockString+"\n" +
-                "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
+                "    PaginatedResults PR "+lockString+"\n");
 
         if(StringUtils.isEmpty(sortSelector)) {
             sql.append("ORDER BY PART_NUMBER ASC \n");
@@ -1814,6 +1806,9 @@ public class ItemDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getAvailableForMtbf() )) {
             query.setParameter("availableForMtbf", request.getAvailableForMtbf());
+        }
+        if (!isNullorEmpty(request.getBusinessUnit() )) {
+            query.setParameter("businessUnit", request.getBusinessUnit());
         }
         query.setParameter("loginId", loginId);
         if(exportingData != null && !exportingData) {
