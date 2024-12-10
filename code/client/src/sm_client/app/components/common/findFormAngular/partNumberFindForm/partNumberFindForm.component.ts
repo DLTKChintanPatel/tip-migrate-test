@@ -74,7 +74,6 @@ export class PartNumberFindFormComponent implements OnInit {
         const gridConfig = new FindFormGridUtils()
 							.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
 
-		gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
 		return gridConfig;
     }
 
@@ -255,41 +254,6 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     getCustomStoreForPartNumberQuery (params: FindPartNumberRequestDTO): CustomStore {
-        // const customStore = new CustomStore({
-        //     "key": "partNumber",
-        //     "load": (loadOptions) => {
-        //         const plainObject: { [key: string]: string } = GridComponent.extractValidLoadOptionsAsPlainObject(loadOptions);
-                
-        //         if (plainObject) {
-        //             params.loadOptions = plainObject;
-        //         }                  
-        //         params.requireTotalCount = true;
-		// 		params.exportingData = this.isExporting;
-                
-        //         return firstValueFrom(this.angularDataService.getPartNumberList(params))
-        //             .then((data) => {
-        //                 if (data.message) {
-        //                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-        //                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-        //                 } else {
-        //                     // this.gridInfo.gridData = data.gItemMasterList;							
-        //                 }
-
-		// 				return Promise.resolve({
-		// 					"data":       data.gItemMasterList,
-		// 					"totalCount": data.totalCount
-		// 				});
-                     
-        //             }) .catch(err => {
-        //                     console.log(err);
-        //                     return Promise.resolve({
-        //                         "data":       [],
-        //                         "totalCount": 0
-        //                     });
-        //                 });               
-        //     }
-        // });
-
 		const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performPartNumberQuery(params));
 
         return customStore;
@@ -308,7 +272,7 @@ export class PartNumberFindFormComponent implements OnInit {
 			});
 			
 		}).catch(err => {
-			console.log(err);
+			this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
 			return Promise.resolve({
 				"data":       [],
 				"totalCount": 0
