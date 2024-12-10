@@ -47,6 +47,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     showSentRecords: boolean;
     showTimeoutsRecords: boolean;
     showErrorRecords: boolean;
+    showAllRecords: boolean;
     agentStatFilter: {fieldName: string, fieldType: string}[] = [];
     agentStatSort: any;
     totalCountList: Map<string, number>;
@@ -79,6 +80,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.showSentRecords = false;
         this.showTimeoutsRecords = false;
         this.showErrorRecords = true;
+        this.showAllRecords = false;
         this.basicGridContainerName = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_MAINTENANCE_CONTAINER;
         this.getAgentGridComponents();
     
@@ -382,20 +384,43 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         switch (state) {
             case "PENDING":
                 this.showPendingRecords = !this.showPendingRecords;
+                this.turnShowAllOff(this.showPendingRecords);
                 break;
             case "SENT":
                 this.showSentRecords = !this.showSentRecords;
+                this.turnShowAllOff(this.showSentRecords);
                 break;
             case "TIMEOUTS":
                 this.showTimeoutsRecords = !this.showTimeoutsRecords;
+                this.turnShowAllOff(this.showTimeoutsRecords);
                 break;
             case "ERROR":
                 this.showErrorRecords = !this.showErrorRecords;
+                this.turnShowAllOff(this.showErrorRecords);
+                break;
+            case "SHOWALL":
+                this.showAllRecords = !this.showAllRecords;
+                this.turnFiltersOffWhenShowAllIsOn();
                 break;
             default:
                 break;
         }
         this.refreshGrids();
+    }
+
+    turnShowAllOff(isFilteringOn: boolean): void {
+        if(isFilteringOn) {
+            this.showAllRecords = false;
+        }
+    }
+
+    turnFiltersOffWhenShowAllIsOn(): void {
+        if(this.showAllRecords) {
+            this.showPendingRecords = false;
+            this.showSentRecords = false;
+            this.showTimeoutsRecords = false;
+            this.showErrorRecords = false;
+        }
     }
 
     getUpdatedRowsValidationResult(row) {
@@ -747,6 +772,10 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
         if (this.showErrorRecords) {
             filteredStatuses.push('E');
+        }
+
+        if (this.showAllRecords) {
+            filteredStatuses.push('show_all');
         }
         return filteredStatuses;
     }
