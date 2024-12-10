@@ -285,6 +285,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
+
+        if(this.stateParams.newRecord){
+            this.chRecord.chQtyCh = 0;
+        }
     }
 
     ngOnDestroy(): void {
