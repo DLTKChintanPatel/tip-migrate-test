@@ -726,15 +726,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     isEditingRecord(): boolean {
-        return (this.domain.currentGridResults && (this.domain.isNcUpdating || this.domain.isNcCreating));
+        return (this.domain.getListGridHeaderPageResults() && (this.domain.isNcUpdating || this.domain.isNcCreating));
     }
 
     allowPrev(): boolean {
-        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
+        return (this.domain.getListGridHeaderPageResults() && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
     }
 
     allowNext(): boolean {
-        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+        return (this.domain.getListGridHeaderPageResults() 
+			&& !this.isEditingRecord() 
+			&& this.domain.currentNcRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
     }
 
     allowReverse(): boolean {
@@ -840,13 +842,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            if (!listNullOrEmpty(this.domain.getCurrentGridResults()) && this.domain.getSelectedListRow()) {
+            if (!listNullOrEmpty(this.domain.getListGridHeaderPageResults()) && this.domain.getSelectedListRow()) {
                 this.domain.isNcUpdating = false;
                 this.domain.isNcCreating = false;
                 this.domain.isNcCreateInit = false;
                 this.dmWhereUsedDataChanged = false;
                 this.domain.dispositionManagerDispositionChanged = false;
-                this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex]);
+                this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
                 if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                     this.unlockNc(this.domain.ncData.ncsn);
                 }
@@ -871,15 +873,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     lastRecord(): void {
-        this.navigateNcRecord(this.domain.currentGridResults.length);
+        this.navigateNcRecord(this.domain.getListGridHeaderPageResults().length);
     }
 
     navigateNcRecord(indexMove: number): void {
-        if (this.domain.currentGridResults) {
+		const currentPageRowCnt = this.domain.getListGridHeaderPageResults().length;
+        if (this.domain.getListGridHeaderPageResults()) {
             if (indexMove == 0) {
                 this.selectNcGridRow(0);
-            } else if (indexMove >= this.domain.currentGridResults.length - 1) {
-                this.selectNcGridRow(this.domain.currentGridResults.length - 1);
+            } else if (indexMove >= currentPageRowCnt - 1) {
+                this.selectNcGridRow(currentPageRowCnt - 1);
             } else {
                 this.selectNcGridRow(this.domain.currentNcRecordIndex + indexMove);
             }
@@ -891,7 +894,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.unlockNc(this.domain.ncData.ncsn);
             this.domain.currentNcRecordIndex = index;
             this.clearSelectedLetterAndLine();
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex]);
+            this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
         }
     }
 
