@@ -88,7 +88,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         this.angularDataService.readMRUItems();
 
         const storedParams = sessionStorage.getItem("overageCountExceededParams");
-        sessionStorage.clear();
+        sessionStorage.removeItem("overageCountExceededParams");
         const params = JSON.parse(storedParams); 
         let overageCountExceededMessage: String = params && params.overageCountExceeded ? params.overageCountExceeded : "";
         let overageDelayInSeconds: number =  params && params.overageDelayInSeconds ? params.overageDelayInSeconds : 0;
