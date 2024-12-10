@@ -950,9 +950,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             // if (this.domain.currentGridResults !== this.domain.ncResults) {
             //     this.domain.currentGridResults.push(row);
             // }
-            // this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;	
-			this.domain.currentNcRecordIndex = 0;		
-			this.domain.gridStateInfo.selectedHeaderRowIndex = 0;
+            this.domain.currentNcRecordIndex = this.domain.getListGridCurrentPageResults().length - 1;
             this.domain.setSelectedListRow(row);
         }
     }

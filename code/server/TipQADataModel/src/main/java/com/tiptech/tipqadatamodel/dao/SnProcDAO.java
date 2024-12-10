@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -132,6 +133,7 @@ public class SnProcDAO extends BaseDAO {
         return result;
     }
 
+
     public SnTransCurr getSnTransCurr ( SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum ) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
@@ -139,7 +141,7 @@ public class SnProcDAO extends BaseDAO {
         List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
         GroupQueryCondition groupQueryCondition = null;
 
-        if ( !isNullorEmpty( serialnum ) ) {
+        if (!isNullorEmpty(serialnum)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
             if ( Objects.equals( dfltReAsgnOpcde, aRequest.getOperationCode() ) ) {
                 conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", aRequest.getComponentPart()));
@@ -484,7 +486,7 @@ public class SnProcDAO extends BaseDAO {
         }
 
         sb.setLength( 0 );
-        sb.append( "select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB " );
+        sb.append( "select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB, op.OPERATION_STATUS, op.WORK_CENTER " );
         sb.append( "from G_WORK_ORDER_OPERATION_STEPS op " );
         sb.append( "where STEP_SN in ( " );
         sb.append( "  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos " );
@@ -494,6 +496,7 @@ public class SnProcDAO extends BaseDAO {
         sb.append( "    and (ROUTE_REV <= " ).append( revision ).append( ") " );  // couldn't get this to bind as a param... why?
         sb.append( "    group by GROUP_ID) " );
         sb.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A') " );
+        sb.append( "and op.WORK_ORDER = :WORK_ORDER " );
         sb.append( "order by STEP_ORDER, STEP_ORDER_SUB " );
 
         NativeQuery opQuery = session.createNativeQuery( sb.toString() );
@@ -1116,7 +1119,7 @@ public class SnProcDAO extends BaseDAO {
         GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
         List<GWorkOrderOperationSteps> stepList = null;
         if(wo != null) {
-            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev());
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
         }
         GWorkOrderOperationSteps nextStep = null;
         if(stepList != null && !stepList.isEmpty()) {
@@ -1134,6 +1137,7 @@ public class SnProcDAO extends BaseDAO {
         String nextOp = "";
         long nextStepOrder = 0L;
         long nextStepOrderSub = 0L;
+        String nextWorkCenter = null;
 
         if ( !isNull( gOperation ) ) {
             //opCode = gOperation.getOperationCode();
@@ -1147,6 +1151,7 @@ public class SnProcDAO extends BaseDAO {
             nextOp = nextStep.getOperationCode();
             nextStepOrder = nextStep.getStepOrder();
             nextStepOrderSub = nextStep.getStepOrderSub();
+            nextWorkCenter = nextStep.getWorkCenter();
         }
 
         try {
@@ -1192,6 +1197,7 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurrRecord.setNextOperation( nextOp );
                     snTransCurrRecord.setNextOperationStepOrder( nextStepOrder );
                     snTransCurrRecord.setNextOperationStepOrderSub( nextStepOrderSub );
+                    snTransCurrRecord.setNextWorkCenter(nextWorkCenter);
                     if(revision == 0){
                         snTransCurrRecord.setOperresp(loginId);
                         snTransCurrRecord.setWorkShift(workShift);
@@ -1390,7 +1396,7 @@ public class SnProcDAO extends BaseDAO {
     public TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult (String serialnum, String heatCode, String dateCode, String lotCode, String traceCode, String partNumber, String partRevision, String workOrder, String lastOp, Long stepOrder, Long stepOrderSub, 
                                                                            String opControlInsp, String opControlManuf, String opControlOsp, Long nextOpStepOrder, Long nextOpStepOrderSub, String passFail, String nextOp, String factoryCode, String locationCode, String operator,
                                                                            String workCenter, Date dateOfOperationFrom, Date dateofOperationTo, String itemTypeE, String itemTypeM, String itemTypeP, String priority, String woStatus, String project, String routeTempUsed, Long routeTempRev,
-                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId) throws Exception {
+                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId, String nextWorkCenter) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         List<String> itemTypeList = new ArrayList<>();
         if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
@@ -1464,7 +1470,8 @@ public class SnProcDAO extends BaseDAO {
                     "       G_WORK_ORDERS.JOBDATE,\n" +
                     "       G_WORK_ORDERS.SCH_COMPLETE_DATE,\n" +
                     "       G_WORK_ORDERS.WORK_ORDER_STATUS,\n" +
-                    "       SFE_PRIORITY.PRIORITY\n" +
+                    "       SFE_PRIORITY.PRIORITY,\n" +
+                    "       SN_TRANS_CURR.NEXT_WORK_CENTER\n" +
                     "  FROM SN_TRANS_CURR  SN_TRANS_CURR\n" +
                     "       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
                     "           ON     (SN_TRANS_CURR.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" +
@@ -1672,6 +1679,14 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
             sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
         }
+        if(!isNullorEmpty(nextWorkCenter)){
+            if(nextWorkCenter.contains("%") || nextWorkCenter.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.NEXT_WORK_CENTER like :nextWorkCenter) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.NEXT_WORK_CENTER = :nextWorkCenter) \n");
+            }
+        }
         
         if("T".equals(checkProjectAccess)){
             sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));
@@ -1786,6 +1801,9 @@ public class SnProcDAO extends BaseDAO {
         }
         if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
             query.setParameterList("itemTypeList", itemTypeList);
+        }
+        if(!isNullorEmpty(nextWorkCenter)){
+            query.setParameter("nextWorkCenter", nextWorkCenter);
         }
         
         List<Object[]> qlist = query.list();
@@ -1976,8 +1994,8 @@ public class SnProcDAO extends BaseDAO {
             i++;
             snTransCurrAudit.setAttachmentGrp((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
             i++;
-            snTransCurrAudit.setWorkOrderStatus((String) item[i]);
-
+            snTransCurrAudit.setWorkOrderStatus((String) item[i++]);
+            snTransCurrAudit.setNextWorkCenter((String) item[i]);
             snTransCurrAuditList.add(snTransCurrAudit);
         }
         return snTransCurrAuditList;
@@ -2060,7 +2078,8 @@ public class SnProcDAO extends BaseDAO {
         sql.append("SN_TRANS_HIST_AUDIT.DATE_CODE, \n");
         sql.append("SN_TRANS_HIST_AUDIT.LOT_CODE, \n");
         sql.append("SN_TRANS_HIST_AUDIT.TRACE_CODE, \n");
-        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS \n");
+        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.NEXT_WORK_CENTER \n");
         sql.append("FROM  SN_TRANS_HIST_AUDIT");
         sql.append(" LEFT JOIN G_WORK_ORDERS ON ( ");
         sql.append("SN_TRANS_HIST_AUDIT.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
@@ -2117,6 +2136,7 @@ public class SnProcDAO extends BaseDAO {
             snTransHistAudit.setLotCode((String) item[i++]);
             snTransHistAudit.setTraceCode((String) item[i++]);
             snTransHistAudit.setWorkOrderStatus((String) item[i++]);
+            snTransHistAudit.setNextWorkCenter((String) item[i]);
             snTransHistAuditList.add(snTransHistAudit);
         }
 
@@ -2416,6 +2436,7 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setWhoModified(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
+        snTransCurr.setNextWorkCenter(nextOp.getWorkCenter());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         if (EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue().equals(nextOp.getOperationCode())
                 || isNullorEmpty(nextOp.getOperationCode())) {
@@ -2496,12 +2517,19 @@ public class SnProcDAO extends BaseDAO {
         
 //        nextOpStepOrder = 0L;
 //        nextOpStepOrderSub = 0L;
-        
-        if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
+        Boolean checkOperation = !isNull(aRequest.getDefectCode()) && (!"0".equals(aRequest.getDefectCode()));
+        operationSteps = this.getNextOperations(aRequest, overrideWorkOrder);
+        OperationStepDTO currentOperation = operationSteps.stream().filter(operation -> Objects.equals(aRequest.getOperationCode(), operation.getOperationCode()) &&
+                (isNull(aRequest.getStepOrder()) || Objects.equals(aRequest.getStepOrder(), operation.getStepOrder())) &&
+                (isNull(aRequest.getStepOrderSub()) || Objects.equals(aRequest.getStepOrderSub(), operation.getStepOrderSub()))).findFirst().orElse(null);
+        if (!checkOperation && !isNull(currentOperation)) {
+            return operationSteps.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())).
+                    findFirst().orElse(new OperationStepDTO());
+        } else if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
             if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
                 result.setOperationCode("IN STOCK");
             } else {
-                operationSteps = this.getNextOperations(aRequest, overrideWorkOrder);
+
                 if (operationSteps.isEmpty()) {
                     result.setOperationCode("NOWO FOUND");
                 } else {
@@ -2513,7 +2541,7 @@ public class SnProcDAO extends BaseDAO {
             }
             
             if (result.getOperationCode() == null && (operationSteps != null) && (woOperationStep != null)) {
-                Boolean checkOperation = !isNull(aRequest.getDefectCode()) && (!"0".equals(aRequest.getDefectCode()));
+
         
                 // Look for condition where the last operation was Assign, but Assign is not
                 // the first sn_routing record.  This will happen where the administrator
@@ -2853,5 +2881,24 @@ public class SnProcDAO extends BaseDAO {
             session.flush();
         }
 
+    }
+    public List<SnTransHist> getSnTransHistList (List<Long> snSnList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "snsn", snSnList));
+
+        List<SnTransHist> snTranHistList = queryList(SnTransHist.class, conditions, session);
+        return snTranHistList;
+    }
+
+    public List<SnTransCurr> getSnTransCurrList (List<Long> snSnList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "snsn", snSnList));
+
+        List<SnTransCurr> snTranCurrList = queryList(SnTransCurr.class, conditions, session);
+        return snTranCurrList;
     }
 }

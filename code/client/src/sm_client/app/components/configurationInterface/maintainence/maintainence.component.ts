@@ -41,6 +41,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     agentStatSort: any;
     showSentRecords: boolean;
     showErrorRecords: boolean;
+    showAllRecords: boolean;
     basicGridContainerName: string;
     arrayOfGridColumns: Map<String,any>;
     agentGrids: {grid: string}[];
@@ -129,6 +130,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.showPendingRecords = false;
         this.showSentRecords = false;
         this.showErrorRecords = true;
+        this.showAllRecords = false;
         this.basicGridContainerName = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_MAINTENANCE_CONTAINER;
         this.getAgentGridComponents();
  
@@ -1166,17 +1168,42 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return disableFlag;
     }
 
-    toggleShowPendingRecords() {
+    toggleShowPendingRecords(): void {
         this.showPendingRecords = !this.showPendingRecords;
+        this.turnShowAllOff(this.showPendingRecords);
         this.refreshGrids();
     }
-    toggleShowSentRecords() {
+
+    toggleShowSentRecords(): void {
         this.showSentRecords = !this.showSentRecords;
+        this.turnShowAllOff(this.showSentRecords);
         this.refreshGrids();
     }
-    toggleShowErrorRecords() {
+
+    toggleShowErrorRecords(): void {
         this.showErrorRecords = !this.showErrorRecords;
+        this.turnShowAllOff(this.showErrorRecords);
         this.refreshGrids();
+    }
+
+    toggleShowAllRecords(): void {
+        this.showAllRecords = !this.showAllRecords;
+        this.turnFiltersOffWhenShowAllIsOn();
+        this.refreshGrids();
+    }
+
+    turnShowAllOff(isFilteringOn: boolean): void {
+        if (isFilteringOn) {
+            this.showAllRecords = false;
+        }
+    }
+
+    turnFiltersOffWhenShowAllIsOn(): void {
+        if(this.showAllRecords) {
+            this.showPendingRecords = false;
+            this.showSentRecords = false;
+            this.showErrorRecords = false;
+        }
     }
 
     getUpdatedRowsValidationResult(row: any) {
@@ -1394,6 +1421,9 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
         if (this.showSentRecords) {
             filteredStatuses.push('C');
+        }
+        if (this.showAllRecords) {
+            filteredStatuses.push('show_all');
         }
         let params: GetAgentMaintenanceGridDataRequestDTO = {
             ...paginateParams,

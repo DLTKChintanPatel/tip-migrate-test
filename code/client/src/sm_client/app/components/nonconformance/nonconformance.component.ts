@@ -2180,7 +2180,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     e.editorOptions.disabled = true;
                 } else {
                     e.editorOptions.disabled = false;
-                    e.editorOptions.classList.add( "uppercase" );
+                    e.editorElement.classList.add( "uppercase" );
+                    e.editorOptions.onValueChanged = (args) => {
+                        $log.info('onValueChanged', args);
+                        e.setValue(args.value.toUpperCase());
+                    };
+                    e.component.selectRowsByIndexes([e.row.data.index]);
                 }
             }
         };
@@ -2192,7 +2197,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataFirst(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2207,7 +2212,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataPrev(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2222,7 +2227,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataNext(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2237,7 +2242,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataLast(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2306,13 +2311,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (this.keyDataSavedRow) {
                 for (let i = 0; i < this.keyDataGridData.length; i++) {
                     if (this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
-                        this.keyDataGridData[i] = this.keyDataSavedRow;
+                        this.keyDataGridData[i] = lodash.cloneDeep(this.keyDataCurrentData[i]);
                     }
                 }
             }
             this.keyDataModified = false;
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
+            this.firstKeyData();
         }
     }
 
