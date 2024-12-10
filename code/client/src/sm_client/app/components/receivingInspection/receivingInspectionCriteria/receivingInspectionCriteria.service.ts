@@ -727,13 +727,6 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['TOLERANCE_CONTROL'],
             "allowEditing": false,
             "cssClass":     'readonly'
-        },
-		{
-            "alignment":    'center',
-            "dataField":    'mean',
-            "caption":      lang['MEAN'],
-            "allowEditing": false,
-            "cssClass":     'readonly'
         }
         ];
         return columns;
