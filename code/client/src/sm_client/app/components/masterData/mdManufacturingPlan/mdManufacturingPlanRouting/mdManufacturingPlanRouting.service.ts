@@ -144,7 +144,13 @@ export class MdManufacturingPlanRoutingService {
             "alignment":    'center',
             "dataField":    'stepOrder',
             "caption":      lang["STEP_ORDER"],
-            "allowEditing": true
+            "allowEditing": true,
+            "dataType": 'number',
+            "editorOptions": {
+                "max": 9999999999,
+                "min": 0,
+                "format": "#"
+            }
         },
         {
             "alignment":    'center',
@@ -157,6 +163,7 @@ export class MdManufacturingPlanRoutingService {
             "dataField":    'stepOrderSub',
             "caption":      lang["SUB_STEP_ORDER"],
             "allowEditing": true,
+            "dataType": 'number',
             "editorOptions": {
                 "max": 9999999999,
                 "min": 0,

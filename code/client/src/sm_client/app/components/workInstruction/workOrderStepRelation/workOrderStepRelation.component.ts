@@ -214,7 +214,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrder',
                 "allowEditing": true,
-                "caption":   lang.STEP_ORDER
+                "caption":   lang.STEP_ORDER,
+                "dataType": 'number',
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": 0,
+                    "format": "#"
+                }
             },
             {
                 "alignment": 'center', //can edit
@@ -227,6 +233,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "dataField": 'stepOrderSub',
                 "allowEditing": true,
                 "caption":   lang.SUB_STEP_ORDER,
+                "dataType": 'number',
                 "editorOptions": {
                     "max": 9999999999,
                     "min": 0,
@@ -1956,7 +1963,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "alignment":    'center',
             "dataField":    'stepOrder',
             "caption":      lang.STEP_ORDER,
-            "allowEditing": true
+            "allowEditing": true,
+            "dataType": 'number',
+            "editorOptions": {
+                "max": 9999999999,
+                "min": 0,
+                "format": "#"
+            }
         },
         {
             "alignment":    'center',
@@ -1969,6 +1982,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "dataField":    'stepOrderSub',
             "caption":      lang.SUB_STEP_ORDER,
             "allowEditing": true,
+            "dataType": 'number',
             "editorOptions": {
                 "max": 9999999999,
                 "min": 0,
