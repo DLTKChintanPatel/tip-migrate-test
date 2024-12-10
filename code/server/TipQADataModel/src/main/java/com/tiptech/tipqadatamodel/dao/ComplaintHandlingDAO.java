@@ -467,7 +467,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             BeanUtils.copyProperties(chProduct, chProductHist);
             BeanUtils.copyProperties(chProductStd, chProductStdHist);
             session.save(chProductHist);
-            session.save(chProductStd);
+            session.save(chProductStdHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -3036,7 +3036,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 dto.setInvoiceDocNumber((String) item[i++]);
                 dto.setCustomerQarNumber((String) item[i++]);
                 if (item[i] != null) {
-                    dto.setValue(((BigDecimal) item[i]).longValue());
+                    dto.setValue((BigDecimal) item[i]);
                 }
                 i++;
                 if (item[i] != null) {

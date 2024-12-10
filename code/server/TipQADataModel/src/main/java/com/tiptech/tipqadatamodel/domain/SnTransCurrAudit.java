@@ -73,6 +73,7 @@ public class SnTransCurrAudit  extends DomainBase {
      private String supervisor;
      private Long commentsMtsn;
      private Long attachmentGrp;
+     private String nextWorkCenter;
 
 
      //non db field
@@ -539,6 +540,14 @@ public class SnTransCurrAudit  extends DomainBase {
 
     public String getWorkOrderStatus() {
         return workOrderStatus;
+    }
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
     }
 
     public void setWorkOrderStatus(String workOrderStatus) {
