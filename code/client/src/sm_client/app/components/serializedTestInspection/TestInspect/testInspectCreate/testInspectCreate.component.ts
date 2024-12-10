@@ -554,8 +554,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
         this.disableRetestCheckbox = !value;
-        this.dataObject.selectedSerials = [];
-        this.dataObject.inspQty = 0;
+        if (!value) {
+            this.dataObject.selectedSerials = [];
+            this.dataObject.inspQty = 0;
+        }
     }
 
     clickSelectSite(): void {
