@@ -246,7 +246,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     issuedQuantityMap: Map<number, IssuedQuantityMapEntry> = new Map();
     ignoreActionItemValidationWhenCompleting: boolean = false;
     inventoryCheckCalledInternally: boolean = false;
-    lowerLevelIdToElementMap: Map<any, any>;
+    lowerLevelIdToElementMap: Map<number, any>;
     sfeEntryStateParams: any;
     allowQEFind: boolean = true;
     QEValue: string = "";
@@ -8029,7 +8029,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.shouldPreventCurrentOperationToComplete()) {
             return;
         }
-        this.lowerLevelIdToElementMap = null;
+        this.lowerLevelIdToElementMap.clear();
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
             this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
              && !this.domain.sfeViewOnly) {
@@ -11562,7 +11562,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.lowerLevelIdToElementMap = new Map<number, any>();
+                this.lowerLevelIdToElementMap.clear();
                 data.elements.forEach(item => {
                     if (this.lowerLevelCustomElementIds.includes(item.elementId)) {
                         item.isRequired = (item && item.isRequired === "T") ? true : false;
