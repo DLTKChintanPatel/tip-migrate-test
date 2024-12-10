@@ -532,36 +532,6 @@ public class NonconformanceListDAO extends BaseDAO {
         return response;
     }
 
-    public CteQueryResponseDTO getNcListIncludingFailChainCTE(String lockString, String baseNcSelectionResultCte, String fullNcListResultsCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        String cteName = "NcListIncludingFailChainCte";
-        sql.append(" " + cteName + " AS ( \n");
-        sql.append("    SELECT * \n");
-        sql.append("    FROM " + baseNcSelectionResultCte + " " + lockString + " \n");
-        sql.append("    UNION \n");
-        sql.append("    SELECT * \n");
-        sql.append("    FROM " + fullNcListResultsCte + " " + lockString + " \n");
-        sql.append(")");
-        return new CteQueryResponseDTO(sql.toString(), cteName);
-    }
-
-    public CteQueryResponseDTO getNcListAfterFilteringExportUnrestrictedCTE(String lockString, String ncListResultCte,
-                                                                            String itemMasterInfoCte, String exportControlActiveCte, String securityGroupCte, String countryCodesByLoginIdCte, String exportLicenseCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        String cteName = "NcListAfterFilteringExportUnrestrictedCte";
-        sql.append(" " + cteName + " AS ( \n");
-        sql.append("    SELECT ncRecord.* \n");
-        sql.append("    FROM " + ncListResultCte + " ncRecord " + lockString + "\n");
-        sql.append("    LEFT JOIN " + itemMasterInfoCte + " IMI " + lockString + " ON (ncRecord.NC_PN = IMI.PART_NUMBER) \n");
-        sql.append("    CROSS APPLY " + exportControlActiveCte + " ECA " + lockString + " \n");
-        sql.append("    WHERE  1 = 1 \n");
-        // apply export control and proprietary logic
-        sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, "IMI",
-                exportControlActiveCte, securityGroupCte, countryCodesByLoginIdCte, exportLicenseCte));
-        return new CteQueryResponseDTO(sql.toString(), cteName);
-    }
-
-
     public Map<Long, List<NcSQMListDTO>> getListNcForPagination(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes,
                                                                 QueryOptionsDTO qOptions, List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginId,
                                                                 Boolean hasRestrictedSupplier, Boolean includeFailChain, Map<String, String> loadOptions, Boolean exportingData) {
@@ -1195,18 +1165,35 @@ public class NonconformanceListDAO extends BaseDAO {
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
-    public static CteQueryResponseDTO getProprietaryPartCheckCTE(String lockString) {
-        StringBuilder sql = new StringBuilder(2048);
-        String cteName = "ProprietaryPartCheck";
-        sql.append(" " + cteName + " AS (\n" +
-                "    SELECT DISTINCT nonc.NCSN\n" +
-                "    FROM NONCONFORM nonc " + lockString + "\n" +
-                "    INNER JOIN ItemMasterInfo IMI " + lockString + " ON nonc.NC_PN = IMI.PART_NUMBER\n" +
-                "    WHERE IMI.PROPRIETARY = 'T'\n" +
-                ")");
 
-        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
-        return response;
+
+    public CteQueryResponseDTO getNcListIncludingFailChainCTE(String lockString, String baseNcSelectionResultCte, String fullNcListResultsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "NcListIncludingFailChainCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT * \n");
+        sql.append("    FROM " + baseNcSelectionResultCte + " " + lockString + " \n");
+        sql.append("    UNION \n");
+        sql.append("    SELECT * \n");
+        sql.append("    FROM " + fullNcListResultsCte + " " + lockString + " \n");
+        sql.append(")");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public CteQueryResponseDTO getNcListAfterFilteringExportUnrestrictedCTE(String lockString, String ncListResultCte,
+                                                                            String itemMasterInfoCte, String exportControlActiveCte, String securityGroupCte, String countryCodesByLoginIdCte, String exportLicenseCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "NcListAfterFilteringExportUnrestrictedCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT ncRecord.* \n");
+        sql.append("    FROM " + ncListResultCte + " ncRecord " + lockString + "\n");
+        sql.append("    LEFT JOIN " + itemMasterInfoCte + " IMI " + lockString + " ON (ncRecord.NC_PN = IMI.PART_NUMBER) \n");
+        sql.append("    CROSS APPLY " + exportControlActiveCte + " ECA " + lockString + " \n");
+        sql.append("    WHERE  1 = 1 \n");
+        // apply export control and proprietary logic
+        sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, "IMI",
+                exportControlActiveCte, securityGroupCte, countryCodesByLoginIdCte, exportLicenseCte));
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
     private CteQueryResponseDTO getCauseCodePortableParametersCTE(String lockString, String ncRecordsCte) {
