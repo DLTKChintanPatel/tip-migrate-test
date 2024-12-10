@@ -3771,35 +3771,38 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
 }
     public GWorkOrderOperationSteps getLatestWorkOrderOperationStepBySnsnAndBu(long snsn, String businessUnit) {
-        StringBuilder sql = new StringBuilder(2048);
-        
-        sql.append("SELECT gwoos4.* \n");
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS gwoos4 \n");
-        sql.append("WHERE gwoos4.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND gwoos4.STEP_SN = ( \n");
-        sql.append("SELECT MAX(gwoos.STEP_SN) \n");
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n");
-        sql.append("JOIN (SELECT gwoos2.STEP_SN, gwoos2.GROUP_ID, gwoos2.WORK_ORDER, gwoos2.STEP_ORDER, gwoos2.STEP_ORDER_SUB, gwoos2.BUSINESS_UNIT, gwoos2.ROUTE_REV \n");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2  \n");
-        sql.append(" WHERE gwoos2.STEP_SN = :stepSn \n");
-        sql.append(" AND gwoos2.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(") gwoos3 on gwoos.WORK_ORDER  = gwoos3.WORK_ORDER  \n");
-        sql.append("AND gwoos.STEP_ORDER = gwoos3.STEP_ORDER  \n");
-        sql.append("AND gwoos.STEP_ORDER_SUB = gwoos3.STEP_ORDER_SUB  \n");
-        sql.append("AND gwoos.BUSINESS_UNIT = gwoos3.BUSINESS_UNIT  \n");
-        sql.append("AND gwoos.ROUTE_REV = gwoos3.ROUTE_REV  \n");
-        sql.append("GROUP BY gwoos.GROUP_ID  \n");
-        sql.append(") \n");
+        String sql = """
+                WITH GivenRecord AS (
+                    SELECT
+                        WORK_ORDER,
+                        STEP_ORDER,
+                        STEP_ORDER_SUB,
+                        BUSINESS_UNIT
+                    FROM G_WORK_ORDER_OPERATION_STEPS
+                    WHERE
+                        STEP_SN = :stepSn
+                        AND BUSINESS_UNIT = :businessUnit
+                )
+                SELECT %s gwoos.*
+                FROM G_WORK_ORDER_OPERATION_STEPS gwoos
+                INNER JOIN GivenRecord gr ON
+                    gwoos.WORK_ORDER = gr.WORK_ORDER
+                    AND gwoos.STEP_ORDER = gr.STEP_ORDER
+                    AND gwoos.STEP_ORDER_SUB = gr.STEP_ORDER_SUB
+                    AND gwoos.BUSINESS_UNIT = gr.BUSINESS_UNIT
+                ORDER BY STEP_SN DESC
+                %s;
+                """;
+        sql = sql.formatted(
+                isMSSQLDatabase() ? "TOP 1" : "",
+                isMSSQLDatabase() ? "" : "FETCH FIRST ROW ONLY"
+        );
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.addEntity(GWorkOrderOperationSteps.class);
-        
+        NativeQuery<GWorkOrderOperationSteps> query = session.createNativeQuery(sql, GWorkOrderOperationSteps.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("stepSn", snsn);
-        
-        return (GWorkOrderOperationSteps) query.uniqueResult();
+        return query.uniqueResult();
     }
 
     public BigDecimal getClosedNcCountOfAWorkOrderOperationStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub, String businessUnit) {
