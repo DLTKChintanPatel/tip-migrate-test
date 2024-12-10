@@ -215,7 +215,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "dataField": 'stepOrder',
                 "allowEditing": true,
                 "caption":   lang.STEP_ORDER,
-                "dataType": 'number',
+                "dataType":  'number',
                 "editorOptions": {
                     "max": 9999999999,
                     "min": 0,
@@ -233,7 +233,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "dataField": 'stepOrderSub',
                 "allowEditing": true,
                 "caption":   lang.SUB_STEP_ORDER,
-                "dataType": 'number',
+                "dataType":  'number',
                 "editorOptions": {
                     "max": 9999999999,
                     "min": 0,
