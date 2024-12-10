@@ -36,12 +36,8 @@ export function isNullOrUndefinedOrOnlySpaces(field: string) {
     return !field || !field.trim();
 }
 
-export function isMapEmpty(map: Map<any, any>): boolean {
-    return Array.from(map.keys()).length <= 0;
-}
-
 export function isMapNullOrUndefinedOrEmpty(map: Map<any, any>): boolean {
-    return map == null || isMapEmpty(map);
+    return map === null || map === undefined || map.size === 0;
 }
 
 // This method converts url that has multiple parameters separated by '&' to Json object. 
