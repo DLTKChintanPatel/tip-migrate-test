@@ -41,8 +41,13 @@
     </div>
     <div class="row">'
         <div id="ncListGrid" class="white-bk margin-betn-divs">
-            <tip-grid [gridContainer]="ncListGridContainer" [gridConfig]="ncListGridConfig"
-                [results]="customStore" [stateGenericName]="ncListGenericName" [gridHelper]="ncListGridHelper"
+            <tip-grid 
+				[gridContainer]="ncListGridContainer" 
+				[gridConfig]="ncListGridConfig"
+                [results]="ncListGridCustomStore" 
+				[stateGenericName]="ncListGenericName" 
+				[gridHelper]="ncListGridHelper"
+				[currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>
         </div>
