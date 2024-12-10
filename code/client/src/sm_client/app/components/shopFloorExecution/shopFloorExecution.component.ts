@@ -777,6 +777,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.completionMemoTextCache =  new Map();
         this.domain.isMultipleOperationStepSelected = false;
         this.domain.serialNumbersDisabled = true;
+        this.lowerLevelIdToElementMap = new Map<number, any>();
 
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         if (this.vari) {
