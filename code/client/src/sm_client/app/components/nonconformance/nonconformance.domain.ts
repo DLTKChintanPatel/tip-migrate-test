@@ -497,8 +497,23 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 		}
 	}
 
+	getCurrentPageSelectedRowsData(): NcSQMListDTO[] {
+		const currentPageIndex = this.gridStateInfo.currentPageIndex;
+		const currentPageData = this.gridStateInfo.pageData.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
+		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
+
+		const selectedRowsData = [];
+		currentPageData.forEach((data, index) => {
+			if(selectedRowIndexes.includes(index)) {
+				selectedRowsData.push(data);
+			}
+		});
+
+		return selectedRowsData;
+	}
+
 	updateHeaderRowSelectedIndex(): void {
-		if (!this.gridStateInfo.selectedHeaderRowIndex || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowIndex)) {
+		if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
 			return;
 		}
 
