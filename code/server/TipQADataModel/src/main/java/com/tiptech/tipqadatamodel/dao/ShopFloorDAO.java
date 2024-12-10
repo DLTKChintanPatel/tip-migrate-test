@@ -1302,7 +1302,6 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits,
                                                              boolean activeOnly, SnSetupDTO snSetup, Session session ) {
-        logger.error("TWJ-8760: Starting getSpecificInstructions  ");
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -1312,7 +1311,6 @@ public class ShopFloorDAO extends BaseDAO {
         updateCriteriaForSpecificInstructions(conditions, groupQueryConditionList, req, businessUnits, activeOnly, snSetup);
         List<SnSpecInstructions> snSpecInstructionsList = queryList(SnSpecInstructions.class, conditions, session, null, groupQueryConditionList);
 
-        logger.error("TWJ-8760: End of getSpecificInstructions " + snSpecInstructionsList);
         return snSpecInstructionsList;
     }
 
@@ -1411,7 +1409,6 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SnSpecInstructions> getSpecificInstructionsRoute (SFEInstructionDataRequestDTO req, List<String> businessUnits,
                                                                   boolean activeOnly, SnSetupDTO snSetup, Session session) {
-        logger.error("TWJ-8760: Starting  getSpecificInstructionsRoute ");
         if(session != null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -1419,7 +1416,6 @@ public class ShopFloorDAO extends BaseDAO {
         List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
         updateCriteriaForSpecificInstructionsRoute(conditions, groupQueryConditionList, req, businessUnits, activeOnly, snSetup);
         List<SnSpecInstructions> snSpecInstructionsList = queryList(SnSpecInstructions.class, conditions, session, null, groupQueryConditionList);
-        logger.error("TWJ-8760: End of getSpecificInstructionsRoute " + snSpecInstructionsList);
         return snSpecInstructionsList;
     }
 
@@ -1479,7 +1475,6 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SnSpecInstructions> getSpecificInstructionsByWo (Session session, SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
 
-        logger.error("TWJ-8760: Starting  getSpecificInstructionsByWo ");
 
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperationCode()));
@@ -1491,7 +1486,6 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
         conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
         List<SnSpecInstructions> response = queryList(SnSpecInstructions.class, conditions, session);
-        logger.error("TWJ-8760: End of getSpecificInstructionsByWo " + response);
         return response;
     }
 
@@ -1616,7 +1610,6 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SnTransHist> getSnIdentHist (Session session,  SFEInstructionDataRequestDTO req, List<String> buList ) {
-        logger.error("TWJ-8760: Starting getSnIdentHist  ");
         List<QueryCondition> conditions = new ArrayList<>();
 
         List<OrderCondition> orders = new ArrayList<>();
@@ -1639,7 +1632,6 @@ public class ShopFloorDAO extends BaseDAO {
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "snsn"));
 
         List<SnTransHist> response = queryList(SnTransHist.class, conditions, orders, session);
-        logger.error("TWJ-8760: End of getSnIdentHist " + response);
         return response;
     }
 
@@ -1698,7 +1690,6 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SnSpecInstructions> getSpecificInstructionsInstRel (Session session,  SnTransHist req, String businessUnit , Long planNumber, Long planRevision) {
-        logger.error("TWJ-8760: Starting  getSpecificInstructionsInstRel ");
         List<SnSpecInstructions> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder( 512 );
@@ -1749,7 +1740,6 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" ORDER BY SI.SPEC_INST_ORDER \n" );
 
         NativeQuery query = session.createNativeQuery( sql.toString() );
-        logger.error("TWJ-8760: SQLquery " + sql);
         query.setParameter( "snSn", req.getSnsn() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "rev", req.getRevision() );
@@ -1812,7 +1802,6 @@ public class ShopFloorDAO extends BaseDAO {
             inst.setPartRevision( (String) temp[17] );
             response.add( inst );
         }
-        logger.error("TWJ-8760: End of getSpecificInstructionsInstRel " + response);
         return response;
     }
 
@@ -2014,7 +2003,6 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public long getMinStepSn (Session session, String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit ) {
-        logger.error("TWJ-8760: Starting  getMinStepSn ");
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT MIN(STEP_SN)\n"
                 + "FROM G_WORK_ORDER_OPERATION_STEPS\n"
@@ -2024,7 +2012,6 @@ public class ShopFloorDAO extends BaseDAO {
                 + "AND STEP_ORDER_SUB   = :subStepOrder\n"
                 + "AND BUSINESS_UNIT    = :businessUnit" );
         NativeQuery query = session.createNativeQuery( sql.toString() );
-        logger.error("TWJ-8760: SqlQuery " + sql);
         query.setParameter( "workOrder", workOrder );
         query.setParameter( "operationCode", operationCode );
         query.setParameter( "stepOrder", stepOrder );
@@ -2708,7 +2695,6 @@ public class ShopFloorDAO extends BaseDAO {
                                                              List<String> businessUnitList, String routeCode,
                                                              Long routeNumber, String substPartNumber, String substPartRev,
                                                              String substWorkOrder, Session session) {
-        logger.error("TWJ-8760: Starting  getWorkinstructionList ");
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -2745,7 +2731,6 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<SnSpecInstructions> RouteCodeList = queryList(SnSpecInstructions.class, conditions, session);
-        logger.error("TWJ-8760: End of getWorkinstructionList " + RouteCodeList);
         return RouteCodeList;
     }
 
@@ -3242,7 +3227,6 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SnSpecInstructionsExt> getSpecificInstructionExtByPlan(Session session, long planNumber, long planRevision, List<String> businessUnitList) {
-        logger.error("TWJ-8760: Starting  getSpecificInstructionExtByPlan ");
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -3251,7 +3235,6 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         List<SnSpecInstructionsExt> response = queryList(SnSpecInstructionsExt.class, conditions, session);
-        logger.error("TWJ-8760: End of getSpecificInstructionExtByPlan ");
         return response;
     }
 
@@ -3400,17 +3383,14 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SfeBatchRecords> getBatchRecordsBySnsn(Session session, long snsn, List<String> businessUnitList) {
-        logger.error("TWJ-8760: Starting  getBatchRecordsBySnsn ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        logger.error("TWJ-8760: End of getBatchRecordsBySnsn ");
         return queryList(SfeBatchRecords.class, conditions, session);
     }
 
     public Long getSumOfBatchRecordBySnsnQuantity(long snsn, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        logger.error("TWJ-8760: Starting  getBatchRecordsBySnsn Quantity Count ");
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<BigDecimal> criteria = builder.createQuery(BigDecimal.class);
@@ -3430,7 +3410,6 @@ public class ShopFloorDAO extends BaseDAO {
             result = 0L;
         }
 
-        logger.error("TWJ-8760: End of getBatchRecordsBySnsn Quantity Count ");
         return result;
     }
 
@@ -3471,11 +3450,9 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SfeBatchToSerialNums> getSerialNumbersListPerBatch(Session session, long batchRecordPk) {
-        logger.error("TWJ-8760: Starting  getSerialNumbersListPerBatch ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "sfeBatchRecordsPk", batchRecordPk));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
-        logger.error("TWJ-8760: End of getSerialNumbersListPerBatch ");
         return queryList(SfeBatchToSerialNums.class, conditions, session);
     }
 

@@ -63,12 +63,10 @@ public class WorkOrderDAO extends BaseDAO {
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
     public GWorkOrders getGWorkOrder(Session session, String workOrder, String businessUnit) {
-        logger.error("TWJ-8760: Starting getGWorkOrder");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         GWorkOrders gWorkOrders = (GWorkOrders) querySingle(session, GWorkOrders.class, conditions);
-        logger.error("TWJ-8760: End of getGWorkOrder ");
         return gWorkOrders;
     }
 
@@ -114,7 +112,6 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrders getGWorkOrder(Session session, String workOrder, List<String> buList) {
-        logger.error("TWJ-8760: Starting  getGWorkOrder ");
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GWorkOrders> criteria = builder.createQuery(GWorkOrders.class);
         Root<GWorkOrders> root = criteria.from(GWorkOrders.class);
@@ -132,7 +129,6 @@ public class WorkOrderDAO extends BaseDAO {
         if (!rlist.isEmpty()) {
             result = rlist.get(0);
         }
-        logger.error("TWJ-8760: End of getGWorkOrder ");
         return result;
     }
 
@@ -1834,7 +1830,6 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit, String projectAccessCondition) {
-        logger.error("TWJ-8760: Starting  getWorkOrderQueryList ");
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT DISTINCT  ");
@@ -2272,7 +2267,6 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
         logger.debug( sb.toString() );
-        logger.error("TWJ-8760: SQLquery " + sb);
         //Get current session and create query:
         NativeQuery query = session.createNativeQuery(sb.toString());
         //Add parameters in:
@@ -2492,9 +2486,7 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("workCenter", req.getWorkCenter());
         }
         //Execute query and get response:
-        logger.error("TWJ-8760: query.list process Started ");
         List<Object[]> queryResponseList = query.list();
-        logger.error("TWJ-8760: query.list process completed ");
         List<WorkOrderQueryResult> response = new ArrayList<>();
         for (Object[] element : queryResponseList) {
             WorkOrderQueryResult record = new WorkOrderQueryResult();
@@ -2586,7 +2578,6 @@ public class WorkOrderDAO extends BaseDAO {
             record.setAttachGrpChangeComments((element[84] != null) ? ((BigDecimal) element[84]).longValue() : null);
 			response.add(record);
         }
-        logger.error("TWJ-8760: End of getWorkOrderQueryList ");
         return response;
     }
 
@@ -2951,7 +2942,6 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter, long routeRev, List<String> buList) {
-        logger.error("TWJ-8760: Starting getWorkOrderTravelerDetailRepor " + workOrder);
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT DISTINCT GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_DESC, GWOPS.STEP_ORDER_SUB, GWOPS.OPERATION_CODE, GWOPS.OPERATION_STATUS, \n");
@@ -2979,7 +2969,6 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" ORDER BY GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_SUB \n ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        logger.error("TWJ-8760: SQLquery " + sb);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
@@ -2988,13 +2977,11 @@ public class WorkOrderDAO extends BaseDAO {
         }
 
         List<Object[]> resultList = query.list();
-        logger.error("TWJ-8760: query.list process completed ");
         List<WorkOrderTravelerDetailReportDTO> returnList = new ArrayList<>();
         for (Object[] element : resultList) {
             WorkOrderTravelerDetailReportDTO record = new WorkOrderTravelerDetailReportDTO(element);
             returnList.add(record);
         }
-        logger.error("TWJ-8760: End of getWorkOrderTravelerDetailRepor " + returnList);
         return returnList;
     }
      
@@ -3013,7 +3000,6 @@ public class WorkOrderDAO extends BaseDAO {
                                                                                                  Long stepOrderSub,
                                                                                                  String serialNumber) {
 
-        logger.error("TWJ-8760: Starting getWOTTransactionSequencesDetailReport ");
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT SN_TRANS_HIST.SERIALNUM, SN_TRANS_HIST.STEP_ORDER, SN_TRANS_HIST.OPERATOR, \n");
@@ -3039,7 +3025,6 @@ public class WorkOrderDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        logger.error("TWJ-8760: SQLquery " + sb);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -3048,18 +3033,15 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("serialNumber", serialNumber);
         }
         List<Object[]> resultList = query.list();
-        logger.error("TWJ-8760: query.list process completed " + resultList);
         List<WorkOrderTravelerTransactionSequencesDTO> responseList = new ArrayList<>();
         for (Object[] element : resultList) {
             WorkOrderTravelerTransactionSequencesDTO record = new WorkOrderTravelerTransactionSequencesDTO(element);
             responseList.add(record);
         }
-        logger.error("TWJ-8760: End of getWOTTransactionSequencesDetailReport " + responseList);
         return responseList;
     }
 
     public List<WorkOrderTravelerInProcessInspectionDTO> getWOTInProcessInspectionDetailReport(String workOrder, String businessUnit, Long stepOrder, String serialNumber) {
-        logger.error("TWJ-8760: Starting getWOTInProcessInspectionDetailReport ");
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append(" SELECT IP_TRANSACT.SERIAL_NUM, IP_RECORD.STEP_ORDER, IP_TRANSACT.WHO_RESP,\n"
@@ -3084,7 +3066,6 @@ public class WorkOrderDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        logger.error("TWJ-8760: SQLquery " + sb);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("workOrder", workOrder);
@@ -3092,13 +3073,11 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("serialNumber", serialNumber);
         }
         List<Object[]> resultList = query.list();
-        logger.error("TWJ-8760: query.list process completed " + resultList);
         List<WorkOrderTravelerInProcessInspectionDTO> responseList = new ArrayList<>();
         for (Object[] element : resultList) {
             WorkOrderTravelerInProcessInspectionDTO record = new WorkOrderTravelerInProcessInspectionDTO(element);
             responseList.add(record);
         }
-        logger.error("TWJ-8760: End of getWOTInProcessInspectionDetailReport " + responseList);
         return responseList;
     }
     

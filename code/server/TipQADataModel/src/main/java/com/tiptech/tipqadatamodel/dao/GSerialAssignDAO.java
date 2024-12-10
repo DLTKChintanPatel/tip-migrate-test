@@ -579,12 +579,10 @@ public class GSerialAssignDAO extends BaseDAO {
     }
 
     public List<GSerialAssign> getGSerialAssignRecordByPk(List<Long> GSerialAssignPks){
-        logger.error("TWJ-8760: Starting  getGSerialAssignRecordByPk ");
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "GSerialAssignPk", GSerialAssignPks));
         List<GSerialAssign> record = queryList(GSerialAssign.class, conditions, session);
-        logger.error("TWJ-8760: End of getGSerialAssignRecordByPk ");
         return record;
     }
     
