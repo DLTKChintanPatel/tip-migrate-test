@@ -94,6 +94,7 @@ public class TraceElementQueryResponseObj extends SnTransCurr{
         this.woDateCompSched = (Date) element[58];
         this.woStatus = (String) element[59];
         this.woPriority = (String) element[60];
+        this.nextWorkCenter = (String) element[61];
     }
     
     

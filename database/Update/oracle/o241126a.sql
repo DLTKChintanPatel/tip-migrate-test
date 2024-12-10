@@ -45,6 +45,12 @@ BEGIN
 				WHEN column_not_exists THEN
 				NULL;
 		END;
+		
+		-- ----------------------------------------------------------------------
+	    -- This EXECUTE MUST be here to prevent this batch from running again
+	    -- ----------------------------------------------------------------------
+	    update_end_step(filename);
+        commit;
 	
 	END IF;
 END;

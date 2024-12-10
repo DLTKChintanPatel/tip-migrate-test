@@ -41,30 +41,14 @@ public class GDashboardUserWebDAO extends BaseDAO {
 
     public List<GDashboardValueWeb> getgDashboardValueWeb(long itemId, String fieldName) {
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT ITEM_ID, SNAPSHOT_DATETIME, VALUE, G_DASHBOARD_VALUE_WEB_PK, FIELDNAME from G_DASHBOARD_VALUE_WEB ");
-        sql.append(" WHERE ITEM_ID = :itemId ");
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemId", itemId));
         if (fieldName != null) {
-            sql.append(" AND FIELDNAME = :fieldName ");
-        }        
-        sql.append(" ORDER BY SNAPSHOT_DATETIME ASC ");
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("itemId", itemId);
-        if (fieldName != null) {
-            query.setParameter("fieldName", fieldName);
-        } 
-        List<GDashboardValueWeb> response = new ArrayList<>();
-        List<Object[]> queryResponse = query.list();
-        for (Object item[] : queryResponse) {
-            GDashboardValueWeb dashboardValueWeb = new GDashboardValueWeb();
-            dashboardValueWeb.setItemId(((BigDecimal) item[0]).longValue());
-            dashboardValueWeb.setSnapshotDatetime((Date) item[1]);
-            dashboardValueWeb.setValue((item[2] != null) ? ((BigDecimal) item[2]).longValue() : null);
-            dashboardValueWeb.setgDashboardValueWebPk(((BigDecimal) item[3]).longValue());
-            dashboardValueWeb.setFieldName((item[4] != null) ? ((String) item[4]) : null);
-            response.add(dashboardValueWeb);
+            conditions.add(new QueryCondition(ConditionType.EQ, "fieldName", fieldName));
         }
-        return response;
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "snapshotDatetime"));
+        return queryList(GDashboardValueWeb.class, conditions, orders, session);
     }
 
 
