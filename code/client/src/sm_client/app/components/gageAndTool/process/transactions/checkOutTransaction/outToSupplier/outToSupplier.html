@@ -163,7 +163,7 @@
                         <tip-date-field
                             [elementId]="'dateSentId'"
                             [inputId]="'dateSentInputId'"
-                            type="date"
+                            type="datetime"
                             className="form-control"
                             [(value)]="domain.outToSupplierInfo.dateSent"
                             [readOnly]="domain.gtSetup.allowModDtTaken == 'F'"
@@ -184,7 +184,7 @@
                         <tip-date-field
                             [elementId]="'dateOfExpectedReturnId'"
                             [inputId]="'dateOfExpectedReturnInputId'"
-                            type="date"
+                            type="datetime"
                             className="form-control"
                             [(value)]="domain.outToSupplierInfo.dateOfExpectedReturn"
                             max="2999-12-31"

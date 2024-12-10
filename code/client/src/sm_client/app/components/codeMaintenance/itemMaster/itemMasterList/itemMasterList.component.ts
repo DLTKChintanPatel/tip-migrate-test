@@ -133,6 +133,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     itemMasterdata: GetItemMasterQueryResponseDTO;
     isExporting: boolean = false;
     customStore: CustomStore;
+    isActive: boolean = true;
 
     constructor(itemMasterListService: ItemMasterListService,
                 itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService) {
@@ -151,6 +152,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_LIST_GENERIC_NAME;
         this.pivotContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_CONTAINER;
         this.pivotGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_GENERIC_NAME;
+        this.isActive = this.domain.queryData.activeDeactive;
 
         this.subscribeToEventQueueService(this.domain, "RELOAD_ITEM_MASTER_LIST", () => {
             this.refreshData();
@@ -211,7 +213,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             "allowedPageSizes":     [ 20, 50, 100 ],
             "displayMode": 'compact'
         };
-        this.gridConfig.selection = {"mode": this.isViewingActiveRecordsList() ? 'multiple' : 'single', 
+        this.gridConfig.selection = {"mode": this.isActive ? 'multiple' : 'single', 
             "allowSelectAll": true,
             "showCheckBoxesMode": 'always'
         };
@@ -781,10 +783,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         if (selectedRow && selectedRow[0].countryCode) {
             this.countryCode = selectedRow[0].countryCode;
         }
-    }
-
-    isViewingActiveRecordsList(): any {
-        return this.domain.queryData.activeDeactive;
     }
 
     closeWarning() : void {
