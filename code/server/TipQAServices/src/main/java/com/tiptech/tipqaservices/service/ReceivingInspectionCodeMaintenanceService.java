@@ -587,8 +587,10 @@ public class ReceivingInspectionCodeMaintenanceService {
         if(!isNull(riCriteriaList) && !riCriteriaList.isEmpty()) {
             List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI");
             if(!isNull(samplePlans) && !samplePlans.isEmpty()) {
-                Map<String, String> planNameMap = samplePlans.stream()
-                        .collect(Collectors.toMap(GSamplePlans::getPlanCode, GSamplePlans::getPlanName));
+                Map<String, String> planNameMap = new HashMap<>();
+                samplePlans.forEach(plans -> {
+                    planNameMap.put(plans.getPlanCode(), plans.getPlanName());
+                });
                 riCriteriaList.forEach( criteria -> {
                     criteria.setMethod(generateMethod(criteria.getPlanCode(), planNameMap.get(criteria.getPlanCode())));
                 });
