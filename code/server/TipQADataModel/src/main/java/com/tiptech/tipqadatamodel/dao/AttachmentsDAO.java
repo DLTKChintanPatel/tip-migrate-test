@@ -195,7 +195,6 @@ public class AttachmentsDAO extends BaseDAO {
     }
     
     public List<AttachmentResponseDTO> getAttachmentList(Session session, AttachmentRequestDTO aRequest) throws SQLException {
-        logger.error("TWJ-8760: Starting  getAttachmentList ");
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
         }
@@ -221,7 +220,6 @@ public class AttachmentsDAO extends BaseDAO {
         logger.debug(sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SqlQuery " + sql);
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
         query.setParameter("R_STATUS", aRequest.getrStatus());
@@ -255,7 +253,6 @@ public class AttachmentsDAO extends BaseDAO {
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
         });
-        logger.error("TWJ-8760: End of getAttachmentList ");
         return responseList;
     }
 
@@ -339,7 +336,6 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     public AttachmentResponseDTO getAttachment(Session session, String module, String busUnit, long atsn, long atrev) throws SQLException {
-        logger.error("TWJ-8760: Starting  getAttachment ");
         StringBuilder sql = new StringBuilder(200);
         if(!isSupportedAttachmentModuleType(module)) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ module);
@@ -359,7 +355,6 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("  and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SqlQuery " + sql);
         query.setParameter("BUSINESS_UNIT", busUnit);
         query.setParameter("AT_SN", atsn);
         query.setParameter("AT_REV", atrev);
@@ -401,7 +396,6 @@ public class AttachmentsDAO extends BaseDAO {
         } else {
             responseDTO.setMessage("Failure: Attachment not found");
         }
-        logger.error("TWJ-8760: End of getAttachment ");
         return responseDTO;
     }
 
@@ -1075,7 +1069,6 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
-        logger.error("TWJ-8760: Starting  getDMDocumentFileByRev ");
         List<DmRepository> resultList = getDMRepositoryByRev(session, dmsn, docRev, businessUnit, documentStoredAs);
 
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
@@ -1094,7 +1087,6 @@ public class AttachmentsDAO extends BaseDAO {
         } else {
             responseDTO.setMessage("Failure: Attachment not found");
         }
-        logger.error("TWJ-8760: End of getDMDocumentFileByRev ");
         return responseDTO;
     }
 
@@ -1113,7 +1105,6 @@ public class AttachmentsDAO extends BaseDAO {
 //    }
 
     public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit, String documentStoredAs) {
-        logger.error("TWJ-8760: Starting  getDMRepositoryByRev ");
         StringBuilder sql = new StringBuilder(200);
         List<DmRepository> resultList = new ArrayList<>();
         if (isNullorEmpty(docRev) || "null".equals(docRev)) {
@@ -1145,7 +1136,6 @@ public class AttachmentsDAO extends BaseDAO {
 //        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
             NativeQuery query = session.createNativeQuery(sql.toString());
-            logger.error("TWJ-8760: SqlQuery " + sql);
             query.addEntity(DmRepository.class);
             query.setParameter("DMSN", dmsn);
 
@@ -1184,7 +1174,6 @@ public class AttachmentsDAO extends BaseDAO {
 
             resultList = query2.list();
         }
-        logger.error("TWJ-8760: End of getDMRepositoryByRev ");
         return resultList;
     }
 		
@@ -1907,7 +1896,6 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     public boolean markAttachmentAsViewed(Session session, String module, String busUnit, long atSn, long atRev) {
-        logger.error("TWJ-8760: Starting markAttachmentAsViewed  ");
         boolean retval = false;
         String atName = module.toUpperCase() + "_CRIT_ATTACH";
 
@@ -1921,7 +1909,6 @@ public class AttachmentsDAO extends BaseDAO {
         logger.debug(sqlBase.toString());
 
         NativeQuery qryUpd = session.createNativeQuery(sqlBase.toString());
-        logger.error("TWJ-8760: SqlQuery " + sqlBase);
         qryUpd.setParameter("atSn", atSn);
         qryUpd.setParameter("atRev", atRev);
         qryUpd.setParameter("bu", busUnit);
@@ -1930,7 +1917,6 @@ public class AttachmentsDAO extends BaseDAO {
         if (res == 1) {
             retval = true;
         }
-        logger.error("TWJ-8760: End of markAttachmentAsViewed ");
         return retval;
     }
 

@@ -75,6 +75,11 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.workCenterFindFormComponent.componentSetter(e);
     }
 
+    nextWorkCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild('nextWorkCenterFindFormComponentId') set nextWorkCenterFindFormInit(e: WorkCenterFindFormComponent) {
+        this.nextWorkCenterFindFormComponent.componentSetter(e);
+    }
+
     reassigneeFindForm  = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
          this.reassigneeFindForm.componentSetter(element);
@@ -146,6 +151,9 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         if (this.domain.queryData.workCenter) {
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
+        if(this.domain.queryData.nextWorkCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.nextWorkCenter);
+        }
         let params: TraceElementStatusQueryRequestDTO = {
             "businessUnit":        this.userData.businessUnit,
             "partNumber":          this.domain.queryData.partNumber,
@@ -186,6 +194,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             "dateReleasedTo":      this.domain.queryData.dateReleasedTo ? dateToFrmtDate(this.domain.queryData.dateReleasedTo) : this.domain.queryData.dateReleasedTo,
             "dateCompSchedFrom":   this.domain.queryData.dateCompSchedFrom ? dateToFrmtDate(this.domain.queryData.dateCompSchedFrom) : this.domain.queryData.dateCompSchedFrom,
             "dateCompSchedTo":     this.domain.queryData.dateCompSchedTo ? dateToFrmtDate(this.domain.queryData.dateCompSchedTo) : this.domain.queryData.dateCompSchedTo,
+            "nextWorkCenter":      this.domain.queryData.nextWorkCenter,
         };
         this.traceElementStatusQueryService.getTraceElementStatusQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -330,5 +339,16 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     checkBoxToggled(event: any): void { 
         triStateCheckBoxToggled(event);
+    }
+
+    openNextWorkCenterFindFormModal() {
+        this.nextWorkCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+    nextWorkCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
+        if (selectedListRow) {
+            this.domain.queryData.nextWorkCenter = selectedListRow[0].workCenter;
+        }
     }
 }

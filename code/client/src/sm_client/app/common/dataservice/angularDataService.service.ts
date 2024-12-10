@@ -2918,6 +2918,7 @@ import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventRespons
 import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
 import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
 import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
+import { TaskPlanEmailRequestDTO } from './dto/TaskPlanEmailRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13576,5 +13577,9 @@ saveOrUpdateAccessControlModule(params) {
 
     setSplitterSettings(params: SplitterSettingsDTO) {
         return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
+    }
+
+    sendTaskPlanAssignEmails(params: TaskPlanEmailRequestDTO) {
+        return this.doPut<BaseDTO>('sendTaskPlanAssignEmails', params);
     }
 }

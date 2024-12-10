@@ -4915,7 +4915,15 @@ public class NonconformanceService {
             }
 
             if (NonconformanceStatus.WCL.equals(finalStatus)) {
-                List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformRes.getBusinessUnit(), nonconformRes.getNcsn(), null, null);
+                List<String> buList = new ArrayList<>();
+                buList.add(nonconformRes.getBusinessUnit());
+                List<TaskPlanDataDTO> TaskPlansFromDbList = nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, nonconformRes.getNcsn(), null, null, null);
+                List<NcTaskPlanDTO> ncTaskPlansFromDb = new ArrayList<>();
+                for(TaskPlanDataDTO taskPlanDataDTO : TaskPlansFromDbList) {
+                    NcTaskPlanDTO ncTaskPlanDTO = new NcTaskPlanDTO();
+                    BeanUtils.copyProperties(taskPlanDataDTO, ncTaskPlanDTO);
+                    ncTaskPlansFromDb.add(ncTaskPlanDTO);
+                }
                 initiateAssigneeEmailNotification(ncTaskPlansFromDb, nonconformRes, ncTypeHistObj);
             }
             nonconformRes.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconformRes.getNcWhoResp(), req.getBusinessUnit()));
@@ -4933,12 +4941,13 @@ public class NonconformanceService {
         response.setMessageType(newResponse.getMessageType());
     }
 
-    private void initiateAssigneeEmailNotification(List<NcTaskPlan> ncTaskPlansFromDb, Nonconform nonconformRes, NcTypeHistDTO ncTypeHistObj) {
+    private void initiateAssigneeEmailNotification(List<NcTaskPlanDTO> ncTaskPlansFromDb, Nonconform nonconformRes, NcTypeHistDTO ncTypeHistObj) {
         if ("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
+            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence).thenComparing(NcTaskPlanDTO::getTaskCode));
             ncTaskPlansFromDb.stream().filter(ncTaskPlan -> !isNullorEmpty(ncTaskPlan.getAssignTo()))
-                    .collect(groupingBy(NcTaskPlan::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
+                    .collect(groupingBy(NcTaskPlanDTO::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
                 List<String> taskCodeList = new ArrayList<>();
-                for (NcTaskPlan ncTaskPlan : ncTaskPlanGroup) {
+                for (NcTaskPlanDTO ncTaskPlan : ncTaskPlanGroup) {
                     taskCodeList.add(ncTaskPlan.getTaskCode());
                 }
                 notificationTemplateService.sendSingleTaskPlanEmailForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), assignTo, taskCodeList);
@@ -4946,9 +4955,9 @@ public class NonconformanceService {
         }
 
         if ("T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
-            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlan::getTaskSequence));
-            NcTaskPlan firstNcTaskPlan = ncTaskPlansFromDb.stream()
-                    .filter(ncTaskPlan -> !isNullorEmpty(ncTaskPlan.getAssignTo()))
+            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence).thenComparing(NcTaskPlanDTO::getTaskCode));
+            NcTaskPlanDTO firstNcTaskPlan = ncTaskPlansFromDb.stream()
+                    .filter(ncTaskPlanDTO -> !isNullorEmpty(ncTaskPlanDTO.getAssignTo()) && !nonconformanceTaskService.isTaskPlanCompleted(ncTaskPlanDTO))
                     .findFirst().orElse(null);
 
             if (firstNcTaskPlan != null) {
