@@ -9,7 +9,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
 import lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
@@ -19,6 +19,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import {  showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { FindAssigneeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findAssigneeRequestDTO.model';
 import { SupplierContactDTO } from 'src/sm_client/app/common/dataservice/dto/supplierContactDTO.model';
+import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -84,7 +85,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.angularDataService = angularDataService;
         this.searchBy = 'person';
         this.hideSearchOn = false;
         this.vari = this.angularDataService.returnLanguage();
@@ -1083,7 +1083,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     clickCommodityOkFunction(rows) {
         this.assigneeFindForm.commodityCode = rows[0].commRefNum;
     }
-    modelNumberGridClickOK(rows) {
+    modelNumberGridClickOK(rows: GModelNumber[]) {
         this.assigneeFindForm.endUsePartNum = rows[0].modelNumber;
     }
     clickFindModel() {
@@ -1116,6 +1116,29 @@ export class ReassigneeFindFormComponent implements OnInit {
         if (this.isFromCC) {
             this.searchBy = "person";
             this.hideSearchOn = true;
+        } else {
+            this.getDataFromParentScope();
+        }
+    }
+
+    getDataFromParentScope(): void {
+        this.getEndUsePartModelNumber();
+    }
+
+    getEndUsePartModelNumber(): void {
+        let endUsePartNum = "";
+        switch (this.fromModuleScreen) {
+            case "NC":
+                endUsePartNum = this.parentScope.ncRecord.ncModelNumber;
+                break;
+            case "CA":
+                endUsePartNum = this.parentScope.caRecord.caModelNumber;
+                break;
+            default:
+                break;
+        }
+        if (!isNullOrEmptyString(endUsePartNum)) {
+            this.assigneeFindForm.endUsePartNum = endUsePartNum;
         }
     }
 }
