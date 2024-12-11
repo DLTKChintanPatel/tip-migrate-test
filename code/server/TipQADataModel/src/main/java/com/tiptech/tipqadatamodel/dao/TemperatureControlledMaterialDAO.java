@@ -427,7 +427,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
         sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
-        sql.append("        AND IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = 'P'  ");
+        sql.append("        AND ( IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = 'P'  ");
+        sql.append("            OR SN_LOWER_LEVEL.ISSUED_QUANTITY > 0 ) ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
         sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +

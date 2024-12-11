@@ -12,7 +12,7 @@ import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isMapNullOrUndefinedOrEmpty, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BasicDropdownElement, TipBooleanType } from "../../types/tipBasicTypes";
 import { GROUP_MANAGEMENT_VALIDATION, QEBase, softwareTypes, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
@@ -119,7 +119,6 @@ import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
 import { SfeWorkOrderDTO } from '../../common/dataservice/dto/sfeWorkOrderDTO.model';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipRiTraceSelectComponent } from '../common/tipRiTraceSelect/tipRiTraceSelect.component';
-import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
 import { LoadLayoutRequestDTO } from '../../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
@@ -246,7 +245,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     issuedQuantityMap: Map<number, IssuedQuantityMapEntry> = new Map();
     ignoreActionItemValidationWhenCompleting: boolean = false;
     inventoryCheckCalledInternally: boolean = false;
-    lowerLevelIdToElementMap: any = {};
+    lowerLevelIdToElementMap: Map<number, any>;
     sfeEntryStateParams: any;
     allowQEFind: boolean = true;
     QEValue: string = "";
@@ -777,6 +776,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.completionMemoTextCache =  new Map();
         this.domain.isMultipleOperationStepSelected = false;
         this.domain.serialNumbersDisabled = true;
+        this.lowerLevelIdToElementMap = new Map<number, any>();
 
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         if (this.vari) {
@@ -8029,6 +8029,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.shouldPreventCurrentOperationToComplete()) {
             return;
         }
+        this.lowerLevelIdToElementMap.clear();
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
             this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
              && !this.domain.sfeViewOnly) {
@@ -8136,7 +8137,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
 
         this.lowerLevelCustomElementIds = [];
-        if (objectIsEmpty(this.lowerLevelIdToElementMap)) {
+        if (isMapNullOrUndefinedOrEmpty(this.lowerLevelIdToElementMap)) {
             this.getUILayoutForLowerLevel().then(() => {
                 this.getTcLowerLevelListForMassDataEntry();
             });
@@ -11561,7 +11562,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.lowerLevelIdToElementMap = {};
+                this.lowerLevelIdToElementMap.clear();
                 data.elements.forEach(item => {
                     if (this.lowerLevelCustomElementIds.includes(item.elementId)) {
                         item.isRequired = (item && item.isRequired === "T") ? true : false;
@@ -11571,7 +11572,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 item[key] = lData[key];
                             }
                         }
-                        this.lowerLevelIdToElementMap[item.elementId] = item;
+                        this.lowerLevelIdToElementMap.set(Number(item.elementId), item);
                     }
                 });
                 console.log(this.lowerLevelIdToElementMap);
@@ -11582,17 +11583,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     addCustomElementDataToLowerLevelRecords(): void {
         for (let i = 0; i < this.domain.tcLowerLevelList.length; i++) {
             this.lowerLevelCustomElementIds.forEach(key => {
-                switch (this.lowerLevelIdToElementMap[key].elementType) {
+                key = Number(key);
+                switch (this.lowerLevelIdToElementMap.get(key).elementType) {
                     case 'input':
                     case 'checkbox':
                     case 'dropdown':
-                        this.domain.tcLowerLevelList[i][key] = this.domain.tcLowerLevelList[i].customElementDataMap[key].textValue;
+                        this.domain.tcLowerLevelList[i][key] = this.domain.tcLowerLevelList[i].customElementDataMap.get(key).textValue;
                         break;
                     case 'number':
-                        this.domain.tcLowerLevelList[i][key] = this.domain.tcLowerLevelList[i].customElementDataMap[key].numberValue;
+                        this.domain.tcLowerLevelList[i][key] = this.domain.tcLowerLevelList[i].customElementDataMap.get(key).numberValue;
                         break;
                     case 'date':
-                        this.domain.tcLowerLevelList[i][key] = this.domain.tcLowerLevelList[i].customElementDataMap[key].dateValue;
+                        this.domain.tcLowerLevelList[i][key] = this.domain.tcLowerLevelList[i].customElementDataMap.get(key).dateValue;
                         break;
                     default:
                         break;
@@ -11610,12 +11612,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.lowerLevelCustomElementIds) {
             this.lowerLevelCustomElementIds.forEach(key => {
                 let columnObj: TipGridColumn = null;
-                switch (this.lowerLevelIdToElementMap[key].elementType) {
+                key = Number(key);
+                switch (this.lowerLevelIdToElementMap.get(key).elementType) {
                     case 'input':
                         columnObj = {
                             "alignment":    'center',
-                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
-                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "dataField":    this.lowerLevelIdToElementMap.get(key).elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap.get(key).label,
                             "allowEditing": !this.recordIsViewOnly,
                             "visible":      true
                         };
@@ -11624,8 +11627,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         columnObj = {
                             "alignment":    'center',
                             "dataType":     'number',
-                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
-                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "dataField":    this.lowerLevelIdToElementMap.get(key).elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap.get(key).label,
                             "allowEditing": !this.recordIsViewOnly,
                             "visible":      true
                         };
@@ -11634,8 +11637,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         columnObj = {
                             "alignment":    'center',
                             "dataType":     'date',
-                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
-                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "dataField":    this.lowerLevelIdToElementMap.get(key).elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap.get(key).label,
                             "allowEditing": !this.recordIsViewOnly,
                             "visible":      true
                         };
@@ -11643,12 +11646,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     case 'dropdown':
                         columnObj = {
                             "alignment":    'center',
-                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
-                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "dataField":    this.lowerLevelIdToElementMap.get(key).elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap.get(key).label,
                             "allowEditing": !this.recordIsViewOnly,
                             "visible":      true,
                             "lookup":       {
-                                "dataSource": this.lowerLevelIdToElementMap[key].dropdownselection
+                                "dataSource": this.lowerLevelIdToElementMap.get(key).dropdownselection
                             }
                         };
                         break;
@@ -11656,8 +11659,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         columnObj = {
                             "alignment":          'center',
                             "dataType":           'boolean',
-                            "dataField":          this.lowerLevelIdToElementMap[key].elementId.toString(),
-                            "caption":            this.lowerLevelIdToElementMap[key].label,
+                            "dataField":          this.lowerLevelIdToElementMap.get(key).elementId.toString(),
+                            "caption":            this.lowerLevelIdToElementMap.get(key).label,
                             "allowEditing":       !this.recordIsViewOnly,
                             "visible":            true,
                             "calculateCellValue": (data) => {
@@ -11674,14 +11677,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         break;
                 }
                 let editorOptions: any = {};
-                if (!isNullOrUndefined(this.lowerLevelIdToElementMap[key].maxlength)) {
-                    editorOptions.maxLength = this.lowerLevelIdToElementMap[key].maxlength;
+                if (!isNullOrUndefined(this.lowerLevelIdToElementMap.get(key).maxlength)) {
+                    editorOptions.maxLength = this.lowerLevelIdToElementMap.get(key).maxlength;
                 }
-                if (!isNullOrUndefined(this.lowerLevelIdToElementMap[key].numMinValue)) {
-                    editorOptions.min = Number(this.lowerLevelIdToElementMap[key].numMinValue);
+                if (!isNullOrUndefined(this.lowerLevelIdToElementMap.get(key).numMinValue)) {
+                    editorOptions.min = Number(this.lowerLevelIdToElementMap.get(key).numMinValue);
                 }
-                if (!isNullOrUndefined(this.lowerLevelIdToElementMap[key].numMaxValue)) {
-                    editorOptions.max = Number(this.lowerLevelIdToElementMap[key].numMaxValue);
+                if (!isNullOrUndefined(this.lowerLevelIdToElementMap.get(key).numMaxValue)) {
+                    editorOptions.max = Number(this.lowerLevelIdToElementMap.get(key).numMaxValue);
                 }
                 if (columnObj) {
                     if (!objectIsEmpty(editorOptions)) {
@@ -11702,7 +11705,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.requiredCustomElementWarningMessage = "";
         for (let id in this.domain.tcLowerLevelList) {
             for (let key in this.domain.tcLowerLevelList[id]) {
-                this.setRequiredCustomElementFieldLabelForWarning(this.domain.tcLowerLevelList[id][key], key);
+                this.setRequiredCustomElementFieldLabelForWarning(this.domain.tcLowerLevelList[id][key], Number(key));
             }
         }
         if (isNullOrEmptyString(this.requiredCustomElementWarningMessage)) {
@@ -11713,9 +11716,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    setRequiredCustomElementFieldLabelForWarning(value: any, key: string): void {
-        if (this.lowerLevelIdToElementMap[key] && this.lowerLevelIdToElementMap[key].isRequired && isNullOrEmptyZeroAsNotNull(value)) {
-            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lowerLevelIdToElementMap[key].label);
+    setRequiredCustomElementFieldLabelForWarning(value: any, key: number): void {
+        if (this.lowerLevelIdToElementMap.get(key) && this.lowerLevelIdToElementMap.get(key).isRequired && isNullOrEmptyZeroAsNotNull(value)) {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lowerLevelIdToElementMap.get(key).label);
             if (!this.requiredCustomElementWarningMessage.includes(str)) {
                 this.requiredCustomElementWarningMessage += str + '\n';
             }
@@ -11727,27 +11730,28 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             lowerLevel.customElementDataMap = new Map<number, TraceableCustomData>();
         }
         this.lowerLevelCustomElementIds.forEach(key => {
-            if (!lowerLevel.customElementDataMap.has(key as number)) {
-                lowerLevel.customElementDataMap.set(key as number, {});
+            key = Number(key);
+            if (!lowerLevel.customElementDataMap.has(key)) {
+                lowerLevel.customElementDataMap.set(key, {});
             }
-            switch (this.lowerLevelIdToElementMap[key].elementType) {
+            switch (this.lowerLevelIdToElementMap.get(key).elementType) {
                 case 'input':
                 case 'checkbox':
                 case 'dropdown':
-                    lowerLevel.customElementDataMap[key].textValue = lowerLevel[key];
+                    lowerLevel.customElementDataMap.get(Number(key)).textValue = lowerLevel[key];
                     break;
                 case 'number':
-                    lowerLevel.customElementDataMap[key].numberValue = lowerLevel[key];
+                    lowerLevel.customElementDataMap.get(Number(key)).numberValue = lowerLevel[key];
                     break;
                 case 'date':
-                    lowerLevel.customElementDataMap[key].dateValue = dateToFrmtDateDetailedWithoutAmPm(lowerLevel[key], true);
+                    lowerLevel.customElementDataMap.get(Number(key)).dateValue = dateToFrmtDateDetailedWithoutAmPm(lowerLevel[key], true);
                     break;
                 default:
                     break;
             }
-            lowerLevel.customElementDataMap[key].screenName = this.name;
-            lowerLevel.customElementDataMap[key].elementId = this.lowerLevelIdToElementMap[key].elementId;
-            lowerLevel.customElementDataMap[key].guiElementsFk = this.lowerLevelIdToElementMap[key].guiElementsPk;
+            lowerLevel.customElementDataMap.get(key).screenName = this.name;
+            lowerLevel.customElementDataMap.get(key).elementId = this.lowerLevelIdToElementMap.get(key).elementId;
+            lowerLevel.customElementDataMap.get(key).guiElementsFk = this.lowerLevelIdToElementMap.get(key).guiElementsPk;
         });
         return lowerLevel.customElementDataMap;
     }
