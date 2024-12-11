@@ -1,6 +1,6 @@
 import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
 import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn, TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
 
@@ -19,7 +19,8 @@ export class FindFormGridUtils {
         gridConfig.height = 320;
         gridConfig.selection = {
             "mode":                 multiSelect ? 'multiple' : 'single',
-            "showCheckBoxesMode":   multiSelect ? 'always' : 'none'
+            "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
+            "allowSelectAll":       multiSelect ?  true : false
         }
     
         let superOnContentReady = gridConfig.onContentReady;
@@ -89,9 +90,9 @@ export class FindFormGridUtils {
         return gridConfig;
     }
 
-    getDefaultGridConfigWithPagination <T> (dataSource: any, gridContainer: string, columns: TipGridColumn[], 
+    getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams, columns: TipGridColumn[], 
         multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): TipGridConfig<T> {
-        const config = GridComponent.getDefaultGridConfigWithPagination(dataSource, gridContainer);
+        const config = new GridComponent().getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
 
         return config;

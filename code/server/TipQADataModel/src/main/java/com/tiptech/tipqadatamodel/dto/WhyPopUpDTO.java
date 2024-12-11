@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+import java.util.List;
 
 public class WhyPopUpDTO {
     private String letter;
@@ -21,7 +22,6 @@ public class WhyPopUpDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
-
 
     public Long getRevision() {
         return revision;
@@ -104,4 +104,5 @@ public class WhyPopUpDTO {
     public void setLetter(String letter) {
         this.letter = letter;
     }
+
 }

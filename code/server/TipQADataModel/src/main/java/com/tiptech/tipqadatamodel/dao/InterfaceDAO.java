@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentAdministrationDTO;
@@ -1225,6 +1226,7 @@ public class InterfaceDAO extends BaseDAO {
     }
 
     public <T> List<T> getStgGridDataByBuAndHostMrpTypeForSubAgents(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO) {
+        clearFiltersIfConditionsMet(agentMaintenanceGridDataQueryDTO);
         if (Objects.isNull(agentMaintenanceGridDataQueryDTO.getFilterOptions()) || agentMaintenanceGridDataQueryDTO.getFilterOptions().isEmpty()) {
             return getStgGridDataByBuAndHostMrpType(agentMaintenanceGridDataQueryDTO);
         }
@@ -1247,6 +1249,18 @@ public class InterfaceDAO extends BaseDAO {
         } else {
             return getStgGridDataByBuAndHostMrpType(agentMaintenanceGridDataQueryDTO);
         }
+    }
+
+    private <T> void clearFiltersIfConditionsMet(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO) {
+        if (isFilterClearConditionMet(agentMaintenanceGridDataQueryDTO)) {
+            agentMaintenanceGridDataQueryDTO.getFilterOptions().clear();
+        }
+    }
+
+    private <T> boolean isFilterClearConditionMet(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO) {
+        return !Objects.isNull(agentMaintenanceGridDataQueryDTO.getFilterOptions())
+                && !agentMaintenanceGridDataQueryDTO.isFilterWhenShowAllEnabled()
+                && isShowAllToggleEnabled(agentMaintenanceGridDataQueryDTO.getStatuses());
     }
 
     public <T> List<T> getStgGridDataByBuAndHostMrpType(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO)  {
@@ -1441,11 +1455,13 @@ public class InterfaceDAO extends BaseDAO {
             predicates.add(builder.in(root.get("hostMrpType")).value(agentMaintenanceGridDataQueryDTO.getHostMrpType()));
         }
         if(agentMaintenanceGridDataQueryDTO.getStatuses() != null && agentMaintenanceGridDataQueryDTO.getStatuses().size() > 0){
-            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")
-                    || agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
-                predicates.add(builder.in(root.get(rStatusField)).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
-            } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
-                predicates.add(builder.in(root.get("transtat")).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
+            if(!isShowAllToggleEnabled(agentMaintenanceGridDataQueryDTO.getStatuses())) {
+                if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")
+                        || agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
+                    predicates.add(builder.in(root.get(rStatusField)).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
+                } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
+                    predicates.add(builder.in(root.get("transtat")).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
+                }
             }
         } else {
             List<String> excludedStatuses = new ArrayList(){
@@ -1606,5 +1622,34 @@ public class InterfaceDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "agentOptionsPk", agentOptionsPkList));
         return queryList(GAgentOptions.class, conditions);
+    }
+
+    public boolean isShowAllToggleEnabled(List<String> statuses) {
+        return !Objects.isNull(statuses) && statuses.stream()
+                .anyMatch(status -> status.equalsIgnoreCase("show_all"));
+    }
+
+    public List<StgBomLower> getStgBomLowerWithOrphanData(AgentMaintenanceGridDataQueryDTO<StgBomLower> agentMaintenanceGridDataQueryDTO) {
+        agentMaintenanceGridDataQueryDTO.setFilterWhenShowAllEnabled(true);
+        List<StgBomLower> allBomLowers = getStgGridDataByBuAndHostMrpTypeForSubAgents(agentMaintenanceGridDataQueryDTO);
+        allBomLowers.addAll(getOrphanStgBomLower(agentMaintenanceGridDataQueryDTO));
+        allBomLowers.sort((a, b) -> b.getHostLastImportDate().compareTo(a.getHostLastImportDate()));
+        return allBomLowers;
+    }
+
+    private List<StgBomLower> getOrphanStgBomLower(AgentMaintenanceGridDataQueryDTO<StgBomLower> agentMaintenanceGridDataQueryDTO) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT sbl.*\n");
+        sql.append("FROM STG_BOM_LOWER sbl\n");
+        sql.append("LEFT JOIN STG_BOM_UPPER sbu ON sbl.BOM_UPPER_ID = sbu.BOM_UPPER_ID\n");
+        sql.append("WHERE sbu.BOM_UPPER_ID IS NULL\n");
+        sql.append("AND sbl.BUSINESS_UNIT = :businessUnit\n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString(), StgBomLower.class);
+        query.setParameter("businessUnit", agentMaintenanceGridDataQueryDTO.getBusinessUnit());
+
+        return query.list();
     }
 }

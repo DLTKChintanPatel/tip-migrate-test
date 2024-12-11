@@ -10,7 +10,7 @@ import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
-import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 export class GridHelper extends TipDxListHelper{
   
@@ -89,10 +89,12 @@ export class GridHelper extends TipDxListHelper{
                 "alignment": 'center',
                 "dataField": field,
                 "dataType":  type,
-                "caption":   display,
+                "caption":   display
             };
             gridColumns.push(column);
-            ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});             
+            if(isNullOrEmpty(ColumnMappingUtil.getMapping(field))){
+                ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});
+            } 
         }
 
         dataGrid.option("columns", gridColumns as Column[]);
@@ -274,70 +276,16 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static processSortSelectors(optionValue) {
-		optionValue.map((sortOption) => {
-			if (sortOption.selector.startsWith('additionalFields')) {
-				const newSelector = ColumnMappingUtil.getMapping(sortOption.selector);
-				if (newSelector && newSelector.name && typeof newSelector.name === 'string') { 
-					sortOption.selector = newSelector.name;
-				}
-			}
-			return sortOption;
-		});
-		return optionValue;
-	}
+    // static saveGridConfigOkClick(confirm) {
+    //     super.saveGridConfigOkClick(confirm);
+    // }
 
-    static replaceFilterSelectors(filterArray: any[]) {
-		if (Array.isArray(filterArray)) {
-			if (typeof filterArray[0] === 'string' && filterArray[0].startsWith('additionalFields')) {
-				const newSelector = ColumnMappingUtil.getMapping(filterArray[0]);
-				if (newSelector && newSelector.name && typeof newSelector.name === 'string') {
-					filterArray[0] = newSelector.name;
-					if (newSelector.type === 'datetime') {
-						const unixTimestamp = filterArray[2]; 
-						const dateTime = new Date(unixTimestamp).toISOString().slice(0, 19).replace("T", " ");
-						filterArray[2] = dateTime;
-					}
-				}
-			} else {
-                // Recursively process nested filters
-                for (let i = 0; i < filterArray.length; i++) {
-                    filterArray[i] = GridHelper.replaceFilterSelectors(filterArray[i]);
-                }
-            }
-		}
-        return filterArray;
+    static scrollToTopAndSelectFirstRecord(gridComponent: GridComponent): void {
+        setTimeout(() => {
+            gridComponent.getGridInstance().getScrollable().scrollTo(0);
+            gridComponent.getGridInstance().selectRowsByIndexes([0]);
+            gridComponent.getGridInstance().refresh();
+        }, 1000);
     }
-
-    static handleNotEqualOperation(filter) {
-        const isNotEqualOperator = (item) => {
-            return (Array.isArray(item) && item[0] === "!") || (typeof item === "string" && item === "!");
-        };
-
-        const applyNegation = (item) => {
-            if (isNullOrUndefined(item)) {
-                return;
-            }
-            for (let i = 0; i < item.length; i++) {
-                if (Array.isArray(item[i])) {
-                    applyNegation(item[i]);
-                } else if (typeof item[i] === "string") {
-                    item[i] = item[i] === "or" ? "and" : item[i] === "=" ? "<>" : item[i];
-                }
-            }
-        };
-
-        for (let i = 0; i < filter.length; i++) {
-            let item = filter[i];
-            if (isNotEqualOperator(item)) {
-                if (Array.isArray(item)) {
-                    applyNegation(item[1]);
-                    item.shift(); // Remove the "!" operator
-                } else {
-                    applyNegation(filter[i + 1]);
-                }
-            }
-        }
-        return filter;
-    }
+    
 }

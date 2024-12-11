@@ -50,14 +50,16 @@ public class StgGtCalRecordDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<StgGtCalResult> getCalResultChildrenData(List<Long> ncRecordIds){
+    public List<StgGtCalResult> getCalResultChildrenData(List<Long> ncRecordIds, boolean shouldShowAllRecords) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<StgGtCalResult> criteria = builder.createQuery(StgGtCalResult.class);
         Root<StgGtCalResult> root = criteria.from(StgGtCalResult.class);
 
         List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
+        if(!shouldShowAllRecords) {
+            predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
+        }
 
         criteria.select(root)
                 .where(builder
@@ -69,15 +71,17 @@ public class StgGtCalRecordDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<StgGtCalStdUsed> getCalStdUsedChildrenData(List<Long> ncRecordIds){
+    public List<StgGtCalStdUsed> getCalStdUsedChildrenData(List<Long> ncRecordIds, boolean shouldShowAllRecords) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<StgGtCalStdUsed> criteria = builder.createQuery(StgGtCalStdUsed.class);
         Root<StgGtCalStdUsed> root = criteria.from(StgGtCalStdUsed.class);
 
         List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
-
+        if(!shouldShowAllRecords) {
+            predicates.add(builder.in(root.get("stgGtCalRecordId")).value(ncRecordIds));
+        }
+        
         criteria.select(root)
                 .where(builder
                         .and(predicates

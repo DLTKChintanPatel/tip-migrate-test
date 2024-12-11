@@ -11,6 +11,8 @@ public class OperationStepDTO {
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
+    private String operationStatus;
+    private String workCenter;
 
     public OperationStepDTO(Object[] queryResult){
         super();
@@ -18,6 +20,8 @@ public class OperationStepDTO {
         this.operationCode = (String) queryResult[1];
         this.stepOrder = ((BigDecimal) queryResult[2]).longValue();
         this.stepOrderSub = ((BigDecimal) queryResult[3]).longValue();
+        this.operationStatus = (String) queryResult[4];
+        this.workCenter = (String) queryResult[5];
     }
 
     public OperationStepDTO() {
@@ -26,6 +30,8 @@ public class OperationStepDTO {
         this.operationCode = null;
         this.stepOrder = new Long(0);
         this.stepOrderSub = new Long(0);
+        this.operationStatus = null;
+        this.workCenter = null;
     }
 
     public long getStepSn() {
@@ -59,5 +65,20 @@ public class OperationStepDTO {
     public void setStepOrderSub(long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
-    
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
 }
