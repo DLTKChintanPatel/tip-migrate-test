@@ -526,8 +526,60 @@ public class LookupService {
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
+        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), request.getSupplierSiteCodeMap(), activeBySiteCode);
+        List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
+        List<GItemMaster> filteredItemMaster = new ArrayList<>();
+        List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
+        for (GItemMaster item : gItemMasterList) {
+            expitems.add(new ExportItemDTO<>(item.getPartNumber(), item.getProprietary(), item.getCountryCode(), item));
+        }
+        gItemMasterList = exportLicenseSvc.filterExportUnrestricted(expitems);
+        for (GItemMaster item : gItemMasterList) {
+            item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
+            item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
+            item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
+            item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
+            //Item Type besides "E" needs to display
+            if (item.getItemType().equals("E")) {
+                item.setItemTypeFullName("Engineering");
+            }
+
+            for (GItemMasterExt itemExt : itemMasterExt) {
+                if (item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
+                    item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
+                    item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+                    item.setManufacturingPlanRequired(itemExt.getManufacturingPlanRequired());
+                    item.setIntervalControlledItem(itemExt.getIntervalControlledItem());
+                    item.setAvailableForMtbfReporting(itemExt.getAvailableForMtbfReporting());
+                    break;
+                }
+            }
+            filteredItemMaster.add(item);
+        }
+        if(!isNullorEmpty(request.getIntervalControlledItem())) {
+            filteredItemMaster = filteredItemMaster.stream()
+                    .filter(item -> !isNullorEmpty(item.getIntervalControlledItem()) && request.getIntervalControlledItem().equals(item.getIntervalControlledItem()))
+                    .collect(Collectors.toList());
+        }
+        if(!isNullorEmpty(request.getAvailableForMtbf())) {
+            filteredItemMaster = filteredItemMaster.stream()
+                    .filter(item -> !isNullorEmpty(item.getAvailableForMtbfReporting()) && request.getAvailableForMtbf().equals(item.getAvailableForMtbfReporting()))
+                    .collect(Collectors.toList());
+        }
+        logger.debug("findPartNumberList count=" + filteredItemMaster.size());
+
+        response.setgItemMasterList(filteredItemMaster);
+        return response;
+    }
+
+    public FindPartNumberResponseDTO findPartNumberPaginationList(FindPartNumberRequestDTO request) {
+        FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         String loginId = userInfo.getLoginId();
-        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberList(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
+        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberPaginationList(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
         List<GItemMaster> resultList = new ArrayList<>();
         Long totalCount = 0L;
 

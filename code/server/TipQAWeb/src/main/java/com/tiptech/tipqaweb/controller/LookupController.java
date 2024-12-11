@@ -305,6 +305,23 @@ public class LookupController {
         return response;
     }
 
+    @RequestMapping(value = "/find/partNumberPaginationList", method = RequestMethod.PUT)
+    public @ResponseBody FindPartNumberResponseDTO findPartNumbersPagination(@RequestBody FindPartNumberRequestDTO req) throws Exception{
+        FindPartNumberResponseDTO response = null;
+        //this end-point is being called from tip-part-number-find-form
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findPartNumberPaginationList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindPartNumberResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/find/supplierList", method = RequestMethod.PUT)
     public @ResponseBody FindSupplierResponseDTO findSupplierList(@RequestBody FindSupplierRequestDTO req) throws Exception{
         FindSupplierResponseDTO response = null;
