@@ -90,6 +90,9 @@ public class ItemDAO extends BaseDAO {
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
 
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
+
     private static enum ItemMasterListColumns {
         partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER")),
         partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
@@ -206,8 +209,6 @@ public class ItemDAO extends BaseDAO {
     }
 
     final static Logger logger = LogManager.getLogger(ItemDAO.class);
-    @Autowired
-    PaginationUtilDAO paginationUtilDAO;
 
     @Transactional
     public List<SnUpperLevel> getSnUpperLevelList(ItemApprovalRequest itemApprovalRequest) {
