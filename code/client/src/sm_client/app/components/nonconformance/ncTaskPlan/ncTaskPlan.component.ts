@@ -1045,6 +1045,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.ncRecord = data.ncRecord;
+                        this.unlockNc(this.ncRecord.ncsn);
                         this.ncDomainData.ncRecord = data.ncRecord;
                         this.domain.setNcData(this.ncDomainData);
                         this.updateWithNcRecord(this.ncRecord);
