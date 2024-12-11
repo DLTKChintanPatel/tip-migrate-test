@@ -4299,6 +4299,10 @@ export class AngularDataService {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
     }
 
+    getPartNumberPaginationList(params: FindPartNumberRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('find/partNumberPaginationList', params).pipe(map(response => response.body));
+    }
+
     getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
         return this.doPut<FindPartNumberResponseDTO>('itemMaster/getPartNumberInfoList', params).pipe(map(response => response.body));
     }

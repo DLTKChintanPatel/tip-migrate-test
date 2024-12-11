@@ -1526,11 +1526,194 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public Map<Long, List<GItemMaster>> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
-        return findPartNumberList(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
+        return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode);
     }
 
-    public Map<Long, List<GItemMaster>> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request,
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount,  Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode) {
+        String partNumber = request.getPartNumber();
+        List<String> partWithSuppRel = null;
+        boolean supplierRestricted = false;
+        if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
+            partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
+            if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
+                return new ArrayList<>();
+            }
+            supplierRestricted = true;
+        }
+        if(request.isIsTypeAhead()){
+            partNumber = partNumber + "%";  //When using with auto complete text box
+        }
+        String commodityCode = request.getCommodityCode();
+        String partGroup = request.getPartGroup();
+        String routeCode = request.getRouteCode();
+        String altMfgPart = request.getAltMfgPart();
+
+        StringBuilder sql = new StringBuilder(2048);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
+            sql.append("SELECT TOP (:numberOfRows) * \n");
+        } else {
+            sql.append("SELECT G_ITEM_MASTER.* \n");
+        }
+        sql.append("FROM G_ITEM_MASTER \n");
+        sql.append("WHERE \n");
+        sql.append("    BUSINESS_UNIT IN :buList \n");
+//        if (!isNullorEmpty(restrictSupplier)) {
+//            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
+//            Projection proj = Projections.groupProperty("partNumber");
+//            subquery.add(Restrictions.eq("partNumber", partNumber));
+//            subquery.add(Restrictions.in("businessUnit", buList));
+//            subquery.add(Restrictions.eq("RStatus", "A"));
+//            subquery.add(Restrictions.eq("supplier", restrictSupplier));
+//            subquery.setProjection(proj);
+//            cr.add(Subqueries.propertyEq("partNumber", subquery));
+//        }
+        if(!isNullorEmpty(partNumber)){
+            if(partNumber.contains("%") || partNumber.contains("_")){
+                sql.append("    AND PART_NUMBER LIKE :partNumber \n");
+            }else{
+                sql.append("    AND PART_NUMBER = :partNumber \n");
+            }
+        }
+        if(!isNullorEmpty(request.getPartDesc())){
+            if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
+                sql.append("    AND PART_DESC LIKE :partDesc \n");
+            }else{
+                sql.append("    AND PART_DESC = :partDesc \n");
+            }
+        }
+        if(!isNullorEmpty(commodityCode)){
+            if(commodityCode.contains("%") || commodityCode.contains("_")){
+                sql.append("    AND COMM_REF_NUM LIKE :commRefNum \n");
+            }else{
+                sql.append("    AND COMM_REF_NUM = :commRefNum \n");
+            }
+        }
+        if(!isNullorEmpty(partGroup)){
+            if(partGroup.contains("%") || partGroup.contains("_")){
+                sql.append("    AND PART_GROUP LIKE :partGroup \n");
+            }else{
+                sql.append("    AND PART_GROUP = :partGroup \n");
+            }
+        }
+        if(!isNullorEmpty(routeCode) ){
+            if(routeCode.contains("%") || routeCode.contains("_")){
+                sql.append("    AND ROUTE_CODE_SN LIKE :routeCode \n");
+            }else{
+                sql.append("    AND ROUTE_CODE_SN = :routeCode \n");
+            }
+        }
+        if(!isNullorEmpty(request.getItemMake()) ){
+            sql.append("    AND ITEM_MAKE = :itemMake \n");
+        }
+        if(!isNullorEmpty(request.getItemBuy()) ){
+            sql.append("    AND ITEM_BUY = :itemBuy \n");
+        }
+        if(!isNullorEmpty(request.getInspRequired()) ){
+            sql.append("    AND INSP_REQUIRED = :inspRequired \n");
+        }
+        if(!isNullorEmpty(request.getRiPlanningRequired()) ){
+            sql.append("    AND RI_PLANNING_REQUIRED = :riPlanningRequired \n");
+        }
+        if(!isNullorEmpty(request.getItemType())){
+            sql.append("    AND ITEM_TYPE = :itemType \n");
+        }
+        if(supplierRestricted) {
+            sql.append("    AND PART_NUMBER IN :pnlist \n");
+        }
+        if(!isNullorEmpty(altMfgPart)){
+            sql.append("    AND PART_NUMBER IN ( \n");
+            sql.append("        SELECT PART_NUMBER \n");
+            sql.append("        FROM G_ALT_ITEM \n");
+            sql.append("        WHERE \n");
+            sql.append("            BUSINESS_UNIT IN :buList \n");
+            sql.append("            AND R_STATUS = :rStatus \n");
+            if(altMfgPart.contains("%") || altMfgPart.contains("_")){
+                sql.append("            AND MFG_PART_NUMBER LIKE :altMfgPart \n");
+            }else{
+                sql.append("            AND MFG_PART_NUMBER = :altMfgPart \n");
+            }
+            sql.append("        GROUP BY PART_NUMBER ) \n");
+        }
+        if ( StringUtils.isNotEmpty( request.getPartFamily() ) ) {
+            sql.append("    AND PART_FAMILY = :partFamily \n");
+        }
+        if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
+            sql.append("    AND SERIAL_NUMBER_UNIQUENESS = :serialNumberUniqueness \n");
+        }
+        if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
+            sql.append("    AND TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
+        }
+        sql.append("    AND R_STATUS = :rStatus \n");
+        sql.append("ORDER BY PART_NUMBER ASC \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
+            sql.append("FETCH FIRST :numberOfRows ROWS ONLY \n");
+        }
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(request.getPartDesc())) {
+            query.setParameter("partDesc", request.getPartDesc());
+        }
+        if(!isNullorEmpty(commodityCode)) {
+            query.setParameter("commRefNum", commodityCode);
+        }
+        if(!isNullorEmpty(partGroup)) {
+            query.setParameter("partGroup", partGroup);
+        }
+        if(!isNullorEmpty(routeCode)) {
+            query.setParameter("routeCode", routeCode);
+        }
+        if(!isNullorEmpty(request.getItemMake())) {
+            query.setParameter("itemMake", request.getItemMake());
+        }
+        if(!isNullorEmpty(request.getItemBuy())) {
+            query.setParameter("itemBuy", request.getItemBuy());
+        }
+        if(!isNullorEmpty(request.getInspRequired())) {
+            query.setParameter("inspRequired", request.getInspRequired());
+        }
+        if(!isNullorEmpty(request.getRiPlanningRequired())) {
+            query.setParameter("riPlanningRequired", request.getRiPlanningRequired());
+        }
+        if(!isNullorEmpty(request.getItemType())) {
+            query.setParameter("itemType", request.getItemType());
+        }
+        if(!isNull(partWithSuppRel)) {
+            query.setParameter("pnlist", partWithSuppRel);
+        }
+        query.setParameter("rStatus", "A");
+        if(!isNull(altMfgPart)) {
+            query.setParameter("altMfgPart", altMfgPart);
+        }
+        if(!isNullorEmpty(request.getPartFamily())) {
+            query.setParameter("partFamily", request.getPartFamily());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getTraceBySerialNumber())) {
+            query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
+        }
+        if(maxRecordCount > 0) {
+            query.setParameter("numberOfRows", ((int)maxRecordCount + 1));
+        }
+        query.addEntity(GItemMaster.class);
+        List<GItemMaster> gItemMasters = query.list();
+        return gItemMasters;
+    }
+
+    @Transactional
+    public Map<Long, List<GItemMaster>> findPartNumberPaginationList(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+        return findPartNumberPaginationList(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
+    }
+
+    public Map<Long, List<GItemMaster>> findPartNumberPaginationList(List<String> buList, FindPartNumberRequestDTO request,
                                                              Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
