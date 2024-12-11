@@ -9,12 +9,12 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import $log from 'hlog';
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
-import angular from 'angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 import { RiParametersService } from '../riParameters.service';
+import lodash from 'lodash';
 
 @Component({
     selector: 'ri-parameters-revision-history',
@@ -102,7 +102,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
 
                 let lastSelectedRow = this.domain.currentSelectedRevision;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes([0]);
                     this.receivingInspectionRowData = e.component.getSelectedRowsData()[0];
                     if (this.receivingInspectionRowData) {

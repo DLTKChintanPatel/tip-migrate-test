@@ -32,7 +32,6 @@ import { TemperatureControlledInventoryModuleComponent } from '../../../common/m
 import { SupplierRatingModuleComponent } from '../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
 import { StatisticalProcessControlModuleComponent } from '../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
 import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.component';
-import { element } from 'angular';
 import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
 import { GageAndToolModuleComponent } from '../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
 import { InProcessInspectionModuleComponent } from '../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.component';
