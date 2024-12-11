@@ -14,6 +14,7 @@ public class AgentMaintenanceGridDataQueryDTO <T> {
     private Long takeRow;
     private List<FilterOptionsDTO> filterOptions;
     private List<DxDataGridCustomSourceSortDTO> sortOptions;
+    private boolean filterWhenShowAllEnabled;
 
     public AgentMaintenanceGridDataQueryDTO() {
     }
@@ -97,4 +98,13 @@ public class AgentMaintenanceGridDataQueryDTO <T> {
     public void setSortOptions(List<DxDataGridCustomSourceSortDTO> sortOptions) {
         this.sortOptions = sortOptions;
     }
+
+    public boolean isFilterWhenShowAllEnabled() {
+        return filterWhenShowAllEnabled;
+    }
+
+    public void setFilterWhenShowAllEnabled(boolean filterWhenShowAllEnabled) {
+        this.filterWhenShowAllEnabled = filterWhenShowAllEnabled;
+    }
+
 }
