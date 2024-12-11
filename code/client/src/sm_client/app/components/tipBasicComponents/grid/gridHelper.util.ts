@@ -280,5 +280,12 @@ export class GridHelper extends TipDxListHelper{
     //     super.saveGridConfigOkClick(confirm);
     // }
 
+    static scrollToTopAndSelectFirstRecord(gridComponent: GridComponent): void {
+        setTimeout(() => {
+            gridComponent.getGridInstance().getScrollable().scrollTo(0);
+            gridComponent.getGridInstance().selectRowsByIndexes([0]);
+            gridComponent.getGridInstance().refresh();
+        }, 1000);
+    }
     
 }

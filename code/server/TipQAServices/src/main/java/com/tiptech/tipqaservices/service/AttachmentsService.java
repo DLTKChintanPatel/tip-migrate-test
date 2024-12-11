@@ -148,7 +148,6 @@ public class AttachmentsService {
     }
     
     public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest, boolean doNotMarkAsViewed) throws SQLException {
-        logger.error("TWJ-8760: Starting  getAttachment ");
         AttachmentResponseDTO response = null;
 
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
@@ -231,7 +230,6 @@ public class AttachmentsService {
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
             }
         }
-        logger.error("TWJ-8760: End of getAttachment ");
         return response;
     }
     

@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
-import angular from 'angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormView.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -169,7 +168,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			this.resetBtnState(false);
 			return;
 		}
-		this.record = angular.copy(this.domain.currentSelectedRecord);
+		this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
 		//Set enable/disable state
 		this.disabledState.approvalType = true;
 		this.disabledState.approvalDesc = this.readOnly
@@ -382,7 +381,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 				if (gridDoubleClick(e)) {
 					this.customEditField.approvalGroup = e.data.approvalGroup;
-					this.oldDataForCancel = angular.copy(e.data);
+					this.oldDataForCancel = lodash.cloneDeep(e.data);
 					e.component.editRow(e.rowIndex);
 				}
 			}
@@ -400,7 +399,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			this.visibleItems = visibleItems;
 			let lastSelectedRow = this.currentSelectedRecord;
 			let keys = grid.getSelectedRowKeys();
-			if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}) && this.gridData && this.gridData.length > 0)) {
+			if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}) && this.gridData && this.gridData.length > 0)) {
 				e.component.selectRowsByIndexes([0]);
 				this.selectRow(this.gridData[0]);
 			} else if (lastSelectedRow) {
@@ -748,7 +747,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	setOriginalApprovalGroupRelRecord() {
 		if (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT && this.currentSelectedRecord) {
-			this.oldDataForCancel = angular.copy(this.currentSelectedRecord);
+			this.oldDataForCancel = lodash.cloneDeep(this.currentSelectedRecord);
 		}
 	}
 

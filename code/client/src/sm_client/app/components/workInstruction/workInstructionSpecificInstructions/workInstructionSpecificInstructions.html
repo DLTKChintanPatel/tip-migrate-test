@@ -45,11 +45,17 @@
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
-                <input id='workInstructionSpecificInstructions2' type="text" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:2')">
+                <input id='workInstructionSpecificInstructions2' type="text" validate-number max="999999999" min="0"
+                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" 
+                [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrder" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
+                class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:2')">
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" attr.title="{{vari[0].SUB_STEP_ORDER}}" >{{vari[0].SUB_STEP_ORDER}}</label>
-                <input id='workInstructionSpecificInstructions3' type="text" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:3')">
+                <input id='workInstructionSpecificInstructions3' type="text" validate-number max="999999999" min="0"
+                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" 
+                [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrderSub" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
+                class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:3')">
             </div>
         </div>
         <div class="row">

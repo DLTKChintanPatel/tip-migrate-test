@@ -70,9 +70,9 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
                     let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": (rowData, value) => {
+                "setCellValue": function(rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    rowData.notification = newValue;
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

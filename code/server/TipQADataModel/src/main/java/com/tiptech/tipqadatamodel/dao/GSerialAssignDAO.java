@@ -579,12 +579,10 @@ public class GSerialAssignDAO extends BaseDAO {
     }
 
     public List<GSerialAssign> getGSerialAssignRecordByPk(List<Long> GSerialAssignPks){
-        logger.error("TWJ-8760: Starting  getGSerialAssignRecordByPk ");
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "GSerialAssignPk", GSerialAssignPks));
         List<GSerialAssign> record = queryList(GSerialAssign.class, conditions, session);
-        logger.error("TWJ-8760: End of getGSerialAssignRecordByPk ");
         return record;
     }
     
@@ -994,7 +992,7 @@ public class GSerialAssignDAO extends BaseDAO {
     public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
                                     String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
                                     String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
-                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess, String workShift, String engineering, String manufacturing, String phantom, String groupNumber ){
+                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess, String workShift, String engineering, String manufacturing, String phantom, String groupNumber, String nextWorkCenter ){
         
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
@@ -1030,7 +1028,8 @@ public class GSerialAssignDAO extends BaseDAO {
                     "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
                     "             AS PRIORITY, \n" +
                     "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER,\n" +
-                    "       WOS.STEP_SN \n"+
+                    "       WOS.STEP_SN, \n"+
+                    "       SN_TRANS_HIST.NEXT_WORK_CENTER \n" +
                     "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
         if(!isNullorEmpty(toolNumber)){
@@ -1356,6 +1355,14 @@ public class GSerialAssignDAO extends BaseDAO {
                 sql.append(" AND (SN_TRANS_HIST.NCNUMBER = :ncNumber) \n");
             }
         }
+        if(!isNullorEmpty(nextWorkCenter)){
+            if(nextWorkCenter.contains("%") || nextWorkCenter.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.NEXT_WORK_CENTER like :nextWorkCenter) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.NEXT_WORK_CENTER = :nextWorkCenter) \n");
+            }
+        }
         sql.append("ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
                     "         SN_TRANS_HIST.PART_NUMBER,\n" +
                     "         SN_TRANS_HIST.OPDATETIME \n");
@@ -1514,6 +1521,9 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         if(!isNullorEmpty(ncNumber)) {
             query.setParameter("ncNumber", ncNumber);
+        }
+        if(!isNullorEmpty(nextWorkCenter)){
+            query.setParameter("nextWorkCenter", nextWorkCenter);
         }
 
         List<Object[]> qlist = query.list();

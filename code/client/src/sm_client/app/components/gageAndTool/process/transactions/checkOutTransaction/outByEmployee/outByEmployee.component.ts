@@ -6,7 +6,7 @@ import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { OutByEmployeeService } from './outByEmployee.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -106,16 +106,12 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.screenName = "OutByEmployee";
         this.domain.outByEmployeeInfo = {};
         this.domain.employeeCheckedOutTempList = [];
-        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailed(this.domain.transactionDate);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailed(this.domain.dateOfExpectedReturn) : null;
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.printSelection = "A";
-
-        this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
-            this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-        });
 
         this.subscribeToEventQueueService(this.domain, 'GT_TRANSACTION_PRINT_LABELS', () => {
             this.togglePrintOutLabels();
@@ -129,6 +125,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.setEditorConfig();
+        this.resetDatesAndScreenData();
     }
 
     loadTreeList(): void {
