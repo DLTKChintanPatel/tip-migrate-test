@@ -3770,7 +3770,7 @@ public class WorkOrderDAO extends BaseDAO {
                     AND gwoos.STEP_ORDER_SUB = gr.STEP_ORDER_SUB
                     AND gwoos.BUSINESS_UNIT = gr.BUSINESS_UNIT
                 ORDER BY STEP_SN DESC
-                %s;
+                %s
                 """;
         sql = sql.formatted(
                 isMSSQLDatabase() ? "TOP 1" : "",
