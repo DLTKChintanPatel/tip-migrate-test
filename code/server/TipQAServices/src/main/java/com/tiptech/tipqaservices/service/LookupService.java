@@ -572,14 +572,14 @@ public class LookupService {
         return response;
     }
 
-    public FindPartNumberResponseDTO findPartNumberPaginationList(FindPartNumberRequestDTO request) {
+    public FindPartNumberResponseDTO findPartNumberListWithPagination(FindPartNumberRequestDTO request) {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         String loginId = userInfo.getLoginId();
-        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberPaginationList(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
+        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
         List<GItemMaster> resultList = new ArrayList<>();
         Long totalCount = 0L;
 

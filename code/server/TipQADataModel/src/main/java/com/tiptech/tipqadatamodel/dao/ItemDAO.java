@@ -1710,11 +1710,11 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public Map<Long, List<GItemMaster>> findPartNumberPaginationList(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
-        return findPartNumberPaginationList(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
+    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
     }
 
-    public Map<Long, List<GItemMaster>> findPartNumberPaginationList(List<String> buList, FindPartNumberRequestDTO request,
+    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request,
                                                              Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
@@ -1787,28 +1787,25 @@ public class ItemDAO extends BaseDAO {
         sql.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,\n");                 //94
         sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM,\n");                    //95
         sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING,\n");                //96
+
         sql.append("       CASE \n" +
-                "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0 \n" +  //97
-                "            ELSE 1 \n" +
-                "           END AS HAS_COUNTRY_CODE,\n");
-        sql.append("       CASE \n" +
-                "            WHEN  UPPER(PN.ITEM_BUY)  = 'T' THEN 1 \n" +                  //98
+                "            WHEN  UPPER(PN.ITEM_BUY)  = 'T' THEN 1 \n" +                  //97
                 "            ELSE 0 \n" +
                 "          END AS itemBuyBoolean,\n");
         sql.append("       CASE \n" +
-                "            WHEN  UPPER(PN.ITEM_MAKE)  = 'T' THEN 1 \n" +                 //99
+                "            WHEN  UPPER(PN.ITEM_MAKE)  = 'T' THEN 1 \n" +                 //98
                 "            ELSE 0 \n" +
                 "          END AS itemMakeBoolean,\n");
         sql.append("       CASE \n" +
-                "            WHEN  UPPER(PN.INSP_REQUIRED)  = 'T' THEN 1 \n" +             //100
+                "            WHEN  UPPER(PN.INSP_REQUIRED)  = 'T' THEN 1 \n" +             //99
                 "            ELSE 0 \n" +
                 "          END AS inspRequired,\n");
         sql.append("       CASE \n" +
-                "            WHEN  UPPER(PN.RI_PLANNING_REQUIRED)  = 'T' THEN 1 \n" +      //101
+                "            WHEN  UPPER(PN.RI_PLANNING_REQUIRED)  = 'T' THEN 1 \n" +      //100
                 "            ELSE 0 \n" +
                 "          END AS riPlanningRequired,\n");
         sql.append("       CASE \n" +
-                "            WHEN  (PN.ITEM_TYPE)  = 'E' THEN 'Engineering' \n"+            //102
+                "            WHEN  (PN.ITEM_TYPE)  = 'E' THEN 'Engineering' \n"+            //101
                 "          END AS itemTypeFullName\n");
         sql.append("FROM G_ITEM_MASTER PN "+lockString+" \n");
         sql.append("LEFT JOIN  G_ITEM_MASTER_EXT "+lockString+" ON PN.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND PN.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT\n");
@@ -2013,141 +2010,142 @@ public class ItemDAO extends BaseDAO {
         List<GItemMaster> itemMasterList = new ArrayList<>();
         for (Object item[] : resultList) {
             GItemMaster itemMaster = new GItemMaster();
-            itemMaster.setAllowDupLlForAQty((String) item[0]);
-            if (!isNull(item[1])) {
-                itemMaster.setAllowDupLlForQty(((Number) item[1]).longValue());
+            int i = -1;
+            itemMaster.setAllowDupLlForAQty((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setAllowDupLlForQty(((Number) item[i]).longValue());
             }
-            itemMaster.setAllowQtyGreaterThanOne((String) item[2]);
-            itemMaster.setAllowSnSpecialChars((String) item[3]);
-            itemMaster.setAppliesToFracas((String) item[4]);
-            itemMaster.setAutoGenSerialNumber((String) item[5]);
-            itemMaster.setBusinessUnit((String) item[6]);
-            itemMaster.setClassCode((String) item[7]);
-            if (!isNull(item[8])) {
-                itemMaster.setClassKDefectLimit(((Number) item[8]).longValue());
+            itemMaster.setAllowQtyGreaterThanOne((String) item[++i]);
+            itemMaster.setAllowSnSpecialChars((String) item[++i]);
+            itemMaster.setAppliesToFracas((String) item[++i]);
+            itemMaster.setAutoGenSerialNumber((String) item[++i]);
+            itemMaster.setBusinessUnit((String) item[++i]);
+            itemMaster.setClassCode((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setClassKDefectLimit(((Number) item[i]).longValue());
             }
-            itemMaster.setCommRefNum((String) item[9]);
+            itemMaster.setCommRefNum((String) item[++i]);
 
-            itemMaster.setConfigurationRequired((String) item[10]);
-            itemMaster.setCotsItem((String) item[11]);
-            itemMaster.setCountryCode((String) item[12]);
-            itemMaster.setCustomerReportable((String) item[13]);
-            itemMaster.setDateModified((Date) item[14]);
-            itemMaster.setDesignAuthority((String) item[15]);
-            itemMaster.setDfltLocationAccept((String) item[16]);
-            itemMaster.setDrawingNumber((String) item[17]);
-            itemMaster.setEndingSerialNumber((String) item[18]);
-            if (!isNull(item[19])) {
-                itemMaster.setExcessiveDeliddingLimit(((Number) item[19]).longValue());
-            }
-
-            if (!isNull(item[20])) {
-                itemMaster.setExcessiveReworkLimit(((Number) item[20]).longValue());
-            }
-            itemMaster.setExternallyManaged((String) item[21]);
-            itemMaster.setFactoryCode((String) item[22]);
-            if (!isNull(item[23])) {
-                itemMaster.setGItemMasterPk(((Number) item[23]).longValue());
-            }
-            itemMaster.setHazmatControlled((String) item[24]);
-            itemMaster.setHostLastImportDate((Date) item[25]);
-            itemMaster.setHostMrpType((String) item[26]);
-            itemMaster.setHostOrganization((String) item[27]);
-            itemMaster.setInspRequired((String) item[28]);
-            itemMaster.setInvCode((String) item[29]);
-
-            itemMaster.setItemBuy((String) item[30]);
-            itemMaster.setItemCfeGfe((String) item[31]);
-            itemMaster.setItemMake((String) item[32]);
-            itemMaster.setItemType((String) item[33]);
-            itemMaster.setLastSerialNumberUsed((String) item[34]);
-            if (!isNull(item[35])) {
-                itemMaster.setLifeCycleDuration(((Number) item[35]).longValue());
-            }
-            itemMaster.setLineReplaceableUnit((String) item[36]);
-            itemMaster.setManageByAssetNumber((String) item[37]);
-            itemMaster.setModelNumber((String) item[38]);
-            itemMaster.setMsdsNumber((String) item[39]);
-
-            itemMaster.setMslLevel((String) item[40]);
-            itemMaster.setNationalStockNumber((String) item[41]);
-            itemMaster.setPartBuyer((String) item[42]);
-            itemMaster.setPartCriticalityCode((String) item[43]);
-            itemMaster.setPartDesc((String) item[44]);
-            itemMaster.setPartDesc2((String) item[45]);
-            itemMaster.setPartFamily((String) item[46]);
-            itemMaster.setPartGroup((String) item[47]);
-            itemMaster.setPartIsOnHold((String) item[48]);
-            itemMaster.setPartNumber((String) item[49]);
-
-            itemMaster.setPartPlanner((String) item[50]);
-            itemMaster.setPartRevision((String) item[51]);
-            itemMaster.setPartStdCost((BigDecimal) item[52]);
-            itemMaster.setPartType((String) item[53]);
-            itemMaster.setPatternNumber((String) item[54]);
-            itemMaster.setPrimaryLocation((String) item[55]);
-            itemMaster.setProdGroup((String) item[56]);
-            itemMaster.setProductSubgroup((String) item[57]);
-            itemMaster.setPromptCustSnInfo((String) item[58]);
-            itemMaster.setProprietary((String) item[59]);
-
-            itemMaster.setPrvntWoCloseDeviceConfig((String) item[60]);
-            itemMaster.setPrvntWoCloseIncompConfig((String) item[61]);
-            itemMaster.setPrvntWoCloseMissingConfig((String) item[62]);
-            itemMaster.setPrvntWoCloseOpenIp((String) item[63]);
-            itemMaster.setPrvntWoCloseOpenNc((String) item[64]);
-            itemMaster.setPrvntWoCloseRoutedQty((String) item[65]);
-            itemMaster.setRStatus((String) item[66]);
-            if (!isNull(item[67])) {
-                itemMaster.setReceivingOpportunityCount(((Number) item[67]).longValue());
-            }
-            itemMaster.setReleased((String) item[68]);
-            if (!isNull(item[69])) {
-                itemMaster.setRevision(((Number) item[69]).longValue());
+            itemMaster.setConfigurationRequired((String) item[++i]);
+            itemMaster.setCotsItem((String) item[++i]);
+            itemMaster.setCountryCode((String) item[++i]);
+            itemMaster.setCustomerReportable((String) item[++i]);
+            itemMaster.setDateModified((Date) item[++i]);
+            itemMaster.setDesignAuthority((String) item[++i]);
+            itemMaster.setDfltLocationAccept((String) item[++i]);
+            itemMaster.setDrawingNumber((String) item[++i]);
+            itemMaster.setEndingSerialNumber((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setExcessiveDeliddingLimit(((Number) item[i]).longValue());
             }
 
-            itemMaster.setRiPlanningRequired((String) item[70]);
-            itemMaster.setRouteCodeSn((String) item[71]);
-            if (!isNull(item[72])) {
-                itemMaster.setRouteNumber(((Number) item[72]).longValue());
+            if (!isNull(item[++i])) {
+                itemMaster.setExcessiveReworkLimit(((Number) item[i]).longValue());
             }
-            if (!isNull(item[73])) {
-                itemMaster.setRoutingSequenceId(((Number) item[73]).longValue());
+            itemMaster.setExternallyManaged((String) item[++i]);
+            itemMaster.setFactoryCode((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setGItemMasterPk(((Number) item[i]).longValue());
             }
-            itemMaster.setSerialNumberUniqueness((String) item[74]);
-            if (!isNull(item[75])) {
-                itemMaster.setShelfLife(((Number) item[75]).longValue());
-            }
-            itemMaster.setSoftwareRequired((String) item[76]);
-            itemMaster.setSoftwareType((String) item[77]);
-            itemMaster.setStartingSerialNumber((String) item[78]);
-            itemMaster.setTariffCode((String) item[79]);
+            itemMaster.setHazmatControlled((String) item[++i]);
+            itemMaster.setHostLastImportDate((Date) item[++i]);
+            itemMaster.setHostMrpType((String) item[++i]);
+            itemMaster.setHostOrganization((String) item[++i]);
+            itemMaster.setInspRequired((String) item[++i]);
+            itemMaster.setInvCode((String) item[++i]);
 
-            itemMaster.setTimeControlledItem((String) item[80]);
-            itemMaster.setTraceByDateCode((String) item[81]);
-            itemMaster.setTraceByHeatCode((String) item[82]);
-            itemMaster.setTraceByLotCode((String) item[83]);
-            itemMaster.setTraceByReceiverNumber((String) item[84]);
-            itemMaster.setTraceBySerialNumber((String) item[85]);
-            itemMaster.setTraceByShelfLife((String) item[86]);
-            itemMaster.setTraceByTraceCode((String) item[87]);
-            itemMaster.setTraceByUid((String) item[88]);
-            itemMaster.setTraceByWorkOrder((String) item[89]);
-            itemMaster.setUnitOfMeasure((String) item[90]);
-            itemMaster.setWhoModified((String) item[91]);
+            itemMaster.setItemBuy((String) item[++i]);
+            itemMaster.setItemCfeGfe((String) item[++i]);
+            itemMaster.setItemMake((String) item[++i]);
+            itemMaster.setItemType((String) item[++i]);
+            itemMaster.setLastSerialNumberUsed((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setLifeCycleDuration(((Number) item[i]).longValue());
+            }
+            itemMaster.setLineReplaceableUnit((String) item[++i]);
+            itemMaster.setManageByAssetNumber((String) item[++i]);
+            itemMaster.setModelNumber((String) item[++i]);
+            itemMaster.setMsdsNumber((String) item[++i]);
 
-            itemMaster.setPlanningApprovalType((String) item[92]);
-            itemMaster.setTraceByInventoryItemNumber((String) item[93]);
-            itemMaster.setManufacturingPlanRequired((String) item[94]);
-            itemMaster.setIntervalControlledItem((String) item[95]);
-            itemMaster.setAvailableForMtbfReporting((String) item[96]);
-            itemMaster.setItemBuyBoolean((Integer) item[98] == 1 ? true : false);
-            itemMaster.setItemMakeBoolean((Integer) item[99] == 1 ? true : false);
-            itemMaster.setInspRequiredBoolean((Integer) item[100] == 1 ? true : false);
-            itemMaster.setRiPlanningRequiredBoolean((Integer) item[101] == 1 ? true : false);
-            itemMaster.setItemTypeFullName((String) item[102]);
-            if (!isNull(item[103])) {
-                itemMaster.setTotalCount(((Number) item[103]).longValue());
+            itemMaster.setMslLevel((String) item[++i]);
+            itemMaster.setNationalStockNumber((String) item[++i]);
+            itemMaster.setPartBuyer((String) item[++i]);
+            itemMaster.setPartCriticalityCode((String) item[++i]);
+            itemMaster.setPartDesc((String) item[++i]);
+            itemMaster.setPartDesc2((String) item[++i]);
+            itemMaster.setPartFamily((String) item[++i]);
+            itemMaster.setPartGroup((String) item[++i]);
+            itemMaster.setPartIsOnHold((String) item[++i]);
+            itemMaster.setPartNumber((String) item[++i]);
+
+            itemMaster.setPartPlanner((String) item[++i]);
+            itemMaster.setPartRevision((String) item[++i]);
+            itemMaster.setPartStdCost((BigDecimal) item[++i]);
+            itemMaster.setPartType((String) item[++i]);
+            itemMaster.setPatternNumber((String) item[++i]);
+            itemMaster.setPrimaryLocation((String) item[++i]);
+            itemMaster.setProdGroup((String) item[++i]);
+            itemMaster.setProductSubgroup((String) item[++i]);
+            itemMaster.setPromptCustSnInfo((String) item[++i]);
+            itemMaster.setProprietary((String) item[++i]);
+
+            itemMaster.setPrvntWoCloseDeviceConfig((String) item[++i]);
+            itemMaster.setPrvntWoCloseIncompConfig((String) item[++i]);
+            itemMaster.setPrvntWoCloseMissingConfig((String) item[++i]);
+            itemMaster.setPrvntWoCloseOpenIp((String) item[++i]);
+            itemMaster.setPrvntWoCloseOpenNc((String) item[++i]);
+            itemMaster.setPrvntWoCloseRoutedQty((String) item[++i]);
+            itemMaster.setRStatus((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setReceivingOpportunityCount(((Number) item[i]).longValue());
+            }
+            itemMaster.setReleased((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setRevision(((Number) item[i]).longValue());
+            }
+
+            itemMaster.setRiPlanningRequired((String) item[++i]);
+            itemMaster.setRouteCodeSn((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setRouteNumber(((Number) item[i]).longValue());
+            }
+            if (!isNull(item[++i])) {
+                itemMaster.setRoutingSequenceId(((Number) item[i]).longValue());
+            }
+            itemMaster.setSerialNumberUniqueness((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setShelfLife(((Number) item[i]).longValue());
+            }
+            itemMaster.setSoftwareRequired((String) item[++i]);
+            itemMaster.setSoftwareType((String) item[++i]);
+            itemMaster.setStartingSerialNumber((String) item[++i]);
+            itemMaster.setTariffCode((String) item[++i]);
+
+            itemMaster.setTimeControlledItem((String) item[++i]);
+            itemMaster.setTraceByDateCode((String) item[++i]);
+            itemMaster.setTraceByHeatCode((String) item[++i]);
+            itemMaster.setTraceByLotCode((String) item[++i]);
+            itemMaster.setTraceByReceiverNumber((String) item[++i]);
+            itemMaster.setTraceBySerialNumber((String) item[++i]);
+            itemMaster.setTraceByShelfLife((String) item[++i]);
+            itemMaster.setTraceByTraceCode((String) item[++i]);
+            itemMaster.setTraceByUid((String) item[++i]);
+            itemMaster.setTraceByWorkOrder((String) item[++i]);
+            itemMaster.setUnitOfMeasure((String) item[++i]);
+            itemMaster.setWhoModified((String) item[++i]);
+
+            itemMaster.setPlanningApprovalType((String) item[++i]);
+            itemMaster.setTraceByInventoryItemNumber((String) item[++i]);
+            itemMaster.setManufacturingPlanRequired((String) item[++i]);
+            itemMaster.setIntervalControlledItem((String) item[++i]);
+            itemMaster.setAvailableForMtbfReporting((String) item[++i]);
+            itemMaster.setItemBuyBoolean((Integer) item[++i] == 1 ? true : false);
+            itemMaster.setItemMakeBoolean((Integer) item[++i] == 1 ? true : false);
+            itemMaster.setInspRequiredBoolean((Integer) item[++i] == 1 ? true : false);
+            itemMaster.setRiPlanningRequiredBoolean((Integer) item[++i] == 1 ? true : false);
+            itemMaster.setItemTypeFullName((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setTotalCount(((Number) item[i]).longValue());
             }
 
             itemMasterList.add(itemMaster);
