@@ -39,6 +39,8 @@ import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import DataSource from "devextreme/data/data_source";
+import { NcTaskPlan } from "src/sm_client/app/common/dataservice/domain/ncTaskPlan.model";
+import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
 
 @Component({
     selector: 'nc-task-plan',
@@ -140,6 +142,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cleanUp: boolean;
     isSaveButtonClicked: boolean;
     mapSource: DataSource;
+    assignToChangedTaskPlanList: TaskPlanEmailRequestDTO = {ncTaskPlans: []};
+    ncTaskPlanListBeforeSendingEmail: NcTaskPlanExtended[] = [];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
@@ -665,6 +669,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
                 // convert to Boolean from String
                 this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList, isSortGridData);
+                this.ncTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.ncTaskPlanGridData);
                 this.skillLevels = result.skillLevels;
                 this.resetRevisionFlag();
                 this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
@@ -1002,6 +1007,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         } else {
             ncLettersList = [ this.currentLetter ];
             lineNumbers = [ this.lineNumber ];
+        }
+
+        
+        if(isSaveButtonClicked) {
+            this.sendNcTaskPlanAssigneeEmail();
         }
 
         return TipAttachmentBarComponent.saveAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
@@ -1532,6 +1542,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         if (this.ncRecord) {
+            this.sendNcTaskPlanAssigneeEmail();
+        
             switch (eventType) {
                 case "stateChange": {
                     if (this.isRowUpdated) {
@@ -1977,5 +1989,26 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;
 		}
 	}
+
+    sendNcTaskPlanAssigneeEmail(): void {
+        this.assignToChangedTaskPlanList.ncTaskPlans = this.ncTaskPlanGridData.filter(item1 => {
+            const sameTaskCodes = this.ncTaskPlanListBeforeSendingEmail.find(item2 => item1.ncTaskPlanPk === item2.ncTaskPlanPk);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+        })
+        .map(data => ({
+            ...data
+        } as NcTaskPlan));
+
+        this.ncTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.ncTaskPlanGridData);
+
+        if(!isNullOrEmpty(lodash.get(this, "assignToChangedTaskPlanList.ncTaskPlans"))) {
+            this.ncTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } 
+            });
+            this.assignToChangedTaskPlanList.ncTaskPlans = [];
+        }
+    }
 
 }

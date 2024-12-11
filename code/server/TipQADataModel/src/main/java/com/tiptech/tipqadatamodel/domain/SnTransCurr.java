@@ -78,7 +78,7 @@ public class SnTransCurr  extends DomainBase {
      protected String supervisor;
      protected Long commentsMtsn;
      protected Long attachmentGrp;
-     
+    protected String nextWorkCenter;
      //Non DB fields
      private String operresp;
      private String workShift;
@@ -553,8 +553,15 @@ public class SnTransCurr  extends DomainBase {
     public void setWorkShift(String workShift) {
         this.workShift = workShift;
     }
-    
-    
+
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
+    }
 
     @Override
     public String toString() {

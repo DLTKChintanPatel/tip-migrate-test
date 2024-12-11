@@ -33,6 +33,7 @@ import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupRe
 import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
 import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
 import { TipPaginatedGridStateInfo } from '../tipBasicComponents/grid/grid.types';
+import { isObjectNullOrEmpty } from '../../utils/objectUtils';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
@@ -190,16 +191,9 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
 	
-	loadOptions?:  Map<string, string> | { [key: string]: string };
-    currentPageIndex?: number;
-    pageSize?: number;
-    selectedRowKeys?: any[] = [];
-    lastSelectedRowData?: any;
-    pageCount?: number;
-    totalCount?: number;
 	isPivotGridUpdated?: boolean;
 	gridStateInfo?: TipPaginatedGridStateInfo;
-    ncListForDownload: NcSQMListDTO[];
+    copyNcTaskPlan: boolean = false;
 
     constructor () {
         super();
@@ -275,10 +269,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     }
 
 	initGridStateInfo() {
-		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad) {
+		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
+				|| !this.previousState.includes('app.nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
 			this.gridStateInfo = {};
-			this.gridStateInfo.selectedRowIndexesInPage = new Map();
-			this.gridStateInfo.pageData = new Map();
+			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+			this.gridStateInfo.pageData = new Map<number, any[]>();
 		}
 	}
 
@@ -478,20 +473,59 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.ncTypeToNcProcessReportList = null;
     }
 
-    getGridSetting() {
+    getGridSetting(): any {
         return this.gridSettings;
     }
 
-    setGridSetting(gridSetting) {
+    setGridSetting(gridSetting): void {
         this.gridSettings = gridSetting;
     }
 
-	getListGridCurrentPageResults() {
-		return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
+	getListGridCurrentPageResults(): NcSQMListDTO[] {
+		if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
+		} else {
+			return [];
+		}
 	}
 
-	getListGridHeaderPageResults() {
-		return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
+	getListGridHeaderPageResults(): NcSQMListDTO[] {
+		if (this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
+		} else {
+			return [];
+		}
+	}
+
+	getCurrentPageSelectedRowsData(): NcSQMListDTO[] {
+		const currentPageIndex = this.gridStateInfo.currentPageIndex;
+		const currentPageData = this.gridStateInfo.pageData.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
+		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
+
+		const selectedRowsData = [];
+		currentPageData.forEach((data, index) => {
+			if(selectedRowIndexes.includes(index)) {
+				selectedRowsData.push(data);
+			}
+		});
+
+		return selectedRowsData;
+	}
+
+	updateHeaderRowSelectedIndex(): void {
+		if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return;
+		}
+
+		const pageData = this.getListGridHeaderPageResults(); 
+		const selectedRow = pageData[this.gridStateInfo.selectedHeaderRowIndex];
+
+		if (this.selectedListRow.ncsn !== selectedRow.ncsn) {
+			const selectedIndex = pageData.findIndex(data => data.ncsn === this.selectedListRow.ncsn);
+			if(selectedIndex != -1) {
+				this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
+			}
+		}
 	}
 }
 
