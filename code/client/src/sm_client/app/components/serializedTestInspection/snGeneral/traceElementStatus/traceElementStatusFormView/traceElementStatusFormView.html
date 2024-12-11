@@ -237,6 +237,17 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4 col-sm-6">
+                        <label style="float:right" >{{ vari[0].NEXT_WORK_CENTER}}</label>
+                    </div>
+                    <div class="col-md-7 col-sm-6 has-feedback">
+                        <input id='traceElementStatusFormView34' type="text" maxlength="30" list="workCenterMRUList" [(ngModel)]="domain.currentSelectedRecord.nextWorkCenter" class="form-control" capitalize="true" (ngModelChange)="domain.recordIsEdited()" [disabled]="isTraceElementStatusViewOnly()" name="none" autocomplete="off" ><span (click)="!isTraceElementStatusViewOnly() && openNextWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="workCenterMRUList">
+                            <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                        </datalist>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4 col-sm-6">
                         <label style="float:right" >{{ vari[0].STORED_UID}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6">
@@ -356,7 +367,7 @@
 <tip-factory-find-form [lang]='vari[0]' *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 <tip-location-find-form [lang]="vari[0]" [moduleType]="'SN'" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-
+<tip-work-center-find-form #nextWorkCenterFindFormComponentId *ngIf="nextWorkCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="nextWorkCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 
 <div class="modal" id="traceElementStatusAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">

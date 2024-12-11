@@ -129,6 +129,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.groupNumber = (String) element[88];
         this.operationStepSn = element[89] != null ? ((BigDecimal) element[89]).longValue() : null;
         this.isCommentRevised = "F";
+        this.nextWorkCenter = (String) element[90];
     }
 
     public Long getOperationStepSn() {

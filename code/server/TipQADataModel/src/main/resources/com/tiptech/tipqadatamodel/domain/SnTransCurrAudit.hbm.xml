@@ -233,6 +233,11 @@
     <property name="attachmentGrp" type="long">
       <column name="ATTACHMENT_GRP" precision="10" scale="0"/>
     </property>
+    <property name="nextWorkCenter" type="string">
+      <column length="30" name="NEXT_WORK_CENTER">
+        <comment>Next Work Center: List of valid areas where Quality related activities can occur and where area level reporting is desired.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

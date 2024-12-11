@@ -180,6 +180,13 @@
                             <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                         </datalist>
                     </div>
+                    <div class="col-md-4 col-sm-12 has-feedback">
+                        <label class="wrap-lablel" attr.title="{{vari[0].NEXT_WORK_CENTER}}" >{{vari[0].NEXT_WORK_CENTER}}</label>
+                        <input id='traceableElementTransactionsFormView58' type="text" list="workCenterMRUList" maxlength="30" class="form-control" [(ngModel)]="record.nextWorkCenter" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_WORK_CENTER, 'NEXT_WORK_CENTER', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:56')"><span (click)="(!isSfeReadOnly && !isTraceElemTransactionsViewOnly()) &&  openNextWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="workCenterMRUList">
+                            <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                        </datalist>
+                    </div>
                     <div class="col-md-4 col-sm-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" attr.title="{{vari[0].OPERATION_CONTROL}}">{{vari[0].OPERATION_CONTROL}}</legend>
@@ -630,3 +637,4 @@
 <tip-nonconformance-find-form [lang]="vari[0]" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
 <tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+<tip-work-center-find-form #nextWorkCenterFindFormComponentId [lang]="vari[0]" *ngIf="nextWorkCenterFindFormComponent.componentLoaded" (onOkClicked)="nextWorkCenterFindFormGridClickOK($event)"></tip-work-center-find-form>

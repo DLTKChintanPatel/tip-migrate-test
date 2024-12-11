@@ -8,7 +8,6 @@ import { Observable } from 'rxjs';
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
-import { DateOfExpectedReturnForGtCheckOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { FindFormAssetNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberResponseDTO.model';
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
@@ -61,16 +60,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.stateChanging = false;
         this.domain.invalidPassword = true;
         this.domain.clearTab();
-        if (this.name == 'checkOutTransaction' && !this.domain.transactionDate) {
-            this.checkOutTransactionService.getCurrentDBTime().subscribe(data => {
-                if (data.message) {
-                    this.domain.transactionDate = new Date();
-                } else {
-                    this.domain.transactionDate = new Date(data.currentDate);
-                }
-                this.resetScreenData();
-            });
-        }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
         }
@@ -92,8 +81,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.getGtType();
         this.focusId('checkOutTransactionRequestEmployee');
         this.getAssetStatusList();
-        this.getDateOfExpectedReturn();
     }
+
+    
 
     getGtType(): void {
         let params: GtTypeGetRequestDTO = {
@@ -103,20 +93,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.checkOutTransactionService.getGtType(params).subscribe(data => {
             this.domain.gtSetup = data.gtType;
         });
-    }
-
-    getDateOfExpectedReturn(): void {
-        if (!this.domain.dateOfExpectedReturn) {
-            let params: DateOfExpectedReturnForGtCheckOutRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "gtType":       this.userData.gtData.gtype
-            };
-            this.checkOutTransactionService.getDateOfExpectedReturnForCheckOut(params).subscribe(data => {
-                this.domain.dateOfExpectedReturn = data.dateOfExpectedReturn ? new Date(data.dateOfExpectedReturn) : null;
-                this.resetScreenData();
-                this.domain.dispatchEvent('DATE_OF_EXPECTED_RETURN');
-            });
-        }
     }
 
     getCurrentLoggedInUserData(): void {
@@ -374,14 +350,14 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 "employee":                this.domain.header.loginId,
                 "warningAccepted":         warningAccepted,
                 "businessUnit":            this.userData.businessUnit,
-                "employeeScreenInfo":      this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
-                "supplierScreenInfo":      this.domain.screenName == "OutToSupplier" ? this.domain.outToSupplierInfo : null,
-                "customerScreenInfo":      this.domain.screenName == "OutToCustomer" ? this.domain.outToCustomerInfo : null,
+                "employeeScreenInfo":      this.domain.screenName == "OutByEmployee" ? lodash.cloneDeep(this.domain.outByEmployeeInfo) : null,
+                "supplierScreenInfo":      this.domain.screenName == "OutToSupplier" ? lodash.cloneDeep(this.domain.outToSupplierInfo) : null,
+                "customerScreenInfo":      this.domain.screenName == "OutToCustomer" ? lodash.cloneDeep(this.domain.outToCustomerInfo) : null,
                 "transferScreenInfo":      this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo : null,
                 "continueCheckOut":        contDespiteFails,
                 "assetValidationAccepted": assetValidationAccepted
             };
-
+            this.formatDatesToString(params);
             let response: Observable<GtTransactionOutResponseDTO> = this.checkOutTransactionDataResponse(params);
             if (response) {
                 response.subscribe(data => {
@@ -400,14 +376,23 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                             this.domain.toolListForLabelPrinting.push(...tools);
                         }
                         this.removeTransactionFromCheckOut();
-                        if (data.dateSent && data.dateOfExpectedReturn) {
-                            this.domain.transactionDate = frmtDateToDate(data.dateSent);
-                            this.domain.dateOfExpectedReturn = frmtDateToDateWithoutTime(data.dateOfExpectedReturn);
-                        }
-                        this.resetScreenData(lodash.size(this.domain.originalTreeListData) > 0);
+                        this.resetDatesAndScreenData(lodash.size(this.domain.originalTreeListData) > 0);
                     }
                 });
             }
+        }
+    }
+
+    formatDatesToString(params: SaveGtTransactionOutRequestDTO) {
+        if (this.domain.screenName == "OutByEmployee") {
+            params.employeeScreenInfo.dateTaken = params.employeeScreenInfo.dateTaken ? dateToFrmtDateDetailedWithoutAmPm(params.employeeScreenInfo.dateTaken) : null;
+            params.employeeScreenInfo.dateOfExpectedReturn = params.employeeScreenInfo.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(params.employeeScreenInfo.dateOfExpectedReturn) : null;
+        } else if (this.domain.screenName == "OutToSupplier") {
+            params.supplierScreenInfo.dateSent = params.supplierScreenInfo.dateSent ? dateToFrmtDateDetailedWithoutAmPm(params.supplierScreenInfo.dateSent) : null;
+            params.supplierScreenInfo.dateOfExpectedReturn = params.supplierScreenInfo.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(params.supplierScreenInfo.dateOfExpectedReturn) : null;
+        } else if (this.domain.screenName == "OutToCustomer") {
+            params.customerScreenInfo.dateSent = params.customerScreenInfo.dateSent ? dateToFrmtDateDetailedWithoutAmPm(params.customerScreenInfo.dateSent) : null;
+            params.customerScreenInfo.dateOfExpectedReturn = params.customerScreenInfo.dateOfExpectedReturn ? dateToFrmtDateDetailedWithoutAmPm(params.customerScreenInfo.dateOfExpectedReturn) : null;
         }
     }
 
@@ -485,8 +470,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
         this.domain.outToSupplierInfo.activateSuppBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode;
         this.domain.outToSupplierInfo.dateOfShipperDocument = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToSupplierInfo.dateOfShipperDocument);
-        this.domain.outToSupplierInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToSupplierInfo.dateSent);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToSupplierInfo.dateOfExpectedReturn);
+        this.domain.outToSupplierInfo.dateSent = dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateSent);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateOfExpectedReturn);
         return true;
     }
 
@@ -503,9 +488,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             return false;
         }
         this.domain.outToCustomerInfo.dateOfShipperDocument = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfShipperDocument, true);
-        this.domain.outToCustomerInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateSent, true);
+        this.domain.outToCustomerInfo.dateSent = dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateSent);
         this.domain.outToCustomerInfo.shipperAuthDate = frmtDateToDateWithoutTime(dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.shipperAuthDate, true));
-        this.domain.outToCustomerInfo.dateOfExpectedReturn = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfExpectedReturn, true);
+        this.domain.outToCustomerInfo.dateOfExpectedReturn = dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateOfExpectedReturn);
         return true;
     }
 
@@ -716,37 +701,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.checkOutCanceled = true;
         this.domain.dispatchEvent('GT_CANCEL_TRANSACTION_CHECK_OUT')
         this.resetScreenData();
-    }
-
-    resetScreenData(commentEditable: boolean = false): void {
-        this.domain.byEmpCommentEditable = commentEditable;
-        this.domain.bySuppCommentEditable = commentEditable;
-        this.domain.byCustCommentEditable = commentEditable;
-        this.domain.byTransCommentEditable = commentEditable;
-
-        this.domain.outByEmployeeInfo = {};
-        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.outByEmployeeInfo.commentsText = "";
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-
-        this.domain.outToSupplierInfo = {};
-        this.domain.outToSupplierInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.outToSupplierInfo.commentsText = "";
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-        this.domain.outToSupplierInfo.poReleaseNum = 0;
-        this.domain.supplierName = null;
-
-        this.domain.outToCustomerInfo = {};
-        this.domain.outToCustomerInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.outToCustomerInfo.dateOfShipperDocument = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.outToCustomerInfo.commentsText = "";
-        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-        this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
-
-        this.domain.outToTransferInfo = {};
-        this.domain.outToTransferInfo.commentsText = "";
-        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.dispatchEvent("GT_SCREEN_RESET");
     }
 
     getAssetStatusList(): void {
