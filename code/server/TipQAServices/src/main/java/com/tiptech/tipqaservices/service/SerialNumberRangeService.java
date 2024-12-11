@@ -326,6 +326,21 @@ public class SerialNumberRangeService {
             }
         }
 
+        if (isSuccessful) {
+            for (String serial : serials) {
+                if (serial.length() > 40) {
+                    errMessage = "SERIAL_IS_TOO_LONG";
+                    messageCode = 0;
+                    messageText = errMessage;
+                    errorSerial = serial;
+                    errorPattern = null;
+                    isSuccessful = false;
+                    break;
+                }
+            }
+        }
+
+
         if ( isSuccessful ) {
             responseDTO.setSerialNumbers( serials );
         } else {
