@@ -214,21 +214,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.initializeVariables();
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
             this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-            if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                if (!lodash.isEqual(this.operationRecord, {})) {
-                    //WR-2019-MFG-PLAN-0025.15
-                    if (this.operationRecord.planApprovalStatus != "NEW") {
-                        this.screenIsViewOnly = true;
-                    } else {
-                        if (!objectIsEmpty(this.mdManufacturingPlanDomain) && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-                            this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
-                            && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
-                        }
-                    }
-                    this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
-                    this.screenIsViewOnly = this.screenIsViewOnly  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
-                }
-            }
             this.disableEditPieceLevelData = true;
           //  this.initializeCustomVariable();
             this.loadElements();
@@ -268,6 +253,20 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
+        }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!lodash.isEqual(this.operationRecord, {})) {
+                if (this.operationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                } else {
+                    if (!objectIsEmpty(this.mdManufacturingPlanDomain) && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
+                        && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
+                    }
+                }
+                this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
+                this.screenIsViewOnly = this.screenIsViewOnly  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
+            }
         }
     }
 
