@@ -89,7 +89,7 @@ export class GridHelper extends TipDxListHelper{
                 "alignment": 'center',
                 "dataField": field,
                 "dataType":  type,
-                "caption":   display,
+                "caption":   display
             };
             gridColumns.push(column);
             ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});             
@@ -272,6 +272,14 @@ export class GridHelper extends TipDxListHelper{
                 gridHelper.flashSelectedGridConfig();
             }
         }
+    }
+
+    static scrollToTopAndSelectFirstRecord(gridComponent: GridComponent): void {
+        setTimeout(() => {
+            gridComponent.getGridInstance().getScrollable().scrollTo(0);
+            gridComponent.getGridInstance().selectRowsByIndexes([0]);
+            gridComponent.getGridInstance().refresh();
+        }, 1000);
     }
 
     static processSortSelectors(optionValue) {
