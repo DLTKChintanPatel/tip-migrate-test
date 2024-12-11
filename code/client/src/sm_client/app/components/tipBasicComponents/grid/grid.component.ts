@@ -266,6 +266,12 @@ export class GridComponent implements OnInit, OnChanges {
 		let config: TipGridConfig<T> = {
 			...GridComponent.getGridDefaultConfig<T>(gridContainer, false),
 			"dataSource": dataSource,
+			"columnAutoWidth": true,
+        	"wordWrapEnabled": true,
+			"editing": {
+				"mode": 'row'
+			},
+			"height": 500,
 			"remoteOperations": {
 				"paging": true,
 				"filtering": true,
@@ -312,13 +318,13 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 
 		if (isListGrid) {
-			config = { ...config, ...this.getPaginatedListGridSelectionConfigs<T>(params, config.onContentReady) };
+			config = { ...config, ...this.getPaginatedListGridSelectionConfigs<T>(config.onContentReady) };
 		}
 
 		return config;
 	}
 
-	getPaginatedListGridSelectionConfigs<T>(params: TipGridConfigPreparationParams, superOnContentReady: Function): TipGridConfig<T> {
+	getPaginatedListGridSelectionConfigs<T>(superOnContentReady: Function): TipGridConfig<T> {
 		const gridConfig: TipGridConfig<T> = {
 			"onRowClick": (e) => this.paginatedListGridRowClickHandler(e),
 			"onSelectionChanged": (e) => this.paginatedListGridSelectionChangeHandler(e),
@@ -362,6 +368,7 @@ export class GridComponent implements OnInit, OnChanges {
 					if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
 						this.selectGridCurrentPageRowsByIndex([e.rowIndex], false, false);
 					}
+					this.rowClickTracker = {};
 				}, 350);
 			}
 		}
@@ -397,7 +404,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 		let currentPageSelectedRowIndexes = this.getSelectedRowsInPage(currentPageIndex);	
 
-		if (currentPageSelectedRowIndexes.length > 0) {
+		if (!listNullOrEmpty(currentPageSelectedRowIndexes)) {
 			currentPageSelectedRowIndexes.push(...selectedRowIndexes);
 		} else {
 			currentPageSelectedRowIndexes = [...selectedRowIndexes];
