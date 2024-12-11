@@ -117,7 +117,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
 
     getEndOfMonthIfConfigured(calDueDate: Date): Date {
         if(this.domain.gtSetup.calcCalibFreqEndOfMonth == 'T') {
-            return moment(calDueDate).endOf('month').startOf('day').toDate();
+            return moment(calDueDate).endOf('month').startOf('day').add(1, 'hour').toDate();
         } else {
             return calDueDate;
         }
