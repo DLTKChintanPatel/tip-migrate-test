@@ -38,7 +38,6 @@ import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-w
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { UserSkillLevelAccessInfo } from '../../common/dataservice/dto/userSkillLevelAccessInfo.model';
-import angular from 'angular';
 import { SupervisorAuthenticateRequestDTO } from '../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
@@ -2118,9 +2117,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     focusSpecificTabOfShopDataModal(shopDataOpenedFromGroupManagement): void {
         if (shopDataOpenedFromGroupManagement) {
-            angular.element('#mtffresult').trigger('click');
+            $('#mtffresult').trigger('click');
         } else {
-            angular.element('#mtffopnote').trigger('click');
+            $('#mtffopnote').trigger('click');
         }
     }
 
@@ -2688,17 +2687,17 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     fullScreenModal() {
-        if (angular.element('#pageContent').hasClass("no-margin")) {
-            angular.element("#stickySidebar").show();
-            angular.element("#shopFloorUiTop").show();
-            angular.element('#pageContent').removeClass("no-margin");
+        if ($('#pageContent').hasClass("no-margin")) {
+            $("#stickySidebar").show();
+            $("#shopFloorUiTop").show();
+            $('#pageContent').removeClass("no-margin");
             if (!this.currentStateName.includes("app.shopfloorexecution.sfelist") && !this.currentStateName.includes("app.shopfloorexecution.sfeoperations")) {
                 this.showFirstPane();
             }
         } else {
-            angular.element("#stickySidebar").hide();
-            angular.element("#shopFloorUiTop").hide();
-            angular.element('#pageContent').addClass("no-margin");
+            $("#stickySidebar").hide();
+            $("#shopFloorUiTop").hide();
+            $('#pageContent').addClass("no-margin");
             this.hideFirstPane();
         }
     }
@@ -4989,7 +4988,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else if (e.column && e.column.dataField === "issuedQuantity" && e.data.suppressMatAllocToHost === "F" && this.userData.businessUnitObj.materialTransaction == 'T') {
                 e.cancel = true;
             }
-            if (this.isTcLowerUpdated && !angular.equals(e.data, this.currentLowerRecord)) {
+            if (this.isTcLowerUpdated && !lodash.isEqual(e.data, this.currentLowerRecord)) {
                 e.cancel = true;
             }
             if (e.column && e.column.dataField == 'llSerialNumber' && this.isTraceabilityReadOnly(e.data)) {
@@ -5073,7 +5072,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             for (let i = 0; i < keys.length; i++) {
                 tempData[keys[i]] = e.newData[keys[i]];
             }
-            if (!angular.equals(tempData, this.currentLowerRecord)) {
+            if (!lodash.isEqual(tempData, this.currentLowerRecord)) {
                 if (tempData.issuedQuantity != e.oldData.issuedQuantity) {
                     if (!this.issuedQuantityMap.has(e.oldData.id)) {
                         this.issuedQuantityMap.set(e.oldData.id, {
@@ -11180,7 +11179,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     selectInput(id) {
         setTimeout(() => {
-            angular.element('#' + id).select();
+            $('#' + id).select();
         }, 50);
     }
 
@@ -11537,8 +11536,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return super.loadUILayout(params).then(result => {
             if (result && result.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
-            } else if (result && angular.isString(result.layoutObject)) {
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
+            } else if (result && lodash.isString(result.layoutObject)) {
+                let uiLayoutObj = JSON.parse(result.layoutObject);
                 if (uiLayoutObj) {
                     this.lowerLevelView = uiLayoutObj.lowerLevelView;
                     return this.getCustomElementsForLowerLevel();
@@ -11848,7 +11847,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 let lastSelectedRow = this.selectedActionItem;
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes([0]);
                     let rowData = e.component.getSelectedRowsData()[0];
                     if (rowData) {

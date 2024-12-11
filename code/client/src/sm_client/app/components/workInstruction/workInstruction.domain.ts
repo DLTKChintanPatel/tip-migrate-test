@@ -10,7 +10,7 @@ import { RoutingListDTO } from "../../common/dataservice/dto/routingListDTO.mode
 import { WorkOrderQueryResult } from "../../common/dataservice/dto/workOrderQueryResult.model";
 import DataSource from "devextreme/data/data_source";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import angular from 'angular';
+import lodash from 'lodash';
 
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
@@ -202,7 +202,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         //this.setTiCreateObj(null);
     }
     addData ( tiData ) {
-        TIC.set( this, angular.merge( TIC.get( this ), tiData ) );
+        TIC.set( this, lodash.merge( TIC.get( this ), tiData ) );
         this.dumpToLog();
     }
     getData () {
