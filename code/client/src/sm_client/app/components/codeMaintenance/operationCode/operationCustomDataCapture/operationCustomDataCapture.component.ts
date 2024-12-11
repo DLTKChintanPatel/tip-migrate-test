@@ -44,6 +44,7 @@ import {
     AssetFamilyFindFormComponent
 } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { Column } from 'devextreme/ui/data_grid';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -253,6 +254,20 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!lodash.isEqual(this.operationRecord, {})) {
+                if (this.operationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                } else {
+                    if (!objectIsEmpty(this.mdManufacturingPlanDomain) && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
+                        && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
+                    }
+                }
+                this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
+                this.screenIsViewOnly = this.screenIsViewOnly  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
+            }
+        }
     }
 
     getOperationTimeLapseDataList (customDataCaptureView) {
@@ -379,8 +394,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
     }
 
-    saveOperationData() {
-        let d = $.Deferred();
+    saveOperationData(): Promise<void> {
         if (this.operationRecord && this.operationRecord.operationCode) {
             if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
                 this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
@@ -395,7 +409,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     "operationCodeToDefectCodeList":  [],
                     "requiredToolsList":              this.requiredToolsList
                 };
-                return this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params).subscribe(data => {
+                return firstValueFrom(this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params)).then(data => {
                     if (data.message == "NO_DATA_CHANGES") {
                         console.log("No data changes for the operation");
                     } else if ( data.message ) {
@@ -412,12 +426,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     }
                 });
             } else {
-                d.resolve([]);
-                return d.promise;
+                return Promise.resolve();
             }
         } else {
-            d.resolve([]);
-            return d.promise;
+            return Promise.resolve();
         }
     }
 

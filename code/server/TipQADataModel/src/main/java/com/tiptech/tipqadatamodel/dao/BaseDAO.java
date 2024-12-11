@@ -794,4 +794,16 @@ public class BaseDAO {
         String lowerInput = input.toLowerCase();
         return lowerInput.startsWith("and ") || lowerInput.startsWith("or ");
     }
+
+    public String getCaseSensitiveCollation() {
+        return isMSSQLDatabase() ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : " ";
+    }
+
+    public String getNolockString() {
+        return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
+    }
+
+    public boolean isMSSQLDatabase() {
+        return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+    }
 }
