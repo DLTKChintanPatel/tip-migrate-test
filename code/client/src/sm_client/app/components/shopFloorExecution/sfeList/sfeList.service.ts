@@ -248,6 +248,11 @@ export class SfeListService {
                 "dataField": 'planRevision',
                 "caption":   lang["MFG_PLAN_REVISION"],
             },
+            {
+                "alignment": 'center',
+                "dataField": 'nextWorkCenter',
+                "caption":   lang["NEXT_WORK_CENTER"],
+            },
         ];
 
         return columns;
@@ -581,7 +586,13 @@ export class SfeListService {
                 "calculateCellValue": (rowData) => {
                     return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
                 },
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextWorkCenter',
+                "caption":   lang["NEXT_WORK_CENTER"],
+            },
+            
         ];
         return columns;
     }
@@ -745,7 +756,7 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'stepQty',
                 "caption":   lang['STEP_QUANTITY']
-            }
+            },
         ];
         return columns;
     }
@@ -1215,6 +1226,11 @@ export class SfeListService {
                 "calculateCellValue": (rowData) => {
                     return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
                 },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextWorkCenter',
+                "caption":   lang["NEXT_WORK_CENTER"],
             },
         ];
         return columns;

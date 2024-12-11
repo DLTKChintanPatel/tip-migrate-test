@@ -262,3 +262,17 @@
         </div>
     </div>
 </div>
+
+<!-- License warning model -->
+<div class="modal" id="licenseWarnOk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" data-keyboard="false" (keydown)="licenseHandleKeydown($event)">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{licenseWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='transferButton19' type="button" class="btn btn-primary" (click)="licenseWarnOkClicked()" attr.title="{{vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+            </div>
+        </div>
+    </div>
+</div>

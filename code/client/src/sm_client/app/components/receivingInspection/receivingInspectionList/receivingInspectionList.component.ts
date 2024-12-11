@@ -230,7 +230,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "store":    this.domain.receivingInspectionListData,
             "paginate": false
         });
-        this.domain.currentSelectedRI = item ?? {};
+        this.domain.currentSelectedRI = item.payload ?? {};
         this.dataGrid.getGridInstance().refresh();
         setTimeout(() => {
             this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
@@ -889,7 +889,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     updateCustomColumnNames(): void {
-        this.domain.receivingInspectionListData[0].additionalFields.forEach(field => {
+        this.domain.receivingInspectionListData[0]?.additionalFields?.forEach(field => {
             if(field.name == 'CUSTOM1' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom1Label)) {
                 field.displayName = this.domain.riSetup.custom1Label;
             } else if(field.name == 'CUSTOM2' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom2Label)) {

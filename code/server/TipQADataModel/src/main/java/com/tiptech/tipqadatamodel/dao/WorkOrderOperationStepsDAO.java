@@ -364,10 +364,8 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
     }
 
     public GWorkOrderOperationSteps getWorkOrderOperationStepsByPk(long GWorkOrderOperStepsPk) {
-        logger.error("TWJ-8760: Starting  getWorkOrderOperationStepsByPk ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "GWorkOrderOperStepsPk", GWorkOrderOperStepsPk));
-        logger.error("TWJ-8760: End of getWorkOrderOperationStepsByPk ");
         return querySingle(GWorkOrderOperationSteps.class, conditions);
     }
 

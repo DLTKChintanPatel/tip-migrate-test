@@ -27,7 +27,7 @@
                     <tip-date-field
                         (onValueChanged)="valueChanged()"
                         className="form-control"
-                        type="datetime"
+                        type="date"
                         inputId="calDueDatebyEmployee"
                         [(value)]="currentSelectedRecord.calDueDate"
                         [readOnly]=true
@@ -166,7 +166,7 @@
                         <!-- <input type="date" id="dateSent" class="form-control" [(ngModel)]="domain.outToCustomerInfo.dateSent"
                             (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:9')" > -->
                         <tip-date-field
-                            type="date"
+                            type="datetime"
                             inputId="dateSent"
                             className="form-control"
                             [(value)]="domain.outToCustomerInfo.dateSent"
@@ -201,7 +201,7 @@
                         <!-- <input id="dateOfExpectedReturnForUI" type="date"  class="form-control"  [(ngModel)]="domain.outToCustomerInfo.dateOfExpectedReturn" > -->
                         <tip-date-field
                             inputId="dateOfExpectedReturnForUI"
-                            type="date"
+                            type="datetime"
                             className="form-control"
                             [(value)]="domain.outToCustomerInfo.dateOfExpectedReturn"
                             max="2999-12-31"

@@ -4561,7 +4561,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        editorConfig.readOnly = this.isScreenViewOnly || (this.domain.snPwadmin && this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
+        editorConfig.readOnly = this.isModelKeyDataFieldDisable() || (this.domain.snPwadmin && this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
         // editorConfig.bindingOptions = {
         //     "value":    'vm.modifyTcRecord.upperLevelComments',
         //     // "readOnly": 'vm.isScreenViewOnly  || vm.domain.snPwadmin.allowModifyKeyDataConfig != "T"',
@@ -6169,6 +6169,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.domain.tcLowerLevelListCopy = lodash.cloneDeep(this.domain.tcLowerLevelList);
         this.domain.currentLowerRecord = this.domain.tcLowerLevelList.find(row => row.llsn == this.domain.currentLowerRecord?.llsn);
         this.populateDataSource();
+    }
+
+    isModelKeyDataFieldDisable(): boolean {
+        return this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'E';
     }
 }
 

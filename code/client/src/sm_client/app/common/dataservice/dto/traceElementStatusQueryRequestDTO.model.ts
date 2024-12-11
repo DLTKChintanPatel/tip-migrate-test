@@ -38,4 +38,5 @@ export interface TraceElementStatusQueryRequestDTO extends BaseRequestDTO, BaseI
     dateReleasedTo?: string;
     dateCompSchedFrom?: string;
     dateCompSchedTo?: string;
+    nextWorkCenter?: string;
 }
