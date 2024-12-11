@@ -232,7 +232,7 @@ public class SerialNumberRangeService {
                 }
             }
         }
-        if (isSuccessful && req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) {
+        if (isSuccessful && ( isNull(req.getQuantity()) || (req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) )) {
             errMessage = "SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY";
             messageCode = 0;
             messageText = errMessage;
