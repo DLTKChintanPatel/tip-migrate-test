@@ -82,6 +82,7 @@ public class SFETraceableItemDTO {
     private long routeNumber;
 
     private String projectDesc;
+    private String nextWorkCenter;
 
     public SFETraceableItemDTO () {
     }
@@ -528,6 +529,14 @@ public class SFETraceableItemDTO {
 
     public String getProjectDesc() {
         return projectDesc;
+    }
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
     }
 
     public void setProjectDesc(String projectDesc) {

@@ -680,7 +680,8 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         "      BUSINESS_UNIT, R_STATUS, CA_INCLUDE_LATE_TASKS, RI_DATE_SCHEDULED, RI_DATE_PROMISED,  \n" +
         "      RI_DATE_MRP, PO_DATE_SCHEDULED, PO_DATE_PROMISED, PO_DATE_MRP, PO_NULL_DATE_ONTIME, \n" +
         "      D_RI_DEL, D_PO_DEL, Q_QUAL_ANALYSIS, Q_NC, R_PO_DEL, R_QUAL_ANALYSIS, R_NC, \n" +
-        "      PO_WINDOW_OR_SCALE, PO_EARLY_SHIP_DAYS, PO_LATE_SHIP_DAYS, NC_WEIGHT_PIECES)  \n" +
+        "      PO_WINDOW_OR_SCALE, PO_EARLY_SHIP_DAYS, PO_LATE_SHIP_DAYS, NC_WEIGHT_PIECES, \n" +
+        "      NCP_WEIGHT_LOTS, NCR_WEIGHT_LOTS, BIDCALC_USE_RATE)  \n" +
         "      values (:SR_CATEGORY, :SR_CATEGORY_DESC, :SR_CATEGORY_REV, :REVISED_BY,  \n" +
         "      :REVISION_DATE, :VENDOR_TYPE_VALIDATE, :COMMODITY_VALIDATE,  \n" +
         "      :CAPABILITY_VALIDATE, :PN_VALIDATE, :USE_NC_CCA_CODE, :USE_CA_CCA_CODE,  \n" +
@@ -699,19 +700,20 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         "      :BUSINESS_UNIT, :R_STATUS, :CA_INCLUDE_LATE_TASKS, :RI_DATE_SCHEDULED, :RI_DATE_PROMISED,  \n" +
         "      :RI_DATE_MRP, :PO_DATE_SCHEDULED, :PO_DATE_PROMISED, :PO_DATE_MRP, :PO_NULL_DATE_ONTIME, \n" +
         "      :D_RI_DEL, :D_PO_DEL, :Q_QUAL_ANALYSIS, :Q_NC, :R_PO_DEL, :R_QUAL_ANALYSIS, :R_NC, \n" +
-        "      :PO_WINDOW_OR_SCALE, :PO_EARLY_SHIP_DAYS, :PO_LATE_SHIP_DAYS, :NC_WEIGHT_PIECES)  \n");
+        "      :PO_WINDOW_OR_SCALE, :PO_EARLY_SHIP_DAYS, :PO_LATE_SHIP_DAYS, :NC_WEIGHT_PIECES, \n" +
+        "      :NCP_WEIGHT_LOTS, :NCR_WEIGHT_LOTS, :BIDCALC_USE_RATE)  \n");
 
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SR_CATEGORY", "DEFAULT");
-        query.setParameter("SR_CATEGORY_DESC", "Default Category ");
+        query.setParameter("SR_CATEGORY_DESC", "Default Supplier Category");
         query.setParameter("SR_CATEGORY_REV", 1);
         query.setParameter("REVISED_BY", "system");
         query.setParameter("REVISION_DATE", dateUtils.getCurrentUTCDate());
         query.setParameter("VENDOR_TYPE_VALIDATE", "O");
         query.setParameter("COMMODITY_VALIDATE", "O");
         query.setParameter("CAPABILITY_VALIDATE", "O");
-        query.setParameter("PN_VALIDATE", "l");
+        query.setParameter("PN_VALIDATE", "L");
         query.setParameter("USE_NC_CCA_CODE", "F");
         query.setParameter("USE_CA_CCA_CODE", "T");
         query.setParameter("CA_ALLOW_NEGATIVE", "T");
@@ -721,7 +723,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("QUAL_USES_DATE_REC", "F");
         query.setParameter("USE_WORK_DAYS", "T");
         query.setParameter("CA_STATUS_RATE", "CLS");
-        query.setParameter("SR_CERT_FROM_SM_PN", "S");
+        query.setParameter("SR_CERT_FROM_SM_PN", "B");
         query.setParameter("VALUE_FOR_NO_MONTH", Long.valueOf(100));
         query.setParameter("RECALC_CA_DATE_REQ", "F");
         query.setParameter("DATE_FOR_DELIVERY", "P");
@@ -738,7 +740,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("USE_IN_SKIP_LOT", "F");
         query.setParameter("SKIP_LOT_USE_RATING", "Q12");
         query.setParameter("LOW_RATING_DISABLE_SKIP_LOT", "F");
-        query.setParameter("LOW_RATING_RESET_QUAL_LOTS", "F");
+        query.setParameter("LOW_RATING_RESET_QUAL_LOTS", "T");
         query.setParameter("PART_STATUS_EFFECTIVE_FROM", "T");
         query.setParameter("PART_STATUS_EFFECTIVE_TO", "T");
         query.setParameter("SUPL_STAT_FOR_CALC", "A");
@@ -763,7 +765,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("R_STATUS", "A");
         query.setParameter("CA_INCLUDE_LATE_TASKS", "F");
         query.setParameter("RI_DATE_SCHEDULED", "F");
-        query.setParameter("RI_DATE_PROMISED", "F");
+        query.setParameter("RI_DATE_PROMISED", "T");
         query.setParameter("RI_DATE_MRP", "F");
         query.setParameter("PO_DATE_SCHEDULED", "F");
         query.setParameter("PO_DATE_PROMISED", "F");
@@ -780,6 +782,9 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("PO_EARLY_SHIP_DAYS", Long.valueOf(999));
         query.setParameter("PO_LATE_SHIP_DAYS", Long.valueOf(3));
         query.setParameter("NC_WEIGHT_PIECES", Long.valueOf(100));
+        query.setParameter("NCP_WEIGHT_LOTS", 0L);
+        query.setParameter("NCR_WEIGHT_LOTS", 0L);
+        query.setParameter("BIDCALC_USE_RATE", "O12");
         query.executeUpdate();
     }
     

@@ -1,4 +1,3 @@
-import angular from "angular";
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
 import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
@@ -197,7 +196,7 @@ export class TipDxListHelper {
         //Update the map with changed configuration
         this.configListMap.delete(newConfig.configPk)
         this.configListMap.set(newConfig.configPk, newConfig);
-        this.selectedLayoutConfig = angular.copy(newConfig);
+        this.selectedLayoutConfig = lodash.cloneDeep(newConfig);
 
         this.configList = this.configList.filter((x) => {
             if (x.value !== newConfig.configPk) {
@@ -352,7 +351,7 @@ export class TipDxListHelper {
                 }
             }
         }
-        this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+        this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
     }
 
     onValueChangedGridConfig(selectedValue) {
@@ -372,7 +371,7 @@ export class TipDxListHelper {
                     this.securityGroups[securityGroup] = isEnabled;
                 }
             }
-            this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+            this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
             //Get the grid config from map
             if(this.instance instanceof dxPivotGrid) {
                 this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata)
