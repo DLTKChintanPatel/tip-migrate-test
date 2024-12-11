@@ -31,9 +31,8 @@
       "./node_modules/devextreme"
     ],
     "types": [
-      "angular",
       "wicg-file-system-access",
-	  "jquery"
+	    "jquery"
     ], 
     "lib": [
       "ESNext",
