@@ -79,7 +79,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         if ( this.domain.record ) {
             this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
             this.domain.record.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.reviewText );
-            if (!(this.readOnly || this.inspectionLevelDisable) && isNullOrEmpty(this.domain.record.inspectionLevel)) {
+            if (!this.inspectionLevelDisable && isNullOrEmpty(this.domain.record.inspectionLevel)) {
                 this.showMessageBox("ENTER_VALID_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus('inspectionLevel');
                 }); 
