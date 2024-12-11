@@ -2273,7 +2273,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING') \n")
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("GROUP BY \n")
-                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID;");
+                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
@@ -2312,7 +2312,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("   AND planAppr.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN (:approvalGroups) \n")
                 .append("GROUP BY \n")
-                .append("   planAppr.APPROVEDBY;");
+                .append("   planAppr.APPROVEDBY");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
@@ -2345,7 +2345,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_ITEM = 'WORK ORDER' \n")
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("GROUP BY \n")
-                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID;");
+                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
@@ -2365,7 +2365,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("   AND planAppr.BUSINESS_UNIT = :businessUnit \n")
                 .append("GROUP BY \n")
-                .append("   planAppr.APPROVEDBY;");
+                .append("   planAppr.APPROVEDBY");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
