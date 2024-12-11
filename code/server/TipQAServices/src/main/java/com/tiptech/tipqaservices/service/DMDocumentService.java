@@ -2864,7 +2864,6 @@ public class DMDocumentService {
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         dmDocument.setWhoResp(req.getNewDmWhoResp());
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(req.getNewDmWhoResp(), dmDocument.getBusinessUnit());
-        dmDocument.setDeptNumber(acIdsBum != null ? acIdsBum.getDeptNum(): null);
 
         dmDocument.setRevision(dmDocument.getRevision() + 1);
         DmType dmType = dmTypeDAO.getDmType(businessUnits, dmDocument.getDmTypeCode());
