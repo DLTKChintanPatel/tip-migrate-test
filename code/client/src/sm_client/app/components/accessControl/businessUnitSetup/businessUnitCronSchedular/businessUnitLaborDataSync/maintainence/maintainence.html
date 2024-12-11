@@ -44,6 +44,13 @@
                     <span class="slider round"></span>
                 </label>
                 <label>{{vari[0].ERRORS}}</label>
+
+                <label class="switch">
+                    <input id="showAll" type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleSwitchToShowRecords('SHOWALL')" 
+                        [checked]="showAllRecords" />
+                    <span class="slider round"></span>
+                </label>
+                <label>{{vari[0].SHOW_ALL}}</label>
             </div>
         </div>
     </div>

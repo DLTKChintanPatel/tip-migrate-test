@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -19,7 +20,7 @@ public class ChProductStd  extends DomainBase {
      private String returnAuthNumber;
      private String orgSalesOrderNumber;
      private String orgSalesLineItemNumber;
-     private Long value;
+     private BigDecimal value;
      private Long quantityShipped;
      private String invoiceDocNumber;
      private String customerQarNumber;
@@ -39,7 +40,7 @@ public class ChProductStd  extends DomainBase {
         this.revision = revision;
         this.chLetter = chLetter;
     }
-    public ChProductStd(long chProductStdPk, long chsn, String businessUnit, String project, String contract, String returnAuthNumber, String orgSalesOrderNumber, String orgSalesLineItemNumber, Long value, Long quantityShipped, String invoiceDocNumber, String customerQarNumber, String whoModified, Date dateModified, long revision, String chLetter) {
+    public ChProductStd(long chProductStdPk, long chsn, String businessUnit, String project, String contract, String returnAuthNumber, String orgSalesOrderNumber, String orgSalesLineItemNumber, BigDecimal value, Long quantityShipped, String invoiceDocNumber, String customerQarNumber, String whoModified, Date dateModified, long revision, String chLetter) {
        this.chProductStdPk = chProductStdPk;
        this.chsn = chsn;
        this.businessUnit = businessUnit;
@@ -114,13 +115,15 @@ public class ChProductStd  extends DomainBase {
     public void setOrgSalesLineItemNumber(String orgSalesLineItemNumber) {
         this.orgSalesLineItemNumber = orgSalesLineItemNumber;
     }
-    public Long getValue() {
+
+    public BigDecimal getValue() {
         return this.value;
     }
-    
-    public void setValue(Long value) {
+
+    public void setValue(BigDecimal value) {
         this.value = value;
     }
+
     public Long getQuantityShipped() {
         return this.quantityShipped;
     }

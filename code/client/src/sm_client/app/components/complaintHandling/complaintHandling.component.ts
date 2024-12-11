@@ -1,4 +1,4 @@
-import angular from "angular";
+
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import Query from "devextreme/data/query"
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -919,17 +919,17 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     fullScreenModal():  void {
-        if (angular.element('#pageContent').hasClass("no-margin")) {
-            angular.element("#stickySidebar").show();
-            angular.element("#shopFloorUiTop").show();
-            angular.element('#pageContent').removeClass("no-margin");
+        if ($('#pageContent').hasClass("no-margin")) {
+            $("#stickySidebar").show();
+            $("#shopFloorUiTop").show();
+            $('#pageContent').removeClass("no-margin");
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
                 // showFirstPane("ShopFloorSplitter"); // need to work
             }
         } else {
-            angular.element("#stickySidebar").hide();
-            angular.element("#shopFloorUiTop").hide();
-            angular.element('#pageContent').addClass("no-margin");
+            $("#stickySidebar").hide();
+            $("#shopFloorUiTop").hide();
+            $('#pageContent').addClass("no-margin");
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
                 // hideFirstPane("ShopFloorSplitter");
             }
@@ -1647,7 +1647,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (this.canSaveKeyData()) {
             for (let i = 0; i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
-                    this.keyDataCurrentData[i] = angular.copy(this.keyDataModifiedRow);
+                    this.keyDataCurrentData[i] = lodash.cloneDeep(this.keyDataModifiedRow);
                 }
             }
             this.keyDataModified = false;

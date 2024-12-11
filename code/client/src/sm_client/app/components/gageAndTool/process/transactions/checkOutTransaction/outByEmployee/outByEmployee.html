@@ -151,7 +151,7 @@
                         [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
                         (focus)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')" > -->
                         <tip-date-field
-                            type="date"
+                            type="datetime"
                             inputId="datetime-local"
                             className="form-control"
                             [(value)]="domain.outByEmployeeInfo.dateTaken"
@@ -171,7 +171,7 @@
                         <!-- <input type="date" id="dateOfExpectedReturnForUI" class="form-control" [(ngModel)]="domain.outByEmployeeInfo.dateOfExpectedReturn"
                         (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')" > -->
                         <tip-date-field
-                            type="date"
+                            type="datetime"
                             inputId="dateOfExpectedReturnForUI"
                             className="form-control"
                             [(value)]="domain.outByEmployeeInfo.dateOfExpectedReturn"
