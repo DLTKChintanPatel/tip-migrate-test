@@ -103,6 +103,17 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_WORK_CENTER}}" >{{vari[0].NEXT_WORK_CENTER}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 has-feedback">
+                        <input id='traceableElementTransactionsQuery10' type="text" class="form-control"  list="workCenterMRUList" [(ngModel)]="domain.queryData.nextWorkCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_WORK_CENTER, 'NEXT_WORK_CENTER', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:52')"><span (click)="openNextWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="workCenterMRUList">
+                            <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                        </datalist>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-6">
                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].FACTORY_CODE}}" >{{vari[0].FACTORY_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
@@ -581,3 +592,4 @@
 <tip-defect-code-find-form *ngIf="defectCodeFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-nonconformance-find-form [lang]="vari[0]" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
+<tip-work-center-find-form #nextWorkCenterFindFormComponentId *ngIf="nextWorkCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="nextWorkCenterFindFormGridClickOK($event)"></tip-work-center-find-form>

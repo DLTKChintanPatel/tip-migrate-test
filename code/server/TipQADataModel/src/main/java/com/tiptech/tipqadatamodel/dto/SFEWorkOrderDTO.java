@@ -127,6 +127,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private boolean dataCapture;
     private Long changeCommentsMtsn;
     private Long attachGrpChangeComments;
+
+    private String nextWorkCenter;
     
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
@@ -892,5 +894,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setAttachGrpChangeComments(Long attachGrpChangeComments) {
         this.attachGrpChangeComments = attachGrpChangeComments;
+    }
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
     }
 }

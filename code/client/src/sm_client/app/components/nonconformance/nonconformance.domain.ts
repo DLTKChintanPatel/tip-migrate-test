@@ -190,16 +190,18 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
 	
-	loadOptions?:  Map<string, string> | { [key: string]: string };
+    loadOptions?:  Map<string, string> | { [key: string]: string };
     currentPageIndex?: number;
     pageSize?: number;
     selectedRowKeys?: any[] = [];
     lastSelectedRowData?: any;
     pageCount?: number;
     totalCount?: number;
-	isPivotGridUpdated?: boolean;
-	gridStateInfo?: TipPaginatedGridStateInfo;
+    isPivotGridUpdated?: boolean;
+    gridStateInfo?: TipPaginatedGridStateInfo;
     ncListForDownload: NcSQMListDTO[];
+    copyNcTaskPlan: boolean = false;
+
 
     constructor () {
         super();
@@ -245,7 +247,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
         this.ncType = {};
-		this.selectedListRow = {};
+	this.selectedListRow = {};
 
     }
 

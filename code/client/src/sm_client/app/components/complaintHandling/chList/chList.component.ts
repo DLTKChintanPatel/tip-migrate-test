@@ -136,11 +136,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.queryButton = false;
 
         this.addCol = {};
-        this.addCol.radio = {
-            "model":  "SUM",
-            "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
-            "radio2": { "val": "DET", "display": "DETAIL", "check": false }
-        };
+        this.addCol.radio = this.domain.sumDelRadioValue;
         this.autoload = (this.domain.getChList().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             "queryType":    'CH',
@@ -234,6 +230,13 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     }
 
     queryCh($event: QueryParamsType): void {
+        if($event.params.radioChoice === "SUM") {
+            this.domain.sumDelRadioValue.radio1.check = true;
+            this.domain.sumDelRadioValue.radio2.check = false;
+        } else {
+            this.domain.sumDelRadioValue.radio1.check = false;
+            this.domain.sumDelRadioValue.radio2.check = true;
+        }
         this.loadChListGrid($event.params, $event.querySource);
     }
 

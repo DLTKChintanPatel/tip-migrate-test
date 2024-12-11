@@ -51,4 +51,5 @@ export interface TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO {
     manufacturing?: string;
     phantom?: string;
     groupNumber?: string;
+    nextWorkCenter?: string;
 }
