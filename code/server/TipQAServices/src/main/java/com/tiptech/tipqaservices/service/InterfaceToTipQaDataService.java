@@ -569,6 +569,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private SnBomLowerDAO snBomLowerDAO;
 
+    @Autowired
+    private SupplierMasterService supplierMasterService;
+
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
@@ -5364,8 +5367,10 @@ public class InterfaceToTipQaDataService {
                                 srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
                                 srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                                 srPartNumberStatus.setDateModified(dateUtils.getDateTime());
-                                saveResult = stgAslDAO.saveOrUpdateAslObjects(srPartNumberStatus);
+                                saveResult = supplierMasterService.createOrUpdatePartStatus(srPartNumberStatus);
                             } else {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Applying Part Number: " + asl.getPartNumber() +
+                                        " to All Sites associated to Supplier: " + asl.getSupplierStatus() + " due to missing Site Code", logs);
                                 saveResult = explodeSupplierPartStatus(vendorSites, asl, logId, agentInfo);
                             }
                         } catch (Exception ex) {
@@ -5424,7 +5429,7 @@ public class InterfaceToTipQaDataService {
             srPartNumberStatusSiteSpecific.setHostLastImportDate(asl.getHostImportedAt());
             srPartNumberStatusSiteSpecific.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
             srPartNumberStatusSiteSpecific.setDateModified(dateUtils.getDateTime());
-            saveResult = saveResult & stgAslDAO.saveOrUpdateAslObjects(srPartNumberStatusSiteSpecific);
+            saveResult = saveResult & supplierMasterService.createOrUpdatePartStatus(srPartNumberStatusSiteSpecific);
         }
         return saveResult;
     }
