@@ -824,6 +824,9 @@ public class InterfaceToTipQaDataService {
         // Create a thread pool with 10 threads
         int poolSize = Integer.parseInt(isNullorEmpty(PropertyUtil.getSystemPropertiesValue("BOM_MAX_THREAD_POOL_SIZE")) ?
                         "10" : PropertyUtil.getSystemPropertiesValue("BOM_MAX_THREAD_POOL_SIZE"));
+        if(ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE )) {
+            poolSize = Integer.min(5, poolSize);
+        }
         ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
 
         // List to hold the tasks
