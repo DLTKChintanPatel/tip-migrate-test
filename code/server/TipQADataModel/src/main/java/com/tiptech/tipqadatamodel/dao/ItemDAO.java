@@ -2139,10 +2139,10 @@ public class ItemDAO extends BaseDAO {
             itemMaster.setManufacturingPlanRequired((String) item[++i]);
             itemMaster.setIntervalControlledItem((String) item[++i]);
             itemMaster.setAvailableForMtbfReporting((String) item[++i]);
-            itemMaster.setItemBuyBoolean((Integer) item[++i] == 1 ? true : false);
-            itemMaster.setItemMakeBoolean((Integer) item[++i] == 1 ? true : false);
-            itemMaster.setInspRequiredBoolean((Integer) item[++i] == 1 ? true : false);
-            itemMaster.setRiPlanningRequiredBoolean((Integer) item[++i] == 1 ? true : false);
+            itemMaster.setItemBuyBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
+            itemMaster.setItemMakeBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
+            itemMaster.setInspRequiredBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
+            itemMaster.setRiPlanningRequiredBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
             itemMaster.setItemTypeFullName((String) item[++i]);
             if (!isNull(item[++i])) {
                 itemMaster.setTotalCount(((Number) item[i]).longValue());
