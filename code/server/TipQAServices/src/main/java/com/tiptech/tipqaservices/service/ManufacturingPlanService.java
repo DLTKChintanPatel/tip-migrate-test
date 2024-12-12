@@ -3279,11 +3279,14 @@ public class ManufacturingPlanService {
                                 session.update(changeRecord);
                             }
 
-                            manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
+                            Map<SnSpecInstructions,SnSpecInstructions> instructionsMap = manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
                                     request.getPlanRevision(),
                                     request.getBusinessUnit(),
                                     userInfo.getLoginId(),
                                     session);
+                            for (Map.Entry<SnSpecInstructions,SnSpecInstructions> entry : instructionsMap.entrySet()) {
+                                updateSnInstructionsDataSegments(entry.getValue(), entry.getKey());
+                            }
 
                             changeRecord = updateChangeEventForAll(request.getPlanNumber(),
                                     request.getPlanRevision(),

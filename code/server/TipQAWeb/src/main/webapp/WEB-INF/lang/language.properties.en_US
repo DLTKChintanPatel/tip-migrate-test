@@ -12275,3 +12275,4 @@ NONCONFORMANCE_SPLIT_ONE_OR_MORE_NC_LETTER=The Nonconformance that you are about
 NONCONFORMANCE_SPLIT_AUTO=The Task Plan from original Nonconformance have been copied to the newly-created Nonconformances.
 ENTER_STANDARD_ASSET_NUMBER=Please enter a valid Asset Number which is setup as a Standard Asset
 MEAN=Mean
+ENTER_VALID_INSPECTION_LEVEL=Please enter a valid Inspection Level before continuing.
