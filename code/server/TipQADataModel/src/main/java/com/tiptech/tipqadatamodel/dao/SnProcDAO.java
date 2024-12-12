@@ -320,7 +320,7 @@ public class SnProcDAO extends BaseDAO {
             
             if(aRequest != null){
                 snTransHist.setOperation(aRequest.getOperationCode());
-                snTransHist.setOpcodeRevision(aRequest.getOpCodeRevision());
+                snTransHist.setOpcodeRevision(aRequest.getOpcodeRevision());
                 snTransHist.setDateCodeQuantity(aRequest.getDateCodeQuantity());
                 snTransHist.setDefectnum(aRequest.getDefectCode());
                 snTransHist.setDefectQty(aRequest.getDefectQty());
@@ -2285,9 +2285,9 @@ public class SnProcDAO extends BaseDAO {
         GOperation gOperation = operationDAO.getOperation(aRequest.getOperationCode(), businessUnits); 
         inspectionOperation = gOperation != null && Objects.equals(gOperation.getOpControlInspection(), "T");
         if ((gOperation != null) && (gOperation.getRevision() > 0)) {
-            aRequest.setOpCodeRevision(gOperation.getRevision());
+            aRequest.setOpcodeRevision(gOperation.getRevision());
         } else {
-            aRequest.setOpCodeRevision(1L);
+            aRequest.setOpcodeRevision(1L);
         }
     }
     
