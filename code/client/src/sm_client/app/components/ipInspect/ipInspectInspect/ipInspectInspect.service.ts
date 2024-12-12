@@ -906,7 +906,14 @@ export  class IpInspectInspectService {
                         container[0].innerText = '';
                     }
                 }
-            }
+			},
+			{
+				"alignment":    'center',
+				"dataField":    'mean',
+				"caption":      lang['MEAN'],
+				"allowEditing": false,
+				"cssClass":     'readonly'
+			},
         ];
 
         return columns;
