@@ -1577,10 +1577,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return response;
     }
 
-    public void cancelGInstruction(long planNumber, long planRevision, String businessUnit, String loginId, Session session) throws Exception{
+    public Map<SnSpecInstructions,SnSpecInstructions> cancelGInstruction(long planNumber, long planRevision, String businessUnit, String loginId, Session session) throws Exception{
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
+        Map<SnSpecInstructions,SnSpecInstructions> response = new HashMap<>();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
@@ -1612,6 +1613,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
                     BeanUtils.copyProperties(newInstruction, newExt);
                     session.saveOrUpdate(newInstruction);
+                    response.put(snSpecInstructionRecord, newInstruction);
                     newExt.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
                     session.save(newExt);
                 } catch (Exception e) {
@@ -1619,6 +1621,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 }
             }
         }
+        return response;
     }
 
     public BaseDTO revertGInstruction(Long specInstSn, long changeEventNum, String businessUnit, Session session) {
