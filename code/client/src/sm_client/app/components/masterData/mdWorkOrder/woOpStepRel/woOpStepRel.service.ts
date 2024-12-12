@@ -52,7 +52,8 @@ export class WOOpStepRelService {
                 "cssClass":      (planNumber != 0 || !isCurrentRouteRevision) ? 'readonly' : null,
                 "editorOptions": {
                     "max": 9999999999,
-                    "min": -9999999999
+                    "min": 0,
+                    "format": "#"
                 }
             },
             {

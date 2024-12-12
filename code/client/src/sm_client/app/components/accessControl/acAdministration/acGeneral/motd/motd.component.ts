@@ -9,7 +9,6 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
-import angular from 'angular';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
@@ -154,7 +153,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
 
     removeFromGrid() {
         this.domain.currentMotdGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record, this.domain.selectedRow));
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !lodash.isEqual(record, this.domain.selectedRow));
         if (this.domain.currentMotdGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.selectedRow = null;
