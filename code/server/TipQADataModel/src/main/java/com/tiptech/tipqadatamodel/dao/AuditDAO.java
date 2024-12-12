@@ -1711,7 +1711,6 @@ public class AuditDAO extends BaseDAO{
                     if (data.getName().contains("DATE")) {
                         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
                         data.setCustomValue(dateUtils.convertToBuTimeZone((Date) customValue, buTimeZoneId));
-                        // dto.setDateCreate(dateUtils.convertToBuTimeZone((Date) item[4], buTimeZoneId));
                     } else {
                         data.setCustomValue(customValue);
                     }
