@@ -1675,10 +1675,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         //set new dmRecord
-                        this.domain.dmData.dmRecord = {
-                            ...lodash.cloneDeep(data.dmDocument),
-                            deptNumber: this.domain.dmData.dmRecord.deptNumber,
-                        };
+                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
                         
 
                         //reset domain copy
