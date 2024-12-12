@@ -285,10 +285,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
-
-        if(this.stateParams.newRecord){
-            this.chRecord.chQtyCh = 0;
-        }
     }
 
     ngOnDestroy(): void {
@@ -418,6 +414,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.getSerialCreate(false);
             }
         }
+        this.chRecord.chQtyCh = this.domain.isChCreating ? this.chRecord.chLotQty || 0 : this.chRecord.chQtyCh;
     }
 
     isSfeLinkedSerializedCh(): boolean {
