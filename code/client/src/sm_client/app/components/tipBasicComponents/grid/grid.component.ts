@@ -80,10 +80,19 @@ export class GridComponent implements OnInit, OnChanges {
 			'totalSummary',
 			'userData',
 			'isExport',
-		].forEach(function (i) {
-			const optionValue = loadOptions[i as keyof LoadOptions];
+		].forEach((i) => {
+			let optionValue = loadOptions[i as keyof LoadOptions];
+			if (i === 'sort' && Array.isArray(optionValue)) {
+				optionValue = GridHelper.processSortSelectors(optionValue);
+			}
+
+			if (i === 'filter' && Array.isArray(optionValue)) {
+				optionValue = GridHelper.replaceFilterSelectors(optionValue);
+				optionValue = GridHelper.handleNotEqualOperation(optionValue);
+			}
+
 			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
-					map.set(i, JSON.stringify(optionValue));
+				map.set(i, JSON.stringify(optionValue));
 			}
 		});
 

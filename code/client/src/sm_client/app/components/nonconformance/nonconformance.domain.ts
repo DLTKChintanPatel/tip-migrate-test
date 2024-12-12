@@ -199,6 +199,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     totalCount?: number;
     isPivotGridUpdated?: boolean;
     gridStateInfo?: TipPaginatedGridStateInfo;
+    ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
 
 
