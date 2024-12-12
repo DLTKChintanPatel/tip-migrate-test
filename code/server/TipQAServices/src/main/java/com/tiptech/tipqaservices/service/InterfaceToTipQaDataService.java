@@ -5370,7 +5370,7 @@ public class InterfaceToTipQaDataService {
                                 saveResult = supplierMasterService.createOrUpdatePartStatus(srPartNumberStatus);
                             } else {
                                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Applying Part Number: " + asl.getPartNumber() +
-                                        " to All Sites associated to Supplier: " + asl.getSupplierStatus() + " due to missing Site Code", logs);
+                                        " to All Sites associated to Supplier: " + asl.getSupplierNumber() + " due to missing Site Code", logs);
                                 saveResult = explodeSupplierPartStatus(vendorSites, asl, logId, agentInfo);
                             }
                         } catch (Exception ex) {
