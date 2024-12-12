@@ -646,7 +646,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias));
             }
 
-            if (exportingData != null && !exportingData) {
+            if (exportingData == null || !exportingData) {
                 paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
             }
 
@@ -677,7 +677,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 query.setParameter(key, dates.get(key));
             }
 
-            if (exportingData != null && !exportingData) {
+            if (exportingData == null || !exportingData) {
                 query.setParameter("skipRows", skipRows);
                 if (takeRows > 0) {
                     query.setParameter("takeRows", takeRows);
