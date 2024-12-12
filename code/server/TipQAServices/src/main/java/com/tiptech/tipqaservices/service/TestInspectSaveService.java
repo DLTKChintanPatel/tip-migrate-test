@@ -293,7 +293,7 @@ public class TestInspectSaveService {
         snProcDTO.setStepOrder(requestDTO.getStepOrder());
         snProcDTO.setStepOrderSub(requestDTO.getStepOrderSub());
         snProcDTO.setWorkOrder(requestDTO.getWorkOrder());
-        snProcDTO.setOpCodeRevision(testInspectValidateService.getOpCodeRevision(requestDTO));
+        snProcDTO.setOpcodeRevision(testInspectValidateService.getOpCodeRevision(requestDTO));
         snProcDTO.setAttachmentGrp(requestDTO.getAttachmentGrp());
         snProcDTO.setIsAttachmentRevised(requestDTO.isIsAttachmentRevised());
         snProcDTO.setResultsMemo(requestDTO.getResultsMemo());

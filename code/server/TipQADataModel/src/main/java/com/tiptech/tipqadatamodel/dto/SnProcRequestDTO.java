@@ -30,7 +30,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private String designate;
     private String compVend;
     private String siteCode;    
-    private Long OpCodeRevision;
+    private Long opcodeRevision;
     private Long ncsn;
     private String ncnumber;
     private String ncLetter;
@@ -183,12 +183,12 @@ public class SnProcRequestDTO extends BaseDTO {
         this.traceCode = traceCode;
     }
 
-    public Long getOpCodeRevision() {
-        return OpCodeRevision;
+    public Long getOpcodeRevision() {
+        return opcodeRevision;
     }
 
-    public void setOpCodeRevision(Long OpCodeRevision) {
-        this.OpCodeRevision = OpCodeRevision;
+    public void setOpcodeRevision(Long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
     }
 
     public Long getNcsn() {
