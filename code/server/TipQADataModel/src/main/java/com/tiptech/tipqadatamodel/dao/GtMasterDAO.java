@@ -868,7 +868,7 @@ public class GtMasterDAO extends BaseDAO {
         
         List<GtMasterDTO> records = new ArrayList<>();
 
-        List<String> pMDueDateQoptionCriteriaList = new ArrayList<>();
+        List<String> pMDueDateQoptionGtMasterCriteriaList = new ArrayList<>();
 
         sql.append("WITH GtMasterQuery AS ( ");
         gtMasterSelect( sql, limit);
@@ -940,8 +940,12 @@ public class GtMasterDAO extends BaseDAO {
             }
 
             if (crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")) {
-                pMDueDateQoptionCriteriaList.add(
+                pMDueDateQoptionGtMasterCriteriaList.add(
                         crit.replace("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE")
+                );
+            }  else if(crit.contains("GT_MASTER.")) {
+                pMDueDateQoptionGtMasterCriteriaList.add(
+                    crit.replaceAll("GT_MASTER.", "GtMasterQuery.")
                 );
             } else {
                 sql.append(crit);
@@ -962,7 +966,7 @@ public class GtMasterDAO extends BaseDAO {
         sql.append(" )\n");
         sql.append(" SELECT * FROM GtMasterQuery \n");
         sql.append(" WHERE 1 = 1 \n");
-        for(String crit : pMDueDateQoptionCriteriaList) {
+        for(String crit : pMDueDateQoptionGtMasterCriteriaList) {
             sql.append(crit);
             sql.append("\n");
         }

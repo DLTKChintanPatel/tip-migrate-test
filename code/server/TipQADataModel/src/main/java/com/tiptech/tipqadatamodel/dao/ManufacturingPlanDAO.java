@@ -1577,10 +1577,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return response;
     }
 
-    public void cancelGInstruction(long planNumber, long planRevision, String businessUnit, String loginId, Session session) throws Exception{
+    public Map<SnSpecInstructions,SnSpecInstructions> cancelGInstruction(long planNumber, long planRevision, String businessUnit, String loginId, Session session) throws Exception{
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
+        Map<SnSpecInstructions,SnSpecInstructions> response = new HashMap<>();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
@@ -1612,6 +1613,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
                     BeanUtils.copyProperties(newInstruction, newExt);
                     session.saveOrUpdate(newInstruction);
+                    response.put(snSpecInstructionRecord, newInstruction);
                     newExt.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
                     session.save(newExt);
                 } catch (Exception e) {
@@ -1619,6 +1621,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 }
             }
         }
+        return response;
     }
 
     public BaseDTO revertGInstruction(Long specInstSn, long changeEventNum, String businessUnit, Session session) {
@@ -2273,7 +2276,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING') \n")
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("GROUP BY \n")
-                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID;");
+                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
@@ -2312,7 +2315,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("   AND planAppr.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN (:approvalGroups) \n")
                 .append("GROUP BY \n")
-                .append("   planAppr.APPROVEDBY;");
+                .append("   planAppr.APPROVEDBY");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
@@ -2345,7 +2348,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_ITEM = 'WORK ORDER' \n")
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("GROUP BY \n")
-                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID;");
+                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
@@ -2365,7 +2368,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
                 .append("   AND planAppr.BUSINESS_UNIT = :businessUnit \n")
                 .append("GROUP BY \n")
-                .append("   planAppr.APPROVEDBY;");
+                .append("   planAppr.APPROVEDBY");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);

@@ -3431,17 +3431,12 @@ public class AuditService {
            amResult.setRevisionDate(dateUtils.getCurrentUTCDate());
            amResult.setSkillLevel(specificCrit.getSkillLevel());
            amResult.setResultMtsn(Long.valueOf(0));
-//           amResult.setPfCode(null);
-           amResult.setScore(new BigDecimal(BigInteger.ZERO));
            amResult.setCaRequired("F");
-//           amResult.setCaNumber("");
            amResult.setCritCodeOrder((specificCrit.getCritCodeOrder() != null) ? specificCrit.getCritCodeOrder(): Long.valueOf(0));
            amResult.setCritGroupOrder(criteriaGroupOrd);
-//           amResult.setOperationStatus(null);
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-//           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
            if ( specificCrit.getAttachmentGrp() > 0) {
