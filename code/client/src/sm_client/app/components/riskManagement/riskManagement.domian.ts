@@ -93,6 +93,8 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     allowNavigatingtoIdentification: boolean = false;
+    gridSettings: any;
+    
     constructor () {
         super();
         this.userData = {};
@@ -251,5 +253,13 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
 
     getRiskAssessmentLevelList(): string[] {
         return this.riskAssessmentLevelList;
+    }
+
+    getGridSettings() {
+        return this.gridSettings;
+    }
+
+    setGridSettings(gridSettings) {
+        this.gridSettings = gridSettings;
     }
 }
