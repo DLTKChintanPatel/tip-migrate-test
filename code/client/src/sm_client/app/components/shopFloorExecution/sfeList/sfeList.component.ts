@@ -594,6 +594,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.current.lastQuery = params;
         if (queryType === 'SFE_WO') {
             this.domain.infoWORoute.lastQuery = params;
+        } else if (queryType === 'SFE_WO_ROUTE') {
+            this.domain.infoWO.lastQuery = params;
         }
         this.domain.current.recordIndex = 0;
         this.setOriginalOperationGridData();
