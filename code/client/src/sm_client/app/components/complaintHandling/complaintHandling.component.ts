@@ -842,7 +842,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             if (pass) {
                 this.domain.setChType(chType.chType);
                 this.domain.setChTypeObject(chType);
-                this.navigateToIdentification({'newRecord' : true}, true);
+                this.navigateToIdentification(null, true);
             }
         }
     }
