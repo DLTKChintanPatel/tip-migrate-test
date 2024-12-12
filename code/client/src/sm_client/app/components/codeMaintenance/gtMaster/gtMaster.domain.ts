@@ -141,6 +141,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     topicSubscribers: any[] = [];
     isRecordRefreshing?: boolean = false;
     wasRecordLockedbyOther?: boolean = false;
+    gridSettings: any;
 
     constructor() {
         super();   
@@ -229,5 +230,13 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
 
     getGtType() {
         return this.gtType;
+    }
+
+    getGridSettings() {
+        return this.gridSettings;
+    }
+
+    setGridSettings(gridSettings) {
+        this.gridSettings = gridSettings;
     }
 }
