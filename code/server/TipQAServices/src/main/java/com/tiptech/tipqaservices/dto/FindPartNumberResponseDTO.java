@@ -9,7 +9,6 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
-import java.util.Map;
 
 /**
  *

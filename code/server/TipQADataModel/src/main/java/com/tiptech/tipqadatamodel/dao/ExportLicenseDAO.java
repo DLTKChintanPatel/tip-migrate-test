@@ -548,10 +548,16 @@ public class ExportLicenseDAO extends BaseDAO {
         
         return acExportLicenseList;        
     }
-
     public String filterExportUnrestrictedQueryString(String lockString, String itemMasterAlias, String exportControlActiveCteName,
                                                       String securityGroupInfoCteName, String countryCodesByLoginIdCteName,
                                                       String exportLicensesCteName) {
+        return filterExportUnrestrictedQueryString( lockString,  itemMasterAlias,  exportControlActiveCteName,
+                 securityGroupInfoCteName,  countryCodesByLoginIdCteName, exportLicensesCteName, false);
+    }
+
+    public String filterExportUnrestrictedQueryString(String lockString, String itemMasterAlias, String exportControlActiveCteName,
+                                                      String securityGroupInfoCteName, String countryCodesByLoginIdCteName,
+                                                      String exportLicensesCteName, boolean isFromItemMasterFindForm) {
         // apply export control and proprietary logic
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" (\n" +
@@ -580,9 +586,13 @@ public class ExportLicenseDAO extends BaseDAO {
                 "            -- Check if export control is active\n" +
                 "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
                 "                CASE\n" +
-                "                    -- Item Master has Country Code\n" +
-                "                    WHEN "+ itemMasterAlias +".HAS_COUNTRY_CODE = 1 THEN\n" +
-                "                        CASE\n" +
+                "                    -- Item Master has Country Code\n");
+        if (isFromItemMasterFindForm) {
+            sql.append(    "                    WHEN ("+ itemMasterAlias +".COUNTRY_CODE IS NOT NULL AND "+ itemMasterAlias +".COUNTRY_CODE != '') THEN\n");
+        } else {
+            sql.append(    "                    WHEN "+ itemMasterAlias +".HAS_COUNTRY_CODE = 1 THEN\n");
+        }
+        sql.append( "                        CASE\n" +
                 "\t                        \n" +
                 "                            -- Login ID / Country Match\n" +
                 "\t                               WHEN "+ itemMasterAlias +".COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + ") THEN\n" +
@@ -610,7 +620,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 "\t\t                             \t\t WHEN EXISTS (\n" +
                 "\t\t\t\t                                         SELECT 1 \n" +
                 "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = :loginId OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = "+ itemMasterAlias +".COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = "+ itemMasterAlias +".PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )\n" +
@@ -627,7 +637,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 "                                    -- Security Group Proprietary On\n" +
                 "                                    WHEN EXISTS (  SELECT 1 \n" +
                 "\t\t\t\t                                        FROM " + exportLicensesCteName + " EL " + lockString + "\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = :loginId OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM " + countryCodesByLoginIdCteName + " " + lockString + "))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = "+ itemMasterAlias +".COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = "+ itemMasterAlias +".PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +

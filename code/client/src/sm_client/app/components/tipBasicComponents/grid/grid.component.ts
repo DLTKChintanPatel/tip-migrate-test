@@ -16,6 +16,8 @@ import $log from 'hlog'
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ShownEvent } from 'devextreme/ui/popup';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
+import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
+import CustomStore from 'devextreme/data/custom_store';
 
 export type TipGridDxTemplates = {
 	templateName: string,
@@ -40,6 +42,7 @@ export class GridComponent implements OnInit, OnChanges {
 	@Input() currentGridState: TipPaginatedGridStateInfo;
 	rowClickTracker: TipGridRowCickTrackerType;
 	onHeaderSelectionChangedFunc: Function;
+	isExporting: boolean;
 
 	constructor() {
 		console.log("GridComponent");
@@ -59,50 +62,6 @@ export class GridComponent implements OnInit, OnChanges {
 			this.hideLoadIndicator();
 			this.setLoadIndicatorAfterPause();
 		}
-	}
-
-	static extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
-		let map = new Map<string, string>();
-		[
-			'filter',
-			'group',
-			'groupSummary',
-			'parentIds',
-			'requireGroupCount',
-			'requireTotalCount',
-			'searchExpr',
-			'searchOperation',
-			'searchValue',
-			'select',
-			'sort',
-			'skip',
-			'take',
-			'totalSummary',
-			'userData',
-			'isExport',
-		].forEach((i) => {
-			let optionValue = loadOptions[i as keyof LoadOptions];
-			if (i === 'sort' && Array.isArray(optionValue)) {
-				optionValue = GridHelper.processSortSelectors(optionValue);
-			}
-
-			if (i === 'filter' && Array.isArray(optionValue)) {
-				optionValue = GridHelper.replaceFilterSelectors(optionValue);
-				optionValue = GridHelper.handleNotEqualOperation(optionValue);
-			}
-
-			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
-				map.set(i, JSON.stringify(optionValue));
-			}
-		});
-
-		const plainObject: { [key: string]: string } = {};
-
-		map.forEach((value, key) => {
-			plainObject[key] = value;
-		});
-
-		return plainObject;
 	}
 
 	static getGridDefaultConfig<T>(gridContainer?: string, showRecordNum?: boolean) {
@@ -307,6 +266,12 @@ export class GridComponent implements OnInit, OnChanges {
 		let config: TipGridConfig<T> = {
 			...GridComponent.getGridDefaultConfig<T>(gridContainer, false),
 			"dataSource": dataSource,
+			"columnAutoWidth": true,
+        	"wordWrapEnabled": true,
+			"editing": {
+				"mode": 'row'
+			},
+			"height": 500,
 			"remoteOperations": {
 				"paging": true,
 				"filtering": true,
@@ -346,18 +311,20 @@ export class GridComponent implements OnInit, OnChanges {
 			},
 		}
 
+		config.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
+
 		if (gridHelper) {
 			config.stateStoring = gridHelper.initGridStateStoringForPagination();
 		}
 
 		if (isListGrid) {
-			config = { ...config, ...this.getPaginatedListGridSelectionConfigs<T>(params, config.onContentReady) };
+			config = { ...config, ...this.getPaginatedListGridSelectionConfigs<T>(config.onContentReady) };
 		}
 
 		return config;
 	}
 
-	getPaginatedListGridSelectionConfigs<T>(params: TipGridConfigPreparationParams, superOnContentReady: Function): TipGridConfig<T> {
+	getPaginatedListGridSelectionConfigs<T>(superOnContentReady: Function): TipGridConfig<T> {
 		const gridConfig: TipGridConfig<T> = {
 			"onRowClick": (e) => this.paginatedListGridRowClickHandler(e),
 			"onSelectionChanged": (e) => this.paginatedListGridSelectionChangeHandler(e),
@@ -379,6 +346,8 @@ export class GridComponent implements OnInit, OnChanges {
 			const selectedRowsInCurrentPage = this.currentGridState.selectedRowIndexesInPage.get(currentPageIndex);
 			this.updateHeaderRowSelection(selectedRowsInCurrentPage[0], currentPageIndex, false);
 		}
+
+		this.updateSavedPageData(); // clears unnecessary data
 	}
 
 	paginatedListGridRowClickHandler(e: RowClickEvent): void {
@@ -391,14 +360,15 @@ export class GridComponent implements OnInit, OnChanges {
 				clearTimeout(this.rowClickTracker.clickTimerId);
 				this.rowClickTracker = {};
 				if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-					this.selectGridRowsByIndex([e.rowIndex], false, true);
+					this.selectGridCurrentPageRowsByIndex([e.rowIndex], false, true);
 				}
 			} else {
 				this.rowClickTracker.lastRowClickedId = e.rowIndex;
 				this.rowClickTracker.clickTimerId = setTimeout(() => {
 					if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-						this.selectGridRowsByIndex([e.rowIndex], false, false);
+						this.selectGridCurrentPageRowsByIndex([e.rowIndex], false, false);
 					}
+					this.rowClickTracker = {};
 				}, 350);
 			}
 		}
@@ -423,10 +393,10 @@ export class GridComponent implements OnInit, OnChanges {
 		selectedRowIndexesInPage.set(currentPageIndex, currentPageSelectedRowIndexes);
 	}
 
-	selectGridRowsByIndex(selectedRowIndexes: number[], keepPreviousSelections?: boolean, navigateToRecord?: boolean): void {
+	selectGridCurrentPageRowsByIndex(selectedRowIndexes: number[], keepPreviousSelections?: boolean, navigateToRecord?: boolean): void {
 		this.getGridInstance().selectRows(this.getRowKeysByRowIndexes(selectedRowIndexes), keepPreviousSelections);
 
-		const { currentPageIndex, selectedRowIndexesInPage } = this.currentGridState;
+		const { currentPageIndex, selectedRowIndexesInPage, selectedHeaderRowIndex } = this.currentGridState;
 
 		if (!keepPreviousSelections) {
 			selectedRowIndexesInPage.clear();
@@ -434,11 +404,14 @@ export class GridComponent implements OnInit, OnChanges {
 
 		let currentPageSelectedRowIndexes = this.getSelectedRowsInPage(currentPageIndex);	
 
-		if (currentPageSelectedRowIndexes.length > 0) {
+		if (!listNullOrEmpty(currentPageSelectedRowIndexes)) {
 			currentPageSelectedRowIndexes.push(...selectedRowIndexes);
 		} else {
 			currentPageSelectedRowIndexes = [...selectedRowIndexes];
-			this.updateHeaderRowSelection(selectedRowIndexes[0], currentPageIndex, navigateToRecord);
+			
+			if (!keepPreviousSelections || selectedHeaderRowIndex == null) {
+				this.updateHeaderRowSelection(selectedRowIndexes[0], currentPageIndex, navigateToRecord);
+			}
 		}
 
 		selectedRowIndexesInPage.set(currentPageIndex, currentPageSelectedRowIndexes);
@@ -534,15 +507,30 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	shouldUpdateHeaderWithCurrentPagesSelection(): boolean {
-		const currentPage = this.currentGridState.currentPageIndex;
+		if (this.currentGridState.shouldUpdateSelectionOnNextLoad == true) {
+			return false;
+		}
 
-		return !(this.currentGridState.shouldUpdateSelectionOnNextLoad 
-				|| this.isSelectedHeaderInCurrentPage() 
-				|| listNullOrEmpty(this.getSelectedRowsInPage(currentPage)));
+ 		const currentPage = this.currentGridState.currentPageIndex;
+		return (!this.isSelectedHeaderInCurrentPage() && !this.isHeaderRowSelectedInPage() && !listNullOrEmpty(this.getSelectedRowsInPage(currentPage)));
 	}
 
 	isSelectedHeaderInCurrentPage(): boolean {
-		return this.currentGridState.selectedHeaderRowPageIndex && this.currentGridState.currentPageIndex == this.currentGridState.selectedHeaderRowPageIndex
+		return (this.currentGridState.selectedHeaderRowPageIndex != null && this.currentGridState.currentPageIndex == this.currentGridState.selectedHeaderRowPageIndex);
+	}
+
+	isHeaderRowSelectedInPage(): boolean {
+		const headerPageIndex = this.currentGridState.selectedHeaderRowPageIndex;
+		if (headerPageIndex == null || !this.currentGridState.selectedRowIndexesInPage.has(headerPageIndex)) {
+			return false;
+		}
+
+		const selectedRows = this.currentGridState.selectedRowIndexesInPage.get(headerPageIndex);
+		if(listNullOrEmpty(selectedRows)) {
+			return false;
+		}
+
+		return selectedRows.includes(this.currentGridState.selectedHeaderRowIndex);
 	}
 
 	getSelectedRowsInPage(pageIndex): any[] {
@@ -550,6 +538,84 @@ export class GridComponent implements OnInit, OnChanges {
 			return this.currentGridState.selectedRowIndexesInPage.get(pageIndex);  
 		} else {
 			return [];
+		}
+	}
+
+	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: Function): CustomStore {
+		const customStore = new CustomStore({
+			"key": key,
+			"load": (loadOptions) => {
+				const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+				if (plainObject) {
+					params.loadOptions = plainObject; 
+				}                  
+				if (this.isExporting) {
+					params.exportingData = true;
+				} else {
+					params.exportingData = false;
+				}
+				params.requireTotalCount = true;
+				
+				return queryFunc(params);
+			}
+				
+		});
+
+		return customStore;
+	}
+
+	extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
+		let map = new Map<string, string>();
+		[
+			'filter',
+			'group',
+			'groupSummary',
+			'parentIds',
+			'requireGroupCount',
+			'requireTotalCount',
+			'searchExpr',
+			'searchOperation',
+			'searchValue',
+			'select',
+			'sort',
+			'skip',
+			'take',
+			'totalSummary',
+			'userData',
+			'isExport',
+		].forEach(function (i) {
+			const optionValue = loadOptions[i as keyof LoadOptions];
+			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
+					map.set(i, JSON.stringify(optionValue));
+			}
+		});
+
+		const plainObject: { [key: string]: string } = {};
+
+		map.forEach((value, key) => {
+			plainObject[key] = value;
+		});
+
+		return plainObject;
+	}
+
+	updateSavedPageData(): void {
+		const { currentPageIndex, selectedHeaderRowPageIndex } = this.currentGridState;
+
+		if (currentPageIndex == null) {
+			return;
+		}
+
+		const headerPageData = selectedHeaderRowPageIndex == null ? [] : this.currentGridState.pageData.get(selectedHeaderRowPageIndex);
+		const currentPageData = this.currentGridState.pageData.get(currentPageIndex);
+
+		this.currentGridState.pageData.clear();
+
+		if (!listNullOrEmpty(currentPageData)) {
+			this.currentGridState.pageData.set(currentPageIndex, currentPageData);
+		}
+		if (currentPageIndex != selectedHeaderRowPageIndex && !listNullOrEmpty(headerPageData)) {
+			this.currentGridState.pageData.set(selectedHeaderRowPageIndex, headerPageData);
 		}
 	}
 
@@ -566,7 +632,6 @@ export class GridComponent implements OnInit, OnChanges {
 			gridInstance.editCell(index, dataField);
 		});
 	}
-
 }
 
 export function gridDoubleClick(e) {
