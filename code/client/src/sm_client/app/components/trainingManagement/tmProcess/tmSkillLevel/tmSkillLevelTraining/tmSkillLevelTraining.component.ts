@@ -21,7 +21,6 @@ import { TmSkillLevelTrainingService } from "./tmSkillLevelTraining.service";
 import lodash from 'lodash';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import angular from "angular";
 import { TmSkillToCourseTemplate } from "src/sm_client/app/common/dataservice/domain/tmSkillToCourseTemplate.model";
 import { TmSkillToPrereqSkill } from "src/sm_client/app/common/dataservice/domain/tmSkillToPrereqSkill.model";
 import { TmSkillToProc } from "src/sm_client/app/common/dataservice/domain/tmSkillToProc.model";

@@ -939,7 +939,6 @@ public class DeviceApprovalService {
             operationStepsList = operationStepsList.stream()
                     .sorted(Comparator.comparingLong(GWorkOrderOperationSteps::getStepOrder)
                             .thenComparingLong(GWorkOrderOperationSteps::getStepOrderSub)).collect(Collectors.toList());
-            operationStepsList.remove(operationStepsList.size() - 1);
         }
 
         for(GWorkOrderOperationSteps operationStep : operationStepsList) {

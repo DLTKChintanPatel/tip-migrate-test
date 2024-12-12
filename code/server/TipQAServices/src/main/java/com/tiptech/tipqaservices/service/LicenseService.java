@@ -68,6 +68,7 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense();
+        Boolean isOverageCountExceeded = false;
 
         String resp;
 
@@ -132,29 +133,44 @@ public class LicenseService {
             //Get Computer Count for a LoginId
             licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleIdFrom));
 
-            //Get overgae count
-            if("SFE".equals(moduleId)) {
-                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.sfeSeats * 1.2), "S"));  //20% buffer
-            } else {
-                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.modSeats * 1.2), "T"));  //20% buffer
-            }
+            if(!licenseInfo.isUserAlreadyLoggedIn() && ("SFE".equals(moduleId) || "TIPQA".equals(moduleId))) {
+                //Get overgae count
+                if ("SFE".equals(moduleId)) {
+                    licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.sfeSeats * 1.2), "S"));  //20% buffer
+                } else {
+                    licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.modSeats * 1.2), "T"));  //20% buffer
+                }
 
-            //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
-            //7.  The application shall add a 1 min delay to the warning message per user exceeding the 10% buffer 
-            //8.  The application shall block all users over the licensed user count from entering the system if licensed user count has been exceeded by 20% 3 times in a month (measured in days)
-            if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
-                licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
-                resp = String.format("Overage Count Exceeded");
-                licenseResponseDTO.setMessage(resp);
-                licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds("SFE".equals(moduleId) ? licenseInfo.qaLicense.sfeSeats : licenseInfo.qaLicense.modSeats));
-                //let it continue with warning and delay
+                //8.  The application shall block all users over the licensed user count from entering the system if licensed user count has been exceeded by 20% 3 times in a month (measured in days)
+                if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
+                    licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);  //Warning as ERROR
+                    resp = String.format("License Overage Count Exceeded");
+                    licenseResponseDTO.setMessage(resp);
+                    licenseResponseDTO.setOverageDelayInSeconds(0);
+                    isOverageCountExceeded = true;
+                    //let it continue with warning and delay
+                }
+
+                Long modSeats = "SFE".equals(moduleId) ? licenseInfo.qaLicense.sfeSeats : licenseInfo.qaLicense.modSeats;
+
+                //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
+                //7.  The application shall add a 1 min delay to the warning message per user exceeding the 10% buffer
+                if (Boolean.FALSE.equals(isOverageCountExceeded)) {
+                    if ((licenseInfo.getUserCount()+1) > modSeats) {  //Warning with delay count and continue
+                        licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
+                        resp = String.format("User Count Exceeded");
+                        licenseResponseDTO.setMessage(resp);
+                        licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds(modSeats));
+                        //let it continue with warning and delay
+                    }
+                }
             }
         }
 
         String viewOnlySecurityGroup = getViewOnlySecurityGroupValue();
 
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
-        if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) &&
+        if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) && Boolean.FALSE.equals(isOverageCountExceeded) &&
              (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId, viewOnlySecurityGroup))) {
                 licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));

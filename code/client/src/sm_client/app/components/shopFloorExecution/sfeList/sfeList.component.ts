@@ -1184,6 +1184,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     addCustomSegmentInGrid(queryType: string, customDataFields: Map<String, CustomDataFieldDTO>, dataGrid: dxDataGrid, self: SfeListComponent): void {
+        const state = dataGrid.state();
         //Add custom elements as a column
         if (!this.domain.current.intervals) {
             this.domain.current.intervals = [];
@@ -1219,7 +1220,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 if (this.showDataCapture) {
                     columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
                 }
-                var state = dataGrid.state();
                 //Add columns for custom elements
                 for (var key in customDataFields) {
                     let newColumn: TipGridColumn = {
@@ -1260,10 +1260,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 columns.push(timeDurationControl);
                 //Update the column in grid
                 dataGrid.option("columns", columns as any);
-                //If we don't restore the state of grid then grid will loose the column order and add custom fields randomly between other columns
-                dataGrid.state(state);
                 self.domain.current.gridColumns = columns;
             }
+            // If we do not restore the grid state, the column order will be lost.
+            dataGrid.state(state);
         }
     }
 

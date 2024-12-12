@@ -14,9 +14,9 @@ import $log from 'hlog';
 import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import angular from 'angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import lodash from 'lodash';
 
 
 @Component({
@@ -236,7 +236,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             if (self.domain.workInstructions.workOrderList.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    if (!angular.equals(self.domain.gridSettings, {})) {
+                    if (!lodash.isEqual(self.domain.gridSettings, {})) {
                         self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
@@ -679,8 +679,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 } else if (data.gItemMasterList && data.gItemMasterList.length == 1) {
                     this.domain.workInstructions.selectedRouting.partNumber = data.gItemMasterList[0].partNumber;
                     this.domain.workInstructions.selectedRouting.partRevision = data.gItemMasterList[0].partRevision;
-                    this.domain.workInstructions.header.partRevision = angular.copy(this.domain.workInstructions.selectedRouting.partRevision);
-                    this.domain.workInstructions.header.partNumber = angular.copy(this.domain.workInstructions.selectedRouting.partNumber);
+                    this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partRevision);
+                    this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partNumber);
                 } else {
                     // if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
                     this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
