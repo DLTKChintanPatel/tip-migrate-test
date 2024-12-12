@@ -4960,6 +4960,8 @@ public class InterfaceToTipQaDataService {
                             gVendor.setToolMfgOnly("F");
                             gVendor.setSupplierStatus("U");
                             gVendor.setSubtierType("P");
+                            gVendor.setCalibrationSupplier("F");
+                            gVendor.setSuppressEscalationEmail("F");
 
                         } else {
                             String[] defaultProperties = {"subtierType", "supplierStatus"};

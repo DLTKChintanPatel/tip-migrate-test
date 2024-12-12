@@ -577,44 +577,35 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
                 request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId());
 
-        setMethodInCriteriaList(riCriteriaList, businessUnitList);
+        Map<String, String> planCodeToMethodMap = getPlanCodeToMethodMap(businessUnitList);
+
+        riCriteriaList.forEach(riCriteria -> {
+            riCriteria.setMethod(planCodeToMethodMap.getOrDefault(riCriteria.getPlanCode(), ""));
+        });
 
         response.setRiSpecCritList(riCriteriaList);
         return response;
     }
 
-    private void setMethodInCriteriaList(List<RiCriteria> riCriteriaList, List<String> businessUnitList) {
-        if(!isNull(riCriteriaList) && !riCriteriaList.isEmpty()) {
-            List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI");
-            if(!isNull(samplePlans) && !samplePlans.isEmpty()) {
-                Map<String, String> planNameMap = new HashMap<>();
-                samplePlans.forEach(plans -> {
-                    planNameMap.put(plans.getPlanCode(), plans.getPlanName());
-                });
-                riCriteriaList.forEach( criteria -> {
-                    criteria.setMethod(generateMethod(criteria.getPlanCode(), planNameMap.get(criteria.getPlanCode())));
-                });
-            }
+    private Map<String, String> getPlanCodeToMethodMap( List<String> businessUnitList) {
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI");
+        Map<String, String> planCodeToMethodMap = new HashMap<>();
+        if(!isNull(samplePlans) && !samplePlans.isEmpty()) {
+            samplePlans.forEach(plans -> {
+                planCodeToMethodMap.put(plans.getPlanCode(), plans.generateMethod());
+            });
         }
+
+        return planCodeToMethodMap;
     }
 
     private void setMethodInCriteria(RiCriteria riCriteria) {
         if(!isNull(riCriteria) && !isNullorEmpty(riCriteria.getPlanCode())) {
             GSamplePlans samplePlan = gSamplePlanDAO.getSamplePlan(riCriteria.getBusinessUnit(), riCriteria.getPlanCode());
             if(!isNull(samplePlan)) {
-                riCriteria.setMethod(generateMethod(samplePlan.getPlanCode(), samplePlan.getPlanName()));
+                riCriteria.setMethod(samplePlan.generateMethod());
             }
         }
-    }
-
-    private String generateMethod(String planCode, String planName) {
-        if(!isNullorEmpty(planCode) && !isNullorEmpty(planName)) {
-            return planCode + " - " + planName;
-        }
-        if(!isNullorEmpty(planCode)) {
-            return planCode;
-        }
-        return "";
     }
 
     //API Call

@@ -27,6 +27,8 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     displayToleranceWarning: boolean;
     validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; supplier: string; manufacturer: string; };
+    readOnly: boolean;
+    inspectionLevelDisable: boolean;
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
@@ -88,10 +90,11 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     saveRecord () {
         if ( this.domain.record ) {
             this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
-            if (this.domain.record.planCode == '1916' && !lodash.size(this.domain.record.inspectionLevel)) {
-                this.showMessageBox("ENTER_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            
+            if (!this.inspectionLevelDisable && isNullOrEmpty(this.domain.record.inspectionLevel)) {
+                this.showMessageBox("ENTER_VALID_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus('inspectionLevel');
-                });
+                }); 
                 return;
             }
             if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {

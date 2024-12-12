@@ -2,7 +2,6 @@ import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
-import angular from 'angular';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
@@ -680,7 +679,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+            if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
                 this.getStandardRemarkMemo(e.selectedRowsData[0]);
             }
         };
@@ -691,7 +690,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     getStandardRemarkMemo(selectedRowData: any): void {
-        $log.info('TestInspectCreateController::getStandardRemarkMemo()', angular.toJson(selectedRowData));
+        $log.info('TestInspectCreateController::getStandardRemarkMemo()', JSON.stringify(selectedRowData));
         this.sfeTestInspectCreateService.getStandardRemarkMemo(selectedRowData)
             .subscribe(data => {
                 this.standardRemarkModalValue = (data.text || '');
@@ -883,7 +882,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
             if (!validRtn.validated) {
                 this.warningMessage = validRtn.message;
-                angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
+                $('#warningMess').on('hidden.bs.modal', (e) => { });
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else if (validRtn.validated && validRtn.askToContinue) {
                 this.warningMessage = validRtn.message + "\r Do you wish to continue?";
@@ -1205,7 +1204,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             });
         } else {
             this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
-            angular.element('#warningMess').on('hidden.bs.modal', (e) => {
+            $('#warningMess').on('hidden.bs.modal', (e) => {
                 this.setPartNumberSerialFocus(); 
             });
             showModal('#warningMess');
@@ -1548,7 +1547,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         input.selectionEnd = pos + 1;
         input.focus();
         input.scrollTop = scrollPos;
-        $log.info(angular.element(input).val());
+        $log.info($(input).val());
         this.dataObject.resultRemarks = input.value || '';
     }
 
@@ -2514,7 +2513,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             } ];
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0]);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
         };
         return gridConfig;
     }
@@ -2535,7 +2534,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             } ];
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0]);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
         };
         return gridConfig;
     }

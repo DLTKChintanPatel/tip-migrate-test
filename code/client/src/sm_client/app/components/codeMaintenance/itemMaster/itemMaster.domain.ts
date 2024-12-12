@@ -152,7 +152,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
 
     clear() : void {
         this.queryData = {
-            active: true,
+            activeDeactive: true,
             usingChildren: false,
         };
         this.recordEdited = false;
@@ -320,7 +320,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
 
     clearQueryData() : void {
         this.queryData = {
-            active: true,
+            activeDeactive: true,
             usingChildren: false
         };
     }

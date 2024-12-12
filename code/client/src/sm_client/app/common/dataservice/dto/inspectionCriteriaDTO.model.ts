@@ -101,4 +101,5 @@ export interface InspectionCriteriaDTO {
     machineDataChanged?: boolean;
     isTextRevised?:boolean;
     isMeasurementFailed?: boolean;
+	mean?: number;
 }
