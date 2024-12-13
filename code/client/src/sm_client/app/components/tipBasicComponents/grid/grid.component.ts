@@ -549,7 +549,7 @@ export class GridComponent implements OnInit, OnChanges {
 				if (plainObject) {
 					params.loadOptions = plainObject; 
 				}                  
-				params.exportingData = this.isExporting;
+				params.exportingData = this.isExporting ? true : false;
 				params.requireTotalCount = true;
 				
 				return queryFunc(params);
