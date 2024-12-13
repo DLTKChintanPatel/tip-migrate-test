@@ -117,6 +117,7 @@ import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRespo
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
@@ -5135,6 +5136,12 @@ public class ShopFloorService {
     public void deleteTool(SFEToolUsageDTO req) throws Exception{
         List<SFEToolUsage> sfeToolUsageList = sfeToolUsageDAO.getSFEToolUsageData(req);
         sfeToolUsageDAO.deleteSFETool(sfeToolUsageList);
+    }
+
+    public void deleteToolList(SFEToolUsageListDTO req) throws Exception {
+        for (SFEToolUsageDTO sfeToolUsage : req.getSfeToolUsageList()) {
+            deleteTool(sfeToolUsage);
+        }
     }
 
     public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req, Session session) throws Exception {

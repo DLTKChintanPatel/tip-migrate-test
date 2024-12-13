@@ -39,7 +39,7 @@ public class SFEToolUsageDAO extends BaseDAO{
         NativeQuery query;
         List<SFEToolUsageDTO> response = new ArrayList();
         
-        sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER \n");
+        sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER, GTU.BUSINESS_UNIT \n");
         sql.append("FROM GT_MASTER_USAGE GTU \n");
         sql.append("LEFT OUTER JOIN GT_MASTER GT \n");
         sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");  
@@ -94,6 +94,7 @@ public class SFEToolUsageDAO extends BaseDAO{
             dto.setStepOrderSub(stepOrderSub);
             dto.setWorkOrder((String)queryResponse[6]);
             dto.setPartNumber((String)queryResponse[7]);
+            dto.setBusinessUnit((String)queryResponse[8]);
             response.add(dto);
         }            
         return response;
