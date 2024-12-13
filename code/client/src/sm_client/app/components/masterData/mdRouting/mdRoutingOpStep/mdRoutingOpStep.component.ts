@@ -8,7 +8,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
@@ -143,13 +143,6 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 }
                 self.opRecordedEdited = false;
 
-        });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (self.domain.recordEdited && !self.forceNavigateToRouteTab) {
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                showModal("#generalRoutingOpWarningModal");
-            }
         });
 
     }
@@ -1204,14 +1197,14 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         }
     }
 
-    cleanup(eventType, transitionInfo) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState);
-                if (this.opRecordedEdited || this.domain.applyOrCancelShow) {
+                if ((this.opRecordedEdited || this.domain.applyOrCancelShow) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }
