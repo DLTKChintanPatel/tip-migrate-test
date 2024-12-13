@@ -3279,11 +3279,14 @@ public class ManufacturingPlanService {
                                 session.update(changeRecord);
                             }
 
-                            manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
+                            Map<SnSpecInstructions,SnSpecInstructions> instructionsMap = manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
                                     request.getPlanRevision(),
                                     request.getBusinessUnit(),
                                     userInfo.getLoginId(),
                                     session);
+                            for (Map.Entry<SnSpecInstructions,SnSpecInstructions> entry : instructionsMap.entrySet()) {
+                                updateSnInstructionsDataSegments(entry.getValue(), entry.getKey());
+                            }
 
                             changeRecord = updateChangeEventForAll(request.getPlanNumber(),
                                     request.getPlanRevision(),
@@ -4211,7 +4214,7 @@ public class ManufacturingPlanService {
     private GOperation getOperation(List<GOperation> operationList, String operationCode, long planNumber, long planRevision) {
         return operationList.stream()
                 .filter(op -> op.getOperationCode().equals(operationCode) &&
-                        op.getRevision() == planRevision &&
+                        op.getPlanRevision() == planRevision &&
                         op.getPlanNumber() == planNumber)
                 .findFirst()
                 .orElseGet(() -> operationList.stream()
