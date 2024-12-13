@@ -108,7 +108,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     fullScreenDisable: boolean;
     isFromDashboard: boolean;
     moduleSetup: boolean;
-    allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
     currentTestInspection: any;
@@ -159,7 +158,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     operationNotes: any;
     userHasSkill: boolean;
     disableWOButtons: boolean;
-    showGroupOp: any;
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -424,7 +422,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    showDataCapture?: boolean = false;
 
     tcLowerLevelList: TcLowerLevel[];
     tcLowerLevelListCopy: TcLowerLevel[];
@@ -637,10 +634,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         }
         // The preset objects do not hold showRouteOperation
         this.current.showRouteOperations = showRouteOperations; 
-    }
-
-    setGroupOp(op: any): void {
-        this.showGroupOp = op;
     }
 
     setSfePwadmin(pwadmin: any): void {

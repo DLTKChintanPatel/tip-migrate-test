@@ -4214,7 +4214,7 @@ public class ManufacturingPlanService {
     private GOperation getOperation(List<GOperation> operationList, String operationCode, long planNumber, long planRevision) {
         return operationList.stream()
                 .filter(op -> op.getOperationCode().equals(operationCode) &&
-                        op.getRevision() == planRevision &&
+                        op.getPlanRevision() == planRevision &&
                         op.getPlanNumber() == planNumber)
                 .findFirst()
                 .orElseGet(() -> operationList.stream()

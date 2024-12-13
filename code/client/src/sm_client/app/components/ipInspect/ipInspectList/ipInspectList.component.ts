@@ -487,6 +487,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             //     this.setPivotGridConfig();
             // }, 100);
         }
+        this.domain.dataGrid.getGridInstance().state(this.domain.getGridSetting());
     }
 
     changeSelectedRow () {

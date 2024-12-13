@@ -78,6 +78,7 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     cmTaskPlanGridData: CmTaskPlan[];
     doNotCheckRecordLockStatus: boolean;
     isRecordRefreshing: boolean = false;
+    gridSettings: any;
     
     constructor () {
         super();
@@ -254,5 +255,13 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
 
     getRiskAssessmentLevelList() {
         return this.riskAssessmentLevelList;
+    }
+
+    getGridSettings() {
+        return this.gridSettings;
+    }
+
+    setGridSettings(gridSettings) {
+        this.gridSettings = gridSettings;
     }
 }
