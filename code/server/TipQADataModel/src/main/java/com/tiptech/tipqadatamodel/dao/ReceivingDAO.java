@@ -1317,7 +1317,9 @@ public class ReceivingDAO extends BaseDAO {
             dto.setCritIs100PctRequired((String) item[108]);
             int i = 111;
             if (!"S".equals(inspOrigin)) {
-                dto.setCharDimensionProperties(isNull(item[i]) ? "" : (String) item[i]);
+                if (!isNull(item[i])) {
+                    dto.setCharDimensionProperties((String) item[i]);
+                }
                 i++;
             }
             dto.setMean((BigDecimal) item[i]);
