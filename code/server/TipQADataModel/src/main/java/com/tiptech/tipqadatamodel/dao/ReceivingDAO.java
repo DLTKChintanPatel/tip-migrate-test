@@ -1073,15 +1073,15 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.F_VALUE,  \n"); //107
         sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
         sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
-        sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2 \n"); // 110
+        sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2, \n"); // 110
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
+                sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
             } else {
-                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
+                sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
             }
         }
-        sql.append("  RES.MEAN  \n"); // 112
+        sql.append("  RES.MEAN  \n"); //    111 / 112
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
@@ -1315,10 +1315,12 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setfValue((BigDecimal)item[107]);
             }
             dto.setCritIs100PctRequired((String) item[108]);
-            if ((!"S".equals(inspOrigin)) && (!isNull(item[111]))) {
-                dto.setCharDimensionProperties((String) item[111]);
+            int i = 111;
+            if (!"S".equals(inspOrigin)) {
+                dto.setCharDimensionProperties(isNull(item[i]) ? "" : (String) item[i]);
+                i++;
             }
-            dto.setMean((BigDecimal) item[112]);
+            dto.setMean((BigDecimal) item[i]);
 
             response.add(dto);
         }
