@@ -129,7 +129,7 @@ public class GDllCodesDAO extends BaseDAO {
 
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.IN, "codetypeSn", codetypeSn));
-        conditions.add(new QueryCondition(ConditionType.IN, "codeId", codeId));
+        conditions.add(new QueryCondition(ConditionType.IEQ, "codeId", codeId));
         conditions.add(new QueryCondition(ConditionType.IN, "parentPk", parentPk));
         return queryList( GDllCodes.class, conditions );
     }
