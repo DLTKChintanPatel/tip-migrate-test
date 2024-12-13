@@ -947,9 +947,6 @@ export class NonconformanceCommonController extends BaseComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            // if (this.domain.currentGridResults !== this.domain.ncResults) {
-            //     this.domain.currentGridResults.push(row);
-            // }
             this.domain.currentNcRecordIndex = this.domain.getListGridCurrentPageResults().length - 1;
             this.domain.setSelectedListRow(row);
         }

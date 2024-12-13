@@ -71,6 +71,7 @@ import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
+import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -488,9 +489,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
-    downloadReport(reportType: string): void {
+    async downloadReport(reportType: string): Promise<void> {
         if (this.validateRequestData()) {
-            let fields = this.prepParamsForReport();
+            let fields = await this.prepParamsForReport();
             this.confirmDownload().then( proceed => {
                 if (proceed) {
                     this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
@@ -534,13 +535,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return isValid;
     }
 
-    emailReport(): void {
-        this.confirmDownload().then( proceed => {
+    emailReport() {
+        this.confirmDownload().then( async proceed => {
             if (proceed) {
                 if (this.processReport.useEmail) {
                     this.getVendorContactAndSend();
                 } else {
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()});
+                    let emailParams = await this.prepParamsForReport();
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams});
                 }
             }
         });
@@ -557,7 +559,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return isNull(value) ? REQUIRED_LINE_NUM_FOR_TIP_POPUP.DEFAULT_VALUE : value;
     }
 
-    prepParamsForReport(): NcReportRequestDTO {
+    async prepParamsForReport(): Promise<NcReportRequestDTO> {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
@@ -575,7 +577,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.ncsn = this.domain.headerInfo.ncsn;
         } else {
-            params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
+            if (this.domain.lastQuery) {
+                await this.loadListForNcReportDownload(this.domain.lastQuery, undefined, true);
+                params.ncsnList = this.domain.ncListForDownload.map(item => item.ncsn);
+            }
         }
         if(!isNullOrEmptyZeroAsNotNull(this.domain.headerInfo.ncsn)) {
             params.ncsn = this.domain.headerInfo.ncsn;
@@ -703,7 +708,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
 
         this.nonconformanceService.getVendorContactInfoForMassEmail(params)
-            .subscribe( data => {
+            .subscribe( async data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -713,7 +718,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
                         "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
+                    let emailParams = await this.prepParamsForReport();
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
                 }
             } );
     }
@@ -3324,4 +3330,45 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	areNavigationButtonsHidden(): boolean {
 		return this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist';
 	}
+
+    async loadListForNcReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(params);
+        } 
+        this.domain.lastQuery = params;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        if (params) {       
+                if(!isNullOrUndefined(downloadReport) && downloadReport) {
+                    params.exportingData = true;
+                } else {
+                    params.exportingData = false;
+                }
+                params.requireTotalCount = true;
+                
+                return firstValueFrom(this.angularDataService.queryNcList(params).pipe(
+                    map(res => res.body)
+                )).then((response)=>{
+                    if(response){
+                        if (response.message && response.messageType != "INFO") {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            return Promise.resolve({
+                                "data":       [],
+                                "totalCount": 0
+                            });
+                        } else {
+                            if (response.message) {
+                                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                            if (downloadReport) {
+                                this.domain.ncListForDownload = response.ncList;
+                            }
+                            return Promise.resolve({
+                                "data": this.domain.getNcList(),
+                                "totalCount": response.totalCount
+                            });
+                        }
+                    }
+                });         
+         }
+    }
 }

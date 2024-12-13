@@ -193,6 +193,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 	
 	isPivotGridUpdated?: boolean;
 	gridStateInfo?: TipPaginatedGridStateInfo;
+    ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
 
     constructor () {
@@ -239,7 +240,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
         this.ncType = {};
-		this.selectedListRow = {};
+	this.selectedListRow = {};
 
     }
 
@@ -265,7 +266,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.isHistoryModalOpen = false;
         this.clearMemoText();
         this.defaultContacts = [];
-		this.initGridStateInfo();
+	this.initGridStateInfo();
     }
 
 	initGridStateInfo() {

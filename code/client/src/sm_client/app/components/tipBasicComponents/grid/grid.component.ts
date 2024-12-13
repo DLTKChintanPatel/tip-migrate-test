@@ -549,11 +549,7 @@ export class GridComponent implements OnInit, OnChanges {
 				if (plainObject) {
 					params.loadOptions = plainObject; 
 				}                  
-				if (this.isExporting) {
-					params.exportingData = true;
-				} else {
-					params.exportingData = false;
-				}
+				params.exportingData = this.isExporting;
 				params.requireTotalCount = true;
 				
 				return queryFunc(params);
@@ -583,10 +579,23 @@ export class GridComponent implements OnInit, OnChanges {
 			'totalSummary',
 			'userData',
 			'isExport',
-		].forEach(function (i) {
-			const optionValue = loadOptions[i as keyof LoadOptions];
+		].forEach((i) => {
+			let optionValue = loadOptions[i as keyof LoadOptions];
+            if (i === 'sort' && Array.isArray(optionValue)) {
+                optionValue = GridHelper.processSortSelectors(optionValue);
+            }
+
+            if (i === 'filter' && Array.isArray(optionValue)) {
+				if (this.isExporting && optionValue.length > 1 && Array.isArray(optionValue[1])) {
+					// when exporting, only take the exporting filter condition
+					optionValue = [optionValue[0]];
+				}
+                optionValue = GridHelper.replaceFilterSelectors(optionValue);
+                optionValue = GridHelper.handleNotEqualOperation(optionValue);
+            }
+
 			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
-					map.set(i, JSON.stringify(optionValue));
+				map.set(i, JSON.stringify(optionValue));
 			}
 		});
 
