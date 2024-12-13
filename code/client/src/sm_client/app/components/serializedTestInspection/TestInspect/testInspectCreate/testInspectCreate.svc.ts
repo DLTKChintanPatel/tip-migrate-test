@@ -25,6 +25,7 @@ import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { SFEToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageListDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -250,16 +251,12 @@ export class TestInspectCreateService {
         return this.angularDataService.checkPartNumber(params).pipe(map(response => response.body));
     }
 
-    sfeSaveTool(params: SFEToolUsageDTO) {
-        return this.angularDataService.sfeSaveTool(params).pipe(map(response => response.body));
-    }
-
     validateToolNumber(toolNum: string, gageValidate: string) {
         return this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(map(response => response.body));
     }
 
-    sfeDeleteTool(params: SFEToolUsageDTO) {
-        return this.angularDataService.sfeDeleteTool(params).pipe(map(response => response.body));
+    sfeDeleteToolList(params: SFEToolUsageListDTO) {
+        return this.angularDataService.sfeDeleteToolList(params).pipe(map(response => response.body));
     }
 
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
