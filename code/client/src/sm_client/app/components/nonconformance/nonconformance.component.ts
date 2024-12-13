@@ -579,8 +579,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             if (this.domain.lastQuery) {
                 await this.loadListForNcReportDownload(this.domain.lastQuery, undefined, true);
-                params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
-                    
+                params.ncsnList = this.domain.ncListForDownload.map(item => item.ncsn);
             }
         }
         if(!isNullOrEmptyZeroAsNotNull(this.domain.headerInfo.ncsn)) {
