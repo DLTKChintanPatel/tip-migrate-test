@@ -17,6 +17,7 @@ import java.util.List;
 public class NcSQMListResponseDTO extends NcBaseDTO{
     private List<NcSQMListDTO> ncList;
     private NcPwadmin ncPwadmin;
+    private Long totalCount;
 
     public List<NcSQMListDTO> getNcList() {
         return ncList;
@@ -34,4 +35,11 @@ public class NcSQMListResponseDTO extends NcBaseDTO{
         this.ncPwadmin = ncPwadmin;
     }
 
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

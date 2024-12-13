@@ -918,189 +918,6 @@ public class NonconformanceListService {
         }
     }
 
-    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
-                                           Boolean limitToLevelOne) throws Throwable {
-        return queryList(qOptions, ignoreSupplierRestriction, showLine, showTrace, limitToLevelOne, null, false);
-    }
-
-    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
-                                           Boolean limitToLevelOne, Map<String, Set<String>> supplierSiteCodeMap, Boolean includeFailChain) throws Throwable {
-        logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
-        
-        if(!isNull(ignoreSupplierRestriction)) {}
-
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
-        
-        NcSQMListResponseDTO response = new NcSQMListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
-        List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
-
-        logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
-        
-        // handle showLine
-        if(showLine != null && showLine) {
-            addShowLineJoins(qOptions);
-            // handle showTrace
-            if(showTrace != null && showTrace) {
-                addShowTrace(qOptions);
-                addShowTraceJoins(qOptions);
-            }
-            addShowLine(qOptions);
-        }
-        
-        if(limitToLevelOne != null && limitToLevelOne == true) {
-            qOptions.getCriteria().add(" AND NONCONFORM.NC_FAIL_CHAIN_LVL = 1 ");
-        }
-
-        logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
-        
-        if(!qOptions.getSpecialRequests().isEmpty()) {
-            specialHandling(qOptions);
-        }
-        
-        //Project Access
-        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
-        qOptions.getCriteria().add(cond);
-
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(supplierSiteCodeMap ,
-                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
-                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId());
-
-        if (includeFailChain != null && includeFailChain) {
-            List<NcSQMListDTO> combinedNcRecords = new ArrayList();
-            List<String> failChainList = new ArrayList(tempNcRecords.stream().map(NcSQMListDTO::getNcFailChain).distinct().toList());
-            List<Long> excludeNcSnList = new ArrayList(tempNcRecords.stream().map(NcSQMListDTO::getNcsn).distinct().toList());
-            QueryOptionsDTO includeFailChainRecord = getQueryOptionForFailChain(failChainList, excludeNcSnList);
-
-            List<NcSQMListDTO> tempNcRecordsWithNullFailChain = tempNcRecords.stream().filter(tempNcRecord -> !(Objects.nonNull(tempNcRecord.getNcFailChain()))).toList();
-            tempNcRecords.addAll(nonconformanceListDAO.getListNc(supplierSiteCodeMap,
-                    userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, includeFailChainRecord,
-                    maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()),utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId()));
-
-            tempNcRecords.stream().filter(tempNcRecord -> Objects.nonNull(tempNcRecord.getNcFailChain()))
-                    .collect(Collectors.groupingBy(NcSQMListDTO::getNcFailChain, Collectors.toList()))
-                    .forEach((key, value) -> {
-                        value.sort(Comparator.comparing(NcSQMListDTO::getNcFailChainLvl));
-                        combinedNcRecords.addAll(value);
-                    });
-            tempNcRecords = combinedNcRecords;
-            if(!tempNcRecordsWithNullFailChain.isEmpty()) {
-                tempNcRecords.addAll(tempNcRecordsWithNullFailChain);
-            }
-        }
-
-        if (!tempNcRecords.isEmpty() && max > 0 && tempNcRecords.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
-        List<NcSQMListDTO> ncRecords = new ArrayList<>();
-
-        //Filtering with export license
-        logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
-        
-        List<ExportItemDTO<NcSQMListDTO>> expitems = new ArrayList<>();
-        
-        for(NcSQMListDTO ncRecord : tempNcRecords) {
-            expitems.add(new ExportItemDTO<>(ncRecord.getNcPartNumber(), ncRecord.getProprietary(), ncRecord.getCountryCode(), ncRecord));
-        }
-        
-        List<NcSQMListDTO> ncRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
-       
-//        List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
-//
-//        for(NcSQMListDTO ncRecord : tempNcRecords) {
-//            if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", true)) {
-//                ncRecordsWithCauseCode.add(ncRecord);
-//            }
-//        }
-
-        //Filter those which doesn't have cause code
-        logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
-        if(isNullorEmpty(userInfo.getRestrictSupplier())){
-            ncRecords = ncRecordsWithCauseCode;
-        }
-        else{
-            List<Long> ncsnList = ncRecordsWithCauseCode.stream()
-                    .map(NcSQMListDTO::getNcsn)
-                    .collect(Collectors.toList());
-            List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
-                    ncsnList, userInfo.getBusinessUnit());
-
-            for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
-                if(utilService.isSupplierRestricted()) {
-                    ncRecords.add(ncRecord);
-                } else {
-                    List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
-
-                    if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
-                        if ("T".equals(ncRecord.getTypeSrRate())) {
-                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                                    param.getNcsn() == ncRecord.getNcsn() &&
-                                        param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
-                            ).collect(Collectors.toList());
-                        } else {
-                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                                    param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
-                        }
-                    }
-
-                    if ((!causeCodeParamsForNcsn.isEmpty()
-                            && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
-                            || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
-                        ncRecords.add(ncRecord);
-                    }
-                }
-
-            }
-        }
-
-        logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
-        
-        HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
-
-        //NcTypes which are available to view and/or edit
-        for(String key: ncTypesToView){
-            ncTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-        }
-
-        //Keep NcTypes which are available to view only(not available for edit)
-        for(String key: ncTypesToEdit){
-            ncTypesAvailableToViewOnly.remove(key);    //Key and value both are same
-        }
-
-        //Mark flag in read only CAs.
-        for(NcSQMListDTO ncRecord : ncRecords){
-            if (ncTypesAvailableToViewOnly.containsKey(ncRecord.getNcType())) {
-                ncRecord.setIsNcViewOnly(Boolean.TRUE); 
-            }else{
-                ncRecord.setIsNcViewOnly(Boolean.FALSE);
-            }
-        }
-       
-        //Set Pwadmin object for CA in response
-        logger.debug("queryList pwAdmin: " + Long.toString(System.currentTimeMillis()));
-        
-        NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
-        response.setNcPwadmin(ncPwAdmin);
-
-        while (max > 0 && ncRecords.size() > max) {
-            ncRecords.remove(max);
-        }
-        response.setNcList(ncRecords); 
-        logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
-        
-        return response;
-    }
-    
-  
-
     private QueryOptionsDTO getQueryOptionForFailChain(List<String> failChainList, List<Long> excludeNcSnList) {
         QueryOptionsDTO option = new QueryOptionsDTO();
 
@@ -1115,8 +932,10 @@ public class NonconformanceListService {
     
     public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(),
-                request.getLimitToLevelOne(), request.getSupplierSiteCodeMap(), request.getIncludeFailChain());
+        NcSQMListResponseDTO responseDTO = queryListPagination(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(),
+                request.getLimitToLevelOne(), request.getSupplierSiteCodeMap(), request.getIncludeFailChain(), request.getLoadOptions(), request.getExportingData());
+
+        return responseDTO;
     }
     
     private String getStringQuery(String name, String val) {
@@ -1208,12 +1027,6 @@ public class NonconformanceListService {
 
     }
 
-    // TODO Remove
-    public NcSQMListResponseDTO getListNc() throws Throwable {
-        QueryOptionsDTO qOptions = new QueryOptionsDTO();
-        return queryList(qOptions, false, false, false, null);
-    }
-
     public String getSpcialHandlingTableAndColumn(String specialFieldName) {
         String tableAndColumn="";
         switch (specialFieldName) {
@@ -1239,5 +1052,100 @@ public class NonconformanceListService {
             }
         }
         return tabColNameMap;
+    }
+
+    private NcSQMListResponseDTO queryListPagination(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
+                                                     Boolean limitToLevelOne, Map<String, Set<String>> supplierSiteCodeMap,
+                                                     Boolean includeFailChain, Map<String, String> loadOptions, Boolean exportingData) throws Throwable {
+
+        logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
+
+        NcSQMListResponseDTO response = new NcSQMListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+        List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
+
+        logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
+
+        // handle showLine
+        if (showLine != null && showLine) {
+            addShowLineJoins(qOptions);
+            // handle showTrace
+            if(showTrace != null && showTrace) {
+                addShowTrace(qOptions);
+                addShowTraceJoins(qOptions);
+            }
+            addShowLine(qOptions);
+        }
+
+        if (limitToLevelOne != null && limitToLevelOne == true) {
+            qOptions.getCriteria().add(" AND NONCONFORM.NC_FAIL_CHAIN_LVL = 1 ");
+        }
+
+        logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
+
+        if (!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
+
+        //Project Access
+        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        Map<Long, List<NcSQMListDTO>> resultMap = nonconformanceListDAO.getListNcForPagination(supplierSiteCodeMap ,
+                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
+                buList, utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(),
+                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), includeFailChain, loadOptions, exportingData);
+
+        List<NcSQMListDTO> ncRecords = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!resultMap.isEmpty()) {
+            Map.Entry<Long, List<NcSQMListDTO>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            ncRecords = entry.getValue();
+        }
+        response.setTotalCount(totalCount);
+
+        logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
+
+        HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
+
+        //NcTypes which are available to view and/or edit
+        for(String key: ncTypesToView){
+            ncTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+
+        //Keep NcTypes which are available to view only(not available for edit)
+        for(String key: ncTypesToEdit){
+            ncTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+
+        //Mark flag in read only CAs.
+        for(NcSQMListDTO ncRecord : ncRecords){
+            if (ncTypesAvailableToViewOnly.containsKey(ncRecord.getNcType())) {
+                ncRecord.setIsNcViewOnly(Boolean.TRUE);
+            } else {
+                ncRecord.setIsNcViewOnly(Boolean.FALSE);
+            }
+        }
+
+        logger.debug("queryList pwAdmin: " + Long.toString(System.currentTimeMillis()));
+
+        NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
+        response.setNcPwadmin(ncPwAdmin);
+        response.setNcList(ncRecords);
+        logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
+
+        return response;
+    }
+
+    // TODO Remove
+    public NcSQMListResponseDTO getListNc() throws Throwable {
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();
+        return queryListPagination(qOptions, false, false, false, null, null, null, null, false);
     }
 }

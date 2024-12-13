@@ -176,19 +176,19 @@ public class ExportLicenseService {
                             //Export License Relation Relation
                             if(isExportLicenseRelationValidAndExists) { // no this is false
                                 hm.put(partNumber, Boolean.FALSE);
-                            } else {  
+                            } else {
                                 hm.put(partNumber, Boolean.TRUE); // partnumber should be restircted
                             }
-                            } else {  
-                                hm.put(partNumber, Boolean.FALSE);
-                            }
-                        } else { 
-                        //Export License Relation Relation
-                        if(isExportLicenseRelationValidAndExists) { 
-                                hm.put(partNumber, Boolean.FALSE);
-                            } else { 
-                                hm.put(partNumber, Boolean.TRUE);
-                            }
+                        } else {
+                            hm.put(partNumber, Boolean.FALSE);
+                        }
+                    } else {
+                    //Export License Relation Relation
+                    if(isExportLicenseRelationValidAndExists) {
+                            hm.put(partNumber, Boolean.FALSE);
+                        } else {
+                            hm.put(partNumber, Boolean.TRUE);
+                        }
                     }
                 }
             } else { // No Export License
