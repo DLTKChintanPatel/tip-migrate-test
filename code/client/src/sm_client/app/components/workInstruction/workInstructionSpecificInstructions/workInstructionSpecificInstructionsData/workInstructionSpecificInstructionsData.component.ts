@@ -10,7 +10,6 @@ import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import angular from 'angular';
 import { addElementsToEditor, addSingleCustomElementToEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, showModal, cleanTinyMCEEditor, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
@@ -536,8 +535,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         //Convert String to JSON object
                         if (element.attributes && element.elementType != 'timeLapseEvent') {
                             let lData = JSON.parse(element.attributes);
-                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                            lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
+                            lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
                             lData.numMaxValue = null;
                             lData.numMinValue = null;
                             for (let key in lData) {
@@ -633,7 +632,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
             if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
-                this.customDataCaptureView[i].attributes = angular.copy(originalTimeLapseDataSegment.attributes);
+                this.customDataCaptureView[i].attributes = lodash.cloneDeep(originalTimeLapseDataSegment.attributes);
                 this.customDataCaptureView[i].isDataModified = false;
             }
         }
@@ -723,7 +722,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             let element = timeLapseEvent.attributes[i];
             let segment = data.find(x => x.guiElementsPk === element.elementsPk);
             if ( segment ) {
-                segment = angular.copy(segment);
+                segment = lodash.cloneDeep(segment);
                 if ( element.warnMinutes )
                     segment.warnMinutes = element.warnMinutes;
                 if ( element.warnPriorToFailure )
@@ -814,7 +813,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     prepareTimeLapseGridConfig(timeLapseEvent) {
-        this.originalTimeLapseEvents.push( angular.copy(timeLapseEvent) );
+        this.originalTimeLapseEvents.push( lodash.cloneDeep(timeLapseEvent) );
         timeLapseEvent.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
         timeLapseEvent.timeLapseEventListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
         timeLapseEvent.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(timeLapseEvent);
@@ -947,7 +946,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             return;
         }
         hideModal('#workInstructionAssetTypeDataSegmentModal');
-        let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
+        let newElementToAdd = lodash.cloneDeep(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
         this.prepareElementToDisplay(newElementToAdd);
         setTimeout(()=> {
@@ -968,7 +967,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             return;
         }
         let self = this;
-        let newElementToAdd = angular.copy( row[0] );
+        let newElementToAdd = lodash.cloneDeep( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
             if (this.segmentRecord.assetInputType != "undefined") {
@@ -1251,7 +1250,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow, {})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null ||  lodash.isEqual(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes([0]);
                     self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData()[0];
                     if (self.specificInstructionAuditTrailRowData) {
@@ -1338,8 +1337,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         //Convert String to JSON object
                         if (element.attributes && element.elementType != 'timeLapseEvent') {
                             let lData = JSON.parse(element.attributes);
-                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                            lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
+                            lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
                             lData.numMaxValue = null;
                             lData.numMinValue = null;
                             for (let key in lData) {
@@ -1821,7 +1820,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     prepareSubElementsForRecordAsset(elementToView) {
         let subElements: any = [];
         if (this.segmentRecord.assetInputType == 'undefined') {
-            let elem: any = angular.copy(elementToView);
+            let elem: any = lodash.cloneDeep(elementToView);
             elem.required = this.segmentRecord.required == 'T';
             subElements.push(elem);
         } else if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
@@ -1834,7 +1833,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }
             });
             for (let i = 0; i < groupsToShow.length; i++) {
-                let elem = angular.copy(elementToView);
+                let elem = lodash.cloneDeep(elementToView);
                 elem.required = groupsToShow[i].isRequired == 'T';
                 elem.drawRedBorder = elem.required;
                 let label;
@@ -1877,7 +1876,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     setCustomDataCaptureView() {
         if (this.domain.customDataCaptureView) {
-            let tempData = angular.copy(this.domain.customDataCaptureView);
+            let tempData = lodash.cloneDeep(this.domain.customDataCaptureView);
             tempData.forEach(element => {
                 element.embeddedHtml = true;
                 element.isVisible = true;
@@ -1890,8 +1889,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 //Convert String to JSON object
                 if (element.attributes && element.elementType != 'timeLapseEvent') {
                     let lData = JSON.parse(element.attributes);
-                    lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                    lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                    lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
+                    lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
                     lData.numMaxValue = null;
                     lData.numMinValue = null;
                     for (let key in lData) {
@@ -2059,8 +2058,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 inst.attachmentGrpViewable ? inst.attachmentGrpViewable : []);
             this.specificAttachSettings.attachmentGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
                 inst.attachmentGrp ? inst.attachmentGrp : []);
-            this.domain.attachmentGrpList = angular.copy(this.specificAttachSettings.attachmentGrpList);
-            this.domain.visibleAttachmentGrpList = angular.copy(this.visibleAttachSettings.attachmentGrpList);
+            this.domain.attachmentGrpList = lodash.cloneDeep(this.specificAttachSettings.attachmentGrpList);
+            this.domain.visibleAttachmentGrpList = lodash.cloneDeep(this.visibleAttachSettings.attachmentGrpList);
         } else {
             this.domain.attachmentGrpList = null;
             this.domain.visibleAttachmentGrpList = null;

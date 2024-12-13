@@ -37,7 +37,7 @@ import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicCompo
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
@@ -605,7 +605,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     refreshData() {
-        if (this.domain.lastQuery) {
+        if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.loadNcListGrid(this.domain.lastQuery);
         }
     }

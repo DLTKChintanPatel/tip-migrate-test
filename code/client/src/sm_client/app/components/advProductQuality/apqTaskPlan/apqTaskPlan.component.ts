@@ -46,7 +46,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 import { TipTaskPlanCommonComponent, ReasonDateExtendedModalClosedEvent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
-import { element } from "angular";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 @Component({
