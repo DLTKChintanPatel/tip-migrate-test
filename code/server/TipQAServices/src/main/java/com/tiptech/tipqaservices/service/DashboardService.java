@@ -40,7 +40,6 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
-import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -54,12 +53,10 @@ import com.tiptech.tipqadatamodel.dto.DashboardActionCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardApprGrpCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardCallBoardCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
-import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardTrendDataDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
-import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -985,13 +982,13 @@ public class DashboardService {
                 List<Tuple> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(approvalGroupsForSfe, user.getBusinessUnit());
                 approvalListForPlan.forEach(tuple -> {
                     DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), tuple.get("approvalGroup", String.class), result);
-                    dto.setManufacturingPlanCount(tuple.get("planCount", Integer.class));
+                    dto.setManufacturingPlanCount(tuple.get("planCount", Number.class).intValue());
                 });
 
                 List<Tuple> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList(approvalGroupsForSfe, user.getBusinessUnit());
                 approvalListForWorkOrder.forEach(tuple -> {
                     DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(user.getBusinessUnit(), tuple.get("approvalGroup", String.class), result);
-                    dto.setWorkOrderCount(tuple.get("woCount", Integer.class));
+                    dto.setWorkOrderCount(tuple.get("woCount", Number.class).intValue());
                 });
 
                 if(combinedApprovalGroupsModuleMap.get("NC") != null && combinedApprovalGroupsModuleMap.get("NC").size() > 0) {
@@ -1475,13 +1472,13 @@ public class DashboardService {
             List<Tuple> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(logins);
             approvalListForPlan.forEach(tuple -> {
                 DashboardActionCountDTO dto = getDACDTO(tuple.get("businessUnit", String.class), tuple.get("loginId", String.class), result);
-                dto.setManufacturingPlanCount(tuple.get("planCount", Integer.class));
+                dto.setManufacturingPlanCount(tuple.get("planCount", Number.class).intValue());
             });
 
             List<Tuple> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList(logins);
             approvalListForWorkOrder.forEach(tuple -> {
                 DashboardActionCountDTO dto = getDACDTO(tuple.get("businessUnit", String.class), tuple.get("loginId", String.class), result);
-                dto.setWorkOrderCount(tuple.get("woCount", Integer.class));
+                dto.setWorkOrderCount(tuple.get("woCount", Number.class).intValue());
             });
 
             mapMap = gDashboardAssignedUsersDAO.getAssignedNcCounts(session, logins);

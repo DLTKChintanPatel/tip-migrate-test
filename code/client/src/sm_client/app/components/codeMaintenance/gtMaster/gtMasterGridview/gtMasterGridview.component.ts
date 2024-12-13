@@ -34,6 +34,7 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -288,6 +289,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
                 }
             }
+            storeState(e.component, this.domain.setGridSettings.bind(this.domain));
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -311,7 +313,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 }
             }
         };
-        gridConfig.stateStoring = this.gtMasterListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.gtMasterListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
