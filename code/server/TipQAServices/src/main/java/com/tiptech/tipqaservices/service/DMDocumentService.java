@@ -3133,7 +3133,8 @@ public class DMDocumentService {
         String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, req.getLoginId());
         String projectNumberAccess = projectAccess.getProjectAccess(busUnit, req.getLoginId());
         long sigNumOfPrjCh = busUnit.getSigNumOfPrjCh() != null ? busUnit.getSigNumOfPrjCh() : 0L;
-        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, busUnit.getgBusinessUnitExt().getActivateAcByProgCode(),
+        String activateAcByProgCode = !isNull(busUnit.getgBusinessUnitExt()) ? busUnit.getgBusinessUnitExt().getActivateAcByProgCode() : "F";
+        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, activateAcByProgCode,
                 busUnit.getActivateProjAccs(), busUnit.getInclNullProjects(), sigNumOfPrjCh);
         if(isNull(dmRecord)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
