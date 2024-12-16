@@ -15,7 +15,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
-import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { SfeTestInspCreateSetup, ValidateToolNumberPromiseType } from "../../../shopFloorExecution/shopFloorExecution.types";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
@@ -35,10 +35,7 @@ import { ComponentRefDesFromBOMRequestDTO } from "src/sm_client/app/common/datas
 import { CellPreparedEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { ValidatePNReqestDTO } from "src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { Observable } from "rxjs";
-import { SFEToolUsageSaveResponseDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageSaveResponseDTO.model";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { CaVoidDTO } from "src/sm_client/app/common/dataservice/dto/caVoidDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
 import { OperationFindFormComponent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
@@ -56,7 +53,6 @@ import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipI
 import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
 import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
-import { NcTypeSetupHistoryModule } from "../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupHistory/ncTypeSetupHistory.module";
 import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -80,6 +76,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     shopDataDisabled: boolean;
     isOperationFail: boolean;
     shopToolsGridData: SFEToolUsageDTO[];
+    shopToolsAdded: SFEToolUsageDTO[];
     shopToolsDeleted: SFEToolUsageDTO[];
     dataObject: any & SfeTestInspCreateSetup;
     partNumberMRUValues: any;
@@ -248,6 +245,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.isOperationFail = false;
         this.inspectionQuantity = 0;
         this.shopToolsGridData = [];
+        this.shopToolsAdded = [];
         this.shopToolsDeleted = [];
         this.dataObject = {};
         this.showCustom = false;
@@ -794,9 +792,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             row.supplier = row.supplier ? row.supplier.toUpperCase() : row.supplier;
             row.siteCode = row.siteCode ? row.siteCode.toUpperCase() : row.siteCode;
         });
-        let temp = [];
-        this.dataObject.toolUsageData = this.shopToolsGridData;
-        this.dataObject.toolUsageData.forEach(function (item) {
+        const temp: string[] = [];
+        this.dataObject.toolUsageData = this.shopToolsAdded;
+        this.dataObject.toolUsageData.forEach((item) => {
             temp.push(item.toolNum);
         });
 
@@ -1538,6 +1536,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         } else {
                             this.shopToolsGridData = [];
                         }
+                        this.shopToolsAdded = [];
                         this.shopToolsDeleted = [];
                         this.shopToolsGridConfig = this.getShopToolsGridConfig();
                     }
@@ -2071,6 +2070,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "stepOrderSub":    this.dataObject.stepOrderSub,
             "gtMasterUsagePk": 0
         };
+        const assetIndex = this.shopToolsDeleted.findIndex((assetItem) => assetItem.toolNum === newTool.toolNum);
+        if (assetIndex == -1) {
+            this.shopToolsAdded.push(newTool);
+        }
         this.shopToolsGridData.push(newTool);
         this.toolNumEntry.toolBeingValidated = false;
         this.doFocus('txtToolNumber');
@@ -2094,10 +2097,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 index = i;
             }
         }
-
         if (index > -1) {
             const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
-            this.shopToolsDeleted.push(deletedAsset[0]);
+            const assetIndex = this.shopToolsAdded.findIndex((assetItem) => assetItem.toolNum === deletedAsset[0].toolNum);
+            if (assetIndex !== -1) {
+                this.shopToolsAdded.splice(assetIndex, 1);
+            } else {
+                this.shopToolsDeleted.push(deletedAsset[0]);
+            }
         }
     }
 
