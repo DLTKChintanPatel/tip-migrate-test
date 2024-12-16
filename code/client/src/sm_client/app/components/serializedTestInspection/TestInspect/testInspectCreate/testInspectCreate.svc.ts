@@ -25,7 +25,7 @@ import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
-import { SFEToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageListDTO.model";
+import { SFEToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/sfeToolUsageListDTO.model";
 
 @Injectable({
     providedIn: "root"

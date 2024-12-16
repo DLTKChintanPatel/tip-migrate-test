@@ -61,7 +61,7 @@ import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefec
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { SFEToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageListDTO.model";
+import { SFEToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/sfeToolUsageListDTO.model";
 
 @Component({
     selector: 'test-inspect-create',

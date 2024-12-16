@@ -1,4 +1,4 @@
-import { SFEToolUsageDTO } from '../dto/sFEToolUsageDTO.model';
+import { SFEToolUsageDTO } from './sFEToolUsageDTO.model';
 export interface SFEToolUsageListDTO {
     sfeToolUsageList?: SFEToolUsageDTO[];
 }
