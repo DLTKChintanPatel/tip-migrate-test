@@ -2445,12 +2445,14 @@ public class ReceivingInspectionService {
 
     private List<String> getSerialList(List<RiTransact> inList) {
         List<String> result = new ArrayList<>();
-        for(RiTransact item : inList) {
-            if(Strings.isBlank(item.getBeginningSn()) || result.contains(item.getBeginningSn())) {
-                continue;
+
+            for (RiTransact item : inList) {
+                if (Strings.isBlank(item.getBeginningSn()) || result.contains(item.getBeginningSn())) {
+                    continue;
+                }
+                result.add(item.getBeginningSn());
             }
-            result.add(item.getBeginningSn());
-        }
+
         return result;
     }
 
@@ -2664,7 +2666,7 @@ public class ReceivingInspectionService {
                 }
                 logger.debug(" RiResult manual update 6");
             }
-        }
+       }
         logger.debug(" getNumResults start--- ");
         getNumResults(session, doSave, numList, receiverResult, dto, transactList, riRecord.getRisn(), isFromInterface);
         logger.debug(" getNumResults end--- ");
@@ -2767,6 +2769,10 @@ public class ReceivingInspectionService {
                 }
                 if (StringUtils.isNotEmpty(req.getCustomerNumber()) && !StringUtils.equals(riRecord.getCustomerNumber(), req.getCustomerNumber())) {
                     riRecord.setCustomerNumber(req.getCustomerNumber());
+                }
+
+                if(StringUtils.isNotEmpty(req.getProgramCode()) && !StringUtils.equals(riRecord.getProgramCode(), req.getProgramCode())) {
+                    riRecord.setProgramCode(req.getProgramCode());
                 }
             }
 
@@ -2942,13 +2948,14 @@ public class ReceivingInspectionService {
                 }
 
 
-                for (RiTransact rt : req.getSerialList()) {
-                    if (rt.getRiTransactPk() != 0) {
-                        transactMinInfo(rt, riRecord);
-                        rt.setWhoResp(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
-                        riTransactDAO.saveRiTransact(session, rt);
+                    for (RiTransact rt : req.getSerialList()) {
+                        if (rt.getRiTransactPk() != 0) {
+                            transactMinInfo(rt, riRecord);
+                            rt.setWhoResp(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
+                            riTransactDAO.saveRiTransact(session, rt);
+                        }
                     }
-                }
+
             }
         }
 
@@ -3081,9 +3088,6 @@ public class ReceivingInspectionService {
             }
             //Remove the hidden criteria
             removeHiddenCriteria(res);
-
-
-
         }
 
         boolean isRiNumResultEmpty = (riResultDAO.getRiNumResults(req.getRisn(), req.getBusinessUnit()).size() == 0);
@@ -3109,11 +3113,11 @@ public class ReceivingInspectionService {
             addAdditionalCritsToRiNumResult(session, riRecord, businessUnit, existingRiNumResultPkList, transactList, isFromInterface);
         }
         // Pull from RI_RESULT
-        recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
-
+        if(!req.isPreview()){
+            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
+        }
         calculateStandardDeviationForRI(recList);
         response.setRiCriteriaRecords(recList);
-
         return response;
     }
 
