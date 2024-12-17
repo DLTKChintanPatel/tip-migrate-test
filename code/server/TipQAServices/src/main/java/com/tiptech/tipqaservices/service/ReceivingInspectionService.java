@@ -3084,32 +3084,32 @@ public class ReceivingInspectionService {
 
 
 
-        }
-
-        boolean isRiNumResultEmpty = (riResultDAO.getRiNumResults(req.getRisn(), req.getBusinessUnit()).size() == 0);
-        List<Long> existingRiNumResultPkList = new ArrayList<>();
-        boolean isRiNumResultPartiallyEmpty = false;
-        if(!isRiNumResultEmpty) {
-            existingRiNumResultPkList = riResultDAO.getExistingCriteriaPkList(businessUnit, riRecord.getRisn(),
-                    "S".equals(riRecord.getInspOrigin()) ? "RI_SRC_RESULT" : "RI_RESULT");
-            Long expectedRiNumResultCount = receivingDAO.getExpectedRiNumResultCount(buList, req.getRisn(), riRecord.getInspOrigin());
-            isRiNumResultPartiallyEmpty = expectedRiNumResultCount.compareTo(Long.valueOf(existingRiNumResultPkList.size())) > 0;
-        }
-
-        if(isRiNumResultEmpty) {
-            List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord, "T".equals(req.getFaiIncomplete()), isFromInterface);
-            response = checkIfInspectionPlanDTOisEmptyOrNot(res, riSetup, riRecord, gBusinessUnit, businessUnit, session, buList, itemMaster);
-            if (!isNullorEmpty(response.getMessage())) {
-                return response;
+        } else {
+            boolean isRiNumResultEmpty = (riResultDAO.getRiNumResults(req.getRisn(), req.getBusinessUnit()).isEmpty());
+            List<Long> existingRiNumResultPkList = new ArrayList<>();
+            boolean isRiNumResultPartiallyEmpty = false;
+            if(!isRiNumResultEmpty) {
+                existingRiNumResultPkList = riResultDAO.getExistingCriteriaPkList(businessUnit, riRecord.getRisn(),
+                        "S".equals(riRecord.getInspOrigin()) ? "RI_SRC_RESULT" : "RI_RESULT");
+                Long expectedRiNumResultCount = receivingDAO.getExpectedRiNumResultCount(buList, req.getRisn(), riRecord.getInspOrigin());
+                isRiNumResultPartiallyEmpty = expectedRiNumResultCount.compareTo((long) existingRiNumResultPkList.size()) > 0;
             }
-            //filter
-            this.filterSpecificCriteria(res, riRecord.getLotQty());
-            populateRiNumResultForRiRecordsWithStartedState(session, riRecord, businessUnit, res, transactList, isFromInterface, true);
-        } else if(isRiNumResultPartiallyEmpty) {
-            addAdditionalCritsToRiNumResult(session, riRecord, businessUnit, existingRiNumResultPkList, transactList, isFromInterface);
+
+            if(isRiNumResultEmpty) {
+                List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord, "T".equals(req.getFaiIncomplete()), isFromInterface);
+                response = checkIfInspectionPlanDTOisEmptyOrNot(res, riSetup, riRecord, gBusinessUnit, businessUnit, session, buList, itemMaster);
+                if (!isNullorEmpty(response.getMessage())) {
+                    return response;
+                }
+                //filter
+                this.filterSpecificCriteria(res, riRecord.getLotQty());
+                populateRiNumResultForRiRecordsWithStartedState(session, riRecord, businessUnit, res, transactList, isFromInterface, true);
+            } else if(isRiNumResultPartiallyEmpty) {
+                addAdditionalCritsToRiNumResult(session, riRecord, businessUnit, existingRiNumResultPkList, transactList, isFromInterface);
+            }
+            // Pull from RI_RESULT
+            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
         }
-        // Pull from RI_RESULT
-        recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
 
         calculateStandardDeviationForRI(recList);
         response.setRiCriteriaRecords(recList);
