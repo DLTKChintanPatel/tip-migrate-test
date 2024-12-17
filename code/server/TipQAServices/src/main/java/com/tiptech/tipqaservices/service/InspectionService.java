@@ -1735,6 +1735,7 @@ public class InspectionService {
             ipResult.setRevision( 1 );
             ipResult.setLoginId( dto.getLoginID() );
             ipResult.setRevisionDate( null );
+            ipResult.setInspectionLevel(dto.getInspectionLevel());
             long oldGrp = dto.getAttachmentGrp();
             if ( oldGrp > 0) {
                 // casing of "Ip" required for CriteriaBuilder
