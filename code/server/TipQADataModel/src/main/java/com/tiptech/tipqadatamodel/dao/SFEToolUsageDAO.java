@@ -2,10 +2,16 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsageHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.util.ListUtils;
+import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
@@ -182,6 +188,80 @@ public class SFEToolUsageDAO extends BaseDAO{
                 session.close();
             }
         }        
+    }
+
+    public void saveSFEToolUsage(SFEToolUsage sfeToolUsage, boolean isNew) throws Exception {
+        ZNextId zNextId = null;
+        if (isNew) {
+            zNextId = getNext("SFE_TOOL_USAGE", sfeToolUsage.getBusinessUnit(), "GT_USAGE_SN");
+            sfeToolUsage.setGtUsageSn(zNextId.getNextId());
+        }
+        SFEToolUsageHist sfeToolUsageHist = new SFEToolUsageHist();
+        BeanUtils.copyProperties(sfeToolUsage, sfeToolUsageHist);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (isNew) {
+                session.persist(sfeToolUsage);
+            } else {
+                session.merge(sfeToolUsage);
+            }
+            session.persist(sfeToolUsageHist);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public List<SFEToolUsage> getSFEToolUsageData(SFEToolUsageDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        if (req.getStepOrder() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+        }
+        if(req.getStepOrderSub() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getStepOrderSub()));
+        }
+        if (!isNullorEmpty(req.getOperation())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperation()));
+        }
+
+        List<SFEToolUsage> sfeToolUsageList = queryList(SFEToolUsage.class, conditions, session);
+        return sfeToolUsageList;
+    }
+
+    public void deleteSFETool(List<SFEToolUsage> sfeToolUsageList) throws Exception {
+        if (!ListUtils.isListNullOrEmpty(sfeToolUsageList)) {
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            try {
+                tx.setTimeout(1000);
+                if (!sfeToolUsageList.isEmpty()) {
+                    for(SFEToolUsage sfeToolUsage : sfeToolUsageList) {
+                        session.remove(sfeToolUsage);
+                    }
+                }
+                tx.commit();
+            } catch (IllegalArgumentException iae) {
+                tx.rollback();
+                session.close();
+                throw new Exception(iae);
+            }finally{
+                session.close();
+            }
+        }
     }
     
 }
