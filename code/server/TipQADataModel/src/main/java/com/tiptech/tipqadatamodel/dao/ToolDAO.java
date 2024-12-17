@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsageHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -25,6 +27,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.criteria.*;
+
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -189,7 +193,28 @@ public class ToolDAO extends BaseDAO {
 
         session.saveOrUpdate(gtMasterUsage);
        
-    } 
+    }
+
+    public void saveGtMaserUsageList(List<GtMasterUsage> gtMasterUsageList) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for (GtMasterUsage gtMasterUsage : gtMasterUsageList) {
+                saveGtMasterUsage(session, gtMasterUsage);
+            }
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
     
     public void saveGtMaster(GtMaster gtMaster) throws Exception {
         Transaction tx = null;

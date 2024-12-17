@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
@@ -23,6 +25,7 @@ import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -50,6 +53,9 @@ public class ToolUsageService {
 
     @Autowired
     private GtTypeDOA gtTypeDao;
+
+    @Autowired
+    private ListUtils listUtils;
 
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
@@ -114,28 +120,42 @@ public class ToolUsageService {
         RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
         return resp;
-    }    
+    }
+
+    public GtMaster writeNewToolUsageList(ToolUpdateType updateType, List<GtMasterUsage> gtMasterUsageList) throws Exception {
+        if (listUtils.isListNullOrEmpty(gtMasterUsageList)) {
+            throw new IllegalArgumentException("GTMasterUsageList is null or empty");
+        }
+        toolDAO.saveGtMaserUsageList(gtMasterUsageList);
+        RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
+        BeanUtils.copyProperties(gtMasterUsageList.get(0), recordToolUsageRequestDTO);
+        return this.updateGtMasterAfterSavingTool(updateType, recordToolUsageRequestDTO, null);
+    }
 
     public GtMaster update(ToolUpdateType updateType, RecordToolUsageRequestDTO req, Session session) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
         writeNewToolUsageRecord(req, session);
-        
-        List<String> businessUnits = session != null ? 
+        return this.updateGtMasterAfterSavingTool(updateType, req, session);
+    }
+
+
+    public GtMaster updateGtMasterAfterSavingTool(ToolUpdateType updateType, RecordToolUsageRequestDTO req, Session session) throws Exception {
+        List<String> businessUnits = session != null ?
                 businessUnitService.getBusinessUnitList(req.getBusinessUnit())
                 : businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
-        
-        GtMaster gtMaster = session != null ? 
+
+        GtMaster gtMaster = session != null ?
                 toolDAO.getGtMaster(session, req.getToolNum(), req.getBusinessUnit(), null, null)
                 : toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-        
+
         GtPreventMaintenance gtPM = session != null ?
                 toolDAO.getGtPM(session, req.getToolNum(), req.getBusinessUnit())
                 :toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
-        
+
         GtType gtType = null;
-        if(!isNull(gtMaster)){           
+        if(!isNull(gtMaster)){
             gtType = session != null ?
                     gtTypeDao.getGtType(session, gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits)
                     : gtTypeDao.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits);

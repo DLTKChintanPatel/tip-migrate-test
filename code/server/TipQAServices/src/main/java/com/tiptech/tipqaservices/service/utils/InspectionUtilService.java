@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
@@ -196,11 +197,11 @@ public class InspectionUtilService {
                 }
             }
         }
-
+        GWorkOrders wo = null;
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface, scrapSerialNumberCount);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
-            GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
+            wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
             WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
                     wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
@@ -213,6 +214,12 @@ public class InspectionUtilService {
         }
         if (isNullorEmpty(woCloseVerificationMsg)) {
             workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+            if ("C".equals(gWorkOrderOperationSteps.getOperationStatus()) && wo!= null) {
+                SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+                org.springframework.beans.BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
+                sfeToolUsageDTO.setPartNumber(wo.getPartNumber());
+                shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+            }
         }
         if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
             UpdateWorkOrderOperationStepsRequestDTO parentCheckRequest = new UpdateWorkOrderOperationStepsRequestDTO();
@@ -305,7 +312,7 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
                 updateQtyAndStatusInWOOperationStepsForNC(inspectionQty, rejectQuantity, ncrQuantity, gWorkOrderOperationSteps.getStepQty(),
-                        gWorkOrderOperationSteps, isFromInterface);
+                        gWorkOrderOperationSteps, isFromInterface, gWorkOrders);
             }
         }
     }
@@ -316,7 +323,7 @@ public class InspectionUtilService {
             BigDecimal ncrQty,
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps,
-            boolean isFromInterface) throws Exception {
+            boolean isFromInterface, GWorkOrders gWorkOrders) throws Exception {
 
         BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
         BigDecimal qtyRejected = ((rejectQty != null) ? rejectQty : BigDecimal.ZERO);
@@ -349,6 +356,13 @@ public class InspectionUtilService {
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
+        }
+
+        if ("C".equals(gWorkOrderOperationSteps.getOperationStatus()) {
+            SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+            org.springframework.beans.BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
+            sfeToolUsageDTO.setPartNumber(gWorkOrders.getPartNumber());
+            shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
         }
 
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
