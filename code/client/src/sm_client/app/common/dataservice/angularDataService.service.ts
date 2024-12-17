@@ -2923,7 +2923,7 @@ import { WorkInstructionListResponseDTO } from './dto/workInstructionListRespons
 import { WorkInstructionListRequestDTO } from './dto/workInstructionListRequestDTO.model';
 import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO.model';
 import { WorkinstructionListForWorkOrderRequestDTO } from './dto/workinstructionListForWorkOrderRequestDTO.model';
-import { SFEToolUsageListDTO } from './dto/sfeToolUsageListDTO.model';
+import { SnToolUsageListDTO } from './dto/snToolUsageListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
