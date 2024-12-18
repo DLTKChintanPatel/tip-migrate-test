@@ -7,7 +7,7 @@ import { ConfigurationInterfaceService } from "../configurationInterface.service
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import  $log from 'hlog';
 import lodash from "lodash";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, getNewDate } from "src/sm_client/app/utils/dateUtils";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import CustomStore from "devextreme/data/custom_store";
@@ -1433,6 +1433,15 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             "boundType":        this.boundType,
             "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit
         };
+
+		if (params.filterOptions) {
+			params.filterOptions.forEach(filterOption => {
+				if (filterOption.dateValues) {
+					filterOption.dateValues = filterOption.dateValues.map(dateValue => getNewDate(dateValue));
+				}
+			})
+		}
+
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
             let message = data.message;
             if (message) {
