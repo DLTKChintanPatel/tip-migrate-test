@@ -708,4 +708,8 @@ public class BaseDAO {
         final List<String> compSymbols = Arrays.asList(">", ">=", "=>", "<", "<=", "=<", "=");
         return compSymbols.contains(symbol);
     }
+
+    public boolean isMSSQLDatabase() {
+        return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+    }
 }
