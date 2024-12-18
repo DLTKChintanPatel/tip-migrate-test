@@ -6,7 +6,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
@@ -18,6 +18,7 @@ import { RiskManagementCommonController } from "../riskManagementCommon.controll
 import $log from 'hlog';
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
+import { storeState } from "src/sm_client/app/utils/tipUtils";
 
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
@@ -120,7 +121,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         } else if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
             this.createMapSource();
             setTimeout(() => {
-                this.buildAdditionalGridColumns(this);
+                this.buildAdditionalGridColumns();
             }, 0);
         } else {
             this.domain.allowNavigatingtoIdentification = true;
@@ -205,6 +206,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                     }
                 }  
             }
+            storeState(e.component, this.domain.setGridSettings.bind(this.domain));
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -248,7 +250,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 this.lastRowCLickedId = e.rowIndex;
             }
         };
-        gridConfig.stateStoring = this.rskListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.rskListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.rskListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
@@ -303,7 +305,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 } else {
                     $log.info( "loadRskList.messageType: " + data.messageType );
                     this.rskListGridData = data.rskResultDTOList ? data.rskResultDTOList : [];
-                    this.buildAdditionalGridColumns(this);
+                    this.buildAdditionalGridColumns();
                     this.firstLoad = true;
                     this.domain.originalRskGridData = this.rskListGridData;
                     this.createMapSource();
@@ -340,7 +342,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
                     }
                 }
             }
-        }    
+        }  
+        dataGrid.state(this.domain.getGridSettings());  
     }
 
     refreshData (): void {
@@ -363,53 +366,10 @@ export class RskListComponent extends RiskManagementCommonController implements 
         }
     }
 
-    buildAdditionalGridColumns(self): void {
-        let dataGrid = this.rskListGrid.getGridInstance();;
-        let addon = [];
-        if (self.rskListGridData && self.rskListGridData[0] && self.rskListGridData[0].additionalFields) {
-            addon = self.rskListGridData[0].additionalFields;
-        }
-
-        let columns = self.rskListService.getListGridColumns(this.vari[0], this);
-        let state = dataGrid.state();
-
-        dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        dataGrid.endUpdate();
+    buildAdditionalGridColumns(): void {
+        let dataGrid = this.rskListGrid.getGridInstance();
+        let columns: TipGridColumn[] = this.rskListService.getListGridColumns(this.vari[0], this);
+        GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalRskGridData, columns, []);
     }
 
     getRiskRatioColor(row: any, rpn: number): string {

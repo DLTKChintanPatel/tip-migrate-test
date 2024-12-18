@@ -414,6 +414,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.getSerialCreate(false);
             }
         }
+        this.chRecord.chQtyCh = this.domain.isChCreating ? this.chRecord.chLotQty || 0 : this.chRecord.chQtyCh;
     }
 
     isSfeLinkedSerializedCh(): boolean {

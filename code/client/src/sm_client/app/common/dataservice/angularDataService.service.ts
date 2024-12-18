@@ -2918,6 +2918,7 @@ import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventRespons
 import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
 import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
 import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
+import { TaskPlanEmailRequestDTO } from './dto/TaskPlanEmailRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4296,6 +4297,10 @@ export class AngularDataService {
 
     getPartNumberList(params: FindPartNumberRequestDTO) {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
+    }
+
+    getPartNumberListWithPagination(params: FindPartNumberRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('find/partNumberListWithPagination', params).pipe(map(response => response.body));
     }
 
     getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
@@ -13576,5 +13581,9 @@ saveOrUpdateAccessControlModule(params) {
 
     setSplitterSettings(params: SplitterSettingsDTO) {
         return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
+    }
+
+    sendTaskPlanAssignEmails(params: TaskPlanEmailRequestDTO) {
+        return this.doPut<BaseDTO>('sendTaskPlanAssignEmails', params);
     }
 }

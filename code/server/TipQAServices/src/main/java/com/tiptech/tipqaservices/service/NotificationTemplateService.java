@@ -83,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -971,7 +972,7 @@ public class NotificationTemplateService {
                 }
             }
 
-            if (!toId.equals(ncRecord.getNcWhoResp()) && !escalation && !doNotCcAssignee) {
+            if (!toId.equals(ncRecord.getNcWhoResp()) && !escalation && !doNotCcAssignee && ListUtils.isListNullOrEmpty(taskCodeList)) {
                 toId = ncRecord.getNcWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins,

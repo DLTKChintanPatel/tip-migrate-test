@@ -1,4 +1,3 @@
-import angular from "angular";
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
 import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
@@ -72,9 +71,12 @@ export class TipDxListHelper {
             "type": 'custom',
             "customLoad": () => {
                 if (!setSelectedRowKeysEmpty) {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) : this.getGridLayout();
                 } else {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=>state.selectedRowKeys = []);
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state) => state.selectedRowKeys = []);
                 }
                 
             },
@@ -92,18 +94,22 @@ export class TipDxListHelper {
             "type": 'custom',
             "customLoad": () => {
                 if (!setSelectedRowKeysEmpty) {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state) => {
-                        //state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
-                        state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
-                        return state;
-                    });
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state) => {
+                            //state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
+                            state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
+                            return state;
+                        });
                 } else {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=> {
-                        state.selectedRowKeys = [];
-                        // state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
-                        state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
-                        return state;
-                    });
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state)=> {
+                            state.selectedRowKeys = [];
+                            // state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
+                            state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
+                            return state;
+                        });
                 }
                 
             },
@@ -115,6 +121,10 @@ export class TipDxListHelper {
         };
         return config;
     } 
+
+    getGridLayout (): Promise<any> {
+        return this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+    }
 
     handleGridConfigSaveClick() {
         showModal('#' + this.container + 'Config');
@@ -197,7 +207,7 @@ export class TipDxListHelper {
         //Update the map with changed configuration
         this.configListMap.delete(newConfig.configPk)
         this.configListMap.set(newConfig.configPk, newConfig);
-        this.selectedLayoutConfig = angular.copy(newConfig);
+        this.selectedLayoutConfig = lodash.cloneDeep(newConfig);
 
         this.configList = this.configList.filter((x) => {
             if (x.value !== newConfig.configPk) {
@@ -352,7 +362,7 @@ export class TipDxListHelper {
                 }
             }
         }
-        this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+        this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
     }
 
     onValueChangedGridConfig(selectedValue) {
@@ -372,7 +382,7 @@ export class TipDxListHelper {
                     this.securityGroups[securityGroup] = isEnabled;
                 }
             }
-            this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+            this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
             //Get the grid config from map
             if(this.instance instanceof dxPivotGrid) {
                 this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata)

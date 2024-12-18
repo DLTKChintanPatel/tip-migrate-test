@@ -28,12 +28,12 @@ import jakarta.persistence.criteria.Order;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Expression;
-
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -320,7 +320,12 @@ public class BaseDAO {
             case NULL:
                 return builder.isNull(getExpressionConsideringCompositeId(queryCondition, root));
             case NOT_IN:
-               return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in(queryCondition.fieldValue));
+                if(queryCondition.fieldValue instanceof Collection<?>){
+                    return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in((Collection<?>) queryCondition.fieldValue));
+                }
+                else{
+                    return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in(queryCondition.fieldValue));
+                }
             case NOT_NULL:
                 return builder.isNotNull(getExpressionConsideringCompositeId(queryCondition, root));
             case GE:
@@ -771,5 +776,33 @@ public class BaseDAO {
         }
         sql.append(" ) \n");
         return sql.toString();
+    }
+
+    /**
+     * Checks if a trimmed string starts with "AND " or "OR " (case-insensitive).
+     *
+     * @param input The string to check. Can be null or contain leading/trailing spaces.
+     * @return true if the trimmed string starts with "AND" or "OR" (case-insensitive), false otherwise.
+     *         Returns false if the input is null.
+     */
+    public static boolean startsWithAndOr(String input) {
+        if (input == null) {
+            return false;
+        }
+        input = input.trim();
+        String lowerInput = input.toLowerCase();
+        return lowerInput.startsWith("and ") || lowerInput.startsWith("or ");
+    }
+
+    public String getCaseSensitiveCollation() {
+        return isMSSQLDatabase() ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : " ";
+    }
+
+    public String getNolockString() {
+        return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
+    }
+
+    public boolean isMSSQLDatabase() {
+        return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
     }
 }

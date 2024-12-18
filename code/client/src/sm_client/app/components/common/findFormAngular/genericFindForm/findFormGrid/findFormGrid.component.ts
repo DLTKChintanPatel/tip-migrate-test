@@ -55,6 +55,10 @@ export class FindFormGridComponent implements AfterViewInit {
     }
 
     setGridConfigSateStoring() {
-      this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+		if (this.gridInfo.gridConfig.paging.enabled) {
+			this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoringForPagination();
+		} else {
+			this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+		}
     }
 }
