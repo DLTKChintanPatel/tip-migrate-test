@@ -223,6 +223,17 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_WORK_CENTER}}" >{{vari[0].NEXT_WORK_CENTER}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery28' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="domain.queryData.nextWorkCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_WORK_CENTER, 'NEXT_WORK_CENTER', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:38')"><span (click)="openNextWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <datalist id="workCenterMRUList">
+                                <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" attr.title="{{vari[0].ITEM_TYPE}}">{{vari[0].ITEM_TYPE}}</legend>
@@ -456,3 +467,4 @@
     [fromModuleScreen]="'LOGIN_ID'" [parentScope]="this"></tip-reassignee-find-form>
 <tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked) = "projectFindFormGridClickOK($event)"></tip-project-find-form>
 <tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-work-center-find-form #nextWorkCenterFindFormComponentId *ngIf="nextWorkCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="nextWorkCenterFindFormGridClickOK($event)"></tip-work-center-find-form>

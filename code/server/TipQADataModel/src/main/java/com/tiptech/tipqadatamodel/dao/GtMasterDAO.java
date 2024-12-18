@@ -868,6 +868,8 @@ public class GtMasterDAO extends BaseDAO {
         
         List<GtMasterDTO> records = new ArrayList<>();
 
+        List<String> pMDueDateQoptionGtMasterCriteriaList = new ArrayList<>();
+
         sql.append("WITH GtMasterQuery AS ( ");
         gtMasterSelect( sql, limit);
         sql.append(", \n");
@@ -922,7 +924,38 @@ public class GtMasterDAO extends BaseDAO {
                 break;
             }
         }
-        
+
+        boolean firstRow = true;
+        boolean firstCriteria = true;
+        for (String crit : qOptions.getCriteria()) {
+            if (firstRow) {
+                sql.append(crit).append(" 1 = 1 \n");
+                firstRow = false;
+                continue;
+            }
+
+            if (firstCriteria && !startsWithAndOr(crit)) {
+                crit = "AND " + crit;
+                firstCriteria = false;
+            }
+
+            if (crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")) {
+                pMDueDateQoptionGtMasterCriteriaList.add(
+                        crit.replace("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE")
+                );
+            }  else if(crit.contains("GT_MASTER.")) {
+                pMDueDateQoptionGtMasterCriteriaList.add(
+                    crit.replaceAll("GT_MASTER.", "GtMasterQuery.")
+                );
+            } else {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
+
+
+
+
         if(!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
         }
@@ -933,13 +966,11 @@ public class GtMasterDAO extends BaseDAO {
         sql.append(" )\n");
         sql.append(" SELECT * FROM GtMasterQuery \n");
         sql.append(" WHERE 1 = 1 \n");
-        for(String crit : qOptions.getCriteria()) {
-            if(crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")){
-                crit = crit.replaceAll("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE");
-            }
+        for(String crit : pMDueDateQoptionGtMasterCriteriaList) {
             sql.append(crit);
             sql.append("\n");
         }
+
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append( "AND ROWNUM <= :maxRecordCount \n" );
         }
@@ -978,7 +1009,9 @@ public class GtMasterDAO extends BaseDAO {
         }
         
         return records;
-    } 
+    }
+
+
 
     public GtMaster getGtMasterByPk(long gtMasterPk) {
         Session session = sessionFactory.getCurrentSession();

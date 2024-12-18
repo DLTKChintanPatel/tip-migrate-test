@@ -33,7 +33,6 @@ import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/commo
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
-import { element } from 'angular';
 
 @Component({
     selector: 'tm-class',

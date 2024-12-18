@@ -569,6 +569,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private SnBomLowerDAO snBomLowerDAO;
 
+    @Autowired
+    private SupplierMasterService supplierMasterService;
+
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
@@ -824,6 +827,9 @@ public class InterfaceToTipQaDataService {
         // Create a thread pool with 10 threads
         int poolSize = Integer.parseInt(isNullorEmpty(PropertyUtil.getSystemPropertiesValue("BOM_MAX_THREAD_POOL_SIZE")) ?
                         "10" : PropertyUtil.getSystemPropertiesValue("BOM_MAX_THREAD_POOL_SIZE"));
+        if(ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE )) {
+            poolSize = Integer.min(5, poolSize);
+        }
         ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
 
         // List to hold the tasks
@@ -4960,6 +4966,8 @@ public class InterfaceToTipQaDataService {
                             gVendor.setToolMfgOnly("F");
                             gVendor.setSupplierStatus("U");
                             gVendor.setSubtierType("P");
+                            gVendor.setCalibrationSupplier("F");
+                            gVendor.setSuppressEscalationEmail("F");
 
                         } else {
                             String[] defaultProperties = {"subtierType", "supplierStatus"};
@@ -5280,6 +5288,14 @@ public class InterfaceToTipQaDataService {
         }
     }
 
+    public void populateVendorSiteMap(String supplier, String businessUnit, String rStatus, String activateSupplierBySiteCode, String defaultSiteCode,
+                                              HashMap<String, List<String>> vendorSitesMap) {
+        List<String> vendorSites = gVendorSitesDAO.getVendorSiteCodeList(supplier, businessUnit, rStatus, activateSupplierBySiteCode, defaultSiteCode);
+        if(vendorSites.size() > 0) {
+            vendorSitesMap.put(supplier, vendorSites);
+        }
+    }
+
     public void processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         int agentRecordProcessCount = 0;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -5297,10 +5313,16 @@ public class InterfaceToTipQaDataService {
         try {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Agent ASL", logs);
+            HashMap<String, List<String>> vendorSites = new HashMap<>();
+            GBusinessUnit currentBu = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             for (StgAsl asl : stgASL) {
                 uniqueIdentifier = "ASL record - Commodity Code: " + asl.getCommodityCode() + ", Part Number" + asl.getPartNumber() + ", Supplier Number:  " + asl.getSupplierNumber();
                 String errorMessage = null;
                 try {
+                    if(!vendorSites.containsKey(asl.getSupplierNumber())) {
+                        populateVendorSiteMap(asl.getSupplierNumber(), asl.getBusinessUnit(), "A",
+                                                currentBu.getActivateSupplierBySiteCode() , currentBu.getDefaultSiteCode(), vendorSites);
+                    }
                     if (!isNull(asl.getCommodityCode())) {
                         SrCommodityStatus srCommodityStatus = srCommodityStatusDAO.getCommodityStatus(
                                 asl.getCommodityCode(), agentInfo.getBusinessUnit());
@@ -5331,25 +5353,31 @@ public class InterfaceToTipQaDataService {
 
 
                     } else {
-                        SrPartNumberStatus srPartNumberStatus = srPartNumberStatusDAO.getPartStatusRecord(
-                                asl.getPartNumber(), asl.getBusinessUnit());
-
-                        Boolean isNewSrPartNumber = false;
-                        if (srPartNumberStatus == null) {
-                            srPartNumberStatus = new SrPartNumberStatus();
-                            isNewSrPartNumber = true;
-                        }
-                        asl.setSupplierStatus(asl.getStatus());
-                        applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatus, isNewSrPartNumber,
-                                new HashMap<>(), null);
-
-
-                        srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
-                        srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        srPartNumberStatus.setDateModified(dateUtils.getDateTime());
-
                         try {
-                            saveResult = stgAslDAO.saveOrUpdateAslObjects(srPartNumberStatus);
+                            if(!shouldVendorExplode(vendorSites.get(asl.getSupplierNumber()), asl.getSiteCode(),
+                                                    currentBu.getActivateSupplierBySiteCode(), currentBu.getDefaultSiteCode())) {
+                                SrPartNumberStatus srPartNumberStatus = srPartNumberStatusDAO.getPartStatusRecord( asl.getSupplierNumber(),
+                                        asl.getPartNumber(), asl.getSiteCode(), asl.getBusinessUnit(), asl.getHostOrganization());
+
+                                Boolean isNewSrPartNumber = false;
+                                if (srPartNumberStatus == null) {
+                                    srPartNumberStatus = new SrPartNumberStatus();
+                                    isNewSrPartNumber = true;
+                                }
+                                asl.setSupplierStatus(asl.getStatus());
+                                applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatus, isNewSrPartNumber,
+                                        new HashMap<>(), null);
+
+
+                                srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
+                                srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                                srPartNumberStatus.setDateModified(dateUtils.getDateTime());
+                                saveResult = supplierMasterService.createOrUpdatePartStatus(srPartNumberStatus);
+                            } else {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Applying Part Number: " + asl.getPartNumber() +
+                                        " to All Sites associated to Supplier: " + asl.getSupplierNumber() + " due to missing Site Code", logs);
+                                saveResult = explodeSupplierPartStatus(vendorSites, asl, logId, agentInfo);
+                            }
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
@@ -5389,6 +5417,31 @@ public class InterfaceToTipQaDataService {
         }
     }
 
+    public boolean explodeSupplierPartStatus(HashMap<String, List<String>> vendorSites, StgAsl asl, long logId, AgentInfoDTO agentInfo) throws Exception {
+        boolean saveResult = true;
+        for(String siteCode: vendorSites.get(asl.getSupplierNumber())) {
+            SrPartNumberStatus srPartNumberStatusSiteSpecific = srPartNumberStatusDAO.getPartStatusRecord( asl.getSupplierNumber(),
+                    asl.getPartNumber(), siteCode, asl.getBusinessUnit(), asl.getHostOrganization());
+            boolean newRecord = false;
+            if (srPartNumberStatusSiteSpecific == null || srPartNumberStatusSiteSpecific.getSrPartNumberStatusPk() == 0) {
+                srPartNumberStatusSiteSpecific = new SrPartNumberStatus();
+                newRecord = true;
+            }
+            asl.setSupplierStatus(asl.getStatus());
+            applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatusSiteSpecific, newRecord,
+                    new HashMap<>(), null);
+            srPartNumberStatusSiteSpecific.setSiteCode(siteCode);
+            srPartNumberStatusSiteSpecific.setHostLastImportDate(asl.getHostImportedAt());
+            srPartNumberStatusSiteSpecific.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+            srPartNumberStatusSiteSpecific.setDateModified(dateUtils.getDateTime());
+            saveResult = saveResult & supplierMasterService.createOrUpdatePartStatus(srPartNumberStatusSiteSpecific);
+        }
+        return saveResult;
+    }
+
+    public boolean shouldVendorExplode(List<String> sites, String currentSiteCode, String activateSupplierBySiteCode, String defaultSiteCode) {
+        return ("T".equals(activateSupplierBySiteCode) && (defaultSiteCode.equals(currentSiteCode)) && !isNull(sites) && !sites.isEmpty());
+    }
     public Boolean processAgentASLStatus(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();

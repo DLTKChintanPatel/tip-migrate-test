@@ -177,7 +177,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     clickNo: Function;
     clickYes: Function;
     pfCodeToStatus: Map<string, string>;
-    updatedScoreValue: number;
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -271,7 +270,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.selRowKey = {};
         this.selRowData = {};
-        this.updatedScoreValue = null;
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_SAVE', () => {
             this.saveAudit();
@@ -592,27 +590,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             if (e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = function (args) {
                     self1.recChanged();
-                    if ( e.dataField == "amResult.score" ) {
-                        $log.info( 'onValueChanged', args );
-                        if (args.value !== null && args.value !== undefined) {
-                            let cell = e.component.getCellElement(e.row.rowIndex, 'amResult.score');
-                            if (e.row.data.maxScore !== null && e.row.data.maxScore !== undefined && args.value > e.row.data.maxScore) {
-                                self1.tipSharedService.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_LARGE'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    e.component.focus(cell);
-                                    e.component.editCell(e.row.rowIndex, 'amResult.score');
-                                });
-                            } else if (e.row.data.minScore !== null && e.row.data.minScore !== undefined && args.value < e.row.data.minScore) {
-                                self1.tipSharedService.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_SMALL'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    e.component.focus(cell);
-                                    e.component.editCell(e.row.rowIndex, 'amResult.score');
-                                });
-                            } else {
-                                e.row.data.amResult.score = args.value;
-                            }
-                        } else {
-                            e.row.data.amResult.score = null;
-                        }
-                    }
                     if ( e.dataField == "amResult.pfCode" ) {
                         $log.info( 'onValueChanged', args );
                         e.row.data.amResult.pfCode = args.value;
@@ -1544,7 +1521,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     validateScores(): boolean {
         let isValid = true;
         if(this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
-            let offendingRecords = this.auditCriteriaGridData.filter(row => !row.amResult.score || row.amResult.score == 0).map(row => row.amResult.critCode);
+            let offendingRecords = this.auditCriteriaGridData
+            .filter(row => {
+                return row.minScore != null && 
+                       row.maxScore != null && 
+                       row.amResult.score == null;
+            })
+            .map(row => row.amResult.critCode);
             if (offendingRecords.length > 0) {
                 this.warningMessage = this.getVariMessage('PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
                 showModal('#warningMessAm');
@@ -3254,9 +3237,30 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
     }
 
-    onScoreValueInput(e): void {
-        this.updatedScoreValue = e.component._parsedValue;
+    onScoreValueInput(): void {
         this.recChanged();
+    }
+
+    onScoreValueChanged(event: any): void {
+        let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
+        let selRowData = dataGrid.getSelectedRowsData();
+        let row = null;
+        if (selRowData && selRowData[0]) {
+            row = selRowData[0];
+        } else {
+            return;
+        }
+        if (event.value !== null && event.value !== undefined) {
+            if (row.maxScore !== null && row.maxScore !== undefined && event.value > row.maxScore) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('THE_ENTERED_SCORE_IS_TOO_LARGE'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (row.minScore !== null && row.minScore !== undefined && event.value < row.minScore) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('THE_ENTERED_SCORE_IS_TOO_SMALL'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                row.amResult.score = event.value;
+            }
+        } else {
+            row.amResult.score = null;
+        }
     }
 
     setAuditReadOnlyWhenApproved() {

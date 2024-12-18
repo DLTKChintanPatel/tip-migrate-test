@@ -489,8 +489,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " t.alw_view_exp_review_date_doc, \n" );
         sql.append( " r.document_stored_as, \n" );
         sql.append( " d.is_fill_in_template, \n");
-        sql.append( " dd.dm_status as latest_dm_status, \n");
-        sql.append( " dd.parent_document, \n");
+        sql.append( " d.dm_status as latest_dm_status, \n");
+        sql.append( " d.parent_document, \n");
         sql.append( " COALESCE(dcd.owned_by_parent, 'F') as OWNED_BY_PARENT, \n");
         sql.append( " dimr.part_number, \n");
         sql.append( " gim.country_code, \n");
@@ -501,8 +501,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " d.PO_NUMBER, \n" );
         sql.append( " d.RELEASE_NUM, \n" );
         sql.append( " d.revision \n" );
-        sql.append( "FROM DM_DOCUMENT_HIST d \n");
-        sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
+        sql.append( "FROM DM_DOCUMENT d \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
         sql.append("inner join (select * from dm_type_hist ddh where revision = \n" +
                 "\t (select max(revision) from dm_type_hist where dm_type_code = ddh.dm_type_code and BUSINESS_UNIT = ddh.BUSINESS_UNIT))t on \n" +
@@ -521,7 +520,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append("left join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
         }
         if(req.getSupplierSiteCodeMap() != null && !req.getSupplierSiteCodeMap().isEmpty()) {
-            sql.append(" JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = dd.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = dd.BUSINESS_UNIT \n");
+            sql.append(" JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = d.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = d.BUSINESS_UNIT \n");
         }
         sql.append( " left join G_DM_ITEM_MASTER_REL dimr on dimr.dmsn = d.dmsn and dimr.business_unit = d.business_unit\n");
         sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
@@ -541,7 +540,7 @@ public class DMDocumentDAO extends BaseDAO {
                 sql.append("      WHERE x.DM_STATUS = 'REL' \n");
             }
         } else {
-            sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
+            sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = d.doc_rev)) \n" );
         }
         sql.append( "     AND x.dmsn = d.dmsn \n" );
         sql.append( "     AND x.business_unit = d.business_unit) \n" );
@@ -565,7 +564,7 @@ public class DMDocumentDAO extends BaseDAO {
         // Superseded
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
             if(req.getFromDmViewer()){
-                sql.append(" AND ((r.doc_superseded = 'F' OR r.doc_superseded IS NULL) AND DD.DM_STATUS != 'OBS'  \n");
+                sql.append(" AND ((r.doc_superseded = 'F' OR r.doc_superseded IS NULL) AND D.DM_STATUS != 'OBS'  \n");
             } else {
                 sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
             }
@@ -1377,7 +1376,6 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
-        logger.error("TWJ-8760: Starting  getLatestReleasedDocRev ");
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT hist.doc_rev \n" );
         sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
@@ -1388,7 +1386,6 @@ public class DMDocumentDAO extends BaseDAO {
                 " AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT ) \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         List<String> revList = query.list();
@@ -1409,7 +1406,6 @@ public class DMDocumentDAO extends BaseDAO {
                 }
             }
         }
-        logger.error("TWJ-8760: End of getLatestReleasedDocRev ");
         return Integer.toString(major) + minor;
     }
 

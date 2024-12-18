@@ -176,10 +176,6 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         gridConfig['export'] = {
             "enabled": true
         };
-        gridConfig['scrolling'] = {
-            "mode": 'standard',
-            "showScrollbar": 'always'
-        };
         gridConfig['height'] = 500;
 
         gridConfig['paging'] = {

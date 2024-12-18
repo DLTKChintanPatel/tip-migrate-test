@@ -338,7 +338,6 @@ public class SnSpecInstDAO extends BaseDAO {
                                                                         List<String> businessUnits,
                                                                         long changeEventNum,
                                                                         AdditionalParamsToFetchInstruction additionalParams) {
-        logger.error("TWJ-8760: Starting  getSnSpecInstructionUptoChangeEvent ");
         String naString = "'N/A'";
         String zeroString = "0";
         StringBuilder sql = new StringBuilder();
@@ -399,7 +398,6 @@ public class SnSpecInstDAO extends BaseDAO {
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addEntity(SnSpecInstructions.class);
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("workOrder", workOrder);
@@ -439,7 +437,6 @@ public class SnSpecInstDAO extends BaseDAO {
                 session.detach(instruction);
             }
         }
-        logger.error("TWJ-8760: End of getSnSpecInstructionUptoChangeEvent ");
         return snSpecInstructionsList;
     }
 
@@ -449,7 +446,6 @@ public class SnSpecInstDAO extends BaseDAO {
     }
 
     public Long maxRevisionOfASpecificInstruction(Session session, long specInstSn, String businessUnit) {
-        logger.error("TWJ-8760: Starting maxRevisionOfASpecificInstruction  ");
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT MAX(SPEC_INST_REV) AS MAXREV FROM SN_SPEC_INSTRUCTIONS WHERE SPEC_INST_SN = :specInstSn AND BUSINESS_UNIT = :bu ");
 
@@ -457,12 +453,10 @@ public class SnSpecInstDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);
         query.setParameter("specInstSn", specInstSn);
         Long max = (Long) query.uniqueResult();
-        logger.error("TWJ-8760: End of maxRevisionOfASpecificInstruction ");
         return max == null ? 0L : max;
     }
 }

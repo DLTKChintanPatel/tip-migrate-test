@@ -91,6 +91,11 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.workCenterFindForm.componentSetter(e);
     }
 
+    nextWorkCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild('nextWorkCenterFindFormComponentId') set nextWorkCenterFindFormInit(e: WorkCenterFindFormComponent) {
+        this.nextWorkCenterFindFormComponent.componentSetter(e);
+    }
+
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
         this.factoryFindFormComponent.componentSetter(element);
@@ -206,6 +211,9 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         if (this.domain.queryData.component) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.component);
         }
+        if(this.domain.queryData.nextWorkCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.nextWorkCenter);
+        }
         let params:TraceElemTransactionsQueryRequestDTO = {
             "businessUnit":                this.userData.businessUnit,
             "rStatus":                     this.domain.queryData.active ? "A" : "I",
@@ -259,7 +267,8 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
             "workOrderStatus":             this.domain.queryData.workOrderStatus,
             "priority":                    this.domain.queryData.priority,
             "workShift":                   this.domain.queryData.workShift,
-            "groupNumber":                 this.domain.queryData.groupNumber
+            "groupNumber":                 this.domain.queryData.groupNumber,
+            "nextWorkCenter":              this.domain.queryData.nextWorkCenter,
         };
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -507,5 +516,16 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     checkBoxToggled(event: any): void { 
         triStateCheckBoxToggled(event);
+    }
+
+    openNextWorkCenterFindFormModal() {
+        this.nextWorkCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+    nextWorkCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
+        if (selectedListRow) {
+            this.domain.queryData.nextWorkCenter = selectedListRow[0].workCenter;
+        }
     }
 }

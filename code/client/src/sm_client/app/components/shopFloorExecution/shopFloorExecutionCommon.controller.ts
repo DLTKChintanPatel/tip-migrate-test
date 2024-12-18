@@ -5539,7 +5539,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    getNextWoOperationRecord(groupManagementInfo?: OperationStepBatchDTO): WorkOrderOperationsResponseDTO {
+    getNextWoOperationRecord(groupManagementInfo: OperationStepBatchDTO, completeAllOrCloseWo: boolean): WorkOrderOperationsResponseDTO {
         let gridData;
         let operationCode, stepOrder, stepOrderSub;
         if (!objectIsEmpty(groupManagementInfo)) {
@@ -5555,12 +5555,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         if (gridData) {
             for (let i = 0; i < gridData.length; i++) {
-                if (operationCode == gridData[i].operationCode
-                    && stepOrder == gridData[i].stepOrder
-                    && stepOrderSub == gridData[i].stepOrderSub) {
-                    if ((i + 1) < gridData.length) {
-                        return gridData[i + 1];
-                    }
+                if ((operationCode != gridData[i].operationCode || stepOrder != gridData[i].stepOrder
+                    || stepOrderSub != gridData[i].stepOrderSub || !completeAllOrCloseWo) && 
+                    (gridData[i].operationStatus == "S" || gridData[i].operationStatus == "W")) {
+                    return gridData[i]
                 }
             }
         }
@@ -5583,7 +5581,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let params: WoOperationStepCompletionQtyUpdateRequestDTO = {
             "workOrderOperationStep": workOrderOperationStep,
             "currentWoOperationStep": currentOperationStep,
-            "nextWoOperationStep":    this.getNextWoOperationRecord(groupManagementInfo),
+            "nextWoOperationStep":    this.getNextWoOperationRecord(groupManagementInfo, completeAll),
             "serializedWorkOrder":    (serialNumberList && serialNumberList.length > 0) ? true : false,
             "serialNumbers":          serialNumberList ? serialNumberList : [],
             "customElementsData":     this.customElementsDataFromDb,
@@ -7715,7 +7713,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    saveSessionVars(data?: any): void {
+    saveSessionVars(): void {
         let QEChoice = this.domain.QEChoice == "NO_COND" ? "WO" : this.domain.QEChoice;
         let queryType = this.domain.getQueryType();
         let userPref = {
@@ -7734,9 +7732,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.showWarningMessageOk(result.message);
             }
         });
-        if(!isNullOrUndefined(data)) {
-            this.domain.showDataCapture = data.groupOp === "T";
-        }
     }
 
 
@@ -8637,7 +8632,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let params: WoOperationStepCompletionQtyUpdateRequestDTO = {
             "workOrderOperationStep": woOperationStepRecord,
             "currentWoOperationStep": woOperationStepRecord,
-            "nextWoOperationStep":    this.getNextWoOperationRecord(),
+            "nextWoOperationStep":    this.getNextWoOperationRecord(null, true),
             "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
             "serialNumbers":          serialNumbers,
             "customElementsData":     this.customElementsDataFromDb,

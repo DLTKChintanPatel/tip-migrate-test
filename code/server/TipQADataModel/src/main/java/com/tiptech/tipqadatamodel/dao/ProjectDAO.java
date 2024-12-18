@@ -52,7 +52,7 @@ public class ProjectDAO extends BaseDAO {
             GProject = response.get(0);
             if (response.size() > 1) {
                 for (GProject gc : response) {
-                    if (businessUnit.equals(gc.getBusinessUnit())) {
+                    if (businessUnit.equals(gc.getBusinessUnit()) && "A".equals(gc.getrStatus())) {
                         GProject = gc;
                         break;
                     }
