@@ -8463,7 +8463,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         this.shopFloorExecutionService.getAllOpenGroupsByBusinessUnit(params).subscribe(data => {
             if (data.message) {
-                this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.readOnlyShopDataOperationNotes = true;
                 showModal('#sfeGroupManagement');
