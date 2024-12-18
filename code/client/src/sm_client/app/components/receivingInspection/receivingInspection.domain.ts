@@ -183,6 +183,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationStarted: boolean;
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
+    gridSettings: any;
 
     constructor() {
         super();
@@ -443,6 +444,14 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }
 
