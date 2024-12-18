@@ -177,6 +177,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     lastQuery: QueryBuilderQueryType = {};
+    gridSettings: any;
 
     constructor() {
         super();
@@ -427,6 +428,13 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.currentRITraceableResultIndex = currentRiTraceableResultIndex;
     }
 
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
     
 }
 
