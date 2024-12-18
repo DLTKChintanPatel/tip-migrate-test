@@ -165,14 +165,20 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     validationBeforeDownload(e: CellClickEvent): void {
-        if (e && e.data && e.data.dmsn && e.data.docRev && e.data.businessUnit) {
-            let dmDocumentDownloadRequestDTO = {
-                "dmsn":         e.data.dmsn,
-                "docRev":       e.data.docRev,
-                "fileName":     e.data.filename,
-                "businessUnit": e.data.businessUnit
-            };
-            this.downloadFile(dmDocumentDownloadRequestDTO);
+        if (e && e.data) {
+            if(e.data.docSuperseded === 'T' && this.domain?.getPwadmin()?.alwSupersededDocPrint !== 'T') {
+                this.showWarningMessage(this.getVariMessage("SUPERSEDED_DOCUMENTS_SECURITY_VIEW_WARNING"));
+                return;
+            }
+            if(e.data.dmsn && e.data.docRev && e.data.businessUnit) {
+                let dmDocumentDownloadRequestDTO = {
+                    "dmsn":         e.data.dmsn,
+                    "docRev":       e.data.docRev,
+                    "fileName":     e.data.filename,
+                    "businessUnit": e.data.businessUnit
+                };
+                this.downloadFile(dmDocumentDownloadRequestDTO);
+            }
         }
     }
 
