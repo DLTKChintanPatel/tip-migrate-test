@@ -12276,3 +12276,4 @@ NONCONFORMANCE_SPLIT_AUTO=The Task Plan from original Nonconformance have been c
 ENTER_STANDARD_ASSET_NUMBER=Please enter a valid Asset Number which is setup as a Standard Asset
 MEAN=Mean
 ENTER_VALID_INSPECTION_LEVEL=Please enter a valid Inspection Level before continuing.
+SUPERSEDED_DOCUMENTS_SECURITY_VIEW_WARNING=You do not have proper security to view Superseded Documents.
