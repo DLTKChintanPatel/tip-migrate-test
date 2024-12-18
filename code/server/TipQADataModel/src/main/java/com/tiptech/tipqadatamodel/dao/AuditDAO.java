@@ -97,6 +97,8 @@ import static java.util.Objects.isNull;
 @Repository(value = "AuditDAO")
 @Transactional
 public class AuditDAO extends BaseDAO{
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     PaginationUtilDAO paginationUtilDAO;
@@ -1717,7 +1719,13 @@ public class AuditDAO extends BaseDAO{
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[i]);
+                    Object customValue = item[i];
+                    if (data.getName().contains("DATE")) {
+                        String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
+                        data.setCustomValue(dateUtils.convertToBuTimeZone((Date) customValue, buTimeZoneId));
+                    } else {
+                        data.setCustomValue(customValue);
+                    }
                     addFields.add(data);
                 }
             }
