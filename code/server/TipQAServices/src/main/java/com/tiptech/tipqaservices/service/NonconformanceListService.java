@@ -1065,6 +1065,9 @@ public class NonconformanceListService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
         List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
 
         logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
 
