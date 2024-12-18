@@ -29,6 +29,7 @@ import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassi
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -170,11 +171,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         } );
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
-        setTimeout(() => {
-            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-            this.setPivotGridConfig();
-        }, 100);
-
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.setPivotGridConfig();
+        
         if (this.passedQuery) {
             this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
         }
@@ -568,9 +567,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 }
             }
             e.component.endUpdate();
+            storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
-        gridConfig.stateStoring = this.receivingInspectionGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.receivingInspectionGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.receivingInspectionGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
@@ -663,12 +663,11 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.formatDate(data.riRecord);
-                    this.domain.riIdentRec = data;
-                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    if (!objectIsEmpty(this.domain.currentSelectedRI)) {
+                        this.formatDate(data.riRecord);
+                        this.domain.riIdentRec = data;
+                        this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     }
-                    this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 }
             });
         }
@@ -847,6 +846,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.domain.currentRIIndex = -1;
         this.domain.currentSelectedRI = {};
         this.domain.allSelectedListRows = [];
+        this.domain.modifiedRiIdentRec = {};
+        this.domain.modifiedRiIdentRec.riRecord = {};
         let dataGrid = this.dataGrid.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
@@ -872,8 +873,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let columns = this.buildAdditionalGridColumns();
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
         this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
-        // this.pivotGridConfig = updatePivotGridConfig(this.domain.receivingInspectionListData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
-        // this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.receivingInspectionListData, columns);
     }
 

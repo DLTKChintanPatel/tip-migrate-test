@@ -1473,7 +1473,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return deferred.promise;
     }
 
-    loadCriteriaData() {
+    loadCriteriaData(): Promise<void>{
         let params = {
             "businessUnit": this.userData.businessUnit,
             "risn":         this.domain.currentSelectedRI.risn
@@ -1483,10 +1483,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return warningMessage;
+                return Promise.reject(warningMessage);
             } else {
                 this.domain.actualCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
-                return [];
+                return Promise.resolve();
             }
         });
     }
