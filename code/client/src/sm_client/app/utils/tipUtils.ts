@@ -3,6 +3,8 @@ import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "..
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { dateToFrmtDate } from "./dateUtils";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -199,4 +201,13 @@ export function isTraceableElement(element: string): boolean {
     }
 
     return false;
+}
+
+export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
+    elementList.forEach(element => {
+        if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
+            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        }
+    });
+    return params;
 }

@@ -18,6 +18,7 @@ public class PopupSetupDataSaveRequestDTO {
     private Boolean isNewRecord;
     private Boolean isReactivation;
     private String allowNestedCodes;
+    private GDllCodes previousDefaultGDllCodeRecord;
 
     public GDllCodes getgDllCodeRecord() {
         return gDllCodeRecord;
@@ -53,6 +54,14 @@ public class PopupSetupDataSaveRequestDTO {
 
     public String getAllowNestedCodes() {
         return allowNestedCodes;
+    }
+
+    public GDllCodes getPreviousDefaultGDllCodeRecord() {
+        return previousDefaultGDllCodeRecord;
+    }
+
+    public void setPreviousDefaultGDllCodeRecord(GDllCodes previousDefaultGDllCodeRecord) {
+        this.previousDefaultGDllCodeRecord = previousDefaultGDllCodeRecord;
     }
 
     public void setAllowNestedCodes(String allowNestedCodes) {

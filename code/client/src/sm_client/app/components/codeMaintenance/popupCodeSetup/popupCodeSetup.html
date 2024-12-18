@@ -51,6 +51,11 @@
                 </legend>
             </fieldset>
         </div>
+        <div class="col-sm-2">
+            <button id='popupCodeSetupButton6' type="button" class="btn btn-primary" title="{{vari[0].SET_DEFAULT}}" 
+            [disabled]="screenIsViewOnly || popupCodeSetupDataEdited || !enableDelete" [hidden]="displayActiveRecords == 'F'"
+            (click)="setDefault()">{{ vari[0].SET_DEFAULT}}</button>
+        </div>
     </div>
     <div class="row margin-btn-rows">
     <div class="row margin-btn-rows">

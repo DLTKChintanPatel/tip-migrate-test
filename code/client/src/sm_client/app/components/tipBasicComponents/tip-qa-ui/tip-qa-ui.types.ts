@@ -9,6 +9,7 @@ export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, f
 export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
+    isTabActive?: boolean;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;

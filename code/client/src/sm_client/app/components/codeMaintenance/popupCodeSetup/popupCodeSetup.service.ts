@@ -4,6 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
 import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 @Injectable({
     providedIn: 'root',
@@ -63,5 +64,13 @@ export class PopupCodeSetupService {
             // }
         ];
         return columns;
+    }
+
+    getAvailablePopupIds() {
+        return [
+            TIP_POPUP_IDS.CA_6M_POPUP,
+            TIP_POPUP_IDS.SUPP_RECOVERY_POPUP,
+            TIP_POPUP_IDS.NC_PREDISP_POPUP_13,
+        ]
     }
 }
