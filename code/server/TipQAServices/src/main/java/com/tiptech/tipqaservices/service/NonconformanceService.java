@@ -526,6 +526,9 @@ public class NonconformanceService {
     @Autowired
     private CustomerDAO customerDAO;
 
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
@@ -3422,7 +3425,7 @@ public class NonconformanceService {
 
 
     }
-    
+
      public void createNcFromAnyModule(NcCreateAndUpdateRequestDTO req ,Nonconform ncRecord) throws Exception{
 
             NclineListDTO nclineReqDTO = new NclineListDTO();
@@ -3827,7 +3830,7 @@ public class NonconformanceService {
                 if(opStep != null) {
                     ncResponse.setStepQty(opStep.getStepQty());
                 }
-               
+
             }
             nonconformance.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconformance.getNcWhoResp(), nonconformance.getBusinessUnit()));
         }
@@ -4912,6 +4915,7 @@ public class NonconformanceService {
                             false,
                             null);
                 }
+                sentEmailForPreDispPopup13(nonconformRes);
             }
 
             if (NonconformanceStatus.WCL.equals(finalStatus)) {
@@ -4930,6 +4934,28 @@ public class NonconformanceService {
             response.setNcRecord(nonconformRes);
         }
         return response;
+    }
+
+    private void sentEmailForPreDispPopup13(Nonconform nonconform){
+        List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(nonconform.getNcsn(), nonconform.getBusinessUnit());
+        for(NclineD ncline : nclineDList){
+            TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO();
+            tipPopupRequestDTO.setBusinessUnit(ncline.getBusinessUnit());
+            //tipPopupRequestDTO.setLetter(ncline.getNcLetter()+String.valueOf(ncline.getLineNumber()));
+            tipPopupRequestDTO.setLetter(ncline.getNcLetter());
+            tipPopupRequestDTO.setPopupId(61);
+            tipPopupRequestDTO.setrStatus("A");
+            tipPopupRequestDTO.setModuleName("NC");
+            tipPopupRequestDTO.setModuleSn(ncline.getNcsn());
+            TipPopupRequestResponseDTO popupRequestResponseDTO = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+            if(!isNull(popupRequestResponseDTO) && !isNull(popupRequestResponseDTO.getNcGenericPop13List()) && !popupRequestResponseDTO.getNcGenericPop13List().isEmpty() ){
+                if(!isNullorEmpty(popupRequestResponseDTO.getNcGenericPop13List().get(0).getDepartmentResp())){
+                    popupRequestResponseDTO.setPopupId(61);
+                    popupRequestResponseDTO.getNcGenericPop13List().get(0).setEmailSent("T");
+                    commonCodeMaintService.saveTipPopupData(popupRequestResponseDTO);
+                }
+            }
+        }
     }
 
     public void setMessage(BaseDTO response, BaseDTO newResponse) {
