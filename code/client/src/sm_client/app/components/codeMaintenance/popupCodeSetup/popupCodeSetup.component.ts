@@ -66,10 +66,10 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    multiSelectLoginIdFindForm: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
     }
+
 
     constructor(private popupCodeSetupService: PopupCodeSetupService, popupCodeSetupDomain: PopupCodeSetupDomain,
                 tipSharedService: TipSharedService) {
@@ -430,6 +430,9 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                 this.validateLoginId(popupCodeData.loginid).then( (isValidLoginId) =>{
                     if(isValidLoginId){
                         this.savePopupData(params);
+                    }else{
+                        const treeListInstance = this.treeListComponent.getTreeListInstance();
+                        treeListInstance.focus(treeListInstance.getCellElement(this.selectedPopupCodeIndex, 'loginid'));
                     }
                 });
             }else{
@@ -498,13 +501,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.popupCodeSetupDataEdited = true;
     }
 
-    openLoginIdFindForm() {
-        this.loginIdFindFormComponent.loadComponent()
-        .then(component => {
-            component.showFindForm(null,true);
-        });
-        this.multiSelectLoginIdFindForm = true;
-    }
 
     loginIdFindFormGridClickOK(data: LoginIdFindFormEvent) {
         if (data && data.length > 0) {
