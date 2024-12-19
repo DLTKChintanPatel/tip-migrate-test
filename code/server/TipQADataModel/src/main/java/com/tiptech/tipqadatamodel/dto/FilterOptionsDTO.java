@@ -1,6 +1,9 @@
 // LINT_TAG F454625F497EC84050F0EA5B7335419B6396EFEA3E690BD3AD5132B9D2D97ABE
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.tiptech.tipqadatamodel.util.UTCDateListDeserializer;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -9,6 +12,7 @@ public class FilterOptionsDTO {
     String fieldName;
     List<String> stringValues;
     List<Long> numberValues;
+    @JsonDeserialize(using = UTCDateListDeserializer.class)
     List<Date> dateValues;
     String filterType;
     String filterDataType;
