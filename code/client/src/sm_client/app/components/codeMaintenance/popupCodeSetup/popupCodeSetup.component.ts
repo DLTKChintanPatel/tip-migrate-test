@@ -22,6 +22,9 @@ import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservi
 import { TipTreeListHelper } from "../../tipBasicComponents/tip-tree-list/tip-tree-list-helper";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { firstValueFrom } from "rxjs";
 
 @Component({
     selector: 'popup-code-setup',
@@ -423,7 +426,15 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             if (this.newPopupCode) {
                 params.gDllCodeRecord.gdllCodesPk = null;
             }
-            this.savePopupData(params);
+            if(popupCodeData.loginid){
+                this.validateLoginId(popupCodeData.loginid).then( (isValidLoginId) =>{
+                    if(isValidLoginId){
+                        this.savePopupData(params);
+                    }
+                });
+            }else{
+                this.savePopupData(params);
+            }
         }
     }
 
@@ -482,6 +493,11 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         });
     }
 
+    onLoginidValueChanged(e: ValueChangedEvent, options) {
+        options.data.loginid = lodash.toLower(e.value);
+        this.popupCodeSetupDataEdited = true;
+    }
+
     openLoginIdFindForm() {
         this.loginIdFindFormComponent.loadComponent()
         .then(component => {
@@ -497,4 +513,35 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         }
     }
         //Find Form End
+
+    validateLoginId(loginid : string) : Promise<boolean>{
+        let params: FindFormLoginIdRequestDTO = {
+            "loginId":      loginid,
+            "businessUnit": this.userData.businessUnit
+        };
+        return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
+            data = data.body;
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                return this.showWarningMessage(warningMessage).then(() => {
+                    return false; 
+                });
+            } else {
+                if (!data.loginIdList || data.loginIdList.length == 0) {
+                    let warningMessage = this.getVariMessage("INVALID_LOGINID");
+                    return this.showWarningMessage(warningMessage).then(() => {
+                        return false; 
+                    });
+                } else {
+                    return Promise.resolve(true);
+                }
+            }
+        });        
+    }
+
+    showWarningMessage(msg: string) {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
+    }
+
+
 }

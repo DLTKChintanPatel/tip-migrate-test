@@ -8,6 +8,7 @@ import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DxTextBoxModule } from "devextreme-angular";
 
 
 @NgModule({
@@ -16,6 +17,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FormsModule,
         TipAttributeDirectivesModule,
         TipTreeListModule,
+        DxTextBoxModule,
         LoginIdFindFormModule,
         UIRouterModule.forChild({
             states: [
