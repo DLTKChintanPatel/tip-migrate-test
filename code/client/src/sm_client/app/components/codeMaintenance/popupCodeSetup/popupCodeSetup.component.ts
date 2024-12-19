@@ -9,7 +9,7 @@ import { PopupCodeSetupService } from "./popupCodeSetup.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { GDllCodes } from "src/sm_client/app/common/dataservice/domain/gDllCodes.model";
 import { TipTreeListConfig } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { GDllForms } from "src/sm_client/app/common/dataservice/domain/gDllForms.model";
@@ -19,6 +19,9 @@ import { TipTreeListComponent } from "../../tipBasicComponents/tip-tree-list/tip
 import lodash from 'lodash';
 import dxTreeList from "devextreme/ui/tree_list";
 import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
+import { TipTreeListHelper } from "../../tipBasicComponents/tip-tree-list/tip-tree-list-helper";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 @Component({
     selector: 'popup-code-setup',
@@ -54,9 +57,16 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     selectedPopupCodeIndex: number;
     currentSelectedPopupNameDesc: string;
     currentSelectedPopupCodeName: string;
-    
+    treeHelper: TipTreeListHelper;
+    treeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    multiSelectLoginIdFindForm: boolean;
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindFormComponent.componentSetter(element);
+    }
 
     constructor(private popupCodeSetupService: PopupCodeSetupService, popupCodeSetupDomain: PopupCodeSetupDomain,
                 tipSharedService: TipSharedService) {
@@ -81,6 +91,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     }
 
     ngAfterViewInit(): void {
+        this.treeHelper = new TipTreeListHelper(this.angularDataService, this.treeListContainer, this.treeListGenericName, this.treeListComponent.getTreeListInstance());
         this.loadTreeConfigAndData();
     }
 
@@ -462,4 +473,28 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             this.savePopupCode(previousDefaultGDllCodeRecord);
         }
     }
+
+    //Find Form Start
+    openGridloginIdFindForm(index) {
+        this.loginIdFindFormComponent.loadComponent()
+            .then(component => {
+                component.showFindForm(null, false);
+        });
+    }
+
+    openLoginIdFindForm() {
+        this.loginIdFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm(null,true);
+        });
+        this.multiSelectLoginIdFindForm = true;
+    }
+
+    loginIdFindFormGridClickOK(data: LoginIdFindFormEvent) {
+        if (data && data.length > 0) {
+            this.selectedPopupCode.loginid = data[0].loginId;
+            this.popupCodeSetupDataEdited = true;
+        }
+    }
+        //Find Form End
 }

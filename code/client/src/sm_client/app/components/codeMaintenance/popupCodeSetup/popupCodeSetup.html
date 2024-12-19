@@ -63,8 +63,40 @@
             <tip-tree-list
                 [treeListConfig]="popupCodeSetupGridConfig"
                 [treeListContainer]="popupCodeSetupGridContainer"
-                [results]="popupCodeSetupGridData">
+                [treeHelper]="treeHelper"
+                [stateGenericName]="treeListGenericName"
+                [results]="popupCodeSetupGridData"
+                [templates]="[
+                        {templateName: 'popupCodeSetupViewTemplate', template: popupCodeSetupViewTemplate},
+                        {templateName: 'popupCodeSetupEditTemplate', template: popupCodeSetupEditTemplate},
+                    ]"
+                [lang]="vari[0]">
             </tip-tree-list>
         </div>
     </div>
 </div>
+
+<ng-template #popupCodeSetupViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="currentSelectedPopupName.formDesc == 'NC Predisposition Popup (13)' &&  currentSelectedPopupCode.codeName == 'Department Responsible' "
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridloginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #popupCodeSetupEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.loginid" [maxLength]="8" (onValueChanged)="onLoginidValueChanged($event,options)" 
+            [inputAttr]="{'style': 'text-transform: lowercase'}">
+        </dx-text-box>
+        <i  *ngIf="currentSelectedPopupName.formDesc == 'NC Predisposition Popup (13)' &&  currentSelectedPopupCode.codeName == 'Department Responsible' "
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridloginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<!-- Find Form -->
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
