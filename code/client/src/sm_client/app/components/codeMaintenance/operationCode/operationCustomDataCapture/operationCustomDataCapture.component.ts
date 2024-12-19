@@ -118,11 +118,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     @ViewChild('recordAssetGroupsGrid') recordAssetGroupsGrid: GridComponent;
     @ViewChild(DataSegmentFindFormComponent) dataSegmentFindForm: DataSegmentFindFormComponent;
     @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
-    receiving: boolean;
-    updating: boolean;
     printLabel: string;
     labelHeader: string;
-   // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
         this.assetNumberFindFormComponent.componentSetter(element);
@@ -749,12 +746,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     initUISortingOptions () {
         this.sortableOptionsCustomDataCaptureView = {
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "stop":        () => {
+            stop: () => {
                 this.dataModified();
-            }
+            },
+            disabled: this.screenIsViewOnly,
         };
     }
 

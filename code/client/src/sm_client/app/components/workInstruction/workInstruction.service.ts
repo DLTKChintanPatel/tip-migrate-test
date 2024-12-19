@@ -351,10 +351,4 @@ export class workInstructionService {
             map(res => res.body)
         );
     }
-
-    getWorkInstructionList(params: any) {
-        return this.angularDataService.getWorkInstructionList(params).pipe(
-            map(res => res.body)
-        );
-    }
 }
