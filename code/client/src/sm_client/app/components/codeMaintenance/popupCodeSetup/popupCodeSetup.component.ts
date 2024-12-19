@@ -160,12 +160,12 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                 this.enableDelete = false;
                 e.component.columnOption("codeId", "allowEditing", false);
                 e.component.columnOption("codeDesc", "allowEditing", false);
-                e.component.columnOption("loginId", "allowEditing", false);
+                e.component.columnOption("loginid", "allowEditing", false);
             } else {
                 this.enableDelete = true;
                 e.component.columnOption("codeId", "allowEditing", e.key == -1);
                 e.component.columnOption("codeDesc", "allowEditing", true);
-                e.component.columnOption("loginId", "allowEditing", this.currentSelectedPopupName.formDesc == "NC Predisposition Popup (13)" &&  this.currentSelectedPopupCode.codeName == "Department Responsible");
+                e.component.columnOption("loginid", "allowEditing", this.currentSelectedPopupName.formDesc == "NC Predisposition Popup (13)" &&  this.currentSelectedPopupCode.codeName == "Department Responsible");
             }
         };
         treeListConfig.onEditingStart = (e) => {
@@ -200,7 +200,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                     self.popupCodeSetupDataEdited = true;
                 };
                 e.editorOptions.maxLength = this.currentSelectedPopupCode.descLength;
-            } else if (e.dataField == "loginId") {
+            } else if (e.dataField == "loginid") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.loginid = args.value ? args.value : "";
