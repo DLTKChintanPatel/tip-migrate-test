@@ -4400,6 +4400,7 @@ public class TraceableConfigurationListService {
         entries.put( "inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER");
         entries.put( "llInventoryItemNumber", "LOWER_LEVEL_INVENTORY_ITEM_NUMBER");
         entries.put( "llWorkOrder", "LOWER_LEVEL_WORK_ORDER");
+        entries.put( "buildComment", "BUILD_COMMENT");
         return entries;
     }
 
@@ -4700,7 +4701,6 @@ public class TraceableConfigurationListService {
 
                 populateSubFoldersWithReport(printableList, request);
                 File topLevelDir = new File(topLevelTempFolderPath);
-                deleteEmptyDirectorys(topLevelDir);
                 ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelTempFolderPath+".zip"));
                 reportService.convertToZipIncludingSubFolders(topLevelDir, configZip, topLevelTempFolderPath);
                 configZip.close();
