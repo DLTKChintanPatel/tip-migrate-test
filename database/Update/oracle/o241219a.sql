@@ -46,8 +46,8 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
-			 update_end_step(filename);
-			 COMMIT;
+			update_end_step(filename);
+			COMMIT;
 		END;
 	END IF;
 END;
