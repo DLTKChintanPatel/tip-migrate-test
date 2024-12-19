@@ -491,7 +491,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 	}
 
 	getListGridHeaderPageResults(): NcSQMListDTO[] {
-		if (this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+		if (this.gridStateInfo.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
 			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
 		} else {
 			return [];
@@ -500,8 +500,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 
 	getCurrentPageSelectedRowsData(): NcSQMListDTO[] {
 		const currentPageIndex = this.gridStateInfo.currentPageIndex;
-		const currentPageData = this.gridStateInfo.pageData.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
-		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
+		const currentPageData = this.gridStateInfo.pageData?.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
+		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage?.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
 
 		const selectedRowsData = [];
 		currentPageData.forEach((data, index) => {
@@ -526,6 +526,16 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 			if(selectedIndex != -1) {
 				this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
 			}
+		}
+	}
+
+	getHeaderPageRowCount(): number {
+		if (this.gridStateInfo.selectedHeaderRowPageIndex == null) {
+			return 0;
+		} else if (this.gridStateInfo.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex).length;
+		} else {
+			return 0;
 		}
 	}
 }
