@@ -3149,33 +3149,29 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!isNullOrEmpty(this.ncData.nclinesD) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length) {
             // No need to hit the server if we can't edit the data
             if (this.isStatusViewOnly || this.isNcNewLineAdded) {
-                this.ncLineItem = this.getNCLineDisposition(index);
-                this.populateCodes();
-                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
-                this.checkModifyNclineD();
-                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
-                this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
-                this.getAllocatedBasedOnLetter();
-                this.getChildNc();
-                this.updateViews();
                 this.isNcNewLineAdded = false;
-                this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                this.setupActiveRecord(index);
+                this.setCustomElementsReadOnlyLogic(false);
             } else {
                 this.saveData(false, true, autoDisplayPopup).then(() => {
-                    this.ncLineItem = this.getNCLineDisposition(index);
-                    this.populateCodes();
-                    this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
-                    this.checkModifyNclineD();
-                    this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
-                    this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
-                    this.getAllocatedBasedOnLetter();
-                    this.getChildNc();
-                    this.updateViews();
-                    this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                    this.setupActiveRecord(index);
                 }).catch(() => {
                 });
             }
         }
+    }
+
+    setupActiveRecord(index: number): void {
+        this.ncLineItem = this.getNCLineDisposition(index);
+        this.populateCodes();
+        this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+        this.checkModifyNclineD();
+        this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+        this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
+        this.getAllocatedBasedOnLetter();
+        this.getChildNc();
+        this.updateViews();
+        this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
     }
 
     clickPrevious(): void {
