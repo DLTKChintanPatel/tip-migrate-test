@@ -1883,7 +1883,7 @@
 		<input id='tip-qa-ui20' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
-	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
+	<span id="{{element.elementId}}" contenteditable="false" [ngClass]="{'elem-span': element.updateElement }">
 		<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
 			(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
 			{{lang[element.displayLabelID] || element.label}}
