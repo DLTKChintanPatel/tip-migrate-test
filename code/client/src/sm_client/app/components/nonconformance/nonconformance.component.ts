@@ -725,17 +725,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     isEditingRecord(): boolean {
-        return (this.domain.getListGridHeaderPageResults() && (this.domain.isNcUpdating || this.domain.isNcCreating));
+        return (this.domain.isNcUpdating || this.domain.isNcCreating);
     }
 
     allowPrev(): boolean {
-        return (this.domain.getListGridHeaderPageResults() && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
+        return (this.domain.getHeaderPageRowCount() > 0 && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
     }
 
     allowNext(): boolean {
-        return (this.domain.getListGridHeaderPageResults() 
+        return (this.domain.getHeaderPageRowCount() > 0
 			&& !this.isEditingRecord() 
-			&& this.domain.currentNcRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
+			&& this.domain.currentNcRecordIndex < (this.domain.getHeaderPageRowCount() - 1)) ? true : false;
     }
 
     allowReverse(): boolean {
@@ -841,12 +841,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            if (!listNullOrEmpty(this.domain.getListGridHeaderPageResults()) && this.domain.getSelectedListRow()) {
-                this.domain.isNcUpdating = false;
-                this.domain.isNcCreating = false;
-                this.domain.isNcCreateInit = false;
-                this.dmWhereUsedDataChanged = false;
-                this.domain.dispositionManagerDispositionChanged = false;
+			this.domain.isNcUpdating = false;
+			this.domain.isNcCreating = false;
+			this.domain.isNcCreateInit = false;
+			this.dmWhereUsedDataChanged = false;
+			this.domain.dispositionManagerDispositionChanged = false;
+
+            if (this.domain.getHeaderPageRowCount() > 0 && this.domain.getSelectedListRow()) {
                 this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
                 if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                     this.unlockNc(this.domain.ncData.ncsn);
@@ -872,12 +873,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     lastRecord(): void {
-        this.navigateNcRecord(this.domain.getListGridHeaderPageResults().length);
+        this.navigateNcRecord(this.domain.getHeaderPageRowCount());
     }
 
     navigateNcRecord(indexMove: number): void {
-		const currentPageRowCnt = this.domain.getListGridHeaderPageResults().length;
-        if (this.domain.getListGridHeaderPageResults()) {
+		const currentPageRowCnt = this.domain.getHeaderPageRowCount();
+        if (currentPageRowCnt > 0) {
             if (indexMove == 0) {
                 this.selectNcGridRow(0);
             } else if (indexMove >= currentPageRowCnt - 1) {
