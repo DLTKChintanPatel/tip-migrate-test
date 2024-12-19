@@ -389,8 +389,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.getAllocatedBasedOnLetter();
         });
 
+
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            this.saveData().catch(() => {
+            this.saveData(false,true,false,true).catch(() => {
             });
         });
 
@@ -1599,7 +1600,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.saveData().then(() => {
                 this.validateQty().then(() => {
                     this.isAutomaticProcessToClose().then(res => {
-                        this.processToNextNcStatus(res);
+                        this.checkPopupDataCompleted().then(() => {
+                            this.processToNextNcStatus(res);
+                        })
                     });
                 }, () => {
                 });
@@ -2000,7 +2003,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
     }
 
-    saveData (cleanup: boolean = false, doValidateBOM: boolean = true, notUpdateViews: boolean = false): Promise<void> {
+    saveData (cleanup: boolean = false, doValidateBOM: boolean = true, notUpdateViews: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
         let resolveFunc;
         let finalPromise = new Promise<void>(resolve => resolveFunc = resolve);
         if (this.ncRecord.ncsn > 0) {
@@ -2130,6 +2133,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         this.addedNewLine = false;
                                         if (currentLine && !isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
                                             return this.checkAddTaskTemplate().then(() => resolveFunc());
+                                        }
+                                        if (shouldCheckAutoDisplay) {
+                                            this.checkAutoDisplayPopup();
                                         }
                                         resolveFunc();
                                     });
@@ -2376,7 +2382,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings":    this.acceptedWarning,
-            "autoClose":                  isAutoClose
+            "autoClose":                  isAutoClose,
+            "alreadyCheckedPopupData":    this.ncType.typePrePopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .subscribe(data =>{
@@ -3895,38 +3902,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 lineNumber = null;
             }
             
-            if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
-                this.populateDropdownDataForNcClosurePop4(additionalParams);
-                lineNumber = 0;
-            } else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
-                additionalParams = {"modalWidth": "1350px"};
-                this.populateDropDownDataForNcPredisp7(additionalParams);
-            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                additionalParams = {"modalWidth": "1330px"};
-                this.populateDropDownDataForNcGenericPopup1(additionalParams);
-            } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
-                additionalParams.modalWidth = "1500px";
-            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
-                this.populateDropDownDataForNcPredisp9(additionalParams);
-                lineNumber = 0;
-            } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
-                this.populateDropDownDataForNcCustInterface(additionalParams);
-            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 this.populateDropDownDataForNcPredisp13(additionalParams);
-            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
-                this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
-                lineNumber = 1;
-            } else if(popupVal == TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
-                let selectedDefectCode: GDefectCodesExtended = this.ncLineItem.ncDefectCodes.find(x => x.defectCode == this.ncLineItem.defectCode);
-                let selectedLetterSerialList: string[] = [];
-                if (selectedDefectCode && isNullOrUndefined(selectedDefectCode.defLongDesc)) {
-                    selectedDefectCode.defLongDesc = this.ncData.allNcDefectCodes?.find(x => x.defectCode == this.ncLineItem.defectCode)?.defLongDesc;
-                }
-                if (this.ncSerialMasterListBasedOnLetterForAssign?.length > 0) {
-                    selectedLetterSerialList.push(this.ncSerialMasterListBasedOnLetterForAssign[0].sn)
-                }
-                this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedDefectCode);
-            }
+            } 
             this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
@@ -3940,17 +3918,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         };
     }
 
-    populateDropDownDataForNcPredisp7(additionalParams: PopupAdditionalParamsType) {
-        additionalParams.dropDownData = {
-            "majMinList": ["Maj", "Min"],
-            "observationCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_OBSV_FIND && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
-            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
-            "inspectionTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
-        };
-    }
+
 
     canEditPopup(): boolean {
         return !this.isStatusViewOnly 
@@ -5899,5 +5867,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             updatedNcLine.popupComplete = 'T';
             this.saveData();
         }
+    }
+
+    checkAutoDisplayPopup(): void {
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
+        if (isAutoDisplayPopup) {
+           this.openPopup(this.ncType.typePrePopup);
+        }
+    }
+
+    ncStatusPermitsAutoDisplay(ncStatus: string) {
+        return ncStatus == 'NEW' || ncStatus == "WPD" || ncStatus == 'SPR';
     }
 }

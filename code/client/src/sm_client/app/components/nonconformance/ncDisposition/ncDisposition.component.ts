@@ -421,7 +421,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             if (!this.useDispositionManager) {
-                this.saveData().catch(() => {
+                this.saveData(false, true, false, true).catch(() => {
                 });
             } else {
                 this.saveDataForDispositionManager();
@@ -1550,6 +1550,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     process(): void {
+        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, this.ncType.typeDisPopup == TIP_POPUP_IDS.NC_DISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null, this.ncType.typeDisPopup)) {
+            return;
+        }
         if (!this.useDispositionManager) {
             this.processClick = true;
             this.validateNclinesData(true).then(result => {
@@ -1976,7 +1979,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncLineItemOrig = lodash.cloneDeep(this.domain.ncLineItemSaved);
     }
 
-    saveData(cleanup: boolean = false, doValidateBOM: boolean = true, autoDisplayPopup: boolean = false): Promise<void> {
+    saveData(cleanup: boolean = false, doValidateBOM: boolean = true, autoDisplayPopup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
         let promise1;
         let promise;
         if (!cleanup && doValidateBOM) {
@@ -2046,7 +2049,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                
                             } else {
                                 if (!this.domain.saveDispositionCalled) {
-                                    return this.saveDispositionData(autoDisplayPopup).then(() => {});
+                                    return this.saveDispositionData(autoDisplayPopup).then(() => {
+                                        if (shouldCheckAutoDisplay) {
+                                            this.checkAutoDisplayPopup();
+                                        }
+                                    });
                                 }
                             }
                         });
@@ -2855,7 +2862,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "locateCode":                 this.ncRecord.ncLocation,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "userAcceptedAllWarnings":    this.acceptedWarning
+            "userAcceptedAllWarnings":    this.acceptedWarning,
+            "alreadyCheckedPopupData":    this.ncType.typePrePopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncDispositionService.processToNextNcStatus(params)
             .subscribe(data => {
@@ -6421,43 +6429,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal) == -1 ? null : this.ncLineItem.lineNumber;
             let additionalParams: PopupAdditionalParamsType = {};
             
-            if (popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
-                this.populateDropdownDataForNcClosurePop4(additionalParams);
-            } else if (popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
-                this.populateDropdownDataForNcConclusionPop(additionalParams);
-            } else if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
-                additionalParams.modalWidth ="1500px";
-            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                additionalParams.modalWidth = "1330px";
-                this.populateDropDownDataForNcGenericPopup1(additionalParams);
-            } else if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
-                this.populateDropDownDataForNcPredisp9(additionalParams);
-            } else if (popupVal == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
-                this.populateDropDownDataForNcCustInterface(additionalParams);
-            } else if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+            if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
                 lineNumber = null;
                 this.populateDropDownDataForNcPredisp13(additionalParams);
-            } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
-                this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
-            }  else if(popupVal == TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP) {
-                let selectedLetterSerialList: string[] = [];
-                let selectedLetterDefectCode: GDefectCodesExtended = {};
-                if (this.serialAssignGridData?.length > 0) {
-                    selectedLetterSerialList.push(this.serialAssignGridData[0].serialNumber);
-                }
-                this.ncData.ncline.forEach( data => {
-                    if ( data.ncLetter == this.ncLineItem.ncLetter ) {
-                        selectedLetterDefectCode = this.defectCodes?.find(x => x.defectCode == data.defectCode );
-                    }
-                })
-                this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedLetterDefectCode);
-            } else if (popupVal == TIP_POPUP_IDS.NC_DISP_POPUP_7) {
-                additionalParams.recordProperties = new Map<string, any>();
-                additionalParams.recordProperties.set("ncPn", this.ncRecord.ncPn);
-                additionalParams.showFieldsAboveAuditGrid = true;
-                this.populateDropdownDataForNcDisPopup7(additionalParams);
             }
-            
             
             this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
@@ -6626,5 +6601,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     popupDataCancelclicked(): void {
         this.forceProcessingPendingChildNc();
+    }
+
+    checkAutoDisplayPopup(): void {
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyDisPop == 'T') ? true : false;
+        if (isAutoDisplayPopup) {
+            this.openPopup(this.ncType.typeDisPopup);
+        } else {
+            this.forceProcessingPendingChildNc();
+        }
     }
 }

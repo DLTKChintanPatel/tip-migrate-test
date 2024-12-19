@@ -2192,55 +2192,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         return Object.keys(myEnum).find(key => myEnum[key] === enumValue) as string;
     };
 
-    populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
-        additionalParams.modalWidth = "1150px";
-        additionalParams.dropDownData = {
-            "methodCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "resultCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-        };
-    }
-
-    populateDropdownDataForNcClosurePop4(additionalParams: PopupAdditionalParamsType): void {
-        additionalParams.dropDownData = {
-            "testTypeCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "activityCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_ACTIVITY_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "temperatureCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "faultCorrectedCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc}  }),
-        };
-    }
-
-    populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
-        additionalParams.dropDownData = {
-            "endCategoryList": this.domain.popupCodeSetupData?.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A')
-                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "classCodeList": this.domain.popupCodeSetupData?.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A')
-                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "defectClassCodeList": this.domain.popupCodeSetupData?.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A')
-                                        .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-        };
-    }
-
     checkPopupId(typeClsPopup: number): boolean {
         if(typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 || typeClsPopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_2) {
             return true;
@@ -2249,54 +2200,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         return false;
     }
 
-    populateDropDownDataForNcGenericPopup1(additionalParams: PopupAdditionalParamsType) {
-        additionalParams.dropDownData = {
-            "environmentList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_ENVIRONMENT && code.rstatus == 'A').map((code) => {
-                return {"name": code.codeId, "description": code.codeDesc}}),
-            "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
-                return {"name": code.codeId, "description": code.codeDesc}}),
-            "manufactuerList": this.domain.manufactuerList.map(code => {
-                    return {"name": code.manufacturer, "description": code.manufacturerDesc}})
-        };
-    }
-
-    populateDropDownDataForNcPredisp9(additionalParams: PopupAdditionalParamsType) {
-        additionalParams.dropDownData = {
-            "postMortemAnalysisCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE && code.rstatus == 'A').map((code) => {
-                return {"name": code.codeId, "description": code.codeDesc}}),
-        };
-    }
-
-    populateDropdownDataForNcCustInterfacePopup2(additionalParams: PopupAdditionalParamsType): void {
-        additionalParams.dropDownData = {
-            "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A')
-                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "classCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A')
-                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "clifscodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A')
-                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
-        };
-    }
-
     prepareAdditionalDataForFailureLevel(additionalParams: PopupAdditionalParamsType, assignedSerialNumbers: string[], selectedDefectCode: GDefectCodesExtended): void {
         additionalParams.parentNcSerialNum = assignedSerialNumbers?.length > 0 ? assignedSerialNumbers[0] : "";
         additionalParams.parentNcDefectCode = selectedDefectCode?.defectCode ? selectedDefectCode.defectCode : "";
         additionalParams.parentNcDefectCodeDesc = selectedDefectCode?.defLongDesc ? selectedDefectCode.defLongDesc : "";
     }
     
-    populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
-        additionalParams.dropDownData = {
-            "siteCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-            "inspectionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A')
-                                .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
-        };
-    }
 
     doesPwAdminAllowEditWithoutRevese(status: string): boolean {
         return status === 'CLS' ? this.domain.getPwAdmin().alwEditWoRevCls === 'T' : this.domain.getPwAdmin().alwEditWoRev === 'T';
