@@ -7,6 +7,7 @@ import { PopupCodeSetup } from "./popupCodeSetup.component";
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 
 @NgModule({
@@ -15,6 +16,7 @@ import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tr
         FormsModule,
         TipAttributeDirectivesModule,
         TipTreeListModule,
+        LoginIdFindFormModule,
         UIRouterModule.forChild({
             states: [
                 popupCodeSetupState
