@@ -1908,7 +1908,8 @@ public class SnProcDAO extends BaseDAO {
         sql.append("SN_TRANS_CURR_AUDIT.SUPERVISOR, \n");
         sql.append("SN_TRANS_CURR_AUDIT.COMMENTS_MTSN, \n");
         sql.append("SN_TRANS_CURR_AUDIT.ATTACHMENT_GRP, \n");
-        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS \n");
+        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.NEXT_WORK_CENTER \n");
         sql.append("FROM  SN_TRANS_CURR_AUDIT");
         sql.append(" LEFT JOIN G_WORK_ORDERS ON ( ");
         sql.append("SN_TRANS_CURR_AUDIT.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
@@ -2208,16 +2209,7 @@ public class SnProcDAO extends BaseDAO {
             }
             for(String serialnum : aRequest.getSerialnum()){
                 try {
-                    if(testInspectList.size() > 0 && !(("").equals(serialnum))){
-                        for(TestInspectDTO obj: testInspectList){
-                            if(obj.getSerialnum().equals(serialnum)){
-                               aRequest.setReinspect(true);
-                            }else{
-                               aRequest.setReinspect(false);
-                            }
-                        }
-
-                    } else if (testInspectList.size() > 0) {
+                    if (!testInspectList.isEmpty() && "".equals(serialnum) && !aRequest.isFromTestInspectScreen()) {
                         TestInspectDTO firstTestInspectRecord = testInspectList.get(0);
                         if(firstTestInspectRecord != null && firstTestInspectRecord.getDateCodeQuantity() != null && firstTestInspectRecord.getDateCodeQuantity() > 0L &&
                                  "0".equals(firstTestInspectRecord.getDefectnum())) {
@@ -2471,14 +2463,13 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
         snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
 
-        if (!"".equals(serialNum)) {
+        if (!"".equals(serialNum) && !aRequest.isFromTestInspectScreen()) {
             Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), 
                     aRequest.getPartNumber(), serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub(), isFromInterface);
             snTransCurr.setReworkStep(rework ? "T" : "F");
-            aRequest.setReinspect(rework); 
-        } else { //Non serialized, use the user's retest/reinspect checkbox setting.
-            snTransCurr.setReworkStep(aRequest.getReinspect() != null ? "T" : "F");
-            aRequest.setReinspect(aRequest.getReinspect());             
+            aRequest.setReinspect(rework);
+        } else { // Use the user's retest/reinspect checkbox setting.
+            snTransCurr.setReworkStep(Boolean.TRUE.equals(aRequest.getReinspect()) ? "T" : "F");
         }
         if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
             snTransCurr.setOpControlInspection(aRequest.getOpControlInspection());
