@@ -3151,7 +3151,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (this.isStatusViewOnly || this.isNcNewLineAdded) {
                 this.isNcNewLineAdded = false;
                 this.setupActiveRecord(index);
-                this.setCustomElementsReadOnlyLogic(false);
+                this.setCustomElementsReadOnlyLogic(this.isStatusViewOnly);
             } else {
                 this.saveData(false, true, autoDisplayPopup).then(() => {
                     this.setupActiveRecord(index);
