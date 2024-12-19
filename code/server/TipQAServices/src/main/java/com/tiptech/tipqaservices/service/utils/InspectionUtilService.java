@@ -358,7 +358,7 @@ public class InspectionUtilService {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
         }
 
-        if ("C".equals(gWorkOrderOperationSteps.getOperationStatus()) {
+        if ("C".equals(gWorkOrderOperationSteps.getOperationStatus()) ) {
             SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
             org.springframework.beans.BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
             sfeToolUsageDTO.setPartNumber(gWorkOrders.getPartNumber());
