@@ -5113,7 +5113,6 @@ public class ShopFloorService {
         sfeToolUsage.setOperationCode(req.getOperation());
         sfeToolUsage.setWhoModified(req.getLoginid());
         sfeToolUsage.setDateModified(dateUtils.getCurrentSQLDate());
-        sfeToolUsage.setModule("SFE");
         sfeToolUsageDAO.saveSFEToolUsage(sfeToolUsage, true);
         GtMaster toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
 
