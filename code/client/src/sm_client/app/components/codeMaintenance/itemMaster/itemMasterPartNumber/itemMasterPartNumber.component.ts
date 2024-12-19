@@ -1462,7 +1462,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             },
             {
                 "id": "modelNumber",
-                "elementType": "mixedcaseinput",
+                "elementType": "input",
                 "displayLabelID": "END_USE_PART_NUMBER",
                 "isVisible": true,
                 "drawRedBorder": false,
