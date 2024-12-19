@@ -4938,12 +4938,7 @@ public class NonconformanceService {
         return response;
     }
 
-    /***
-     * THis method is responsible for performing the closing rituals for linked records.
-     * @param nonconform
-     * @param ncTypeHistObj
-     * @throws Exception
-     */
+
     private void sentEmailForPreDispPopup13(Nonconform nonconform, NcTypeHistDTO ncTypeHistObj) throws Exception {
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(nonconform.getNcsn(), nonconform.getBusinessUnit());
 
@@ -4986,7 +4981,7 @@ public class NonconformanceService {
                         contents += "Last Action: "+ dateUtils.convertDateToString(nonconform.getDateModified(), "M/d/yyyy h:mm:ss a") +"<br><br>";
 
                         if(loginIdContentsMap.containsKey(LoginId)){
-                            contents = contents + loginIdContentsMap.get(LoginId);
+                            contents = loginIdContentsMap.get(LoginId) + contents;
                         }
                         loginIdContentsMap.put(LoginId, contents);
                         popupRequestResponseDTO.setPopupId(61);
