@@ -267,7 +267,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
     opStepChanged() {
         let dataGrid = this.opListGridGrid.getGridInstance();;
         if (dataGrid && this.domain.workInstructions) {
-            dataGrid.selectRowsByIndexes(this.domain.workInstructions.selectedOperationStepIndex );
+            dataGrid.selectRowsByIndexes([this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 

@@ -1,14 +1,13 @@
 import $log from 'hlog';
-//import { ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { showModal } from "../../utils/htmlComponentUtils";
-//import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-
 import BaseComponentController from '../baseComponent.controller';
 import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
@@ -118,23 +117,25 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     hasChangeEventParent() {
         return this.domain.workInstructions &&
                this.domain.workInstructions.selectedWo &&
-               !this.isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
+               !isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
     }
 
     clearSpecificInstructionDomain () {
         this.domain.workInstructions.recordEdited = false;
         this.domain.workInstructions.specificInstructionsIndex = 0;
-        this.domain.workInstructions.specificInstructions = [];
+        this.domain.workInstructions.specificInstructionList = [];
+        this.domain.workInstructions.specificInstructions = {};
         this.domain.workInstructions.specificInstructionsHeader = {};
         this.domain.workInstructions.specificInstructionsText = "";
         this.domain.workInstructions.specificInstructionsHeaderText = "";
     }
 
-    getSpecificInstructionList (selectedOpStep) {
-        if (selectedOpStep == null || this.objectIsEmpty(selectedOpStep)) {
+    getSpecificInstructionList(selectedOpStep: WoOpStepResultTextDTO): void {
+        this.clearSpecificInstructionDomain();
+        if (isNullOrEmpty(selectedOpStep?.operationCode) || isNullOrEmpty(selectedOpStep.stepOrder) || isNullOrEmpty(selectedOpStep.stepOrderSub)) {
+            this.proceedToNavigation();
             return;
         }
-        this.clearSpecificInstructionDomain();
         let selectedRecord = this.domain.workInstructions.header;
         let params = {
             "businessUnit":     this.userData.businessUnit,
@@ -161,7 +162,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
                     this.domain.workInstructions.specificInstructionList = data?.specInstructionList;
-                    if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList)
+                    if (objectIsEmpty(this.domain.workInstructions.specificInstructionList)
                         || this.domain.workInstructions.specificInstructionList.length == 0) {
                         if (this.domain.workInstructions.queryType == 'routing') {
                             params.routeCode = null;
@@ -207,6 +208,15 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                     }
                 }
             } );
+    }
+
+    proceedToNavigation() {
+        this.domain.dispatchEvent("OP_STEP_CHANGED");
+        if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
+            this.navigationToIpSpecificCriteriaTab();
+        } else {
+            this.navigateToSpecificInstructionTab();
+        }
     }
 
     navigationToIpSpecificCriteriaTab() {

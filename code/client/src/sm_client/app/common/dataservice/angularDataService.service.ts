@@ -2921,6 +2921,11 @@ import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
 import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
 import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
+import { WorkInstructionListResponseDTO } from './dto/workInstructionListResponseDTO.model';
+import { WorkInstructionListRequestDTO } from './dto/workInstructionListRequestDTO.model';
+import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO.model';
+import { WorkinstructionListForWorkOrderRequestDTO } from './dto/workinstructionListForWorkOrderRequestDTO.model';
+
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 @Injectable({
@@ -10476,7 +10481,7 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('saveSkillOverride', params);
     }
 
-    getAssignedSerialNumbersForWorkOrder(params: WorkOrderRequestDTO) {
+    getAssignedSerialNumbersForWorkOrder(params: SerialNumberByStepRequestDTO) {
         return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/getAssignedSerialNumbersForWO', params);
     }
 
@@ -13358,12 +13363,12 @@ saveOrUpdateAccessControlModule(params) {
         );
     }
 
-    getWorkInstructionList(params: any) {
-        return this.doPut<any>('getWorkInstructionList', params);
+    getWorkInstructionList(params: WorkInstructionListRequestDTO) {
+        return this.doPut<WorkInstructionListResponseDTO>('getWorkInstructionList', params);
     }
 
-    getWorkinstructionListForWorkOrder(params: any) {
-        return this.doPut<any>("getWorkinstructionListForWorkOrder", params);
+    getWorkinstructionListForWorkOrder(params: WorkinstructionListForWorkOrderRequestDTO) {
+        return this.doPut<WorkInstructionListResponseDTO>("getWorkinstructionListForWorkOrder", params);
     }
 
     cancelChangeEvent(params: any) {

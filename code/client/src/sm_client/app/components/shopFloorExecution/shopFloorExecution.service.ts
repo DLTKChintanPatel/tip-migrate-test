@@ -96,6 +96,7 @@ import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryLi
 import { GetSplitterSettingsRequestDTO } from "../../common/dataservice/dto/getSplitterSettingsRequestDTO.model";
 import { SplitterSettingsDTO } from "../../common/dataservice/dto/splitterSettingsDTO.model";
 import { ValidateUserSkillsResponseDTO } from "../../common/dataservice/dto/validateUserSkillsResponseDTO.model";
+import { SerialNumberByStepRequestDTO } from "../../common/dataservice/dto/serialNumberByStepRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -347,7 +348,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getCurrentDBTime();
     }
 
-    getAssignedSerialNumbersForWorkOrder(params: WorkOrderRequestDTO) {
+    getAssignedSerialNumbersForWorkOrder(params: SerialNumberByStepRequestDTO) {
         return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body));
     }
 
