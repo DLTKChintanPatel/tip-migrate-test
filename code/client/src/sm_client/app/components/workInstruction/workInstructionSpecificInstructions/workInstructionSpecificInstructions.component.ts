@@ -525,8 +525,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     this.warningMessage = data.message;
                     showModal('#generalWorkSpecInstructionWarningModal');
                 } else {
-                    this.clearSpecificInstructionDomain();
-
                     //After deleting wo specific instruction, non wo specific instructions should be fetched.
                     this.getSpecificInstructionList(this.domain.workInstructions.selectedOperationStep);
                 }

@@ -1,10 +1,7 @@
-// LINT_TAG 645C64FC20FCE404BB148173952DA7EF96196B43F07280F7A86FF31ABBF24E5E
 'use strict';
-import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { RoutingDataRequestDTO } from '../../common/dataservice/dto/routingDataRequestDTO.model';
 import { WoOpStepRelRequestDTO } from '../../common/dataservice/dto/woOpStepRelRequestDTO.model';
@@ -348,12 +345,6 @@ export class workInstructionService {
 
     getWoOpStepRel(params: WoOpStepRelRequestDTO) {
         return this.angularDataService.getWoOpStepRel(params).pipe(
-            map(res => res.body)
-        );
-    }
-
-    getWorkInstructionList(params: any) {
-        return this.angularDataService.getWorkInstructionList(params).pipe(
             map(res => res.body)
         );
     }

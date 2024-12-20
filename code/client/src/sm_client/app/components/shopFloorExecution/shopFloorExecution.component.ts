@@ -161,6 +161,7 @@ import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { SplitterSettingsDTO } from '../../common/dataservice/dto/splitterSettingsDTO.model';
+import { SerialNumberByStepRequestDTO } from '../../common/dataservice/dto/serialNumberByStepRequestDTO.model';
 
 @Component({
     selector: 'shop-floor-execution',
@@ -1903,12 +1904,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     openSerialNumbersModal(): void {
         this.hasDestroyedSerial = false;
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            let params: WorkOrderRequestDTO = {
+            let params: SerialNumberByStepRequestDTO = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
                 "businessUnit": this.userData.businessUnit,
                 "fetchByStep":   this.checkStepQtyDifferent(),
-                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString(),
-                "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString(),
+                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode
             };
             this.shopFloorExecutionService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
