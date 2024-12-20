@@ -35,6 +35,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private boolean whoRespChangedFromMassReassModal;
     private String actionHistText;
     private boolean onlyValidating;
+    private boolean alreadyCheckedPopupData;
 
     public String getApprGroup() {
         return apprGroup;
@@ -230,5 +231,12 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     public String toString() {
         return "NcProcessToNextStatusRequestDTO{" + "nextState=" + nextState + ", currentState=" + currentState + ", isCreateApprovalGroup=" + isCreateApprovalGroup + ", locateCode=" + locateCode + ", enableApprovalByLocateCode=" + enableApprovalByLocateCode + ", groupId=" + groupId + ", approvalStatus=" + approvalStatus + ", asmntOrder=" + asmntOrder + ", ncType=" + ncType + ", ncWhoResp=" + ncWhoResp + ", ncApprPk=" + ncApprPk + ", isInternalUser=" + isInternalUser + ", revision=" + revision + ", markNoNaAppr=" + markNoNaAppr + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + '}';
     }
-   
+
+    public boolean isAlreadyCheckedPopupData() {
+        return alreadyCheckedPopupData;
+    }
+
+    public void setAlreadyCheckedPopupData(boolean alreadyCheckedPopupData) {
+        this.alreadyCheckedPopupData = alreadyCheckedPopupData;
+    }
 }

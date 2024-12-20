@@ -2919,6 +2919,8 @@ import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
 import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
 import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
 import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
+import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
+import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 @Injectable({
@@ -13518,5 +13520,13 @@ saveOrUpdateAccessControlModule(params) {
 
     setSplitterSettings(params: SplitterSettingsDTO) {
         return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
+    }
+
+    saveTipPopupData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<BaseDTO>('saveTipPopupData', params);
+    }
+
+    getTipPopupData(params: TipPopupRequestDTO) {
+        return this.doPut<TipPopupRequestResponseDTO>('getTipPopupData', params);
     }
 }

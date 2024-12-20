@@ -80,9 +80,10 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -388,8 +389,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.getAllocatedBasedOnLetter();
         });
 
+
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            this.saveData().catch(() => {
+            this.saveData(false,true,false,true).catch(() => {
             });
         });
 
@@ -419,6 +421,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
+        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+            this.popupDataOkclicked();
         });
 	}
 
@@ -1594,7 +1600,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.saveData().then(() => {
                 this.validateQty().then(() => {
                     this.isAutomaticProcessToClose().then(res => {
-                        this.processToNextNcStatus(res);
+                        this.checkPopupDataCompleted().then(() => {
+                            this.processToNextNcStatus(res);
+                        })
                     });
                 }, () => {
                 });
@@ -1995,7 +2003,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
     }
 
-    saveData (cleanup: boolean = false, doValidateBOM: boolean = true, notUpdateViews: boolean = false): Promise<void> {
+    saveData (cleanup: boolean = false, doValidateBOM: boolean = true, notUpdateViews: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
         let resolveFunc;
         let finalPromise = new Promise<void>(resolve => resolveFunc = resolve);
         if (this.ncRecord.ncsn > 0) {
@@ -2125,6 +2133,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         this.addedNewLine = false;
                                         if (currentLine && !isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
                                             return this.checkAddTaskTemplate().then(() => resolveFunc());
+                                        }
+                                        if (shouldCheckAutoDisplay) {
+                                            this.checkAutoDisplayPopup();
                                         }
                                         resolveFunc();
                                     });
@@ -2371,7 +2382,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings":    this.acceptedWarning,
-            "autoClose":                  isAutoClose
+            "autoClose":                  isAutoClose,
+            "alreadyCheckedPopupData":    this.ncType.typePrePopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .subscribe(data =>{
@@ -3877,12 +3889,49 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openPopup(popupVal): void {
+        let lineNumber: number = null;
         if (popupVal === 75) {
             this.initializePopup75AndLoadData();
             showModal("#popUp75Modal");
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        } else {
+            let additionalParams: PopupAdditionalParamsType = {};
+            lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal);
+            if (lineNumber == -1) {
+                lineNumber = null;
+            }
+            
+            if(popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){
+                this.populateDropDownDataForNcPredisp13(additionalParams);
+            } 
+            this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
+    }
+
+    populateDropDownDataForNcPredisp13(additionalParams: PopupAdditionalParamsType){
+        additionalParams.dropDownData = {
+            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
+    }
+
+
+
+    canEditPopup(): boolean {
+        return !this.isStatusViewOnly 
+            && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
+    }
+
+    canEditPopupInStatus(status: string): boolean {
+        return status === 'NEW' || status === 'SPR' || status === 'WPD';
+    }
+
+    canEditPopupWithoutrevesing(status: string): boolean {
+        return this.ncType.editPopupWoReverseWpd === 'T' 
+            && this.doesPwAdminAllowEditWithoutRevese(status);
     }
 
     initializePopup75AndLoadData(): void {
@@ -5788,5 +5837,46 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isQuantityGreaterThanActualTraceableQty(editingRow: NcSerialDiscrepancy, newQuantity: number) {
         let traceableRow = this.ncData.serialMaster.find(item => item.transactSn == editingRow.ncTransactSn);
         return newQuantity > traceableRow.quantity;
+    }
+
+    isPopupRequired() {
+        return (this.ncType?.frcCmpltNewPop == 'T' && (this.ncRecord?.ncStatus == 'NEW' || this.ncRecord?.ncStatus == "SPR"))
+        || (this.ncType?.frcCmpltPrePop == 'T' && this.ncRecord?.ncStatus == 'WPD');
+    }
+
+    checkPopupDataCompleted(): Promise<void> {
+        return new Promise((resolve,reject) => {
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines, this.ncType.typePrePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null)) {
+                resolve();
+            } else {
+                reject();
+            }
+        });
+    }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typePrePopup || this.isFromNcUIConfig
+            || (this.isPopup75ModalReadOnly && this.ncType?.typePrePopup === 75)
+            || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter;
+    }
+
+    popupDataOkclicked(): void {
+        if (this.isPopupRequired()) {
+            let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
+            updatedNcLine.isLetterUpdating = "T";
+            updatedNcLine.popupComplete = 'T';
+            this.saveData();
+        }
+    }
+
+    checkAutoDisplayPopup(): void {
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
+        if (isAutoDisplayPopup) {
+           this.openPopup(this.ncType.typePrePopup);
+        }
+    }
+
+    ncStatusPermitsAutoDisplay(ncStatus: string) {
+        return ncStatus == 'NEW' || ncStatus == "WPD" || ncStatus == 'SPR';
     }
 }

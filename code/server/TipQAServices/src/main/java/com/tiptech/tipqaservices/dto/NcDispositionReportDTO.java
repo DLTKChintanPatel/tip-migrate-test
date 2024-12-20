@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -61,6 +62,7 @@ public class NcDispositionReportDTO {
     private boolean includePopUpInformation;
     private boolean showCauseCode;
     private boolean showDisp;
+    private List<NcGenericPop13> ncGenericPop13List;
 
     public List<SubassyComponentPartInfoDTO> getNcSubAssayList() {
         return ncSubAssayList;
@@ -371,5 +373,12 @@ public class NcDispositionReportDTO {
 
     public void setShowDisp(boolean showDisp) {
         this.showDisp = showDisp;
+    }
+    public List<NcGenericPop13> getNcGenericPop13List() {
+        return ncGenericPop13List;
+    }
+
+    public void setNcGenericPop13List(List<NcGenericPop13> ncGenericPop13List) {
+        this.ncGenericPop13List = ncGenericPop13List;
     }
 }

@@ -50,6 +50,27 @@ input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none; }
 
+.tip-pop-up-box-1 {
+  width: 80px !important;
+}
+
+.tip-pop-up-box-2 {
+  width: 120px !important;
+}
+
+.tip-pop-up-box-3 {
+  width: 300px !important;
+}
+
+.tip-pop-up-box-4 {
+  width: 400px !important;
+}
+
+.tip-pop-up-icon-position-2 {
+  left: calc(10% - 130px) !important;
+  line-height: 31px;
+}
+
 // a, button, code, div, img, input, label, li, p, pre, select, span, svg, table, td, textarea, th, ul {
 //     -webkit-border-radius: 0!important;
 //     -moz-border-radius: 0!important;

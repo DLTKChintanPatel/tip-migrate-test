@@ -29,9 +29,12 @@ import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExec
 import lodash from 'lodash';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
 import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
+import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
+import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
-    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED";
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
 
 export type CreateTcModalRecord = {
     updateOption?: string;
@@ -55,6 +58,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     currentNcRecordIndex: number;
     currentGridResults: NcSQMListDTO[]; 
     selectedListRow: NcSQMListDTO;
+    popupCodeSetupData: PopupSetupResponseDTO;
+    manufactuerList: GManufacturer[];
     pwAdmin: NcPwadmin;
     processEnabled: boolean;
     reassignEnabled: boolean;
@@ -95,6 +100,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     dispositionManagerDispositionChanged: boolean;
     sfeWorkOrder: ShopFloorWorkOrderItem;
     sfeOperation: ShopFloorOperationInfo;
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+    popupOkClickedData: popupOkClickType;
     sfeClockState: SfeClock;
     stateToReturn: string;
     previousStateToReturn: string = null;
