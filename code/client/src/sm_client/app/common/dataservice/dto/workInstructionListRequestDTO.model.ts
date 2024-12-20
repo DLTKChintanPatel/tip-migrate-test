@@ -12,6 +12,6 @@ export interface WorkInstructionListRequestDTO extends BaseRequestDTO {
     planNumber?: number;
     planRevision?: number;
     opcodeRevision?: number;
-    false?: boolean;
+    manageByRoute?: boolean;
     goperationHistPk?: number;
 }
