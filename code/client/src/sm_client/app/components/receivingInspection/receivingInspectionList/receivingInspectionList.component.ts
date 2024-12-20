@@ -477,12 +477,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let dataGrid = this.dataGrid.getGridInstance();
 
         if (dataGrid) {
-            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
-                dataGrid.selectRows(this.domain.allSelectedListRows, false);
-            } else {
-                dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
+            dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
+            if (!objectIsEmpty(this.domain.currentReceivingInspectionGridResults)) {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRIIndex, this.domain.currentSelectedRI);
             }
-            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRIIndex, this.domain.currentSelectedRI);
         }
     }
 
@@ -573,15 +571,15 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.doubleClicked = false;
+                this.domain.currentSelectedRI = e.data ?? {};
+                this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
+                this.changeSelectedRow();
                 if (gridDoubleClick(e)) {
                     this.doubleClicked = true;
                     this.domain.modifiedRiIdentRec = {};
                     this.domain.modifiedRiIdentRec.riRecord = {};
                     this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                 } else {
-                    this.domain.currentSelectedRI = e.data ?? {};
-                    this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
-                    this.changeSelectedRow();
                     setTimeout(() => {
                         if (!this.doubleClicked) {
                             this.initializeRiIdentificationFields();
