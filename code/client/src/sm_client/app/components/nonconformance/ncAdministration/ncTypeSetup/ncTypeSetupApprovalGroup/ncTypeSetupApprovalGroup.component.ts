@@ -16,11 +16,12 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import DataSource from "devextreme/data/data_source";
 
 @Component({
     selector: 'nc-type-setup-approval',
@@ -39,6 +40,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     disableDeleteButton: boolean;
     selectMultipleRelation: boolean;
     gridData: NcApprovals[];
+    originalGridData: NcApprovals[];
     gridHelper: GridHelper;
     gridConfig: TipGridConfig<NcApprovals>;
     gridContainer: string;
@@ -54,6 +56,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     @ViewChild("activateApprovalRelationUncheckedModal") approvalRelationUnCheckedModal : ElementRef;
     @ViewChild(LocationFindFormComponent) locationCodeFindForm: LocationFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+    mapSource: DataSource;
 
     constructor(relationService: NcTypeSetupApprovalGroupService, nctypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
@@ -67,6 +70,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         super.onInit();
         this.parentScope = this;
         this.gridData = [];
+        this.originalGridData = [];
         this.selectedRelation = {};
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
@@ -122,13 +126,32 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.approvalGroupList != null) {
-                        this.gridData = data.approvalGroupList;
+                        this.originalGridData = data.approvalGroupList;
+                        if (!isObjectNullOrEmpty(this.selectedRelation)) {       
+                            this.originalGridData.forEach((item) => {
+                                if (item.approvalGroup === this.selectedRelation.approvalGroup && item.disposition === this.selectedRelation.disposition) {
+                                    this.selectedRelation = item;
+                                    return;
+                                }
+                            });
+                        } else {
+                            this.selectedRelation = this.originalGridData[0];
+                        }                        
                     } else {
-                        this.gridData = [];
+                        this.originalGridData = [];
                     }
+                    this.refereshMapsource();
+                    this.dataGrid.getGridInstance().refresh();
                 }
             });
         }
+    }
+
+    refereshMapsource() {
+        this.mapSource = new DataSource({
+            "store":    this.originalGridData.slice(),
+            "paginate": false
+        });
     }
 
     getGridConfig() {
@@ -136,16 +159,42 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcApprovals,
             NcTypeSetupDomain, NcTypeSetupApprovalGroupService>(this, gridColumns, this.domain);
 
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
 
         let superOnContentReady = gridConfig.onContentReady;
 
         gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && (!this.selectedRelationIndex || this.selectedRelationIndex < 0)) {
-                this.dataGrid.getGridInstance().columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
+                dataGrid.columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
+            } 
+
+            let filter = dataGrid.getCombinedFilter();
+            let sortOptions = dataGrid.getDataSource() ? this.dataGrid.getGridInstance().getDataSource().sort() : null;
+            this.gridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : [];
+            if (filter || sortOptions) {
+                this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
+                this.mapSource.load()
+                    .then((items) => {
+                        this.gridData = items;
+                        this.selectedRelationIndex = this.gridData.indexOf(this.selectedRelation);
+                        if (this.selectedRelationIndex == -1) {
+                            this.selectedRelationIndex = 0;
+                            this.selectedRelation = this.gridData[this.selectedRelationIndex];
+                        }
+                        dataGrid.selectRows([this.selectedRelation], false);
+                    });
+            } else if (this.selectedRelation) {
+                this.selectedRelationIndex = this.gridData.indexOf(this.selectedRelation);
+                dataGrid.selectRows([this.selectedRelation], false);
             }
-            superOnContentReady(e);
         }
 
         gridConfig.onCellClick = (e) => {
@@ -172,8 +221,9 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
             }
             if (this.domain.relationDataEdited == false) {
                 if (e.data) {
+                    this.selectedRelation = e.data;
                     this.selectedRelationIndex = this.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                    e.component.selectRows([this.selectedRelation], false);
                 }
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
@@ -233,6 +283,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isEdited = "T";
+            this.selectedRelation = e.row.data;
             this.dataChangedInGrid();
             if (fieldName === "disposition" || fieldName === "approvalGroup") {
                 this.dispositionOrApprovalGrpChanged = true;
@@ -242,6 +293,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     
     dataChangedInGrid() {
         this.domain.relationDataEdited = true;
+        this.dataGrid.getGridInstance().refresh();
     }
 
     enableDisableLocation() {
@@ -290,7 +342,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         // populate with necesary fields
-        let newRelation = {
+        let newRelation: NcApprovals = {
             "ncApprovalsPk": 0,
             "ncType":        this.domain.ncType.typeCode,
             "approvalGroup": "",
@@ -306,29 +358,34 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
             "isNew":         "T",
             "isDelete":      "F"
         };
-        this.gridData.push(newRelation);
+        this.originalGridData.push(newRelation);
+        this.refereshMapsource();
         this.selectedRelation = newRelation;
-        this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+        dataGrid.selectRows([this.selectedRelation], false);
         // Findform to insert single row if necessary
     }
 
     cancelRelationChanges() {
         if (this.isCreatingNewRelation) {
-            this.gridData.splice(this.gridData.length - 1, 1);
+            this.originalGridData.splice(this.gridData.length - 1, 1);
             if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
-                let dataGrid = this.dataGrid.getGridInstance();
-                dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
             }
         } else {
+            let index = this.originalGridData.indexOf(this.selectedRelation);
             this.selectedRelation = this.selectedRelationOriginalData;
-            this.gridData[this.selectedRelationIndex] = this.selectedRelationOriginalData;
+            this.originalGridData[index] = this.selectedRelationOriginalData;
         }
+        this.refereshMapsource();
+        this.dataGrid.getGridInstance().refresh();
         this.isCreatingNewRelation = false;
-        this.domain.relationDataEdited = false;
+        setTimeout(()=> {
+            this.domain.relationDataEdited = false;
+        }, 1000);
+        
+
     }
 
     saveRelationChanges() {
@@ -423,20 +480,22 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
     removeFromRelationGrid() {
         if (this.gridData && this.gridData.length > 0) {
-            let index = this.gridData.indexOf(this.selectedRelation);
+            let index = this.originalGridData.indexOf(this.selectedRelation);
+            let index2 = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {
-                this.gridData.splice(index, 1);
+                this.originalGridData.splice(index, 1);
+                this.gridData.splice(index2, 1);
                 if (this.gridData.length > 0) {
-                    if (this.gridData.length == index) {
+                    if (this.gridData.length == index2) {
                         this.selectedRelationIndex--;
                     }
-                    let dataGrid = this.dataGrid.getGridInstance();
-                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
                     this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 } else {
                     this.selectedRelationIndex = 0;
                     this.selectedRelation = {};
                 }
+                this.refereshMapsource();
+                this.dataGrid.getGridInstance().refresh();
             }
         }
     }

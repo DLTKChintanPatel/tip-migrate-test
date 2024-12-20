@@ -24,7 +24,7 @@ export class GenericRelationTabUtils {
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": true
-        };
+         };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -39,7 +39,9 @@ export class GenericRelationTabUtils {
                     component.selectedRelationIndex = 0;
                     component.selectedRelation = component.gridData[component.selectedRelationIndex];
                 } else {
-                    e.component.selectRowsByIndexes([component.selectedRelationIndex]);
+                    if (e.element.id !== 'approvalGroupNcTypeListGridContainer') {
+                        e.component.selectRowsByIndexes([component.selectedRelationIndex]);
+                    }
                 }
             }
             e.component.endUpdate();
