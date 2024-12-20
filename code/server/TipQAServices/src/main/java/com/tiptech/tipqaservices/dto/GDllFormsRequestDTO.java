@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
@@ -14,6 +16,8 @@ public class GDllFormsRequestDTO{
     private String businessUnit;
     private String module;
     private Long dllFormSn;
+
+    private List<Long> dllFormSnList;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -51,5 +55,13 @@ public class GDllFormsRequestDTO{
         result = true;
 
         return result;
+    }
+
+    public List<Long> getDllFormSnList() {
+        return dllFormSnList;
+    }
+
+    public void setDllFormSnList(List<Long> dllFormSnList) {
+        this.dllFormSnList = dllFormSnList;
     }
 }

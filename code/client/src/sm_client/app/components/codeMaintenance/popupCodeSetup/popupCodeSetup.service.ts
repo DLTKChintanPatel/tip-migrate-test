@@ -4,6 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
 import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 @Injectable({
     providedIn: 'root',
@@ -41,12 +42,18 @@ export class PopupCodeSetupService {
                 "alignment":    'center',
                 "dataField":    'default',
                 "caption":      lang["DEFAULT"],
-                "allowEditing": false
+                "allowEditing": false,
+                "calculateCellValue": ((data) =>  {
+                    let cellvalue = (data.isDefault == 'T') ? "Yes" : "No";
+                    return cellvalue;
+                }),
             },
             {
                 "alignment":    'center',
-                "dataField":    'loginId',
+                "dataField":    'loginid',
                 "caption":      lang["LOGIN_ID"],
+                "cellTemplate": "popupCodeSetupViewTemplate",
+                "editCellTemplate": "popupCodeSetupEditTemplate",
                 "allowEditing": false
             },
             {
@@ -63,5 +70,13 @@ export class PopupCodeSetupService {
             // }
         ];
         return columns;
+    }
+
+    getAvailablePopupIds() {
+        return [
+            TIP_POPUP_IDS.CA_6M_POPUP,
+            TIP_POPUP_IDS.SUPP_RECOVERY_POPUP,
+            TIP_POPUP_IDS.NC_PREDISP_POPUP_13,
+        ]
     }
 }

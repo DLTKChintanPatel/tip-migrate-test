@@ -22,6 +22,11 @@ public class NcReportRequestDTO {
     private boolean onlySelectedLines;
     private boolean customerReportable;
 
+    private Long reqiuredLineInPre;
+    private Long reqiuredLineInDisp;
+    private Long reqiuredLineInCaCo;
+    private Long reqiuredLineInCls;
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
@@ -159,5 +164,37 @@ public class NcReportRequestDTO {
        
         result = true;
         return result;
+    }
+
+    public Long getReqiuredLineInPre() {
+        return reqiuredLineInPre;
+    }
+
+    public void setReqiuredLineInPre(Long reqiuredLineInPre) {
+        this.reqiuredLineInPre = reqiuredLineInPre;
+    }
+
+    public Long getReqiuredLineInDisp() {
+        return reqiuredLineInDisp;
+    }
+
+    public void setReqiuredLineInDisp(Long reqiuredLineInDisp) {
+        this.reqiuredLineInDisp = reqiuredLineInDisp;
+    }
+
+    public Long getReqiuredLineInCaCo() {
+        return reqiuredLineInCaCo;
+    }
+
+    public void setReqiuredLineInCaCo(Long reqiuredLineInCaCo) {
+        this.reqiuredLineInCaCo = reqiuredLineInCaCo;
+    }
+
+    public Long getReqiuredLineInCls() {
+        return reqiuredLineInCls;
+    }
+
+    public void setReqiuredLineInCls(Long reqiuredLineInCls) {
+        this.reqiuredLineInCls = reqiuredLineInCls;
     }
 }

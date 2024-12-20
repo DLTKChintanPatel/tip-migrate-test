@@ -158,4 +158,41 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
                 "    onc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n" +
                 "    AND onc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n";
     }
+
+    public <T> List<T> getTipPopupData(Class<T> domain, Map<String, Object> propertyPair,
+                                       String snFieldName, long moduleSn) {
+        return this.getTipPopupData(domain, propertyPair, snFieldName, moduleSn, null);
+    }
+
+    public <T> List<T> getTipPopupData(Class<T> domain, Map<String, Object> propertyPair,
+                                       String snFieldName, long moduleSn, Map<String, OrderType>orderByPair) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, moduleSn));
+        for (Map.Entry<String, Object> propertyValue : propertyPair.entrySet()) {
+            Object value = propertyValue.getValue();
+            if (value != null) {
+                if (value instanceof Number) {
+                    conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), (Number) value));
+                } else if (value instanceof String) {
+                    conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), (String) value));
+                } else {
+                    throw new IllegalArgumentException("Unsupported property value type: " + value.getClass());
+                }
+            }
+        }
+
+        if(orderByPair != null) {
+            for (Map.Entry<String, OrderType> order: orderByPair.entrySet()) {
+                orderConditions.add(new OrderCondition(order.getValue(), order.getKey()));
+            }
+        }
+
+        if(ListUtils.isListNullOrEmpty(orderConditions)) {
+            return queryList(domain, conditions);
+        } else {
+            return queryList(domain, conditions, orderConditions);
+        }
+    }
 }
