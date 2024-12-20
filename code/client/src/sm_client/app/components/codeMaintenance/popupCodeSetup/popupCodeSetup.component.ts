@@ -81,6 +81,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.angularDataService.languageObject;
+        this.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_CODE_SETUP_GRID_GENERIC_NAME;
+        this.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_CODE_SETUP_GRID_CONTAINER;
     }
 
     ngOnInit(): void {
