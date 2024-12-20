@@ -4917,7 +4917,7 @@ public class NonconformanceService {
                             null,
                             null);
                 }
-                sentEmailForPreDispPopup13(nonconformRes, ncTypeHistObj);
+                sentEmailForPreDispPopup13(nonconformRes);
             }
 
             if (NonconformanceStatus.WCL.equals(finalStatus)) {
@@ -4939,7 +4939,7 @@ public class NonconformanceService {
     }
 
 
-    private void sentEmailForPreDispPopup13(Nonconform nonconform, NcTypeHistDTO ncTypeHistObj) throws Exception {
+    private void sentEmailForPreDispPopup13(Nonconform nonconform) throws Exception {
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(nonconform.getNcsn(), nonconform.getBusinessUnit());
 
         List<GDllCodes> departmentResponsibleCodes = commonCodeMaintService.getDepartmentResponsibleValuesForNcPreDispPopup13(61L, nonconform.getBusinessUnit());
@@ -4952,13 +4952,15 @@ public class NonconformanceService {
 
         Map<String, String>loginIdContentsMap = new HashMap<>();
 
+        long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue();
+
 
         for(NclineD ncline : nclineDList){
 
             TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO();
             tipPopupRequestDTO.setBusinessUnit(ncline.getBusinessUnit());
             tipPopupRequestDTO.setLetter(ncline.getNcLetter());
-            tipPopupRequestDTO.setPopupId(61);
+            tipPopupRequestDTO.setPopupId(popupId);
             tipPopupRequestDTO.setrStatus("A");
             tipPopupRequestDTO.setModuleName("NC");
             tipPopupRequestDTO.setModuleSn(ncline.getNcsn());
@@ -4968,8 +4970,9 @@ public class NonconformanceService {
                 if(!isNullorEmpty(popupRequestResponseDTO.getNcGenericPop13List().get(0).getDepartmentResp())){
 
                     String departmentResponsible = popupRequestResponseDTO.getNcGenericPop13List().get(0).getDepartmentResp();
+                    String emailSent = popupRequestResponseDTO.getNcGenericPop13List().get(0).getEmailSent();
                     String LoginId = depertmentResponsibleActiveLoginIdMap.get(departmentResponsible);
-                    if(!isNullorEmpty(LoginId)){
+                    if(!isNullorEmpty(LoginId) && !isNull(emailSent) && "F".equals(emailSent)){
                         String contents = "";
                         contents += "NC document "+nonconform.getNcnumber()+"<br>";
                         contents += "Part Number "+( isNull(nonconform.getNcPn()) ? "" : nonconform.getNcPn() )+"<br>";
@@ -4984,7 +4987,7 @@ public class NonconformanceService {
                             contents = loginIdContentsMap.get(LoginId) + contents;
                         }
                         loginIdContentsMap.put(LoginId, contents);
-                        popupRequestResponseDTO.setPopupId(61);
+                        popupRequestResponseDTO.setPopupId(popupId);
                         popupRequestResponseDTO.getNcGenericPop13List().get(0).setEmailSent("T");
                         commonCodeMaintService.saveTipPopupData(popupRequestResponseDTO);
                     }
