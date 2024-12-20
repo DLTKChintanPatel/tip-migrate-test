@@ -53,8 +53,10 @@ export class PopupCodeSetupService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'loginId',
+                "dataField":    'loginid',
                 "caption":      lang["LOGIN_ID"],
+                "cellTemplate": "popupCodeSetupViewTemplate",
+                "editCellTemplate": "popupCodeSetupEditTemplate",
                 "allowEditing": false
             },
             {
