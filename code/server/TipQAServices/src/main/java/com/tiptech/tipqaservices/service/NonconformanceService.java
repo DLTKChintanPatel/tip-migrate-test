@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -98,6 +99,7 @@ import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PhysicalQtyAndPhysicalQtyLeftDTO;
+import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
@@ -224,6 +226,7 @@ import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
@@ -512,6 +515,15 @@ public class NonconformanceService {
 
     @Autowired
     private GDllCodesDAO gDllCodesDao;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private CustomerDAO customerDAO;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -1087,7 +1099,7 @@ public class NonconformanceService {
 
 //        createNcEmail(nonconformance, null, null, null, "");
         if (!isNew && "T".equals(ncType.getUseEmailForNc()) ) {
-            notificationTemplateService.writeEmailRecordForNc(nonconformance, ncType.getNotiTempltAssigned(), "", false, "", "", false, false, false, null);
+            notificationTemplateService.writeEmailRecordForNc(nonconformance, ncType.getNotiTempltAssigned(), "", false, "", "", false, false, false, null, null);
         }
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
@@ -1239,7 +1251,7 @@ public class NonconformanceService {
                         default:
                             break;
                     }
-                    notificationTemplateService.writeEmailRecordForNc(fetched, notiDesc, "", false, "", "", false, false, false, null);
+                    notificationTemplateService.writeEmailRecordForNc(fetched, notiDesc, "", false, "", "", false, false, false, null, null);
                 }
             }
         }
@@ -3375,7 +3387,7 @@ public class NonconformanceService {
             ncType.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
         }
         if ( "T".equals(ncType.getUseEmailForNc()) ) {
-            notificationTemplateService.writeEmailRecordForNc(fetched, "", req.getComments(), false, "", "", true, false, false, null);
+            notificationTemplateService.writeEmailRecordForNc(fetched, "", req.getComments(), false, "", "", true, false, false, null, null);
 //        createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE", "");
         }
 
@@ -3402,7 +3414,7 @@ public class NonconformanceService {
 
 
     }
-    
+
      public void createNcFromAnyModule(NcCreateAndUpdateRequestDTO req ,Nonconform ncRecord) throws Exception{
 
             NclineListDTO nclineReqDTO = new NclineListDTO();
@@ -3801,7 +3813,7 @@ public class NonconformanceService {
                 if(opStep != null) {
                     ncResponse.setStepQty(opStep.getStepQty());
                 }
-               
+
             }
         }
 
@@ -4857,8 +4869,10 @@ public class NonconformanceService {
                             false,
                             true,
                             false,
+                            null,
                             null);
                 }
+                sentEmailForPreDispPopup13(nonconformRes);
             }
 
             if (NonconformanceStatus.WCL.equals(finalStatus)) {
@@ -4870,6 +4884,92 @@ public class NonconformanceService {
         }
         return response;
     }
+
+
+    private void sentEmailForPreDispPopup13(Nonconform nonconform) throws Exception {
+        List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(nonconform.getNcsn(), nonconform.getBusinessUnit());
+
+        List<GDllCodes> departmentResponsibleCodes = commonCodeMaintService.getDepartmentResponsibleValuesForNcPreDispPopup13(61L, nonconform.getBusinessUnit());
+
+        Map<String, String> depertmentResponsibleActiveLoginIdMap = new HashMap<>();
+
+        for(GDllCodes gDllCodes : departmentResponsibleCodes){
+            depertmentResponsibleActiveLoginIdMap.put(gDllCodes.getCodeId(), gDllCodes.getLoginid());
+        }
+
+        Map<String, String>loginIdContentsMap = new HashMap<>();
+
+        long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue();
+
+
+        for(NclineD ncline : nclineDList){
+
+            TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO();
+            tipPopupRequestDTO.setBusinessUnit(ncline.getBusinessUnit());
+            tipPopupRequestDTO.setLetter(ncline.getNcLetter());
+            tipPopupRequestDTO.setPopupId(popupId);
+            tipPopupRequestDTO.setrStatus("A");
+            tipPopupRequestDTO.setModuleName("NC");
+            tipPopupRequestDTO.setModuleSn(ncline.getNcsn());
+            TipPopupRequestResponseDTO popupRequestResponseDTO = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+
+            if(!isNull(popupRequestResponseDTO) && !isNull(popupRequestResponseDTO.getNcGenericPop13List()) && !popupRequestResponseDTO.getNcGenericPop13List().isEmpty() ){
+                if(!isNullorEmpty(popupRequestResponseDTO.getNcGenericPop13List().get(0).getDepartmentResp())){
+
+                    String departmentResponsible = popupRequestResponseDTO.getNcGenericPop13List().get(0).getDepartmentResp();
+                    String emailSent = popupRequestResponseDTO.getNcGenericPop13List().get(0).getEmailSent();
+                    String LoginId = depertmentResponsibleActiveLoginIdMap.get(departmentResponsible);
+                    if(!isNullorEmpty(LoginId) && !isNull(emailSent) && "F".equals(emailSent)){
+                        String contents = "";
+                        contents += "NC document "+nonconform.getNcnumber()+"<br>";
+                        contents += "Part Number "+( isNull(nonconform.getNcPn()) ? "" : nonconform.getNcPn() )+"<br>";
+                        contents += "Quantity NC "+nonconform.getNcQtyNc()+"<br>";
+                        contents += "at Status CLS <br>";
+                        contents += "in Business Unit "+nonconform.getBusinessUnit()+"<br>";
+                        contents += "NC Line Item: "+ncline.getNcLetter()+String.valueOf(ncline.getLineNumber()) +" <br>";
+                        contents += "Department Believed Responsible: "+popupRequestResponseDTO.getNcGenericPop13List().get(0).getDepartmentResp()+" was charged with a nonconformance responsibility.<br>";
+                        contents += "Last Action: "+ dateUtils.convertDateToString(nonconform.getDateModified(), "M/d/yyyy h:mm:ss a") +"<br><br>";
+
+                        if(loginIdContentsMap.containsKey(LoginId)){
+                            contents = loginIdContentsMap.get(LoginId) + contents;
+                        }
+                        loginIdContentsMap.put(LoginId, contents);
+                        popupRequestResponseDTO.setPopupId(popupId);
+                        popupRequestResponseDTO.getNcGenericPop13List().get(0).setEmailSent("T");
+                        commonCodeMaintService.saveTipPopupData(popupRequestResponseDTO);
+                    }
+                }
+            }
+        }
+
+        loginIdContentsMap.forEach((loginId, contents) -> {
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            notificationTemplate.setSubject("TIPQA Alert: NC Department Responsible Identified");
+            notificationTemplate.setContent(contents);
+            notificationTemplate.setContentText(contents);
+            try {
+                notificationTemplateService.writeEmailRecordForNc(
+                        nonconform,
+                        null,
+                        null,
+                        false,
+                        loginId,
+                        "",
+                        false,
+                        true,
+                        false,
+                        null,
+                        notificationTemplate);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+    }
+
+
+
+
 
     public void setMessage(BaseDTO response, BaseDTO newResponse) {
         String message = newResponse.getMessage();
@@ -5160,7 +5260,7 @@ public class NonconformanceService {
                         break;
                 }
 
-                notificationTemplateService.writeEmailRecordForNc(fetched, notificationDesc, "", false, "", ccLoginId, isProcessing, false, false, null);
+                notificationTemplateService.writeEmailRecordForNc(fetched, notificationDesc, "", false, "", ccLoginId, isProcessing, false, false, null, null);
             }
         }
         return fetched;
@@ -5487,7 +5587,7 @@ public class NonconformanceService {
                             found = true;
                         }
                         if ( i != 0 && ncTypeHistObj.getActivateParallelEmails().equals("T") && "T".equals(ncTypeHistObj.getUseEmailForNc())) {
-                            notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncTypeHistObj.getNotiTempltReassigned(), null, false, approvalGroups.get(i).getApprovalGroup(), "", false, true, true, null);
+                            notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncTypeHistObj.getNotiTempltReassigned(), null, false, approvalGroups.get(i).getApprovalGroup(), "", false, true, true, null, null);
                         }
                         NcAppr ncAppr = new NcAppr();
                         ncAppr.setNcsn(aNonconformance.getNcsn());
@@ -6998,7 +7098,7 @@ public class NonconformanceService {
         }
         if ( "T".equals(ncTypeObj.getUseEmailForNc()) ) {
             if (session == null) {
-                notificationTemplateService.writeEmailRecordForNc(nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing, false, false, null);
+                notificationTemplateService.writeEmailRecordForNc(nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing, false, false, null, null);
             } else {
                 notificationTemplateService.writeEmailRecordForNc(session, nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing, false, false, null);
             }
@@ -9870,13 +9970,50 @@ public class NonconformanceService {
         return responseDTO;
     }
 
+    /**
+     * This method is responsible for saving NC PREDISPOSITION POPUP (13) data. <br>
+     *
+     * If user reverse the NC record from CLS and update "Department Believed Responsible," <br>
+     * then the "Email Sent" checkbox is set to "F".<br>
+     *  <a href="https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2158036#2173086">Requirement link</a>
+     *
+     * <hr>
+     * @param request the {@link TipPopupRequestResponseDTO} containing the NC popup data to be saved.
+     * @return a {@link BaseDTO} object indicating the result of the operation.
+     */
+
     public BaseDTO saveNcPreDisp13PopupData(TipPopupRequestResponseDTO request){
         List<NcGenericPop13> ncGenericPop13List = request.getNcGenericPop13List();
+
+        NcGenericPop13 baseNcGenericPop13 = ncGenericPop13List.get(0);
+
+        TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO();
+
+        tipPopupRequestDTO.setPopupId(request.getPopupId());
+        tipPopupRequestDTO.setModuleSn(baseNcGenericPop13.getNcsn());
+        tipPopupRequestDTO.setLetter(baseNcGenericPop13.getNcLetter());
+        tipPopupRequestDTO.setBusinessUnit(baseNcGenericPop13.getBusinessUnit());
+        tipPopupRequestDTO.setModuleName("NC");
+        tipPopupRequestDTO.setrStatus("A");
+
+        List<NcGenericPop13> previousNcGenericPop13List = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO).getNcGenericPop13List();
+
         for(NcGenericPop13 ncGenericPop13: ncGenericPop13List) {
             NcGenericPop13Hist ncGenericPop13Hist = new NcGenericPop13Hist();
             ncGenericPop13.setRevision(this.getNextRevisionForNcGenericPop13(ncGenericPop13));
             ncGenericPop13.setDateModified(dateUtils.getCurrentUTCDate());
             ncGenericPop13.setWhoModified(userInfo.getLoginId());
+
+            if( "T".equals(ncGenericPop13.getEmailSent()) && !isNull(previousNcGenericPop13List) && !previousNcGenericPop13List.isEmpty()){
+                NcGenericPop13 OldNcGenericPop13 = previousNcGenericPop13List.stream()
+                        .filter( obj -> obj.getNcGenericPop13Pk() == ncGenericPop13.getNcGenericPop13Pk() )
+                        .findFirst()
+                        .orElse(null);
+                if(!isNull(OldNcGenericPop13) && !ncGenericPop13.getDepartmentResp().equals( OldNcGenericPop13.getDepartmentResp() )){
+                    ncGenericPop13.setEmailSent("F");
+                }
+            }
+
             codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop13);
             copyProperties(ncGenericPop13, ncGenericPop13Hist);
             codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop13Hist);
