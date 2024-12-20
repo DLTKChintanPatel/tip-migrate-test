@@ -4631,6 +4631,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 let row = rows[rowIndex];
                 row.rStatus = "I";
                 this.caLinkedDocumentGridDataDeleteData.push(row);
+				this.caLinkedDocToBeSaved = true;
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
                     if (this.caLinkedDocumentGridData[i].casn == row.casn &&
                                    this.caLinkedDocumentGridData[i].modLinkFrom == row.modLinkFrom &&
