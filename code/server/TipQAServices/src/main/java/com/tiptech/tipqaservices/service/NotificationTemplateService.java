@@ -912,6 +912,7 @@ public class NotificationTemplateService {
                                          String comments, boolean escalation, String toId, String ccLoginId,
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
         boolean result = false;
+        String approvalGrp = "";
         if (ncRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default NC Escalation Template" : "Default NC Notification " +
@@ -957,6 +958,7 @@ public class NotificationTemplateService {
             if (TipUtils.isApprovalGroup(toId)) {
                 approvalGroupLogins(session, toId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
                         nameByLogin, 0, false, MODULE_NAME.NC, forApprovalRow);
+                approvalGrp =  toId;
             } else {
                 AcIds acIds = businessUnitDAO.getAcIds(session, toId);
                 if (acIds != null && "T".equals(acIds.getReceiveNcEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
@@ -986,6 +988,7 @@ public class NotificationTemplateService {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
                     approvalGroupLogins(session, ccLoginId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins,
                             emailByLogin, nameByLogin, 0, true);
+                    approvalGrp =  toId;
                 } else {
                     addEmailFromAcIdForNc(session, ccLoginId, ccLogins, emailByLogin, nameByLogin);
                 }
@@ -1020,7 +1023,7 @@ public class NotificationTemplateService {
             }
 
             result = sendNcEmail(session, notificationTemplate, templateDescription, escalation, ncRecord, emailOptions,
-                    rtype, ncTaskPlanAssignTo, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin, taskCodeList);
+                    rtype, ncTaskPlanAssignTo, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin, taskCodeList, approvalGrp);
 
             if (!escalation && isProcessing) {
                 GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
@@ -1048,7 +1051,7 @@ public class NotificationTemplateService {
                 subscriberLogins.remove(userLogin);
                 result &= sendNcEmail(session, subscriberNotificationTemplate, templateDescription, escalation,
                         ncRecord, emailOptions, rtype, ncTaskPlanAssignTo, comments, subscriberLogins, new HashSet<>(),
-                        subscriberEmailByLogin, subscriberNameByLogin, taskCodeList);
+                        subscriberEmailByLogin, subscriberNameByLogin, taskCodeList, approvalGrp);
             }
         }
         return result;
@@ -1068,7 +1071,7 @@ public class NotificationTemplateService {
                                 String templateDescription, boolean escalation, Nonconform ncRecord,
                                 TEmailOptions emailOptions, String rtype, String ncTaskPlanAssignTo, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
-                                Map<String, String> nameByLogin, List<String> taskCodeList) throws Exception {
+                                Map<String, String> nameByLogin, List<String> taskCodeList, String approvalGrp) throws Exception {
         logger.debug(nameByLogin);
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
@@ -1090,7 +1093,7 @@ public class NotificationTemplateService {
             formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
             //Format assigned to ends
 
-            populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp, taskCodeList);
+            populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp, taskCodeList, approvalGrp);
             //notificationTemplate.setSubject(populateFieldsForNC(notificationTemplate.getSubject(), ncRecord, true, comments, emailOptions, ncRecord.getNcWhoResp()));
 
             //removing inactive logins from primary logins
@@ -1209,13 +1212,13 @@ public class NotificationTemplateService {
     }
 
     private void populateTemplateFieldsForNC(GNotificationTemplate template, Nonconform ncRecord, String comments,
-                                             TEmailOptions emailOptions, String whoRespFormatted, List<String> taskCodeList) {
+                                             TEmailOptions emailOptions, String whoRespFormatted, List<String> taskCodeList, String approvalGrp) {
         if (template != null) {
             template.setContentText(
                     populateFieldsForNC(template.getContentText(), ncRecord, false, comments, emailOptions,
-                            whoRespFormatted, taskCodeList));
+                            whoRespFormatted, taskCodeList, approvalGrp));
             template.setSubject(populateFieldsForNC(template.getSubject(), ncRecord, true, comments, emailOptions,
-                    whoRespFormatted, taskCodeList));
+                    whoRespFormatted, taskCodeList, approvalGrp));
             // to handle default notifications
             if ("SMTP_USERNAME".equals(template.getFromEmail())) {
                 template.setFromEmail(emailOptions.smtpUserName);
@@ -1224,7 +1227,10 @@ public class NotificationTemplateService {
     }
 
     private String populateFieldsForNC(String text, Nonconform ncRecord, boolean forSubject, String comments,
-                                       TEmailOptions emailOptions, String whoRespFormatted, List<String> taskCodeList) {
+                                       TEmailOptions emailOptions, String whoRespFormatted, List<String> taskCodeList, String approvalGrp) {
+        if(!isNullorEmpty(approvalGrp)) {
+            text = "This email is sent because you are a recipient of approval group: " + approvalGrp + text;
+        }
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.nonconformance" +
