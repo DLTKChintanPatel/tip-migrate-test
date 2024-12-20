@@ -1,11 +1,8 @@
-// LINT_TAG E97E496AA7A3A21B98B3A76906EBC15B2456DFE7008942904BDC8B7F3A5328FD
 'use strict';
 import $log from 'hlog';
-//import Enums from '../common/enums';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { IpSetup } from "../../common/dataservice/domain/ipSetup.model";
-//import { SfePwadmin } from "../../common/dataservice/domain/sfePwAdmin.model";
 import { RoutingListDTO } from "../../common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "../../common/dataservice/dto/workOrderQueryResult.model";
 import DataSource from "devextreme/data/data_source";
