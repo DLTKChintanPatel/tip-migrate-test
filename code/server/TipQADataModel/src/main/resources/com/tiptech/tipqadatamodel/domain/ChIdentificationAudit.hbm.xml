@@ -197,32 +197,32 @@
       <column length="40" name="INSTITUTION"/>
     </property>
     <property name="customerAddr1" type="string">
-      <column length="35" name="CUSTOMER_ADDR1">
+      <column length="240" name="CUSTOMER_ADDR1">
         <comment>Customer Addr1 : The address of the customer. If the Address is longer than 25 characters, the rest of the address is entered into
                 CUSTOMER_ADDR2.</comment>
       </column>
     </property>
     <property name="customerAddr2" type="string">
-      <column length="35" name="CUSTOMER_ADDR2">
+      <column length="240" name="CUSTOMER_ADDR2">
         <comment>Customer Addr2 : Second line of Customer Address</comment>
       </column>
     </property>
     <property name="customerAddr3" type="string">
-      <column length="35" name="CUSTOMER_ADDR3">
+      <column length="240" name="CUSTOMER_ADDR3">
         <comment>Custumer Addr3 : Third line of Customer Address</comment>
       </column>
     </property>
     <property name="customerAddr4" type="string">
-      <column length="35" name="CUSTOMER_ADDR4"/>
+      <column length="240" name="CUSTOMER_ADDR4"/>
     </property>
     <property name="customerCity" type="string">
-      <column length="25" name="CUSTOMER_CITY"/>
+      <column length="60" name="CUSTOMER_CITY"/>
     </property>
     <property name="customerState" type="string">
       <column length="60" name="CUSTOMER_STATE"/>
     </property>
     <property name="customerZip" type="string">
-      <column length="20" name="CUSTOMER_ZIP"/>
+      <column length="60" name="CUSTOMER_ZIP"/>
     </property>
     <property name="customerPhone" type="string">
       <column length="25" name="CUSTOMER_PHONE"/>
@@ -231,10 +231,10 @@
       <column length="25" name="CUSTOMER_FAX"/>
     </property>
     <property name="customerCountry" type="string">
-      <column length="30" name="CUSTOMER_COUNTRY"/>
+      <column length="60" name="CUSTOMER_COUNTRY"/>
     </property>
     <property name="customerEmail" type="string">
-      <column length="100" name="CUSTOMER_EMAIL"/>
+      <column length="240" name="CUSTOMER_EMAIL"/>
     </property>
     <property name="revision" type="long">
       <column name="REVISION" not-null="true" precision="10" scale="0">
