@@ -4958,6 +4958,7 @@ public class InspectionService {
             if (critList.getIpCriteriaHistList() != null && !critList.getIpCriteriaHistList().isEmpty()) {
                 critList.getIpCriteriaHistList().forEach(ipCriteriaHist -> {
                     ipCriteriaHist.setIsReviewTextRevised("F");
+                    ipCriteriaHist.setMethod(planCodeToMethodMap.getOrDefault(ipCriteriaHist.getPlanCode(), ""));
                 });
             }        
 		}
