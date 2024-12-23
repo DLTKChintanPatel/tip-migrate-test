@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -1278,7 +1279,11 @@ public class SnProcDAO extends BaseDAO {
                     SnTransCurr snTransCurr = getSnTransCurr( snProcRequest, "", serialAssignment.getSerialNum() );
                     snTransCurr.setLastOperation( snSetup.getDfltUnAsgnOpcde() );
                     GOperation lastOperation = operationDAO.getOperation(snTransCurr.getLastOperation(),buList);
-                    snTransCurr.setOpcodeRevision(lastOperation.getRevision());
+                    if(lastOperation != null && TipUtils.isNumberNullOrZero(lastOperation.getRevision())) {
+                        snTransCurr.setOpcodeRevision(lastOperation.getRevision());
+                    } else {
+                        snTransCurr.setOpcodeRevision(1);
+                    }
                     snTransCurr.setNextOperation( EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue() );
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
@@ -2438,7 +2443,11 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setWhoModified(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
-        snTransCurr.setOpcodeRevision(aRequest.getOpCodeRevision());
+        if(!TipUtils.isNumberNullOrZero(aRequest.getOpcodeRevision())) {
+            snTransCurr.setOpcodeRevision(aRequest.getOpcodeRevision());
+        } else {
+            snTransCurr.setOpcodeRevision(1);
+        }
         snTransCurr.setNextWorkCenter(nextOp.getWorkCenter());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         if (EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue().equals(nextOp.getOperationCode())

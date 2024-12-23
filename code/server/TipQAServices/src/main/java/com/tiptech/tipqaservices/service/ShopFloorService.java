@@ -4284,7 +4284,11 @@ public class ShopFloorService {
         snTransCurrRecord.setOperresp(userInfo.getLoginId());
         snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
         snTransCurrRecord.setOperator(userInfo.getLoginId());
-        snTransCurrRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
+        if(!TipUtils.isNumberNullOrZero(request.getCurrentWoOperationStep().getOpcodeRevision())) {
+            snTransCurrRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
+        } else {
+            snTransCurrRecord.setOpcodeRevision(1);
+        }
     }
 
     public void updateBatchRecordsOnOperationCompletion(Session session, SfeBatchRecords batchRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, long minStepSn, Date now) throws Exception {
