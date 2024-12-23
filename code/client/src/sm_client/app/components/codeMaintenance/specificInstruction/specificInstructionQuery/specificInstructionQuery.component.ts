@@ -192,6 +192,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                 this.domain.firstLoad = true;
                 if (this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
+                    this.domain.currentSpecificInstructionGridResults = this.domain.specificInstructionGridData;
                     if (this.isInMfgPlanSpecificInstruction()) {
                         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
                     } else {
