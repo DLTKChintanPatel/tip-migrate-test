@@ -25,9 +25,9 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
-import javax.servlet.ServletContext;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.servlet.ServletContext;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -571,7 +571,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "BLD_PROJ_ABBRV, " +
                 "SASY_INVT_ABBRV, " +
                 "RM_INVT_ABBRV, " +
-                "CS_INVT_ABBRV FROM ");
+                "CS_INVT_ABBRV, " +
+                "HOST_ORDER_PRIORITY_NO FROM ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!isNull(workOrder)) {

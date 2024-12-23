@@ -12,7 +12,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -73,15 +73,11 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToCustomer";
         this.domain.outToCustomerInfo = {};
-        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailed(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
-        this.domain.outToCustomerInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
+        this.domain.outToCustomerInfo.dateSent = dateToFrmtDateDetailed(this.domain.transactionDate);
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.infoDrillDownCustomerType = INFO_DRILLDOWN_TYPE.CUSTOMER;
-
-        this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
-            this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -91,6 +87,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.setEditorConfig();
+        this.resetDatesAndScreenData();
     }
 
     loadTreeList(): void {

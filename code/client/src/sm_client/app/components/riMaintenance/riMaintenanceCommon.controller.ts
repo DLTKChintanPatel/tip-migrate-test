@@ -14,6 +14,8 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
+import { getCustomerName } from '../../utils/customerUtils';
+import { isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
 export class RiMaintenanceCommonController extends BaseComponentController {
     domain: RiMaintenanceDomain;
     saveFunction:Function;
@@ -135,6 +137,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
                 params.riRecord.dateCreated = params.riRecord.dateCreated ? dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated)) : null;
                 params.calculatedShelfLifeExpirationDate = params.calculatedShelfLifeExpirationDate ? dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate)) : null;
+                params.fromRiMaint = true;
                 let promise;
                 if (params.riRecord.risn) {
                     promise = this.riMaintenanceService.updateRiIdentificationRecord(params).subscribe(data => {
@@ -381,8 +384,15 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK )
                         reject([]);
                     } else {
-                        this.initializeRiRecordWithData(data);
-                        resolve([]);
+                        let customerNamePromise = Promise.resolve("");
+                        if(!isNullOrEmptyString(data.riRecord.customerNumber)) {
+                            customerNamePromise = getCustomerName(data.riRecord.customerNumber, this.userData.businessUnit, this.angularDataService);
+                        }
+                        customerNamePromise.then((customerName) => {
+                            data.riRecord.customerName = !isNullOrUndefined(customerName) ? customerName : null;
+                            this.initializeRiRecordWithData(data);
+                            resolve([]);
+                        });
                     }
                 });
             });

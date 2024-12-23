@@ -25,7 +25,7 @@ import { woListState } from "./woList.state";
     declarations: [
         WOListComponent
     ],
-    entryComponents: []
+    
 })
 class WOListModule {};
 

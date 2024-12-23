@@ -61,6 +61,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         this.genericName = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_EXCLUDE_LOCATION_GENERIC_NAME;
         this.domain.currentSelectedRecord.stockRoomLocationValidate = this.domain.currentSelectedRecord.stockRoomLocationValidate || "O";
         this.moduleType = 'TCM';
+        this.loadExcludedLoactionList();
     }
 
     ngOnDestroy(): void {

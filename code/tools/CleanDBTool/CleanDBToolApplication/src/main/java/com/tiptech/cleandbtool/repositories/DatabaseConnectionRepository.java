@@ -87,6 +87,7 @@ public class DatabaseConnectionRepository {
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
                 connectionUrl = "jdbc:sqlserver://" + connectionUrl;
             }
+            connectionUrl = connectionUrl + ";encrypt=false;";
         }
 
         Connection connection = DriverManager.getConnection(connectionUrl,userName,password);

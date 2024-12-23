@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author jmc
@@ -12,6 +14,10 @@ package com.tiptech.tipqadatamodel.dto;
 public class GVendorRequestDTO {
     private String vnumber;
     private String businessUnit;
+    private List<String> vnumberList;
+    private String reportOption;
+    private boolean includeRatingHistory;
+    private boolean includeAllInOneReport;
 
     public GVendorRequestDTO() {
     }
@@ -30,6 +36,38 @@ public class GVendorRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public List<String> getVnumberList() {
+        return vnumberList;
+    }
+
+    public void setVnumberList(List<String> vnumberList) {
+        this.vnumberList = vnumberList;
+    }
+
+    public String getReportOption() {
+        return reportOption;
+    }
+
+    public void setReportOption(String reportOption) {
+        this.reportOption = reportOption;
+    }
+
+    public boolean isIncludeRatingHistory() {
+        return includeRatingHistory;
+    }
+
+    public void setIncludeRatingHistory(boolean includeRatingHistory) {
+        this.includeRatingHistory = includeRatingHistory;
+    }
+
+    public boolean isIncludeAllInOneReport() {
+        return includeAllInOneReport;
+    }
+
+    public void setIncludeAllInOneReport(boolean includeAllInOneReport) {
+        this.includeAllInOneReport = includeAllInOneReport;
     }
     
     public boolean validate() throws Exception {

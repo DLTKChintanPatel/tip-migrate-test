@@ -7,7 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 /**
  *

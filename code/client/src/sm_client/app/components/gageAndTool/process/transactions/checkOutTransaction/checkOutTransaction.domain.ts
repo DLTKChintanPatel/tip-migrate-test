@@ -26,7 +26,6 @@ export type CheckOutTransactionDomainEventTypes =
     'UPDATE_LANG' |
     'GT_TRANSACTION_DATA_FETCHED' |
     'GT_CANCEL_TRANSACTION_CHECK_OUT' |
-    'DATE_OF_EXPECTED_RETURN' |
     'GT_SCREEN_RESET' |
     'GT_TRANSACTION_PRINT_LABELS' |
     'SET_WARNING_MESS'
@@ -150,7 +149,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
         AP.set(this, {});
         this.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.OPPORTUNITY_COUNT_LIST_GENERIC_NAME;
         this.supplierName = null;
-        this.transactionDate = new Date();
+        this.transactionDate = null;
         this.statusObjList = [];
         this.clearTab();
         this.clearCheckedOutData();

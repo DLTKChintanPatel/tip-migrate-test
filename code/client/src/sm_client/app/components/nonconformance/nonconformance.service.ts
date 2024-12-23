@@ -43,6 +43,7 @@ import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/n
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { NcTypeSaveRequestDTO } from "../../common/dataservice/dto/ncTypeSaveRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { BaseDTO } from "../../common/dataservice/dto/baseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -143,10 +144,6 @@ export class NonconformanceService {
 
     getAllCustomElements(request: CustomElementGetRequestDTO) {
         return this.angularDataService.getAllCustomElements(request).pipe(map(result => result.body));
-    }
-
-    getSavedCustomElementAuditDataForNc(request: NcCustomDataGetRequestDTO) {
-        return this.angularDataService.getSavedCustomElementAuditDataForNc(request).pipe(map(result => result.body));
     }
 
     getMemoText(request: MemoRequestDTO) {
@@ -426,6 +423,10 @@ export class NonconformanceService {
 
         ];
         return columns;
+    }
+
+    getPopupCodeSetupData(params: BaseDTO) {
+        return this.angularDataService.getPopupCodeSetupData(params).pipe(map(response => response.body));
     }
 }
 

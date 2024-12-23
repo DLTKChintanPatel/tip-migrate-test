@@ -16,7 +16,10 @@ public class GDmVendorRelRequestDTO {
     
     private long dmsn;
     private String businessUnit;
+    private String dmsnBusinessUnit;
     private List<GDmVendorRel> dmVendorRelList;
+    private Boolean ignoreDuplicate;
+    private Boolean autoAssociateSuppliers;
 
     public long getDmsn() {
         return dmsn;
@@ -41,6 +44,28 @@ public class GDmVendorRelRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-     
-    
+
+    public Boolean getIgnoreDuplicate() {
+        return ignoreDuplicate;
+    }
+
+    public void setIgnoreDuplicate(Boolean ignoreDuplicate) {
+        this.ignoreDuplicate = ignoreDuplicate;
+    }
+
+    public Boolean getAutoAssociateSuppliers() {
+        return autoAssociateSuppliers;
+    }
+
+    public void setAutoAssociateSuppliers(Boolean autoAssociateSuppliers) {
+        this.autoAssociateSuppliers = autoAssociateSuppliers;
+    }
+
+    public String getDmsnBusinessUnit() {
+        return dmsnBusinessUnit;
+    }
+
+    public void setDmsnBusinessUnit(String dmsnBusinessUnit) {
+        this.dmsnBusinessUnit = dmsnBusinessUnit;
+    }
 }

@@ -3,12 +3,12 @@ import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeSaveSessionEvent, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
+import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
-import { showModal, hideModal} from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
@@ -43,7 +43,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     @Input() lang: Map<string, string>;
 
     @Output() query = new EventEmitter<SfeQueryEvent>();
-    @Output() saveSessionVars = new EventEmitter<SfeSaveSessionEvent>();
+    @Output() saveSessionVars = new EventEmitter();
     @Output() queryPopReady = new EventEmitter<TipBooleanType[]>();
 
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
@@ -791,15 +791,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     changeQueryType() {
-        let queryType = this.queryType;
-        if (this.queryType == 'SFE_WO' && (this.showGroupOp == 'T' || this.showRouteOperations === 'T')) {
-            queryType = 'SFE_WO_ROUTE';
-        }
-        let saveParam: SfeSaveSessionEvent = {
-            queryType: queryType,
-            groupOp: this.showGroupOp
-        }
-        this.saveSessionVars.emit(saveParam);
+        this.saveSessionVars.emit();
         this.currentQueryId = null;
         this.currentQuery = {};
         this.selectQueryId = null;

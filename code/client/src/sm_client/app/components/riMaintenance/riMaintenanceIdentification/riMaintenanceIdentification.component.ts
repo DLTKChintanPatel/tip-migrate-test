@@ -12,7 +12,7 @@ import { RiParametersDomain } from '../../riAdministration/riParameters/riParame
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AlternatePartFindFormComponent } from '../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
@@ -33,12 +33,15 @@ import { PartCriticalityFindFormComponent } from '../../common/findFormAngular/p
 import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
+import { RiPoLineItemDTO } from 'src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model';
+import { PartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model';
+import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -233,23 +236,29 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         });
         this.initializeUILayout();
 
+        let customerNamePromise: Promise<String> = Promise.resolve(
+            isNullOrUndefined(this.domain.modifiedRiIdentRec.riRecord.customerName) || this.stateParams.createNewRecord ? 
+                            null : this.domain.modifiedRiIdentRec.riRecord.customerName);
         if (this.stateParams?.createNewRecord && this.stateParams?.createInspOrigin) {
-            this.actuallyCreateNewRecord(this.stateParams.createInspOrigin);
+            customerNamePromise = this.actuallyCreateNewRecord(this.stateParams.createInspOrigin);
         }
 
-        if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
-            this.initializeRiIdentificationFields();
-        }
-
-        if (this.stateParams?.focusId) {
-            setTimeout(() => {
-                $(`#${this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId}`).focus();
-            }, 500);
-        }
-
-        this.findFormLoaded = {
-            "infoDrillDown": true
-        };
+        customerNamePromise.then((customerName) => {
+            this.domain.modifiedRiIdentRec.riRecord.customerName = customerName;
+            if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
+                this.initializeRiIdentificationFields();
+            }
+    
+            if (this.stateParams?.focusId) {
+                setTimeout(() => {
+                    $(`#${this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId}`).focus();
+                }, 500);
+            }
+    
+            this.findFormLoaded = {
+                "infoDrillDown": true
+            };
+        });
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -260,7 +269,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.initializeUILayout();
     }
 
-    actuallyCreateNewRecord(createInspOrigin) {
+    actuallyCreateNewRecord(createInspOrigin): Promise<String> {
         this.domain.modifiedRiIdentRec = {
             "riRecord": {
                 "inspOrigin":         createInspOrigin,
@@ -304,6 +313,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "usedIn1916Samp":     'F',
                 "snPattern":          '',
                 "customerNumber":     this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
+                "customerName":       null,
                 "inspRequired":       'T',
                 "businessUnit":       this.userData.businessUnit
             },
@@ -318,6 +328,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         };
         this.domain.recordNew = true;
         this.valueChanged();
+        if(!isNullOrEmptyString(this.userData.restrictCustomer)) {
+            return getCustomerName(this.userData.restrictCustomer, this.userData.businessUnit, this.angularDataService);
+        } else {
+            return Promise.resolve("");
+        }
     }
 
     initializeUILayout() {
@@ -361,6 +376,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
         //TWJ-5875 -- inspection required needs to be set to read only on status C
         this.lookUpUIElementById.get('inspRequired').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
+        this.lookUpUIElementById.get('receiptNumber').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA";
     }
 
     activateTypeCodeSetup() {
@@ -920,6 +936,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "bindValue":               "poNumber",
                 "ngClickEvent":        this.insertPoNumber.bind(this),
                 "ngChangeEvent":      this.valueChanged.bind(this),
+                "ngBlurEvent":         this.getPoData.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -939,6 +956,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "maxlength":               10,
                 "bindValue":               "lineNumber",
                 "ngChangeEvent":      this.valueChanged.bind(this),
+                "ngBlurEvent":         this.getPoData.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -958,6 +976,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "maxlength":               10,
                 "bindValue":               "releaseNum",
                 "ngChangeEvent":      this.valueChanged.bind(this),
+                "ngBlurEvent":         this.getPoData.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -984,6 +1003,25 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RECEIPT_LINE"
+            },
+            {
+                "id":                      "receiptNumber",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "RECEIPT_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "bindValue":               "receiptNum",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "RECEIPT_NUMBER"
             },
             {
                 "id":                      "lotQty",
@@ -2110,6 +2148,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "maxlength":               30,
                 "bindValue":               "customerNumber",
                 "ngChangeEvent":      this.valueChanged.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.domain.modifiedRiIdentRec.riRecord, this.angularDataService),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2119,6 +2158,28 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "drilldownClickEvent": this.customerNumberDrillDownOpen.bind(this),
                 "ngClickEvent":        this.openCustomerFindForm.bind(this),
                 "helpdoc_key":             "CUSTOMER_NUM"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               80,
+                "bindValue":               "customerName",
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "isDrilldown":             true,
+                "drilldownClickEvent":     this.customerNumberDrillDownOpen.bind(this),
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "helpdoc_key":             "CUSTOMER_NAME"
             },
             {
                 "id":                      "whoResp",
@@ -2272,27 +2333,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.updateSiteCode();
             this.valueChanged();
         }
-    }
-
-    insertPoNumber() {
-        this.findFormLoaded.poNumber = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DO
-            this.poNumberFindForm.loadComponent().then(element => {
-                    element.showFindForm(this,true);
-                })
-        }, 0);
-    }
-
-    poNumberFindFormGridClickOK(selectedRow) {
-        
-        this.domain.modifiedRiIdentRec.riRecord.poNumber = selectedRow[0].poNumber;
-        this.domain.modifiedRiIdentRec.riRecord.lineNumber = selectedRow[0].poLine;
-        this.domain.modifiedRiIdentRec.riRecord.releaseNum = selectedRow[0].releaseNum;
-        this.domain.modifiedRiIdentRec.riRecord.partNumber = selectedRow[0].partNumber;
-        this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
-        this.domain.modifiedRiIdentRec.vname = selectedRow[0].vName;
-        this.updateSiteCode();
-        this.valueChanged();
     }
 
     handlePartNumberUpdate () {
@@ -2637,6 +2677,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         
         if (selectedRow && selectedRow[0] && selectedRow[0].customer) {
             this.domain.modifiedRiIdentRec.riRecord.customerNumber = selectedRow[0].customer;
+            this.domain.modifiedRiIdentRec.riRecord.customerName = selectedRow[0].customerName;
             this.valueChanged();
         }
     }
@@ -2837,6 +2878,51 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
         return this.domain.riSetup[validationTypeName] == 'V'
             && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));
+    }
+
+    insertPoNumber() {
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DO
+            this.poNumberFindForm.loadComponent().then(element => {
+                    element.showFindForm(this, false);
+                })
+        }, 0);
+    }
+
+    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
+        this.domain.modifiedRiIdentRec.riRecord.poNumber = selectedRow[0].poNumber;
+        this.domain.modifiedRiIdentRec.riRecord.lineNumber = selectedRow[0].poLine;
+        this.domain.modifiedRiIdentRec.riRecord.releaseNum = selectedRow[0].releaseNum;
+        this.domain.modifiedRiIdentRec.riRecord.partNumber = selectedRow[0].partNumber;
+        this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
+        this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
+        this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
+        this.updateSiteCode();
+        this.valueChanged();
+    }
+
+    getPoData() {
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.poNumber 
+                && this.domain.modifiedRiIdentRec.riRecord.lineNumber 
+                && (this.domain.modifiedRiIdentRec.riRecord.releaseNum || this.domain.modifiedRiIdentRec.riRecord.releaseNum === 0)) {
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "poNumber":     (this.domain.modifiedRiIdentRec.riRecord.poNumber).toUpperCase(),
+                        "poLine":       this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+                        "releaseNum":   this.domain.modifiedRiIdentRec.riRecord.releaseNum
+                    };
+                    this.riMaintenanceIdentificationService.validatePO(params).subscribe(data => {
+                        if (data.message) {
+                            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (data) {
+                                this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
+                                this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
+                                this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
+                            }
+                        }
+                    });
+                }
     }
 }
 

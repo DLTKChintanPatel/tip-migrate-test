@@ -1,6 +1,7 @@
 // LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
+import { $injector } from '@uirouter/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
@@ -495,9 +496,10 @@ export class TraceableElementTransactionsFormViewService {
                 "dataType":     'number',
                 "caption":      lang.DURATION_IN_MINUTES,
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                    let cellElement = $(container);
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.duration || "";
+                    cellElement[0].innerText = options.data.duration || "";
                 }
             },
             {

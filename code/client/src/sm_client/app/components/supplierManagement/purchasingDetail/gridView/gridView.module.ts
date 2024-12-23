@@ -5,6 +5,7 @@ import { gridViewState } from "./gridView.state";
 import { GridView } from "./gridView.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FormsModule } from "@angular/forms";
+import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import { FormsModule } from "@angular/forms";
             ]
         }),
         GridModule,
-        FormsModule
+        FormsModule,
+        RouteCodeFindFormModule
     ],
     declarations: [ GridView ]
 })

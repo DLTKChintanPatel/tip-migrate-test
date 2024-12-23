@@ -22,7 +22,7 @@ import { CaStdTextsFindFormModule } from "src/sm_client/app/components/common/fi
     }),
   ],
   declarations: [ CaTypeRelStandardText ],
-  entryComponents: []
+  
 })
 class CaTypeRelStandardTextModule { }
 

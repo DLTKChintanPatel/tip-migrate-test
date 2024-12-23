@@ -23,7 +23,7 @@ import { IpTypeParamsUiConfigIdentModule } from './IpTypeParamsUiConfigIdent/IpT
     IpTypeParamsUiConfigIdentModule
   ],
   declarations: [ IpTypeParamsUiConfig ],
-  entryComponents: []
+  
 })
 class IpTypeParamsUiConfigModule { }
 

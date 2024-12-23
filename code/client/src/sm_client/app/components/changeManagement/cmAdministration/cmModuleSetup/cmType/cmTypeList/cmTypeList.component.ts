@@ -87,9 +87,6 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                     if (data.cmTypeList) {
                         data.cmTypeList.forEach((record) => {
                             record.dateModified = dateToFrmtDateDetailed(record.dateModified);
-                            if (record.cmStyle != 'documentManagementChangeRequest') {
-                                record.reqDmNumber = 'F';
-                            }
                         });
                         this.domain.cmTypeGridData = lodash.cloneDeep(data.cmTypeList);
                         this.domain.cmTypeGridResults = lodash.cloneDeep(data.cmTypeList);

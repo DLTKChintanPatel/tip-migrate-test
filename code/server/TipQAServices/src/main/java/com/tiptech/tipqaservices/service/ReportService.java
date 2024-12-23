@@ -70,6 +70,9 @@ import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
 import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRPrintElement;
+import net.sf.jasperreports.engine.JRPrintPage;
+import net.sf.jasperreports.engine.JRPrintText;
 import net.sf.jasperreports.engine.JRPropertiesUtil;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -95,7 +98,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -174,6 +177,9 @@ public class ReportService {
     @Autowired
     private DMDocumentService dmDocumentService;
 
+    @Autowired
+    private UtilService utilService;
+
     /**
      * Convert only one report to pdf stream
      */
@@ -211,7 +217,6 @@ public class ReportService {
      * Convert multiple report to pdf stream
      */
     public boolean exportToPdf(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName) throws JRException{
-        logger.error("TWJ-8760: Starting exportToPdf  ");
         boolean success = false;
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
@@ -226,7 +231,6 @@ public class ReportService {
         response.setAttachment(report);
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
-        logger.error("TWJ-8760: End of ExportToPdf " + response.getAttachment() + response.getFilename());
         return success;
     }
 
@@ -733,7 +737,6 @@ public class ReportService {
     }
 
     public String removeSpecialCharacters(String fileName) {
-        logger.error("TWJ-8760: Starting removeSpecialCharacters  ");
         if (StringHelper.isNullorEmpty(fileName)) {
             return null;
         }
@@ -742,7 +745,6 @@ public class ReportService {
         for (String specialCharecter : specialCharecters) {
             fileName = fileName.replace(specialCharecter, "-");
         }
-        logger.error("TWJ-8760: End of removeSpecialCharacters ");
         return fileName;
     }
 
@@ -1188,7 +1190,6 @@ public class ReportService {
     public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
                                                                                                CustomElementGetResponseDTO customElementResponse,
                                                                                                long operationPkForOperationTimeLapse, String reportFrom, Long modulePk) {
-        logger.error("TWJ-8760: Starting  prepareTextImageAndCustomDataOfSpecificInstForReport ");
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
@@ -1211,19 +1212,16 @@ public class ReportService {
                 specificInstructionEditorDTOList.add(specInstructEditorDTO);
             }
         }
-        logger.error("TWJ-8760: End of prepareTextImageAndCustomDataOfSpecificInstForReport " + specificInstructionEditorDTOList);
         return specificInstructionEditorDTOList;
     }
 
     public SpecificInstructionEditorDTO getPreparedSpecInstDTOForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
                                                                         String reportFrom, Long modulePk) {
-        logger.error("TWJ-8760: Starting getPreparedSpecInstDTOForReport  ");
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
         dataSegmentTypeReportDTOList.add(getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse,
                 reportFrom, null, null, null, null, modulePk));
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);
-        logger.error("TWJ-8760: End of getPreparedSpecInstDTOForReport ");
         return specInstructEditorDTO;
     }
 
@@ -1533,7 +1531,7 @@ public class ReportService {
         } else {
             switch (elementType) {
                 case "number":
-                    return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().stripTrailingZeros().toString();
+                    return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().stripTrailingZeros().toPlainString();
                 case "date":
                     SimpleDateFormat dateFormat= new SimpleDateFormat("yyyy-MM-dd");
                     return isNull(snCustomData.getDateValue()) ? "" : dateFormat.format(snCustomData.getDateValue());
@@ -1554,7 +1552,6 @@ public class ReportService {
                                                                         String reportFrom, SnCustomData customData,
                                                                         List <SnAssetCustomData> assetCustomData, SfeBatchRecords batchRecord,
                                                                         TimeLapseOperationDataResponseDTO timeLapseOperationData, Long modulePk) {
-        logger.error("TWJ-8760: Starting getFormattedCustomDataForReport  ");
         DataSegmentTypeReportDTO dataSegmentTypeReportDTO = new DataSegmentTypeReportDTO();
 
         if (isOnlyLabelValueTypeDataSegment(element.getElementType())) {
@@ -1588,7 +1585,6 @@ public class ReportService {
                 prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse, modulePk);
             }
         }
-        logger.error("TWJ-8760: End of getFormattedCustomDataForReport " + dataSegmentTypeReportDTO);
         return dataSegmentTypeReportDTO;
     }
 
@@ -1725,5 +1721,42 @@ public class ReportService {
             outputStream.write(data);
         }
         outputStream.close();
+    }
+
+    public void setJasperReportPageNumber(List<JasperPrint> jasperPrintList, String pageNumberMarker, String pageCountMarker) {
+        int totPageNumber=0;
+        for (JasperPrint jp : jasperPrintList) {
+            totPageNumber += jp.getPages().size();
+        }
+        int currentPage = 1;
+        for (JasperPrint jp : jasperPrintList) {
+            List<JRPrintPage> pages = jp.getPages();
+            for (JRPrintPage jpp : pages) {
+                List<JRPrintElement> elements = jpp.getElements();
+                for (JRPrintElement jpe : elements) {
+                    if (jpe instanceof JRPrintText){
+                        JRPrintText jpt = (JRPrintText) jpe;
+                        if (pageNumberMarker.equals(jpt.getValue())){
+                            jpt.setText("Page " + currentPage + " of");
+                            continue;
+                        }
+                        if (pageCountMarker.equals(jpt.getValue())){
+                            jpt.setText(" " + totPageNumber);
+                        }
+                    }
+                }
+                currentPage++;
+            }
+        }
+    }
+
+    public String getPrintableTextFromMtsn(String moduleType, String businessUnit, long mtsn) {
+        if(mtsn == 0) {
+            return null;
+        }
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
+        String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
+        return utilService.removeImageTagFromHtml(text);
     }
 }

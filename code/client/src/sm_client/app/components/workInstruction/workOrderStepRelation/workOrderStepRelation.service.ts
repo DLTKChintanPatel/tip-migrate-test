@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { SerialNumberByStepRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberByStepRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -17,7 +17,7 @@ export class WorkOrderStepRelationService {
     }
 
 
-    getAssignedSerialNumbersForWorkOrder(params: WorkOrderRequestDTO) {
+    getAssignedSerialNumbersForWorkOrder(params: SerialNumberByStepRequestDTO) {
         return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body))
     } 
 

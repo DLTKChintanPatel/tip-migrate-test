@@ -190,6 +190,7 @@ export class MdRoutingListComponent extends BaseComponentController implements O
     clearGridSelection() {
         this.domain.selectedRoutingIndex = -1;
         this.domain.selectedRouting = null;
+        this.domain.emptyHeader();
         let dataGrid = this.gridListComponent.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
@@ -212,9 +213,10 @@ export class MdRoutingListComponent extends BaseComponentController implements O
 
     updateGridRow() {
         let dataGrid = this.gridListComponent.getGridInstance();
-        dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.selectedRoutingIndex);
-        });
+        setTimeout(( )=> {
+            dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
+                this.scrollToSelectedListRow(dataGrid, this.domain.selectedRoutingIndex);
+        })},250);
     }
 
     getListGridColumns(lang : Map<string, string>, isBUOracleERPIntegrated) {

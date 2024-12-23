@@ -2,16 +2,16 @@
 <div class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12">
-            <button id='itemMasterListButton1' class="btn btn-md- btn-default" [disabled]="domain.accessType != 'E' || !isViewingActiveRecordsList()"
+            <button id='itemMasterListButton1' class="btn btn-md- btn-default" [disabled]="domain.accessType != 'E' || !isActive"
                     (click)="massUpdateButtonClicked()">{{vari[0].MASS_UPDATE}}</button>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12 col-xs-12">
-            <tip-grid
+            <tip-grid #itemMasterGrid
                     [gridContainer]="gridContainer"
                     [gridConfig]="gridConfig"
-                    [results]="domain.originalGridData"
+                    [results]="customStore"
                     [lang]="vari[0]"
                     [stateGenericName]="gridGenericName"
                     [gridHelper]="gridHelper">

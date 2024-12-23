@@ -26,7 +26,7 @@ import { OutTransactionModule } from './outTransaction/outTransaction.module';
         }),
     ],
     declarations: [ConsumableTransaction],
-    entryComponents: [],
+    
 })
 
 export class ConsumableTransactionModule { };

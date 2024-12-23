@@ -54,6 +54,6 @@ import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module"
     }),
   ],
   declarations: [ DmProcessComponent ],
-  entryComponents: []
+  
 })
 export class DmProcessModule { }

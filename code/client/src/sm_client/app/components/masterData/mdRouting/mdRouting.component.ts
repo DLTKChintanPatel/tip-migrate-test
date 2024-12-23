@@ -100,6 +100,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngAfterViewInit(): void{

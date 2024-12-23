@@ -29,6 +29,14 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button 
+                            id='preFillClosureCommentsButtonId'
+                            class="btn btn-sm btn-primary btn-md" 
+                            type="button" 
+                            *ngIf="isPreFillClosureButtonVisible()"
+                            [disabled]="isPreFillClosureButtonDisabled()"
+                            (click)="openClosureComments()" 
+                        >{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                         <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
@@ -207,9 +215,7 @@
     aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
+            <div class="modal-body" style="white-space:pre-wrap;">{{warningMessage}}</div>
             <div class="modal-footer">
                 <button id='chProductComplaintButton15' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYesValidation()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
@@ -413,6 +419,39 @@
             </div>
             <div class="modal-footer">
                 <button id='chProductComplaintButton27' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="closureCommentsModal" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].CLOSURE_COMMENTS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">
+                    <dx-html-editor id='closureCommentsHTMLEditor' #closureCommentsEditorComponent
+                        [(value)]="closureCommentsModel"
+                        [readOnly]="getIsStatusViewOnly()"
+                    ></dx-html-editor>
+                </div>
+                <div class="row">
+                    <tip-attachment-bar #closureAttachmentBarComponent
+                        [vari]="vari"
+                        [(settings)]="closureAttachmentSettings"
+                        (saveAttachmentGrp)="saveClosureAttachment($event)"
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='saveClosureCommentsButtonId' type="button" class="btn btn-default" 
+                    (click)="saveClosureComments()"
+                >{{vari[0].OK}}</button>
+                <button id='cancelClosureCommentsButtonId' type="button" class="btn btn-primary" 
+                    data-dismiss="modal" ng-mousedown="cancelClosureComments()"
+                >{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
