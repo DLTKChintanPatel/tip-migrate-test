@@ -240,7 +240,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
         this.ncType = {};
-	this.selectedListRow = {};
+		this.selectedListRow = {};
 
     }
 
@@ -266,12 +266,12 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.isHistoryModalOpen = false;
         this.clearMemoText();
         this.defaultContacts = [];
-	this.initGridStateInfo();
+		this.initGridStateInfo();
     }
 
 	initGridStateInfo() {
 		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState.includes('app.nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
+				|| !this.previousState.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
 			this.gridStateInfo = {};
 			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
 			this.gridStateInfo.pageData = new Map<number, any[]>();
@@ -483,7 +483,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     }
 
 	getListGridCurrentPageResults(): NcSQMListDTO[] {
-		if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
+		if (this.gridStateInfo.pageData?.has(this.gridStateInfo.currentPageIndex)) {
 			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
 		} else {
 			return [];
