@@ -8,7 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqaservices.interfaces.TipQaCommodity;
-import javax.jws.WebService;
+import jakarta.jws.WebService;
 
 /**
  *

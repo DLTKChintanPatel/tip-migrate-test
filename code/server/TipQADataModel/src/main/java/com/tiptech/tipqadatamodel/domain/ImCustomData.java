@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -11,7 +12,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class ImCustomData extends DomainBase {
+public class ImCustomData extends DomainBase implements CustomData {
     private long imCustomDataPk;
     private String textValue;
     private BigDecimal numberValue;
@@ -37,6 +38,7 @@ public class ImCustomData extends DomainBase {
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
+    private long docRevision;
 
     public long getImCustomDataPk() {
         return imCustomDataPk;
@@ -172,5 +174,39 @@ public class ImCustomData extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getDocRevision() {
+        return docRevision;
+    }
+
+    public void setDocRevision(long docRevision) {
+        this.docRevision = docRevision;
+    }
+
+    public long getPk() {
+        return imCustomDataPk;
+    }
+
+    public long getSn() {
+        return GItemMasterPk;
+    }
+
+    public void setSn(long sn) {
+        this.GItemMasterPk = sn;
+    }
+
+    public String getLetter() {
+        return null;
+    }
+
+    public void setLetter(String letter) {
+    }
+
+    public Long getLine() {
+        return null;
+    }
+
+    public void setLine(Long line) {
     }
 }

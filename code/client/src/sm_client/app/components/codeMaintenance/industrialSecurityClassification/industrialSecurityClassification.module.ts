@@ -25,7 +25,7 @@ import { industrialSecurityClassificationState } from "./industrialSecurityClass
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ IndustrialSecurityClassification ],
-  entryComponents: []
+  
 })
 class IndustrialSecurityClassificationModule { }
 

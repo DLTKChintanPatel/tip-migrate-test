@@ -77,20 +77,44 @@
                 "glob": "**/*",
                 "input": "src/sm_client/clock_assets",
                 "output": "clock_assets/"
+              },
+              {
+								"glob": "**/*",
+								"input": "node_modules/tinymce/skins",
+								"output": "/tinymce/skins/"
+							},
+							{
+								"glob": "**/*",
+								"input": "node_modules/tinymce/themes",
+								"output": "/tinymce/themes/"
+							},
+							{
+								"glob": "**/*",
+								"input": "node_modules/tinymce/plugins",
+								"output": "/tinymce/plugins/"
+							},
+							{
+								"glob": "**/*",
+								"input": "src/assets/plugins/tinymce",
+								"output": "/tinymce/plugins/"
+							},
+              { 
+                "glob": "**/*", 
+                "input": "node_modules/tinymce", 
+                "output": "/tinymce/" 
               }
             ],
             "styles": [
               "src/sm_client/styles/bootstrap.css",
               "src/sm_client/styles/devExTheme.css",
               "src/sm_client/assets/global/css/jquery.orgchart.min.css",
-              "node_modules/summernote/dist/summernote-lite.min.css",
               "node_modules/devexpress-gantt/dist/dx-gantt.css",
               "node_modules/jquery-ui-dist/jquery-ui.css",
               "src/sm_client/assets/global/css/dropzone.css",
               "src/sm_client/app/sass/app.scss"
             ],
             "scripts": [
-              "node_modules/summernote/dist/summernote-lite.min.js"
+              "node_modules/tinymce/tinymce.min.js"
             ],
             "allowedCommonJsDependencies": [
               "lodash",
@@ -197,10 +221,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "tipiframe:build:production"
+              "buildTarget": "tipiframe:build:production"
             },
             "development": {
-              "browserTarget": "tipiframe:build:development"
+              "buildTarget": "tipiframe:build:development"
             }
           },
           "defaultConfiguration": "development",
@@ -212,7 +236,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "tipiframe:build"
+            "buildTarget": "tipiframe:build"
           }
         },
         "test": {
@@ -244,8 +268,10 @@
       }
     }
   },
-  "defaultProject": "tipiframe",
   "cli": {
-    "defaultCollection": "@angular-eslint/schematics"
+    "analytics": false,
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }

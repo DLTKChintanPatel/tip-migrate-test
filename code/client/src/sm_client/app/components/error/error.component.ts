@@ -25,7 +25,7 @@ export class ErrorComponent extends BaseComponentController implements OnInit, O
     ngOnInit() : void {
         super.onInit();
         super.activate();
-
+        this.error = this.tipSharedService.uiRouter.globals.params.data;
     }
 
     ngOnDestroy() : void {

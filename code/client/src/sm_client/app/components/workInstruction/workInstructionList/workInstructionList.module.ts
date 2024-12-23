@@ -24,7 +24,7 @@ import { WorkInstructionListState } from "./workInstructionList.state"
     declarations: [
         WorkInstructionListComponent
     ],
-    entryComponents: []
+    
 })
 class WorkInstructionListModule {};
 

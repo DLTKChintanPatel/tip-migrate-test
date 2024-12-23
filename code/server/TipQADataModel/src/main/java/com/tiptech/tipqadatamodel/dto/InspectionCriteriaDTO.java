@@ -114,6 +114,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String accountability;
     private String ncStatus;
     private String ncNumber;
+    private BigDecimal mean;
     
     //field for Lot Certification Letters Report
     private BigDecimal minMeasure;
@@ -914,6 +915,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setStddev(BigDecimal stddev) {
         this.stddev = stddev;
+    }
+
+    public BigDecimal getMean() {
+        return mean;
+    }
+
+    public void setMean(BigDecimal mean) {
+        this.mean = mean;
     }
 
     @Override

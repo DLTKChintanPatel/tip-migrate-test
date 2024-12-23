@@ -8,7 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.query.NativeQuery;
-import javax.persistence.TemporalType;
+import jakarta.persistence.TemporalType;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
@@ -30,6 +30,16 @@ public class QueryOptionsDTO implements Serializable {
     private Map<String, Date> dates;
     private List<SelectDTO> selects;
     private List<QuerySpecificDTO> specialRequests;
+    private Map<String, Boolean> offlineNonDbFilter;
+
+    public Map<String, Boolean> getOfflineNonDbFilter() {
+        return offlineNonDbFilter;
+    }
+
+    public void setOfflineNonDbFilter(Map<String, Boolean> offlineNonDbFilter) {
+        this.offlineNonDbFilter = offlineNonDbFilter;
+    }
+
 
     public QueryOptionsDTO() {
         this.joins = new LinkedList<>();
@@ -39,6 +49,7 @@ public class QueryOptionsDTO implements Serializable {
         this.dates = new HashMap<>();
         this.selects = new LinkedList<>();
         this.specialRequests = new ArrayList<>();
+        this.offlineNonDbFilter = new HashMap<>();
     }
 
     public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String, List> variables, Map<String, Date> dates) {

@@ -18,7 +18,7 @@ import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query
         }),
     ],
     declarations: [DataSegmentExportListComponent],
-    entryComponents: []
+    
 })
 class DataSegmentExportListModule{};
 export { DataSegmentExportListModule };

@@ -21,6 +21,8 @@ public class QFieldDTO {
     private String dbField;
     private boolean forceUpper;
 
+    private String displayName;
+
     public QFieldDTO () {
     }
 
@@ -86,6 +88,14 @@ public class QFieldDTO {
 
     public void setDbField(String dbField) {
         this.dbField = dbField;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
     }
 
     @Override

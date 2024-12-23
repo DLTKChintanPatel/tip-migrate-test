@@ -20,7 +20,7 @@ import { mdCategoryCodeState } from './mdCategoryCode.state';
     MDCategoryCodeFormViewModule
   ],
   declarations: [ MDCategoryCode ],
-  entryComponents: []
+  
 })
 class MDCategoryCodeModule { }
 

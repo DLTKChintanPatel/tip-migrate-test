@@ -160,7 +160,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -295,6 +295,23 @@ public class LookupController {
         try {
             if (req != null && req.validate()) {
                 response = lookupService.findPartNumberList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindPartNumberResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/partNumberListWithPagination", method = RequestMethod.PUT)
+    public @ResponseBody FindPartNumberResponseDTO findPartNumbersPagination(@RequestBody FindPartNumberRequestDTO req) throws Exception{
+        FindPartNumberResponseDTO response = null;
+        //this end-point is being called from tip-part-number-find-form
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findPartNumberListWithPagination(req);
             }
         } catch (Exception e) {
             System.out.println(req.toString());

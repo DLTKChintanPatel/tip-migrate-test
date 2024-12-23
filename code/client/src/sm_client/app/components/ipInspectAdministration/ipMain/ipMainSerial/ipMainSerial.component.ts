@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import angular from "angular";
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
@@ -21,6 +20,7 @@ import { SerialDispositionRequestDTO } from "src/sm_client/app/common/dataservic
 import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
 import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInspectRecord.model";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 
 
 
@@ -178,6 +178,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         showModal("#traceBySerial");
         this.partNumber = this.domain.inspectDetails.ipRec.partNumber;
         this.numberOfSn = this.domain.inspectDetails.serialList.length;
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
         this.serialPattern = "";
         this.startSerialNum = "";
         this.endSerialNum = "";
@@ -224,6 +225,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             superOnContentReady(e);
             if (this.traceBySerialGridData.length > 0) {
                 this.selectedRowIndex = 0;
+                e.component.selectRowsByIndexes([this.selectedRowIndex]);
                 this.traceBySerialGridSelectedData = this.traceBySerialGridData[0].serialNum as SerialDTO;
             }
         };
@@ -282,6 +284,8 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
+                let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialNum = '';
                 for (let i = 0; i < data.serialNumbers.length; i++) {
                     serialNum = data.serialNumbers[i];
@@ -292,6 +296,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 }
                 this.traceBySerialGridData = lodash.cloneDeep(serialsList);
                 this.numberOfSn = this.traceBySerialGridData.length;
+                this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             }
         });
     }
@@ -303,7 +308,8 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                     this.traceBySerialGridData.splice(i, 1);
                 }
             }
-
+            this.numberOfSn = this.traceBySerialGridData.length;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.traceBySerialGridComponent.getGridInstance().refresh();
         
         } else {
@@ -334,12 +340,15 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
                                 "serialNum": serial
                             });
                         }
                         this.numberOfSn = this.traceBySerialGridData.length;
+                        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
                     }
                 });
             }
@@ -377,15 +386,13 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     }
 
     setSerialNumbersForCreateIP(): void {
-        if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
-            this.domain.inspectDetails.serialList = this.traceBySerialGridData.map(serial => {
-                return {
-                    "serialNum": serial.serialNum,
-                    "quantity":  1
-                };
-            });
-            this.saveSerials();
-        }
+        this.domain.inspectDetails.serialList = this.traceBySerialGridData.map(serial => {
+            return {
+                "serialNum": serial.serialNum,
+                "quantity":  1
+            };
+        });
+        this.saveSerials();
     }
 
     saveSerials(): void {

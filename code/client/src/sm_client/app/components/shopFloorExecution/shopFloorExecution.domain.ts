@@ -20,7 +20,7 @@ import {
     SfeTipQaUiElement,
     SetWorkingQuantityParam,
     SfeTimeLapseBatchSelectListRecordDTO,
-    SfeTcLowerLevel
+    TcLowerLevel
 } from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
@@ -43,7 +43,6 @@ import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNum
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
-import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
@@ -109,10 +108,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     fullScreenDisable: boolean;
     isFromDashboard: boolean;
     moduleSetup: boolean;
-    allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    messageDialogBoxService: MessageDialogBoxService;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
@@ -161,7 +158,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     operationNotes: any;
     userHasSkill: boolean;
     disableWOButtons: boolean;
-    showGroupOp: any;
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -298,7 +294,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     offClockOffWarn: boolean;
     stepOrderChangeNotification: boolean;
     tabSaved: boolean;
-    isStepInfoListForGroupCreationWoSpecific: boolean;
     timeLapseSerializedBatchPromptFirstLoad: boolean;
     allShopToolsGridData: SFEToolUsageDTO[];
     critReqToolListingData: OpCritRequiredToolsExtended[];
@@ -320,7 +315,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     focusWoTabWoCell: boolean;
     focusWoTabSerialCell: boolean;
     groupInfoSet: boolean;
-    serializedGroupOpVerified: boolean;
     allowGroupManagementWoGridCellEdit: boolean;
     woTabWoCellFocusCount: number;
     lastEditedWoTabGridCell: string;
@@ -428,10 +422,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    showDataCapture?: boolean = false;
 
-    tcLowerLevelList: SfeTcLowerLevel[];
-    tcLowerLevelListCopy: SfeTcLowerLevel[];
+    tcLowerLevelList: TcLowerLevel[];
+    tcLowerLevelListCopy: TcLowerLevel[];
+    firstPaneSize: number;
+    secondPaneSize: number;
 
     constructor() {
         super();
@@ -639,10 +634,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         }
         // The preset objects do not hold showRouteOperation
         this.current.showRouteOperations = showRouteOperations; 
-    }
-
-    setGroupOp(op: any): void {
-        this.showGroupOp = op;
     }
 
     setSfePwadmin(pwadmin: any): void {

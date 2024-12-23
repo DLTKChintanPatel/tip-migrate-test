@@ -408,17 +408,21 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             } else {
                 if (data.message == "IP_CRIT_EXIST") {
                     this.showError = true;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.handleFocus(warningMessage);
+                    });
                 } else if (!data.message) {
                     this.showError = false;
+                    this.domain.newSpecCritList = data.ipCritList;
+                    this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
+                    let element: HTMLElement = document.getElementById('fndContResults') as HTMLElement;
+                    element.click();
+                    // setTimeout(() => {
+                    //     angular.element("#fndContResults").trigger('click');
+                    // }, 100);
+                    this.refreshCopyCritResultGrids();
                 }
-                this.domain.newSpecCritList = data.ipCritList;
-                this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
-                let element:HTMLElement = document.getElementById('fndContResults') as HTMLElement;
-                element.click();
-                // setTimeout(() => {
-                //     angular.element("#fndContResults").trigger('click');
-                // }, 100);
-                this.refreshCopyCritResultGrids();
             }
         });
     }
@@ -474,6 +478,11 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         } else {
             hideModal('#copyWizardModal');
         }
+    }
+
+    copyCritDoneClick() {
+        this.createCritFromWizard();
+        hideModal('#copyWizardModal');
     }
 
     navBackTab(backToTabName: string) {

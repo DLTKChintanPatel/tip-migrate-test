@@ -25,6 +25,7 @@ import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.m
 import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../locationFindForm/locationFindForm.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
@@ -59,6 +60,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[];
     assetNumberListGridContainer: string;
     toolNumbersToIdMap: any;
+    isQueryClicked: boolean = false;
     @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent : AssetCategoryFindFormComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent : SupplierFindFormComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent : CustomerFindFormComponent;
@@ -381,6 +383,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         params.calStandard = prepareCheckboxParams(params, "calStandard");
         this.saveMRUItems();
         params.businessUnit = this.userData.businessUnit;
+        this.isQueryClicked = true;
         this.angularDataService.findAssetNumberList(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -453,8 +456,8 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     showFindForm(multiSelect?: boolean, gtData?: any, statusObj?: any, toolRecording?: any) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
-
         this.gtDataReadOnly = false;
+
         if (gtData) {
             this.clearObject.gtype = gtData.gtype;
             this.clearObject.stockRoom = gtData.stockRoom;
@@ -517,14 +520,18 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             } else {
                 treeList.option('selection.mode', 'single');
             }
-            let keys = treeList.getSelectedRowKeys();
-            if (keys.length == 0) {
-                treeList.selectRowsByIndexes([0]);
-                this.selectedRows = treeList.getSelectedRowsData();
-                if (this.multiSelect) {
-                    this.processSelection();
+            if(this.isQueryClicked && !listNullOrEmpty(this.assetNumberListGridData)) {
+                let keys = treeList.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    treeList.selectRowsByIndexes([0]);        
+                    this.selectedRows = treeList.getSelectedRowsData();
+                    if (this.multiSelect) {
+                        this.processSelection();
+                    }
                 }
+                this.isQueryClicked = false;
             }
+            
         };
         treeListConfig.onSelectionChanged = (event) => {
             this.selectedRows = event.selectedRowsData;

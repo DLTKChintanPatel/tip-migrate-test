@@ -27,7 +27,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
     GridModule
   ],
   declarations: [ AllocationStatus ],
-  entryComponents: []
+  
 })
 class AllocationStatusModule { }
 

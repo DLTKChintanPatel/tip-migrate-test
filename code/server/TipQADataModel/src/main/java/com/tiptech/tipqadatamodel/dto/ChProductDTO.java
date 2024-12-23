@@ -69,7 +69,7 @@ public class ChProductDTO {
     private String returnAuthNumber;
     private String orgSalesOrderNumber;
     private String orgSalesLineItemNumber;
-    private Long value;
+    private BigDecimal value;
     private Long quantityShipped;
     private String invoiceDocNumber;
     private String customerQarNumber;
@@ -376,11 +376,11 @@ public class ChProductDTO {
         this.orgSalesLineItemNumber = orgSalesLineItemNumber;
     }
 
-    public Long getValue() {
-        return value;
+    public BigDecimal getValue() {
+        return this.value;
     }
 
-    public void setValue(Long value) {
+    public void setValue(BigDecimal value) {
         this.value = value;
     }
 

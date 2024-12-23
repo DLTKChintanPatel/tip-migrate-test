@@ -66,7 +66,7 @@ import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOp
       }),
   ],
   declarations: [ TcDetail ],
-  entryComponents: []
+  
 })
 export class TcDetailModule { }
 

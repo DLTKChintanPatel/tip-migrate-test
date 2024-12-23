@@ -23,7 +23,7 @@ import { DxTextBoxModule } from "devextreme-angular/ui/text-box";
     }),
   ],
   declarations: [DmAssociatedCustomers],
-  entryComponents: []
+  
 })
 class DmAssociatedCustomersModule { }
 

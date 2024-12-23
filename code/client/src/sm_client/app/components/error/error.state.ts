@@ -4,5 +4,8 @@ import { ErrorComponent } from "./error.component";
 export const errorState: Ng2StateDeclaration = { 
   name: "error",
   url: "/error",
-  component: ErrorComponent
+  component: ErrorComponent,
+  params: {
+    "data": null
+  }
 };

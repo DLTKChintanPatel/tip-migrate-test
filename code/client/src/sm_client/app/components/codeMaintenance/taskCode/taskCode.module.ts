@@ -19,7 +19,7 @@ import { TaskCodeQueryModule } from "./taskCodeQuery/taskCodeQuery.module";
     TaskCodeQueryModule
   ],
   declarations: [ TaskCode ],
-  entryComponents: []
+  
 })
 class TaskCodeModule { }
 

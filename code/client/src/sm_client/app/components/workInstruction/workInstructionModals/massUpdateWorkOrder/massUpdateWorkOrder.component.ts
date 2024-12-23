@@ -138,7 +138,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                                 this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
                             } else {
                                 let instruction = this.instructionData.instructionConcatenated.memoText;
-                                instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                                instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:'Open Sans',sans-serif;color:#000000;font-size:14px;\">*************************************************</span></p>";
                                 this.specificInstructionText = instruction + this.instructionToUpdate;
                             }
                         } else {
@@ -548,14 +548,14 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "dataField":    'operationStatus',
             "caption":      lang.OPERATION_STATUS,
             "cellTemplate": function (container, options) {
-                const cellElement = $(container);
+                let cellElement = $(container);
                 cellElement[0].innerText = options.data.operationStatus;
                 if (options.data.operationStatus == 'W') {
-                    $(container).addClass('tip-light-blue-background');
+                    cellElement.addClass('tip-light-blue-background');
                 } else if (options.data.operationStatus == 'S') {
-                    $(container).addClass('tip-yellow-background');
+                    cellElement.addClass('tip-yellow-background');
                 } else if (options.data.operationStatus == 'C') {
-                    $(container).addClass('tip-green-background');
+                    cellElement.addClass('tip-green-background');
                 }
             }
         },

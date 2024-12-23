@@ -36,6 +36,8 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String actionHistText;
     private boolean onlyValidating;
 
+    private boolean alreadyCheckedPopupData;
+
     public String getApprGroup() {
         return apprGroup;
     }
@@ -210,6 +212,14 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public void setOnlyValidating(boolean onlyValidating) {
         this.onlyValidating = onlyValidating;
+    }
+
+    public boolean isAlreadyCheckedPopupData() {
+        return alreadyCheckedPopupData;
+    }
+
+    public void setAlreadyCheckedPopupData(boolean alreadyCheckedPopupData) {
+        this.alreadyCheckedPopupData = alreadyCheckedPopupData;
     }
 
     @Override

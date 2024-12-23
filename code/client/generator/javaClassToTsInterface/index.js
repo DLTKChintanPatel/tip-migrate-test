@@ -78,7 +78,7 @@ function generateModuleName(package) {
 function generatePackageDirectory(package) {
     const module = generateModuleName(package);
     const packageRelativeDir = package.split('.').join('\\');
-    return srcArg + `\\TipQABase\\${module}\\src\\main\\java\\${packageRelativeDir}`;
+    return srcArg + `\\${module}\\src\\main\\java\\${packageRelativeDir}`;
 }
 
 function getOutputRelativePath(package, className) {

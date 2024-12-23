@@ -25,7 +25,7 @@ import { DmProcessModule } from "./dmProcess/dmProcess.module";
       }),
   ],
   declarations: [ DocumentManagement ],
-  entryComponents: []
+  
 })
 class DocumentManagementModule { }
 

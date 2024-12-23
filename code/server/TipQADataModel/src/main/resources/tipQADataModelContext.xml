@@ -25,7 +25,7 @@
         <property name="configLocation" value="classpath:hibernate.cfg.xml" />
     </bean>
 
-    <tx:annotation-driven />
+    <tx:annotation-driven order="0" />
     <bean id="transactionManager"
           class="com.tiptech.tipqadatamodel.util.TIPTransactionManager"> 
         <property name="sessionFactory" ref="sessionFactory" />

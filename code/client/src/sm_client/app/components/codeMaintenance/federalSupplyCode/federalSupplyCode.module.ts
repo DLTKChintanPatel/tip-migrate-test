@@ -25,7 +25,7 @@ import { federalSupplyCodeState } from "./federalSupplyCode.state";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ FederalSupplyCode ],
-  entryComponents: []
+  
 })
 class FederalSupplyCodeModule { }
 

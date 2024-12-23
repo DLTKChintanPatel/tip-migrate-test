@@ -22,12 +22,14 @@
 	<parameter name="commodityCodeListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="partGroupListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="partNumberListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="amMarineLocationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="262">
+			<band height="292">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<textField>
 					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="17" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -162,6 +164,21 @@
 					</subreportParameter>
 					<dataSourceExpression><![CDATA[$P{auditResultDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["amTabsSubreport.jasper"]]></subreportExpression>
+				</subreport>
+				<subreport overflowType="Stretch">
+					<reportElement positionType="Float" x="1" y="265" width="555" height="20" uuid="5bb04650-7871-413c-bd6c-46dc6276793c">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[new Boolean($P{amMarineLocationDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<subreportParameter name="descriptionLabel1">
+						<subreportParameterExpression><![CDATA["Auditor's Remarks"]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="attachmentLabel1">
+						<subreportParameterExpression><![CDATA["Attachments"]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{amMarineLocationDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["amMarineLocationPopup.jasper"]]></subreportExpression>
 				</subreport>
 			</band>
 		</groupHeader>

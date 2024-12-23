@@ -60,7 +60,7 @@ import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementReportService;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,7 +77,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;

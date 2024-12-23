@@ -1,10 +1,8 @@
-// LINT_TAG CEC2F5FDE4E5A5850531BE63BC1049174CF94FFA001AB65D580CF82B7CEF1B73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { StateParams } from "@uirouter/core";
-
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -25,7 +23,6 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -40,13 +37,12 @@ import { FindFormModelNumberRequestDTO } from 'src/sm_client/app/common/dataserv
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { RiTraceableElementSelect } from '../receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 
 @Component({
@@ -130,11 +126,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    traceableElementSelectModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
-    @ViewChild(RiTraceableElementSelect) set traceableElementSelectModalInit(element: RiTraceableElementSelect) {
-        this.traceableElementSelectModal.componentSetter(element);
-    }
-
     riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
     @ViewChild(RISerialNumber) set riSerialNumberModalInit(element: RISerialNumber) {
         this.riSerialNumberModal.componentSetter(element);
@@ -175,7 +166,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
@@ -187,6 +178,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_INITIALIZE_LAYOUT', () => {
             this.initializeUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS', () => {
+            this.saveCustomElementsData();
         });
         
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
@@ -239,7 +234,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.subscribeToEventQueueService(this.domain, 'EDIT_RECEIVING_INSPECTION_IDENTIFICATION', () => {
               this.setIdentificationToEditMode()
-        })
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
+            $log.info('SI record added');
+            this.domain.currentSelectedRI = arg.payload ?? {};
+            this.initializeRiIdentificationFields();
+        });
     
     }
 
@@ -301,7 +302,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F'));
     }
 
@@ -328,7 +329,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 && !this.domain.lookUpUIElementById.get("whoResp").isReadOnly) {
                 this.domain.lookUpUIElementById.get("whoResp").isReadOnly = true;
             }
-            //
+            // 2069279: make receipt number editable for HOST_MRP_TYPE==TIPQA
+            if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord
+                && this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA"
+            ) {
+                this.domain.lookUpUIElementById.get("receiptNumber").isReadOnly = true;
+            }
             if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                 this.savedManufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
             } else {
@@ -358,8 +364,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+
+            this.elementComponentList.changes.subscribe(() => {
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            });
         });
     }
 
@@ -482,6 +491,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     loadUILayoutRIIdent() {
         this.updateSiteCode();
         let self = this;
+        this.setIsFieldReadOnly();
         this.getDefaultUIConfig();
         if (self.isFromRiUIConfig && self.riParametersDomain.identificationUILayoutChanged) {
             let uiLayoutObj = JSON.parse(self.riParametersDomain.identificationUILayout);
@@ -715,6 +725,44 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
             },
+            {
+                "id":                      "receiptNumber",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "RECEIPT_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              this.isFieldsReadOnly,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "bindValue":               "receiptNum",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "RECEIPT_NUMBER"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "input",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               80,
+                "bindValue":               "customerName",
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CUSTOMER_NAME"
+            }
         ];
         this.revisionView = [
             {
@@ -1627,7 +1675,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isRequired":               this.domain.riSetup.programValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['programCode'],
                 "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
-                "maxlength":                255,
+                "maxlength":                20,
                 "bindValue":                "programCode",
                 "ngChangeEvent":            this.valueChanged.bind(this),
                 "isLockIconVisible":        false,
@@ -2286,7 +2334,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         .then(element => {
             element.showInfoDrilldown(this.vari[0].SUPPLIER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.siteCode,
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.supplier,
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2408,7 +2456,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 if (confirm) {
                     this.findFormLoaded.riserialnumbermodal = true;
                     this.findFormLoaded.riTraceableElementSelectModal = true;
-                    this.traceableElementSelectModal.loadComponent().then(element => {
+                    this.domain.traceableElementSelectModal.loadComponent().then(element => {
                         element.openTraceableElementSelectModal(this, uniqueTraceableElementList);
                     });
                 } else {

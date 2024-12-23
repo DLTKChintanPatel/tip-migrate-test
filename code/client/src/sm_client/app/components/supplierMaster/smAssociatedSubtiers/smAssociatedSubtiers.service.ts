@@ -78,7 +78,7 @@ export class SmAssociatedSubtiersService {
             {
                 "alignment": 'center',
                 "dataField": 'toolMfgOnly',
-                "caption":   lang['SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY']
+                "caption":   lang['ASSET_MANUFACTURER']
             },
             {
                 "alignment": 'center',

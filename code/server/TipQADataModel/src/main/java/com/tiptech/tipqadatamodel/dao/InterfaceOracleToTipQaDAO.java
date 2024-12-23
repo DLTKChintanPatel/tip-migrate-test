@@ -73,8 +73,10 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.servlet.ServletContext;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -4953,7 +4955,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String wdsProject = null;
                     if("RECEIVE".equals(transactionType)) {
                         customerNumber = getCustomerForReceiver(sessionFactoryORA, hostOrderNumber, projectViewName);
-                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), orgIds, isSalesOrder);
+                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getHostOrderNumber(), orgIds, isSalesOrder);
                     }
 
                     stgReceiver.setDateRec((Date) queryResult[10-salesOrderIndex]);
@@ -5070,7 +5072,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "       from (select TRANSACTION_ID " +
                     "             from APPS.RCV_TRANSACTIONS RCV2 " +
                     "             where PO_HEADER_ID = :poHeaderId " +
-                    "             order by RCV2.CREATION_DATE ASC) RNLU) RNV " +
+                    "             order by RCV2.CREATION_DATE ASC, RCV2.TRANSACTION_ID ASC) RNLU) RNV " +
                     " where RNV.TRANSACTION_ID = :hostOrderNumber ");
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("poHeaderId", poHeaderId);
@@ -5231,7 +5233,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return customerNumber;
     }
 
-    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String receiptNum, List<String> orgIds, boolean isSalesOrder) {
+    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String hostOrderNumber, List<String> orgIds, boolean isSalesOrder) {
         Session session = null;
         String wdsProject = null;
         try {
@@ -5244,10 +5246,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             projectSql.append(" AND R.ORDER_NUMBER = P.PO_NUMBER ");
             projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
             projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
-            projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
+            projectSql.append(" AND R.HOST_ORDER_NUMBER  = :hostOrderNumber ");
             projectSql.append(" AND R.ORGANIZATION_ID IN :orgIds ");
             NativeQuery projectQuery = session.createNativeQuery(projectSql.toString());
-            projectQuery.setParameter("receiptNum", receiptNum);
+            projectQuery.setParameter("hostOrderNumber", hostOrderNumber);
             projectQuery.setParameterList("orgIds", orgIds);
             List<String> projectQueryResult = projectQuery.list();
 

@@ -42,7 +42,7 @@ BEGIN
 			BEGIN
 				SELECT COUNT(*) INTO record_exists FROM NC_PWADMIN_EXT WHERE NC_PWADMIN_PK = NcPwadminPk;
 				IF(record_exists = 0) THEN
-					INSERT INTO NC_PWADMIN_EXT VALUES(NcPwadminPk, BusinessUnit, SecurityGroup, 'T');
+					INSERT INTO NC_PWADMIN_EXT (NC_PWADMIN_PK, BUSINESS_UNIT, SECURITY_GROUP, ALLOW_MODIFY_NC_WORKFLOW) VALUES(NcPwadminPk, BusinessUnit, SecurityGroup, 'T');
 				END IF;
 			END;
 		END LOOP;

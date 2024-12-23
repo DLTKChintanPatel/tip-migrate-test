@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
@@ -56,9 +57,6 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRICommonDTO;
-import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRISpecificDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
@@ -158,7 +156,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.image.BufferedImage;
@@ -342,7 +340,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations("RI", businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "RI"));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI"));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "RI","T", businessUnitList));
         return response;
     }
@@ -493,6 +491,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
             }
 
+            riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
+
             if(request.isIsCreating() || request.isIsReactivating()){
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true, request.getRequiredToolsList(), instMtsnHist);
             } else if(request.isIsUpdating() || request.isIsReactivating()){
@@ -573,9 +573,39 @@ public class ReceivingInspectionCodeMaintenanceService {
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
-                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
+
+        List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId());
+
+        Map<String, String> planCodeToMethodMap = getPlanCodeToMethodMap(businessUnitList);
+
+        riCriteriaList.forEach(riCriteria -> {
+            riCriteria.setMethod(planCodeToMethodMap.getOrDefault(riCriteria.getPlanCode(), ""));
+        });
+
+        response.setRiSpecCritList(riCriteriaList);
         return response;
+    }
+
+    private Map<String, String> getPlanCodeToMethodMap( List<String> businessUnitList) {
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI");
+        Map<String, String> planCodeToMethodMap = new HashMap<>();
+        if(!isNull(samplePlans) && !samplePlans.isEmpty()) {
+            samplePlans.forEach(plans -> {
+                planCodeToMethodMap.put(plans.getPlanCode(), plans.generateMethod());
+            });
+        }
+
+        return planCodeToMethodMap;
+    }
+
+    private void setMethodInCriteria(RiCriteria riCriteria) {
+        if(!isNull(riCriteria) && !isNullorEmpty(riCriteria.getPlanCode())) {
+            GSamplePlans samplePlan = gSamplePlanDAO.getSamplePlan(riCriteria.getBusinessUnit(), riCriteria.getPlanCode());
+            if(!isNull(samplePlan)) {
+                riCriteria.setMethod(samplePlan.generateMethod());
+            }
+        }
     }
 
     //API Call
@@ -632,7 +662,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         } else if(request.isIsUpdating()) {
             if (requestData.getRiCriteriaPk() > 0) {
                 riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
-        } else {
+            } else {
                 riCriteria = riCriteriaDAO.getRiSpecCriteriaByRequest(requestData);
             }
             if(!isNull(riCriteria)){
@@ -768,6 +798,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             } else {
                 riCriteria.setWhoModified(userInfo.getLoginId());
             }
+
+            riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
+
             if(request.isIsCreating()){
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, true, request.getRequiredToolsList());
             }
@@ -776,6 +809,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteriaHist, true, null);  //Update RStatus and Mtsn in old record
             }
             riCriteria.setIsInstTextRevised("F");
+
+            setMethodInCriteria(riCriteria);
 
             request.setCritRecord(riCriteria);
 
@@ -984,6 +1019,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         riCriteria.setCritRev(riCriteria.getCritRev() + 1L);
         riCriteria.setRiCriteriaPk(0);
 
+        RiSetup riSetup = riSetupDao.getSiConfig(req.getBusinessUnit());
+        riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
+
         //riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         riCriteriaDAO.saveOrUpdate(riCriteria);
         riCriteria.setIsInstTextRevised("F");
@@ -1128,12 +1166,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                 && "T".equals(req.getFaiComplete())
                 && req.getDateCompleted() == null) {
             req.setDateCompleted(utilDAO.getCurrentUTCDate());
-            req.setCompletedBy(userInfo.getLoginId());
-        }
-
-        if(!isNullorEmpty(req.getFaiComplete()) && "F".equals(req.getFaiComplete())) {
-            req.setDateCompleted(null);
-            req.setCompletedBy(null);
         }
 
         copyProperties( req, rec );

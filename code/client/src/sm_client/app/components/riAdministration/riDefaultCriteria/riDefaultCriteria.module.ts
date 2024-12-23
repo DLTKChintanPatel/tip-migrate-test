@@ -25,7 +25,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
     DxHtmlEditorModule
   ],
   declarations: [ RiDefaultCriteria ],
-  entryComponents: []
+  
 })
 class RiDefaultCriteriaModule { }
 
