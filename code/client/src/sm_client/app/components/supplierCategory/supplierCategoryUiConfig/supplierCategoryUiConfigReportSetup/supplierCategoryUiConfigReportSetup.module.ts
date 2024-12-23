@@ -14,7 +14,7 @@ import { supplierCategoryUiConfigReportSetupState } from "./supplierCategoryUiCo
         ]
       }),
     ],
-    entryComponents: []
+    
   })
   class SupplierCategoryUiConfigReportSetupModule { }
   

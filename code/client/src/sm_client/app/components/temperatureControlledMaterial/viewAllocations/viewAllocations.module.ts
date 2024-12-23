@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule,
   ],
   declarations: [ ViewAllocations ],
-  entryComponents: []
+  
 })
 class ViewAllocationsModule { }
 

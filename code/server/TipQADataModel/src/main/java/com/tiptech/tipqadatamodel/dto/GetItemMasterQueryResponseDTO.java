@@ -16,12 +16,22 @@ public class GetItemMasterQueryResponseDTO extends BaseDTO{
 
     private List<GetItemMasterQueryResponseObject> itemMasterList;
 
+    private Long totalCount;
+
     public List<GetItemMasterQueryResponseObject> getItemMasterList() {
         return itemMasterList;
     }
 
     public void setItemMasterList(List<GetItemMasterQueryResponseObject> itemMasterList) {
         this.itemMasterList = itemMasterList;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 
     @Override

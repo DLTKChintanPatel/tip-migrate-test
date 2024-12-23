@@ -11,14 +11,14 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="routingStep" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<field name="routingStep" class="java.util.List"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<columnHeader>
 		<band height="19">
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="296" y="3" width="160" height="17" backcolor="#A1A1A1" uuid="e3b48ffc-6a4d-4fc1-8843-9808fb79f0e5">
+				<reportElement positionType="Float" mode="Opaque" x="296" y="2" width="160" height="17" backcolor="#A1A1A1" uuid="e3b48ffc-6a4d-4fc1-8843-9808fb79f0e5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" markup="none">
@@ -35,7 +35,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$F{routingStep}]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($F{routingStep})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RouteOperationStepSummary.jasper"]]></subreportExpression>
 			</subreport>
 		</band>

@@ -30,7 +30,7 @@ import { RepairOrderWorkOrdersModule } from "./repairOrderWorkOrders/repairOrder
     GenericCodeMaintenanceTabsModule,
   ],
   declarations: [ RepairOrder ],
-  entryComponents: []
+  
 })
 class RepairOrderModule { }
 

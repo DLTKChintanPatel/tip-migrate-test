@@ -23,6 +23,7 @@ import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 
 @Component({
@@ -98,7 +99,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             "queryType":    'SM',
             "accessName":   'SRfrmSupplier3',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     !listNullOrEmpty(this.domain.currentGridResults) ? false : true,
             "addCol":       this.addCol
         };
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
@@ -396,6 +397,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     this.smRecord.previousYearPOTotal = data.prevsYrPoTotalAmt;
                     this.smRecord.paymentYearToDate = data.pymntYrToDateAmt;
                     this.smRecord.supplierLimitedToToolManufacturing = data.toolMfgOnly;
+                    this.smRecord.calibrationSupplier = data.calibrationSupplier;
+                    this.smRecord.suppressEscalationEmail = data.suppressEscalationEmail;
                     this.smRecord.attachmentGrp = data.attachmentGrp;
                     this.smLineItem.vtype = data.vtype;
                     this.smRecord.supplierMtsn = data.supplierMtsn;

@@ -39,7 +39,7 @@
         <button id='receivingInspectionButton3' class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>
     </div>
     <div id="previewCriteriaButtton">
-        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
+        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W' || domain.isInitiationStarted" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
@@ -58,7 +58,7 @@
         <button id='receivingInspectionButton10' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button id='receivingInspectionButton11' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button id='receivingInspectionButton12' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndSaveChanges()"><i
+        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndInitiateAndSaveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
         <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
@@ -938,26 +938,12 @@
 </ng-template>
 
 
-
-
-<!-- Initiation Modal -->
-<!-- <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" *ngIf="findFormLoaded.riinitiationmodal"></riinitiationmodal>
-    ri-initiation-modal
-<ritraceableelementselectmodal pagescope="vm"></ritraceableelementselectmodal>
-<riskiplotmodal parentscope="vm" lang="vari[0]"></riskiplotmodal>
-<rinchistorymodal pagescope='vm' *ngIf="findFormLoaded.rinchistorymodal"></rinchistorymodal>
-<riserialnumbermodal></riserialnumbermodal>
-
-<riinventorymaster lang="vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
-                   cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>
-<riselectsimodal lang="vari[0]" parentscope="vm" okfunction="riSelectSIClickOk"
-                 cancelfunction="riSelectSIClickCancel"></riselectsimodal>
-<tipemailreport lang='vari[0]' pagescope='vm'></tipemailreport> -->
-
-<!-- <ritraceabilitymodal></ritraceabilitymodal>  -->
-
-<!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
-<ri-initiation-modal [lang]="vari[0]" *ngIf="domain.riInitiationModal.componentLoaded" (okfunction)="RIInitiationClickOK($event)"></ri-initiation-modal>
+<ri-traceable-element-select-modal *ngIf="domain.traceableElementSelectModal.componentLoaded"></ri-traceable-element-select-modal>
+<ri-initiation-modal *ngIf="domain.riInitiationModal.componentLoaded" 
+    [lang]="vari[0]" 
+    (okfunction)="RIInitiationClickOK($event)"
+    (RIInitiationClickCancel)="RIInitiationClickCancel($event)">
+</ri-initiation-modal>
 <ri-select-si-modal [lang]="vari[0]" *ngIf="domain.riSelectSIModal.componentLoaded" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel()"></ri-select-si-modal>
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>

@@ -216,7 +216,12 @@ export class DmTypeHistoryService {
                 "alignment": 'center',
                 "dataField": 'editDocRevisionWoReverse',
                 "caption":   lang.ALLOW_EDITING_DOC_REVISION_REVERSE
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'requireCommentOnDateExtended',
+                "caption":   lang.REQUIRE_COMMENT_ON_DATE_EXTENDED
+            },
         ];
         return columns;
     }

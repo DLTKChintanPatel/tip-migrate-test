@@ -22,6 +22,13 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { GDmItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmItemMasterRequestDTO.model';
 import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { SupplierPartNumberRelDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartNumberRelDTO.model';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
+import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 
 @Component({
     selector: 'dm-associated-part-numbers',
@@ -47,6 +54,10 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     selectedRelationOriginalData: DmItemDTO;
     todayDate: Date;
     stateName: string;
+    supplierPartNumberGridContainer: string ;
+    supplierPartNumberGridData: SupplierPartNumberRelDTO[];
+    supplierPartNumberGridConfig: TipGridConfig<SupplierPartNumberRelDTO>;
+    @ViewChild('supplierPartNumberGrid') supplierPartNumberGrid: GridComponent;
     @ViewChild("dmAssociatedPartNumbersGrid") dataGrid: GridComponent;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set supplierFindFormInit(element: PartNumberFindFormComponent) {
@@ -70,6 +81,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.domain.relationDataEdited = false;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
+        this.supplierPartNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -132,6 +144,72 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         return gridConfig;
     }
 
+    getSupplierPartNumberGridConfig(): TipGridConfig<SupplierPartNumberRelDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.supplierPartNumberGridContainer);
+        gridConfig.columns = this.relationService.getSupplierPartNumberGridColumns(this.vari[0]);
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        return gridConfig;
+    }
+
+    openSupplierPartNumberGrid(params: GDmItemMasterRequestDTO): void {
+        this.supplierPartNumberGridData = [];
+        this.supplierPartNumberGridConfig = this.getSupplierPartNumberGridConfig();
+        this.relationService.getSupplierPartNumberRelList(params)
+            .subscribe(data => {
+                $log.info('Received: supplierPartNumberRelList', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.supplierPartNumberGridData = data.supplierPartNumberRelList;
+                    if(this.supplierPartNumberGridData.length > 0) {
+                        showModal('#SupplierPartNumberModal');
+                    }
+                }
+            });
+    }
+
+    associateSupplierSiteCodeWithDM(): void {
+        let selectedRows: SupplierPartNumberRelDTO[] = this.supplierPartNumberGrid.getGridInstance().getSelectedRowsData();
+        let dataToSave = [];
+        selectedRows.forEach((row) => {
+            let gDmVendorRel: GDmVendorRel = {
+                "GDmVendorRelPk":   0,
+                "dmsn":             this.domain.dmData.dmRecord.dmsn,
+                "supplier":         row.supplierNumber,
+                "siteCode":         row.siteCode,
+                "businessUnit":     this.userData.businessUnit,
+                "dmsnBusinessUnit": this.domain.dmData.dmRecord.businessUnit,
+                "notification":     'T'
+            };
+            dataToSave.push(gDmVendorRel);
+        });
+        if (dataToSave.length > 0) {
+            let params: GDmVendorRelRequestDTO = {
+                "dmsn":                     this.domain.dmData.dmRecord.dmsn,
+                "dmVendorRelList":          lodash.cloneDeep(dataToSave),
+                "businessUnit":             this.userData.businessUnit,
+                "dmsnBusinessUnit":         this.domain.dmData.dmRecord.businessUnit,
+                "ignoreDuplicate":          true,
+                "autoAssociateSuppliers":   true
+            };
+            if (params.dmsn > 0) {
+                this.relationService.saveSupplierDMRelRecord(params).subscribe(data => {
+                    if ((data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE") && (data.message != "DEFAULT_MESSAGE")) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        if(data.suppliers && data.suppliers.length > 0) {
+                            this.domain.dmData.suppliers = lodash.cloneDeep(data.suppliers);
+                        }
+                    }
+                });
+            } else {
+                this.showWarningMessage("ENTER_VALID_DOCUMENT_NUMBER");
+            }
+        }
+    }
+
     showFindFormEllipsis(data: DmItemDTO): boolean {
         return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
     }
@@ -153,19 +231,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     partNumberFindFormGridClickOK(res: PartNumberFindFormEvent) {
         this.domain.relationDataEdited = true;
         if (!this.selectMultipleRelation) {
-            this.gridData[this.selectedRelationIndex].partNumber = res[0].partNumber;
-            this.gridData[this.selectedRelationIndex].partDesc = res[0].partDesc;
-            this.gridData[this.selectedRelationIndex].designAuthority = res[0].designAuthority;
-            this.gridData[this.selectedRelationIndex].partGroup = res[0].partGroup;
-            this.gridData[this.selectedRelationIndex].commRefNum = res[0].commRefNum;
-            this.gridData[this.selectedRelationIndex].partCriticalityCode = res[0].partCriticalityCode;
-            this.gridData[this.selectedRelationIndex].partBuyer = res[0].partBuyer;
-            this.gridData[this.selectedRelationIndex].partPlanner = res[0].partPlanner;
-            this.gridData[this.selectedRelationIndex].dmsn = this.domain.dmData.dmRecord.dmsn;
-            this.gridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
-            this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginId;
-            this.gridData[this.selectedRelationIndex].dateModified = dateToFrmtDate(this.todayDate);
-            this.modifiedList.push(this.gridData[this.selectedRelationIndex]);
+            this.showManualPartNumberChangeInGrid(res[0]);
         } else {
             for (var i = 0;i < res.length;i++) {
                 let rec: DmItemDTO = {
@@ -271,6 +337,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     this.modifiedList = [];
                     this.domain.dmData.items = lodash.cloneDeep(this.gridData);
                     this.domain.makeDmCopy();
+                    this.openSupplierPartNumberGrid(params);
                 }
             });
         });
@@ -325,11 +392,21 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     valueChanged(e: ValueChangedEvent) {
         this.selectedRelation.partNumber = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
-        let index =  this.modifiedList.findIndex(row => this.selectedRelation.GDmItemMasterRelPk == row.GDmItemMasterRelPk);
-        if (index > -1) {
-            this.modifiedList[index].partNumber = this.selectedRelation.partNumber;
+        if (this.selectedRelation.partNumber) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":                  this.selectedRelation.partNumber ? ( this.selectedRelation.partNumber ).toUpperCase() : this.selectedRelation.partNumber,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": false
+            };
+            this.relationService.getItemMaster(params).subscribe(data =>{
+                if (data.itemMaster) {
+                    this.showManualPartNumberChangeInGrid(data.itemMaster);
+                } else {
+                    this.showManualPartNumberChangeInGrid({partNumber: this.selectedRelation.partNumber});
+                }
+            } );
         } else {
-            this.modifiedList.push(this.selectedRelation);
+            this.showManualPartNumberChangeInGrid({});
         }
     }
 
@@ -371,5 +448,26 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                 this.unlockDocument(true);
         }
         return true;
+    }
+
+    showManualPartNumberChangeInGrid( rec: any) {
+        this.gridData[this.selectedRelationIndex].partNumber = rec.partNumber;
+            this.gridData[this.selectedRelationIndex].partDesc = rec.partDesc;
+            this.gridData[this.selectedRelationIndex].designAuthority = rec.designAuthority;
+            this.gridData[this.selectedRelationIndex].partGroup = rec.partGroup;
+            this.gridData[this.selectedRelationIndex].commRefNum = rec.commRefNum;
+            this.gridData[this.selectedRelationIndex].partCriticalityCode = rec.partCriticalityCode;
+            this.gridData[this.selectedRelationIndex].partBuyer = rec.partBuyer;
+            this.gridData[this.selectedRelationIndex].partPlanner = rec.partPlanner;
+            this.gridData[this.selectedRelationIndex].dmsn = this.domain.dmData.dmRecord.dmsn;
+            this.gridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
+            this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginId;
+            this.gridData[this.selectedRelationIndex].dateModified = dateToFrmtDate(this.todayDate);
+            let index =  this.modifiedList.findIndex(row => this.selectedRelation.GDmItemMasterRelPk == row.GDmItemMasterRelPk);
+            if(index==-1) {
+                this.modifiedList.push(this.gridData[this.selectedRelationIndex]);
+            } else {
+                this.modifiedList[index] = lodash.cloneDeep(this.gridData[this.selectedRelationIndex]);
+            }
     }
 }

@@ -72,11 +72,6 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         this.eventSegmentRelPartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.eventSegmentRelPartsList = [];
 
-        if (!this.userData.licenseInfo.fleetManagement) {
-            this.navigateToUnAuthorizedState('NOT_AUTHORIZED');
-            return;
-        }
-
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.isDataModified = false;
             this.loadDataOnScreen();

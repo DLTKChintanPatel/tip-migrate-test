@@ -536,6 +536,8 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
@@ -555,7 +557,6 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -761,6 +762,7 @@ import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
@@ -794,6 +796,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -1226,6 +1229,12 @@ public class CommonCodeMaintService {
 
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private TipPopupMapUtilService tipPopupMapUtilService;
+
+    @Autowired
+    private AssetManagementService assetManagementService;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -5429,10 +5438,11 @@ public class CommonCodeMaintService {
 
     public BaseDTO deleteGtTypeRecord(GtTypeRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GtMaster> gtMaster = gtMasterDAO.getGtMasterByGType(request.getGtype(), request.getBusinessUnit());
         if (gtMaster.isEmpty()){
-            gtTypeDAO.deleteGtTypeRecord(request.getGtype(), request.getBusinessUnit());
+            GtType gtType = gtTypeDAO.getGtType(request.getGtype(), request.getBusinessUnit(), businessUnits);
+            gtTypeDAO.deleteObjects(Arrays.asList(gtType.getGtTypeExt(), gtType));
             deleteGtTypeRelations(request.getGtype(), request.getBusinessUnit());
         } else {
             response.setMessage("CANNOT_DELETE_GT_TYPE");
@@ -6345,6 +6355,10 @@ public class CommonCodeMaintService {
             gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType(), req.getGtPmSn());
         } else { //Means new or Update to existing record
             copyProperties(req, newgtPreventMaintenance);
+            List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});
+            if (outTransactions.contains(gtMaster.getGtStatusCode())) {
+                updateEscalationFieldsOfPm(gtMaster, newgtPreventMaintenance);
+            }
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
         }
 
@@ -6375,10 +6389,16 @@ public class CommonCodeMaintService {
         List<GtMaster> getGtListForEscList = gtMasterDAO.getGtListForEscalation(req);
         List<GtMasterResponseDTO> gtMasterlist = new ArrayList<GtMasterResponseDTO>();
         for (GtMaster gtmast : getGtListForEscList) {
-            GtMasterResponseDTO response = new GtMasterResponseDTO();
-            copyProperties(gtmast, response);
-            gtMasterlist.add(response);
-
+            GtPreventMaintenanceRequestDTO pmReq = new GtPreventMaintenanceRequestDTO(gtmast.getToolNum(), gtmast.getBusinessUnit());
+            GtPreventMaintenanceResponseListDTO preventMaintenanceResponse = getGtPreventMaintenance(pmReq);
+            if (!preventMaintenanceResponse.getGtPreventMaintenanceList().isEmpty()) {
+                List<GtMasterResponseDTO> responseDTOS = populateResponseWithPreventMaintenance(preventMaintenanceResponse, gtmast);
+                gtMasterlist.addAll(responseDTOS);
+            } else {
+                GtMasterResponseDTO response = new GtMasterResponseDTO();
+                copyProperties(gtmast, response);
+                gtMasterlist.add(response);
+            }
         }
         responseList.setGtMasterResponseList(gtMasterlist);
         return responseList;
@@ -6855,6 +6875,12 @@ public class CommonCodeMaintService {
             responseList.setMessage("INVALID_ASSET_NUMBER");
             return false;
         }
+
+        if (!("T".equals(response.get(0).getCalStandard()))) {
+            responseList.setMessage("ENTER_STANDARD_ASSET_NUMBER");
+            return false;
+        }
+
         if (!response.get(0).getGtype().equals(req.getGtype()) || !response.get(0).getStockRoom().equals(req.getStockRoom())) {
             responseList.setMessage("PLEASE_ENTER_A_VALID_STANDARD_ASSET_NUMBER_FROM_THE_CURRENTLY_SELECTED_STOCK_ROOM_ASSET_TYPE_COMBINATION");
             return false;
@@ -7420,8 +7446,15 @@ public class CommonCodeMaintService {
 
     public SampleMethodListResponseDTO getSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
         SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
-        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
         List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
+        List<String> buList;
+        if("T".equalsIgnoreCase(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(buList, request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
         for (GSamplePlans tempLevel : samplePlans) {
             GSamplePlansDTO tempDTO = new GSamplePlansDTO();
             copyProperties(tempLevel, tempDTO);
@@ -7438,7 +7471,17 @@ public class CommonCodeMaintService {
 
     public SampleMethodListResponseDTO getFullSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
         SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
-        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
+        List<String> buList;
+        if("T".equalsIgnoreCase(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(
+                buList, request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(),
+                request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp()
+        );
+
         List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
         for (GSamplePlans tempLevel : samplePlans) {
             GSamplePlansDTO tempDTO = new GSamplePlansDTO();
@@ -7458,8 +7501,12 @@ public class CommonCodeMaintService {
 
     public SampleMethodUpdateResponseDTO updateSaveSampleMethod(SampleMethodUpdateRequestDTO request) throws Exception {
         SampleMethodUpdateResponseDTO response = new SampleMethodUpdateResponseDTO();
-        GSamplePlans sample = gSamplePlanDAO.getSamplePlan(request.getSampleMethod().getBusinessUnit(), request.getSampleMethod().getPlanCode());
-        if (sample != null && request.isIsNew()) {
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getSampleMethod().getBusinessUnit());
+        List<GSamplePlans> samples = gSamplePlanDAO.getSamplePlanList(
+                Collections.singletonList(request.getSampleMethod().getPlanCode()),
+                buList);
+
+        if (!(isNull(samples) || samples.isEmpty()) && request.isIsNew()) {
             response.setMessage("DUPLICATE_SAMPLE_METHOD");
         } else if (request.isIsDeleting()) {
             GSamplePlans samplePlan = new GSamplePlans();
@@ -7469,10 +7516,12 @@ public class CommonCodeMaintService {
             if (ext != null) {
                 gSamplePlanDAO.deleteObject(ext);
             }
-
         } else {
             GSamplePlans samplePlan = new GSamplePlans();
             copyProperties(request.getSampleMethod(), samplePlan);
+            if(samplePlan.getTipDefault() == null) {
+                samplePlan.setTipDefault("F");
+            }
             gSamplePlanDAO.saveOrUpdate(samplePlan);
             GSamplePlansExt ext = new GSamplePlansExt();
             samplePlan = gSamplePlanDAO.getSamplePlan(samplePlan.getBusinessUnit(), samplePlan.getPlanCode());
@@ -8512,7 +8561,6 @@ public class CommonCodeMaintService {
         response.setgDllForms(gDllForms);
         response.setgDllCodeTypes(gDllCodeTypes);
         response.setgDllCodes(gDllCodes);
-
         return response;
     }
 
@@ -8522,7 +8570,7 @@ public class CommonCodeMaintService {
         GDllCodes gDllCodeRecord = request.getgDllCodeRecord();
 
         if (request.getIsNewRecord()) {
-            List<GDllCodes> duplicateGDllCodes = gDllCodesDAO.checkForDuplicateGDllCodes(gDllCodeRecord.getGDllCodesPk(), gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
+            List<GDllCodes> duplicateGDllCodes = gDllCodesDAO.checkForDuplicateGDllCodes(gDllCodeRecord.getCodetypeSn(), gDllCodeRecord.getCodeId(), gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
             if (duplicateGDllCodes.size() > 0) {
                 response.setMessage("DUPLICATE_POPUP_CODE");
                 return response;
@@ -8531,6 +8579,7 @@ public class CommonCodeMaintService {
             }
         } else if (request.getIsDeleting()) {
             gDllCodeRecord.setRStatus("I");
+            gDllCodeRecord.setIsDefault("F");
             gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
             if ("T".equals(request.getAllowNestedCodes())) {
                 List<Long> pkNumberList = new ArrayList<>();
@@ -8542,10 +8591,15 @@ public class CommonCodeMaintService {
                 reactivateNestedPopupCodes(gDllCodeRecord);
             } else {
                 gDllCodeRecord.setRStatus("A");
+                gDllCodeRecord.setIsDefault("F");
                 gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
             }
         } else {
-            gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+            if (request.getPreviousDefaultGDllCodeRecord() != null) {
+                codeMaintenanceUtilDAO.saveOrUpdateObjects(Arrays.asList(gDllCodeRecord,request.getPreviousDefaultGDllCodeRecord()));
+            } else {
+                gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+            }
         }
 
         List<GDllCodes> gDllCodes = gDllCodesDAO.getFullGDllCodeList(gDllCodeRecord.getBusinessUnit());
@@ -8573,6 +8627,7 @@ public class CommonCodeMaintService {
 
     private Boolean reactivateNestedPopupCodes(GDllCodes gDllCodeRecord) throws Throwable {
         gDllCodeRecord.setRStatus("A");
+        gDllCodeRecord.setIsDefault("F");
         gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
         GDllCodes parentRecord = gDllCodesDAO.getParentGDllCodeRecord(gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
         if (parentRecord != null) {
@@ -9472,5 +9527,46 @@ public class CommonCodeMaintService {
             sum = sum.add(value);
         }
         return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
+    }
+
+    public TipPopupRequestResponseDTO getTipPopupData(TipPopupRequestDTO request) {
+        return tipPopupMapUtilService.getTipPopupDataFetchFunctionMap().get(request.getPopupId()).apply(request);
+    }
+
+    public BaseDTO saveTipPopupData(TipPopupRequestResponseDTO request) {
+        return tipPopupMapUtilService.getTipPopupDataSaveFunctionMap().get(request.getPopupId()).apply(request);
+    }
+
+    public List<GtMasterResponseDTO> populateResponseWithPreventMaintenance(GtPreventMaintenanceResponseListDTO preventMaintenanceResponse, GtMaster gtmast) {
+        List<GtMasterResponseDTO> response = new ArrayList<>();
+        List<GtPreventMaintenanceResponseDTO> pmRecordList = preventMaintenanceResponse.getGtPreventMaintenanceList();
+        for (GtPreventMaintenanceResponseDTO pmRecord: pmRecordList) {
+            GtMasterResponseDTO masterDTO = new GtMasterResponseDTO();
+            copyProperties(gtmast, masterDTO);
+            masterDTO.setPmType(pmRecord.getPmType());
+            masterDTO.setEscPmDate(pmRecord.getEscPmDate());
+            masterDTO.setEscPmLoginid(pmRecord.getEscPmLoginid());
+            response.add(masterDTO);
+        }
+        return response;
+    }
+
+    public void updateEscalationFieldsOfPm(GtMaster gtMaster, GtPreventMaintenance pmRecord) {
+        List<String> buList = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
+        GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
+        pmRecord.setEscPmDate(assetManagementService.getEscPmDate(pmRecord.getBusinessUnit(), pmRecord, gtType));
+        pmRecord.setEscPmLoginid(null);
+    }
+
+    public List<GDllCodes> getDepartmentResponsibleValuesForNcPreDispPopup13(Long popupId, String businessUnit){
+        Optional<GDllCodeTypesDTO> targetCodeType = gDllCodesDAO.getGDllCodeTypes(businessUnit)
+                .stream()
+                .filter(codeType -> codeType.getDllFormSn() == popupId)
+                .findFirst();
+
+        return gDllCodesDAO.getFullGDllCodeList(businessUnit)
+                .stream()
+                .filter(gDllCodes -> gDllCodes.getCodetypeSn() == targetCodeType.get().getCodeTypeSn())
+                .collect(Collectors.toList());
     }
 }

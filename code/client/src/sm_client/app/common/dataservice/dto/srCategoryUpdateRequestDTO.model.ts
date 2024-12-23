@@ -106,4 +106,5 @@ export interface SrCategoryUpdateRequestDTO {
     alwNcpcsGtNcqty?: string;
     lockParentVNumberFld?: string;
     ncAllowNegative?: string;
+    integrateSmPartStatusDm?: string;
 }

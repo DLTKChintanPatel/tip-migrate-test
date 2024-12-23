@@ -20,7 +20,7 @@ import { approvalGroupQueryState } from "./approvalGroupQuery.state";
           }),
     ],
     declarations: [ ApprovalGroupQueryComponent ],
-    entryComponents: []
+    
 })
 class ApprovalGroupQueryModule {};
 

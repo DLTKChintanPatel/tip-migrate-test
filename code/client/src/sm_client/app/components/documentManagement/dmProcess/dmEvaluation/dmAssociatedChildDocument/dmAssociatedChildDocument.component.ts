@@ -25,6 +25,7 @@ import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessC
 import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
 import { copyProperties, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'dm-associated-child-document',
@@ -196,16 +197,14 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
 
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
-            e.cancel = new Promise((resolve) => {
-                if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
-                    this.getDmDocument(e.newData.childDmsn).subscribe(docTitle => {
-                        e.key.childTitile = docTitle;
-                        resolve();
-                    });
-                } else {
-                    resolve();
-                }
-            });
+            if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
+                e.cancel = firstValueFrom(this.getDmDocument(e.newData.childDmsn)).then(docTitle => {
+                    e.key.childTitile = docTitle;
+                    return Promise.resolve(false);
+                }).catch(() => Promise.resolve(true));
+            } else {
+                e.cancel = Promise.resolve(false);
+            }
         };
 
         return gridConfig;

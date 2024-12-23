@@ -37,4 +37,6 @@ export interface CaTaskPlanDTO {
     taskSequence?: number;
     followupText?: string;
     taskPlanText?: string;
+    reasonDateExtended?: string;
+    isDateExtendedUpdated?: boolean;
 }

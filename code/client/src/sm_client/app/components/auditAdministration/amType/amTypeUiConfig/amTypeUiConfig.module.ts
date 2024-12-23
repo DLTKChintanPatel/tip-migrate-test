@@ -22,7 +22,7 @@ import { AmTypeUiConfigAmResultModule } from "./amTypeUiConfigAmResult/amTypeUiC
     AmTypeUiConfigAmResultModule
   ],
   declarations: [ AmTypeUiConfigComponent ],
-  entryComponents: []
+  
 })
 class AmTypeUiConfigModule { }
 

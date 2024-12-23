@@ -100,7 +100,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Clob;
@@ -760,6 +760,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setSasyInvtAbbrv(Objects.toString(queryResult[29], null));
         stgWorkOrder.setRmInvtAbbrv(Objects.toString(queryResult[30], null));
         stgWorkOrder.setCsInvtAbbrv(Objects.toString(queryResult[31], null));
+        stgWorkOrder.setHostWorkOrderPriority(queryResult[32] == null? null: ((Number)queryResult[32]).longValue());
     }
 
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent

@@ -49,6 +49,9 @@ import { GCustomerSites } from "src/sm_client/app/common/dataservice/domain/gCus
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
+import { stringifyWithCircularReference } from "src/sm_client/app/utils/stringUtils";
+import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -109,7 +112,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     disOkRemoveSerialBtn: boolean;
     chPn: string;
     chSerialProductList: ChSerialProductDTO[];
-    chSerialMasterList: TraceSerialGridRecod[];
     disSerial: boolean;
     serialPattern: string;
     startSerialNum: string;
@@ -279,6 +281,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -367,6 +373,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                             this.initUISortingOptions();
                             this.loadChIdentificationData();
                         }
+
+                        this.getSerialCreate(false);
                     }
                 });
         } else {
@@ -400,8 +408,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 if (this.isSfeLinkedSerializedCh()) {
                     this.handleLinkedSerializedAssignment();
                 }
+            } 
+            
+            if(this.chsn) {
+                this.getSerialCreate(false);
             }
         }
+        this.chRecord.chQtyCh = this.domain.isChCreating ? this.chRecord.chLotQty || 0 : this.chRecord.chQtyCh;
     }
 
     isSfeLinkedSerializedCh(): boolean {
@@ -483,16 +496,16 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     
     clickWarningYes(): void {
-        // if (this.addingAssociatedWO) {
-        //     this.deleteAssocWOClickYes();
-        // } else {
         let index = this.savedDataWarningMsgs.indexOf(this.focusId);
         if (index > -1) {
-            this.savedDataWarningMsgs.splice(index, 1);
+            if (this.focusId == 'chRcvrWoPn') {
+                this.savedDataWarningMsgs.splice(index, 1);
+            } else {
+                this.savedDataWarningMsgs = [];
+            }
         }
         hideModal("#warningMessYesNoChIdent");
         this.showNextWarningMessage();
-        // }
     }
 
     
@@ -510,10 +523,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.focusId = 'chRcvrWoPn';
             } else {
                 this.focusId = key;
-                this.warningMessage = this.getVariMessage("YES_NO_VARIABLE");
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                let notFoundFieldLabels: string[] = [];
+                this.savedDataWarningMsgs.forEach(key => {
+                    notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                });
+                this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
             }
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if(response == MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else {
@@ -737,6 +753,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage("VIEW_PERSON_APPR_GRP"), MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -975,7 +992,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.loadTraceBySerialGrid();
     }
 
-    getSerialCreate(): void {
+    getSerialCreate(shouldOpenSerialModal: boolean = true): void {
         let params: ChSerialProductDTO = {
             "chsn":         this.chRecord.chsn,
             "businessUnit": this.chRecord.businessUnit,
@@ -986,13 +1003,17 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.chSerialProductList = data.chSerialProductList;
-                this.chSerialMasterList =  data.chSerialMasterList;
+                this.serialMasterList =  data.chSerialMasterList;
+                this.traceBySerialGridData = [];
 
-                for (let i = 0; i < this.chSerialMasterList.length; i++) {
-                    this.chSerialMasterList[i].serialNumber = this.chSerialMasterList[i].sn;
-                }
-                this.traceBySerialGridData =  this.chSerialMasterList;
-                this.createSerial();
+                for (let i = 0; i < this.serialMasterList.length; i++) {
+                    let serial: TraceSerialGridRecod = {...this.serialMasterList[i], serialNumber: this.serialMasterList[i].sn};
+                    this.traceBySerialGridData.push(serial);
+                }               
+                
+                if(shouldOpenSerialModal) {
+                    this.createSerial();
+                }                
             }
         });
     }
@@ -1016,6 +1037,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.domain.serialsAddedToCh = true;
         }
         if (this.isSerialRemoved) {
+            this.domain.isChUpdating = true;
             if (this.traceBySerialGridData.length == 0) {
                 this.disOkRemoveSerialBtn = true;
             } else {
@@ -1078,6 +1100,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
                                 "serialNumber": serial
@@ -1134,6 +1158,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 }
             } else {
                 if (!this.chRecord.chLotQty || data.serialNumbers.length + this.numberOfSn <= this.chRecord.chLotQty) {
+                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
+                    this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                     let serialNum = '';
                     for (let i = 0; i < data.serialNumbers.length; i++) {
                         serialNum = data.serialNumbers[i];
@@ -1177,7 +1203,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     }
                 }
             }
-
+            this.numberOfSn = this.traceBySerialGridData.length;
+            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.isSerialRemoved = true;
             this.traceBySerialDataGrid.getGridInstance().refresh();
         } else {
@@ -2409,7 +2436,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.CHDrawerView);
 
         let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
-        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayoutString = stringifyWithCircularReference(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
@@ -2446,17 +2473,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
         if (!lodash.isEmpty(this.workOrder)) {
             this.traceBySerialGridData = this.workOrderSerials;
-            this.numberOfSn = this.traceBySerialGridData.length;
         // } else if (this.domain.chData.serialMaster) {
         //     this.traceBySerialGridData = this.domain.chData.serialMaster;
         } else {
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
         }
-        if (this.traceBySerialGridData.length == 0) {
-            this.disOkRemoveSerialBtn = true;
-        } else {
-            this.disOkRemoveSerialBtn = false;
-        }
+        this.numberOfSn = this.traceBySerialGridData.length;
+        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
     }
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceSerialGridRecod> {
@@ -2519,6 +2542,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             //     }
             // });
         };
+
+        gridConfig.onContentReady = (e) => {
+            if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;  
+            }
+        };
+
         return gridConfig;
     }
 
@@ -2585,7 +2616,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.domain.isChCreating = false;
                         super.emptyHeaderInfo();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.chRecord && this.chRecord.chsn) {
                         this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
@@ -2844,6 +2875,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     }
 
-    
+    traceBySerialCancel(): void {
+        this.traceBySerialGridData = [...this.serialMasterList];
+        this.numberOfSn = this.traceBySerialGridData.length;
+    }
     
 }

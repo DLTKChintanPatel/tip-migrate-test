@@ -18,6 +18,8 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
 
     private String lineNumber;
 
+    private String transactedBy;
+
     public String getWorkOrder() {
         return workOrder;
     }
@@ -101,4 +103,7 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
     public void setLineNumber(String lineNumber) {
         this.lineNumber = lineNumber;
     }
+    public String getTransactedBy() { return transactedBy; }
+
+    public void setTransactedBy(String transactedBy) { this.transactedBy = transactedBy; }
 }

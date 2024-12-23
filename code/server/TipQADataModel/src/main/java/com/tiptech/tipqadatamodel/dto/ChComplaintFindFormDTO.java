@@ -1,6 +1,7 @@
 // LINT_TAG 290B7CB6F7E29CC973BBFC4DEE2719CEAA89DC45760C818E8CD82DBCE1EDD676
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 
@@ -14,6 +15,7 @@ public class ChComplaintFindFormDTO {
     private Date chDateCreat;
     private Date dateModified;
     private String chStatus;
+    private BigDecimal chsn;
     
     public ChComplaintFindFormDTO() {
         
@@ -29,6 +31,7 @@ public class ChComplaintFindFormDTO {
         this.partNumber = (String)element[6];
         this.businessUnit = (String)element[7];
         this.chStatus = (String) element[8];
+        this.chsn = (BigDecimal) element[9];
     }
 
     public void setChnumber(String chnumber) {
@@ -101,5 +104,13 @@ public class ChComplaintFindFormDTO {
 
     public void setChStatus(String chStatus) {
         this.chStatus = chStatus;
+    }
+
+    public BigDecimal getChsn() {
+        return chsn;
+    }
+
+    public void setChsn(BigDecimal chsn) {
+        this.chsn = chsn;
     }
 }

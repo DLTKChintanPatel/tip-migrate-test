@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
@@ -78,6 +79,16 @@ public class MfgOperationCodeForReportDTO {
     /// Non Db field for isWas Report identification
     private String isWas;
     private boolean deleted;
+
+    private List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList;
+
+    public List<DataSegmentTypeReportDTO> getDataSegmentTypeReportDTOList() {
+        return dataSegmentTypeReportDTOList;
+    }
+
+    public void setDataSegmentTypeReportDTOList(List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList) {
+        this.dataSegmentTypeReportDTOList = dataSegmentTypeReportDTOList;
+    }
 
     public String getOperationCode() {
         return operationCode;

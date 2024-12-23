@@ -572,6 +572,30 @@ public class LookupService {
         return response;
     }
 
+    public FindPartNumberResponseDTO findPartNumberListWithPagination(FindPartNumberRequestDTO request) {
+        FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
+        String loginId = userInfo.getLoginId();
+        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
+        List<GItemMaster> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<GItemMaster>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+
+        response.setgItemMasterList(resultList);
+        if(request.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
+        return response;
+    }
+
     public FindSupplierResponseDTO findSupplierList(FindSupplierRequestDTO request) {
         FindSupplierResponseDTO response = new FindSupplierResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
@@ -627,10 +651,10 @@ public class LookupService {
     public FindAssigneeResponseDTO findAssignee(FindAssigneeRequestDTO req) {
         FindAssigneeResponseDTO response = new FindAssigneeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        boolean isActiveSupplierBySiteCode = userInfo.isActivateSupplierBySiteCode();
+        req.setActivateSupplierBySiteCode(userInfo.isActivateSupplierBySiteCode());
         List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
         if (req.isIsSearchByPerson()) {
-            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req, isActiveSupplierBySiteCode);
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
             setValues(assigneeList, personList);
         } else if (req.isIsSearchByApprGrp()) {
             getApprovalgroupList(businessUnitList, assigneeList, req);

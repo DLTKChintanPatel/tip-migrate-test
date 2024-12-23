@@ -39,13 +39,6 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12 text-left">
-                    <input id='cmTypeValidation6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly || domain.dmNumberReadOnly" (ngModelChange)="dataModified()"
-                    [(ngModel)]="domain.currentSelectedRecord.reqDmNumber" (focus)="helpModalListener(vari[0].REQUIRE_DM_NUMBER, 'DM_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:006')"/>
-                    <label for="reqDmNumber">{{vari[0].REQUIRE_DM_NUMBER}}</label>
-                </div>
-            </div>
-            <div class="row equal-margin">
-                <div class="col-sm-12 text-left">
                     <input id='cmTypeValidation7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
                     [(ngModel)]="domain.currentSelectedRecord.reqReasonForChange" (focus)="helpModalListener(vari[0].REQUIRE_REASON_FOR_CHANGE, 'Reason_Changed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:007')"/>
                     <label for="reqReasonForChange">{{vari[0].REQUIRE_REASON_FOR_CHANGE}}</label>

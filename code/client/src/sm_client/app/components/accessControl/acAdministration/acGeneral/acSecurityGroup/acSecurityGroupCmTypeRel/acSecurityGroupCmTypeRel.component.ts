@@ -80,6 +80,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             if (self.domain.currentSelectedRecord.securityGroup) {
                 self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
+                this.changeAccessType();
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -185,7 +186,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
 
     saveSecurityGroupRelation() {
         let data:any[] = [];
-        let param = lodash.cloneDeep(this.selectedRelation);
+        let param = lodash.cloneDeep(this.secGrpToCmTypeRelationGridData[this.selectedRelationIndex]);
         data.push(param);
         this.saveSecGrpToCmTypeRel(data);
     }
@@ -423,4 +424,31 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
+
+    changeAccessType() {
+        if(this.domain.currentSelectedRecord.allowDenyCmType == 'D') {
+            this.secGrpToCmTypeRelationGridData.forEach(row => {
+                row.allowCreate = 'F';
+                row.allowClose = 'F';
+                row.allowView = 'F';   
+                row.allowEdit = 'F'; 
+            });
+        
+            let params:SecGrpToCmTypeRelSaveRequestDTO = {
+                "secGrpToCmTypeRelList": this.secGrpToCmTypeRelationGridData,
+                "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
+                "businessUnit":           this.userData.businessUnit
+            };
+
+            this.acSecurityGroupCmTypeRelService.updateSecGrpToCmTypeRel(params).subscribe(data => {
+                if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.secGrpToCmTypeRelationGridData = data.securityGrpToCmTypeRelList;
+                    this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.secGrpToCmTypeRelationGridData);
+                    this.secGrpToCmTypeGridComponent.getGridInstance().refresh();
+                }
+            });
+        } 
+    }   
 }

@@ -160,8 +160,8 @@ public class RiRecordAudit  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateSourceInspDue;
     private String locationAccept;
-
     private Long editReversalMtsn;
+    private String receiptNum;
 
     public Long getEditReversalMtsn() {
         return editReversalMtsn;
@@ -1192,5 +1192,13 @@ public class RiRecordAudit  extends DomainBase {
 
     public void setLocationAccept(String locationAccept) {
         this.locationAccept = locationAccept;
+    }
+
+    public String getReceiptNum() {
+        return receiptNum;
+    }
+
+    public void setReceiptNum(String receiptNum) {
+        this.receiptNum = receiptNum;
     }
 }

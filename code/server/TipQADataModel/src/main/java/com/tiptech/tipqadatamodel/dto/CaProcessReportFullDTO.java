@@ -436,7 +436,6 @@ public class CaProcessReportFullDTO  {
     public void setPageFooterTextUpddated(boolean pageFooterTextUpdated) {
         this.pageFooterTextUpdated = pageFooterTextUpdated;
     }
-
 }
 
 

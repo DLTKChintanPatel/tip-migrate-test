@@ -42,7 +42,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         }),
     ],
     declarations: [ TcManageIndentureComponent ],
-    entryComponents: []
+    
 })
 
 export class TcManageIndentureModule {}

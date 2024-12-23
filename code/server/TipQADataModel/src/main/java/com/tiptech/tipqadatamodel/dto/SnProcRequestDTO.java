@@ -65,6 +65,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private Date opdatetime;
     private Date hostLastImportDate;
     private String personnelId;
+    private boolean fromTestInspectScreen;
 
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList<>();
@@ -494,5 +495,13 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setPersonnelId(String personnelId) {
         this.personnelId = personnelId;
+    }
+
+    public boolean isFromTestInspectScreen() {
+        return fromTestInspectScreen;
+    }
+
+    public void setFromTestInspectScreen(boolean fromTestInspectScreen) {
+        this.fromTestInspectScreen = fromTestInspectScreen;
     }
 }

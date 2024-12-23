@@ -14,4 +14,5 @@ export interface MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO {
     overwritePlanAlternate?: boolean;
     copyAsHostForNonMatchingStepsFromHost?: string;
     nonMatchingStepsFromHost?: GRouteOperationSteps[];
+    useHistory?: boolean;
 }

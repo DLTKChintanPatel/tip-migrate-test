@@ -44,7 +44,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     TipAttributeDirectivesModule,
   ],
   declarations: [ SpecificCriteria ],
-  entryComponents: []
+  
 })
 class SpecificCriteriaModule { }
 
