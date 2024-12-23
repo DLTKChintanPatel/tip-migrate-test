@@ -1103,7 +1103,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
                                 this.unlockNc(this.domain.getNcData().ncsn, true);
                             }
-							this.domain.gridStateInfo = {};
                         }
                     }
                     break;
