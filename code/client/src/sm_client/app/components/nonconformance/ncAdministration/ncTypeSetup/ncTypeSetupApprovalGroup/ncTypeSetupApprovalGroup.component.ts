@@ -368,7 +368,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
     cancelRelationChanges() {
         if (this.isCreatingNewRelation) {
-            this.originalGridData.splice(this.gridData.length - 1, 1);
+            this.originalGridData.splice(this.originalGridData.length - 1, 1);
             if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
