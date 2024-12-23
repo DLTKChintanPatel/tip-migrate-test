@@ -4284,6 +4284,7 @@ public class ShopFloorService {
         snTransCurrRecord.setOperresp(userInfo.getLoginId());
         snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
         snTransCurrRecord.setOperator(userInfo.getLoginId());
+        snTransCurrRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
     }
 
     public void updateBatchRecordsOnOperationCompletion(Session session, SfeBatchRecords batchRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, long minStepSn, Date now) throws Exception {

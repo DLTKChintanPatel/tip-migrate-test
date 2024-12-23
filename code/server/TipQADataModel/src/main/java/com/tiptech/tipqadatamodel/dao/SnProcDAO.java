@@ -1277,6 +1277,8 @@ public class SnProcDAO extends BaseDAO {
                     logger.info("Serial Number: " + gSerialAssign.getSerialnum() + " has been deleted.");
                     SnTransCurr snTransCurr = getSnTransCurr( snProcRequest, "", serialAssignment.getSerialNum() );
                     snTransCurr.setLastOperation( snSetup.getDfltUnAsgnOpcde() );
+                    GOperation lastOperation = operationDAO.getOperation(snTransCurr.getLastOperation(),buList);
+                    snTransCurr.setOpcodeRevision(lastOperation.getRevision());
                     snTransCurr.setNextOperation( EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue() );
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
@@ -2436,6 +2438,7 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setWhoModified(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
+        snTransCurr.setOpcodeRevision(aRequest.getOpCodeRevision());
         snTransCurr.setNextWorkCenter(nextOp.getWorkCenter());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         if (EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue().equals(nextOp.getOperationCode())
