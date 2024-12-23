@@ -85,6 +85,10 @@ export interface LowerConfigurationDTO {
     validateSerialNumber?: boolean;
     validatePartNumber?: boolean;
     validateReceiverNumber?: boolean;
+    validateInventoryItemNumber?: boolean;
+    validateShelfLifeExpire?: boolean;
+    validateShelfLifeWipExpire?: boolean;
+    validateWorkOrder?: boolean;
     id?: number;
     stepOrder?: number;
     issuedQuantity?: number;

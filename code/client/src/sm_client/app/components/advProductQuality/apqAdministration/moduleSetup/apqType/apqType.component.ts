@@ -390,6 +390,9 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
             "scheduleAutomation":        'M',
             "nextRunDate":               null,
             "validateAssignedToDueDateWp": 'F',
+            "requireCommentOnDateExtended": 'F',
+            "lockCustomerName":          'F',
+            "customerNameValidate":      'O',
         };
     }
 
@@ -414,7 +417,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     populateNotNullableData(record) {
         let defaultOValueFields = ["poNumberValidate", "snValidate", "pnValidate", "contractValidate", 
-            "projectValidate","customerNumberValidate", "programValidate", "ownerValidate"
+            "projectValidate","customerNumberValidate", "programValidate", "ownerValidate", "customerNameValidate"
         ];
 
         let defaultTValueFields = ["useEmailForApq"];

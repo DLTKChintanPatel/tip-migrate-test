@@ -71,18 +71,12 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Property;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.text.SimpleDateFormat;
@@ -809,7 +803,7 @@ public class InspectionDAO extends BaseDAO {
             String useDefectLocRel,
             List<String> processCodeList ) {
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT G_DEFECT_CODES.* " );
         sb.append( " FROM G_DEFECT_CODES  " );
         sb.append( " WHERE BUSINESS_UNIT IN ( :BUSINESS_UNITS )  " );
         sb.append( " AND APPLIES_TO_IP = 'T'  " );
@@ -851,7 +845,7 @@ public class InspectionDAO extends BaseDAO {
 
     public List<GDefectCodes> getSiDefectCodeList ( List<String> businessUnits ) {
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT G_DEFECT_CODES.* " );
         sb.append( " FROM G_DEFECT_CODES " );
         sb.append( " WHERE BUSINESS_UNIT IN :BUSINESS_UNITS " );
         sb.append( " AND APPLIES_TO_IP = 'T' " );
@@ -1007,7 +1001,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.ADDITIONAL_CHANGES, \n" );
         sb.append( "IP_RECORD.ORIG_LOT_QTY, \n" );
         sb.append( "IP_RECORD.AUDIT_COMMENTS_MTSN, \n" );
-        sb.append( "G_PROJECT.PROJECT_DESC \n" );
+        sb.append( "G_PROJECT.PROJECT_DESC, \n" );
+        sb.append( "G_CUSTOMER.CUSTOMER_NAME \n" );
         return;
     }
 
@@ -1115,9 +1110,10 @@ public class InspectionDAO extends BaseDAO {
             newRec.setAuditCommentsMtsn(((BigDecimal)item[73]).longValueExact());
         }
         newRec.setProjectDesc((String) item[74]);
+        newRec.setCustomerName((String) item[75]);
         List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
-            int i = 74;
+            int i = 75;
             for ( SelectDTO s : selects ) {
                 i++;
                 CustomDataDTO data = new CustomDataDTO();
@@ -1147,6 +1143,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( " LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( " LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sb.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
         sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
         if(!isNull(customer) && !customer.isEmpty()) {
             sb.append( "   AND IP_RECORD.CUSTOMER_NUMBER = :customer \n");
@@ -1181,7 +1179,9 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sb.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
         sb.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
         if ( StringUtils.isNotBlank( workOrder ) ) {
@@ -1249,7 +1249,9 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sb.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
         sb.append( "AND IP_RECORD.IPSN IN ( :ipsn ) \n" );
 
@@ -1531,7 +1533,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpSetup getIpSetup ( Session session, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
@@ -1625,7 +1627,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpType retrieveLatestIpTypeRevision ( String typeCode, String businessUnit ) throws Exception {
         StringBuilder sql = new StringBuilder( 256 );
-        sql.append( " select * " );
+        sql.append( " select A.* " );
         sql.append( " from IP_TYPE A" );
         sql.append( " where TYPE_REV = (select max(TYPE_REV) " );
         sql.append( "                     from IP_TYPE B" );
@@ -1910,7 +1912,7 @@ public class InspectionDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 1024 );
 
-        sb.append( " SELECT * FROM " );
+        sb.append( " SELECT c.* FROM " );
         sb.append( tableName + " c " );
         switch ( criteriaType ) {
             case "C":
@@ -3132,7 +3134,9 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
         sql.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sql.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n" );
-        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append( "LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append( "LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sql.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -3171,8 +3175,10 @@ public class InspectionDAO extends BaseDAO {
             }
         }
 
-        logger.debug("queryIpList: " + sql.toString());
+        sql.append(" ORDER BY IP_RECORD.IP_RECORD_PK \n");
 
+        logger.debug("queryIpList: " + sql.toString());
+        
         NativeQuery query = session.createNativeQuery(sql.toString());
         if(limit > 0L) {
             query.setMaxResults(limit);
@@ -3577,7 +3583,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpNumCustDataCalcHist saveIpNumCustDataCalcHist(IpNumCustDataCalcHist ipNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         ipNumCustDataCalcHist.setCustomDataCalc(clob);
         boolean success = saveOrUpdate(ipNumCustDataCalcHist);
         if(success) {
@@ -3777,7 +3783,8 @@ public class InspectionDAO extends BaseDAO {
         sql.append("fr.BUSINESS_UNIT, \n");
         sql.append("fr.IP_FIRST_RECPT_ID, \n");
         sql.append("fr.REVISION, \n");   // 25
-        sql.append("rec.WORK_ORDER \n");
+        sql.append("rec.WORK_ORDER, \n");
+        sql.append("fr.FAI_SCOPE_MTSN \n");
         sql.append("from ip_first_receipt fr \n");
         sql.append("inner join ip_record rec on rec.ipsn = fr.ipsn and rec.BUSINESS_UNIT = fr.BUSINESS_UNIT \n");
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
@@ -3919,7 +3926,7 @@ public class InspectionDAO extends BaseDAO {
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);
                 dto.setBusinessUnit((String) item[23]);
-
+                dto.setFaiScopeMtsn(item[27] != null? ( (BigDecimal) item[27] ).longValueExact(): 0l);
                 resultList.add(dto);
             }
         }
@@ -3930,7 +3937,9 @@ public class InspectionDAO extends BaseDAO {
     public IpFirstReceipt getIpFirstReceiptForAs9102(String partNumber, String partRevision, String serialNum, boolean useSerialNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        if ( partRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        }
         if ( useSerialNumber) {
             conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", serialNum));
         }
@@ -4185,7 +4194,7 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
 
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT iptc.* \n");
         sql.append(" FROM \n");
         sql.append("    IP_PGRP_TO_CRIT iptc \n");
         sql.append(" LEFT JOIN IP_PGRP_TO_CRIT_EXT iptce ON \n");

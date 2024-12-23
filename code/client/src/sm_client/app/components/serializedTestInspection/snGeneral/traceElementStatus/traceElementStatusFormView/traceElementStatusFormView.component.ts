@@ -82,6 +82,10 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         this.workCenterFindFormComponent.componentSetter(e);
     }
 
+    nextWorkCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild('nextWorkCenterFindFormComponentId') set nextWorkCenterFindFormInit(e: WorkCenterFindFormComponent) {
+        this.nextWorkCenterFindFormComponent.componentSetter(e);
+    }
     constructor(traceElementStatusFormViewService: TraceElementStatusFormViewService,
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
         super("traceElementStatusFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
@@ -330,6 +334,18 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
             isViewOnly = true;
         }
         return isViewOnly;
+    }
+
+    openNextWorkCenterFindFormModal() {
+        this.nextWorkCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+    nextWorkCenterFindFormGridClickOK(currentSelectedRecord: WorkCenterFindFormEvent) {
+        if (currentSelectedRecord) {
+            this.domain.currentSelectedRecord.nextWorkCenter = currentSelectedRecord[0].workCenter;
+            this.domain.recordIsEdited();
+        }
     }
 }
 

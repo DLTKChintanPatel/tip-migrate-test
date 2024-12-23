@@ -18,11 +18,11 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.TemporalType;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.TemporalType;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -470,7 +470,7 @@ public class AutoSamplingDAO extends BaseDAO {
     public IpSetup GetSetUpParametersIP(SetupParameters setupParameters){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
@@ -518,7 +518,7 @@ public class AutoSamplingDAO extends BaseDAO {
     public RiSetup GetSetUpParametersRI(SetupParameters setupParameters){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM RI_SETUP A" );
         sb.append( " WHERE A.RISETUP_SN = " );
         sb.append( " (SELECT MAX(B.RISETUP_SN) " );

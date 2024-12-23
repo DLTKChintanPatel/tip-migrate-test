@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +24,9 @@ import static java.util.Objects.isNull;
 public class FindPersonOrApprGrpDAO extends BaseDAO{
     
     final static org.apache.logging.log4j.Logger logger = LogManager.getLogger(FindPersonOrApprGrpDAO.class);
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email, String approvalGroup) throws Exception{
         if (businessUnit == null){
@@ -173,6 +177,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
     }
 
     public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(Session session, String approvalGroup, String module, String businessUnit, Boolean receiveEmail, Boolean useAsPrimary, boolean appliesToApprovals) {
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(businessUnit);
+        return getApprovalGroupToLogins(session, approvalGroup, module, businessUnitList, receiveEmail, useAsPrimary, appliesToApprovals);
+    }
+    
+    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(Session session, String approvalGroup, String module, List<String> businessUnitList, Boolean receiveEmail, Boolean useAsPrimary, boolean appliesToApprovals) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP, ");
@@ -182,7 +191,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(" INNER JOIN AC_IDS ON AC_IDS.LOGINID = G_APPR_GROUPS_TO_LOGIN_REL.LOGINID");
         sql.append(" WHERE (G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP = :APPROVAL_GROUP) ");
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :APPLIES_TO_MODULE) ");
-        sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST)) ");
 
         if (receiveEmail && !isNullorEmpty(module) && !"APQ".equals(module) && !"FME".equals(module)) {
             sql.append(" AND (AC_IDS.RECEIVE_").append(module).append("_EMAIL = 'T') ");
@@ -202,7 +211,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
         query.setParameter("APPROVAL_GROUP", approvalGroup);
         query.setParameter("APPLIES_TO_MODULE", module);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("BUSINESS_UNIT_LIST", businessUnitList);
 
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -229,7 +238,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         return sql;
     }
 
-    public List<Object[]> findAssigneeByPerson(FindAssigneeRequestDTO req, boolean isActiveSupplierBySiteCode){
+    public List<Object[]> findAssigneeByPerson(FindAssigneeRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
         sql.append(findAssigneeSelect());
         if(req.getIncludeInternalContact()) {
@@ -244,7 +253,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "         AND (AC.LOGINID IS NOT NULL)\n");
         boolean siteCodeUsed = false;
         if(req.getIncludeInternalContact() && !isNullorEmpty(req.getSupplier())) {
-            if (isActiveSupplierBySiteCode) {
+            if (req.isActivateSupplierBySiteCode()) {
                 if (!isNullorEmpty(req.getSiteCode())) {
                     sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) OR (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
                     siteCodeUsed = true;
@@ -262,7 +271,8 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
             }
         } else if(!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0) {
-            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE", isActiveSupplierBySiteCode));
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP",
+                    "SUPPLIER_NUMBER", "SITE_CODE", req.isActivateSupplierBySiteCode()));
         }
         if(!isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%")){
@@ -353,12 +363,18 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(
                 "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
                         "         AND (AC.LOGINID IS NOT NULL)\n");
-        if(!isNullorEmpty(req.getSupplier())) {
-            if(!isNullorEmpty(req.getSiteCode())) {
-                sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
-            } else {
-                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
-            }
+        boolean isSupplierParamRequired  = false;
+        boolean isSiteCodeParamRequired = false;
+        if (!isNull(req.getSupplierSiteCodeMap()) && !req.getSupplierSiteCodeMap().keySet().isEmpty()) {
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP",
+                    "SUPPLIER_NUMBER", "SITE_CODE", req.isActivateSupplierBySiteCode()));
+        } else if (!isNullorEmpty(req.getSiteCode()) && !isNullorEmpty(req.getSupplier())) {
+            sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+            isSupplierParamRequired  = true;
+            isSiteCodeParamRequired = true;
+        } else if (!isNullorEmpty(req.getSupplier())) {
+            sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
+            isSupplierParamRequired  = true;
         }
 
 
@@ -371,9 +387,9 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
-        if(!isNullorEmpty(req.getSupplier())) {
+        if (isSupplierParamRequired) {
             query.setParameter("supplierNumber", req.getSupplier());
-            if(!isNullorEmpty(req.getSiteCode())) {
+            if (isSiteCodeParamRequired) {
                 query.setParameter("siteCode", req.getSiteCode());
             }
         }

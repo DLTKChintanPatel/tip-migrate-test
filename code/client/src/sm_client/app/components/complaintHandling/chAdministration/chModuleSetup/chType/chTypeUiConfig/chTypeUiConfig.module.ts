@@ -29,7 +29,7 @@ import { ChTypeUiConfigProductComplaintModule } from "./chTypeUiConfigProductCom
     ChTypeUiConfigClosureModule,
   ],
   declarations: [ ChTypeUiConfigComponent ],
-  entryComponents: []
+  
 })
 class ChTypeUiConfigModule { }
 

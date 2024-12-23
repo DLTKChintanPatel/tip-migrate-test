@@ -13,6 +13,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import static java.util.Objects.isNull;
 
 @Getter
 @Setter
@@ -216,7 +217,15 @@ public class ViewAllocationDTO {
         this.reasonCode = (String)element[i++];
         this.remainingHandlingLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
+        if(isNull(this.remainingHandlingLifeMinutes)) {
+            this.remainingHandlingLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        }
+        i++;
         this.handlingLifeExpirationDate = (Date)element[i];
+        i++;
+        if(isNull(this.handlingLifeExpirationDate)) {
+            this.handlingLifeExpirationDate = (Date)element[i];
+        }
         i++;
         this.handlingLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;

@@ -20,7 +20,7 @@ import { titleOccupationState } from './titleOccupation.state';
     TitleOccupationDetailsModule
   ],
   declarations: [ TitleOccupation ],
-  entryComponents: []
+  
 })
 class TitleOccupationModule { }
 

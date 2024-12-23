@@ -15,7 +15,7 @@ import { amNotificationTemplateState } from "./amNotificationTemplate.state";
   
   ],
   declarations: [ AmNotificationTemplate],
-  entryComponents: []
+  
 })
 class AmNotificationTemplateModule { }
 

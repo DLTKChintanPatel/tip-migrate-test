@@ -427,7 +427,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
         sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
-        sql.append("        AND IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = 'P'  ");
+        sql.append("        AND ( IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = 'P'  ");
+        sql.append("            OR SN_LOWER_LEVEL.ISSUED_QUANTITY > 0 ) ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
         sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
@@ -467,7 +468,15 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
-        return session == null ? querySingle(TCMInventoryStatus.class, conditions) : querySingle(session, TCMInventoryStatus.class, conditions);
+        List<TCMInventoryStatus> inventoryStatusList =  session == null ?
+                queryList(TCMInventoryStatus.class, conditions) :
+                queryList(TCMInventoryStatus.class, conditions, session);
+        if (inventoryStatusList.isEmpty()) {
+            return null;
+        }
+        return inventoryStatusList.stream()
+                .filter(x -> x.getBusinessUnit().equals(buList.get(0)))
+                .findFirst().orElse(inventoryStatusList.get(0));
     }
     
     public TcmTransaction getTcmOutTransactionRecordByInvetoryNumber(String inventoryItemNumber, List<String> buList) {
@@ -518,7 +527,15 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
-        return session == null ? querySingle(TcmTransaction.class, conditions) : querySingle(session, TcmTransaction.class, conditions);
+        List<TcmTransaction> transactionList =  session == null ?
+                queryList(TcmTransaction.class, conditions) :
+                queryList(TcmTransaction.class, conditions, session);
+        if (transactionList.isEmpty()) {
+            return null;
+        }
+        return transactionList.stream()
+                .filter(x -> x.getBusinessUnit().equals(buList.get(0)))
+                .findFirst().orElse(transactionList.get(0));
     }
 
     public void saveOrUpdateTcmTransactionRecord(TcmTransaction transactionRecord, boolean isRecordNew) {
@@ -646,14 +663,14 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    TCM_INVENTORY.COMMENT_MTSN, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_PERFORMED, ");
-        sql.append("    TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("    TCM_TRANSACTION.INVENTORY_STATUS, ");
         sql.append("    TCM_TRANSACTION.ALLOCATION_STATUS, ");
         sql.append("    TCM_INV_STAT.DESCRIPTION as InvStatDesc, ");
         sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc, ");
         sql.append(" 	TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ");
         sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
         sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
-        sql.append(" 	TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES,  ");
+        sql.append(" 	TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES,  ");
         sql.append(" 	TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, ");
         sql.append(" 	TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE ");
         sql.append(" FROM TCM_TRANSACTION  ");
@@ -920,7 +937,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     public List<ImSetup> getLatestImSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM TCM_SETUP A" );
         sb.append( " WHERE A.REVISION = " );
         sb.append( " (SELECT MAX(B.REVISION) " );

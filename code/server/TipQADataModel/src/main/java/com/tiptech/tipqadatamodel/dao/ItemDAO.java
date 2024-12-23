@@ -1,14 +1,19 @@
 // LINT_TAG FA51BDA04CCC7F6F5A1CD804DB34CBA2C0F7C296BC7B46BED57055DEAF3FD546
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExtAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
+import com.tiptech.tipqadatamodel.domain.GPnToOperationAudit;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
@@ -22,8 +27,11 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GItemMasterAuditDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
@@ -39,36 +47,166 @@ import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
+import com.tiptech.tipqadatamodel.enums.PartNumberFindFromColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.apache.commons.lang.StringUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.NoResultException;
-import javax.persistence.TypedQuery;
-import javax.persistence.criteria.*;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.*;
+
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.HashMap;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+import static org.springframework.beans.BeanUtils.copyProperties;
 
 @Repository(value = "ItemDAO")
 public class ItemDAO extends BaseDAO {
+
+    @Autowired
+    private ExportLicenseDAO exportLicenseDAO;
+
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
+
+    private static enum ItemMasterListColumns {
+        partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER")),
+        partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
+        businessUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "BUSINESS_UNIT")),
+        partIsOnHold(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_IS_ON_HOLD")),
+        mslLevel(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSL_LEVEL")),
+        partRevision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_REVISION")),
+        partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE")),
+        appliesToFracas(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "APPLIES_TO_FRACAS")),
+        unitOfMeasure(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "UNIT_OF_MEASURE")),
+        commRefNum(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM")),
+
+        classCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_CODE")),
+        invCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INV_CODE")),
+
+        partGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_GROUP")),
+
+        factoryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "FACTORY_CODE")),
+
+        routeCodeSn(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_CODE_SN")),
+
+        routeNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_NUMBER")),
+        // F4 & L4
+        partBuyer(Map.of("dbName", "G_ITEM_MASTER", "columnName1" , "PART_BUYER")),
+
+        partPlanner(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_PLANNER")),
+        prodGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROD_GROUP")),
+
+        productSubgroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRODUCT_SUBGROUP")),
+        shelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SHELF_LIFE" )),
+
+        patternNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PATTERN_NUMBER")),
+
+        classKDefectLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_K_DEFECT_LIMIT")),
+        excessiveReworkLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_REWORK_LIMIT")),
+       // auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")), //F2 &
+       excessiveDeliddingLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_DELIDDING_LIMIT")),
+        tariffCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TARIFF_CODE")),
+        whoModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "WHO_MODIFIED")),
+        dateModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DATE_MODIFIED")),
+        modelNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MODEL_NUMBER")),
+
+     //   endUsePartModelNumberLoginId(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT")),
+        designAuthority(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DESIGN_AUTHORITY")),
+        traceBySerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SERIAL_NUMBER")),
+        traceByLotCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_LOT_CODE")),
+        traceByDateCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_DATE_CODE")),
+        traceByReceiverNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_RECEIVER_NUMBER")),
+        traceByHeatCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_HEAT_CODE")),
+        traceByTraceCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_TRACE_CODE")),
+
+        traceByWorkOrder(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_WORK_ORDER")),
+        traceByUid(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_UID")),
+        traceByInventoryItemNumber(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "TRACE_BY_INVENTORY_ITEM_NUMBER")),
+
+        itemMake(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_MAKE")),
+        itemBuy(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_BUY")),
+        itemCfeGfe(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_CFE_GFE")),
+        inspRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INSP_REQUIRED")),
+        riPlanningRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RI_PLANNING_REQUIRED")),
+        autoGenSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "AUTO_GEN_SERIAL_NUMBER")),
+        startingSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "STARTING_SERIAL_NUMBER")),
+        lastSerialNumberUsed(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LAST_SERIAL_NUMBER_USED")),
+        serialNumberUniqueness(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SERIAL_NUMBER_UNIQUENESS")),
+        proprietary(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROPRIETARY")),
+        countryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COUNTRY_CODE")),
+        drawingNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DRAWING_NUMBER")),
+        lineReplaceableUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LINE_REPLACEABLE_UNIT")),
+        configurationRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CONFIGURATION_REQUIRED")),
+        prvntWoCloseOpenIp(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_IP")),
+        prvntWoCloseOpenNc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_NC")),
+        prvntWoCloseMissingConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_MISSING_CONFIG")),
+        prvntWoCloseIncompConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_INCOMP_CONFIG")),
+        prvntWoCloseDeviceConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_DEVICE_CONFIG")),
+        prvntWoCloseRoutedQty(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_ROUTED_QTY")),
+        traceByShelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SHELF_LIFE")),
+        lifeCycleDuration(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LIFE_CYCLE_DURATION")),
+        timeControlledItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TIME_CONTROLLED_ITEM")),
+        softwareRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_REQUIRED")),
+        hazmatControlled(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "HAZMAT_CONTROLLED")),
+        msdsNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSDS_NUMBER")),
+        nationalStockNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "NATIONAL_STOCK_NUMBER")),
+        softwareType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_TYPE")),
+        itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE")),
+        cotsItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COTS_ITEM")),
+        promptCustSnInfo(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROMPT_CUST_SN_INFO")),
+        allowQtyGreaterThanOne(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ALLOW_QTY_GREATER_THAN_ONE")),
+        manageByAssetNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MANAGE_BY_ASSET_NUMBER")),
+        externallyManaged(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXTERNALLY_MANAGED")),
+        customerReportable(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CUSTOMER_REPORTABLE")),
+        receivingOpportunityCount(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RECEIVING_OPPORTUNITY_COUNT")),
+        suppressMatAllocToHost(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "SUPPRESS_MAT_ALLOC_TO_HOST")),
+        partType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_TYPE")),
+        revision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "REVISION"));
+
+        private  Map<String, String> itemMasterListColumnIndicator;
+
+        private ItemMasterListColumns( Map<String, String> itemMasterListColumnIndicator) {
+            this.itemMasterListColumnIndicator = itemMasterListColumnIndicator;
+        }
+
+        public  Map<String, String> getItemMasterListColumnIndicator() {
+            return itemMasterListColumnIndicator;
+        }
+
+        public static  Map<String, String> getMappedColumn(String key){
+            for (ItemMasterListColumns mapper : ItemMasterListColumns.values()) {
+                if (mapper.name().equalsIgnoreCase(key)) {
+                    return mapper.getItemMasterListColumnIndicator();
+                }
+            }
+            return null;
+        }
+    }
 
     final static Logger logger = LogManager.getLogger(ItemDAO.class);
 
@@ -92,24 +230,30 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber) throws Exception {
-        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber);
+    public SnUpperLevel getSnUpperLevel(List<String> businessUnitList, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnitList, partNumber, serialNumber, includeInactive);
     }
 
-    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber) throws Exception {
+    public SnUpperLevel getSnUpperLevel(Session session, List<String> businessUnitList, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        List<String> status = new ArrayList<>();
+        status.add("A");
+        if(includeInactive) {
+            status.add( "D");
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
         List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
-        if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
-            return snUpperLevelList.get(0);
-        } else {
+        if (snUpperLevelList.isEmpty()) {
             return null;
         }
+        return snUpperLevelList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0)))
+                .findFirst().orElse(snUpperLevelList.get(0));
     }
 
     @Transactional
@@ -491,7 +635,7 @@ public class ItemDAO extends BaseDAO {
 
     public List<as9102form1DTO> getSnLowerLevelAs9102(Session session, String busUnit, Long ulsn, BigDecimal ulRev, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT LL_PART_NUMBER, PART_DESC, LL_SERIAL_NUMBER, LL_PART_REVISION \n");
+        sb.append("SELECT LL_PART_NUMBER, PART_DESC, G_ITEM_MASTER.PART_TYPE, LL_PART_REVISION \n");
         sb.append("FROM SN_LOWER_LEVEL \n");
         sb.append("LEFT JOIN G_ITEM_MASTER ON SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
 
@@ -563,7 +707,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(256);
-        sb.append("select * ");
+        sb.append("select gim.* ");
         sb.append("from G_ITEM_MASTER gim ");
         sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS ");
         sb.append("and gim.PART_NUMBER = (select PART_NUMBER  ");
@@ -582,26 +726,37 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public void saveOrUpdateItemMaster(GItemMaster gItemMaster, boolean isRecordNew) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
+    public void saveOrUpdateItemMasterWithAudit(GItemMaster gItemMaster, GItemMasterExt gItemMasterExt) {
+        Session session = sessionFactory.getCurrentSession();
+        saveOrUpdateItemMasterWithAudit(gItemMaster, gItemMasterExt, session);
+    }
 
-        try {
-            if (isRecordNew) {
-                session.save(gItemMaster);
-            } else {
-                session.update(gItemMaster);
-            }
-            tx.commit();
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
+    public void saveOrUpdateItemMasterWithAudit(GItemMaster gItemMaster, GItemMasterExt gItemMasterExt, Session session) {
+        if (session == null || gItemMaster == null) {
+            throw new IllegalArgumentException("Required object is null");
+        } else if (gItemMasterExt == null) {
+            gItemMasterExt = getItemMasterExt(gItemMaster.getPartNumber(), gItemMaster.getBusinessUnit(), session);
         }
+
+        if (gItemMaster.getGItemMasterPk() == 0) {
+            gItemMaster.setRevision(1);
+            session.persist(gItemMaster);
+            gItemMasterExt.setgItemMasterPk(gItemMaster.getGItemMasterPk());
+            session.persist(gItemMasterExt);
+        } else {
+            gItemMaster.setRevision(gItemMaster.getRevision() + 1);
+            session.merge(gItemMaster);
+            session.merge(gItemMasterExt);
+        }
+
+        GItemMasterAudit gItemMasterAudit = new GItemMasterAudit();
+        copyProperties(gItemMaster, gItemMasterAudit);
+        session.persist(gItemMasterAudit);
+
+        GItemMasterExtAudit gItemMasterExtAudit = new GItemMasterExtAudit();
+        copyProperties(gItemMasterExt, gItemMasterExtAudit);
+        gItemMasterExtAudit.setGItemMasterAuditPk(gItemMasterAudit.getGItemMasterAuditPk());
+        session.persist(gItemMasterExtAudit);
     }
 
     @Transactional
@@ -646,7 +801,13 @@ public class ItemDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "gItemMasterExtId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber, "gItemMasterExtId"));
-        return querySingle(session, GItemMasterExt.class, conditions);
+        List<GItemMasterExt> gItemMasterExtList = queryList(GItemMasterExt.class, conditions, session);
+        if (gItemMasterExtList.isEmpty()) {
+            return null;
+        }
+        return gItemMasterExtList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnits.get(0)))
+                .findFirst().orElse(gItemMasterExtList.get(0));
     }
 
     @Transactional
@@ -695,23 +856,6 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = querySingle(GItemMaster.class, conditions);
         return gItemMaster;
-    }
-
-    @Transactional
-    public void updateItemMaster(GItemMaster itemMaster) throws Exception  {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-
-        try {
-            session.update(itemMaster);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }
     }
 
     @Transactional
@@ -1084,7 +1228,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public List<SnUpperLevel> getLevels(String businessUnit, String serialNumber, Long ulsn, String partNumber) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append(" SELECT * ");
+        sb.append(" SELECT U.* ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L ");
         sb.append(" WHERE (L.LL_SERIAL_NUMBER = :llSerialNumber) ");
         sb.append("   AND (U.ULSN = L.LL_ULSN) ");
@@ -1111,8 +1255,12 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevelList;
     }
 
-    @Transactional
     public BigDecimal getUlLlDupCount(String serialNumber, String businessUnit, String partNumber, long ulsn) {
+        return getUlLlDupCount(serialNumber, List.of(businessUnit), partNumber, ulsn);
+    }
+
+    @Transactional
+    public BigDecimal getUlLlDupCount(String serialNumber, List<String> buList, String partNumber, long ulsn) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT COUNT(*) AS QTY ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L  ");
@@ -1120,7 +1268,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("  AND (U.ULSN = L.LL_ULSN)  ");
         sb.append("  AND (U.UL_REV = L.UL_REV)  ");
         sb.append("  AND (U.BUSINESS_UNIT = L.BUSINESS_UNIT)  ");
-        sb.append("  AND (U.BUSINESS_UNIT = :businessUnit)  ");
+        sb.append("  AND (U.BUSINESS_UNIT IN (:buList))  ");
         sb.append("  AND (U.R_STATUS = 'A')  ");
         sb.append("  AND (LL_PART_NUMBER = :llPartNumber) ");
         sb.append("  AND (U.ULSN <> :ulsn) ");
@@ -1128,7 +1276,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("llSerialNumber", serialNumber);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("buList", buList);
         query.setParameter("llPartNumber", partNumber);
         query.setParameter("ulsn", ulsn);
 //        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
@@ -1406,7 +1554,7 @@ public class ItemDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
             sql.append("SELECT TOP (:numberOfRows) * \n");
         } else {
-            sql.append("SELECT * \n");
+            sql.append("SELECT G_ITEM_MASTER.* \n");
         }
         sql.append("FROM G_ITEM_MASTER \n");
         sql.append("WHERE \n");
@@ -1562,6 +1710,557 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
+    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
+    }
+
+    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request,
+                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+        String partNumber = request.getPartNumber();
+        List<String> partWithSuppRel = null;
+        boolean supplierRestricted = false;
+        Long skipRows = 0L;
+        Long takeRows =  0L;
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        String sortSelector = "";
+        String sortOrder = "";
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
+
+        if (loadOptions.containsKey("sort")) {
+            Pair<String, String> sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+            sortSelector = sortOptions.getLeft();
+            sortOrder = sortOptions.getRight();
+        }
+
+        if (loadOptions.containsKey("filter")) {
+            String filterOptions = loadOptions.get("filter");
+            Map<String, Map<String,String>> result = PartNumberFindFromColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            filterString = filterString.replaceAll("G_ITEM_MASTER", "PN");
+        }
+        if  (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+        if (!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
+            partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
+            if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
+                return new HashMap();
+            }
+            supplierRestricted = true;
+        }
+        if (request.isIsTypeAhead()) {
+            partNumber = partNumber + "%";  //When using with auto complete text box
+        }
+        String commodityCode = request.getCommodityCode();
+        String partGroup = request.getPartGroup();
+        String routeCode = request.getRouteCode();
+        String altMfgPart = request.getAltMfgPart();
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("With  ");
+        CteQueryResponseDTO businessUnitsCTE = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        sql.append(businessUnitsCTE.getQueryString() + ",");
+        CteQueryResponseDTO LoginCountryCodesCTE = paginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
+        sql.append(LoginCountryCodesCTE.getQueryString() + ",");
+        CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        sql.append(securityGroupInfoCTE.getQueryString() + ",");
+        CteQueryResponseDTO exportControlActiveCTE = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        sql.append(exportControlActiveCTE.getQueryString() + ",");
+        CteQueryResponseDTO exportLicensesCTE = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCTE.getCteName());
+        sql.append(exportLicensesCTE.getQueryString() + ",");
+        sql.append("FinalResults AS (");
+        sql.append("SELECT \n");
+        sql.append(getItemMasterSelects());
+        sql.append("G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE,\n");                      //92
+        sql.append("G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER,\n");              //93
+        sql.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,\n");                 //94
+        sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM,\n");                    //95
+        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING,\n");                //96
+
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.ITEM_BUY)  = 'T' THEN 1 \n" +                  //97
+                "            ELSE 0 \n" +
+                "          END AS itemBuyBoolean,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.ITEM_MAKE)  = 'T' THEN 1 \n" +                 //98
+                "            ELSE 0 \n" +
+                "          END AS itemMakeBoolean,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.INSP_REQUIRED)  = 'T' THEN 1 \n" +             //99
+                "            ELSE 0 \n" +
+                "          END AS inspRequired,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  UPPER(PN.RI_PLANNING_REQUIRED)  = 'T' THEN 1 \n" +      //100
+                "            ELSE 0 \n" +
+                "          END AS riPlanningRequired,\n");
+        sql.append("       CASE \n" +
+                "            WHEN  (PN.ITEM_TYPE)  = 'E' THEN 'Engineering' \n"+            //101
+                "          END AS itemTypeFullName\n");
+        sql.append("FROM G_ITEM_MASTER PN "+lockString+" \n");
+        sql.append("LEFT JOIN  G_ITEM_MASTER_EXT "+lockString+" ON PN.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND PN.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT\n");
+        sql.append("CROSS APPLY ExportControlActive ECA "+lockString+"");
+        sql.append("WHERE \n");
+        sql.append("    PN.BUSINESS_UNIT IN (:buList)\n");
+
+        if(!isNullorEmpty(partNumber)){
+            if(partNumber.contains("%") || partNumber.contains("_")){
+                sql.append("    AND PN.PART_NUMBER LIKE :partNumber \n");
+            }else{
+                sql.append("    AND PN.PART_NUMBER = :partNumber \n");
+            }
+        }
+        if(!isNullorEmpty(request.getPartDesc())){
+            if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
+                sql.append("    AND PN.PART_DESC LIKE :partDesc \n");
+            }else{
+                sql.append("    AND PN.PART_DESC = :partDesc \n");
+            }
+        }
+        if(!isNullorEmpty(commodityCode)){
+            if(commodityCode.contains("%") || commodityCode.contains("_")){
+                sql.append("    AND PN.COMM_REF_NUM LIKE :commRefNum \n");
+            }else{
+                sql.append("    AND PN.COMM_REF_NUM = :commRefNum \n");
+            }
+        }
+        if(!isNullorEmpty(partGroup)){
+            if(partGroup.contains("%") || partGroup.contains("_")){
+                sql.append("    AND PN.PART_GROUP LIKE :partGroup \n");
+            }else{
+                sql.append("    AND PN.PART_GROUP = :partGroup \n");
+            }
+        }
+        if(!isNullorEmpty(routeCode) ){
+            if(routeCode.contains("%") || routeCode.contains("_")){
+                sql.append("    AND PN.ROUTE_CODE_SN LIKE :routeCode \n");
+            }else{
+                sql.append("    AND PN.ROUTE_CODE_SN = :routeCode \n");
+            }
+        }
+        if(!isNullorEmpty(request.getItemMake()) ){
+            sql.append("    AND PN.ITEM_MAKE = :itemMake \n");
+        }
+        if(!isNullorEmpty(request.getItemBuy()) ){
+            sql.append("    AND PN.ITEM_BUY = :itemBuy \n");
+        }
+        if(!isNullorEmpty(request.getInspRequired()) ){
+            sql.append("    AND PN.INSP_REQUIRED = :inspRequired \n");
+        }
+        if(!isNullorEmpty(request.getRiPlanningRequired()) ){
+            sql.append("    AND PN.RI_PLANNING_REQUIRED = :riPlanningRequired \n");
+        }
+        if(!isNullorEmpty(request.getItemType())){
+            sql.append("    AND PN.ITEM_TYPE = :itemType \n");
+        }
+        if(supplierRestricted) {
+            sql.append("    AND PN.PART_NUMBER IN :pnlist \n");
+        }
+        if(!isNullorEmpty(altMfgPart)){
+            sql.append("    AND PN.PART_NUMBER IN ( \n");
+            sql.append("        SELECT PART_NUMBER \n");
+            sql.append("        FROM G_ALT_ITEM \n");
+            sql.append("        WHERE \n");
+            sql.append("            BUSINESS_UNIT IN :buList \n");
+            sql.append("            AND R_STATUS = :rStatus \n");
+            if(altMfgPart.contains("%") || altMfgPart.contains("_")){
+                sql.append("            AND MFG_PART_NUMBER LIKE :altMfgPart \n");
+            }else{
+                sql.append("            AND MFG_PART_NUMBER = :altMfgPart \n");
+            }
+            sql.append("        GROUP BY PART_NUMBER ) \n");
+        }
+        if ( StringUtils.isNotEmpty( request.getPartFamily() ) ) {
+            sql.append("    AND PN.PART_FAMILY = :partFamily \n");
+        }
+        if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
+            sql.append("    AND PN.SERIAL_NUMBER_UNIQUENESS = :serialNumberUniqueness \n");
+        }
+        if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
+            sql.append("    AND PN.TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber \n");
+        }
+
+        if ( StringUtils.isNotEmpty( request.getIntervalControlledItem() ) ) {
+            sql.append("    AND G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM = :intervalControlledItem \n");
+        }
+        if (!isNullorEmpty(request.getAvailableForMtbf() )) {
+            sql.append("    AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbf \n");
+        }
+
+        sql.append("    AND PN.R_STATUS = :rStatus \n");
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+       sql.append( "AND " + exportLicenseDAO.filterExportUnrestrictedQueryString( lockString,  "PN",  exportControlActiveCTE.getCteName(),
+                securityGroupInfoCTE.getCteName(),  LoginCountryCodesCTE.getCteName(), exportLicensesCTE.getCteName(), true) + ",");
+
+
+        //-- PaginatedResults: This CTE selects all columns from FinalResults
+        //-- It's used as the base for our paginated output
+        sql.append("PaginatedResults AS (\n" +
+                "    SELECT *\n" +
+                "    FROM FinalResults "+lockString+"\n" +
+                ")");
+
+        sql.append("SELECT \n" +
+                "    PR.*,  -- Select all columns from PaginatedResults\n" +
+                "    COUNT(*) OVER () AS TotalCount \n" +
+                "FROM \n" +
+                "    PaginatedResults PR "+lockString+"\n");
+
+        if(StringUtils.isEmpty(sortSelector)) {
+            sql.append("ORDER BY PART_NUMBER ASC \n");
+        } else {
+            Map<String, String> columnInfo = PartNumberFindFromColumns.getMappedColumn(sortSelector);
+            sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR"));
+        }
+
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(request.getPartDesc())) {
+            query.setParameter("partDesc", request.getPartDesc());
+        }
+        if(!isNullorEmpty(commodityCode)) {
+            query.setParameter("commRefNum", commodityCode);
+        }
+        if(!isNullorEmpty(partGroup)) {
+            query.setParameter("partGroup", partGroup);
+        }
+        if(!isNullorEmpty(routeCode)) {
+            query.setParameter("routeCode", routeCode);
+        }
+        if(!isNullorEmpty(request.getItemMake())) {
+            query.setParameter("itemMake", request.getItemMake());
+        }
+        if(!isNullorEmpty(request.getItemBuy())) {
+            query.setParameter("itemBuy", request.getItemBuy());
+        }
+        if(!isNullorEmpty(request.getInspRequired())) {
+            query.setParameter("inspRequired", request.getInspRequired());
+        }
+        if(!isNullorEmpty(request.getRiPlanningRequired())) {
+            query.setParameter("riPlanningRequired", request.getRiPlanningRequired());
+        }
+        if(!isNullorEmpty(request.getItemType())) {
+            query.setParameter("itemType", request.getItemType());
+        }
+        if(!isNull(partWithSuppRel)) {
+            query.setParameter("pnlist", partWithSuppRel);
+        }
+        query.setParameter("rStatus", "A");
+        if(!isNull(altMfgPart)) {
+            query.setParameter("altMfgPart", altMfgPart);
+        }
+        if(!isNullorEmpty(request.getPartFamily())) {
+            query.setParameter("partFamily", request.getPartFamily());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getSerialNumberUniqueness())) {
+            query.setParameter("serialNumberUniqueness", request.getSerialNumberUniqueness());
+        }
+        if(!isNull(request.getTraceBySerialNumber())) {
+            query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
+        }
+        if ( !isNullorEmpty( request.getIntervalControlledItem() ) ) {
+            query.setParameter("intervalControlledItem", request.getIntervalControlledItem());
+        }
+        if (!isNullorEmpty(request.getAvailableForMtbf() )) {
+            query.setParameter("availableForMtbf", request.getAvailableForMtbf());
+        }
+        if (!isNullorEmpty(request.getBusinessUnit() )) {
+            query.setParameter("businessUnit", request.getBusinessUnit());
+        }
+        query.setParameter("loginId", loginId);
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+        List<Object[]>resultList = query.list();
+        List<GItemMaster> gItemMasters = populateValue(resultList);
+        Map<Long, List<GItemMaster>> resultMap = new HashMap<>();
+        totalCount = gItemMasters.size() > 0 ? gItemMasters.get(0).getTotalCount() : 0;
+        resultMap.put(totalCount, gItemMasters);
+        return resultMap;
+    }
+
+    public  List<GItemMaster> populateValue(List<Object[]>resultList) {
+        List<GItemMaster> itemMasterList = new ArrayList<>();
+        for (Object item[] : resultList) {
+            GItemMaster itemMaster = new GItemMaster();
+            int i = -1;
+            itemMaster.setAllowDupLlForAQty((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setAllowDupLlForQty(((Number) item[i]).longValue());
+            }
+            itemMaster.setAllowQtyGreaterThanOne((String) item[++i]);
+            itemMaster.setAllowSnSpecialChars((String) item[++i]);
+            itemMaster.setAppliesToFracas((String) item[++i]);
+            itemMaster.setAutoGenSerialNumber((String) item[++i]);
+            itemMaster.setBusinessUnit((String) item[++i]);
+            itemMaster.setClassCode((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setClassKDefectLimit(((Number) item[i]).longValue());
+            }
+            itemMaster.setCommRefNum((String) item[++i]);
+
+            itemMaster.setConfigurationRequired((String) item[++i]);
+            itemMaster.setCotsItem((String) item[++i]);
+            itemMaster.setCountryCode((String) item[++i]);
+            itemMaster.setCustomerReportable((String) item[++i]);
+            itemMaster.setDateModified((Date) item[++i]);
+            itemMaster.setDesignAuthority((String) item[++i]);
+            itemMaster.setDfltLocationAccept((String) item[++i]);
+            itemMaster.setDrawingNumber((String) item[++i]);
+            itemMaster.setEndingSerialNumber((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setExcessiveDeliddingLimit(((Number) item[i]).longValue());
+            }
+
+            if (!isNull(item[++i])) {
+                itemMaster.setExcessiveReworkLimit(((Number) item[i]).longValue());
+            }
+            itemMaster.setExternallyManaged((String) item[++i]);
+            itemMaster.setFactoryCode((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setGItemMasterPk(((Number) item[i]).longValue());
+            }
+            itemMaster.setHazmatControlled((String) item[++i]);
+            itemMaster.setHostLastImportDate((Date) item[++i]);
+            itemMaster.setHostMrpType((String) item[++i]);
+            itemMaster.setHostOrganization((String) item[++i]);
+            itemMaster.setInspRequired((String) item[++i]);
+            itemMaster.setInvCode((String) item[++i]);
+
+            itemMaster.setItemBuy((String) item[++i]);
+            itemMaster.setItemCfeGfe((String) item[++i]);
+            itemMaster.setItemMake((String) item[++i]);
+            itemMaster.setItemType((String) item[++i]);
+            itemMaster.setLastSerialNumberUsed((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setLifeCycleDuration(((Number) item[i]).longValue());
+            }
+            itemMaster.setLineReplaceableUnit((String) item[++i]);
+            itemMaster.setManageByAssetNumber((String) item[++i]);
+            itemMaster.setModelNumber((String) item[++i]);
+            itemMaster.setMsdsNumber((String) item[++i]);
+
+            itemMaster.setMslLevel((String) item[++i]);
+            itemMaster.setNationalStockNumber((String) item[++i]);
+            itemMaster.setPartBuyer((String) item[++i]);
+            itemMaster.setPartCriticalityCode((String) item[++i]);
+            itemMaster.setPartDesc((String) item[++i]);
+            itemMaster.setPartDesc2((String) item[++i]);
+            itemMaster.setPartFamily((String) item[++i]);
+            itemMaster.setPartGroup((String) item[++i]);
+            itemMaster.setPartIsOnHold((String) item[++i]);
+            itemMaster.setPartNumber((String) item[++i]);
+
+            itemMaster.setPartPlanner((String) item[++i]);
+            itemMaster.setPartRevision((String) item[++i]);
+            itemMaster.setPartStdCost((BigDecimal) item[++i]);
+            itemMaster.setPartType((String) item[++i]);
+            itemMaster.setPatternNumber((String) item[++i]);
+            itemMaster.setPrimaryLocation((String) item[++i]);
+            itemMaster.setProdGroup((String) item[++i]);
+            itemMaster.setProductSubgroup((String) item[++i]);
+            itemMaster.setPromptCustSnInfo((String) item[++i]);
+            itemMaster.setProprietary((String) item[++i]);
+
+            itemMaster.setPrvntWoCloseDeviceConfig((String) item[++i]);
+            itemMaster.setPrvntWoCloseIncompConfig((String) item[++i]);
+            itemMaster.setPrvntWoCloseMissingConfig((String) item[++i]);
+            itemMaster.setPrvntWoCloseOpenIp((String) item[++i]);
+            itemMaster.setPrvntWoCloseOpenNc((String) item[++i]);
+            itemMaster.setPrvntWoCloseRoutedQty((String) item[++i]);
+            itemMaster.setRStatus((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setReceivingOpportunityCount(((Number) item[i]).longValue());
+            }
+            itemMaster.setReleased((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setRevision(((Number) item[i]).longValue());
+            }
+
+            itemMaster.setRiPlanningRequired((String) item[++i]);
+            itemMaster.setRouteCodeSn((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setRouteNumber(((Number) item[i]).longValue());
+            }
+            if (!isNull(item[++i])) {
+                itemMaster.setRoutingSequenceId(((Number) item[i]).longValue());
+            }
+            itemMaster.setSerialNumberUniqueness((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setShelfLife(((Number) item[i]).longValue());
+            }
+            itemMaster.setSoftwareRequired((String) item[++i]);
+            itemMaster.setSoftwareType((String) item[++i]);
+            itemMaster.setStartingSerialNumber((String) item[++i]);
+            itemMaster.setTariffCode((String) item[++i]);
+
+            itemMaster.setTimeControlledItem((String) item[++i]);
+            itemMaster.setTraceByDateCode((String) item[++i]);
+            itemMaster.setTraceByHeatCode((String) item[++i]);
+            itemMaster.setTraceByLotCode((String) item[++i]);
+            itemMaster.setTraceByReceiverNumber((String) item[++i]);
+            itemMaster.setTraceBySerialNumber((String) item[++i]);
+            itemMaster.setTraceByShelfLife((String) item[++i]);
+            itemMaster.setTraceByTraceCode((String) item[++i]);
+            itemMaster.setTraceByUid((String) item[++i]);
+            itemMaster.setTraceByWorkOrder((String) item[++i]);
+            itemMaster.setUnitOfMeasure((String) item[++i]);
+            itemMaster.setWhoModified((String) item[++i]);
+
+            itemMaster.setPlanningApprovalType((String) item[++i]);
+            itemMaster.setTraceByInventoryItemNumber((String) item[++i]);
+            itemMaster.setManufacturingPlanRequired((String) item[++i]);
+            itemMaster.setIntervalControlledItem((String) item[++i]);
+            itemMaster.setAvailableForMtbfReporting((String) item[++i]);
+            itemMaster.setItemBuyBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
+            itemMaster.setItemMakeBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
+            itemMaster.setInspRequiredBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
+            itemMaster.setRiPlanningRequiredBoolean(((Number) item[++i]).intValue() == 1 ? true : false);
+            itemMaster.setItemTypeFullName((String) item[++i]);
+            if (!isNull(item[++i])) {
+                itemMaster.setTotalCount(((Number) item[i]).longValue());
+            }
+
+            itemMasterList.add(itemMaster);
+        }
+        return itemMasterList;
+    }
+
+
+    public String getItemMasterSelects() {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("PN.ALLOW_DUP_LL_FOR_A_QTY,\n");       //0
+        sql.append("PN.ALLOW_DUP_LL_FOR_QTY,\n");         //1
+        sql.append("PN.ALLOW_QTY_GREATER_THAN_ONE,\n");   //2
+        sql.append("PN.ALLOW_SN_SPECIAL_CHARS,\n");       //3
+        sql.append("PN.APPLIES_TO_FRACAS,\n");            //4
+        sql.append("PN.AUTO_GEN_SERIAL_NUMBER,\n");       //5
+        sql.append("PN.BUSINESS_UNIT,\n");                //6
+        sql.append("PN.CLASS_CODE,\n");                   //7
+        sql.append("PN.CLASS_K_DEFECT_LIMIT,\n");         //8
+        sql.append("PN.COMM_REF_NUM,\n");                 //9
+
+        sql.append("PN.CONFIGURATION_REQUIRED,\n");       //10
+        sql.append("PN.COTS_ITEM,\n");                    //11
+        sql.append("PN.COUNTRY_CODE,\n");                 //12
+        sql.append("PN.CUSTOMER_REPORTABLE,\n");          //13
+        sql.append("PN.DATE_MODIFIED,\n");                //14
+        sql.append("PN.DESIGN_AUTHORITY,\n");             //15
+        sql.append("PN.DFLT_LOCATION_ACCEPT,\n");         //16
+        sql.append("PN.DRAWING_NUMBER,\n");               //17
+        sql.append("PN.ENDING_SERIAL_NUMBER,\n");         //18
+        sql.append("PN.EXCESSIVE_DELIDDING_LIMIT,\n");    //19
+
+        sql.append("PN.EXCESSIVE_REWORK_LIMIT,\n");       //20
+        sql.append("PN.EXTERNALLY_MANAGED,\n");           //21
+        sql.append("PN.FACTORY_CODE,\n");                 //22
+        sql.append("PN.G_ITEM_MASTER_PK,\n");             //23
+        sql.append("PN.HAZMAT_CONTROLLED,\n");            //24
+        sql.append("PN.HOST_LAST_IMPORT_DATE,\n");        //25
+        sql.append("PN.HOST_MRP_TYPE,\n");                //26
+        sql.append("PN.HOST_ORGANIZATION,\n");            //27
+        sql.append("PN.INSP_REQUIRED,\n");                //28
+        sql.append("PN.INV_CODE,\n");                     //29
+
+        sql.append("PN.ITEM_BUY,\n");                     //30
+        sql.append("PN.ITEM_CFE_GFE,\n");                 //31
+        sql.append("PN.ITEM_MAKE,\n");                    //32
+        sql.append("PN.ITEM_TYPE,\n");                    //33
+        sql.append("PN.LAST_SERIAL_NUMBER_USED,\n");      //34
+        sql.append("PN.LIFE_CYCLE_DURATION,\n");          //35
+        sql.append("PN.LINE_REPLACEABLE_UNIT,\n");        //36
+        sql.append("PN.MANAGE_BY_ASSET_NUMBER,\n");       //37
+        sql.append("PN.MODEL_NUMBER,\n");                 //38
+        sql.append("PN.MSDS_NUMBER,\n");                  //39
+
+        sql.append("PN.MSL_LEVEL,\n");                    //40
+        sql.append("PN.NATIONAL_STOCK_NUMBER,\n");        //41
+        sql.append("PN.PART_BUYER,\n");                   //42
+        sql.append("PN.PART_CRITICALITY_CODE,\n");        //43
+        sql.append("PN.PART_DESC,\n");                    //44
+        sql.append("PN.PART_DESC2,\n");                   //45
+        sql.append("PN.PART_FAMILY,\n");                  //46
+        sql.append("PN.PART_GROUP,\n");                   //47
+        sql.append("PN.PART_IS_ON_HOLD,\n");              //48
+        sql.append("PN.PART_NUMBER,\n");                  //49
+
+        sql.append("PN.PART_PLANNER,\n");                 //50
+        sql.append("PN.PART_REVISION,\n");                //51
+        sql.append("PN.PART_STD_COST,\n");                //52
+        sql.append("PN.PART_TYPE,\n");                    //53
+        sql.append("PN.PATTERN_NUMBER,\n");               //54
+        sql.append("PN.PRIMARY_LOCATION,\n");             //55
+        sql.append("PN.PROD_GROUP,\n");                   //56
+        sql.append("PN.PRODUCT_SUBGROUP,\n");             //57
+        sql.append("PN.PROMPT_CUST_SN_INFO,\n");          //58
+        sql.append("PN.PROPRIETARY,\n");                  //59
+
+        sql.append("PN.PRVNT_WO_CLOSE_DEVICE_CONFIG,\n"); //60
+        sql.append("PN.PRVNT_WO_CLOSE_INCOMP_CONFIG,\n"); //61
+        sql.append("PN.PRVNT_WO_CLOSE_MISSING_CONFIG,\n");//62
+        sql.append("PN.PRVNT_WO_CLOSE_OPEN_IP,\n");       //63
+        sql.append("PN.PRVNT_WO_CLOSE_OPEN_NC,\n");       //64
+        sql.append("PN.PRVNT_WO_CLOSE_ROUTED_QTY,\n");    //65
+        sql.append("PN.R_STATUS,\n");                     //66
+        sql.append("PN.RECEIVING_OPPORTUNITY_COUNT,\n");  //67
+        sql.append("PN.RELEASED,\n");                     //68
+        sql.append("PN.REVISION,\n");                     //69
+
+        sql.append("PN.RI_PLANNING_REQUIRED,\n");         //70
+        sql.append("PN.ROUTE_CODE_SN,\n");                //71
+        sql.append("PN.ROUTE_NUMBER,\n");                 //72
+        sql.append("PN.ROUTING_SEQUENCE_ID,\n");          //73
+        sql.append("PN.SERIAL_NUMBER_UNIQUENESS,\n");     //74
+        sql.append("PN.SHELF_LIFE,\n");                   //75
+        sql.append("PN.SOFTWARE_REQUIRED,\n");            //76
+        sql.append("PN.SOFTWARE_TYPE,\n");                //77
+        sql.append("PN.STARTING_SERIAL_NUMBER,\n");       //78
+        sql.append("PN.TARIFF_CODE,\n");                  //79
+
+        sql.append("PN.TIME_CONTROLLED_ITEM,\n");         //80
+        sql.append("PN.TRACE_BY_DATE_CODE,\n");           //81
+        sql.append("PN.TRACE_BY_HEAT_CODE,\n");           //82
+        sql.append("PN.TRACE_BY_LOT_CODE,\n");            //83
+        sql.append("PN.TRACE_BY_RECEIVER_NUMBER,\n");     //84
+        sql.append("PN.TRACE_BY_SERIAL_NUMBER,\n");       //85
+        sql.append("PN.TRACE_BY_SHELF_LIFE,\n");          //86
+        sql.append("PN.TRACE_BY_TRACE_CODE,\n");          //87
+        sql.append("PN.TRACE_BY_UID,\n");                 //88
+        sql.append("PN.TRACE_BY_WORK_ORDER,\n");          //89
+        sql.append("PN.UNIT_OF_MEASURE,\n");              //90
+        sql.append("PN.WHO_MODIFIED,\n");                 //91
+
+        return sql.toString();
+    }
+
+    @Transactional
     public List<String> getPartNumberListHavingRelWithSupplier(List<String> businessUnits, Map< String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT DISTINCT PART_NUMBER  ");
@@ -1600,7 +2299,7 @@ public class ItemDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             RiSkipLotHist riSkipLotHist = new RiSkipLotHist();
-            BeanUtils.copyProperties(riMaster, riSkipLotHist);
+            copyProperties(riMaster, riSkipLotHist);
             riSkipLotHist.setWhoModified(riMaster.getSkipWhoMod());
             riSkipLotHist.setDateModified(riMaster.getSkipDateMod());
             riSkipLotHist.setRevision(riMaster.getSkipRev());
@@ -2554,7 +3253,11 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT");
+        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_TYPE, ");
+        cnt++;
+        sql.append("G_ITEM_MASTER.REVISION");
         cnt++;
         return cnt;
     }
@@ -2589,986 +3292,6 @@ public class ItemDAO extends BaseDAO {
         return record;
     }
 
-    @Transactional
-    public List<GetItemMasterQueryResponseObject> getItemMasterQueryResult(GetItemMasterQueryRequestDTO request, List<String> businessUnitList, int limit) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT DISTINCT \n");
-        int cnt = getGItemMasterFields(sql);
-        logger.debug(cnt + " GItemMasterFields.");
-        sql.append(", \n");
-        int cnt2 = getGItemMasterExtFields(sql);
-        logger.debug(cnt2 + " GItemMasterExtFields.");
-        sql.append(" \n");
-
-        sql.append("FROM G_ITEM_MASTER ");
-        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK = G_ITEM_MASTER.G_ITEM_MASTER_PK \n");
-
-        if (!isNullorEmpty(request.getSegmentName())) {
-            sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
-            sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
-            sql.append("AND G_ITEM_MASTER_REL_SEGMENT.R_STATUS = 'A' \n");
-            sql.append("LEFT JOIN G_UI_ELEMENTS ON G_UI_ELEMENTS.ELEMENT_ID = G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID \n");
-            sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = G_ITEM_MASTER_REL_SEGMENT.ORIG_BUSINESS_UNIT \n");
-        }
-
-        sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
-        sql.append("  AND (G_ITEM_MASTER.R_STATUS = :RStatus) ");
-        if(!isNullorEmpty(request.getPartNumber())){
-            if(request.getPartNumber().contains("%")){
-                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER like :partNumber) ");
-            }
-            else{
-                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER = :partNumber) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getSuppressMatAllocToHost())) {
-            sql.append(" AND (G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST = :suppressMatAllocToHost) ");
-        }
-        if(!isNullorEmpty(request.getPartRevision())){
-            if(request.getPartRevision().contains("_") || request.getPartRevision().contains("%")){
-                sql.append(" AND (PART_REVISION like :partRevision) ");
-            }
-            else{
-                sql.append(" AND (PART_REVISION = :partRevision) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPartDesc())){
-            if(request.getPartDesc().contains("_") || request.getPartDesc().contains("%")){
-                sql.append(" AND (PART_DESC like :partDesc) ");
-            }
-            else{
-                sql.append(" AND (PART_DESC = :partDesc) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getCommRefNum())){
-            if(request.getCommRefNum().contains("_") || request.getCommRefNum().contains("%")){
-                sql.append(" AND (COMM_REF_NUM like :commRefNum) ");
-            }
-            else{
-                sql.append(" AND (COMM_REF_NUM = :commRefNum) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getClassCode())){
-            if(request.getClassCode().contains("_") || request.getClassCode().contains("%")){
-                sql.append(" AND (CLASS_CODE like :classCode) ");
-            }
-            else{
-                sql.append(" AND (CLASS_CODE = :classCode) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getInvCode())){
-            if(request.getInvCode().contains("_") || request.getInvCode().contains("%")){
-                sql.append(" AND (INV_CODE like :invCode) ");
-            }
-            else{
-                sql.append(" AND (INV_CODE = :invCode) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPartGroup())){
-            if(request.getPartGroup().contains("_") || request.getPartGroup().contains("%")){
-                sql.append(" AND (PART_GROUP like :partGroup) ");
-            }
-            else{
-                sql.append(" AND (PART_GROUP = :partGroup) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getFactoryCode())){
-            if(request.getFactoryCode().contains("_") || request.getFactoryCode().contains("%")){
-                sql.append(" AND (FACTORY_CODE like :factoryCode) ");
-            }
-            else{
-                sql.append(" AND (FACTORY_CODE = :factoryCode) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPartBuyer())){
-            if(request.getPartBuyer().contains("_") || request.getPartBuyer().contains("%")){
-                sql.append(" AND (PART_BUYER like :partBuyer) ");
-            }
-            else{
-                sql.append(" AND (PART_BUYER = :partBuyer) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPartPlanner())){
-            if(request.getPartPlanner().contains("_") || request.getPartPlanner().contains("%")){
-                sql.append(" AND (PART_PLANNER like :partPlanner) ");
-            }
-            else{
-                sql.append(" AND (PART_PLANNER = :partPlanner) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getProdGroup())){
-            if(request.getProdGroup().contains("_") || request.getProdGroup().contains("%")){
-                sql.append(" AND (PROD_GROUP like :prodGroup) ");
-            }
-            else{
-                sql.append(" AND (PROD_GROUP = :prodGroup) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getProductSubgroup())){
-            if(request.getProductSubgroup().contains("_") || request.getProductSubgroup().contains("%")){
-                sql.append(" AND (PRODUCT_SUBGROUP like :prodSubgroup) ");
-            }
-            else{
-                sql.append(" AND (PRODUCT_SUBGROUP = :prodSubgroup) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getRouteCodeSn())){
-            if(request.getRouteCodeSn().contains("_") || request.getRouteCodeSn().contains("%")){
-                sql.append(" AND (ROUTE_CODE_SN like :routeCodeSn) ");
-            }
-            else{
-                sql.append(" AND (ROUTE_CODE_SN = :routeCodeSn) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getCountryCode())){
-            if(request.getCountryCode().contains("_") || request.getCountryCode().contains("%")){
-                sql.append(" AND (COUNTRY_CODE like :countryCode) ");
-            }
-            else{
-                sql.append(" AND (COUNTRY_CODE = :countryCode) ");
-            }
-        }
-
-        if(!isNull(request.getShelfLife())){
-            sql.append(" AND (SHELF_LIFE = :shelfLife) ");
-        }
-
-        if(!isNullorEmpty(request.getPatternNumber())){
-            if(request.getPatternNumber().contains("_") || request.getPatternNumber().contains("%")){
-                sql.append(" AND (PATTERN_NUMBER like :patternNumber) ");
-            }
-            else{
-                sql.append(" AND (PATTERN_NUMBER = :patternNumber) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getTariffCode())){
-            if(request.getTariffCode().contains("_") || request.getTariffCode().contains("%")){
-                sql.append(" AND (TARIFF_CODE like :tariffCode) ");
-            }
-            else{
-                sql.append(" AND (TARIFF_CODE = :tariffCode) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPartCriticalityCode())){
-            if(request.getPartCriticalityCode().contains("_") || request.getPartCriticalityCode().contains("%")){
-                sql.append(" AND (PART_CRITICALITY_CODE like :partCriticalityCode) ");
-            }
-            else{
-                sql.append(" AND (PART_CRITICALITY_CODE = :partCriticalityCode) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getMslLevel())){
-            sql.append(" AND (MSL_LEVEL = :mslLevel) ");
-        }
-
-        if(!isNullorEmpty(request.getWhoModified())){
-            if(request.getWhoModified().contains("_") || request.getWhoModified().contains("%")){
-                sql.append(" AND (WHO_MODIFIED like :whoModified) ");
-            }
-            else{
-                sql.append(" AND (WHO_MODIFIED = :whoModified) ");
-            }
-        }
-
-        if(request.getDateModifiedFrom()!= null){
-            sql.append("         AND (DATE_MODIFIED >= :dateModifiedFrom)\n" );
-        }
-
-        if(request.getDateModifiedTo()!= null) {
-            sql.append("         AND (DATE_MODIFIED <= :dateModifiedTo)\n" );
-        }
-
-        //Date
-
-        if(!isNullorEmpty(request.getAllowSnSpecialChars())){
-            sql.append(" AND (ALLOW_SN_SPECIAL_CHARS = :allowSnSpecialChars) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceBySerialNumber())){
-            sql.append(" AND (TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByLotCode())){
-            sql.append(" AND (TRACE_BY_LOT_CODE = :traceByLotCode) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByDateCode())){
-            sql.append(" AND (TRACE_BY_DATE_CODE = :traceByDateCode) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByReceiverNumber())){
-            sql.append(" AND (TRACE_BY_RECEIVER_NUMBER = :traceByReceiverNumber) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByHeatCode())){
-            sql.append(" AND (TRACE_BY_HEAT_CODE = :traceByHeatCode) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByTraceCode())){
-            sql.append(" AND (TRACE_BY_TRACE_CODE = :traceByTraceCode) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByWorkOrder())){
-            sql.append(" AND (TRACE_BY_WORK_ORDER = :traceByWorkOrder) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByShelfLife())){
-            sql.append(" AND (TRACE_BY_SHELF_LIFE = :traceByShelfLife) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByUid())){
-            sql.append(" AND (TRACE_BY_UID = :traceByUid) ");
-        }
-
-        if(!isNullorEmpty(request.getTraceByInventoryItemNumber())) {
-            sql.append(" AND G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER = :traceByInventoryItemNumber ");
-        }
-
-        if(!isNullorEmpty(request.getModelNumber())){
-             if(request.getModelNumber().contains("_") || request.getModelNumber().contains("%")){
-                sql.append(" AND (MODEL_NUMBER like :modelNumber) ");
-            }
-            else{
-                sql.append(" AND (MODEL_NUMBER = :modelNumber) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getDesignAuthority())){
-             if(request.getDesignAuthority().contains("_") || request.getDesignAuthority().contains("%")){
-                sql.append(" AND (DESIGN_AUTHORITY like :designAuthority) ");
-            }
-            else{
-                sql.append(" AND (DESIGN_AUTHORITY = :designAuthority) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getItemBuy())){
-            sql.append(" AND (ITEM_BUY = :itemBuy) ");
-        }
-
-        if(!isNullorEmpty(request.getItemMake())){
-            sql.append(" AND (ITEM_MAKE = :itemMake) ");
-        }
-
-        if(!isNullorEmpty(request.getItemCfeGfe())){
-            sql.append(" AND (ITEM_CFE_GFE = :itemCfeGfe) ");
-        }
-
-        if(!isNullorEmpty(request.getInspRequired())){
-            sql.append(" AND (INSP_REQUIRED = :inspRequired) ");
-        }
-
-        if(!isNullorEmpty(request.getAppliesToFracas())){
-            sql.append(" AND (APPLIES_TO_FRACAS = :appliesToFracas) ");
-        }
-
-        if(!isNullorEmpty(request.getConfigurationRequired())){
-            sql.append(" AND (CONFIGURATION_REQUIRED = :configurationRequired) ");
-        }
-
-        if(!isNullorEmpty(request.getPrvntWoCloseOpenIp())){
-            sql.append(" AND (PRVNT_WO_CLOSE_OPEN_IP = :prvntWoCloseOpenIp) ");
-        }
-
-        if(!isNullorEmpty(request.getPrvntWoCloseOpenNc())){
-            sql.append(" AND (PRVNT_WO_CLOSE_OPEN_NC = :prvntWoCloseOpenNc) ");
-        }
-
-        if(!isNullorEmpty(request.getPrvntWoCloseMissingConfig())){
-            sql.append(" AND (PRVNT_WO_CLOSE_MISSING_CONFIG = :prvntWoCloseMissingConfig) ");
-        }
-
-        if(!isNullorEmpty(request.getPrvntWoCloseIncompConfig())){
-            sql.append(" AND (PRVNT_WO_CLOSE_INCOMP_CONFIG = :prvntWoCloseIncompConfig) ");
-        }
-
-        if(!isNullorEmpty(request.getPrvntWoCloseDeviceConfig())){
-            sql.append(" AND (PRVNT_WO_CLOSE_DEVICE_CONFIG = :prvntWoCloseDeviceConfig) ");
-        }
-
-        if(!isNullorEmpty(request.getPrvntWoCloseRoutedQty())){
-            sql.append(" AND (PRVNT_WO_CLOSE_ROUTED_QTY = :prvntWoCloseRoutedQty) ");
-        }
-
-        if(!isNullorEmpty(request.getProprietary())){
-            sql.append(" AND (PROPRIETARY = :proprietary) ");
-        }
-
-        if(!isNullorEmpty(request.getStartingSerialNumber())){
-             if(request.getStartingSerialNumber().contains("_") || request.getStartingSerialNumber().contains("%")){
-                sql.append(" AND (STARTING_SERIAL_NUMBER like :startingSerialNumber) ");
-            }
-            else{
-                sql.append(" AND (STARTING_SERIAL_NUMBER = :startingSerialNumber) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getLastSerialNumberUsed())){
-             if(request.getLastSerialNumberUsed().contains("_") || request.getLastSerialNumberUsed().contains("%")){
-                sql.append(" AND (LAST_SERIAL_NUMBER_USED like :lastSerialNumberUsed) ");
-            }
-            else{
-                sql.append(" AND (LAST_SERIAL_NUMBER_USED = :lastSerialNumberUsed) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPartFamily())){
-             if(request.getPartFamily().contains("_") || request.getPartFamily().contains("%")){
-                sql.append(" AND (PART_FAMILY like :partFamily) ");
-            }
-            else{
-                sql.append(" AND (PART_FAMILY = :partFamily) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getDrawingNumber())){
-             if(request.getDrawingNumber().contains("_") || request.getDrawingNumber().contains("%")){
-                sql.append(" AND (DRAWING_NUMBER like :drawingNumber) ");
-            }
-            else{
-                sql.append(" AND (DRAWING_NUMBER = :drawingNumber) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPromptCustSnInfo())){
-            sql.append(" AND (PROMPT_CUST_SN_INFO = :promptCustSnInfo) ");
-        }
-
-        if(!isNullorEmpty(request.getAllowQtyGreaterThanOne())){
-            sql.append(" AND (ALLOW_QTY_GREATER_THAN_ONE = :allowQtyGreaterThanOne) ");
-        }
-
-        if(!isNullorEmpty(request.getManageByAssetNumber())){
-            sql.append(" AND (MANAGE_BY_ASSET_NUMBER = :manageByAssetNumber) ");
-        }
-
-        if(!isNullorEmpty(request.getExternallyManaged())){
-            sql.append(" AND (EXTERNALLY_MANAGED = :externallyManaged) ");
-        }
-
-        if(!isNull(request.getReceivingOpportunityCount())){
-            sql.append(" AND (RECEIVING_OPPORTUNITY_COUNT = :receivingOpportunityCount) ");
-        }
-
-        if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn()) || !isNullorEmpty(request.getSerialNumUniqnessFamily())){
-            sql.append(" AND (");
-            if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'P') ");
-            }
-
-            if(!isNullorEmpty(request.getSerialNumUniqnessSn())){
-                if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'S') ");
-            }
-
-            if(!isNullorEmpty(request.getSerialNumUniqnessFamily())){
-                if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'F') ");
-            }
-            sql.append(" ) ");
-        }
-
-        if(!isNullorEmpty(request.getAutoGenSnOff()) || !isNullorEmpty(request.getAutoGenSnScreen()) || !isNullorEmpty(request.getAutoGenSnInterface())){
-            sql.append(" AND (");
-            if(!isNullorEmpty(request.getAutoGenSnOff())){
-                sql.append(" (AUTO_GEN_SERIAL_NUMBER = :autoGenSnOff) ");
-            }
-
-            if(!isNullorEmpty(request.getAutoGenSnScreen())){
-                if(!isNullorEmpty(request.getAutoGenSnOff())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (AUTO_GEN_SERIAL_NUMBER = :autoGenSnScreen) ");
-            }
-
-            if(!isNullorEmpty(request.getAutoGenSnInterface())){
-                if(!isNullorEmpty(request.getAutoGenSnOff()) || !isNullorEmpty(request.getAutoGenSnScreen())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (AUTO_GEN_SERIAL_NUMBER = :autoGenSnInterface) ");
-            }
-
-            sql.append(" ) ");
-        }
-
-        if(!isNullorEmpty(request.getSoftwareTypeCsc()) || !isNullorEmpty(request.getSoftwareTypeCsci()) || !isNullorEmpty(request.getSoftwareTypeNa())){
-            sql.append(" AND (");
-            if(!isNullorEmpty(request.getSoftwareTypeCsc())){
-                sql.append(" (SOFTWARE_TYPE = :softwareTypeCsc) ");
-            }
-
-            if(!isNullorEmpty(request.getSoftwareTypeCsci())){
-                if(!isNullorEmpty(request.getSoftwareTypeCsc())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (SOFTWARE_TYPE = :softwareTypeCsci) ");
-            }
-
-            if(!isNullorEmpty(request.getSoftwareTypeNa())){
-                if(!isNullorEmpty(request.getSoftwareTypeCsci()) || !isNullorEmpty(request.getSoftwareTypeCsc())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (SOFTWARE_TYPE = :softwareTypeNa) ");
-            }
-
-            sql.append(" ) ");
-        }
-
-        if(!isNullorEmpty(request.getItemTypeEng()) || !isNullorEmpty(request.getItemTypeManf()) || !isNullorEmpty(request.getItemTypePhantom()) || !isNullorEmpty(request.getItemTypeRepair())){
-            sql.append(" AND (");
-            if(!isNullorEmpty(request.getItemTypeEng())){
-                sql.append(" (ITEM_TYPE = :itemTypeEng) ");
-            }
-
-            if(!isNullorEmpty(request.getItemTypeManf())){
-                if(!isNullorEmpty(request.getItemTypeEng())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (ITEM_TYPE = :itemTypeManf) ");
-            }
-
-            if(!isNullorEmpty(request.getItemTypePhantom())){
-                if(!isNullorEmpty(request.getItemTypeEng()) || !isNullorEmpty(request.getItemTypeManf())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (ITEM_TYPE = :itemTypePhantom) ");
-            }
-
-            if(!isNullorEmpty(request.getItemTypeRepair())){
-                if(!isNullorEmpty(request.getItemTypeEng()) || !isNullorEmpty(request.getItemTypeManf()) || !isNullorEmpty(request.getItemTypePhantom())){
-                    sql.append(" OR ");
-                }
-                sql.append(" (ITEM_TYPE = :itemTypeRepair) ");
-            }
-
-            sql.append(" ) ");
-        }
-
-        if(!isNullorEmpty(request.getEndingSerialNumber())){
-             if(request.getEndingSerialNumber().contains("_") || request.getEndingSerialNumber().contains("%")){
-                sql.append(" AND (ENDING_SERIAL_NUMBER like :endingSerialNumber) ");
-            }
-            else{
-                sql.append(" AND (ENDING_SERIAL_NUMBER = :endingSerialNumber) ");
-            }
-        }
-
-        if(!isNull(request.getLifeCycleDuration())){
-            sql.append(" AND (LIFE_CYCLE_DURATION = :lifeCycleDuration) ");
-        }
-
-        if(!isNullorEmpty(request.getTimeControlledItem())){
-            sql.append(" AND (TIME_CONTROLLED_ITEM = :timeControlledItem) ");
-        }
-
-        if(!isNullorEmpty(request.getSoftwareRequired())){
-            sql.append(" AND (SOFTWARE_REQUIRED = :softwareRequired) ");
-        }
-
-        if(!isNullorEmpty(request.getHazmatControlled())){
-            sql.append(" AND (HAZMAT_CONTROLLED = :hazmatControlled) ");
-        }
-
-        if(!isNullorEmpty(request.getMsdsNumber())){
-             if(request.getMsdsNumber().contains("_") || request.getMsdsNumber().contains("%")){
-                sql.append(" AND (MSDS_NUMBER like :msdsNumber) ");
-            }
-            else{
-                sql.append(" AND (MSDS_NUMBER = :msdsNumber) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getNationalStockNumber())){
-             if(request.getNationalStockNumber().contains("_") || request.getNationalStockNumber().contains("%")){
-                sql.append(" AND (NATIONAL_STOCK_NUMBER like :nationalStockNumber) ");
-            }
-            else{
-                sql.append(" AND (NATIONAL_STOCK_NUMBER = :nationalStockNumber) ");
-            }
-        }
-
-        if(!isNullorEmpty(request.getPartIsOnHold())){
-            sql.append(" AND (PART_IS_ON_HOLD = :partIsOnHold) ");
-        }
-
-        if(!isNullorEmpty(request.getCotsItem())){
-            sql.append(" AND (COTS_ITEM = :cotsItem) ");
-        }
-
-        if(!isNullorEmpty(request.getLineReplaceableUnit())){
-            sql.append(" AND (LINE_REPLACEABLE_UNIT = :lineRelaceableUnit) ");
-        }
-
-        if(!isNullorEmpty(request.getSupplierPartNumber()) || !isNullorEmpty(request.getMfgPartNumber())){
-            sql.append(" AND G_ITEM_MASTER.PART_NUMBER IN\n" +
-                            "  (SELECT PART_NUMBER\n" +
-                            "   FROM G_ALT_ITEM\n" +
-                            "      WHERE (BUSINESS_UNIT IN (:businessUnitList))\n" +
-                            "        AND (R_STATUS = 'A') \n ");
-                    if(!isNullorEmpty(request.getSupplierPartNumber())){
-                        if(request.getSupplierPartNumber().contains("%") || request.getSupplierPartNumber().contains("_")){
-                            sql.append(" AND (SUPPLIER_PART_NUMBER like :supplierPartNumber)\n");
-                        }
-                        else{
-                            sql.append(" AND (SUPPLIER_PART_NUMBER = :supplierPartNumber)\n");
-                        }
-                    }
-
-                    if(!isNullorEmpty(request.getMfgPartNumber())){
-                        if(request.getMfgPartNumber().contains("%") || request.getMfgPartNumber().contains("_")){
-                            sql.append(" AND (MFG_PART_NUMBER like :mfgPartNumber)\n");
-                        }
-                        else{
-                            sql.append(" AND (MFG_PART_NUMBER = :mfgPartNumber)\n");
-                        }
-                    }
-                    sql.append(")\n");
-        }
-
-        if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId()) || !isNullorEmpty(request.getEmailReceipt())){
-             sql.append(" AND MODEL_NUMBER IN (SELECT MODEL_NUMBER FROM G_MODEL_TO_LOGINID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
-                if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId())){
-                    if(request.getEndUsePartModelNumberLoginId().contains("%") || request.getEndUsePartModelNumberLoginId().contains("_")){
-                        sql.append(" AND (LOGINID like :endUsePartModelNumberLoginId)\n");
-                    }
-                    else{
-                        sql.append(" AND (LOGINID = :endUsePartModelNumberLoginId)\n");
-                    }
-                }
-
-                if(!isNullorEmpty(request.getEmailReceipt())){
-                    sql.append(" AND (EMAIL_RECIPIENT = :emailRecipient)\n");
-                }
-
-                sql.append(" ) ");
-        }
-        if(!isNullorEmpty(request.getTemperatureControlledItem())){
-            sql.append(" AND (TEMPERATURE_CONTROLLED_ITEM = :temperatureControlledItem)\n");
-        }
-
-        if(!isNullorEmpty(request.getCureType())){
-            sql.append(" AND (CURE_TYPE = :cureType)\n");
-        }
-
-        if(!isNullorEmpty(request.getRiPlanningRequired())){
-            sql.append(" AND (RI_PLANNING_REQUIRED = :riPlanningRequired)\n");
-        }
-
-        if(!isNull(request.getShelfLifeWip())) {
-            sql.append(" AND (SHELF_LIFE_DAYS_WIP = :shelfLifeWip)\n");
-        }
-
-        if(!isNull(request.getRoomLifeMinutes())) {
-            sql.append(" AND (ROOM_LIFE_MINUTES = :roomLifeMinutes)\n");
-        }
-
-        if(!isNull(request.getCoolerLifeMinutes())) {
-            sql.append(" AND (COOLER_LIFE_MINUTES = :coolerLifeMinutes)\n");
-        }
-
-        if(!isNull(request.getRequalificationLimit())) {
-            sql.append(" AND (REQUALIFICATION_LIMIT = :requalificationLimit)\n");
-        }
-
-        if(!isNull(request.getRouteNumber())) {
-            sql.append(" AND (ROUTE_NUMBER = :routeNumber)\n");
-        }
-
-        if (!isNull(request.getPartStdCost())) {
-            sql.append(" AND (PART_STD_COST = :partStdCost)\n");
-        }
-
-        if (!isNullorEmpty(request.getUnitOfMeasure())) {
-            if (request.getUnitOfMeasure().contains("_") || request.getUnitOfMeasure().contains("%")) {
-                sql.append(" AND (UNIT_OF_MEASURE like :unitOfMeasure)\n");
-            } else {
-                sql.append(" AND (UNIT_OF_MEASURE = :unitOfMeasure)\n");
-            }
-        }
-
-        if(!isNullorEmpty(request.getIntervalControlledItem())){
-            sql.append(" AND (INTERVAL_CONTROLLED_ITEM = :intervalControlledItem) ");
-        }
-
-        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
-            sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
-        }
-
-        if(!isNull(request.getMatHandlingLifeMinutes())) {
-            sql.append(" AND (MAT_HANDLING_LIFE_MINUTES = :matHandlingLifeMinutes)\n");
-        }
-
-        if(!isNullorEmpty(request.getSegmentName())){
-            if(request.getSegmentName().contains("_") || request.getSegmentName().contains("%")){
-                sql.append(" AND (G_UI_ELEMENTS.LABEL like :segmentName) ");
-            }
-            else{
-                sql.append(" AND (G_UI_ELEMENTS.LABEL = :segmentName) ");
-            }
-        }
-
-        if(!isNull(request.getHandlingLifeMinutes())) {
-            sql.append(" AND (G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES = :handlingLifeMinutes)\n");
-        }
-
-        if(!isNull(request.getStorageLifeDays())) {
-            sql.append(" AND (G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS = :storageLifeDays)\n");
-        }
-
-        sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        if(limit > 0L) {
-            query.setMaxResults(limit);
-        }
-        if(!isNullorEmpty(request.getSuppressMatAllocToHost())) {
-            query.setParameter("suppressMatAllocToHost",request.getSuppressMatAllocToHost());
-        }
-        if(!isNullorEmpty(request.getRStatus())){
-            query.setParameter("RStatus", request.getRStatus());
-        }
-        if(!isNullorEmpty(request.getPartNumber())){
-            query.setParameter("partNumber", request.getPartNumber());
-        }
-        if(!isNullorEmpty(request.getPartRevision())){
-            query.setParameter("partRevision", request.getPartRevision());
-        }
-        if(!isNullorEmpty(request.getPartDesc())){
-            query.setParameter("partDesc", request.getPartDesc());
-        }
-        if(!isNullorEmpty(request.getCommRefNum())){
-            query.setParameter("commRefNum", request.getCommRefNum());
-        }
-        if(!isNullorEmpty(request.getClassCode())){
-            query.setParameter("classCode", request.getClassCode());
-        }
-        if(!isNullorEmpty(request.getInvCode())){
-            query.setParameter("invCode", request.getInvCode());
-        }
-        if(!isNullorEmpty(request.getPartGroup())){
-            query.setParameter("partGroup", request.getPartGroup());
-        }
-        if(!isNullorEmpty(request.getFactoryCode())){
-            query.setParameter("factoryCode", request.getFactoryCode());
-        }
-        if(!isNullorEmpty(request.getPartBuyer())){
-            query.setParameter("partBuyer", request.getPartBuyer());
-        }
-        if(!isNullorEmpty(request.getPartPlanner())){
-            query.setParameter("partPlanner", request.getPartPlanner());
-        }
-        if(!isNullorEmpty(request.getProdGroup())){
-            query.setParameter("prodGroup", request.getProdGroup());
-        }
-        if(!isNullorEmpty(request.getProductSubgroup())){
-            query.setParameter("prodSubgroup", request.getProductSubgroup());
-        }
-        if(!isNullorEmpty(request.getRouteCodeSn())){
-            query.setParameter("routeCodeSn", request.getRouteCodeSn());
-        }
-        if(!isNullorEmpty(request.getCountryCode())){
-            query.setParameter("countryCode", request.getCountryCode());
-        }
-        if(!isNull(request.getShelfLife())){
-            query.setParameter("shelfLife", request.getShelfLife());
-        }
-        if(!isNullorEmpty(request.getPatternNumber())){
-            query.setParameter("patternNumber", request.getPatternNumber());
-        }
-        if(!isNullorEmpty(request.getTariffCode())){
-            query.setParameter("tariffCode", request.getTariffCode());
-        }
-        if(!isNullorEmpty(request.getPartCriticalityCode())){
-            query.setParameter("partCriticalityCode", request.getPartCriticalityCode());
-        }
-        if(!isNullorEmpty(request.getMslLevel())){
-            query.setParameter("mslLevel", request.getMslLevel());
-        }
-        if(!isNullorEmpty(request.getWhoModified())){
-            query.setParameter("whoModified", request.getWhoModified());
-        }
-        if(!isNullorEmpty(request.getAllowSnSpecialChars())){
-            query.setParameter("allowSnSpecialChars", request.getAllowSnSpecialChars());
-        }
-        if(!isNullorEmpty(request.getTraceBySerialNumber())){
-            query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
-        }
-        if(!isNullorEmpty(request.getTraceByLotCode())){
-            query.setParameter("traceByLotCode", request.getTraceByLotCode());
-        }
-        if(!isNullorEmpty(request.getTraceByDateCode())){
-            query.setParameter("traceByDateCode", request.getTraceByDateCode());
-        }
-        if(!isNullorEmpty(request.getTraceByReceiverNumber())){
-            query.setParameter("traceByReceiverNumber", request.getTraceByReceiverNumber());
-        }
-        if(!isNullorEmpty(request.getTraceByHeatCode())){
-            query.setParameter("traceByHeatCode", request.getTraceByHeatCode());
-        }
-        if(!isNullorEmpty(request.getTraceByTraceCode())){
-            query.setParameter("traceByTraceCode", request.getTraceByTraceCode());
-        }
-        if(!isNullorEmpty(request.getTraceByWorkOrder())){
-            query.setParameter("traceByWorkOrder", request.getTraceByWorkOrder());
-        }
-        if(!isNullorEmpty(request.getTraceByUid())){
-            query.setParameter("traceByUid", request.getTraceByUid());
-        }
-        if(!isNullorEmpty(request.getTraceByInventoryItemNumber())) {
-            query.setParameter( "traceByInventoryItemNumber", request.getTraceByInventoryItemNumber());
-        }
-        if(!isNullorEmpty(request.getModelNumber())){
-            query.setParameter("modelNumber", request.getModelNumber());
-        }
-        if(!isNullorEmpty(request.getDesignAuthority())){
-            query.setParameter("designAuthority", request.getDesignAuthority());
-        }
-        if(!isNullorEmpty(request.getItemBuy())){
-            query.setParameter("itemBuy", request.getItemBuy());
-        }
-        if(!isNullorEmpty(request.getItemMake())){
-            query.setParameter("itemMake", request.getItemMake());
-        }
-        if(!isNullorEmpty(request.getItemCfeGfe())){
-            query.setParameter("itemCfeGfe", request.getItemCfeGfe());
-        }
-        if(!isNullorEmpty(request.getInspRequired())){
-            query.setParameter("inspRequired", request.getInspRequired());
-        }
-        if(!isNullorEmpty(request.getRiPlanningRequired())){
-            query.setParameter("riPlanningRequired", request.getRiPlanningRequired());
-        }
-        if(!isNullorEmpty(request.getAppliesToFracas())){
-            query.setParameter("appliesToFracas", request.getAppliesToFracas());
-        }
-        if(!isNullorEmpty(request.getConfigurationRequired())){
-            query.setParameter("configurationRequired", request.getConfigurationRequired());
-        }
-        if(!isNullorEmpty(request.getPrvntWoCloseOpenIp())){
-            query.setParameter("prvntWoCloseOpenIp", request.getPrvntWoCloseOpenIp());
-        }
-        if(!isNullorEmpty(request.getPrvntWoCloseOpenNc())){
-            query.setParameter("prvntWoCloseOpenNc", request.getPrvntWoCloseOpenNc());
-        }
-        if(!isNullorEmpty(request.getPrvntWoCloseMissingConfig())){
-            query.setParameter("prvntWoCloseMissingConfig", request.getPrvntWoCloseMissingConfig());
-        }
-        if(!isNullorEmpty(request.getPrvntWoCloseIncompConfig())){
-            query.setParameter("prvntWoCloseIncompConfig", request.getPrvntWoCloseIncompConfig());
-        }
-        if(!isNullorEmpty(request.getPrvntWoCloseDeviceConfig())){
-            query.setParameter("prvntWoCloseDeviceConfig", request.getPrvntWoCloseDeviceConfig());
-        }
-        if(!isNullorEmpty(request.getPrvntWoCloseRoutedQty())){
-            query.setParameter("prvntWoCloseRoutedQty", request.getPrvntWoCloseRoutedQty());
-        }
-        if(!isNullorEmpty(request.getProprietary())){
-            query.setParameter("proprietary", request.getProprietary());
-        }
-        if(!isNullorEmpty(request.getStartingSerialNumber())){
-            query.setParameter("startingSerialNumber", request.getStartingSerialNumber());
-        }
-        if(!isNullorEmpty(request.getLastSerialNumberUsed())){
-            query.setParameter("lastSerialNumberUsed", request.getLastSerialNumberUsed());
-        }
-        if(!isNullorEmpty(request.getPartFamily())){
-            query.setParameter("partFamily", request.getPartFamily());
-        }
-        if(!isNullorEmpty(request.getDrawingNumber())){
-            query.setParameter("drawingNumber", request.getDrawingNumber());
-        }
-        if(!isNullorEmpty(request.getPromptCustSnInfo())){
-            query.setParameter("promptCustSnInfo", request.getPromptCustSnInfo());
-        }
-        if(!isNullorEmpty(request.getAllowQtyGreaterThanOne())){
-            query.setParameter("allowQtyGreaterThanOne", request.getAllowQtyGreaterThanOne());
-        }
-        if(!isNullorEmpty(request.getManageByAssetNumber())){
-            query.setParameter("manageByAssetNumber", request.getManageByAssetNumber());
-        }
-        if(!isNullorEmpty(request.getExternallyManaged())){
-            query.setParameter("externallyManaged", request.getExternallyManaged());
-        }
-        if(!isNull(request.getReceivingOpportunityCount())){
-            query.setParameter("receivingOpportunityCount", request.getReceivingOpportunityCount());
-        }
-        if(!isNullorEmpty(request.getAutoGenSnInterface())){
-            query.setParameter("autoGenSnInterface", request.getAutoGenSnInterface());
-        }
-        if(!isNullorEmpty(request.getAutoGenSnOff())){
-            query.setParameter("autoGenSnOff", request.getAutoGenSnOff());
-        }
-        if(!isNullorEmpty(request.getAutoGenSnScreen())){
-            query.setParameter("autoGenSnScreen", request.getAutoGenSnScreen());
-        }
-        if(!isNullorEmpty(request.getSoftwareTypeCsc())){
-            query.setParameter("softwareTypeCsc", request.getSoftwareTypeCsc());
-        }
-        if(!isNullorEmpty(request.getSoftwareTypeCsci())){
-            query.setParameter("softwareTypeCsci", request.getSoftwareTypeCsci());
-        }
-        if(!isNullorEmpty(request.getSoftwareTypeNa())){
-            query.setParameter("softwareTypeNa", request.getSoftwareTypeNa());
-        }
-        if(!isNullorEmpty(request.getItemTypeEng())){
-            query.setParameter("itemTypeEng", request.getItemTypeEng());
-        }
-        if(!isNullorEmpty(request.getItemTypeManf())){
-            query.setParameter("itemTypeManf", request.getItemTypeManf());
-        }
-        if(!isNullorEmpty(request.getItemTypePhantom())){
-            query.setParameter("itemTypePhantom", request.getItemTypePhantom());
-        }
-        if(!isNullorEmpty(request.getItemTypeRepair())){
-            query.setParameter("itemTypeRepair", request.getItemTypeRepair());
-        }
-        if(!isNullorEmpty(request.getEndingSerialNumber())){
-            query.setParameter("endingSerialNumber", request.getEndingSerialNumber());
-        }
-        if(!isNullorEmpty(request.getTraceByShelfLife())){
-            query.setParameter("traceByShelfLife", request.getTraceByShelfLife());
-        }
-        if(!isNull(request.getLifeCycleDuration())){
-            query.setParameter("lifeCycleDuration", request.getLifeCycleDuration());
-        }
-        if(!isNullorEmpty(request.getTimeControlledItem())){
-            query.setParameter("timeControlledItem", request.getTimeControlledItem());
-        }
-        if(!isNullorEmpty(request.getSoftwareRequired())){
-            query.setParameter("softwareRequired", request.getSoftwareRequired());
-        }
-        if(!isNullorEmpty(request.getHazmatControlled())){
-            query.setParameter("hazmatControlled", request.getHazmatControlled());
-        }
-        if(!isNullorEmpty(request.getMsdsNumber())){
-            query.setParameter("msdsNumber", request.getMsdsNumber());
-        }
-        if(!isNullorEmpty(request.getNationalStockNumber())){
-            query.setParameter("nationalStockNumber", request.getNationalStockNumber());
-        }
-        if(!isNullorEmpty(request.getPartIsOnHold())){
-            query.setParameter("partIsOnHold", request.getPartIsOnHold());
-        }
-        if(!isNullorEmpty(request.getCotsItem())){
-            query.setParameter("cotsItem", request.getCotsItem());
-        }
-        if(!isNullorEmpty(request.getLineReplaceableUnit())){
-            query.setParameter("lineRelaceableUnit", request.getLineReplaceableUnit());
-        }
-        if(!isNullorEmpty(request.getSupplierPartNumber())){
-            query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
-        }
-        if(!isNullorEmpty(request.getMfgPartNumber())){
-            query.setParameter("mfgPartNumber", request.getMfgPartNumber());
-        }
-        if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId())){
-            query.setParameter("endUsePartModelNumberLoginId", request.getEndUsePartModelNumberLoginId());
-        }
-        if(!isNullorEmpty(request.getEmailReceipt())){
-            query.setParameter("emailRecipient", request.getEmailReceipt());
-        }
-        if(request.getDateModifiedFrom() != null){
-            query.setParameter( "dateModifiedFrom", request.getDateModifiedFrom());
-        }
-        if(request.getDateModifiedTo() != null){
-            query.setParameter( "dateModifiedTo",  dateUtils.addDay(request.getDateModifiedTo(), 1));
-        }
-
-        query.setParameterList("businessUnitList", businessUnitList);
-        if(!isNullorEmpty(request.getTemperatureControlledItem())){
-            query.setParameter( "temperatureControlledItem",  request.getTemperatureControlledItem());
-        }
-
-        if(!isNullorEmpty(request.getCureType())){
-            query.setParameter( "cureType",  request.getCureType());
-        }
-
-        if(!isNull(request.getShelfLifeWip())) {
-            query.setParameter( "shelfLifeWip",  request.getShelfLifeWip());
-        }
-
-        if(!isNull(request.getRoomLifeMinutes())) {
-            query.setParameter( "roomLifeMinutes",  request.getRoomLifeMinutes());
-        }
-
-        if(!isNull(request.getCoolerLifeMinutes())) {
-            query.setParameter( "coolerLifeMinutes",  request.getCoolerLifeMinutes());
-        }
-
-        if(!isNull(request.getRequalificationLimit())) {
-            query.setParameter( "requalificationLimit",  request.getRequalificationLimit());
-        }
-
-        if(!isNull(request.getRouteNumber())) {
-            query.setParameter( "routeNumber",  request.getRouteNumber());
-        }
-
-        if (!isNull(request.getPartStdCost())) {
-            query.setParameter( "partStdCost",  request.getPartStdCost());
-        }
-
-        if (!isNullorEmpty(request.getUnitOfMeasure())) {
-            query.setParameter( "unitOfMeasure",  request.getUnitOfMeasure());
-        }
-
-        if(!isNullorEmpty(request.getIntervalControlledItem())){
-            query.setParameter( "intervalControlledItem", request.getIntervalControlledItem());
-        }
-
-        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
-            query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
-        }
-
-        if(!isNull(request.getMatHandlingLifeMinutes())) {
-            query.setParameter( "matHandlingLifeMinutes",  request.getMatHandlingLifeMinutes());
-        }
-
-        if(!isNullorEmpty(request.getSegmentName())){
-            query.setParameter( "segmentName", request.getSegmentName());
-        }
-
-        if(!isNull(request.getHandlingLifeMinutes())) {
-            query.setParameter( "handlingLifeMinutes",  request.getHandlingLifeMinutes());
-        }
-
-        if(!isNull(request.getStorageLifeDays())) {
-            query.setParameter( "storageLifeDays",  request.getStorageLifeDays());
-        }
-
-//        query.setParameter("rStatus", request.getrStatus());
-
-        List<Object[]> resultList = query.list();
-
-        List<GetItemMasterQueryResponseObject> itemMasterList = new ArrayList<>();
-        for(Object[] element: resultList){
-            GetItemMasterQueryResponseObject record = new GetItemMasterQueryResponseObject(element);
-            itemMasterList.add(record);
-        }
-
-        return itemMasterList;
-    }
 
     @Transactional
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
@@ -3631,27 +3354,6 @@ public class ItemDAO extends BaseDAO {
         return querySingle(GPnToOperation.class, conditions);
     }
 
-    @Transactional
-    public void createOrUpdateGPnToOperationRecord(GPnToOperation gPnToOperation, boolean isNew) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-
-        try {
-            if (isNew) {
-                session.save(gPnToOperation);
-            } else {
-                session.update(gPnToOperation);
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }
-    }
-
     public void deleteGPnToOperationRecord(GPnToOperation gPnToOperation) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -3665,30 +3367,6 @@ public class ItemDAO extends BaseDAO {
             tx.rollback();
             session.close();
             throw e;
-        }
-    }
-
-    public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(10000);
-
-            for(GItemMaster gItemMaster: itemMasterList){
-                session.update(gItemMaster);
-            }
-
-            tx.commit();
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            if (session != null) {
-                session.close();
-            }
         }
     }
 
@@ -3851,7 +3529,7 @@ public class ItemDAO extends BaseDAO {
            if(req.getCureStepOrder() != null) {
                sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
            }
-           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT \n ");
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT AND lw.UL_REV = up.UL_REV  \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -4339,7 +4017,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, String bomConfigId, String businessUnit) {
         List<QueryCondition>  conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -4369,7 +4047,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llComponentBomConfigId) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", llUlsn));
@@ -4520,7 +4198,7 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public List<SnBomLower> getSnBomLowersWithSameLLMatch(long llUlsn, BigDecimal ulRev, String llPartNumber,
                                                           BigDecimal llOrder, String businessUnit, Long hostItemId,
                                                           String llComponentBomConfigId) {
@@ -4888,6 +4566,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("RS.LIFE_USE, \n");
         sql.append("RS.WHO_MODIFIED, \n");
         sql.append("RS.DATE_MODIFIED, \n");
+        sql.append("RS.REVISION, \n");
         sql.append("UE.LABEL, \n");
         sql.append("UE.ELEMENT_TYPE, \n");
         sql.append("UE.SEGMENT_STYLE, \n");
@@ -4991,4 +4670,1379 @@ public class ItemDAO extends BaseDAO {
 
         return result;
     }
+
+    @Transactional
+    public List<GItemMasterAuditDTO> getGItemMasterAuditList(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GItemMasterAuditDTO> criteriaQuery = builder.createQuery(GItemMasterAuditDTO.class);
+        Root<GItemMasterAudit> auditRoot = criteriaQuery.from(GItemMasterAudit.class);
+        Root<GItemMasterExtAudit> extAuditRoot = criteriaQuery.from(GItemMasterExtAudit.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(auditRoot.get(EnumTypes.FIELD_NAME.PART_NUMBER.getValue()), partNumber));
+        predicates.add(builder.equal(auditRoot.get(EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue()), businessUnit));
+        predicates.add(builder.equal(auditRoot.get("GItemMasterAuditPk"), extAuditRoot.get("GItemMasterAuditPk")));
+
+        criteriaQuery.multiselect(auditRoot, extAuditRoot)
+                .where(builder.and(predicates.toArray(Predicate[]::new)))
+                .orderBy(builder.asc(auditRoot.get(EnumTypes.FIELD_NAME.REVISION.getValue())));
+
+        return session.createQuery(criteriaQuery).getResultList();
+    }
+
+
+    @Transactional
+    public List<GPnToOperationAudit> getPnToOperationAuditList(String businessUnit, String partNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue(), businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, EnumTypes.FIELD_NAME.PART_NUMBER.getValue(), partNumber));
+        return queryList(GPnToOperationAudit.class, conditions);
+    }
+
+
+    @Transactional
+    public Map<Long, List<GetItemMasterQueryResponseObject>> getItemMasterQueryResultWithPagination(GetItemMasterQueryRequestDTO request, List<String> businessUnitList, String loginId) {
+        StringBuilder sql = new StringBuilder(2048);
+        ObjectMapper objectMapper = new ObjectMapper();
+        String sortSelector = "";
+        String sortOrder = "";
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        Long totalCount = 0L;
+        String lockString = "";
+        String filterString = "";
+        String currentDate = "";
+        Map<String, String> loadOptions = request.getLoadOptions();
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        }else{
+            currentDate = "SYSDATE";
+        }
+
+        if(loadOptions.containsKey("sort")){
+            String sortOptionsString = loadOptions.get("sort");
+            try {
+                JsonNode rootNode = objectMapper.readTree(sortOptionsString);
+
+                if (rootNode.isArray() && rootNode.size() > 0) {
+                    JsonNode firstElement = rootNode.get(0);
+
+                    sortSelector = firstElement.get("selector").asText();
+                    boolean desc = firstElement.get("desc").asBoolean();
+                    if(desc){
+                        sortOrder = "DESC";
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        if(loadOptions.containsKey("filter")){
+            try{
+                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
+                filterString = parseFilterOptionsToSqlString(rootNode);
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }
+
+        Map<Long, List<GetItemMasterQueryResponseObject>> resultMap = new HashMap<>();
+        sql.append("WITH LoginCountryCodes AS (\n" +
+                "    SELECT COUNTRY_CODE \n" +
+                "    FROM AC_ID_COUNTRY_CODE_REL "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId -- Replace with parameter :loginId ORA\n" +
+                "),");
+
+        sql.append("BusinessUnits AS (\n" +
+                "    SELECT DISTINCT BUSINESS_UNIT \n" +
+                "    FROM G_BUSINESS_UNIT "+lockString+"\n" +
+                "    WHERE BUSINESS_UNIT IN (:businessUnitList) -- Replace with parameter :sessionBusinessUnits \n" +
+                "),");
+
+        sql.append("ItemMasterInfo AS (\n" +
+                "    SELECT \n" +
+                "        PART_NUMBER,\n" +
+                "        COUNTRY_CODE,\n" +
+                "        PROPRIETARY,\n" +
+                "        CASE \n" +
+                "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0\n" +
+                "            ELSE 1\n" +
+                "        END AS HAS_COUNTRY_CODE\n" +
+                "    FROM G_ITEM_MASTER "+lockString+"\n" +
+                "    WHERE PART_NUMBER IN (SELECT PART_NUMBER FROM AM_AUDIT_TO_PN "+lockString+" WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+"))\n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
+                "),");
+
+        sql.append("ExportLicenses AS (\n" +
+                "    SELECT DISTINCT\n" +
+                "        EL.EXPORT_LICENSE,\n" +
+                "        ELD.PART_NUMBER,\n" +
+                "        ELD.COUNTRY_CODE,\n" +
+                "        EL.EXPORT_DATE_VALID,\n" +
+                "        ELD.PERMISSION,\n" +
+                "        ELD.RECORD_TYPE,\n" +
+                "        ELD.LOGINID,\n" +
+                "        CASE \n" +
+                "            WHEN ELD.PART_NUMBER IS NULL OR ELD.PART_NUMBER = '' THEN 1 -- Global license\n" +
+                "            ELSE 0 -- Specific license\n" +
+                "        END AS IS_GLOBAL_LICENSE\n" +
+                "    FROM AC_EXPORT_LICENSE EL "+lockString+"\n" +
+                "    LEFT JOIN AC_EXPORT_LICENSE_DETAIL ELD "+lockString+" ON (ELD.BUSINESS_UNIT = EL.BUSINESS_UNIT AND ELD.ELSN = EL.ELSN)\n" +
+                "    WHERE EL.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
+                "    AND EL.R_STATUS = 'A'\n" +
+                "    AND EL.IS_LICENSE_DELETED = 'F'\n" +
+                "    AND EL.EXPORT_DATE_VALID >= "+currentDate+"\n" +
+                "),");
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("ExportControlActive AS (\n" +
+                    "    SELECT TOP 1 CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+                    "    FROM G_SETUP "+lockString+"\n" +
+                    "    ORDER BY GSETUP_SN DESC\n" +
+                    "\n" +
+                    "),");
+        }else{
+            sql.append("ExportControlActive AS (\n" +
+                    "    SELECT CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+                    "    FROM G_SETUP "+lockString+"\n" +
+                    "    WHERE ROWNUM = 1\n"+
+                    "    ORDER BY GSETUP_SN DESC\n" +
+                    "\n" +
+                    "),");
+
+        }
+
+        sql.append("SecurityGroupInfo AS (\n" +
+                "    SELECT \n" +
+                "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS\n" +
+                "    FROM AC_SECURITY_GROUP "+lockString+"\n" +
+                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL "+lockString+" WHERE LOGINID = :loginId) -- Replace with parameter :userSecurityGroups\n" +
+                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
+                "),");
+
+        sql.append("FinalResults AS (");
+        sql.append("SELECT DISTINCT \n");
+        int cnt = getGItemMasterFields(sql);
+        logger.debug(cnt + " GItemMasterFields.");
+        sql.append(", \n");
+        int cnt2 = getGItemMasterExtFields(sql);
+        logger.debug(cnt2 + " GItemMasterExtFields.");
+        sql.append(" \n");
+
+        sql.append("FROM G_ITEM_MASTER "+lockString+"");
+        sql.append("LEFT JOIN G_ITEM_MASTER_EXT "+lockString+" ON (G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK = G_ITEM_MASTER.G_ITEM_MASTER_PK) \n");
+        sql.append("LEFT JOIN ItemMasterInfo IMI "+lockString+" ON (G_ITEM_MASTER.PART_NUMBER = IMI.PART_NUMBER) \n");
+
+        if (!isNullorEmpty(request.getSegmentName())) {
+            sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+            sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+            sql.append("AND G_ITEM_MASTER_REL_SEGMENT.R_STATUS = 'A' \n");
+            sql.append("LEFT JOIN G_UI_ELEMENTS ON G_UI_ELEMENTS.ELEMENT_ID = G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID \n");
+            sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = G_ITEM_MASTER_REL_SEGMENT.ORIG_BUSINESS_UNIT \n");
+        }
+        sql.append("CROSS APPLY ExportControlActive ECA "+lockString+"");
+
+        sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
+        sql.append("  AND (G_ITEM_MASTER.R_STATUS = :RStatus) ");
+        if(!isNullorEmpty(request.getPartNumber())){
+            if(request.getPartNumber().contains("%")){
+                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER like :partNumber) ");
+            }
+            else{
+                sql.append(" AND (G_ITEM_MASTER.PART_NUMBER = :partNumber) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getSuppressMatAllocToHost())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST = :suppressMatAllocToHost) ");
+        }
+        if(!isNullorEmpty(request.getPartRevision())){
+            if(request.getPartRevision().contains("_") || request.getPartRevision().contains("%")){
+                sql.append(" AND (PART_REVISION like :partRevision) ");
+            }
+            else{
+                sql.append(" AND (PART_REVISION = :partRevision) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPartDesc())){
+            if(request.getPartDesc().contains("_") || request.getPartDesc().contains("%")){
+                sql.append(" AND (PART_DESC like :partDesc) ");
+            }
+            else{
+                sql.append(" AND (PART_DESC = :partDesc) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getCommRefNum())){
+            if(request.getCommRefNum().contains("_") || request.getCommRefNum().contains("%")){
+                sql.append(" AND (COMM_REF_NUM like :commRefNum) ");
+            }
+            else{
+                sql.append(" AND (COMM_REF_NUM = :commRefNum) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getClassCode())){
+            if(request.getClassCode().contains("_") || request.getClassCode().contains("%")){
+                sql.append(" AND (CLASS_CODE like :classCode) ");
+            }
+            else{
+                sql.append(" AND (CLASS_CODE = :classCode) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getInvCode())){
+            if(request.getInvCode().contains("_") || request.getInvCode().contains("%")){
+                sql.append(" AND (INV_CODE like :invCode) ");
+            }
+            else{
+                sql.append(" AND (INV_CODE = :invCode) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPartGroup())){
+            if(request.getPartGroup().contains("_") || request.getPartGroup().contains("%")){
+                sql.append(" AND (PART_GROUP like :partGroup) ");
+            }
+            else{
+                sql.append(" AND (PART_GROUP = :partGroup) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getFactoryCode())){
+            if(request.getFactoryCode().contains("_") || request.getFactoryCode().contains("%")){
+                sql.append(" AND (FACTORY_CODE like :factoryCode) ");
+            }
+            else{
+                sql.append(" AND (FACTORY_CODE = :factoryCode) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPartBuyer())){
+            if(request.getPartBuyer().contains("_") || request.getPartBuyer().contains("%")){
+                sql.append(" AND (PART_BUYER like :partBuyer) ");
+            }
+            else{
+                sql.append(" AND (PART_BUYER = :partBuyer) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPartPlanner())){
+            if(request.getPartPlanner().contains("_") || request.getPartPlanner().contains("%")){
+                sql.append(" AND (PART_PLANNER like :partPlanner) ");
+            }
+            else{
+                sql.append(" AND (PART_PLANNER = :partPlanner) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getProdGroup())){
+            if(request.getProdGroup().contains("_") || request.getProdGroup().contains("%")){
+                sql.append(" AND (PROD_GROUP like :prodGroup) ");
+            }
+            else{
+                sql.append(" AND (PROD_GROUP = :prodGroup) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getProductSubgroup())){
+            if(request.getProductSubgroup().contains("_") || request.getProductSubgroup().contains("%")){
+                sql.append(" AND (PRODUCT_SUBGROUP like :prodSubgroup) ");
+            }
+            else{
+                sql.append(" AND (PRODUCT_SUBGROUP = :prodSubgroup) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getRouteCodeSn())){
+            if(request.getRouteCodeSn().contains("_") || request.getRouteCodeSn().contains("%")){
+                sql.append(" AND (ROUTE_CODE_SN like :routeCodeSn) ");
+            }
+            else{
+                sql.append(" AND (ROUTE_CODE_SN = :routeCodeSn) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getCountryCode())){
+            if(request.getCountryCode().contains("_") || request.getCountryCode().contains("%")){
+                sql.append(" AND (COUNTRY_CODE like :countryCode) ");
+            }
+            else{
+                sql.append(" AND (COUNTRY_CODE = :countryCode) ");
+            }
+        }
+
+        if(!isNull(request.getShelfLife())){
+            sql.append(" AND (SHELF_LIFE = :shelfLife) ");
+        }
+
+        if(!isNullorEmpty(request.getPatternNumber())){
+            if(request.getPatternNumber().contains("_") || request.getPatternNumber().contains("%")){
+                sql.append(" AND (PATTERN_NUMBER like :patternNumber) ");
+            }
+            else{
+                sql.append(" AND (PATTERN_NUMBER = :patternNumber) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getTariffCode())){
+            if(request.getTariffCode().contains("_") || request.getTariffCode().contains("%")){
+                sql.append(" AND (TARIFF_CODE like :tariffCode) ");
+            }
+            else{
+                sql.append(" AND (TARIFF_CODE = :tariffCode) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPartCriticalityCode())){
+            if(request.getPartCriticalityCode().contains("_") || request.getPartCriticalityCode().contains("%")){
+                sql.append(" AND (PART_CRITICALITY_CODE like :partCriticalityCode) ");
+            }
+            else{
+                sql.append(" AND (PART_CRITICALITY_CODE = :partCriticalityCode) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getMslLevel())){
+            sql.append(" AND (MSL_LEVEL = :mslLevel) ");
+        }
+
+        if(!isNullorEmpty(request.getWhoModified())){
+            if(request.getWhoModified().contains("_") || request.getWhoModified().contains("%")){
+                sql.append(" AND (WHO_MODIFIED like :whoModified) ");
+            }
+            else{
+                sql.append(" AND (WHO_MODIFIED = :whoModified) ");
+            }
+        }
+
+        if(request.getDateModifiedFrom()!= null){
+            sql.append("         AND (DATE_MODIFIED >= :dateModifiedFrom)\n" );
+        }
+
+        if(request.getDateModifiedTo()!= null) {
+            sql.append("         AND (DATE_MODIFIED <= :dateModifiedTo)\n" );
+        }
+
+        //Date
+
+        if(!isNullorEmpty(request.getAllowSnSpecialChars())){
+            sql.append(" AND (ALLOW_SN_SPECIAL_CHARS = :allowSnSpecialChars) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceBySerialNumber())){
+            sql.append(" AND (TRACE_BY_SERIAL_NUMBER = :traceBySerialNumber) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByLotCode())){
+            sql.append(" AND (TRACE_BY_LOT_CODE = :traceByLotCode) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByDateCode())){
+            sql.append(" AND (TRACE_BY_DATE_CODE = :traceByDateCode) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByReceiverNumber())){
+            sql.append(" AND (TRACE_BY_RECEIVER_NUMBER = :traceByReceiverNumber) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByHeatCode())){
+            sql.append(" AND (TRACE_BY_HEAT_CODE = :traceByHeatCode) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByTraceCode())){
+            sql.append(" AND (TRACE_BY_TRACE_CODE = :traceByTraceCode) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByWorkOrder())){
+            sql.append(" AND (TRACE_BY_WORK_ORDER = :traceByWorkOrder) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByShelfLife())){
+            sql.append(" AND (TRACE_BY_SHELF_LIFE = :traceByShelfLife) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByUid())){
+            sql.append(" AND (TRACE_BY_UID = :traceByUid) ");
+        }
+
+        if(!isNullorEmpty(request.getTraceByInventoryItemNumber())) {
+            sql.append(" AND G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER = :traceByInventoryItemNumber ");
+        }
+
+        if(!isNullorEmpty(request.getModelNumber())){
+            if(request.getModelNumber().contains("_") || request.getModelNumber().contains("%")){
+                sql.append(" AND (MODEL_NUMBER like :modelNumber) ");
+            }
+            else{
+                sql.append(" AND (MODEL_NUMBER = :modelNumber) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getDesignAuthority())){
+            if(request.getDesignAuthority().contains("_") || request.getDesignAuthority().contains("%")){
+                sql.append(" AND (DESIGN_AUTHORITY like :designAuthority) ");
+            }
+            else{
+                sql.append(" AND (DESIGN_AUTHORITY = :designAuthority) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getItemBuy())){
+            sql.append(" AND (ITEM_BUY = :itemBuy) ");
+        }
+
+        if(!isNullorEmpty(request.getItemMake())){
+            sql.append(" AND (ITEM_MAKE = :itemMake) ");
+        }
+
+        if(!isNullorEmpty(request.getItemCfeGfe())){
+            sql.append(" AND (ITEM_CFE_GFE = :itemCfeGfe) ");
+        }
+
+        if(!isNullorEmpty(request.getInspRequired())){
+            sql.append(" AND (INSP_REQUIRED = :inspRequired) ");
+        }
+
+        if(!isNullorEmpty(request.getAppliesToFracas())){
+            sql.append(" AND (APPLIES_TO_FRACAS = :appliesToFracas) ");
+        }
+
+        if(!isNullorEmpty(request.getConfigurationRequired())){
+            sql.append(" AND (CONFIGURATION_REQUIRED = :configurationRequired) ");
+        }
+
+        if(!isNullorEmpty(request.getPrvntWoCloseOpenIp())){
+            sql.append(" AND (PRVNT_WO_CLOSE_OPEN_IP = :prvntWoCloseOpenIp) ");
+        }
+
+        if(!isNullorEmpty(request.getPrvntWoCloseOpenNc())){
+            sql.append(" AND (PRVNT_WO_CLOSE_OPEN_NC = :prvntWoCloseOpenNc) ");
+        }
+
+        if(!isNullorEmpty(request.getPrvntWoCloseMissingConfig())){
+            sql.append(" AND (PRVNT_WO_CLOSE_MISSING_CONFIG = :prvntWoCloseMissingConfig) ");
+        }
+
+        if(!isNullorEmpty(request.getPrvntWoCloseIncompConfig())){
+            sql.append(" AND (PRVNT_WO_CLOSE_INCOMP_CONFIG = :prvntWoCloseIncompConfig) ");
+        }
+
+        if(!isNullorEmpty(request.getPrvntWoCloseDeviceConfig())){
+            sql.append(" AND (PRVNT_WO_CLOSE_DEVICE_CONFIG = :prvntWoCloseDeviceConfig) ");
+        }
+
+        if(!isNullorEmpty(request.getPrvntWoCloseRoutedQty())){
+            sql.append(" AND (PRVNT_WO_CLOSE_ROUTED_QTY = :prvntWoCloseRoutedQty) ");
+        }
+
+        if(!isNullorEmpty(request.getProprietary())){
+            sql.append(" AND (PROPRIETARY = :proprietary) ");
+        }
+
+        if(!isNullorEmpty(request.getStartingSerialNumber())){
+            if(request.getStartingSerialNumber().contains("_") || request.getStartingSerialNumber().contains("%")){
+                sql.append(" AND (STARTING_SERIAL_NUMBER like :startingSerialNumber) ");
+            }
+            else{
+                sql.append(" AND (STARTING_SERIAL_NUMBER = :startingSerialNumber) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getLastSerialNumberUsed())){
+            if(request.getLastSerialNumberUsed().contains("_") || request.getLastSerialNumberUsed().contains("%")){
+                sql.append(" AND (LAST_SERIAL_NUMBER_USED like :lastSerialNumberUsed) ");
+            }
+            else{
+                sql.append(" AND (LAST_SERIAL_NUMBER_USED = :lastSerialNumberUsed) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPartFamily())){
+            if(request.getPartFamily().contains("_") || request.getPartFamily().contains("%")){
+                sql.append(" AND (PART_FAMILY like :partFamily) ");
+            }
+            else{
+                sql.append(" AND (PART_FAMILY = :partFamily) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getDrawingNumber())){
+            if(request.getDrawingNumber().contains("_") || request.getDrawingNumber().contains("%")){
+                sql.append(" AND (DRAWING_NUMBER like :drawingNumber) ");
+            }
+            else{
+                sql.append(" AND (DRAWING_NUMBER = :drawingNumber) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPromptCustSnInfo())){
+            sql.append(" AND (PROMPT_CUST_SN_INFO = :promptCustSnInfo) ");
+        }
+
+        if(!isNullorEmpty(request.getAllowQtyGreaterThanOne())){
+            sql.append(" AND (ALLOW_QTY_GREATER_THAN_ONE = :allowQtyGreaterThanOne) ");
+        }
+
+        if(!isNullorEmpty(request.getManageByAssetNumber())){
+            sql.append(" AND (MANAGE_BY_ASSET_NUMBER = :manageByAssetNumber) ");
+        }
+
+        if(!isNullorEmpty(request.getExternallyManaged())){
+            sql.append(" AND (EXTERNALLY_MANAGED = :externallyManaged) ");
+        }
+
+        if(!isNull(request.getReceivingOpportunityCount())){
+            sql.append(" AND (RECEIVING_OPPORTUNITY_COUNT = :receivingOpportunityCount) ");
+        }
+
+        if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn()) || !isNullorEmpty(request.getSerialNumUniqnessFamily())){
+            sql.append(" AND (");
+            if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'P') ");
+            }
+
+            if(!isNullorEmpty(request.getSerialNumUniqnessSn())){
+                if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'S') ");
+            }
+
+            if(!isNullorEmpty(request.getSerialNumUniqnessFamily())){
+                if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'F') ");
+            }
+            sql.append(" ) ");
+        }
+
+        if(!isNullorEmpty(request.getAutoGenSnOff()) || !isNullorEmpty(request.getAutoGenSnScreen()) || !isNullorEmpty(request.getAutoGenSnInterface())){
+            sql.append(" AND (");
+            if(!isNullorEmpty(request.getAutoGenSnOff())){
+                sql.append(" (AUTO_GEN_SERIAL_NUMBER = :autoGenSnOff) ");
+            }
+
+            if(!isNullorEmpty(request.getAutoGenSnScreen())){
+                if(!isNullorEmpty(request.getAutoGenSnOff())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (AUTO_GEN_SERIAL_NUMBER = :autoGenSnScreen) ");
+            }
+
+            if(!isNullorEmpty(request.getAutoGenSnInterface())){
+                if(!isNullorEmpty(request.getAutoGenSnOff()) || !isNullorEmpty(request.getAutoGenSnScreen())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (AUTO_GEN_SERIAL_NUMBER = :autoGenSnInterface) ");
+            }
+
+            sql.append(" ) ");
+        }
+
+        if(!isNullorEmpty(request.getSoftwareTypeCsc()) || !isNullorEmpty(request.getSoftwareTypeCsci()) || !isNullorEmpty(request.getSoftwareTypeNa())){
+            sql.append(" AND (");
+            if(!isNullorEmpty(request.getSoftwareTypeCsc())){
+                sql.append(" (SOFTWARE_TYPE = :softwareTypeCsc) ");
+            }
+
+            if(!isNullorEmpty(request.getSoftwareTypeCsci())){
+                if(!isNullorEmpty(request.getSoftwareTypeCsc())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (SOFTWARE_TYPE = :softwareTypeCsci) ");
+            }
+
+            if(!isNullorEmpty(request.getSoftwareTypeNa())){
+                if(!isNullorEmpty(request.getSoftwareTypeCsci()) || !isNullorEmpty(request.getSoftwareTypeCsc())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (SOFTWARE_TYPE = :softwareTypeNa) ");
+            }
+
+            sql.append(" ) ");
+        }
+
+        if(!isNullorEmpty(request.getItemTypeEng()) || !isNullorEmpty(request.getItemTypeManf()) || !isNullorEmpty(request.getItemTypePhantom()) || !isNullorEmpty(request.getItemTypeRepair())){
+            sql.append(" AND (");
+            if(!isNullorEmpty(request.getItemTypeEng())){
+                sql.append(" (ITEM_TYPE = :itemTypeEng) ");
+            }
+
+            if(!isNullorEmpty(request.getItemTypeManf())){
+                if(!isNullorEmpty(request.getItemTypeEng())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (ITEM_TYPE = :itemTypeManf) ");
+            }
+
+            if(!isNullorEmpty(request.getItemTypePhantom())){
+                if(!isNullorEmpty(request.getItemTypeEng()) || !isNullorEmpty(request.getItemTypeManf())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (ITEM_TYPE = :itemTypePhantom) ");
+            }
+
+            if(!isNullorEmpty(request.getItemTypeRepair())){
+                if(!isNullorEmpty(request.getItemTypeEng()) || !isNullorEmpty(request.getItemTypeManf()) || !isNullorEmpty(request.getItemTypePhantom())){
+                    sql.append(" OR ");
+                }
+                sql.append(" (ITEM_TYPE = :itemTypeRepair) ");
+            }
+
+            sql.append(" ) ");
+        }
+
+        if(!isNullorEmpty(request.getEndingSerialNumber())){
+            if(request.getEndingSerialNumber().contains("_") || request.getEndingSerialNumber().contains("%")){
+                sql.append(" AND (ENDING_SERIAL_NUMBER like :endingSerialNumber) ");
+            }
+            else{
+                sql.append(" AND (ENDING_SERIAL_NUMBER = :endingSerialNumber) ");
+            }
+        }
+
+        if(!isNull(request.getLifeCycleDuration())){
+            sql.append(" AND (LIFE_CYCLE_DURATION = :lifeCycleDuration) ");
+        }
+
+        if(!isNullorEmpty(request.getTimeControlledItem())){
+            sql.append(" AND (TIME_CONTROLLED_ITEM = :timeControlledItem) ");
+        }
+
+        if(!isNullorEmpty(request.getSoftwareRequired())){
+            sql.append(" AND (SOFTWARE_REQUIRED = :softwareRequired) ");
+        }
+
+        if(!isNullorEmpty(request.getHazmatControlled())){
+            sql.append(" AND (HAZMAT_CONTROLLED = :hazmatControlled) ");
+        }
+
+        if(!isNullorEmpty(request.getMsdsNumber())){
+            if(request.getMsdsNumber().contains("_") || request.getMsdsNumber().contains("%")){
+                sql.append(" AND (MSDS_NUMBER like :msdsNumber) ");
+            }
+            else{
+                sql.append(" AND (MSDS_NUMBER = :msdsNumber) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getNationalStockNumber())){
+            if(request.getNationalStockNumber().contains("_") || request.getNationalStockNumber().contains("%")){
+                sql.append(" AND (NATIONAL_STOCK_NUMBER like :nationalStockNumber) ");
+            }
+            else{
+                sql.append(" AND (NATIONAL_STOCK_NUMBER = :nationalStockNumber) ");
+            }
+        }
+
+        if(!isNullorEmpty(request.getPartIsOnHold())){
+            sql.append(" AND (PART_IS_ON_HOLD = :partIsOnHold) ");
+        }
+
+        if(!isNullorEmpty(request.getCotsItem())){
+            sql.append(" AND (COTS_ITEM = :cotsItem) ");
+        }
+
+        if(!isNullorEmpty(request.getLineReplaceableUnit())){
+            sql.append(" AND (LINE_REPLACEABLE_UNIT = :lineRelaceableUnit) ");
+        }
+
+        if(!isNullorEmpty(request.getSupplierPartNumber()) || !isNullorEmpty(request.getMfgPartNumber())){
+            sql.append(" AND G_ITEM_MASTER.PART_NUMBER IN\n" +
+                    "  (SELECT PART_NUMBER\n" +
+                    "   FROM G_ALT_ITEM\n" +
+                    "      WHERE (BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "        AND (R_STATUS = 'A') \n ");
+            if(!isNullorEmpty(request.getSupplierPartNumber())){
+                if(request.getSupplierPartNumber().contains("%") || request.getSupplierPartNumber().contains("_")){
+                    sql.append(" AND (SUPPLIER_PART_NUMBER like :supplierPartNumber)\n");
+                }
+                else{
+                    sql.append(" AND (SUPPLIER_PART_NUMBER = :supplierPartNumber)\n");
+                }
+            }
+
+            if(!isNullorEmpty(request.getMfgPartNumber())){
+                if(request.getMfgPartNumber().contains("%") || request.getMfgPartNumber().contains("_")){
+                    sql.append(" AND (MFG_PART_NUMBER like :mfgPartNumber)\n");
+                }
+                else{
+                    sql.append(" AND (MFG_PART_NUMBER = :mfgPartNumber)\n");
+                }
+            }
+            sql.append(")\n");
+        }
+
+        if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId()) || !isNullorEmpty(request.getEmailReceipt())){
+            sql.append(" AND MODEL_NUMBER IN (SELECT MODEL_NUMBER FROM G_MODEL_TO_LOGINID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
+            if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId())){
+                if(request.getEndUsePartModelNumberLoginId().contains("%") || request.getEndUsePartModelNumberLoginId().contains("_")){
+                    sql.append(" AND (LOGINID like :endUsePartModelNumberLoginId)\n");
+                }
+                else{
+                    sql.append(" AND (LOGINID = :endUsePartModelNumberLoginId)\n");
+                }
+            }
+
+            if(!isNullorEmpty(request.getEmailReceipt())){
+                sql.append(" AND (EMAIL_RECIPIENT = :emailRecipient)\n");
+            }
+
+            sql.append(" ) ");
+        }
+        if(!isNullorEmpty(request.getTemperatureControlledItem())){
+            sql.append(" AND (TEMPERATURE_CONTROLLED_ITEM = :temperatureControlledItem)\n");
+        }
+
+        if(!isNullorEmpty(request.getCureType())){
+            sql.append(" AND (CURE_TYPE = :cureType)\n");
+        }
+
+        if(!isNullorEmpty(request.getRiPlanningRequired())){
+            sql.append(" AND (RI_PLANNING_REQUIRED = :riPlanningRequired)\n");
+        }
+
+        if(!isNull(request.getShelfLifeWip())) {
+            sql.append(" AND (SHELF_LIFE_DAYS_WIP = :shelfLifeWip)\n");
+        }
+
+        if(!isNull(request.getRoomLifeMinutes())) {
+            sql.append(" AND (ROOM_LIFE_MINUTES = :roomLifeMinutes)\n");
+        }
+
+        if(!isNull(request.getCoolerLifeMinutes())) {
+            sql.append(" AND (COOLER_LIFE_MINUTES = :coolerLifeMinutes)\n");
+        }
+
+        if(!isNull(request.getRequalificationLimit())) {
+            sql.append(" AND (REQUALIFICATION_LIMIT = :requalificationLimit)\n");
+        }
+
+        if(!isNull(request.getRouteNumber())) {
+            sql.append(" AND (ROUTE_NUMBER = :routeNumber)\n");
+        }
+
+        if (!isNull(request.getPartStdCost())) {
+            sql.append(" AND (PART_STD_COST = :partStdCost)\n");
+        }
+
+        if (!isNullorEmpty(request.getUnitOfMeasure())) {
+            if (request.getUnitOfMeasure().contains("_") || request.getUnitOfMeasure().contains("%")) {
+                sql.append(" AND (UNIT_OF_MEASURE like :unitOfMeasure)\n");
+            } else {
+                sql.append(" AND (UNIT_OF_MEASURE = :unitOfMeasure)\n");
+            }
+        }
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            sql.append(" AND (INTERVAL_CONTROLLED_ITEM = :intervalControlledItem) ");
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
+        }
+
+        if(!isNull(request.getMatHandlingLifeMinutes())) {
+            sql.append(" AND (MAT_HANDLING_LIFE_MINUTES = :matHandlingLifeMinutes)\n");
+        }
+
+        if(!isNullorEmpty(request.getSegmentName())){
+            if(request.getSegmentName().contains("_") || request.getSegmentName().contains("%")){
+                sql.append(" AND (G_UI_ELEMENTS.LABEL like :segmentName) ");
+            }
+            else{
+                sql.append(" AND (G_UI_ELEMENTS.LABEL = :segmentName) ");
+            }
+        }
+
+        if(!isNull(request.getHandlingLifeMinutes())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES = :handlingLifeMinutes)\n");
+        }
+
+        if(!isNull(request.getStorageLifeDays())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS = :storageLifeDays)\n");
+        }
+
+        if(!isNullorEmpty(request.getPartType())){
+            sql.append(" AND (PART_TYPE = :partType) ");
+        }
+
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
+        sql.append("AND (\n" +
+                "    -- If export control is inactive or null, check proprietary status\n" +
+                "    CASE \n" +
+                "        WHEN NOT EXISTS (SELECT 1 FROM ExportControlActive) THEN \n" +
+                "            CASE \n" +
+                "                -- Check proprietary status\n" +
+                "                WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                    -- Check if user is allowed to view proprietary attachments\n" +
+                "                    CASE \n" +
+                "                        WHEN EXISTS (\n" +
+                "                            SELECT 1 \n" +
+                "                            FROM SecurityGroupInfo "+lockString+" \n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                        ) THEN 0 -- Not restricted if allowed\n" +
+                "                        ELSE 1 -- Restricted if not allowed\n" +
+                "                    END\n" +
+                "                ELSE 0 -- Not restricted if not proprietary\n" +
+                "            END\n" +
+                "        ELSE 0 -- If export control is active, no restriction applied in this part\n" +
+                "    END = 0 -- Only allow if part is not restricted\n" +
+                ")");
+        sql.append(" AND (\n" +
+                "        CASE\n" +
+                "            -- Check if export control is active\n" +
+                "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
+                "                CASE\n" +
+                "                    -- Item Master has Country Code\n" +
+                "                    WHEN IMI.HAS_COUNTRY_CODE = 1 THEN\n" +
+                "                        CASE\n" +
+                "\t                        \n" +
+                "                            -- Login ID / Country Match\n" +
+                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+") THEN\n" +
+                "\t\t                                CASE\n" +
+                "\t\t\t                                \n" +
+                "\t\t\t                             --Item Master is Proprietary    \n" +
+                "\t\t                                 WHEN IMI.PROPRIETARY ='T' THEN\n" +
+                "                        \t\t\t\t\tCASE\n" +
+                "\t\t                                    -- Export License Relation exists\n" +
+                "\t\t\t\t                                    WHEN EXISTS (\n" +
+                "\t\t\t\t                                        SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                                    ELSE 0 -- Do Not Show Part\n" +
+                "\t\t\t\t                                \tEND\n" +
+                "\t\t\t\t                             ELSE 1 -- Show Part\n" +
+                "\t\t\t\t                             END\n" +
+                "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
+                "\t\t                             ELSE \n" +
+                "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN EXISTS (\n" +
+                "\t\t\t\t                                         SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                              ELSE 0 -- Do Not Show Part\n" +
+                "\t\t                             \tEND\t\n" +
+                "\t\t                          END\n" +
+                "                    -- Item Master does not have Country Code\n" +
+                "                    ELSE\n" +
+                "                        CASE\n" +
+                "                            -- Item Master Proprietary / Restricted = On\n" +
+                "                            WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                                CASE\n" +
+                "                                    -- Security Group Proprietary On\n" +
+                "                                    WHEN EXISTS (  SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
+                "                                    ELSE 0 -- Do Not Show Part\n" +
+                "                                END\n" +
+                "                            ELSE 1 -- Show Part\n" +
+                "                        END\n" +
+                "                END\n" +
+                "            -- Export control is not active\n" +
+                "            ELSE\n" +
+                "                CASE\n" +
+                "                    -- Item Master Proprietary / Restricted = On\n" +
+                "                    WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                        CASE\n" +
+                "                            -- Security Group Proprietary On\n" +
+                "                            WHEN EXISTS (SELECT 1 FROM SecurityGroupInfo "+lockString+" WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
+                "                            ELSE 0 -- Do Not Show Part\n" +
+                "                        END\n" +
+                "                    ELSE 1 -- Show Part\n" +
+                "                END\n" +
+                "        END\n" +
+                "    ) = 1 -- Only show rows where the par\n"+
+                "),");
+
+        sql.append("CountCTE AS (\n" +
+                "    SELECT COUNT(*) AS TotalCount\n" +
+                "    FROM FinalResults "+lockString+"\n" +
+                "),\n");
+
+        sql.append("PaginatedResults AS (\n" +
+                "    SELECT *\n" +
+                "    FROM FinalResults "+lockString+"\n" +
+                ")");
+
+        sql.append("SELECT \n" +
+                "    PR.*,  -- Select all columns from PaginatedResults\n" +
+                "    CC.TotalCount  -- Add the TotalCount column to each row\n" +
+                "FROM \n" +
+                "    PaginatedResults PR "+lockString+"\n" +
+                "CROSS JOIN \n" +
+                "    CountCTE CC "+lockString+"\n");
+
+        if (sortSelector.isEmpty()) {
+            sql.append(" ORDER BY PR.PART_NUMBER \n ");
+        }else if(!sortSelector.isEmpty()){
+            Map<String, String> columnInfo = ItemMasterListColumns.getMappedColumn(sortSelector);
+            if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
+            {
+                sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
+            }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
+                    (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
+                if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
+                {
+                    sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
+                }else{
+                    sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+                }
+            }
+        }
+
+
+        if(request.getExportingData() != null && !request.getExportingData())
+        {
+            if (request.getLoadOptions() != null && request.getLoadOptions().size() > 0 && !isNull(request.getLoadOptions().get("skip"))) {
+                skipRows = Long.parseLong(request.getLoadOptions().get("skip"));
+            }
+            sql.append(" OFFSET :skipRows ROWS ");
+            if (request.getLoadOptions() != null && request.getLoadOptions().size() > 0 && !isNull(request.getLoadOptions().get("take"))) {
+                takeRows = Long.parseLong(request.getLoadOptions().get("take"));
+                sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+            }
+        }
+
+
+        Session session = sessionFactory.getCurrentSession();
+        System.out.println("Generated SQL: " + sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        if(!isNullorEmpty(request.getSuppressMatAllocToHost())) {
+            query.setParameter("suppressMatAllocToHost",request.getSuppressMatAllocToHost());
+        }
+        if(!isNullorEmpty(request.getRStatus())){
+            query.setParameter("RStatus", request.getRStatus());
+        }
+        if(!isNullorEmpty(request.getPartNumber())){
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        if(!isNullorEmpty(request.getPartRevision())){
+            query.setParameter("partRevision", request.getPartRevision());
+        }
+        if(!isNullorEmpty(request.getPartDesc())){
+            query.setParameter("partDesc", request.getPartDesc());
+        }
+        if(!isNullorEmpty(request.getCommRefNum())){
+            query.setParameter("commRefNum", request.getCommRefNum());
+        }
+        if(!isNullorEmpty(request.getClassCode())){
+            query.setParameter("classCode", request.getClassCode());
+        }
+        if(!isNullorEmpty(request.getInvCode())){
+            query.setParameter("invCode", request.getInvCode());
+        }
+        if(!isNullorEmpty(request.getPartGroup())){
+            query.setParameter("partGroup", request.getPartGroup());
+        }
+        if(!isNullorEmpty(request.getFactoryCode())){
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+        if(!isNullorEmpty(request.getPartBuyer())){
+            query.setParameter("partBuyer", request.getPartBuyer());
+        }
+        if(!isNullorEmpty(request.getPartPlanner())){
+            query.setParameter("partPlanner", request.getPartPlanner());
+        }
+        if(!isNullorEmpty(request.getProdGroup())){
+            query.setParameter("prodGroup", request.getProdGroup());
+        }
+        if(!isNullorEmpty(request.getProductSubgroup())){
+            query.setParameter("prodSubgroup", request.getProductSubgroup());
+        }
+        if(!isNullorEmpty(request.getRouteCodeSn())){
+            query.setParameter("routeCodeSn", request.getRouteCodeSn());
+        }
+        if(!isNullorEmpty(request.getCountryCode())){
+            query.setParameter("countryCode", request.getCountryCode());
+        }
+        if(!isNull(request.getShelfLife())){
+            query.setParameter("shelfLife", request.getShelfLife());
+        }
+        if(!isNullorEmpty(request.getPatternNumber())){
+            query.setParameter("patternNumber", request.getPatternNumber());
+        }
+        if(!isNullorEmpty(request.getTariffCode())){
+            query.setParameter("tariffCode", request.getTariffCode());
+        }
+        if(!isNullorEmpty(request.getPartCriticalityCode())){
+            query.setParameter("partCriticalityCode", request.getPartCriticalityCode());
+        }
+        if(!isNullorEmpty(request.getMslLevel())){
+            query.setParameter("mslLevel", request.getMslLevel());
+        }
+        if(!isNullorEmpty(request.getWhoModified())){
+            query.setParameter("whoModified", request.getWhoModified());
+        }
+        if(!isNullorEmpty(request.getAllowSnSpecialChars())){
+            query.setParameter("allowSnSpecialChars", request.getAllowSnSpecialChars());
+        }
+        if(!isNullorEmpty(request.getTraceBySerialNumber())){
+            query.setParameter("traceBySerialNumber", request.getTraceBySerialNumber());
+        }
+        if(!isNullorEmpty(request.getTraceByLotCode())){
+            query.setParameter("traceByLotCode", request.getTraceByLotCode());
+        }
+        if(!isNullorEmpty(request.getTraceByDateCode())){
+            query.setParameter("traceByDateCode", request.getTraceByDateCode());
+        }
+        if(!isNullorEmpty(request.getTraceByReceiverNumber())){
+            query.setParameter("traceByReceiverNumber", request.getTraceByReceiverNumber());
+        }
+        if(!isNullorEmpty(request.getTraceByHeatCode())){
+            query.setParameter("traceByHeatCode", request.getTraceByHeatCode());
+        }
+        if(!isNullorEmpty(request.getTraceByTraceCode())){
+            query.setParameter("traceByTraceCode", request.getTraceByTraceCode());
+        }
+        if(!isNullorEmpty(request.getTraceByWorkOrder())){
+            query.setParameter("traceByWorkOrder", request.getTraceByWorkOrder());
+        }
+        if(!isNullorEmpty(request.getTraceByUid())){
+            query.setParameter("traceByUid", request.getTraceByUid());
+        }
+        if(!isNullorEmpty(request.getTraceByInventoryItemNumber())) {
+            query.setParameter( "traceByInventoryItemNumber", request.getTraceByInventoryItemNumber());
+        }
+        if(!isNullorEmpty(request.getModelNumber())){
+            query.setParameter("modelNumber", request.getModelNumber());
+        }
+        if(!isNullorEmpty(request.getDesignAuthority())){
+            query.setParameter("designAuthority", request.getDesignAuthority());
+        }
+        if(!isNullorEmpty(request.getItemBuy())){
+            query.setParameter("itemBuy", request.getItemBuy());
+        }
+        if(!isNullorEmpty(request.getItemMake())){
+            query.setParameter("itemMake", request.getItemMake());
+        }
+        if(!isNullorEmpty(request.getItemCfeGfe())){
+            query.setParameter("itemCfeGfe", request.getItemCfeGfe());
+        }
+        if(!isNullorEmpty(request.getInspRequired())){
+            query.setParameter("inspRequired", request.getInspRequired());
+        }
+        if(!isNullorEmpty(request.getRiPlanningRequired())){
+            query.setParameter("riPlanningRequired", request.getRiPlanningRequired());
+        }
+        if(!isNullorEmpty(request.getAppliesToFracas())){
+            query.setParameter("appliesToFracas", request.getAppliesToFracas());
+        }
+        if(!isNullorEmpty(request.getConfigurationRequired())){
+            query.setParameter("configurationRequired", request.getConfigurationRequired());
+        }
+        if(!isNullorEmpty(request.getPrvntWoCloseOpenIp())){
+            query.setParameter("prvntWoCloseOpenIp", request.getPrvntWoCloseOpenIp());
+        }
+        if(!isNullorEmpty(request.getPrvntWoCloseOpenNc())){
+            query.setParameter("prvntWoCloseOpenNc", request.getPrvntWoCloseOpenNc());
+        }
+        if(!isNullorEmpty(request.getPrvntWoCloseMissingConfig())){
+            query.setParameter("prvntWoCloseMissingConfig", request.getPrvntWoCloseMissingConfig());
+        }
+        if(!isNullorEmpty(request.getPrvntWoCloseIncompConfig())){
+            query.setParameter("prvntWoCloseIncompConfig", request.getPrvntWoCloseIncompConfig());
+        }
+        if(!isNullorEmpty(request.getPrvntWoCloseDeviceConfig())){
+            query.setParameter("prvntWoCloseDeviceConfig", request.getPrvntWoCloseDeviceConfig());
+        }
+        if(!isNullorEmpty(request.getPrvntWoCloseRoutedQty())){
+            query.setParameter("prvntWoCloseRoutedQty", request.getPrvntWoCloseRoutedQty());
+        }
+        if(!isNullorEmpty(request.getProprietary())){
+            query.setParameter("proprietary", request.getProprietary());
+        }
+        if(!isNullorEmpty(request.getStartingSerialNumber())){
+            query.setParameter("startingSerialNumber", request.getStartingSerialNumber());
+        }
+        if(!isNullorEmpty(request.getLastSerialNumberUsed())){
+            query.setParameter("lastSerialNumberUsed", request.getLastSerialNumberUsed());
+        }
+        if(!isNullorEmpty(request.getPartFamily())){
+            query.setParameter("partFamily", request.getPartFamily());
+        }
+        if(!isNullorEmpty(request.getDrawingNumber())){
+            query.setParameter("drawingNumber", request.getDrawingNumber());
+        }
+        if(!isNullorEmpty(request.getPromptCustSnInfo())){
+            query.setParameter("promptCustSnInfo", request.getPromptCustSnInfo());
+        }
+        if(!isNullorEmpty(request.getAllowQtyGreaterThanOne())){
+            query.setParameter("allowQtyGreaterThanOne", request.getAllowQtyGreaterThanOne());
+        }
+        if(!isNullorEmpty(request.getManageByAssetNumber())){
+            query.setParameter("manageByAssetNumber", request.getManageByAssetNumber());
+        }
+        if(!isNullorEmpty(request.getExternallyManaged())){
+            query.setParameter("externallyManaged", request.getExternallyManaged());
+        }
+        if(!isNull(request.getReceivingOpportunityCount())){
+            query.setParameter("receivingOpportunityCount", request.getReceivingOpportunityCount());
+        }
+        if(!isNullorEmpty(request.getAutoGenSnInterface())){
+            query.setParameter("autoGenSnInterface", request.getAutoGenSnInterface());
+        }
+        if(!isNullorEmpty(request.getAutoGenSnOff())){
+            query.setParameter("autoGenSnOff", request.getAutoGenSnOff());
+        }
+        if(!isNullorEmpty(request.getAutoGenSnScreen())){
+            query.setParameter("autoGenSnScreen", request.getAutoGenSnScreen());
+        }
+        if(!isNullorEmpty(request.getSoftwareTypeCsc())){
+            query.setParameter("softwareTypeCsc", request.getSoftwareTypeCsc());
+        }
+        if(!isNullorEmpty(request.getSoftwareTypeCsci())){
+            query.setParameter("softwareTypeCsci", request.getSoftwareTypeCsci());
+        }
+        if(!isNullorEmpty(request.getSoftwareTypeNa())){
+            query.setParameter("softwareTypeNa", request.getSoftwareTypeNa());
+        }
+        if(!isNullorEmpty(request.getItemTypeEng())){
+            query.setParameter("itemTypeEng", request.getItemTypeEng());
+        }
+        if(!isNullorEmpty(request.getItemTypeManf())){
+            query.setParameter("itemTypeManf", request.getItemTypeManf());
+        }
+        if(!isNullorEmpty(request.getItemTypePhantom())){
+            query.setParameter("itemTypePhantom", request.getItemTypePhantom());
+        }
+        if(!isNullorEmpty(request.getItemTypeRepair())){
+            query.setParameter("itemTypeRepair", request.getItemTypeRepair());
+        }
+        if(!isNullorEmpty(request.getEndingSerialNumber())){
+            query.setParameter("endingSerialNumber", request.getEndingSerialNumber());
+        }
+        if(!isNullorEmpty(request.getTraceByShelfLife())){
+            query.setParameter("traceByShelfLife", request.getTraceByShelfLife());
+        }
+        if(!isNull(request.getLifeCycleDuration())){
+            query.setParameter("lifeCycleDuration", request.getLifeCycleDuration());
+        }
+        if(!isNullorEmpty(request.getTimeControlledItem())){
+            query.setParameter("timeControlledItem", request.getTimeControlledItem());
+        }
+        if(!isNullorEmpty(request.getSoftwareRequired())){
+            query.setParameter("softwareRequired", request.getSoftwareRequired());
+        }
+        if(!isNullorEmpty(request.getHazmatControlled())){
+            query.setParameter("hazmatControlled", request.getHazmatControlled());
+        }
+        if(!isNullorEmpty(request.getMsdsNumber())){
+            query.setParameter("msdsNumber", request.getMsdsNumber());
+        }
+        if(!isNullorEmpty(request.getNationalStockNumber())){
+            query.setParameter("nationalStockNumber", request.getNationalStockNumber());
+        }
+        if(!isNullorEmpty(request.getPartIsOnHold())){
+            query.setParameter("partIsOnHold", request.getPartIsOnHold());
+        }
+        if(!isNullorEmpty(request.getCotsItem())){
+            query.setParameter("cotsItem", request.getCotsItem());
+        }
+        if(!isNullorEmpty(request.getLineReplaceableUnit())){
+            query.setParameter("lineRelaceableUnit", request.getLineReplaceableUnit());
+        }
+        if(!isNullorEmpty(request.getSupplierPartNumber())){
+            query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
+        }
+        if(!isNullorEmpty(request.getMfgPartNumber())){
+            query.setParameter("mfgPartNumber", request.getMfgPartNumber());
+        }
+        if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId())){
+            query.setParameter("endUsePartModelNumberLoginId", request.getEndUsePartModelNumberLoginId());
+        }
+        if(!isNullorEmpty(request.getEmailReceipt())){
+            query.setParameter("emailRecipient", request.getEmailReceipt());
+        }
+        if(request.getDateModifiedFrom() != null){
+            query.setParameter( "dateModifiedFrom", request.getDateModifiedFrom());
+        }
+        if(request.getDateModifiedTo() != null){
+            query.setParameter( "dateModifiedTo",  dateUtils.addDay(request.getDateModifiedTo(), 1));
+        }
+
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(request.getTemperatureControlledItem())){
+            query.setParameter( "temperatureControlledItem",  request.getTemperatureControlledItem());
+        }
+
+        if(!isNullorEmpty(request.getCureType())){
+            query.setParameter( "cureType",  request.getCureType());
+        }
+
+        if(!isNull(request.getShelfLifeWip())) {
+            query.setParameter( "shelfLifeWip",  request.getShelfLifeWip());
+        }
+
+        if(!isNull(request.getRoomLifeMinutes())) {
+            query.setParameter( "roomLifeMinutes",  request.getRoomLifeMinutes());
+        }
+
+        if(!isNull(request.getCoolerLifeMinutes())) {
+            query.setParameter( "coolerLifeMinutes",  request.getCoolerLifeMinutes());
+        }
+
+        if(!isNull(request.getRequalificationLimit())) {
+            query.setParameter( "requalificationLimit",  request.getRequalificationLimit());
+        }
+
+        if(!isNull(request.getRouteNumber())) {
+            query.setParameter( "routeNumber",  request.getRouteNumber());
+        }
+
+        if (!isNull(request.getPartStdCost())) {
+            query.setParameter( "partStdCost",  request.getPartStdCost());
+        }
+
+        if (!isNullorEmpty(request.getUnitOfMeasure())) {
+            query.setParameter( "unitOfMeasure",  request.getUnitOfMeasure());
+        }
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            query.setParameter( "intervalControlledItem", request.getIntervalControlledItem());
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
+        if(!isNull(request.getMatHandlingLifeMinutes())) {
+            query.setParameter( "matHandlingLifeMinutes",  request.getMatHandlingLifeMinutes());
+        }
+
+        if(!isNullorEmpty(request.getSegmentName())){
+            query.setParameter( "segmentName", request.getSegmentName());
+        }
+
+        if(!isNull(request.getHandlingLifeMinutes())) {
+            query.setParameter( "handlingLifeMinutes",  request.getHandlingLifeMinutes());
+        }
+
+        if(!isNull(request.getStorageLifeDays())) {
+            query.setParameter( "storageLifeDays",  request.getStorageLifeDays());
+        }
+
+        if(!isNullorEmpty(request.getPartType())) {
+            query.setParameter("partType", request.getPartType());
+        }
+
+//        query.setParameter("rStatus", request.getrStatus());
+
+        query.setParameter("loginId", loginId);
+
+        if(request.getExportingData() != null && !request.getExportingData())
+        {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        List<Object[]> resultList = query.list();
+
+        List<GetItemMasterQueryResponseObject> itemMasterList = new ArrayList<>();
+        for(Object[] element: resultList){
+            GetItemMasterQueryResponseObject record = new GetItemMasterQueryResponseObject(element);
+            itemMasterList.add(record);
+            totalCount = ((Number) element[element.length-1]).longValue();
+        }
+
+        resultMap.put(totalCount, itemMasterList);
+        return resultMap;
+    }
+
+    private String parseFilterOptionsToSqlString(JsonNode filterOptions) {
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
+            StringBuilder dbColumnInfo = new StringBuilder();
+            StringBuilder dbColumnInfo1 = new StringBuilder();
+            StringBuilder baseResultInfo = new StringBuilder();
+            String column = filterOptions.get(0).asText();
+            String operator = filterOptions.get(1).asText();
+            String value = "";
+            String[] splitValue = null;
+
+            Map<String, String> mappedColumn = ItemMasterListColumns.getMappedColumn(column);
+
+
+            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
+
+                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
+                dbColumnInfo.append(mappedColumn.get("dbName"));
+                dbColumnInfo.append(".");
+                dbColumnInfo.append(mappedColumn.get("columnName1"));
+            }
+
+            // Handle numbers and strings
+            if (filterOptions.get(2).isNumber()) {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = filterOptions.get(2).asText();
+                }
+            } else {
+                if("contains".equals(operator)){
+                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                }else{
+                    value = "'" + filterOptions.get(2).asText() + "'";
+                }
+            }
+
+            if ("contains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
+            }else{
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
+            }
+
+            return baseResultInfo.toString();
+        }
+        StringBuilder filterString = new StringBuilder();
+
+        for (int i = 0; i < filterOptions.size(); i++) {
+            JsonNode element = filterOptions.get(i);
+
+            if (element.isTextual() && isLogicalOperator(element.asText())) {
+                // Logical operator (and/or)
+                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
+            } else if (element.isArray()) {
+                // Recursively handle nested arrays
+                filterString.append("(").append(parseFilterOptionsToSqlString(element)).append(")");
+            }
+        }
+
+        return filterString.toString();
+    }
+
+    private static boolean isComparisonOperator(String operator) {
+        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+    }
+
+    private static boolean isLogicalOperator(String operator) {
+        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+    }
+
 }

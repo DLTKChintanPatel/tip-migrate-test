@@ -38,7 +38,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     BrowserModule
   ],
   declarations: [ SerialNumAssignmentsFormView ],
-  entryComponents: []
+  
 })
 class SerialNumAssignmentsFormViewModule { }
 

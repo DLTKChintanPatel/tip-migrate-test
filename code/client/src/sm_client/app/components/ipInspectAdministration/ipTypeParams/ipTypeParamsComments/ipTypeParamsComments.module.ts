@@ -22,7 +22,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
     }),
   ],
   declarations: [ IpTypeParamsComments ],
-  entryComponents: []
+  
 })
 class IpTypeParamsCommentsModule { }
 

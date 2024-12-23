@@ -17,9 +17,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.type.DateType;
-import org.hibernate.type.LongType;
-import org.hibernate.type.StringType;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -156,15 +154,15 @@ public class SrCommodityStatusDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString())
-                .addScalar("SUPPLIER_NUMBER", StringType.INSTANCE)
-                .addScalar("SITE_CODE", StringType.INSTANCE)
-                .addScalar("COMM_REF_NUM", StringType.INSTANCE)
-                .addScalar("COMM_DESC", StringType.INSTANCE)
-                .addScalar("SUPPLIER_STATUS", StringType.INSTANCE)
-                .addScalar("WHO_MODIFIED", StringType.INSTANCE)
-                .addScalar("DATE_MODIFIED", DateType.INSTANCE)
-                .addScalar("BUSINESS_UNIT", StringType.INSTANCE)
-                .addScalar("SR_COMMODITY_STATUS_PK", LongType.INSTANCE);
+                .addScalar("SUPPLIER_NUMBER", StandardBasicTypes.STRING)
+                .addScalar("SITE_CODE", StandardBasicTypes.STRING)
+                .addScalar("COMM_REF_NUM", StandardBasicTypes.STRING)
+                .addScalar("COMM_DESC", StandardBasicTypes.STRING)
+                .addScalar("SUPPLIER_STATUS", StandardBasicTypes.STRING)
+                .addScalar("WHO_MODIFIED", StandardBasicTypes.STRING)
+                .addScalar("DATE_MODIFIED", StandardBasicTypes.DATE)
+                .addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING)
+                .addScalar("SR_COMMODITY_STATUS_PK", StandardBasicTypes.LONG);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("supplierNumber", supplierNumber);

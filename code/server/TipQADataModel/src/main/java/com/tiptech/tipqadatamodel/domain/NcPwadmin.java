@@ -61,7 +61,7 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
      private String allowEarlyEditWcaComments;
      private String allowCompleteBesidesAssign;
      private String allowEditAssignedTo;
-     private String allowEditKeyTaskData;
+     private String allowEditDispTaskInstructions;
      private String allowSplitNcFromCreate;
      private String allowSplitNcFromDisp;
      private String allowPhysicalAccountProcess;
@@ -91,7 +91,7 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
                        String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete,
                        String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill,
                        String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp,
-                       String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData,
+                       String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditDispTaskInstructions,
                        String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls,
                        String allowMarkDispActionComp, String allowUserHoldNc, String allowMarkDispInspectComp, String allowViewPurchDetailsBtn) {
         this.ncPwadminPk = ncPwadminPk;
@@ -142,7 +142,7 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
         this.allowEarlyEditWcaComments = allowEarlyEditWcaComments;
         this.allowCompleteBesidesAssign = allowCompleteBesidesAssign;
         this.allowEditAssignedTo = allowEditAssignedTo;
-        this.allowEditKeyTaskData = allowEditKeyTaskData;
+        this.allowEditDispTaskInstructions = allowEditDispTaskInstructions;
         this.allowSplitNcFromCreate = allowSplitNcFromCreate;
         this.allowSplitNcFromDisp = allowSplitNcFromDisp;
         this.allowPhysicalAccountProcess = allowPhysicalAccountProcess;
@@ -492,13 +492,15 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
     public void setAllowEditAssignedTo(String allowEditAssignedTo) {
         this.allowEditAssignedTo = allowEditAssignedTo;
     }
-    public String getAllowEditKeyTaskData() {
-        return this.allowEditKeyTaskData;
+
+    public String getAllowEditDispTaskInstructions() {
+        return allowEditDispTaskInstructions;
     }
-    
-    public void setAllowEditKeyTaskData(String allowEditKeyTaskData) {
-        this.allowEditKeyTaskData = allowEditKeyTaskData;
+
+    public void setAllowEditDispTaskInstructions(String allowEditDispTaskInstructions) {
+        this.allowEditDispTaskInstructions = allowEditDispTaskInstructions;
     }
+
     public String getAllowSplitNcFromCreate() {
         return this.allowSplitNcFromCreate;
     }

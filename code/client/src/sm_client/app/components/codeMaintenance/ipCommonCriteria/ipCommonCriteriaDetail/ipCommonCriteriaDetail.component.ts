@@ -125,8 +125,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     requiredToolsGridHelper: GridHelper;
     customDataCalcGridHelper: GridHelper;
     @ViewChild('ipCommonCritHistDataGrid') ipCommonCritHistDataGrid: GridComponent;
-    @ViewChild(GridComponent) requiredToolsDataGrid: GridComponent;
-    @ViewChild(GridComponent) customDataCalcDataGrid: GridComponent;
+    @ViewChild('requiredToolsDataGrid') requiredToolsDataGrid: GridComponent;
+    @ViewChild('customDataCalcDataGrid') customDataCalcDataGrid: GridComponent;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
@@ -489,10 +489,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
               $log.info('onContentReady', e);
               superOnContentReady(e);
           };
-        
-        gridConfig['editing'] = {
-            "mode": 'column',
-        };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -729,7 +725,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.ipCommonCriteriaDomain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
-                this.critRecord.aql = null;
             } else {
                 this.aqlDisable = false;
             }
@@ -980,7 +975,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.critRecord = {};
         this.critRecord.measurementType = "A";
         this.critRecord.planCode = this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt ? this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt : "";
-        this.critRecord.aql = this.ipCommonCriteriaDomain.ipSetup.aqlDflt ? this.ipCommonCriteriaDomain.ipSetup.aqlDflt : "";
+        this.critRecord.aql = this.ipCommonCriteriaDomain.ipSetup.aqlDflt ? this.ipCommonCriteriaDomain.ipSetup.aqlDflt : 0;
         this.critRecord.inspectionLevel = this.ipCommonCriteriaDomain.ipSetup.inspLevelDflt ? this.ipCommonCriteriaDomain.ipSetup.inspLevelDflt : "";
         this.critRecord.units2 = this.ipCommonCriteriaDomain.ipSetup.defUnits ? this.ipCommonCriteriaDomain.ipSetup.defUnits : "";
         this.critRecord.classification = this.ipCommonCriteriaDomain.ipSetup.dfltClassification ? this.ipCommonCriteriaDomain.ipSetup.dfltClassification : "";
@@ -1353,6 +1348,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "visible":     false,
             "allowSearch": false
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
         gridConfig.selection = { "mode": 'single' };
         gridConfig.onContentReady = ( e ) => {
             if(lodash.size(this.customDataCalcDataGrid) > 0) {
@@ -1428,6 +1427,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipCommonCriteriaDetailService.getAllCustomElements(params)).then(data => {
+                showModal("#customDataCalcModal");
                 let message = data.message;
                 if (message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1451,7 +1451,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                             this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
                             this.ipCommonCriteriaDomain.segmentRecord = this.customDataCaptureView;
                         }
-                        showModal("#customDataCalcModal");
                     } else {
                         this.createNewCustomElement();
                     }

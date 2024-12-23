@@ -5,6 +5,7 @@ import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { TipAttachmentBarModule } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular';
+import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 
 
@@ -17,7 +18,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     FormsModule,
     GridModule,
     TipAttachmentBarModule,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipQaUiModule
   ],
   exports: [
     TipAuditTrailComponent

@@ -20,7 +20,7 @@ import { criteriaStatusState } from './criteriaStatus.state';
     CriteriaStatusFormViewModule
   ],
   declarations: [ CriteriaStatus ],
-  entryComponents: []
+  
 })
 class CriteriaStatusModule { }
 

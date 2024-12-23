@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
-import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
@@ -116,20 +115,19 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-import java.util.ArrayList;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import static java.util.Objects.isNull;
 
-import javax.servlet.http.HttpSession;
-import java.util.Map;
+import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "TraceableConfigurationController")
 public class TraceableConfigurationController {
 
@@ -382,93 +380,19 @@ public class TraceableConfigurationController {
     //Check part numbers and duplicate SN/PN for groups of lower levels.
     @RequestMapping(value = "/traceableConfiguration/validateLowerLevel", method = RequestMethod.PUT)
     public ValidateLowerLevelResponseDTO validateLowerLevel(@RequestBody ValidateLowerLevelRequestDTO requestDTO) throws Exception {
-        ValidateLowerLevelResponseDTO responseDTO = null;
+        ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (requestDTO != null && requestDTO.validate()) {
-                    responseDTO = new ValidateLowerLevelResponseDTO();
-                    responseDTO.setLlCheckRows(new ArrayList());
-                    boolean done = false;
-                    Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
-                    Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
-                    Map<Integer, String> notValidSnPnCombination = new HashMap<>();
-
-                    for (int i = 0; i < requestDTO.getLowerConfigurationList().size() && !done; i++) {
-                        LowerConfigurationDTO lowerRec = requestDTO.getLowerConfigurationList().get(i);
-                        TraceableConfigurationPickListRequestDTO lowerLevelInputsCheckRequest = new TraceableConfigurationPickListRequestDTO();
-                        lowerLevelInputsCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
-                        lowerLevelInputsCheckRequest.setWorkOrder(lowerRec.getWorkOrder());
-                        lowerLevelInputsCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
-                        lowerLevelInputsCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
-                        lowerLevelInputsCheckRequest.setLotCode(lowerRec.getLotCode());
-                        lowerLevelInputsCheckRequest.setDateCode(lowerRec.getDateCode());
-                        lowerLevelInputsCheckRequest.setTraceCode(lowerRec.getTraceCode());
-                        lowerLevelInputsCheckRequest.setHeatCode(lowerRec.getHeatCode());
-                        lowerLevelInputsCheckRequest.setComponentBomConfigID(lowerRec.getLlComponentBomConfigId());
-                        lowerLevelInputsCheckRequest.setValidateLotCode(lowerRec.isValidateLotCode());
-                        lowerLevelInputsCheckRequest.setValidateDateCode(lowerRec.isValidateDateCode());
-                        lowerLevelInputsCheckRequest.setValidateTraceCode(lowerRec.isValidateTraceCode());
-                        lowerLevelInputsCheckRequest.setValidateHeatCode(lowerRec.isValidateHeatCode());
-                        lowerLevelInputsCheckRequest.setValidateReceiverNumber(lowerRec.isValidateReceiverNumber());
-                        lowerLevelInputsCheckRequest.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
-                        lowerLevelInputsCheckRequest.setValidatePartNumber(lowerRec.isValidatePartNumber());
-                        lowerLevelInputsCheckRequest.setId(lowerRec.getId());
-                        lowerLevelInputsCheckRequest.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
-                        lowerLevelInputsCheckRequest.setShelfLifeExpiration(lowerRec.getShelfLifeExpiration());
-                        lowerLevelInputsCheckRequest.setShelfLifeWipExpiration(lowerRec.getShelfLifeWipExpiration());
-                        lowerLevelInputsCheckRequest.setInventoryItemNumber(lowerRec.getInventoryItemNumber());
-
-//                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
-                        //Part Number validation.
-                        LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(lowerLevelInputsCheckRequest, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
-                        llRowInputValidateResponse.setId(lowerLevelInputsCheckRequest.getId());
-                        done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid.
-                        if (done) {
-                            responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
-                            responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
-                        }
-//                    }
-                        if (!done && !StringUtils.isEmpty(lowerRec.getLlSerialNumber())) {
-                            ValidateLowerLevelResponseDTO.LlCheckRows llCheckRow = new ValidateLowerLevelResponseDTO.LlCheckRows();
-                            llCheckRow.setLowerConfigurationRecord(lowerRec);
-
-                            //Duplicate UL/LL check.
-                            TraceableConfigurationGetRequestDTO dupCheckRequest = new TraceableConfigurationGetRequestDTO();
-                            dupCheckRequest.setUlsn(lowerRec.getLlUlsn());
-                            dupCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
-                            dupCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
-                            dupCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
-                            dupCheckRequest.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
-                            UlLlDupCheckResponseDTO dupCheckResponse = validationService.upperLevelLowerLevelDupCheck(dupCheckRequest);
-                            llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
-                            responseDTO.getLlCheckRows().add(llCheckRow);
-                        }
-//                    if (!done) {
-//                        ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-//                        if (!serialNumberValidationResult.isIsSuccessful()) {
-//                            done = true;
-//                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//                            responseDTO.setMessage(serialNumberValidationResult.getMessage());
-//                        }
-//                    }
-//                    if (!done) {
-//                        List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
-//                        if (results.size() > 0) {
-//                            done = true;
-//                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//                            responseDTO.setMessage(results.toString());
-//                        }
-//                    }
-                    }
+                    responseDTO = validationService.validateLowerLevel(requestDTO);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            responseDTO = new ValidateLowerLevelResponseDTO();
             responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;

@@ -24,7 +24,7 @@ import {FormsModule} from "@angular/forms";
     ChProcessReportTypeBodyAndClosingModule
   ],
   declarations: [ ChProcessReportType ],
-  entryComponents: []
+  
 })
 class ChProcessReportTypeModule { }
 

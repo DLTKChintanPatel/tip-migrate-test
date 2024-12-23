@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSitesHist;
+import jakarta.persistence.criteria.Order;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -19,12 +21,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -217,5 +220,30 @@ public class GVendorSitesDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+
+    public List<String> getVendorSiteCodeList(String supplier, String businessUnit, String rStatus, String activateSupplierBySiteCode, String defaultSiteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteriaQuery = builder.createQuery(String.class);
+        Root<GVendorSites> root = criteriaQuery.from(GVendorSites.class);
+        List<Predicate> predicates = new ArrayList<>();
+        List<Order> orderList = new ArrayList();
+
+        predicates.add(builder.equal(root.get("VNumber"), supplier));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        if ( StringUtils.isNotEmpty(activateSupplierBySiteCode) ) {
+            if ( "T".equals(activateSupplierBySiteCode) ) {
+                predicates.add(builder.notEqual(root.get("siteCode"), defaultSiteCode));
+            } else {
+                predicates.add(builder.equal(root.get("siteCode"), defaultSiteCode));
+            }
+        }
+
+        criteriaQuery.select(root.get("siteCode"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(orderList);
+        return session.createQuery(criteriaQuery).getResultList();
     }
 }

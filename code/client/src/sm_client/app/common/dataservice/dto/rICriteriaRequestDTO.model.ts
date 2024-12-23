@@ -31,4 +31,8 @@ export interface RICriteriaRequestDTO extends RequestDTO {
     riSubTierAssociations?: RiSubTierAssociation[];
     checkForAutomation?: boolean;
     selectedSourceInspection?: number;
+    validateRiIdentification?: boolean;
+    wdsProject?: string;
+    contract?: string;
+    partCriticalityCode?: string;
 }

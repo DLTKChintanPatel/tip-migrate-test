@@ -5,7 +5,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import angular from 'angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
@@ -33,6 +32,8 @@ import { AngularDataService } from '../common/dataservice/angularDataService.ser
 import { isValueInList } from '../utils/listUtils';
 import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
 import { NotificationService } from '../common/notification/notification.service';
+import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
 
 
 export type StateTransitionInfo = {
@@ -552,7 +553,7 @@ class BaseComponentController {
                 }
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !lodash.isEqual(this.securityGroups[gridContainer], {});
     }
 
     onValueChangedGridConfig(gridContainer, gridInstance, selectedValue) {
@@ -571,7 +572,7 @@ class BaseComponentController {
                 this.securityGroups[gridContainer][securityGroup] = isEnabled;
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !lodash.isEqual(this.securityGroups[gridContainer], {});
         //Get the grid config from map
         gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
     }
@@ -587,7 +588,7 @@ class BaseComponentController {
         //Update the map with changed configuration
         delete self.configListMap[gridContainer][newConfig.configPk];
         self.configListMap[gridContainer][newConfig.configPk] = newConfig;
-        self.selectedGridLayoutConfig[gridContainer] = angular.copy(newConfig);
+        self.selectedGridLayoutConfig[gridContainer] = lodash.cloneDeep(newConfig);
 
         self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(x) {
             if (x.value !== newConfig.configPk) {
@@ -811,9 +812,9 @@ class BaseComponentController {
     performActionFromBarcode(id, isClickable) {
         setTimeout(() => {
             if (isClickable) {
-                angular.element('#' + id).trigger('click');
+                $('#' + id).trigger('click');
             } else {
-                angular.element('#' + id).focus();
+                $('#' + id).focus();
             }
         }, 50);
     }
@@ -1053,7 +1054,7 @@ class BaseComponentController {
         $log.info("tip:logout");
         this.removeOrAddListeners(false);
         let doLogout = this.cleanup("tip:logout");
-        if (angular.isUndefined(doLogout)) {
+        if (isNullOrUndefined(doLogout)) {
             doLogout = true;
         }
         if (doLogout) {
@@ -1128,7 +1129,8 @@ class BaseComponentController {
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
     }
 
-    getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+    getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean, 
+        includeInternalContact: boolean, forceCloseWhenNoData: boolean): SupplierRestrictOptions {
         return getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
     }
 
@@ -1974,8 +1976,8 @@ class BaseComponentController {
         }
    }
 
-   showMessageBox(message: string, option: string): Promise<string> {
-       return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option);
+   showMessageBox(message: string, modalMode: string): Promise<string> {
+       return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), modalMode);
    }
 
    manageSubscription(topic: string , scope: any, topicSubscribers: any[], notificationService: NotificationService) {
@@ -1987,6 +1989,30 @@ class BaseComponentController {
             }
             topicSubscribers.push({topic, scope});
             notificationService.subscribe(topic, scope);
+        }
+    }
+
+    suppressDuplicateSerials(sourceSerialList: string[], originalSerialGridData: TraceableElementDTO[]): void {
+        let supressedSerialList: string[] = [];
+        let validSerialList: Set<string> = new Set();
+    
+        for (let i = 0; i < sourceSerialList.length; i++) {
+            if(originalSerialGridData.some(item => item.serialNumber === sourceSerialList[i])
+            || validSerialList.has(sourceSerialList[i])) {
+                supressedSerialList.push(sourceSerialList[i]);
+            } else {
+                validSerialList.add(sourceSerialList[i]);
+            }
+        }
+    
+        sourceSerialList.splice(0, sourceSerialList.length, ...validSerialList);
+    
+        if (supressedSerialList.length > 0 ) {
+            let suppressMessage: string = this.vari[0].THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED;
+            let suppressedSerials: string = supressedSerialList.join(", ");
+
+            suppressMessage = suppressMessage.replace("%1%", suppressedSerials);
+            this.tipSharedService.messageDialogBoxService.show(suppressMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }

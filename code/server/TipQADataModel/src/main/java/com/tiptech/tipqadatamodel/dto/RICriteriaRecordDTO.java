@@ -102,6 +102,7 @@ public class RICriteriaRecordDTO {
     private String accountability;
 
     private BigDecimal standardDeviation;
+    private BigDecimal mean;
 
     public RICriteriaRecordDTO() {
     }
@@ -776,5 +777,13 @@ public class RICriteriaRecordDTO {
 
     public void setStandardDeviation(BigDecimal standardDeviation) {
         this.standardDeviation = standardDeviation;
+    }
+
+    public BigDecimal getMean() {
+        return mean;
+    }
+
+    public void setMean(BigDecimal mean) {
+        this.mean = mean;
     }
 }

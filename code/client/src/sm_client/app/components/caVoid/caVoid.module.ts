@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCode
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CaVoid ],
-  entryComponents: []
+  
 })
 class CaVoidModule { }
 
