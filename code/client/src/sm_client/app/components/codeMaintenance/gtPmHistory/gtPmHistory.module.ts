@@ -40,7 +40,7 @@ import { gtPmHistoryState } from './gtPmHistory.state';
     })
   ],
   declarations: [ GtPmHistory ],
-  entryComponents: []
+  
 })
 class GtPmHistoryModule { }
 

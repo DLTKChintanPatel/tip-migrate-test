@@ -292,10 +292,60 @@ public class GOperation  extends DomainBase {
         this.useForFaiProcessing = useForFaiProcessing;
         this.isAttachmentGrpTemplateRevised = isAttachmentGrpTemplateRevised;
     }
-    
-    
-    
-    
+
+    public GOperation(String operationCode,
+                      String operationDesc,
+                      long revision,
+                      String routeCode,
+                      String appliesToRouting,
+                      String passFail,
+                      String warnOfOpenNc,
+                      String allowProWOpennc,
+                      Long operationOrder,
+                      String limitConfigAccess,
+                      String reqToolUsage,
+                      Long minToolsRequired,
+                      String snPopupType,
+                      String appliesToIp,
+                      String useAsDevhistRec,
+                      String appliesToNc,
+                      String appliesToSpc,
+                      String businessUnit,
+                      String launchExternalType,
+                      String opControlFromHost,
+                      String opControlInspection,
+                      String opControlManufacturing,
+                      String opControlOsp,
+                      String reworkStep,
+                      String useForFaiProcessing,
+                      String RStatus) {
+        this.operationCode = operationCode;
+        this.operationDesc = operationDesc;
+        this.passFail = passFail;
+        this.warnOfOpenNc = warnOfOpenNc;
+        this.allowProWOpennc = allowProWOpennc;
+        this.operationOrder = operationOrder;
+        this.RStatus = RStatus;
+        this.appliesToIp = appliesToIp;
+        this.appliesToRouting = appliesToRouting;
+        this.appliesToNc = appliesToNc;
+        this.appliesToSpc = appliesToSpc;
+        this.businessUnit = businessUnit;
+        this.useAsDevhistRec = useAsDevhistRec;
+        this.snPopupType = snPopupType;
+        this.routeCode = routeCode;
+        this.reqToolUsage = reqToolUsage;
+        this.limitConfigAccess = limitConfigAccess;
+        this.launchExternalType = launchExternalType;
+        this.opControlFromHost = opControlFromHost;
+        this.opControlInspection = opControlInspection;
+        this.opControlManufacturing = opControlManufacturing;
+        this.opControlOsp = opControlOsp;
+        this.revision = revision;
+        this.reworkStep = reworkStep;
+        this.useForFaiProcessing = useForFaiProcessing;
+        this.minToolsRequired = minToolsRequired;
+    }
 
     public String getIsAttachmentGrpTemplateRevised() {
         return isAttachmentGrpTemplateRevised;

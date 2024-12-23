@@ -28,7 +28,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
     TipAttachmentBarModule,
   ],
   declarations: [ MdTaskCode ],
-  entryComponents: []
+  
 })
 class MdTaskCodeModule { }
 

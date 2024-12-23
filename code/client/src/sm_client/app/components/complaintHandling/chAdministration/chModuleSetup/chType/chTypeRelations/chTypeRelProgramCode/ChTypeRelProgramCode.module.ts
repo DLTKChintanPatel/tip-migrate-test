@@ -25,7 +25,7 @@ import { ProgramFindFormModule } from "src/sm_client/app/components/common/findF
     ProgramFindFormModule,
   ],
   declarations: [ChTypeRelProgramCodeComponent],
-  entryComponents: []
+  
 })
 class ChTypeRelProgramCodeModule { }
 

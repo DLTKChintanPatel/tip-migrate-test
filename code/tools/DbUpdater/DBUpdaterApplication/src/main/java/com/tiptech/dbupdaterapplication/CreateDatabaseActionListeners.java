@@ -335,7 +335,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 if (connection != null || !"mssql".equalsIgnoreCase(databaseType)) {
                     int threshold = 10;
                     for (int i = 1; !isSuccess && i <= threshold; ++i) {
-                        isSuccess = dropDatabaseOnUnsuccessfulDatabaseCreation(connection, connectionSettings, dbaUsername, dbaPassword);
+                        isSuccess = dropDatabaseOnUnsuccessfulDatabaseCreation(connection, connectionSettings, dbaUsername, dbaPassword, databaseName);
                         Thread.sleep(2000);
                     }
                 } else {
@@ -598,9 +598,10 @@ public class CreateDatabaseActionListeners implements ActionListener {
         return url;
     }
 
-    private boolean dropDatabaseOnUnsuccessfulDatabaseCreation(Connection connection, ConnectionSettings connectionSettings, String dbaUsername, String dbaPassword) {
+    private boolean dropDatabaseOnUnsuccessfulDatabaseCreation(Connection connection, ConnectionSettings connectionSettings,
+                                                               String dbaUsername, String dbaPassword, String dbName) {
         String databaseType = connectionSettings.getDatabaseType();
-        String databaseName = connectionSettings.getDatabaseName();
+        String databaseName = dbName;
         String username = connectionSettings.getUserName();
 
         boolean isSuccess = false;

@@ -21,7 +21,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;

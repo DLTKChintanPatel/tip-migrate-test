@@ -123,4 +123,7 @@ export interface GtMasterResponseDTO extends BaseDTO {
     initMachHandlExpInSfe?: string;
     additionalFields?: CustomDataDTO[];
     useAssetStockLocRel?: string;
+    pmType?: string;
+    escPmDate?: string;
+    escPmLoginid?: string;
 }

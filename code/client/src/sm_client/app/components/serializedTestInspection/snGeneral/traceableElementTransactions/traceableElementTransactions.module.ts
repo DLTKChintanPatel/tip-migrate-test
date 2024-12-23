@@ -28,7 +28,7 @@ import { FormsModule } from "@angular/forms";
     FormsModule
   ],
   declarations: [ TraceableElementTransactions ],
-  entryComponents: []
+  
 })
 class TraceableElementTransactionsModule { }
 

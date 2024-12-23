@@ -9,7 +9,7 @@ import { RskEscalationModule } from './rskGeneral/rskEscalation/rskEscalation.mo
     BrowserModule,
     RskEscalationModule,
   ],
-  entryComponents: []
+  
 })
 class RskAdministrationModule { }
 

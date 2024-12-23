@@ -43,7 +43,7 @@ import { TmLoginIdRelationModule } from "./tmLoginIdRelation/tmLoginIdRelation.m
           
     ],
     declarations: [ ApprovalGroupFormViewComponent ],
-    entryComponents: []
+    
 })
 class ApprovalGroupFormViewModule {};
 

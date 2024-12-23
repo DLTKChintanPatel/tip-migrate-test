@@ -46,6 +46,25 @@ export class GtEscalationListService {
                 "caption":   lang['LAST_TRANSACTION_ESCALATION_ID'],
             },
             {
+				"id":	'gtEscalationListGridPmType',
+                "alignment":    'center',
+                "dataField":    'pmType',
+                "caption":      lang['PREVENTIVE_MAINTENANCE_TYPE'],
+            },
+            {
+				"id":	'gtEscalationListGridEscPmDate',
+                "alignment":    'center',
+                "dataField":    'escPmDate',
+                "caption":      lang['DATE_NEXT_PM_ESC_DUE'],
+                "dataType":     'date'
+            },
+            {
+				"id":	'gtEscalationListGridEscPmLoginid',
+                "alignment":    'center',
+                "dataField":    'escPmLoginid',
+                "caption":      lang['LAST_PM_ESC_ID']
+            },
+            {
 				"id":	'gtEscalationListGrid6',
                 "alignment":    'center',
                 "dataField":    'whoModified',

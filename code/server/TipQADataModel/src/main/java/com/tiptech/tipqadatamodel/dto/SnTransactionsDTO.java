@@ -126,6 +126,7 @@ public class SnTransactionsDTO {
     private String batchNumber;
     private String groupNumber;
     private Long mfgPercentageCmplt;
+    private String nextWorkCenter;
 
     public String getWorkShift() {
         return workShift;
@@ -849,6 +850,14 @@ public class SnTransactionsDTO {
 
     public Long getMfgPercentageCmplt() {
         return mfgPercentageCmplt;
+    }
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
     }
 
     public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {

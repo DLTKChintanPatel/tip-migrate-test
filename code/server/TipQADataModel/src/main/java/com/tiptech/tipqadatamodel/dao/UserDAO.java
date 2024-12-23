@@ -20,19 +20,17 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.CriteriaUpdate;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.CriteriaUpdate;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -81,7 +79,7 @@ public class UserDAO extends BaseDAO {
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT * \n");
+        sql.append("SELECT G_SKILLS_TO_EMP.* \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
         sql.append("WHERE ((LOGINID = :loginId) \n");
         sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId AND TM_PERSONNEL.R_STATUS = 'A'))) \n");
@@ -516,17 +514,17 @@ public class UserDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(req.getFirstName())){
            if(req.getFirstName().contains("%") || req.getFirstName().contains("_")){
-             sql.append(" AND ac.firstname LIKE :firstName");
+             sql.append(" AND UPPER(ac.firstname) LIKE UPPER(:firstName)");
            }else{
-             sql.append(" AND ac.firstname = :firstName");  
+             sql.append(" AND UPPER(ac.firstname) = UPPER(:firstName)");
            }
             
         }
         if(!StringHelper.isNullorEmpty(req.getLastName())){
             if(req.getLastName().contains("%") || req.getLastName().contains("_")){
-                sql.append(" AND ac.lastname LIKE :lastName"); 
+                sql.append(" AND UPPER(ac.lastname) LIKE UPPER(:lastName)");
             }else{
-                sql.append(" AND ac.lastname = :lastName");
+                sql.append(" AND UPPER(ac.lastname) = UPPER(:lastName)");
             } 
         }
         if(!StringHelper.isNullorEmpty(req.getInspectionStamp())){

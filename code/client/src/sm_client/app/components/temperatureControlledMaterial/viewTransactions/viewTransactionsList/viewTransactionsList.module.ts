@@ -24,7 +24,7 @@ import { TipConditionFormatModule } from '../../../tipBasicComponents/tip-condit
         }),
     ],
     declarations: [ViewTransactionsListComponent],
-    entryComponents: []
+    
 })
 class ViewTransactionsListModule{};
 export { ViewTransactionsListModule };

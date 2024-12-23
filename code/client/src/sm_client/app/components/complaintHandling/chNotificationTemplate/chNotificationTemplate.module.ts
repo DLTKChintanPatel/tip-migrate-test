@@ -15,7 +15,7 @@ import { chNotificationTemplateState } from "./chNotificationTemplate.state";
   
   ],
   declarations: [ ChNotificationTemplate],
-  entryComponents: []
+  
 })
 class ChNotificationTemplateModule { }
 

@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
@@ -15,17 +16,15 @@ import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.NoResultException;
+import jakarta.persistence.NoResultException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,8 +39,12 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(SupplierPerformanceReportDAO.class);
     @Autowired
     private SessionFactory sessionFactory;
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
     
-    public SupplierAddressDTO getSupplierAddressForReport(SupplierSearchDTO vendorData, String siteCode){
+    public SupplierAddressDTO getSupplierAddressForReport(SupplierSearchDTO vendorData, String siteCode, String userBusinessUnit){
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(userBusinessUnit);
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT V.V_NUMBER, V.V_NAME, VS.ADD1, VS.ADD2, VS.ADD3, VS.ADD4, VS.ADD5, VS.ADD6, VS.CITY, VS.STATE, VS.ZIP, VRS.V_QUAL_EMAIL, VS.DEFAULT_INTERNAL_CONTACT1\n" +
                     "FROM G_VENDOR V\n" +
@@ -50,7 +53,8 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
                     "  AND VS.BUSINESS_UNIT = V.BUSINESS_UNIT\n" +
                     "LEFT JOIN G_VENDOR_REPORT_SETUP VRS\n" +
                     "  ON VRS.SUPPLIER       = V.V_NUMBER\n" +
-                    "  AND VRS.SITE_CODE     = VS.SITE_CODE\n" +
+                    (!isSupplierBySiteCodeActivated(gBusinessUnit) ? "  AND VRS.SITE_CODE     = :DEFAULT_SITE_CODE\n"
+                            : "  AND VRS.SITE_CODE     = VS.SITE_CODE\n") +
                     "  AND VRS.BUSINESS_UNIT = V.BUSINESS_UNIT\n" +
                     "WHERE \n" +
                     "  V.V_NUMBER = :SUPPLIER \n" +
@@ -63,11 +67,14 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("SUPPLIER", vendorData.getSupplier());
         query.setParameter("BUSINESS_UNIT", vendorData.getBusinessUnit());
         if (!StringHelper.isNullorEmpty(siteCode)) {
             query.setParameter("SITE_CODE", siteCode);
+        }
+        if (!isSupplierBySiteCodeActivated(gBusinessUnit)) {
+            query.setParameter("DEFAULT_SITE_CODE", gBusinessUnit.getDefaultSiteCode());
         }
         List<Object[]> qryResponseList = query.list();
         SupplierAddressDTO dto = null;
@@ -88,6 +95,10 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             dto.setDefaultInternalContact1((String) qryResponseList.get(0)[12]);
         }
         return dto;
+    }
+
+    private boolean isSupplierBySiteCodeActivated(GBusinessUnit gBusinessUnit) {
+        return gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
     }
             
     public List<SupplierSearchDTO> getSupplierSiteList(SupplierLetterDistributionRequestDTO request){
@@ -134,7 +145,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if (!StringHelper.isNullorEmpty(request.getSupplier())) {
             query.setParameter("SUPPLIER", request.getSupplier());
         }

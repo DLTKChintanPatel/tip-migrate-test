@@ -21,8 +21,11 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
+import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
+import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaType;
@@ -32,9 +35,9 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -47,12 +50,15 @@ import com.tiptech.tipqadatamodel.dto.CaActionPendingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaApprReportDTO;
+import com.tiptech.tipqadatamodel.dto.CaConclusionPopupReportDTO;
+import com.tiptech.tipqadatamodel.dto.CaGenericPop1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaMarineLocationPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
@@ -71,14 +77,20 @@ import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.PopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
+import com.tiptech.tipqadatamodel.dto.CaGenericPop2ReportDTO;
+import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
@@ -113,7 +125,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -587,7 +599,7 @@ public class CorrectiveActionReportService {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
             followCustRec.add(copy);
         }
-        fillFollowUpDate(session, ncFollowupData, caRecord, reportLabels, attachMgr, request, followCustRec, custData);
+        fillFollowUpData(session, ncFollowupData, caRecord, reportLabels, attachMgr, request, followCustRec, custData, caType);
         List<ProcessReportExpandDTO> caFollowData = new ArrayList<>();
         for (ProcessReportDTO item : ncFollowupData) {
             ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
@@ -713,9 +725,10 @@ public class CorrectiveActionReportService {
         parameters.put("caQty", caRecord.getCaLotQty());  // not in report
 
         parameters.put("printUseRiskAssessment", "T".equals(caType.getUseRiskAssessment()));
-        parameters.put("printContainment", "T".equals(caType.getContainment()));
+        parameters.put("printContainment", "T".equals(caType.getContainment()) && "D".equals(caType.getCaTypeExt().getTabOptForContainmentAction()));
         parameters.put("printEmergencyResponse", "T".equals(caType.getEmergencyResponse()));
         parameters.put("printEffectiveness", "T".equals(caType.getEffectiveness()));
+        parameters.put("printContainmentCCA", "T".equals(caType.getContainment()) && "C".equals(caType.getCaTypeExt().getTabOptForContainmentAction()));
         //
         parameters.put("headerDataSource", headerDataSource);
         parameters.put("caIdentDataSource", caIdentDataSource);
@@ -731,7 +744,7 @@ public class CorrectiveActionReportService {
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
             parameters.put("caApprovalsDataSource", caApprovalRows);
-            parameters.put("caApprovalText", approvalData.getCaApprovalText());
+            parameters.put("caApprovalText", utilService.getMemoTextForReportDTO(approvalData.getCaApprovalText()));
             parameters.put("caApprovalAttachments", approvalData.getCaApprovalAttachments());
         }
         //
@@ -840,6 +853,11 @@ public class CorrectiveActionReportService {
         sect.setCustomData(caIdentCustomData);
     }
 
+    private void addDescriptionText(ProcessRepSectDTO sectDTO, String description) {
+        List<MemoTextForReportDTO> memoTextForReportDtoData = utilService.getMemoTextForReportDTO(description);
+        sectDTO.setDescText(memoTextForReportDtoData);
+    }
+
     private void fillCaDiscrepancyData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                        Map<String, String> reportLabels, AttachmentManager attachMgr,
                                        CaReportRequestDTO request, List<UiElemRecDTO> custRec,
@@ -885,6 +903,8 @@ public class CorrectiveActionReportService {
             sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A", isNull(caLetter.getDiscrepMtsn()) ? 0 : caLetter.getDiscrepMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
+
             if (!isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getAttachmentGrp(), caLetter.getBusinessUnit()),
@@ -916,6 +936,7 @@ public class CorrectiveActionReportService {
                 sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO(
                         "CA", "A", isNull(caLetter.getEraMtsn()) ? 0 : caLetter.getEraMtsn()),
                         caRecord.getBusinessUnit(), false).getText()));
+                addDescriptionText(sect, sect.getDescriptionText());
                 if (!isNull(caLetter.getEraAttachmentGrp()) && (caLetter.getEraAttachmentGrp() > 0)) {
                     List<String> list = reportService.getAttachmentList(session, attachMgr,
                             new AttachmentRequestDTO("CA", "A", caLetter.getEraAttachmentGrp(), caLetter.getBusinessUnit()),
@@ -947,6 +968,7 @@ public class CorrectiveActionReportService {
             sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO(
                             "CA", "A", isNull(caLetter.getContainMtsn()) ? 0 : caLetter.getContainMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
             if (!isNull(caLetter.getContainAttachmentGrp()) && (caLetter.getContainAttachmentGrp() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getContainAttachmentGrp(), caLetter.getBusinessUnit()),
@@ -977,12 +999,21 @@ public class CorrectiveActionReportService {
             sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO(
                             "CA", "A", isNull(caLetter.getRiskMtsn()) ? 0 : caLetter.getRiskMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
             if (!isNull(caLetter.getRiskAttachmentGrp()) && (caLetter.getRiskAttachmentGrp() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getRiskAttachmentGrp(), caLetter.getBusinessUnit()),
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
+
+            letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord,
+                    request.getCaBusinessUnit(),
+                    "Discrepancy",
+                    request.isIncludePopUpInformation(),
+                    caLetter.getCaLetter()
+            ));
+
             response.add(letter);
         }
     }
@@ -1001,6 +1032,7 @@ public class CorrectiveActionReportService {
          *  Section2 - "Root cause analysis/cause description"
          *  Section3 - "Corrective Action section and description"
          *  Section4 - "Preventive action section description section"
+         *  Section5 - "Containment Action"
          */
         String butTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
@@ -1066,6 +1098,7 @@ public class CorrectiveActionReportService {
             sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A", isNull(caLetter.getCauseMtsn()) ? 0 : caLetter.getCauseMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
             if (!isNull(caLetter.getAttachGrpCause()) && (caLetter.getAttachGrpCause() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getAttachGrpCause(), caLetter.getBusinessUnit()),
@@ -1098,6 +1131,7 @@ public class CorrectiveActionReportService {
             sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A", isNull(caLetter.getCorrectMtsn()) ? 0 : caLetter.getCorrectMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
             if (!isNull(caLetter.getAttachGrpCa()) && (caLetter.getAttachGrpCa() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getAttachGrpCa(), caLetter.getBusinessUnit()),
@@ -1126,6 +1160,7 @@ public class CorrectiveActionReportService {
             sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A", isNull(caLetter.getPreventMtsn()) ? 0 : caLetter.getPreventMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
             if (!isNull(caLetter.getAttachGrpPa()) && (caLetter.getAttachGrpPa() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getAttachGrpPa(), caLetter.getBusinessUnit()),
@@ -1133,15 +1168,51 @@ public class CorrectiveActionReportService {
                 sect.setAttachmentNames(list);
             }
 
+            // Section 5 (Containment)
+            sect = new ProcessRepSectDTO();
+            letter.setSectContent5(sect);
+            letterContent = new ArrayList<>();
+            if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject,
+                        "containmentActionView", causeMap, null);
+                // custom data
+                List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject,
+                        "containmentActionView");
+                mergeCustDatatoCustRec(viewCustRec, custLetterData);
+                List<CustomReportFieldDTO> caCustomData = new ArrayList<>();
+                reportService.buildCustFields(caRecord.getBusinessUnit(), viewCustRec, caCustomData, attachMgr,
+                        "CA", request.isPrintRelatedAttachments());
+                sect.setCustomData(caCustomData);
+            } else {
+                reportService.createLableValuePairForReport(letterContent, caLetter, reportLabels, "cca.containment");
+            }
+            sect.setContents(letterContent);
+            //
+            sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO(
+                            "CA", "A", isNull(caLetter.getContainMtsn()) ? 0 : caLetter.getContainMtsn()),
+                    caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
+            if (!isNull(caLetter.getContainAttachmentGrp()) && (caLetter.getContainAttachmentGrp() > 0)) {
+                List<String> list = reportService.getAttachmentList(session, attachMgr,
+                        new AttachmentRequestDTO("CA", "A", caLetter.getContainAttachmentGrp(), caLetter.getBusinessUnit()),
+                        request.isPrintRelatedAttachments());
+                sect.setAttachmentNames(list);
+            }
+
+            letter.setPopupList(preparePopupDataSourceForCaProcessReport(caRecord,
+                    request.getCaBusinessUnit(),
+                    "CauseCorrectiveAction",
+                    request.isIncludePopUpInformation(),
+                    caLetter.getCaLetter()
+            ));
+
             response.add(letter);
         }
     }
 
-    private void fillFollowUpDate(Session session, List<ProcessReportDTO> response, Correct caRecord, Map<String, String> reportLabels,
+    private void fillFollowUpData(Session session, List<ProcessReportDTO> response, Correct caRecord, Map<String, String> reportLabels,
                                   AttachmentManager attachMgr, CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                  List<CaCustomData> custData) throws IllegalArgumentException,
-                                    IllegalAccessException, SQLException {
-
+                                  List<CaCustomData> custData, CaType caType) throws IllegalArgumentException, IllegalAccessException, SQLException {
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caFollowUp", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
         Map<String,String> followMap = reportService.getLabels(reportLabels, "followup");
@@ -1182,6 +1253,7 @@ public class CorrectiveActionReportService {
         sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                 new MemoRequestDTO("CA", "A", isNull(caRecord.getFollowupMtsn()) ? 0 : caRecord.getFollowupMtsn()),
                 caRecord.getBusinessUnit(), false).getText()));
+        addDescriptionText(sect, sect.getDescriptionText());
         if (!isNull(caRecord.getAttachGrpFlw()) && (caRecord.getAttachGrpFlw() > 0)) {
             List<String> list = reportService.getAttachmentList(session, attachMgr,
                     new AttachmentRequestDTO("CA", "A", caRecord.getAttachGrpFlw(), caRecord.getBusinessUnit()),
@@ -1242,12 +1314,21 @@ public class CorrectiveActionReportService {
         sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                 new MemoRequestDTO("CA", "A", isNull(caRecord.getEffectMtsn()) ? 0 : caRecord.getEffectMtsn()),
                 caRecord.getBusinessUnit(), false).getText()));
+        addDescriptionText(sect, sect.getDescriptionText());
         if (!isNull(caRecord.getEffectAttachmentGrp()) && (caRecord.getEffectAttachmentGrp() > 0)) {
             List<String> list = reportService.getAttachmentList(session, attachMgr,
                     new AttachmentRequestDTO("CA", "A", caRecord.getEffectAttachmentGrp(), caRecord.getBusinessUnit()),
                     request.isPrintRelatedAttachments());
             sect.setAttachmentNames(list);
         }
+
+        followupData.setPopupList(this.preparePopupDataSourceForCaProcessReport(
+                caRecord,
+                request.getCaBusinessUnit(),
+                "FollowUp",
+                request.isIncludePopUpInformation(),
+                caType.getTypeFlwPopup() == EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue() ? " " : null
+        ));
 
         response.add(followupData);
     }
@@ -1292,6 +1373,7 @@ public class CorrectiveActionReportService {
             sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A", isNull(caLetter.getClosureMtsn()) ? 0 : caLetter.getClosureMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            addDescriptionText(sect, sect.getDescriptionText());
             if (!isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)) {
                 List<String> list = reportService.getAttachmentList(session, attachMgr,
                         new AttachmentRequestDTO("CA", "A", caLetter.getAttachmentGrp(), caLetter.getBusinessUnit()),
@@ -1394,11 +1476,11 @@ public class CorrectiveActionReportService {
         for (CaTaskPlan caTaskPlan : getCaTaskPlans) {
             CaTaskPlanReportDTO row = new CaTaskPlanReportDTO();
             BeanUtils.copyProperties(caTaskPlan, row);
-            row.setTaskPlanText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
+            row.setTaskPlanMemoText(utilService.getMemoTextForReportDTO(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A",
                             isNull(caTaskPlan.getTaskPlanMtsn()) ? 0 : caTaskPlan.getTaskPlanMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
-            row.setFollowUpText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
+            row.setFollowUpMemoText(utilService.getMemoTextForReportDTO(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A",
                             isNull(caTaskPlan.getFollowupMtsn()) ? 0 : caTaskPlan.getFollowupMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
@@ -2425,7 +2507,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         return memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(mtsn) ? 0 : mtsn), businessUnit);
     }
 
-    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) {
+    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) throws Exception {
         JRBeanCollectionDataSource response = null;
         String memoHtml = StringHelper.filterMemoTextForPdf(memo.getMemoHtml());
         memo.setMemoHtml(memoHtml);
@@ -2452,5 +2534,156 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public void deleteCaTypeReportTypeRelRecords(String caRptType, String businessUnit) {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         caTypeDAO.deleteCaTypeRelations(businessUnitList, caRptType, "caRptType", CaTypeRptTypeRel.class);
+    }
+
+    private List<PopupReportDTO> preparePopupDataSourceForCaProcessReport(Correct caRecord, String requestBu, String tabName, boolean includePopUpInformation, String letter) {
+        List<PopupReportDTO> tabPopupDataList = null;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestBu);
+        CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
+
+        if(includePopUpInformation && "T".equalsIgnoreCase(caType.getAllowPopupPrinting())) {
+            // if a popup needs to be printed even if it is not selected in CA Type>Popup Details,
+            // add the popup id in popupIdList
+            if("Identification".equalsIgnoreCase(tabName) && caType.getTypeIdnPopup() != 0 && "T".equalsIgnoreCase(caType.getPrintIdnPopup())) {
+                List<Long> popupIdList = List.of(caType.getTypeIdnPopup());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), null, caRecord.getBusinessUnit());
+            } else if("Discrepancy".equalsIgnoreCase(tabName) && !isNull(caType.getTypeDisPopup()) && "T".equalsIgnoreCase(caType.getPrintDisPopup())) {
+                List<Long> popupIdList = List.of(caType.getTypeDisPopup());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), letter, caRecord.getBusinessUnit());
+            } else if("CauseCorrectiveAction".equalsIgnoreCase(tabName) && !isNull(caType.getTypeCaPopup()) && "T".equalsIgnoreCase(caType.getPrintCaPopup())) {
+                List<Long> popupIdList = List.of(caType.getTypeCaPopup());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), letter, caRecord.getBusinessUnit());
+            } else if("FollowUp".equalsIgnoreCase(tabName) && !isNull(caType.getTypeFlwPopup()) && "T".equalsIgnoreCase(caType.getPrintFlwPopup())) {
+                List<Long> popupIdList = List.of(caType.getTypeFlwPopup());
+                tabPopupDataList = this.preparePopupDataSourceForCaProcessReportByIdList(popupIdList, caRecord.getCasn(), letter, caRecord.getBusinessUnit());
+            }
+        }
+
+        return tabPopupDataList;
+    }
+
+    private List<PopupReportDTO> preparePopupDataSourceForCaProcessReportByIdList(List<Long> popupIdList, long caSn, String letter, String businessUnit) {
+        List<PopupReportDTO> tabPopupDataList = new ArrayList<>();
+        for(Long popupId: popupIdList) {
+            List<PopupReportData> popupReportDTOList = new ArrayList<>();
+            TipPopupRequestDTO popupRequestDTO = new TipPopupRequestDTO(popupId, caSn, letter, true, businessUnit);
+            TipPopupRequestResponseDTO popupResponseDTO = commonCodeMaintService.getTipPopupData(popupRequestDTO);
+
+            if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue())) {
+                popupReportDTOList = this.prepareCaConclusionPopupForReport(popupResponseDTO.getCaConclusionPopupList());
+            } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue())) {
+                popupReportDTOList = this.prepareCaGenericPop2ForReport(popupResponseDTO.getCaGenericPop2List());
+            } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue())) {
+                popupReportDTOList = this.prepareCaGenericPopup1ForReport(popupResponseDTO.getCaGenericPop1List());
+            } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue())) {
+                updateReportDateAndRadioFields(popupResponseDTO.getCaMarineLocationPopupList());
+                popupReportDTOList = this.prepareCaMarineLocationPopupForReport(popupResponseDTO.getCaMarineLocationPopupList());
+            }
+
+            if(!ListUtils.isListNullOrEmpty(popupReportDTOList)) {
+                tabPopupDataList.add(new PopupReportDTO(popupId, popupReportDTOList));
+            }
+        }
+        return tabPopupDataList;
+    }
+
+    private List<PopupReportData> prepareCaConclusionPopupForReport(List<CaConclusionPopup> caConclusionPopupList) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caConclusionPopupList)) {
+            for (CaConclusionPopup caConclusionPopup : caConclusionPopupList) {
+                CaConclusionPopupReportDTO reportDTO = new CaConclusionPopupReportDTO();
+                PropertyHelper.copyProperties(caConclusionPopup, reportDTO);
+
+                if(!isNull(caConclusionPopup.getCommentsMtsn())) {
+                    reportDTO.setCommentsText(reportService.getPrintableTextFromMtsn("CA", caConclusionPopup.getBusinessUnit(), caConclusionPopup.getCommentsMtsn()));
+                }
+                Date dateModified = dateUtils.convertToBuTimeZone(caConclusionPopup.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                reportDTO.setDateModified(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
+
+                popupReportDTOList.add(reportDTO);
+            }
+        }
+        return popupReportDTOList;
+    }
+
+    private List<PopupReportData> prepareCaGenericPop2ForReport(List<CaGenericPop2> caGenericPop2List) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caGenericPop2List)) {
+            for(CaGenericPop2 caGenericPop2 : caGenericPop2List) {
+                CaGenericPop2ReportDTO caGenericPop2ReportDTO = new CaGenericPop2ReportDTO(caGenericPop2);
+                popupReportDTOList.add(caGenericPop2ReportDTO);
+            }
+        }
+        return popupReportDTOList;
+    }
+
+    private List<PopupReportData> prepareCaGenericPopup1ForReport(List<CaGenericPop1> caGenericPop1List) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caGenericPop1List)) {
+            for (CaGenericPop1 caGenericPop1 : caGenericPop1List) {
+                CaGenericPop1ReportDTO reportDTO = new CaGenericPop1ReportDTO();
+                PropertyHelper.copyProperties(caGenericPop1, reportDTO);
+
+                if(!isNull(caGenericPop1.getCharasticMtsn())) {
+                    reportDTO.setCharasticText(reportService.getPrintableTextFromMtsn("CA", caGenericPop1.getBusinessUnit(), caGenericPop1.getCharasticMtsn()));
+                }
+                if(!isNull(caGenericPop1.getExtentMtsn())) {
+                    reportDTO.setExtentText(reportService.getPrintableTextFromMtsn("CA", caGenericPop1.getBusinessUnit(), caGenericPop1.getExtentMtsn()));
+                }
+                if(!isNull(caGenericPop1.getDateDiscovered())) {
+                    Date dateModified = dateUtils.convertToBuTimeZone(caGenericPop1.getDateDiscovered(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                    reportDTO.setDateDiscovered(new SimpleDateFormat("MM/dd/yyyy").format(dateModified));
+                }
+
+                popupReportDTOList.add(reportDTO);
+            }
+        } else {
+            popupReportDTOList.add(new CaGenericPop1ReportDTO()); // to print empty popup
+        }
+        return popupReportDTOList;
+    }
+
+    private List<PopupReportData> prepareCaMarineLocationPopupForReport(List<CaMarineLocationPopup> caMarineLocationPopupList) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caMarineLocationPopupList)) {
+            for(CaMarineLocationPopup caMarineLocationPopup : caMarineLocationPopupList) {
+                CaMarineLocationPopupReportDTO caMarineLocationPopupReportDTO = new CaMarineLocationPopupReportDTO();
+                BeanUtils.copyProperties(caMarineLocationPopup, caMarineLocationPopupReportDTO);
+                popupReportDTOList.add(caMarineLocationPopupReportDTO);
+            }
+        }
+        return popupReportDTOList;
+    }
+
+    public void updateReportDateAndRadioFields(List<CaMarineLocationPopup> caMarineLocationPopupList) {
+        HashMap<String, String> propertyMap = buildPropertyMap();
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        for (CaMarineLocationPopup caMarineLocationPopup: caMarineLocationPopupList) {
+            caMarineLocationPopup.setAftForwardFrameValForReport(propertyMap.get(caMarineLocationPopup.getAftForwardFrame()));
+            caMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(caMarineLocationPopup.getAboveBelowDeckLevel()));
+            caMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(caMarineLocationPopup.getPortCentStarbFrame()));
+            caMarineLocationPopup.setDateModifiedForReport(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(caMarineLocationPopup.getDateModified(), buTimeZoneId)));
+        }
+    }
+
+    public HashMap<String, String> buildPropertyMap() {
+        HashMap<String, String> valueMap = new HashMap<>();
+        valueMap.put("A", "Above");
+        valueMap.put("B", "Below");
+        valueMap.put("P", "Port");
+        valueMap.put("C", "CL");
+        valueMap.put("S", "Stbd");
+        valueMap.put("T", "Aft");
+        valueMap.put("@", "@");
+        valueMap.put("F", "Fwd");
+        valueMap.put("N", "N/A");
+        return valueMap;
+    }
+
+    private String formatDateToStringWithoutTime(Date date) {
+        if(date == null) {
+            return "";
+        }
+        return new SimpleDateFormat("MM/dd/yyyy").format(date);
     }
 }

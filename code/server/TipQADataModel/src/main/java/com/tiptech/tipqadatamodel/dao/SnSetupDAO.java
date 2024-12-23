@@ -6,18 +6,13 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import org.hibernate.Session;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
+import org.hibernate.Session;;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -35,7 +30,6 @@ public class SnSetupDAO extends BaseDAO {
     }
     
     public SnSetupDTO getSnSetup(Session session, String businessUnit) {
-        logger.error("TWJ-8760: Starting  getSnSetup ");
 //        StringBuilder sb = new StringBuilder(200);
 //        sb.append("SELECT * ");
 //        sb.append("from SN_SETUP  ");
@@ -77,7 +71,6 @@ public class SnSetupDAO extends BaseDAO {
 //        query.addEntity(SnSetup.class);
 //        query.setParameter("BUSINESS_UNIT", businessUnit);
 //        return (SnSetup) query.uniqueResult();
-        logger.error("TWJ-8760: End of getSnSetup ");
         return response;
     }
     
@@ -144,7 +137,7 @@ public class SnSetupDAO extends BaseDAO {
 
     public List<SnSetupDTO> getSnSetupList(List<String> businessUnitList) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM SN_SETUP A" );
         sb.append( " WHERE A.SNSETUP_SN = " );
         sb.append( " (SELECT MAX(B.SNSETUP_SN) " );

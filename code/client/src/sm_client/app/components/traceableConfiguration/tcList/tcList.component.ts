@@ -1,9 +1,7 @@
-// LINT_TAG 127FF7A8DA18F1B1794EE488924C753A5DEACC9307ED189507E4CD3CFBCF5C81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import BaseComponentController from '../../baseComponent.controller';
 import { DocumentViewerQueryService } from './tcList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
@@ -23,6 +21,7 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
+import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
 
 @Component({
 	selector: 'tc-list',
@@ -203,6 +202,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         );
         this.loadMapSource();
         this.tcListGridConfig = this.getListGridConfig();
+        this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
     }
    
 
@@ -274,11 +274,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     changeSelectedRow () {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.tcSelectedRow], false).then(()=>{
-            setTimeout(()=> {
+        setTimeout(() => {
+            dataGrid.selectRows([this.domain.tcSelectedRow], false).then(() => {
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
-            }, 100);
-        });
+            });
+        }, 0)
     }
 
     getListGridConfig () {
@@ -361,7 +361,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         "ulRev":    e.key.ulRev,
                         "partDesc": e.key.partDescription
                     });
-                    e.component.selectRows(e.key, true);
+                    e.component.selectRows([e.key], false);
                 }
             }
         };
@@ -528,7 +528,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcCompletionApprovalGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
         gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -652,7 +651,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
             this.getLowerLevelListForMassCompleteTc(listToComplete).then(() => {
                 listToComplete.forEach(record => {
-                    validationPromises.push(this.completeValidations(this, record, true, false).then( e => {
+                    validationPromises.push(this.completeValidations(record, true, false).then( e => {
                         if (e) {
                             tcToCompleteList.push(record);
                         } else {
@@ -710,15 +709,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 this.domain.tcDetailListForUpperLevel = data.tcDetailListForUpperLevel;
             }
         });
-    }
-
-    getTcLowerLevelListForUpperLevel(ulsn) {
-        let index = this.domain.tcDetailListForUpperLevel.findIndex(row => row.snUpperLevel.ulsn == ulsn);
-        if (index > -1) {
-            return this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList ? this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList : [];
-        } else {
-            return [];
-        }
     }
 
     clearPassFailColumn() {
@@ -900,6 +890,31 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
        
        }
+
+       checkRecordLockStatus(lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "SN"
+        };
+        return firstValueFrom(this.tcListService.recordLockStatus(params)).then( result => {
+            if (result && result) {
+                if ( !(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
+                    this.refreshData();
+                } 
+                return result;
+            }
+
+            return null;
+        });
+    }
+
+    refreshData() {
+        if(this.domain.lastQuery) {
+            this.getTcList(this.domain.lastQuery);
+        }
+    }
 }
 
 

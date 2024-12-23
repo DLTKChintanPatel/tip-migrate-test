@@ -40,7 +40,7 @@ export type subscriptionType = {
 
 export type FailureModeEffectsDomainEventType = "FME_RECORD_CREATE" |"FME_RECORD_SAVE" | "FME_RECORD_CHANGED" |
     "MAKE_SCREEN_VIEW_ONLY" | "HANDLE_PROCESS_VALIDATION_ERRORS" | "PROCESS_TO_NEXT_STATUS" |
-    "VALIDATE_REQUIRED_CUSTOM_FIELDS" | "CUSTOM_FIELDS_VALIDATION_SUCCESS" | "FME_RECORD_CHANGED";
+    "VALIDATE_REQUIRED_CUSTOM_FIELDS" | "CUSTOM_FIELDS_VALIDATION_SUCCESS" | "FME_RECORD_CHANGED" | "RECORD_REFRESHED";
 
 export interface FmeData extends Omit<FailureModeEffectsResponseDTO, "fmeRecord"> {
     fmeRecord?: ExtendedFmeRecord,
@@ -99,6 +99,8 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     uiLayout: LoadLayoutResponseDTO;
     doNotCheckRecordLockStatus: boolean;
+    isRecordRefreshing?: boolean = false;
+    gridSettings: any;
 
     constructor() {
         super();
@@ -249,5 +251,13 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
 
     getCategoryList() {
         return this.categoryList;
+    }
+
+    getGridSettings() {
+        return this.gridSettings;
+    }
+
+    setGridSettings(gridSettings) {
+        this.gridSettings = gridSettings;
     }
 }

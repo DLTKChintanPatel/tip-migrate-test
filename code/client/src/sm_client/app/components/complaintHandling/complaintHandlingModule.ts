@@ -63,7 +63,7 @@ import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
     }),
   ],
   declarations: [ComplaintHandlingComponent],
-  entryComponents: []
+  
 })
 class ComplaintHandlingModule { }
 

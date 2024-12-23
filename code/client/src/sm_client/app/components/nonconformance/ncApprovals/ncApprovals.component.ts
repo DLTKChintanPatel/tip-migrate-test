@@ -118,7 +118,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
-			this.process(true);
+			this.process(true, true);
 		});
 
 		if (this.stateParams.reverse) {
@@ -127,6 +127,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		config({
 			forceIsoDateParsing: false,
 		})
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -461,7 +465,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process(canAutoProcess: boolean = false): void {
+    process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
         if (canAutoProcess) {
             let approvedList = [];
             for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
@@ -477,6 +481,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
             if (count == 0) {
                 this.processToNextNcStatus();
+            } else {
+                if (processButtonPressed) {
+                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         }
     }
@@ -1197,7 +1206,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
@@ -1240,10 +1249,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.showNcApprovalsWarning();
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }

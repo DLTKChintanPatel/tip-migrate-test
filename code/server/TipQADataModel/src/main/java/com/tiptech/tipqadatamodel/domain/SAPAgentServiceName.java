@@ -57,4 +57,7 @@ public class SAPAgentServiceName {
 
     @JsonProperty("materialTransaction")
     public String materialTransaction = "etmaterialtransactSet";
+
+    @JsonProperty("vendorApproval")
+    public String vendorApproval = "etaslSet";
 }

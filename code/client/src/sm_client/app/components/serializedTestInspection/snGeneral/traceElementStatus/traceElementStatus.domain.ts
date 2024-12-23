@@ -193,6 +193,7 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             dateCompSchedTo: null,
             workOrderStatus: "",
             priority: "",
+            nextWorkCenter: "",
         };
     }
 

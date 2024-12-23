@@ -28,6 +28,11 @@ import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srVal
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
 import { PartStatusSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveResponseDTO.model';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
+import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
+import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
 
 @Component({
     selector: 'sm-part-status',
@@ -53,6 +58,10 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     multipleSelection: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>;
+    dmDocumentGridData: DmDocumentResultDTO[];
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -61,6 +70,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.partNumberFindForm.componentSetter(element);
     }
     @ViewChild('smPartStatusGrid') smPartStatusGrid: GridComponent;
+    @ViewChild('dmDocumentGrid') dmDocumentGrid: GridComponent;
 
     constructor(public smPartStatusService: SmPartStatusService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
@@ -72,6 +82,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.smPartStatusGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_GRID_CONTAINER;
         this.smPartStatusGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_GENERIC_NAME;
+        this.dmDocumentGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_DM_DOCUMENT_MODAL_GRID_CONTAINER;
+        this.dmDocumentGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_DM_DOCUMENT_MODAL_GENERIC_NAME;
         this.srSetup = {};
         if (!this.domain.accessMap.tsPartStatus7) {
             // should never get here as this tab should have been hidden
@@ -128,7 +140,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE', () => {
-            this.saveData();
+            this.prepareDataThenValidateThenSave();
         });
 
         this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
@@ -144,6 +156,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.smPartStatusGridHelper = new GridHelper(this.angularDataService, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.smPartStatusGrid.getGridInstance());
         this.loadData().then(() => {
             this.smPartStatusGridConfig = this.getListGridConfig();
+            this.dmDocumentGridConfig = this.getDmDocumentModalListGridConfig();
         });
     }
 
@@ -281,7 +294,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
         gridConfig.onCellClick = (e: CellClickEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
             $log.info('onCellClick', e);
-            if (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo") {
+            if (e.column && (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo")) {
                 e.component.selectRows([e.key], false);
             }
         };
@@ -373,7 +386,14 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         }
     }
 
-    saveData(): void {
+    prepareDataThenValidateThenSave() {
+        this.prepareDataBeforeSave();
+        if(!isNullOrUndefined(this.massUpdateRecords) && this.massUpdateRecords.length > 0) {
+            this.saveData();
+        }
+    }
+
+    prepareDataBeforeSave() {
         this.smPartStatusGrid.getGridInstance().saveEditData();
         this.massUpdateRecords = [];
         for (let row of this.smPartStatusGridData) {
@@ -402,26 +422,33 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 this.massUpdateRecords.push(massUpdateRecord);
             }
         }
+    }
 
-        if (this.massUpdateRecords.length > 0) {
-            let params: PartStatusMassUpdateRequestDTO = {
-                "partStatusRecords":         this.massUpdateRecords,
-                "businessUnit":              this.userData.businessUnit,
-                "masterBusinessUnit":        this.userData.masterBusinessUnit,
-                "activateOutboundPoRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
-                "loginId":                   this.userData.loginId
-            };
-            this.smPartStatusService.processPartStatusMassUpdate(params).subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.warningMessage = this.buildFailureMsg(data.partStatusSaveResponseDTOList);
-                    this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.dataEdited = false;
-                }
-                this.loadSMPartStatusGrid();
-            });
-        }
+    saveData(): void {
+        let params: PartStatusMassUpdateRequestDTO = {
+            "partStatusRecords":         this.massUpdateRecords,
+            "businessUnit":              this.userData.businessUnit,
+            "masterBusinessUnit":        this.userData.masterBusinessUnit,
+            "activateOutboundPoRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
+            "loginId":                   this.userData.loginId
+        };
+        this.smPartStatusService.processPartStatusMassUpdate(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.buildFailureMsg(data.partStatusSaveResponseDTOList);
+                this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.dataEdited = false;
+            }
+            this.loadSMPartStatusGrid();
+            if(this.domain.srSetup.integrateSmPartStatusDm == 'T') {
+                this.validateRelationWithDmAndSmUsingPn().then(() => {
+                    //* problems found. show modal.
+                    showModal('#dmDocumentModal');
+                }).catch(()=>{
+                    //* no problems found. continue.
+                });
+            }
+        });
     }
 
     validateRequiredFields(smRecord: PartStatusResponseDTO): boolean {
@@ -443,9 +470,11 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     buildFailureMsg(list: PartStatusSaveResponseDTO[]): string {
         let textList: string = "";
-        for (let item of list) {
-            if (!item.isSuccess) {
-                textList = textList ? textList + ', ' + item.smRecord.partNumber : item.smRecord.partNumber;
+        if (!lodash.isEmpty(list)) {
+            for (let item of list) {
+                if (!item.isSuccess) {
+                    textList = textList ? textList + ', ' + item.smRecord.partNumber : item.smRecord.partNumber;
+                }
             }
         }
         let message: string = this.getVariMessage('SAVE_FAILED_FOR').replace("%1%", textList);
@@ -556,27 +585,18 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     massUpdate(): void {
-        this.massUpdateRecords = [];
-        if (this.multiStatus) {
-            let dataGrid: dxDataGrid = this.smPartStatusGrid.getGridInstance();
-            let keys: PartStatusResponseDTO[]= dataGrid.getSelectedRowKeys();
-            if (keys.length > 0) {
-                for (let key of keys) {
-                    $log.info("supplierStatus: " + key.supplierStatus);
-                    key.supplierStatus = this.multiStatus;
-                }
-            }
-            this.processMassUpdate();
-            this.multipleSelection = false;
-            this.toggleSelection();
+        this.processMassUpdate();
+        if (!isNullOrUndefined(this.massUpdateRecords) && this.massUpdateRecords.length > 0) {
+            this.saveDataAfterMassUpdate();
         }
     }
 
     processMassUpdate(): void {
         this.massUpdateRecords = [];
         let keys: PartStatusResponseDTO[]= this.smPartStatusGrid.getGridInstance().getSelectedRowKeys();
-        if (keys.length > 0) {
+        if (!isNullOrUndefined(this.multiStatus) && keys.length > 0) {
             for (let key of keys) {
+                key.supplierStatus = this.multiStatus;
                 let massUpdateRecord: PartStatusSaveRequestDTO = {
                     "supplierNumber":       key.supplierNumber,
                     "siteCode":             key.siteCode,
@@ -594,29 +614,82 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 };
                 this.massUpdateRecords.push(massUpdateRecord);
             }
-
-            let params: PartStatusMassUpdateRequestDTO = {
-                "partStatusRecords":         this.massUpdateRecords,
-                "businessUnit":              this.userData.businessUnit,
-                "masterBusinessUnit":        this.userData.masterBusinessUnit,
-                "activateOutboundPoRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
-                "loginId":                   this.userData.loginId
-            };
-            this.smPartStatusService.processPartStatusMassUpdate(params).subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.warningMessage = this.buildFailureMsg(data.partStatusSaveResponseDTOList);
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-                }
-                this.loadSMPartStatusGrid();
-            });
         }
-        hideModal('#massUpdate');
+    }
+
+    saveDataAfterMassUpdate() {
+        this.saveData();
+        this.multipleSelection = false;
+        this.toggleSelection();
     }
 
     drilldownRevisedBy(drilldownValue: string): void {
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
         });
+    }
+
+    getDmDocumentModalListGridConfig(): TipGridConfig<DmDocumentResultDTO> {
+        let gridConfig: TipGridConfig<DmDocumentResultDTO> = GridComponent.getGridDefaultConfig();
+
+        gridConfig.columns = this.smPartStatusService.getDmDocumentModalListGridColumns(this.vari[0]);
+        gridConfig.selection = {
+            "mode"                  : 'multiple',
+            "allowSelectAll"        : true,
+            "showCheckBoxesMode"    : 'always'
+        };
+
+        return gridConfig;
+    }
+
+    validateRelationWithDmAndSmUsingPn(): Promise<void> {
+        return new Promise<void>((resolve, reject) => {
+            if(!isNullOrUndefined(this.massUpdateRecords) && this.massUpdateRecords.length > 0) {
+                let params: DmVendorRelValidationRequestDTO = {
+                    "partStatusRecords": this.massUpdateRecords
+                }
+                this.smPartStatusService.validateRelationWithDmAndSmUsingPn(params).subscribe(data => {
+                    if(!isNullOrUndefined(data.message)){
+                        this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else if(!isNullOrUndefined(data.resultList) && data.resultList.length > 0){
+                        this.dmDocumentGridData = data.resultList;
+                        resolve();
+                    } 
+                    reject();
+                });
+            } else {
+                reject();
+            }
+        });
+    }
+
+    dmDocumentModalOkClicked() {
+        let dmDocuments: DmDocumentResultDTO[] = this.dmDocumentGrid.getGridInstance().getSelectedRowsData();
+        if (dmDocuments.length > 0) {
+            let dataToSave: GDmVendorRel[] = [];
+            dmDocuments.forEach((dmDocument) => { 
+                let gDmVendorRel: GDmVendorRel = {
+                    "GDmVendorRelPk":   0,
+                    "dmsn":             dmDocument.dmsn,
+                    "supplier":         this.domain.currentSupplier.supplier,
+                    "siteCode":         this.domain.currentSiteCode,
+                    "businessUnit":     this.userData.businessUnit,
+                    "dmsnBusinessUnit": dmDocument.businessUnit,
+                    "notification":     'T'
+                };
+                dataToSave.push(gDmVendorRel);
+            });
+            let params: GDmVendorRelRequestFromSmDTO = {
+                "supplier": this.domain.currentSupplier.supplier,
+                "siteCode": this.domain.currentSiteCode,
+                "dmVendorRelList": dataToSave,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.smPartStatusService.saveSupplierDMRelRecord(params).subscribe(data => {
+                if (data.message != "RECORD_SAVE") {
+                    this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
     }
 }

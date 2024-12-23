@@ -20,7 +20,7 @@ import { TaskPlanTemplateFindFormModule } from "src/sm_client/app/components/com
     }),
   ],
   declarations: [CmTypeRelTaskPlanTemplateComponent],
-  entryComponents: []
+  
 })
 class CmTypeRelTaskPlanTemplateModule { }
 

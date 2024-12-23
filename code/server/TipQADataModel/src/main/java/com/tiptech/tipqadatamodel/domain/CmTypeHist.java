@@ -55,6 +55,7 @@ public class CmTypeHist extends DomainBase {
     private String notifiTempltTaskCompleted;
     private String notifiTempltReassigned;
     private String sendEmailReassigned;
+    private String requireCommentOnDateExtended;
 
     //comments
     private Long commentsMtsn;
@@ -81,7 +82,6 @@ public class CmTypeHist extends DomainBase {
     private String reqChangeDesc;
     private String reqChangeEffectivity;
     private String reqChangePriority;
-    private String reqDmNumber;
     private String reqReasonForChange;
     // Void / Revision / Reassingment
     private String alwVdFromNew;
@@ -140,6 +140,8 @@ public class CmTypeHist extends DomainBase {
 
 
     private String validateAssignedToDueDateWp;
+    private String customerNameValidate;
+    private String lockCustomerName;
 
     public CmTypeHist() {
     }
@@ -510,14 +512,6 @@ public class CmTypeHist extends DomainBase {
 
     public void setReqChangePriority(String reqChangePriority) {
         this.reqChangePriority = reqChangePriority;
-    }
-
-    public String getReqDmNumber() {
-        return reqDmNumber;
-    }
-
-    public void setReqDmNumber(String reqDmNumber) {
-        this.reqDmNumber = reqDmNumber;
     }
 
     public String getReqReasonForChange() {
@@ -1046,5 +1040,29 @@ public class CmTypeHist extends DomainBase {
 
     public void setFlowOverChangeDescription(String flowOverChangeDescription) {
         this.flowOverChangeDescription = flowOverChangeDescription;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 }

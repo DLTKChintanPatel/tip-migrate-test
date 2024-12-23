@@ -20,7 +20,7 @@ import { CorrectiveActionCodeFormViewModule } from "./correctiveActionCodeFormVi
       CorrectiveActionCodeFormViewModule,
   ],
   declarations: [ CorrectiveActionCode ],
-  entryComponents: [],
+  
 })
 class CorrectiveActionCodeModule { }
  
