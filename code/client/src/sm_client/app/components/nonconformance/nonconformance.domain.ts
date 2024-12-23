@@ -483,7 +483,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     }
 
 	getListGridCurrentPageResults(): NcSQMListDTO[] {
-		if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
+		if (this.gridStateInfo.pageData?.has(this.gridStateInfo.currentPageIndex)) {
 			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
 		} else {
 			return [];
