@@ -60,4 +60,5 @@ export interface GSetupDTO extends BaseDTO, BaseInterface {
     isClientEnabledModuleUpdating?: boolean;
     isCommentsUpdating?: boolean;
     dbVersionInfo?: string;
+    dmViewerGridConfigString?: string;
 }

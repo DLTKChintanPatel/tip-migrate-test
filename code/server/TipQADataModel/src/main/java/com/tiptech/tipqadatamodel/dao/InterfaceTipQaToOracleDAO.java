@@ -41,8 +41,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -141,7 +141,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" END;");
 
             SessionImpl sessionImpl = (SessionImpl) sessionOra;
-            Connection conn = sessionImpl.connection();
+            Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection();
             CallableStatement query = conn.prepareCall(sql.toString());
             query.setString("sourceCode","TIPQA");
             query.setLong("sourceHeaderId",1L);

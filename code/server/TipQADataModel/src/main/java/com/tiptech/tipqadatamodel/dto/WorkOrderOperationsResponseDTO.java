@@ -120,6 +120,8 @@ public class WorkOrderOperationsResponseDTO {
     private BigDecimal totalRunHours;
     private Long mfgPercentageCmplt;
     private BigDecimal stepQty;
+    private Long totalAssignedQty;
+    private String nextWorkCenter;
 
 
     //non DB field
@@ -198,6 +200,7 @@ public class WorkOrderOperationsResponseDTO {
         this.totalRunHours = (BigDecimal) element[63];
         this.mfgPercentageCmplt = ( element[64] == null ) ? Long.valueOf(0L) : ((BigDecimal) element[64]).longValue();
         this.stepQty = (BigDecimal) element[65];
+        this.nextWorkCenter = (String) element[67];
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -855,6 +858,22 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setDataCapture(String dataCapture) {
         this.dataCapture = dataCapture;
+    }
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
+    }
+
+    public Long getTotalAssignedQty() {
+        return totalAssignedQty;
+    }
+
+    public void setTotalAssignedQty(Long totalAssignedQty) {
+        this.totalAssignedQty = totalAssignedQty;
     }
 
     @Override

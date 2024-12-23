@@ -2,6 +2,9 @@
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
+import java.util.List;
+
+import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReportApprovalDTO {
@@ -18,7 +21,7 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
     private long planRevision;
     private String planApprovalStatus;
     private String routeReleased;
-    private JRBeanCollectionDataSource routingStep;
+    private List<GRouteOperationStepsDetailsDTO> routingStep;
 
     //For Routing List
     private String alternate;
@@ -130,7 +133,15 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
     public void setRouteReleased(String routeReleased) {
         this.routeReleased = routeReleased;
     }
-    
+
+    public List<GRouteOperationStepsDetailsDTO> getRoutingStep() {
+        return routingStep;
+    }
+
+    public void setRoutingStep(List<GRouteOperationStepsDetailsDTO> routingStep) {
+        this.routingStep = routingStep;
+    }
+
     public void convertRouteTypeKeyToValue() {
         switch(this.routeType) {
             case "O":
@@ -150,13 +161,7 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
         }
     }
 
-    public JRBeanCollectionDataSource getRoutingStep() {
-        return routingStep;
-    }
 
-    public void setRoutingStep(JRBeanCollectionDataSource routingStep) {
-        this.routingStep = routingStep;
-    }
 
     public String getAlternate() {
         return alternate;

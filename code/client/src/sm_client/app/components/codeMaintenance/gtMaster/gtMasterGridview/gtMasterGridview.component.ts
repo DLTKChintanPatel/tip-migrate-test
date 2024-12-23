@@ -31,6 +31,10 @@ import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/t
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -131,7 +135,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             "queryType":    'GT_MS',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     !listNullOrEmpty(this.domain.currentGridResults) ? false : true,
             "addCol":       this.domain.addCol
         };
 
@@ -160,6 +164,13 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.updateGridRow();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshList();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshList();
+        }
     }
 
     ngOnDestroy(): void {
@@ -173,6 +184,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         setTimeout(() => {
             this.setPivotGridConfig();
         }, 100);
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentRecordIndex].toolNum);
     }
 
     getStockRoomLocation () {
@@ -237,7 +249,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -249,14 +260,19 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 let filter = e.component.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (keys.length == 0 && this.domain.currentSelectedRecord == null) {
+                let isCurrentValueNotInGrid = (!isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.originalGridData.findIndex((data)=>
+                    data.businessUnit == this.domain.currentSelectedRecord.businessUnit && data.toolNum == this.domain.currentSelectedRecord.toolNum) == -1);
+                if ((keys.length == 0 && isObjectNullOrEmpty(this.domain.currentSelectedRecord)) || isCurrentValueNotInGrid) {
                     e.component.selectRowsByIndexes([0]);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                     this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                     this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-                } else {
-                    e.component.selectRows([this.domain.currentSelectedRecord], false);
+                } else if(!isObjectNullOrEmpty(this.domain.currentSelectedRecord)){
+                    setTimeout(( )=> {
+                        e.component.selectRows([this.domain.currentSelectedRecord], false);
+                    },250);
+                    
                 }
 
                 this.domain.mapSource.filter(filter ? filter : null);
@@ -273,6 +289,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
                 }
             }
+            storeState(e.component, this.domain.setGridSettings.bind(this.domain));
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -296,7 +313,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 }
             }
         };
-        gridConfig.stateStoring = this.gtMasterListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.gtMasterListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
@@ -354,9 +371,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                         item.pmDueDate = frmtDateToDate(item.pmDueDate);
                     }
                     this.updatePivotDataSource();
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
-                    this.domain.headerToolNum = "";
                     this.routingListGridData = this.domain.originalGridData;
                     this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,
@@ -540,5 +554,25 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     checkBoxToggled(event: any) {
         triStateCheckBoxToggled(event);
+    }
+
+    checkRecordLockStatusForRefreshingList(toolNum: string) {
+        let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockedbyOther) ? true : false;
+        this.domain.wasRecordLockedbyOther = false;
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockValue":    toolNum,
+            "moduleCode":   "GT"
+        };
+        return firstValueFrom(this.gtMasterService.recordLockStatusWithValue(params)).then( data => {
+            if (data) {
+                if (!(data.isLocked && data.lockedBy != this.userData.loginId) && !(data.isLocked && data.lockedBy == this.userData.loginId) && previouslock) {
+                    this.refreshSelectedRecord();
+                }
+                return data;
+            }
+            return null;
+        });
     }
 }

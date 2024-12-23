@@ -120,7 +120,7 @@ public class GDmVendorRelDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        Query nativequerySQLQuery = session.createNativeQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         nativequerySQLQuery.setParameter("DMSN", dmsn);
         nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
@@ -141,7 +141,7 @@ public class GDmVendorRelDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<Object[]> resultList = new ArrayList<>();
 
-        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        Query nativequerySQLQuery = session.createNativeQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         nativequerySQLQuery.setParameter("DMSN", dmsn);
         nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
@@ -168,7 +168,7 @@ public class GDmVendorRelDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         //List<Object[]> resultList = new ArrayList<>();
 
-        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        Query nativequerySQLQuery = session.createNativeQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         nativequerySQLQuery.setParameter("DMSN", dmsn);
         nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);

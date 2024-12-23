@@ -261,7 +261,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         gridConfig.onContentReady = (e: ContentReadyEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
-            e.component.selectRowsByIndexes([0]);
+            if (e.component.getSelectedRowKeys().length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
         };
         gridConfig.onRowClick = (e: RowClickEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             $log.info('onRowClick', e);
@@ -310,23 +312,21 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         };
         let exportButtonIndex = gridConfig.toolbar.items.findIndex(item => item === "exportButton");
         gridConfig.toolbar.items[exportButtonIndex] = exportButtonSettings;
-        if (this.userData.licenseInfo.fleetManagement) {
-            let settings: any = {
-                "location": "after" as ToolbarItemLocation,
-                "widget":   "dxButton" as ToolbarItemComponent,
-                "options":  {
-                    "hint":     this.vari[0].CONDITIONAL_FORMATTING,
-                    "disabled": false,
-                    "icon":     "fa fa-dashboard",
-                    "onClick":  () => {
-                        this.openConditionalFormattingModal();
-                    },
-                    "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
-                    }
+        let settings: any = {
+            "location": "after" as ToolbarItemLocation,
+            "widget":   "dxButton" as ToolbarItemComponent,
+            "options":  {
+                "hint":     this.vari[0].CONDITIONAL_FORMATTING,
+                "disabled": false,
+                "icon":     "fa fa-dashboard",
+                "onClick":  () => {
+                    this.openConditionalFormattingModal();
+                },
+                "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
                 }
-            };
-            gridConfig.toolbar.items.unshift(settings);
-        }
+            }
+        };
+        gridConfig.toolbar.items.unshift(settings);
         return gridConfig;
     }
 

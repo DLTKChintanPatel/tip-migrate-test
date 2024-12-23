@@ -420,7 +420,7 @@
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                 
-                                    <tip-grid
+                                    <tip-grid #requiredToolsDataGrid
                                     [gridContainer]="requiredToolsGridContainer"
                                     [gridConfig]="requiredToolsGridConfig"
                                     [results]="ipCommonCriteriaDomain.requiredToolsList"
@@ -888,7 +888,7 @@
             <div class="modal-body">
                 <div class="row">
                         <div class='col-xs-12'>
-                            <tip-grid
+                            <tip-grid #customDataCalcDataGrid
                             [gridContainer]="customDataCalcGridContainer"
                             [gridConfig]="customDataCalcGridConfig"
                             [results]="customDataCalcGridData"

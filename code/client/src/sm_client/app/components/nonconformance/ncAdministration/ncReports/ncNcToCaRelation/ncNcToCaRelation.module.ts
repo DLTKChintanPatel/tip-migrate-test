@@ -22,7 +22,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
     ProcessFindFormModule,
   ],
   declarations: [ NcNcToCaRelation ],
-  entryComponents: []
+  
 })
 class NcNcToCaRelationModule { }
 

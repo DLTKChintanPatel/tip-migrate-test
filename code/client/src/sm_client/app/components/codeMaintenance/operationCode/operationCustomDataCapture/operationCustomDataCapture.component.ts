@@ -1,29 +1,21 @@
-// LINT_TAG D372F032B3995B6B29BEA291D4515C2AA7EF933E33857BC810D900140086250A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
-import BaseComponentController from '../../../baseComponent.controller';
-
-
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { LoadLayoutRequestDTO } from '../../../../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { Subject } from 'rxjs';
-import { CreateOperationTimeLapseResponseDTO } from '../../../../common/dataservice/dto/createOperationTimeLapseResponseDTO.model';
 import { OperationTimeLapseData } from '../../../../common/dataservice/domain/operationTimeLapseData.model';
 import { map } from 'rxjs/operators';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
@@ -43,6 +35,8 @@ import {
 import {
     AssetFamilyFindFormComponent
 } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
+import { Column } from 'devextreme/ui/data_grid';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -50,8 +44,6 @@ import {
     templateUrl: './operationCustomDataCapture.html'
   })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
-    operationCustomDataCaptureService : OperationCustomDataCaptureService;
-    domain : OperationCodeDomain;
     enableCustomDataCapture: boolean;
     dateModified: any;
     whoModified: any;
@@ -78,7 +70,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     originalOperationRecord: any;
     isNew: boolean;
     isFromMfgPlan: boolean;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     clickedElement: any;
     originalCustomDataCaptureView: any;
     customDataCalcGridData: any;
@@ -127,11 +118,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     @ViewChild('recordAssetGroupsGrid') recordAssetGroupsGrid: GridComponent;
     @ViewChild(DataSegmentFindFormComponent) dataSegmentFindForm: DataSegmentFindFormComponent;
     @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
-    receiving: boolean;
-    updating: boolean;
     printLabel: string;
     labelHeader: string;
-   // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
         this.assetNumberFindFormComponent.componentSetter(element);
@@ -142,12 +130,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
 
-    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("operationCustomDataCapture", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, 
+        public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain) {
+        super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     
         super.activate();
-        this.operationCustomDataCaptureService = operationCustomDataCaptureService;
-        this.domain = operationcodedomain;
         let self = this;
         this.enableCustomDataCapture = false;
         this.dateModified = "";
@@ -163,11 +150,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
         this.domain.createNewDisable = false;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.clickedElement = {};
         this.customDataCalcGridData = {};
        
@@ -251,6 +238,20 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
+        }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!lodash.isEqual(this.operationRecord, {})) {
+                if (this.operationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                } else {
+                    if (!objectIsEmpty(this.mdManufacturingPlanDomain) && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
+                        && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
+                    }
+                }
+                this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
+                this.screenIsViewOnly = this.screenIsViewOnly  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
+            }
         }
     }
 
@@ -360,9 +361,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                                 this.isDataModified = false;
                                 this.domain.saveDataDisable = true;
                                 this.operationRecord = data.operationRecord;
-                                if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
-                                    this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
-                                }
                                 this.domain.currentSelectedOperationRecord = this.operationRecord;
                                 if (data.operationUpdated) {
                                     this.updateOperationRevisionForTemplates(this.operationRecord);
@@ -381,12 +379,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
     }
 
-    saveOperationData() {
-        let d = $.Deferred();
+    saveOperationData(): Promise<void> {
         if (this.operationRecord && this.operationRecord.operationCode) {
             if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
                 this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
-                this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == true ? "T" : "F";
+                this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData ? this.operationRecord.allowEditPieceLevelData : "F";
                 this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
                 let params = {
                     "isOperationCodeDetailUpdated":   true,
@@ -397,7 +394,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     "operationCodeToDefectCodeList":  [],
                     "requiredToolsList":              this.requiredToolsList
                 };
-                return this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params).subscribe(data => {
+                return firstValueFrom(this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params)).then(data => {
                     if (data.message == "NO_DATA_CHANGES") {
                         console.log("No data changes for the operation");
                     } else if ( data.message ) {
@@ -406,7 +403,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                       //  angular.element("#operationCustomDataCaptureWarningModal").modal("show");
                     } else {
                         this.operationRecord = data.operationRecord;
-                        this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
                         this.dateModified = this.operationRecord.dateModified ? dateToFrmtDateDetailedWithoutAmPm(this.operationRecord.dateModified) : null;
                         this.requiredToolsList = data.requiredToolsList;
                         this.domain.currentSelectedOperationRecord = this.operationRecord;
@@ -415,12 +411,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     }
                 });
             } else {
-                d.resolve([]);
-                return d.promise;
+                return Promise.resolve();
             }
         } else {
-            d.resolve([]);
-            return d.promise;
+            return Promise.resolve();
         }
     }
 
@@ -479,9 +473,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     openModalForPieceLevelElements(elementId) {
-        this.clickedElement = this.customDataCaptureView.find(x => x.elementId === elementId);
+        this.clickedElement = this.customDataCaptureView.find(x => x.elementId?.toString() === elementId);
         showModal("#askForRequireModal");
-       // angular.element('#askForRequireModal').modal('show');
     }
 
     loadElements () {
@@ -555,7 +548,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         this.modifyPrintIcons();
                         this.loadUILayoutOerationCustomDataCapture();
                     }
-                 //   this.loadPieceLevelDataCaptureGrid();
+                    this.loadPieceLevelDataCaptureGrid();
                     let self = this;
                    
                         self.originalCustomDataCaptureView = lodash.cloneDeep(self.customDataCaptureView);
@@ -577,8 +570,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         if (!this.pieceLevelElementsGridConfig) {
             this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
         } else {
-            this.pieceLevelDataCaptureGrid.getGridInstance();
-           //getGridInstance(this.pieceLevelDataCaptureGridContainer).option('columns', this.generateColumnsFromElements());
+            let dataGrid = this.pieceLevelDataCaptureGrid.getGridInstance();
+            if (dataGrid) {
+                dataGrid.option("columns", this.generateColumnsFromElements() as Column[]);
+            };
         }
     }
 
@@ -616,6 +611,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         "dataField":          customDataCaptureView[i].elementId?.toString(),
                         "caption":            customDataCaptureView[i].label,
                         "dataType":           this.getColumnDataTypeByElement(customDataCaptureView[i].elementType),
+                        "allowSorting":       false,
                         "headerCellTemplate": 'cellnHeaderTemplate'
                     };
                     columns.push(column);
@@ -750,12 +746,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     initUISortingOptions () {
         this.sortableOptionsCustomDataCaptureView = {
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "stop":        () => {
+            stop: () => {
                 this.dataModified();
-            }
+            },
+            disabled: this.screenIsViewOnly,
         };
     }
 
@@ -788,10 +782,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             { "id": 'spcDataEntry', "name": this.vari[0].SPC_DATA_ENTRY }
         ],
         this.selectedElementType = { "id": 'input', "name": this.vari[0].TEXT_FIELD }; //This sets the default value of the select in the ui
-
-        if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
-            this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
-        }
 
         if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
             this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
@@ -834,7 +824,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             return;
         }
         for ( var i = 0; i < this.customDataCaptureView.length; i++ ) {
-            if ( this.customDataCaptureView[i] && this.customDataCaptureView[i].elementId === elementId ) {
+            if ( this.customDataCaptureView[i] && this.customDataCaptureView[i].elementId?.toString() === elementId ) {
                 this.deleteElement(this.customDataCaptureView[i]);
                 break;
             }
@@ -863,7 +853,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             }
             if (this.customDataCaptureView.length == 0) {
                 this.originalOperationAllowEditPieceLevelData = lodash.cloneDeep(this.operationRecord.allowEditPieceLevelData);
-                this.operationRecord.allowEditPieceLevelData = false;
+                this.operationRecord.allowEditPieceLevelData = "F";
                 this.disableEditPieceLevelData = true;
             } else {
                 let pieceDataAvailable = false;
@@ -874,7 +864,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 }
                 if (!pieceDataAvailable) {
                     this.originalOperationAllowEditPieceLevelData = lodash.cloneDeep(this.operationRecord.allowEditPieceLevelData);
-                    this.operationRecord.allowEditPieceLevelData = false;
+                    this.operationRecord.allowEditPieceLevelData = "F";
                     this.disableEditPieceLevelData = true;
                 }
             }

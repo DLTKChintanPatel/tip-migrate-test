@@ -12,10 +12,10 @@ import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaUpdate;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaUpdate;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -55,7 +55,8 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("LOCKSN", lockSN);
         query.setParameter("MODULE_CODE", moduleCode);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setMaxResults(1); //Workaround since our tables do not use UNIQUE Indices.
+        query.setMaxResults(1);
+        //Workaround since our tables do not use UNIQUE Indices. // After updating to hibernate 6 we need to set max results  2.
         Object lockRecord = query.uniqueResult();
         return (Object[])lockRecord;
     }

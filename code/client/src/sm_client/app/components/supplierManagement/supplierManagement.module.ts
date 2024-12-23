@@ -23,7 +23,7 @@ import { SupplierManagementComponent } from "./supplierManagement.component";
           ]
       }),
     ],
-    entryComponents: [],
+    
     declarations: [SupplierManagementComponent]
 })
 class SupplierManagementModule { }

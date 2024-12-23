@@ -27,7 +27,7 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
     }),
   ],
   declarations: [ TraceElementStatus ],
-  entryComponents: []
+  
 })
 class TraceElementStatusModule { }
 

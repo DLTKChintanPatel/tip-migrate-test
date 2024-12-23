@@ -33,7 +33,7 @@ import { chListingState } from "./chListing.state";
   
   ],
   declarations: [ ChListing],
-  entryComponents: []
+  
 })
 class ChListingModule { }
 

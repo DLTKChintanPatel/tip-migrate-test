@@ -26,7 +26,7 @@ import { ProcessToCommonCriteriaModule } from "./processToCommonCriteria/process
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProcessToCommonRelation ],
-  entryComponents: []
+  
 })
 class ProcessToCommonRelationModule { }
 

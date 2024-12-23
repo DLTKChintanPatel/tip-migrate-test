@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class GetRiTransactListRequestDTO extends BaseRequestDTO {
 
     private String receiverNum;
+    private String partNumber;
+    private boolean useAllMbuCbu;
 
     public GetRiTransactListRequestDTO() {
     }
@@ -22,5 +24,19 @@ public class GetRiTransactListRequestDTO extends BaseRequestDTO {
         this.receiverNum = receiverNum;
     }
 
-    
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public boolean isUseAllMbuCbu() {
+        return useAllMbuCbu;
+    }
+
+    public void setUseAllMbuCbu(boolean useAllMbuCbu) {
+        this.useAllMbuCbu = useAllMbuCbu;
+    }
 }

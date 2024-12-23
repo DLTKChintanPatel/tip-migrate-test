@@ -29,7 +29,7 @@ import { ChToNcRelationModule } from "./chToNcRelation/chToNcRelation.module";
   
   ],
   declarations: [ ChReports],
-  entryComponents: []
+  
 })
 class ChReportsModule { }
 

@@ -20,7 +20,7 @@ import { PartCriticalityCode } from './partCriticalityCode.component';
         PartCriticalityCodeListModule
     ],
     declarations: [PartCriticalityCode],
-    entryComponents: [],
+    
 })
 
 class PartCriticalityCodeModule { }

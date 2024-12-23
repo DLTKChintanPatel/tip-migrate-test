@@ -9,7 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupHistDTO;
 import com.tiptech.tipqaservices.service.GlobalProductSetupService;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -92,6 +92,20 @@ public class GlobalProductSetupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GSetupHistDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getDmViewerGridConfigFromGSetup", method = RequestMethod.PUT)
+    public @ResponseBody
+    GSetupDTO getDmViewerGridConfigFromGSetup(HttpServletRequest request) {
+        GSetupDTO response;
+        try {
+            response = globalProductSetupService.getGSetup();
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GSetupDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;

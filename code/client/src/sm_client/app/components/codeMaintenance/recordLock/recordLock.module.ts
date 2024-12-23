@@ -21,7 +21,7 @@ import { recordLockState } from './recordLock.state';
         RecordLockListModule,
     ],
     declarations: [RecordLock],
-    entryComponents: [],
+    
 })
 
 export class RecordLockModule { };

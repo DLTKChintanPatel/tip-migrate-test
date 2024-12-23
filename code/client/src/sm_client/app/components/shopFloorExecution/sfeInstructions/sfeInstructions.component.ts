@@ -1465,7 +1465,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
-        this.specInstDisplayComponent
     }
 
     clearCustomDataCaptureElementValues(customDataCaptureInst: SfeTipQaUiElement): void {
@@ -1652,6 +1651,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
+                this.domain.fromSfeInstruction = false;
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 doLogout = false;
@@ -1989,7 +1989,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         };
         this.shopFloorExecutionService.getCustomDataCalcRunTimeDataForSn(params).subscribe(data => {
             if (data.message) {
-                this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.customData) {
                     this.currentSnCustomData.set(customCalcElement.id, data.customData);
@@ -2132,10 +2132,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then( data => {
             if (!objectIsEmpty(data)) {
                 if (data.message) {
-                    this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.isLocked && this.domain.batchLockedByOther) {
                     this.recordIsViewOnly = this.recordIsViewOnly || this.domain.batchLockedByOther;
-                    this.domain.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (this.notificationService) {
                     this.notificationService.subscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
                 }

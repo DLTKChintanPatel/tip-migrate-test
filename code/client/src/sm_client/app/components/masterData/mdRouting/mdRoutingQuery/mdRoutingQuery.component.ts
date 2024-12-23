@@ -153,6 +153,8 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
                     this.domain.selectedRoutingIndex = -1;
                     this.domain.selectedRouting = null;
                     this.domain.gridSettings = {};
+                    this.domain.routingData = {};
+                    this.domain.emptyHeader();
                     this.mdRoutingComponent.navigateToListTab();
                 }
             });

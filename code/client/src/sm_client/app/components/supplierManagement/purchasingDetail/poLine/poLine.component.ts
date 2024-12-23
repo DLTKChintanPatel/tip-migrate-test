@@ -26,6 +26,8 @@ import { PurchasingDetailRequestDTO } from "../../../../common/dataservice/dto/p
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/clause/clauseCodeFindForm.component";
 import { isNullOrUndefined } from "../../../../utils/objectUtils";
+import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+
 
 
 @Component({
@@ -80,6 +82,11 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
 
     zoomElement: ZoomElementDataType;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+
+    routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
+    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
+        this.routeCodeFindForm.componentSetter(e);
+    }
 
     constructor(poLineService: PoLineService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
@@ -140,7 +147,6 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.purchasingDetailService.activeCancel = false;
 
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
-            setTimeout(() => {
                 this.purchasingDetailService.activeNew = this.purchasingDetailService.userCanEdit;
                 this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
                 this.purchaseOrderLineNotes[0].isReadOnly = !this.canEditAndIsActivePO;
@@ -180,7 +186,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
                         }
                     ];
-            }, 0);
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         });
     }
 
@@ -191,20 +197,6 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.listGridConfig();
-       
-        if ( !this.purchasingDetailService.routeCodeList || this.purchasingDetailService.routeCodeList.length == 0 ) {
-            var params =
-            {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.purchasingDetailService.getRouteCodeList(params).subscribe(data => {
-                $log.info('this.poLineService.routeCodeList :' + this.purchasingDetailService.routeCodeList.length);
-                $log.info('this.poLineService.routeCodeList :' + this.purchasingDetailService.routeCodeList[0]);
-            });
-        } else {
-            $log.info('this.poLineService.routeCodeList :' + this.purchasingDetailService.routeCodeList.length);
-        }
-        $log.info('this.poLineService.routeCodeList :' + this.purchasingDetailService.routeCodeList[0]);
         this.initAttachmentBars();
         this.getCurrentPoLineRelatedNotes(this.purchasingDetailService.currentPOLine);
         this.purchaseOrderLineNotes = [
@@ -695,6 +687,22 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         }
     }
 
+    findRouteCode(){
+        this.routeCodeFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        })
+    }
+
+    routeCodeFindFormGridClickOK(selectedRow){
+        if (selectedRow && selectedRow.length > 0){
+            this.purchasingDetailService.newRouteCode = selectedRow[0].routeCode;
+        }
+        if ( this.purchasingDetailService.userCanEdit ) {
+            this.purchasingDetailService.canSave = true;
+        } else {
+            this.purchasingDetailService.canSave = false;
+        }
+    }
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);

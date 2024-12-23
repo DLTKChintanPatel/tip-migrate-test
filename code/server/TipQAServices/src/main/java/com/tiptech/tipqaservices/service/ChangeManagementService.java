@@ -3,7 +3,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -144,7 +143,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -311,6 +310,9 @@ public class ChangeManagementService {
     @Autowired
     private CustomerDAO customerDAO;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
 
@@ -394,7 +396,7 @@ public class ChangeManagementService {
     }
 
     private void validateCmRecordIdentification(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning,
-                                                Map<String, String> fails, List<String> businessUnitList) throws SQLException {
+                                                Map<String, String> fails, List<String> businessUnitList) throws Exception {
 
         String businessUnit = cmRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -404,7 +406,13 @@ public class ChangeManagementService {
             fails.put("cmSummary", "V");
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getPoNumberValidate());
+        List<String> screensForUILayout = new ArrayList<>();
+        screensForUILayout.add("cmIdentification");
+        screensForUILayout.add("cmProcessing");
+        screensForUILayout.add("cmClosure");
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(cmTypeHist.getType(), cmTypeHist.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
+
+        validation = ValidationType.fromString(hiddenElementList.contains("cmPo") ? "O" : cmTypeHist.getPoNumberValidate());
         resultPair = validationService.validatePO(session, cmRecord.getCmPo(), cmRecord.getCmLn(), cmRecord.getReleaseNum(),
                 cmRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
@@ -418,7 +426,7 @@ public class ChangeManagementService {
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
         //  Otherwise, if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  don't validate because siteCodeValidate can only be O or D
-        validation = ValidationType.fromString(cmTypeHist.getSnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmSupplier") ? "O" : cmTypeHist.getSnValidate());
         resultPair = validationService.validateSupplier(session, cmRecord.getCmSupplier(), cmRecord.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmSupplier", validation.getText());
@@ -426,47 +434,53 @@ public class ChangeManagementService {
         // If previous check for Supplier is valid, check siteCode using Supplier validation
         //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
         //  we want validation to fail if it's not valid. This case might occure for bad setup
-        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+        if (!hiddenElementList.contains("siteCode") && resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
             resultPair = validationService.validateSupplierSite(session, cmRecord.getSiteCode(), cmRecord.getBusinessUnit(), validation, cmRecord.getCmSupplier());
             if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
                 fails.put("siteCode", validation.getText());
             }
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getPnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmPn") ? "O" : cmTypeHist.getPnValidate());
         resultPair = validationService.validatePart(session, cmRecord.getCmPn(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmPn", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmProgramcode") ? "O" : cmTypeHist.getProgramValidate());
         resultPair = validationService.validateProgram(session, cmRecord.getCmProgramcode(), cmRecord.getBusinessUnit(), validation,
                 "", "", "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmProgramcode", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmProject") ? "O" : cmTypeHist.getProjectValidate());
         resultPair = validationService.validateProject(session, cmRecord.getCmProject(), cmRecord.getBusinessUnit(), validation, "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmProject", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getContractValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("cmContract") ? "O" : cmTypeHist.getContractValidate());
         resultPair = validationService.validateContract(session, cmRecord.getCmContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmContract", validation.getText());
         }
 
-        validation = ValidationType.fromString(cmTypeHist.getCustomerNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber") ? "O" : cmTypeHist.getCustomerNumberValidate());
         resultPair = validationService.validateCustomer(session, cmRecord.getCustomerNumber(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
         }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName") ? "O" : cmTypeHist.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(cmRecord.getCustomerNumber(), cmRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerName", validation.getText());
+        }
     }
 
     private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
-                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException, SQLException {
+                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws Exception {
         Map<String, String> fails = new HashMap<>();
         String businessUnit = cmRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -522,7 +536,9 @@ public class ChangeManagementService {
 
     private void validateCmRecordAtWp(CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
         EnumTypes.CM_TYPE_STYLE cmStyle = EnumTypes.CM_TYPE_STYLE.from(cmTypeHist.getCmStyle());
-        if(cmStyle != EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST) {
+        if (cmStyle.equals(EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST)) {
+            this.validateCmEngChangeRequestFields(cmRecord, cmTypeHist, fails);
+        } else {
             if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())) {
                 fails.put("category", "V");
             }
@@ -532,9 +548,7 @@ public class ChangeManagementService {
             if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())) {
                 fails.put("changeDisposition", "V");
             }
-            if ("T".equals(cmTypeHist.getReqDmNumber()) && cmRecord.getDmNum() == null) {
-                fails.put("dmNum", "V");
-            }
+
         }
         if ("T".equals(cmTypeHist.getReqReasonForChange()) && (cmRecord.getReasonChangeMtsn() == 0)) {
             fails.put("reasonForChangeComment", "V");
@@ -544,6 +558,35 @@ public class ChangeManagementService {
 //            fails.put("reasonForChangeComment", "V");
 //        }
 
+    }
+
+    private void validateCmEngChangeRequestFields (CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = changeManagementDAO.getCmEngChngReqRelList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+        for (int i = 0; i < cmEngChngReqRelList.size(); i++) {
+            if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmEngChngReqRelList.get(i).getCategory())) {
+                if (!fails.containsKey("category")) {
+                    fails.put("category", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeClassification())) {
+                if (!fails.containsKey("changeClassification")) {
+                    fails.put("changeClassification", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getReqChangeEffectivity()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeEffectivity())) {
+                if (!fails.containsKey("changeEffectivity")) {
+                    fails.put("changeEffectivity", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeDisposition())) {
+                if (!fails.containsKey("changeDisposition")) {
+                    fails.put("changeDisposition", "V");
+                }
+            }
+        }
     }
 
     private Long getWarnUserDays(CmTypeHist typeHist, EnumTypes.CM_RECORD_STATUS cmStatus) {
@@ -827,6 +870,12 @@ public class ChangeManagementService {
         if (!isNull(cmRecord)) {
             cmType = typeHist;
             additionalInfoDTO = getAdditionalInfo(session, cmRecord, businessUnitList);
+            if(!isNull(cmRecord) && !isNullorEmpty(cmRecord.getCustomerNumber())) {
+                GCustomer gCustomer = customerDAO.getCustomerRecord(cmRecord.getCustomerNumber(), businessUnitList);
+                if(!isNull(gCustomer)) {
+                    cmRecord.setCustomerName(gCustomer.getCustomerName());
+                }
+            }
             isCmViewOnly = isCmTypeViewOnly(cmType);
         }
 
@@ -1093,7 +1142,8 @@ public class ChangeManagementService {
                 EnumTypes.CM_RECORD_STATUS.WCL,
                 EnumTypes.CM_RECORD_STATUS.CLS
         };
-        int indexOfCurrentStatus = ArrayUtils.indexOf(statusArray, currentCmStatus);
+        int indexOfCurrentStatus =  Arrays.asList(statusArray).indexOf(currentCmStatus);
+
         if(indexOfCurrentStatus < statusArray.length - 1) {
             nextStatus = statusArray[indexOfCurrentStatus + 1];
         }
@@ -1297,8 +1347,7 @@ public class ChangeManagementService {
     public CmTaskPlanListResponseDTO saveCmTaskPlans(CmTaskPlanSaveRequestDTO req) throws Exception {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
         CmType cmTypeWithoutRevision = cmTypeDAO.getCmType(cmRecord.getCmType(), businessUnitList);
         List<CmTaskPlanDTO> cmTaskPlans = req.getCmTaskPlans();

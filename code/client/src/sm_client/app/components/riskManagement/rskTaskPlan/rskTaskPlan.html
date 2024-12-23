@@ -160,3 +160,4 @@
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
 <tip-linked-ca-creation-prompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari"></tip-linked-ca-creation-prompt>
+<tip-task-plan-common *ngIf="taskPlanCommon.componentLoaded" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>

@@ -25,7 +25,7 @@ import { dispositionCodeState } from "./dispositionCode.state";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ DispositionCode ],
-  entryComponents: []
+  
 })
 class DispositionCodeModule { }
 

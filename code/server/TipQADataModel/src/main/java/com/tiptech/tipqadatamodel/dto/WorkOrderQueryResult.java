@@ -125,7 +125,9 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     //GProject
     private String projectPriorityRating;
-    
+    private String changeCommentsText;
+    private Long changeCommentsMtsn;
+    private Long attachGrpChangeComments;
 
     public long getGWorkOrdersPk() {
         return GWorkOrdersPk;
@@ -787,6 +789,30 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
         this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public String getChangeCommentsText() {
+        return changeCommentsText;
+    }
+
+    public void setChangeCommentsText(String changeCommentsText) {
+        this.changeCommentsText = changeCommentsText;
+    }
+
+    public Long getChangeCommentsMtsn() {
+        return changeCommentsMtsn;
+    }
+
+    public void setChangeCommentsMtsn(Long changeCommentsMtsn) {
+        this.changeCommentsMtsn = changeCommentsMtsn;
+    }
+
+    public Long getAttachGrpChangeComments() {
+        return attachGrpChangeComments;
+    }
+
+    public void setAttachGrpChangeComments(Long attachGrpChangeComments) {
+        this.attachGrpChangeComments = attachGrpChangeComments;
     }
 
     @Override
