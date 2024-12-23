@@ -172,7 +172,6 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);

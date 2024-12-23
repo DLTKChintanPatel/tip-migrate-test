@@ -108,6 +108,9 @@ public class RskRecord extends DomainBase {
     private long revision;
     private long rskRecordPk;
     
+    //Non DB fields
+    private String customerName;
+
   public long getRsksn() {
     return rsksn;
   }
@@ -714,5 +717,13 @@ public class RskRecord extends DomainBase {
 
   public void setRskRecordPk(long rskRecordPk) {
     this.rskRecordPk = rskRecordPk;
+  }
+
+  public String getCustomerName() {
+    return customerName;
+  }
+
+  public void setCustomerName(String customerName) {
+    this.customerName = customerName;
   }
 }

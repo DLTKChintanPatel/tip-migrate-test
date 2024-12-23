@@ -8,6 +8,9 @@ import { FaiCommonController } from './faiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { isNullOrUndefined } from '../../utils/objectUtils';
+import { IpFaiReportRequestDTO } from "../../common/dataservice/dto/ipFaiReportRequestDTO.model";
+import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 
 @Component({
@@ -22,6 +25,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
+    @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
     
     constructor(public faiService: FaiService, 
         public domain: FaiDomain, 
@@ -72,11 +76,36 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
         this.faiYN = "";
     }
 
-    canCreateFai () {
+    canCreateFai (): boolean {
         if ( this.domain.userCanEdit && !this.domain.isNewRecord && !this.domain.currentModified ) {
             return true;
         } else {
             return false;
+        }
+    }
+
+    isFaiIdentPopulated (): boolean {
+        if ( this.domain.userCanEdit && this.domain.currentRecord && !isNullOrUndefined(this.domain.currentRecord.ipsn) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    runReport () {
+        if ( this.domain.currentRecord.ipsn ) {
+            let params: IpFaiReportRequestDTO = {
+                'ipsn': this.domain.currentRecord.ipsn,
+                'businessUnit': this.userData.businessUnit,
+                'loginId': this.userData.loginId
+            };
+            
+            this.tipDowloadFileComponent.downloadFileFromServer( 
+            {
+                method: "PUT", 
+                name: 'ip/getFaiReport', 
+                fields: params
+            });
         }
     }
 

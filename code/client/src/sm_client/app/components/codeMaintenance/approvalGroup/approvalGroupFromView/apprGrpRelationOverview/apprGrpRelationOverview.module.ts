@@ -18,7 +18,7 @@ import { ApprGrpRelationOverviewComponent } from "./apprGrpRelationOverview.comp
     }),
   ],
   declarations: [ApprGrpRelationOverviewComponent],
-  entryComponents: []
+  
 })
 class ApprGrpRelationOverviewModule { }
 

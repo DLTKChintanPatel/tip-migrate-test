@@ -7,6 +7,7 @@ public class ToolNumberEnteredValidateRequestDTO extends UserLoginResponseDTO{
     private String toolNum;
     private List<GSkillsToEmp> skillsToEmpList;
     private String gageValidate;
+    private Boolean preventInactiveRecords;
 
     public String getToolNum() {
         return toolNum;
@@ -31,7 +32,15 @@ public class ToolNumberEnteredValidateRequestDTO extends UserLoginResponseDTO{
     public void setGageValidate(String gageValidate) {
         this.gageValidate = gageValidate;
     }
-    
+
+    public Boolean getPreventInactiveRecords() {
+        return preventInactiveRecords;
+    }
+
+    public void setPreventInactiveRecords(Boolean preventInactiveRecords) {
+        this.preventInactiveRecords = preventInactiveRecords;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

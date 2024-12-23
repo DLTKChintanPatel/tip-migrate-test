@@ -369,4 +369,5 @@ export interface NcTypeHist extends DomainBase {
     useLocationFactoryRel?: string;
     useLocationWorkCenterRel?: string;
     ncTypeExtHist?: NcTypeExtHist;
+    requireCommentOnDateExtended?: string;
 }

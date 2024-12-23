@@ -59,6 +59,7 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/fin
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 
 
 @Component({
@@ -877,8 +878,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let params: QueryBuilderQueryType = { "queryType": this.queryBuilderConfig.queryType };
         let crit: QueryDetailsType = this.captureConditions();
         crit.conditions = this.checkForSupplierNameColumnIds(crit.conditions);
-        if ( this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
-            params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
+        if (this.queryBuilderConfig.addCol) {
+            if ( params.queryType == "MANUFAC_PLAN" && this.queryBuilderConfig.addCol["radio"] && this.queryBuilderConfig.addCol["radio"].model ) {
+                params.radioChoice = this.queryBuilderConfig.addCol["radio"].model;
+            }
+            if ( this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
+                params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
+            }
         }
         params.previewQuery = true;
         params.conditions = JSON.stringify(crit);
@@ -1221,6 +1227,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let field: QueryFieldType = id >= 0 ? this.getColumnById(opId) : this.getQuickColumnById(opId);
         let ogName: string = field.qOpGroupName;
         $log.info("ogName: " + ogName);
+
+        if (isTraceableElement(field.name)) {
+            lodash.set(this, "queryBuilderConfig.addCol.showTraceQueryTab.val", true);
+        }
         
         let opElement: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
         opElement.dropdownselection = "op" + ogName;
@@ -1278,7 +1288,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
-                element.dataSource[element.bindValue] = "";
+                if (["date", "doubledate"].includes(op.valueType)) {
+                    element.dataSource[element.bindValue] = null;
+                } else {
+                    element.dataSource[element.bindValue] = "";
+                }
                 this.setCriteriaElementType(element, op);
                 if (!["date", "number", "doubledate", "doublenumber"].includes(op.valueType)) {
                     switch (op.valueType) {

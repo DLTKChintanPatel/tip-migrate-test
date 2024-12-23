@@ -7,7 +7,7 @@
     <id name="ncTaskPlanHistPk" type="long">
       <column name="NC_TASK_PLAN_HIST_PK" precision="10" scale="0"/>
       <generator class="native">
-<!--      <generator class="sequence">-->
+<!--      <generator class="native">-->
           <param name="sequence">NC_TASK_PLAN_HIST_SEQ</param>
       </generator>
     </id>
@@ -168,6 +168,11 @@
     </property>
     <property name="ncTaskPlanPk" type="java.lang.Long">
       <column name="NC_TASK_PLAN_PK" precision="10" scale="0"/>
+    </property>
+    <property name="reasonDateExtended" type="string">
+      <column name="REASON_DATE_EXTENDED" length="255">
+          <comment>Reason Date Extended: Reason for Date Extension.</comment>
+      </column>
     </property>
   </class>
 

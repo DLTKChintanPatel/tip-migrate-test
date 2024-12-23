@@ -24,7 +24,7 @@ import {FormsModule} from "@angular/forms";
     CaProcessReportTypeBodyAndClosingModule
   ],
   declarations: [ CaProcessReportType ],
-  entryComponents: []
+  
 })
 class CaProcessReportTypeModule { }
 

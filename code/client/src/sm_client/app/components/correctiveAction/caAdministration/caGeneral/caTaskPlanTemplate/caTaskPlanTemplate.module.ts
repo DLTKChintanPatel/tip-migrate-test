@@ -28,7 +28,7 @@ import { CaTaskPlanTemplateQueryModule } from "./caTaskPlanTemplateQuery/caTaskP
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CaTaskPlanTemplate ],
-  entryComponents: []
+  
 })
 class CaTaskPlanTemplateModule { }
 

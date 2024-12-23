@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperationStepsDetailsDTO> {
 
@@ -36,6 +37,8 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
     private boolean deleted;
     private String preventIfPriorIncomplete;
     private Long GOperationHistPk;
+
+    List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -308,6 +311,14 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
 
     public void setGOperationHistPk(Long GOperationHistPk) {
         this.GOperationHistPk = GOperationHistPk;
+    }
+
+    public List<DataSegmentTypeReportDTO> getDataSegmentTypeReportDTOList() {
+        return dataSegmentTypeReportDTOList;
+    }
+
+    public void setDataSegmentTypeReportDTOList(List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList) {
+        this.dataSegmentTypeReportDTOList = dataSegmentTypeReportDTOList;
     }
 
     public int compareTo(GRouteOperationStepsDetailsDTO comparingObject) {

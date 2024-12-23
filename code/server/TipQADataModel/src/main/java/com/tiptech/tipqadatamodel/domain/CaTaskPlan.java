@@ -44,6 +44,8 @@ public class CaTaskPlan  extends DomainBase {
      private Long escsn;
      private Long taskSequence;
 
+     private String reasonDateExtended;
+
     public CaTaskPlan() {
     }
 
@@ -318,6 +320,14 @@ public class CaTaskPlan  extends DomainBase {
     
     public void setTaskSequence(Long taskSequence) {
         this.taskSequence = taskSequence;
+    }
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
     }
 
     @Override

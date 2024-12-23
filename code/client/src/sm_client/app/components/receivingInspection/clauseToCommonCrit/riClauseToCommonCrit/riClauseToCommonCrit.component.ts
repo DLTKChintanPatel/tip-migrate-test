@@ -10,7 +10,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import angular from 'angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { RiClauseToCommonCrit } from 'src/sm_client/app/common/dataservice/dto/riClauseToCommonCrit.model';
@@ -165,7 +164,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
            let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             let lastSelectedRow = self.currentSelectedRecord;
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes([0]);
             } else if (lastSelectedRow) {
                 this.changeSelectedRow();

@@ -93,6 +93,11 @@ export class ItemMasterAlternatePartsService {
                 "caption": lang['DATE_REVISED'],
                 "dataType": "date"
             },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang['REVISION']
+            }
         ];
         return columns;
     }

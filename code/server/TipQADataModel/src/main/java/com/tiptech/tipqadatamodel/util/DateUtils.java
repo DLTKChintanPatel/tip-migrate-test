@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.util;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +53,9 @@ public class DateUtils {
 
     @Autowired
     BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    UserTimeZoneInfo timeZoneInfo;
 
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
 
@@ -737,6 +741,10 @@ public class DateUtils {
         if(!shouldConvertTimeZone(date)) {
             return date;
         }
+        return convertToTimeZone(date, sourceTimeZoneId, targetTimeZoneId);
+    }
+
+    public Date convertToTimeZone(Date date, String sourceTimeZoneId, String targetTimeZoneId)  {
         ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
         ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
 
@@ -916,6 +924,28 @@ public class DateUtils {
         calendarNextDate.add(Calendar.HOUR_OF_DAY, calendarIndexDate.get(Calendar.HOUR_OF_DAY));
 
         return calendarNextDate.getTime();
+    }
+
+    public static Date removeTime(Date date) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        return calendar.getTime();
+    }
+
+    public Date formatToCurrentBuTimeZoneTime(Date date, String businessUnit) {
+        date = removeTime(date);
+        Date currentBuTimeZoneDate = getCurrentBuTimeZoneDate(businessUnit);
+
+        return addDateTimeToNextDate(currentBuTimeZoneDate,date);
+    }
+
+    public Date convertToUTCTimezone(Date date) {
+        date = ((timeZoneInfo == null || timeZoneInfo.getTimeZone() == null) ? date : convertToTimeZone(date, timeZoneInfo.getTimeZone(), "UTC"));
+        return date;
     }
 
 }

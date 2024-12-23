@@ -293,8 +293,8 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 "notiTempltWarnUser":   '',
                 "notiTempltEscalation": '',
                 "useAmTypePassFailCodeRel": 'F'
-            }
-
+            },
+            "customerNameValidate":      'O',
         };
 
         this.domain.amTypeGridData.push(newAuditType);

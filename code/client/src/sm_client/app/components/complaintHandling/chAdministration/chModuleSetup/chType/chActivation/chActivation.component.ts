@@ -18,9 +18,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ChTypeExt } from 'src/sm_client/app/common/dataservice/domain/chTypeExt.model';
 
 interface ReassigneeFindFormSettings  {
-    personOnlyFindForm?: boolean;
     fromModuleScreen?: string;
-    viewApprovalGroupOnly?: boolean;
     forceCloseOperationWhenNoData?: boolean;
     parentScope?: ChActivationComponent;
     approvalOnly?: boolean;
@@ -99,9 +97,7 @@ export class ChActivationComponent extends ChTypeCommonController implements OnI
     openPersonApprovalGroupModal(loginIdForCC: string): void {
         this.loginIdForCC = loginIdForCC;
         this.reassigneeFindFormSettings = {
-            personOnlyFindForm: false,
             fromModuleScreen: "LOGIN_OR_APPROVAL_GROUP",
-            viewApprovalGroupOnly: false,
             forceCloseOperationWhenNoData: false,
             parentScope: this,
             approvalOnly: false,

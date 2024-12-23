@@ -47,8 +47,7 @@ export class ServerLogMaintenanceService {
                         "displayExpr": 'value'
                     },
                     "cellTemplate": ( container, options ) => {
-                        container = $(container);
-                        container.append(options.data.logLevel);
+                        $(container).append(options.data.logLevel);
                     }
                 },
                 {

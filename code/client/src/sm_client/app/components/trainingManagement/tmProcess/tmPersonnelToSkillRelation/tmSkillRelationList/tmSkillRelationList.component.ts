@@ -29,10 +29,15 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
 import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/skillToEmpTestRecord.model';
 import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { isNullOrUndefined } from '../../../../../utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+
+export interface FrequencyObject {
+    frequency: number;
+    frequencyType: string;
+}
 
 @Component({
     selector: 'tm-skill-relation-list',
@@ -76,7 +81,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     tmTestResultListGridHelper: GridHelper;
     tmEmpToSkillHistListGridHelper: GridHelper;
     listDataUpdated: boolean = false;
-
+    frequencyMap: Map<string, FrequencyObject>;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsAuditHtmlEditor") commentsAuditHtmlEditorComponent: DxHtmlEditorComponent;
@@ -125,6 +130,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.targetRow = null;
         this.isMultiSelectedSkillLevel = false;
         this.refreshMapSource();
+        this.frequencyMap = new Map();
+        
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.loadListData();
@@ -221,7 +228,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 } else {
                     this.listDataUpdated = true;
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
-                    this.domain.tmSkillRelationListData = lodash.cloneDeep(this.tmSkillRelationListGridData);
                     this.refreshMapSource();
                 }
             });
@@ -268,25 +274,26 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     this.loadSkillRelatedData();
                 }
             }
+
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.tmSkillRelationListGridData = (this.mapSource.store() as any)._array;
+            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._array;
+
             if (filter || sortOptions) {
-                this.mapSource.load()
-                    .then((items) => {
-                        $log.info('My filtered datasource', items);
-                        this.tmSkillRelationListGridData = items;
-                        if (this.newRecIndex == -1) {
-                            this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
-                            if (this.newRecIndex >= 0) {
-                                e.component.selectRowsByIndexes([this.newRecIndex]);
-                            }
-                            this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
-                            this.loadSkillRelatedData();
+                this.mapSource.load().then((items) => {
+                    $log.info('My filtered datasource', items);
+                    this.domain.tmSkillRelationListData = items;
+                    if (this.newRecIndex == -1) {
+                        this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
+                        if (this.newRecIndex >= 0) {
+                            e.component.selectRowsByIndexes([this.newRecIndex]);
                         }
-                    });
+                        this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
+                        this.loadSkillRelatedData();
+                    }
+                });
             }
         };
 
@@ -329,26 +336,23 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                         e.component.columnOption("designationAchieved", "allowEditing", false);
                     } else if (e.data && e.data.gskillsToEmpPk > 0) {
                         e.component.columnOption("skillLevel", "allowEditing", false);
-                    } else if (e.data && e.data.GSkillsToEmpPk == 0) {
+                    } else if (e.data && e.data.gskillsToEmpPk == 0) {
                         e.component.columnOption("skillLevel", "allowEditing", true);
                     }
                 }
 
-                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data) : 0;
+                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item.skillLevel == e.data.skillLevel) : 0;
                 this.selectedSkillRowData = e.data ? e.data : {};
                 e.component.selectRows([this.selectedSkillRowData], false);
             } else {
-                if (e.rowIndex != this.selectedRelationIndex) {
-                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
-                    return;
-                }
+               
                 if (e.data && e.data.gskillsToEmpPk > 0) {
                     e.component.columnOption("skillLevel", "allowEditing", false);
-                } else if (e.data && e.data.GSkillsToEmpPk == 0) {
+                } else if (e.data && e.data.gskillsToEmpPk == 0) {
                     e.component.columnOption("skillLevel", "allowEditing", true);
                 }
                 if (e.data && this.tmSkillRelationListGridData.length > 0) {
-                    this.selectedRelationIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data): 0;
+                    this.selectedRelationIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.findIndex(item => item.skillLevel == e.data.skillLevel) : 0;
                     this.newRecIndex = this.selectedRelationIndex;
                 }
                 e.component.selectRowsByIndexes([this.selectedRelationIndex]);
@@ -356,20 +360,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             }
         };
 
-        gridConfig.onEditingStart = (e) => {
-            if (e.data.gskillsToEmpPk != this.tmSkillRelationListGridData[this.selectedRelationIndex].gskillsToEmpPk) {
-                e.cancel = true;
-            }
-        };
         gridConfig.onSelectionChanged = ( e ) => {
-            if (this.domain.dataChanged) {
-                e.component.selectRows([this.selectedSkillRowData], false);
-                return;
-            }
 
             let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
             if (data) {
-                this.selectedRelationIndex = this.tmSkillRelationListGridData.indexOf(data);
+                this.selectedRelationIndex = this.tmSkillRelationListGridData.findIndex(item => item.skillLevel == data.skillLevel);
                 this.selectedSkillRowData = data;
             } else {
                 if (this.tmSkillRelationListGridData && this.tmSkillRelationListGridData.length > 0) {
@@ -384,6 +379,18 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             this.newRecIndex = this.selectedRelationIndex;
             this.loadSkillRelatedData();
         };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            
+            if(e.parentType == 'dataRow' && e.dataField == 'dateSkillObtained') {
+                e.editorOptions.onValueChanged = (args: any) => {
+                    e.setValue(args.value);
+                    this.validFrequncy(e.row.data.skillLevel, e.row.data.businessUnit);
+                };
+            }
+        };
+
 
         gridConfig.stateStoring = this.tmSkillRelationListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.tmSkillRelationListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -443,7 +450,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             };
             setTimeout(() => {
                 this.tmSkillRelationListGridData.push(row);
-                this.domain.tmSkillRelationListData.push(lodash.cloneDeep(row));
                 this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
@@ -504,6 +510,15 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     skillLevelFindFormGridClickOK(selectedRowData: SkillLevelFindFormEvent | GInspSkillLevel[]) {
+
+        for(let i=0; i < selectedRowData.length; i++) {
+            let frequencyObject: FrequencyObject = {
+                "frequency": selectedRowData[i].frequency,
+                "frequencyType": selectedRowData[i].frequencyType,
+            }
+            let skillLevelBu: string = selectedRowData[i].skillLevel +'_' +  selectedRowData[i].businessUnit;
+            this.frequencyMap.set(skillLevelBu, frequencyObject);
+        }
         if (this.isMultiSelectedSkillLevel) {
             this.skillLevelFindFormGridMutipleClickOK(selectedRowData);
         } else {
@@ -542,7 +557,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     checkIfSameRecordExist(valueToBeMatched) {
         for (let i = 0;i < this.tmSkillRelationListGridData.length;i++) {
-            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && !isNullOrUndefined(this.tmSkillRelationListGridData[i].gskillsToEmpPk) && this.tmSkillRelationListGridData[i].gskillsToEmpPk > 0 ) {
+            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && this.tmSkillRelationListGridData[i].gskillsToEmpPk > 0) {
                 return true;
             }
         }
@@ -665,7 +680,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
         // let selectedRow = dataGrid.getKeyByRowIndex(this.selectedRelationIndex);
         let selRowData = dataGrid.getSelectedRowsData();
-        if (selRowData && selRowData.length > 0) {
+        if (selRowData && selRowData.length > 0 && this.validFrequncy(this.selectedSkillRowData.skillLevel, this.selectedSkillRowData.businessUnit)) {
             selRowData[0].testScore = this.testModalRecord.newTestScore;
             selRowData[0].testResult =  this.testModalRecord.newTestResult;
             selRowData[0].dateTested = this.testModalRecord.newDateTested;
@@ -685,9 +700,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     isValid = false;
                 } else if (!this.dateSkilledObtainedValidate(this.tmSkillRelationListGridData[i])) {
                     isValid = false;
+                } else if(!this.validFrequncy(this.tmSkillRelationListGridData[i].skillLevel, this.tmSkillRelationListGridData[i].businessUnit)) {
+                    isValid = false;
                 }
             }
         }
+        
         return isValid;
     }
 
@@ -961,12 +979,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         setHtmlConfigToComponent(this.commentsAuditHtmlEditorComponent, editorConfig);
     }
 
-    getAllDateFieldsOfApqRecord() {
-        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified' ];
+    getAllDateFieldsOfTmSkillRelation() {
+        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified', 'dateExtended', 'dateTested' ];
     }
 
     convertDate() {
-        let allDateFields = this.getAllDateFieldsOfApqRecord();
+        let allDateFields = this.getAllDateFieldsOfTmSkillRelation();
         this.tmSkillRelationListGridData.forEach(tmSkill => {
             allDateFields.forEach(dateField => {
                 tmSkill[dateField] = tmSkill[dateField] ? dateToFrmtDateDetailedWithoutAmPm(tmSkill[dateField]) : null;
@@ -1012,5 +1030,43 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.commentsAttachmentmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
           this.selectedSkillRowData?.skillLevel, null, "Personnel to Skill Comments", this.domain.selectedListRow.loginId);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentmentComponent]);
+    }
+
+    validFrequncy(skillLevel: string, businessUnit: string): boolean {
+        let params: FindFormSkillLevelRequestDTO;
+        let skillLevelBu: string = skillLevel +'_' + businessUnit;
+        params = {
+            "skillLevel":   skillLevel,
+            "businessUnit": this.userData.businessUnit
+        }
+        if(!this.frequencyMap.has(skillLevelBu)) {
+            this.tipSharedService.angularDataService.findSkillLevelList(params).subscribe(data =>{
+                let frequencyObject: FrequencyObject = {
+                    "frequency": data.skillLevelList[0].frequency,
+                    "frequencyType": data.skillLevelList[0].frequencyType,
+                }
+                this.frequencyMap.set(skillLevelBu, frequencyObject);
+                return this.checkFrequencyRecord(frequencyObject);
+            });
+        }
+        else {
+            let frequencyObject: FrequencyObject = this.frequencyMap.get(skillLevelBu);
+            return this.checkFrequencyRecord(frequencyObject);
+        }
+        return true;
+    }
+
+    checkFrequencyRecord(frequencyObject: FrequencyObject): boolean{
+        if (!isObjectNullOrEmpty(frequencyObject) && ((frequencyObject.frequency && frequencyObject.frequencyType != 'N') || frequencyObject.frequencyType == 'N')) {
+            return true;
+        }
+        else {
+            this.tipSharedService.messageDialogBoxService.show('PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                setTimeout(() => {
+                    this.tmSkillRelationListGridComponent.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, 'dateSkillObtained')
+                 }, 100);
+            });
+            return false;
+        }
     }
 }

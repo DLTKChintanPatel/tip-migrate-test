@@ -482,7 +482,7 @@ public class InfoDrilldownService {
                 response.put("FROM_HOST", supplier.getFromHost());
                 response.put("HOST_MRP_TYPE", supplier.getHostMrpType());
                 response.put("HOST_ORGANIZATION", supplier.getHostOrganization());
-                response.put("TOOL_MANUFACTURER_ONLY", supplier.getToolMfgOnly());
+                response.put("ASSET_MANUFACTURER", supplier.getToolMfgOnly());
                 response.put("SUBTIER_TYPE", supplier.getSubtierType());
                 response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
             } else {

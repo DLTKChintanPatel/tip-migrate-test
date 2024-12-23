@@ -143,4 +143,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "IDX_AC_EXPORT_LICENSE_DETAIL_PART_NUMBER_COUNTRY_CODE" ON "AC_EXPORT_LICENSE_DETAIL" ("PART_NUMBER", "COUNTRY_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

@@ -253,6 +253,8 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("and CAST(RIS.DATE_MRP_NEEDED AS DATE) = CAST(:dateMrpNeeded AS DATE) ");
         }
 
+        sql.append(" ORDER BY RI.RI_PO_LINE_ITEM_PK \n");
+
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

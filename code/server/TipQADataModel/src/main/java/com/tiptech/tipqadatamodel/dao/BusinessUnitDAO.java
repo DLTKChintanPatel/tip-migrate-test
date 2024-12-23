@@ -22,11 +22,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -453,7 +453,7 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getAllBusinessUnitList() {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT *\n" +
+        sql.append("SELECT BU.*\n" +
                     "  FROM G_BUSINESS_UNIT BU\n" +
                     " WHERE     (BUSINESS_UNIT_REV =\n" +
                     "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
@@ -476,7 +476,7 @@ public class BusinessUnitDAO extends BaseDAO {
     public boolean updateBusinessUnit(Session session, GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         if(!isNullorEmpty(lData)){
             byte[] logoArr = Base64.decodeBase64(lData);
-            Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(logoArr);
+            Blob blob = session.getLobHelper().createBlob(logoArr);
             businessUnitObj.setReportHeaderImage(blob);
         }
         businessUnitObj.setGBusinessUnitPk(0);
@@ -589,35 +589,34 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setLoginid(loginid);
         acIdsBum.setRevisedBy(modifiedBy);
         acIdsBum.setBusinessUnit(businessUnit);
-        acIdsBum.setAmTrace("T");
-        acIdsBum.setCaTrace("T");
-        acIdsBum.setIpTrace("T");
-        acIdsBum.setGtTrace("T");
-        acIdsBum.setNcTrace("T");
-        acIdsBum.setRiTrace("T");
-        acIdsBum.setSfeTrace("T");
-        acIdsBum.setSpcTrace("T");
-        acIdsBum.setSrTrace("T");
-        acIdsBum.setChTrace("T");
-        acIdsBum.setTmTrace("T");
-        acIdsBum.setAcTrace("T");
-        acIdsBum.setDmTrace("T");
-        acIdsBum.setPsTrace("T");
-        acIdsBum.setAllowBuAccess("T");
-        acIdsBum.setMdAccess("T");
-        acIdsBum.setTcmAccess("T");
-        acIdsBum.setApqAccess("T");
-        acIdsBum.setRskAccess("T");
-        acIdsBum.setFmeAccess("T");
-        acIdsBum.setCmAccess("T");
-        acIdsBum.setDmViewerOnly("F");
-        acIdsBum.setSprTrace("F");
+        acIdsBum.setAmTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getAmTrace());
+        acIdsBum.setCaTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getCaTrace());
+        acIdsBum.setIpTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getIpTrace());
+        acIdsBum.setGtTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getGtTrace());
+        acIdsBum.setNcTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getNcTrace());
+        acIdsBum.setRiTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getRiTrace());
+        acIdsBum.setSfeTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getSfeTrace());
+        acIdsBum.setSpcTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getSpcTrace());
+        acIdsBum.setSrTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getSrTrace());
+        acIdsBum.setChTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getChTrace());
+        acIdsBum.setTmTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getTmTrace());
+        acIdsBum.setAcTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getAcTrace());
+        acIdsBum.setDmTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getDmTrace());
+        acIdsBum.setPsTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getPsTrace());
+        acIdsBum.setAllowBuAccess(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getAllowBuAccess());
+        acIdsBum.setMdAccess(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getMdAccess());
+        acIdsBum.setTcmAccess(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getTcmAccess());
+        acIdsBum.setApqAccess(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getApqAccess());
+        acIdsBum.setRskAccess(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getRskAccess());
+        acIdsBum.setFmeAccess(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getFmeAccess());
+        acIdsBum.setCmAccess(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getCmAccess());
+        acIdsBum.setDmViewerOnly(acIdsBum.getAcIdsBumPk() == 0 ? "F" : acIdsBum.getDmViewerOnly());
+        acIdsBum.setSprTrace(acIdsBum.getAcIdsBumPk() == 0 ? "F" : acIdsBum.getSprTrace());
         acIdsBum.setProgramCodeAccess(acIdsBum.getProgramCodeAccess() != null ? acIdsBum.getProgramCodeAccess() : "D");
         acIdsBum.setShowPartCost(acIdsBum.getShowPartCost() != null ? acIdsBum.getShowPartCost()  : "F");
         acIdsBum.setPrintPartCost(acIdsBum.getPrintPartCost() != null ? acIdsBum.getPrintPartCost()  : "F");
         acIdsBum.setProjectAccess(acIdsBum.getProjectAccess() != null ? acIdsBum.getProjectAccess()  : "D");
-        acIdsBum.setSnTrace("T");
-
+        acIdsBum.setSnTrace(acIdsBum.getAcIdsBumPk() == 0 ? "T" : acIdsBum.getSnTrace());
     }
      
     @Transactional
@@ -690,7 +689,7 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getAllBusinessUnitList(List<String> buList) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT *\n" +
+        sql.append("SELECT BU.*\n" +
                 "  FROM G_BUSINESS_UNIT BU\n" +
                 " WHERE     (BUSINESS_UNIT_REV =\n" +
                 "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +

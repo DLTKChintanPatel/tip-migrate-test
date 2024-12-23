@@ -35,4 +35,6 @@ export interface GTaskPlanDTO {
     attachGrpTaskResult?: number;
     isTaskResultTextRevised?: string;
     header?: string;
+    reasonDateExtended?: string;
+    isDateExtendedUpdated?: boolean;
 }

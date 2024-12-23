@@ -26,7 +26,7 @@ import { RiClauseToCommonCritModule } from "./riClauseToCommonCrit/riClauseToCom
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ClauseToCommonCrit ],
-  entryComponents: []
+  
 })
 class ClauseToCommonCritModule { }
 

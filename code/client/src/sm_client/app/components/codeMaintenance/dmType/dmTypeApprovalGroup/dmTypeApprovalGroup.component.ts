@@ -184,6 +184,26 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
                     this.domain.relationDataEdited = true;
                 };
             }
+            if(e.dataField == 'approvals'){
+                e.editorOptions.onValueChanged = (args) => {
+                    if(args.value == true){
+                        e.row.data.approvals = 'T';
+                    }else{
+                        e.row.data.approvals = 'F';
+                    }
+                    this.domain.relationDataEdited = true;
+                }
+            }
+            if(e.dataField == 'notification'){
+                e.editorOptions.onValueChanged = (args) => {
+                    if(args.value == true){
+                        e.row.data.notification = 'T';
+                    }else{
+                        e.row.data.notification = 'F';
+                    }
+                    this.domain.relationDataEdited = true;
+                }
+            }
         };
 
         return gridConfig;

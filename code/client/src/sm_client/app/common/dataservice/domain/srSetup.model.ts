@@ -130,4 +130,5 @@ export interface SrSetup extends DomainBase {
     includeDpmoCalc?: string;
     lockParentVNumberFld?: string;
     parentVNumberValidate?: string;
+    integrateSmPartStatusDm?: string;
 }

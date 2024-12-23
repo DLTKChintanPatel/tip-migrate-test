@@ -804,7 +804,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                         this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                             if (data.message && data.message != "AUTO_PROCESS") {
-                                this.handleValidationErrors(data.message);
+                                this.handleValidationErrors(data.message, false, [], true);
                             } else if (data.dmDocument) {
                                 this.updateDmWhereUsedList(data.dmDocument);
                                 if (!this.domain.dmData.dmRecord.dmsn) {
@@ -945,7 +945,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         };
         let paramsNotification: DmNotificationListRequestDTO = {
             "dmsn":  this.domain.dmData.dmRecord.dmsn,
-            "docRev":  this.domain.dmData.dmRecord.docRev,
             "businessUnit": this.userData.businessUnit
         }
         if (this.isFromUIConfiguration) {
@@ -1198,7 +1197,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             let params: DmNotificationListRequestDTO = {
                 "dmsn":  this.domain.dmData.dmRecord.dmsn,
-                "docRev":  this.domain.dmData.dmRecord.docRev,
                 "businessUnit": this.domain.dmData.dmRecord.businessUnit
             }
             this.refreshNotificationListAfterDownload(params);

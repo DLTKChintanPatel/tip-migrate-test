@@ -207,7 +207,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
                 e.data.siteCode = this.userData.businessUnitObj.defaultSiteCode;
             } else {
-                e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
+                e.data.siteCode = this.domain.getCurrentSiteCode();
             }
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
@@ -265,14 +265,14 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                 if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
                     rowData.siteCode = this.userData.businessUnitObj.defaultSiteCode;
                 } else {
-                    rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
+                   rowData.siteCode = this.domain.getCurrentSiteCode();
                 }
                 let request: SupplierStatusUpdateRequestDTO = {
                     "loginId":                     this.userData.loginId,
                     "businessUnit":                this.userData.businessUnit,
                     "masterBusinessUnit":          this.userData.masterBusinessUnit,
                     "supplierNumber":              this.suppliermasterSelectedRow.supplier,
-                    "siteCode":                    this.suppliermasterSelectedRow.siteCode,
+                    "siteCode":                    this.domain.getCurrentSiteCode(),
                     "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
                     "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
                     "supplierStatus":              rowData

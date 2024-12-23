@@ -100,7 +100,6 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();

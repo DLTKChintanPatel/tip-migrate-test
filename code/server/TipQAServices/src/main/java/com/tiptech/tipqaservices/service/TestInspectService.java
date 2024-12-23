@@ -294,12 +294,8 @@ public class TestInspectService {
         TestInspectCreateSetupResponseDTO response = new TestInspectCreateSetupResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setSnSetup(snSetupDAO.getSnSetup(request.getBusinessUnit()));
-
-        GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode("0",businessUnits,request.getBusinessUnit());
         List<GDefectCodes> defectCodesList = new ArrayList<>();
-        if(!isNull(gDefectCodes)) {
-            defectCodesList.add(gDefectCodes);
-        }
+        defectCodesList = defectCodesDAO.getGDefectCodes(businessUnits, "appliesToSn", "A");
         response.setDefectCodeList(defectCodesList);
         response.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(businessUnits, "SN"));
         response.setSkillsToEmpList(userService.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit()));
@@ -784,6 +780,17 @@ public class TestInspectService {
             errors = errors.concat("ENTER_OP_CODE_FOR_SCRAP");
         }
 
+        if (!isNullorEmpty(request.getSnSetupRecord().getDefaultOpcodeConfig())) {
+            OperationCodeResponseDTO defaultOpcodeConfig = operationCodeService.getOperationCode(
+                    request.getSnSetupRecord().getDefaultOpcodeConfig(), request.getBusinessUnit());
+            if (!isNullorEmpty(defaultOpcodeConfig.getMessage())) {
+                if (!isNullorEmpty(errors)) {
+                    errors = errors.concat(",");
+                }
+                errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_CONFIG");
+            }
+        }
+
         return errors;
     }
 
@@ -882,7 +889,7 @@ public class TestInspectService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         response = snProcDAO.getTraceElementStatusQueryResult(request.getSerialNumber(), request.getHeatCode(), request.getDateCode(), request.getLotCode(), request.getTraceCode(), request.getPartNumber(), request.getPartRevision(), request.getWorkOrder(), request.getLastOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getInsp(), request.getManuf(), request.getOsp(), request.getNextOpStepOrder(), request.getNextOpSubStepOrder(), request.getPassOrFail(), request.getNextOperation(), request.getFactoryCode(), request.getLocationCode(), request.getOperator(), request.getWorkCenter(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(),
-                request.getEngineering(), request.getManufacturing(), request.getPhatom(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRouteTempUsed(), request.getRouteTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompSchedFrom(), request.getDateCompSchedTo(), request.getBusinessUnit(), businessUnitList, gBuObj.getActivateProjAccs(), userInfo.getLoginId());
+                request.getEngineering(), request.getManufacturing(), request.getPhatom(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRouteTempUsed(), request.getRouteTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompSchedFrom(), request.getDateCompSchedTo(), request.getBusinessUnit(), businessUnitList, gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getNextWorkCenter());
         if(response != null && response.getTraceElementStatusList() != null) {
             List<TraceElementQueryResponseObj> traceElementStatusListTemp = response.getTraceElementStatusList();
             List<TraceElementQueryResponseObj> traceElementStatusList = new ArrayList<>();
@@ -1111,7 +1118,7 @@ public class TestInspectService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         response = gSerialAssignDAO.getTraceElemTransactionsQueryResult(request.getBusinessUnit(), businessUnitList, request.getSerialNumber(), request.getDateCode(), request.getLotCode(), request.getHeatCode(), request.getTraceCode(), request.getPartNumber(), request.getOperator(), request.getOperationCode(), request.getStepOrder(), request.getSubStepOrder(), request.getInspection(), request.getManuf(), request.getOsp(), request.getNextOperationCode(), request.getNextOperationStepOrder(), request.getNextOperationSubStepOrder(), request.getSequenceNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getDefectQuantity(), request.getReferenceDesignator(), request.getComponent(), request.getSupplier(), request.getSiteCode(), request.getWorkOrder(), request.getPrevWorkOrder(),
-                request.getPartRevision(), request.getInspectionPartRevision(), request.getWorkCenter(), request.getFactoryCode(), request.getLocationCode(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRoutingTempUsed(), request.getRoutingTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompletionScheduledFrom(), request.getDateCompletionScheduledTo(), request.getrStatus(), request.getToolNumber(), request.getNcNumber(), request.getOperatorResponsible(), request.getQueueHours(), userInfo.getLoginId(), gBuObj.getActivateProjAccs(), request.getWorkShift(), request.getEngineering(), request.getManufacturing(), request.getPhantom(), request.getGroupNumber() );
+                request.getPartRevision(), request.getInspectionPartRevision(), request.getWorkCenter(), request.getFactoryCode(), request.getLocationCode(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRoutingTempUsed(), request.getRoutingTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompletionScheduledFrom(), request.getDateCompletionScheduledTo(), request.getrStatus(), request.getToolNumber(), request.getNcNumber(), request.getOperatorResponsible(), request.getQueueHours(), userInfo.getLoginId(), gBuObj.getActivateProjAccs(), request.getWorkShift(), request.getEngineering(), request.getManufacturing(), request.getPhantom(), request.getGroupNumber(), request.getNextWorkCenter() );
 
         if(response != null && response.getTraceElementTransactionsList() != null) {
             List<TraceElemTransactionsQueryResponseObj> traceElementTransListTemp = response.getTraceElementTransactionsList();

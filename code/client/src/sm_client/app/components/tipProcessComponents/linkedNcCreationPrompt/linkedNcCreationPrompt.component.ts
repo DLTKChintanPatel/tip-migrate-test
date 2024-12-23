@@ -61,6 +61,7 @@ export type LinkedNcCreationParams = {
     moduleName?: string;
     currentModule?: string;
     inspOrigin?: string;
+    ncType?: string;
 }
 
 
@@ -177,6 +178,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     customElements: CustomElementDTO[];
     ncTypeListGridData: NcTypeExtDTO[];
     lettersForCreateNCListData: SerialListType;
+    ncTypeCode: string;
 
     @ViewChild('letterSelectForNc', { static: false }) letterSelectForNcElement: ElementRef;
     @ViewChild('ncTypeModal', { static: false }) ncTypeModalElement: ElementRef;
@@ -217,6 +219,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     openLinkedNcCreationPrompt(params: LinkedNcCreationParams): void {
+        this.ncTypeCode = params.ncType;
         this.setup(params);
         this.createNc();
     }
@@ -346,6 +349,9 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         };
         if (this.parentModule == "SN" && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             params.typeSrClass = "P";
+        }
+        if(!this.isNullOrEmpty(this.ncTypeCode)) {
+            params.typeCode = this.ncTypeCode;
         }
         this.angularDataService.getNcTypeList(params).pipe(map(response => response.body)).subscribe(data => {
             if (data.message) {
@@ -581,7 +587,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                             "ncModelNumber":        this.parentRecord[this.propertyMap.get("ncModelNumber")] ? this.parentRecord[this.propertyMap.get("ncModelNumber")] : '',
                             "ncProject":            this.parentRecord[this.propertyMap.get("ncProject")] ? this.parentRecord[this.propertyMap.get("ncProject")] : '',
                             "ncPo":                 this.parentRecord[this.propertyMap.get("ncPo")] ? this.parentRecord[this.propertyMap.get("ncPo")] : '',
-                            "ncQtyNc":              this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
+                            "ncQtyNc":              this.allowLetterSelect ? this.selectedLetters.length : this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
                             "ncLotQty":             this.parentRecord[this.propertyMap.get("ncLotQty")] ? this.parentRecord[this.propertyMap.get("ncLotQty")] : 1,
                             "ncQtyInsp":            this.parentRecord[this.propertyMap.get("ncQtyInsp")] ? this.parentRecord[this.propertyMap.get("ncQtyInsp")] : 1,
                             "ncLn":                 this.parentRecord[this.propertyMap.get("ncLn")] ? this.parentRecord[this.propertyMap.get("ncLn")] : 0, //PO Line Number
@@ -732,6 +738,14 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
+        } else  if (this.parentModule == 'CH') {
+            this.goToState('app.nonconformance.ncidentification', { 
+                ncType: ncType, 
+                stateToReturn: this.currentStateName, 
+                fromModule: "CH", 
+                ncDataInfo: ncDataInfo, 
+                isCreateFromOtherMod: true  
+            });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {
@@ -758,15 +772,15 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 for (let j = 0; j < this.selectedLetters.length; j++) {
                     let serialMasterRecord : SerialMasterRecordType = {
                         "businessUnit": this.userData.businessUnit,
-                        "quantity":     this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
-                        "serialNumber": this.serialList[j].sn,
-                        "dateCode":     this.serialList[j].dateCode,
-                        "heatCode":     this.serialList[j].heatCode,
-                        "lotCode":      this.serialList[j].lotCode,
-                        "traceCode":    this.serialList[j].traceCode,
+                        "quantity":     this.selectedLetters[j].qtySn ? this.selectedLetters[j].qtySn : 1,
+                        "serialNumber": this.selectedLetters[j].sn,
+                        "dateCode":     this.selectedLetters[j].dateCode,
+                        "heatCode":     this.selectedLetters[j].heatCode,
+                        "lotCode":      this.selectedLetters[j].lotCode,
+                        "traceCode":    this.selectedLetters[j].traceCode,
                     };
                     if (this.parentModule == 'RI') {
-                        serialMasterRecord.modLinkTransactSn = this.serialList[j].riTransactSn;
+                        serialMasterRecord.modLinkTransactSn = this.selectedLetters[j].riTransactSn;
                         serialMasterRecord.modLinkFrom = this.parentModule;
                     }
                     serialMaster.push(serialMasterRecord);

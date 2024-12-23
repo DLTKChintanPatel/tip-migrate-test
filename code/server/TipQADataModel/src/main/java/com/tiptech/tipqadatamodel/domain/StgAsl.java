@@ -11,6 +11,10 @@ public class StgAsl extends StgCommon {
     private String commodityCode;
     private String status;
 
+
+    //Non db field
+    private String supplierStatus;
+
     public StgAsl() {
     }
 
@@ -52,6 +56,14 @@ public class StgAsl extends StgCommon {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getSupplierStatus() {
+        return supplierStatus;
+    }
+
+    public void setSupplierStatus(String supplierStatus) {
+        this.supplierStatus = supplierStatus;
     }
 
     @Override

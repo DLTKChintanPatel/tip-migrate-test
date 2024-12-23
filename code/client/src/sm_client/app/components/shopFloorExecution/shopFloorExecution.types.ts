@@ -201,6 +201,7 @@ export type SfeCustomElementsInfo = {
 export type ValidationFailObj = {
     message: string;
     failedField: string;
+    isActionRequired: boolean;
 }
 
 export type DataSegmentListingValidationObj = {
@@ -215,7 +216,9 @@ export type OpStepObj = {
     operationCode: GOperation;
 }
 
-export type SfeTcLowerLevel = LowerLevelResponseDTO & {
+type TcLowerLevelDateTypeKeys = 'dateModified' | 'dateQaConfirmed';
+
+export interface TcLowerLevel extends Omit<LowerLevelResponseDTO, TcLowerLevelDateTypeKeys> {
     ulSerialNumber?: string;        
     ulLotCode?: string;             
     ulPartNumber?: string;          
@@ -234,10 +237,15 @@ export type SfeTcLowerLevel = LowerLevelResponseDTO & {
     validateSerialNumber?: boolean;
     validatePartNumber?: boolean;
     validateReceiverNumber?: boolean;
+    validateInventoryItemNumber?: boolean;
+    validateShelfLifeExpire?: boolean;
+    validateShelfLifeWipExpire?: boolean;
     llcustText?: string;
     llcustTextLoaded?: boolean;
     isLowerLevelTextRevised?: boolean;
     availableQuantity?: number;
+    dateModified?: Date | string;
+    dateQaConfirmed?: Date | string;
 }
 
 export type SetWorkingQuantityParam = {
@@ -252,7 +260,7 @@ export type SfeTimeLapseBatchSelectListRecordDTO = TimeLapseBatchSelectListRecor
 
 export type IssuedQuantityMapEntry = {
     oldIssuedQuantity?: number, 
-    lowerRecord?: SfeTcLowerLevel, 
+    lowerRecord?: TcLowerLevel, 
     reached?: boolean,
     issuedQuantityChange?: number,
     lowerLevelTransactionType?: TCMAllocationStatusDTO,

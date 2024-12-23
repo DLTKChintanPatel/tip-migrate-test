@@ -1,11 +1,10 @@
-// LINT_TAG 479A0F6106A3A90015D423EF20FFDAE721AC2E4CB33A9058BC796F8D7B7C07DA
 'use strict';
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RITraceabilityService } from './RITraceability.service';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -96,17 +95,8 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData.length) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber) {
-
                     // CBP -  After discussion with Jim and Alex, added condition to populate host order number for Oracle interface to fix issue with outbound agentfor BAE
-                    let hostOrderNumber = null;
-                    let isTraceFromHostNotEmpty = !isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost);
-                    let isOracleMrpType = this.domain.modifiedRiIdentRec.riRecord.hostMrpType === 'ORACLE';
-                    let sendLotOrSerialToOracle = this.userData && this.userData.businessUnitObj &&
-                        (this.userData.businessUnitObj.oraMaterialLotTransaction == 'T' || this.userData.businessUnitObj.oraRiSerialTrans == 'T');
-
-                    if (isTraceFromHostNotEmpty || (isOracleMrpType && sendLotOrSerialToOracle)) {
-                        hostOrderNumber = shipment.hostOrderNumber;
-                    }
+                    let hostOrderNumber = this.isHostNumberPopulationRequired() ? shipment.hostOrderNumber : null;
                     let newTrace = {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,

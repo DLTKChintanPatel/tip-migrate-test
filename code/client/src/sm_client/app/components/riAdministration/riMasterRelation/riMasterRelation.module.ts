@@ -42,7 +42,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
     TipInfoDrilldownModule,
   ],
   declarations: [ RiMasterRelation ],
-  entryComponents: []
+  
 })
 class RiMasterRelationModule { }
 

@@ -99,6 +99,7 @@ public class ReceivingInspectionRecordDTO {
     private String salesOrderNumber;
     private String salesOrderLineNumber;
     private String customerNumber;
+    private String customerName;
     private String hostOrganization;
     private String skippable;
     private Long lotsSkipped;
@@ -132,6 +133,7 @@ public class ReceivingInspectionRecordDTO {
     private String rStatus;
     private String wdsProjectDesc;
     private String purchasingUom;
+    private String receiptNum;
 
     public String getApprovedBy() {
         return approvedBy;
@@ -768,6 +770,14 @@ public class ReceivingInspectionRecordDTO {
         this.customerNumber = customerNumber;
     }
 
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
     public String getHostOrganization() {
         return hostOrganization;
     }
@@ -914,5 +924,13 @@ public class ReceivingInspectionRecordDTO {
 
     public void setPurchasingUom(String purchasingUom) {
         this.purchasingUom = purchasingUom;
+    }
+
+    public String getReceiptNum() {
+        return receiptNum;
+    }
+
+    public void setReceiptNum(String receiptNum) {
+        this.receiptNum = receiptNum;
     }
 }

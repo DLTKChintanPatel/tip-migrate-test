@@ -14,7 +14,7 @@ import { fmeTypeUiConfigFmeClosureState } from './fmeTypeUiConfigFmeClosure.stat
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class FmeTypeUiConfigFmeClosureModule { }
 

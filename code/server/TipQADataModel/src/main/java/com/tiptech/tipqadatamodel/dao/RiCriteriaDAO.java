@@ -20,12 +20,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Order;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Order;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -806,7 +806,7 @@ public class RiCriteriaDAO extends BaseDAO{
     
     public RiCriteria getRiSpecificCrit(String critCode, String partNumber, String supplier, String partRevision, String customerNumber, String siteCode, String manufacturer, String poNumber, Long poLine, String businessUnit, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT RI_CRITERIA.* \n");
 //        if(useHistory){
 //            sql.append( " FROM IP_CRITERIA_HIST WHERE CRIT_CODE <> 'DFLT' \n" );
 //        }
@@ -962,7 +962,7 @@ public class RiCriteriaDAO extends BaseDAO{
     public RiSetup getRiSetup ( String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM RI_SETUP A" );
         sb.append( " WHERE A.RISETUP_SN = " );
         sb.append( " (SELECT MAX(B.RISETUP_SN) " );
@@ -1102,7 +1102,7 @@ public class RiCriteriaDAO extends BaseDAO{
 
     public RiCriteria getRiSpecificCritForImport(String critCode, String partNumber, String supplier, String partRevision, String customerNumber, String siteCode, String manufacturer, String poNumber, Long poLine, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT RI_CRITERIA.* \n");
         sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
         sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
         sql.append( " BUSINESS_UNIT = :businessUnit ");
@@ -1202,7 +1202,7 @@ public class RiCriteriaDAO extends BaseDAO{
 
     public List<RiCriteria> getRiSpecificCritByCritSnList(Session session, List<Long> critSnList, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT ric.* \n");
         sql.append(" FROM RI_CRITERIA ric \n" );
         sql.append("   WHERE CRIT_SN in :critSnList \n" );
         sql.append("    AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM RI_CRITERIA ric2\n");

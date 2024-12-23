@@ -26,6 +26,7 @@ import org.junit.Test;
 import org.junit.Ignore;
 import org.junit.Assert;
 import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
 
 /**
  *
@@ -234,12 +235,13 @@ public class LoginControllerTest {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
             UserLoginResponseDTO expResult = null;
 
             //Act
-            UserLoginResponseDTO result = instance.sfsLogin(userLoginRequestDTO, request);
+            UserLoginResponseDTO result = instance.sfsLogin(userLoginRequestDTO, request, response);
 
             //Assert
             Assert.assertEquals(expResult, result);
@@ -259,11 +261,12 @@ public class LoginControllerTest {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
 
             //Act
-            UserLoginResponseDTO result = instance.sfsLogin(userLoginRequestDTO, request);
+            UserLoginResponseDTO result = instance.sfsLogin(userLoginRequestDTO, request, response);
             resultValue = result.getMessage();
 
             //Assert
@@ -284,12 +287,13 @@ public class LoginControllerTest {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
             UserLoginResponseDTO expResult = null;
 
             //Act
-            UserLoginResponseDTO result = instance.sqmLogin(userLoginRequestDTO, request);
+            UserLoginResponseDTO result = instance.sqmLogin(userLoginRequestDTO, request, response);
 
             //Assert
             Assert.assertEquals(expResult, result);
@@ -309,11 +313,12 @@ public class LoginControllerTest {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
 
             //Act
-            UserLoginResponseDTO result = instance.sqmLogin(userLoginRequestDTO, request);
+            UserLoginResponseDTO result = instance.sqmLogin(userLoginRequestDTO, request, response);
             resultValue = result.getMessage();
 
             //Assert
@@ -385,12 +390,13 @@ public class LoginControllerTest {
             String username = "";
             String businessUnit = "";
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
             String expResult = "";
 
             //Act
-            String result = instance.sfsCallback(username, businessUnit, request);
+            String result = instance.sfsCallback(username, businessUnit, request, response);
 
             //Assert
             Assert.assertEquals(expResult, result);
@@ -411,11 +417,12 @@ public class LoginControllerTest {
             String username = "";
             String businessUnit = "";
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
 
             //Act
-            instance.sfsCallback(username, businessUnit, request);
+            instance.sfsCallback(username, businessUnit, request, response);
             //resultValue = result.getMessage();
 
             //Assert
@@ -438,12 +445,13 @@ public class LoginControllerTest {
             String businessUnit = "";
             String moduleId = "";
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
             String expResult = "";
 
             //Act
-            String result = instance.sqmCallback(username, businessUnit, moduleId, request);
+            String result = instance.sqmCallback(username, businessUnit, moduleId, request, response);
 
             //Assert
             Assert.assertEquals(expResult, result);
@@ -465,11 +473,12 @@ public class LoginControllerTest {
             String businessUnit = "";
             String moduleId = "";
             MockHttpServletRequest request = new MockHttpServletRequest();
+            MockHttpServletResponse response = new MockHttpServletResponse();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
 
             //Act
-            instance.sqmCallback(username, businessUnit, moduleId, request);
+            instance.sqmCallback(username, businessUnit, moduleId, request, response);
             //resultValue = result.getMessage();
 
             //Assert
