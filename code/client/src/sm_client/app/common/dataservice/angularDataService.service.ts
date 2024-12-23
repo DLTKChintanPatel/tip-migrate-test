@@ -13592,7 +13592,7 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<BaseDTO>('sendTaskPlanAssignEmails', params);
     }
 
-    sfeDeleteToolList(params: SFEToolUsageListDTO) {
-        return this.doPut<BaseDTO>('sf/deleteToolList', params);
+    snDeleteToolList(params: SnToolUsageListDTO) {
+        return this.doPut<BaseDTO>('sn/deleteToolList', params);
     }
 }
