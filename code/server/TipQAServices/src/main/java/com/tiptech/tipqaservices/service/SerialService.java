@@ -270,7 +270,7 @@ public class SerialService {
     }
 
     public Pattern getRegexFromCommaString ( String cs ) {
-        if ( org.apache.commons.lang.StringUtils.isEmpty( cs ) ) {
+        if ( org.apache.commons.lang3.StringUtils.isEmpty( cs ) ) {
             return null;
         }
         StringBuilder sb = new StringBuilder( 100 );
@@ -293,7 +293,7 @@ public class SerialService {
         GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( businessUnit );
         if ( bu != null && "T".equals( bu.getActivateSnSpecialChars() ) ) {
             String sc = bu.getSpecialCharacters();
-            if ( org.apache.commons.lang.StringUtils.isNotEmpty( sc ) ) {
+            if ( org.apache.commons.lang3.StringUtils.isNotEmpty( sc ) ) {
                 Pattern pat = getRegexFromCommaString( sc );
                 logger.debug( "getSerialDisallowRegex :" + pat.pattern() + ":" );
                 return pat;

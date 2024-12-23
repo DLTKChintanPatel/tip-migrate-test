@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CaEscalation ],
-  entryComponents: []
+  
 })
 class CaEscalationModule { }
 

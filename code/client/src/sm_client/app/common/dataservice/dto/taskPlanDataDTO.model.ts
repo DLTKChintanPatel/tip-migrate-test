@@ -42,4 +42,5 @@ export interface TaskPlanDataDTO extends BaseDTO {
     isExistInDb?: boolean;
     resultsText?: string;
     taskPlanText?: string;
+    reasonDateExtended?: string;
 }

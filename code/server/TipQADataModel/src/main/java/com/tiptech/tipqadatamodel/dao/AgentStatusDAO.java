@@ -13,9 +13,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Locale;
@@ -75,7 +75,7 @@ public class AgentStatusDAO {
 
     public boolean isAgentServerUsed(String agentServer) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append(" SELECT * FROM G_AGENT_SERVERS ");
+        sb.append(" SELECT G_AGENT_SERVERS.* FROM G_AGENT_SERVERS ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GAgentServers.class);
@@ -86,7 +86,7 @@ public class AgentStatusDAO {
             return true;
         } else {
             sb = new StringBuilder(200);
-            sb.append(" SELECT * \n" +
+            sb.append(" SELECT G_AGENT_SERVERS.* \n" +
                     "FROM G_AGENT_SERVERS\n" +
                     "WHERE UPPER(AGENT_SERVER) = :agentServer AND AGENT_SERVERS_PK =\n" +
                     "  (SELECT AGENT_SERVERS_PK\n" +

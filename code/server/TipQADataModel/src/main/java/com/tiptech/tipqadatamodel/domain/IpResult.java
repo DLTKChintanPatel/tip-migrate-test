@@ -6,10 +6,10 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Lob;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;

@@ -20,6 +20,7 @@ import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { ChangeManagementDomain } from "../changeManagement.domain";
+import { storeState } from "src/sm_client/app/utils/tipUtils";
 
 export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
@@ -90,6 +91,12 @@ export class CmListComponent extends ChangemanagementCommonController implements
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
         });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
     }
 
     ngOnDestroy(): void {
@@ -207,6 +214,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
                 
                 }   
             }
+            storeState(e.component, this.domain.setGridSettings.bind(this.domain));
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -246,7 +254,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
                 this.lastRowCLickedId = e.rowIndex;
             }
         };
-        gridConfig.stateStoring = this.cmListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.cmListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.cmListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
@@ -316,7 +324,10 @@ export class CmListComponent extends ChangemanagementCommonController implements
                 }
                 this.domain.selectedCmListRow = this.domain.currentGridResults[this.domain.currentCmRecordIndex];
                 this.setCmDataInScreen(data);
-                this.navigateToIdentification();
+                if(!this.domain.isRecordRefreshing) {
+                    this.navigateToIdentification();
+                }
+                this.domain.isRecordRefreshing = false;
             }
         });
     }
@@ -354,6 +365,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
                     this.getDataAndGo(this.domain.selectedCmListRow);
                 }
                 datagrid.endUpdate();
+                datagrid.state(this.domain.getGridSettings());
                 setTimeout(() => {
                     this.loadPivotGrid = true;
                     this.setPivotGridConfig();

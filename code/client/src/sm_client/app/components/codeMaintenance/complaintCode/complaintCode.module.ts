@@ -20,7 +20,7 @@ import {ComplaintCode} from "./complaintCode.component";
       ComplaintCodeFormViewModule
   ],
     declarations: [ComplaintCode],
-    entryComponents: [],
+    
 })
 class ComplaintCodeModule { }
  

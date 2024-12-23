@@ -27,7 +27,7 @@ import { TipAuditTrailModule } from "src/sm_client/app/components/tipProcessComp
     }),
   ],
   declarations: [DmAssociatedChildDocument],
-  entryComponents: []
+  
 })
 class DmAssociatedChildDocumentModule { }
 

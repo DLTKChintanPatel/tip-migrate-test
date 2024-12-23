@@ -18,7 +18,7 @@ import { RskTypeRelCaTypeModule } from "./rskTypeRelCaType/rskTypeRelCaType.modu
     }),
   ],
   declarations: [ RskTypeRelationsComponent ],
-  entryComponents: []
+  
 })
 class RskTypeRelationsModule { }
 

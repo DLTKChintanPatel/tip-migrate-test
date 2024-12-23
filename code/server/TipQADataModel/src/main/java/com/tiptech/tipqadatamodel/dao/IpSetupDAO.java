@@ -17,10 +17,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -91,7 +91,7 @@ public class IpSetupDAO extends BaseDAO{
 
     public IpSetup getIpSetupObject ( Session session, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
@@ -135,7 +135,7 @@ public class IpSetupDAO extends BaseDAO{
 
     public List<IpSetup> getIpSetupList ( List<String> businessUnitList ) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );

@@ -214,6 +214,11 @@
                     <div class="pull-right">
                             <button id='query-builderButton10' class="btn btn-md" type="button" (click)="applyQuery()">{{lang.PREVIEW_QUERY}}</button>
                     </div>
+                    <div style="display:inline-block; margin-right: 20px;" *ngIf="queryBuilderConfig?.addCol?.showTraceQueryTab?.display" class="pull-right">
+                        <input id="cb2" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTraceQueryTab.val" 
+                            [disabled]="queryBuilderConfig?.addCol?.showLine && !queryBuilderConfig.addCol.showLine.val" />
+                        <label for="cb2">{{lang[queryBuilderConfig.addCol.showTraceQueryTab.display]}}</label>
+                    </div>
                 </div>
                 <div class="form-group" [ngClass]="{'col-xs-12': row.width == null}" *ngFor="let row of rows">
                     <div class="row" [ngStyle]="getSpace(row)">

@@ -3,6 +3,7 @@ import { GridComponent, TipGridDxTemplates } from '../../../../tipBasicComponent
 import { FindFormGridInfo } from '../findForm.types';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { FindFormService } from '../findForm.service';
 
 @Component({
 	selector: 'find-form-grid',
@@ -17,10 +18,12 @@ export class FindFormGridComponent implements AfterViewInit {
     @Input() gridContainer?: string;
     @Input() gridGenericName?: string;
     angularDataService: AngularDataService;
-    gridHelper: GridHelper
+    gridHelper: GridHelper;
+    findFormService: FindFormService;
     
-    constructor(angularDataService: AngularDataService) {
+    constructor(angularDataService: AngularDataService, findFormService: FindFormService) {
       this.angularDataService = angularDataService;
+      this.findFormService = findFormService;
     }
 
     ngAfterViewInit(): void {
@@ -28,12 +31,17 @@ export class FindFormGridComponent implements AfterViewInit {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.getGridInstance());
         this.setGridConfigSateStoring();
       }
+
+      if (this.dataGrid) {
+        this.findFormService.setGridInstance(this.dataGrid);
+      }
     }
     
     ngOnChanges(changes: SimpleChanges) {
       if (changes.multiSelect && this.dataGrid && !changes.multiSelect.isFirstChange()) {
         this.dataGrid.getGridInstance().option( 'selection.mode', changes.multiSelect.currentValue ? 'multiple' : 'single');
         this.dataGrid.getGridInstance().option( 'selection.showCheckBoxesMode', changes.multiSelect.currentValue ? 'always' : 'none');
+        this.dataGrid.getGridInstance().option('selection.allowSelectAll', changes.multiSelect.currentValue ? true : false);
         this.dataGrid.getGridInstance().refresh();
       }
     }
@@ -47,6 +55,10 @@ export class FindFormGridComponent implements AfterViewInit {
     }
 
     setGridConfigSateStoring() {
-      this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+		if (this.gridInfo.gridConfig.paging.enabled) {
+			this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoringForPagination();
+		} else {
+			this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+		}
     }
 }

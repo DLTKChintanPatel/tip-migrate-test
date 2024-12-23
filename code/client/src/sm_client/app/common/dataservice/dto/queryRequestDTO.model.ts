@@ -1,3 +1,4 @@
+import { HttpParams } from '@angular/common/http';
 import { RequestDTO } from '../dto/requestDTO.model';
 export interface QueryRequestDTO extends RequestDTO {
     queryType?: string;

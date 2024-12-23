@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
@@ -13,7 +15,7 @@ package com.tiptech.tipqaservices.dto;
 public class GDllFormsRequestDTO{
     private String businessUnit;
     private String module;
-    private Long dllFormSn;
+    private List<Long> dllFormSnList;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -31,16 +33,14 @@ public class GDllFormsRequestDTO{
         this.module = module;
     }
 
-    public Long getDllFormSn() {
-        return dllFormSn;
+    public List<Long> getDllFormSnList() {
+        return dllFormSnList;
     }
 
-    public void setDllFormSn(Long dllFormSn) {
-        this.dllFormSn = dllFormSn;
+    public void setDllFormSnList(List<Long> dllFormSnList) {
+        this.dllFormSnList = dllFormSnList;
     }
 
-
-    
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getModule() == null) {

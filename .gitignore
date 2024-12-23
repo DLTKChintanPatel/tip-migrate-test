@@ -115,3 +115,6 @@ code/server/TipQAWeb/src/main/webapp/views/verisurf-webfont.cf5e0f44ce3a2f7c.wof
 code/server/target/
 code/server/.idea/
 *.iml
+code/server/.scannerwork/*
+code/client/.scannerwork/*
+code/tools/DbUpdater/DBUpdaterApplication/.scannerwork/*

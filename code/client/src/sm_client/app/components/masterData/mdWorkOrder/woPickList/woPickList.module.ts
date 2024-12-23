@@ -23,7 +23,7 @@ import { woPickListState } from "./woPickList.state";
     declarations: [
         WOPickListComponent
     ],
-    entryComponents: []
+    
 })
 class WOPickListModule {};
 

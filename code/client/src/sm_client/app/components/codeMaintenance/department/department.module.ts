@@ -20,7 +20,7 @@ import {departmentState} from "./department.state";
         DepartmentFormViewModule
     ],
     declarations: [Department],
-    entryComponents: [],
+    
 })
 
 class DepartmentModule { }

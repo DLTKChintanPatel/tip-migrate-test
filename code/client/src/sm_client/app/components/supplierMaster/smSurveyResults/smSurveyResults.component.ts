@@ -312,6 +312,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     updateSMSurveyResults(): void {
         console.log('updateSMSurveyResults');
+        this.updateCustomElementValidations();
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         let auditResultsView = uiLayoutUtils.getViewWithoutDataSources(this.auditResultsView, true);
@@ -619,9 +620,10 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         if (!this.domain.currentSiteCode) {
             isValid = false;
         }
-        if (this.lookUpUIElementById.get("certificationFlag").isRequired && !this.smRecord.certificationFlag) {
-            isValid = false;
-        }
+        this.criticalView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
         if (!this.smRecord.skipLotUseSupplier) {
             isValid = false;
         }

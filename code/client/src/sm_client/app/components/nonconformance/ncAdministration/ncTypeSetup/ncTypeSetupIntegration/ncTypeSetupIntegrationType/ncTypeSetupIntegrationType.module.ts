@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     }),
   ],
   declarations: [ NcTypeSetupIntegrationType ],
-  entryComponents: []
+  
 })
 class NcTypeSetupIntegrationTypeModule { }
 

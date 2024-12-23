@@ -34,10 +34,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -553,7 +553,8 @@ public class RiRecordDAO extends BaseDAO{
                 + "p.CONTRACT_HEADER, p.CONTRACT_LINE_ITEM, p.PRIORITY_RATING, A1.FIRSTNAME\n"
                 + "AS INSPECT_FIRST, A1.LASTNAME AS INSPECT_LAST, A2.FIRSTNAME AS\n"
                 + "STARTED_FIRST, A2.LASTNAME AS STARTED_LAST, A3.FIRSTNAME AS\n"
-                + "MODIFIED_FIRST, A3.LASTNAME AS MODIFIED_LAST,PC.PART_CRITICALITY_DESC, GIM.MODEL_NUMBER FROM  RI_RECORD RIR LEFT JOIN G_ITEM_MASTER GIM ON\n"
+                + "MODIFIED_FIRST, A3.LASTNAME AS MODIFIED_LAST,PC.PART_CRITICALITY_DESC, GIM.MODEL_NUMBER, RIR.RECEIPT_NUM \n"
+                + "FROM  RI_RECORD RIR LEFT JOIN G_ITEM_MASTER GIM ON \n"
                 + "(RIR.PART_NUMBER=GIM.PART_NUMBER)\n"
                 + "AND (GIM.BUSINESS_UNIT IN (:businessUnitLis))\n"
                 + "LEFT JOIN G_VENDOR GVEN ON (RIR.SUPPLIER=GVEN.V_NUMBER)\n"

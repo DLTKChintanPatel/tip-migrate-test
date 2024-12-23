@@ -22,7 +22,7 @@ import { CaCodeFindFormModule } from "../../../../../../common/findFormAngular/c
     }),
   ],
   declarations: [ CaTypeRelCorrectiveAction ],
-  entryComponents: []
+  
 })
 class CaTypeRelCorrectiveActionModule { }
 

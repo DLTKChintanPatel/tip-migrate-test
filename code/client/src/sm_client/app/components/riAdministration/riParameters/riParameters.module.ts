@@ -41,7 +41,7 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
     }),
   ],
   declarations: [ RiParameters ],
-  entryComponents: []
+  
 })
 class RiParametersModule { }
 

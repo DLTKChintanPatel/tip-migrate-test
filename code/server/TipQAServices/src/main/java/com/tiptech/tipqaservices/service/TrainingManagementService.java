@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -133,6 +134,7 @@ import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -208,6 +210,9 @@ public class TrainingManagementService {
 
     @Autowired
     NextDateInRange nextDateInRange;
+
+    @Autowired
+    UtilDAO utilDAO;
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
@@ -1350,6 +1355,13 @@ public class TrainingManagementService {
         return response;
     }
 
+    private void setSkillDate(Date calculatedDateSkillExpires, Date currentDate, GSkillsToEmp gSkillsToEmpUpdate) {
+        if((!isNull(gSkillsToEmpUpdate.getDateExtended()) && calculatedDateSkillExpires.compareTo(gSkillsToEmpUpdate.getDateExtended()) > 0) || (!isNull(gSkillsToEmpUpdate.getDateExtended()) && currentDate.compareTo(gSkillsToEmpUpdate.getDateExtended()) > 0)) {
+            gSkillsToEmpUpdate.setDateExtended(null);
+        }
+        gSkillsToEmpUpdate.setDateSkillExpires(calculatedDateSkillExpires);
+    }
+
     private void setSkillExpiryDate(GInspSkillLevel skillLevelRec, GSkillsToEmp gSkillsToEmpUpdate, List<String> busienssUnitList, boolean ignoreExistingExpiry){
         if(isNull(skillLevelRec)){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), busienssUnitList);
@@ -1359,22 +1371,15 @@ public class TrainingManagementService {
             switch(skillLevelRec.getFrequencyType()){
                 case "D":
                     int daysToAdd = frequency.intValue();
-                    gSkillsToEmpUpdate.setDateSkillExpires(dateUtils.addDay(gSkillsToEmpUpdate.getDateSkillObtained(), daysToAdd));
-                    gSkillsToEmpUpdate.setDateExtended(null);
+                    this.setSkillDate(dateUtils.addDay(gSkillsToEmpUpdate.getDateSkillObtained(), daysToAdd), utilDAO.getCurrentUTCDate(), gSkillsToEmpUpdate);
                     break;
                 case "W":
                     int weeksToAdd = frequency.intValue();
-                    gSkillsToEmpUpdate.setDateSkillExpires(DateUtils.addOrSubtractWeeks(gSkillsToEmpUpdate.getDateSkillObtained(), weeksToAdd));
-                    gSkillsToEmpUpdate.setDateExtended(null);
+                    this.setSkillDate(dateUtils.addOrSubtractWeeks(gSkillsToEmpUpdate.getDateSkillObtained(), weeksToAdd), utilDAO.getCurrentUTCDate(), gSkillsToEmpUpdate);
                     break;
                 case "M":
                     int monthsToAdd = frequency.intValue();
-                    gSkillsToEmpUpdate.setDateSkillExpires(DateUtils.addOrSubtractMonths(gSkillsToEmpUpdate.getDateSkillObtained(), monthsToAdd));
-                    gSkillsToEmpUpdate.setDateExtended(null);
-                    break;
-                case "N":
-                    gSkillsToEmpUpdate.setDateSkillExpires(null);
-                    gSkillsToEmpUpdate.setDateExtended(null);
+                    this.setSkillDate(dateUtils.addOrSubtractMonths(gSkillsToEmpUpdate.getDateSkillObtained(), monthsToAdd), utilDAO.getCurrentUTCDate(), gSkillsToEmpUpdate);
                     break;
                 default:
                     break;

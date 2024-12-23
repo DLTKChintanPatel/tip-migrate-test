@@ -17,10 +17,10 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -314,7 +314,7 @@ public class ApqTypeDAO extends BaseDAO {
 
     public List<ApqTypeHist> getApqTypeHistWithMaxRev(List<String> apqTypes, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT a.* \n");
         sql.append(" FROM \n");
         sql.append(" 	APQ_TYPE_HIST a \n");
         sql.append(" WHERE \n");

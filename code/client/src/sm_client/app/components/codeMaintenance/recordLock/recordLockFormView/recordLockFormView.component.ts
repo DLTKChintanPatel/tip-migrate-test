@@ -80,7 +80,6 @@ export class RecordLockFormView extends RecordLockCommonController implements On
         let params = {
             "recordLock": {
                 ...this.record,
-                "recordLocked":     this.record.recordLockedValue == true ? 'T' : 'F',
                 "lockedForOffline": this.record.lockedForOfflineValue == true ? 'T' : 'F',
             }
         };
@@ -92,7 +91,6 @@ export class RecordLockFormView extends RecordLockCommonController implements On
             } else if (data?.recordLock) {
                 let recordLock = data.recordLock;
                 recordLock.lockDateValue = dateToFrmtDateDetailed(recordLock.lockDate);
-                recordLock.recordLockedValue = recordLock.recordLocked == 'T' ? true : false;
                 recordLock.lockedForOfflineValue = recordLock.lockedForOffline == 'T' ? true : false;
 
                 let index = this.domain.originalGridData.findIndex(row => row.GLockFilePk == recordLock.GLockFilePk);

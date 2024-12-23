@@ -22,7 +22,7 @@ import { TipNodeViewModule } from "../../../tipBasicComponents/tip-node-view/tip
     }),
   ],
   declarations: [DmReleasedDocumentComponent],
-  entryComponents: []
+  
 })
 class DmReleasedDocumentModule { }
 

@@ -63,3 +63,11 @@ export enum ModelTypes {
     ExtendedCmRecord,
     ExtendedCaRecord,
 }
+
+export enum TraceableElements {
+    SERIAL_NUMBER = "Serial Number",
+    HEAT_CODE = "Heat Code",
+    TRACE_CODE = "Trace Code",
+    LOT_CODE = "Lot Code",
+    DATE_CODE = "Date Code"
+}

@@ -29,9 +29,10 @@ public class NextDateInRange {
         }
         if (workDays != null && workDays.size() > 0 && offset <= workDays.size() && offset != 0) {
             nextDate = (Date) workDays.get(offset-1).getCalendarDate().clone();
+            return DateUtils.addDateTimeToNextDate(indexDate, nextDate);
         }
 
-        return DateUtils.addDateTimeToNextDate(indexDate, nextDate);
+        return nextDate;
     };
     
     /**Calculate using work days calender. If work days calender has not setup then add/remove number of days from base date.**/

@@ -32,7 +32,7 @@ import {EventsUiConfigModule} from "./eventsUiConfig/eventsUiConfig.module";
         GenericCodeMaintenanceTabsModule
     ],
     declarations: [ EventsComponent ],
-    entryComponents: []
+    
 })
 class EventsModule { }
 

@@ -176,7 +176,8 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
                 "programValidate":      "O"
             },
             "validateAssignedToDueDateWe": "F",
-            "validateAssignedToDueDateWr": "F"
+            "validateAssignedToDueDateWr": "F",
+            "requireCommentOnDateExtended": "F"
 
         };
     }

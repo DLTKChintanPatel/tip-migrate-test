@@ -46,6 +46,8 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
@@ -80,7 +82,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -505,6 +507,29 @@ public class ManufacturingPlanController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new ManufacturingPlanQueryListResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gd/getManufacturingPlan", method = RequestMethod.PUT)
+    public ManufacturingPlanResponseDTO getManufacturingPlan(@RequestBody ManufacturingPlanRequestDTO request) throws Throwable {
+        ManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getManufacturingPlan(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturingPlanResponseDTO();
             String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

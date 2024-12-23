@@ -117,6 +117,7 @@ export class ItemMasterUiConfigDomain extends EventQueueService<ItemMasterUiConf
             "lockCustomerReportable":         "F",
             "lockSoftwareRequired":           "F",
             "lockSoftwareType":               "F",
+            "lockPartType":                   "F"
         };
     }
 

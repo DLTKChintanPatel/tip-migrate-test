@@ -15,7 +15,7 @@ import { apqTypeUiConfigApqIdentificationState } from './uiConfigApqIdentificati
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class ApqTypeUiConfigApqIdentificationModule { }
 
