@@ -970,6 +970,11 @@ export class NcTypeSetupHistoryService {
               "dataField": 'ncTypeExtHist.dispositionDesc',
               "caption":   lang.DISPOSITION_DESCRIPTION
           },
+          {
+            "alignment": 'center',
+            "dataField": 'requireCommentOnDateExtended',
+            "caption":   lang.REQUIRE_COMMENT_ON_DATE_EXTENDED
+        },
       ];
       return columns;
   }

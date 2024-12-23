@@ -30,7 +30,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -293,6 +293,7 @@ public class GlobalProductSetupService {
                     buFromDb.setRevisedBy(userInfo.getLoginId());
                     buFromDb.setDateRevised(currentDate);
                     buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
+                    buFromDb.getgBusinessUnitExt().setBusinessUnitRev(buFromDb.getBusinessUnitRev());
                     buFromDb.setGBusinessUnitPk(0);
                     session.saveOrUpdate(buFromDb);
                 }
@@ -339,6 +340,13 @@ public class GlobalProductSetupService {
         }
 
         return shouldForceAllUsersChangePwdAtNextLogin;
+    }
+
+    public GSetupDTO getGSetup() throws Exception {
+        GSetupDTO response = new GSetupDTO();
+        GSetup gSetup = gSetupDao.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        BeanUtils.copyProperties(gSetup, response);
+        return response;
     }
 
 }

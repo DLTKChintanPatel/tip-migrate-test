@@ -27,7 +27,7 @@ import { CommodityToCommonCriteriaModule } from "./commodityToCommonRelationForm
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CommodityToCommonRelation ],
-  entryComponents: []
+  
 })
 class CommodityToCommonRelationModule { }
 

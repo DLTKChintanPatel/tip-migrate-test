@@ -16,6 +16,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { DxNumberBoxModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -36,6 +37,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
         TipUiSortableModule,
         TipQaUiLabelModule,
         TipQaUiModule,
+        DxNumberBoxModule,
     ],
     declarations: [AuditResultComponent]
 })

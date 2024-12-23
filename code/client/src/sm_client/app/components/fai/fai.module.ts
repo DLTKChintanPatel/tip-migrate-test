@@ -9,6 +9,7 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { FaiQueryModule } from "./faiQuery/faiQuery.module";
 import { FaiListModule } from "./faiList/faiList.module";
 import { FaiInspectModule } from "./faiInspect/faiInspect.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -21,7 +22,8 @@ import { FaiInspectModule } from "./faiInspect/faiInspect.module";
         }),
         FaiQueryModule,
         FaiListModule,
-        FaiInspectModule
+        FaiInspectModule,
+        TipDownloadFileModule
     ],
     declarations: [FaiComponent],
 })

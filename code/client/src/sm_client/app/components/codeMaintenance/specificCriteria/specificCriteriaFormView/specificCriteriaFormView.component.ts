@@ -56,7 +56,6 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     domain: SpecificCriteriaDomain;
     uiRouter: UIRouter;
     vari: any[];
-    readOnly: boolean;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -135,7 +134,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     methodElementArrayList: { value?: string; label?: string; }[];
     levelElementArrayList: { value?: string; label?: string; }[];
     aqlDisable: boolean;
-    inspectionLevelDisable: boolean;
+   
     percentQtyDisable: boolean;
     isToolNumberDisable: boolean;
     toolNumberBtnDisable: {add?: boolean, delete?: boolean, save?: boolean, cancel?: boolean};
@@ -196,6 +195,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 method: "Text"
             }
         ];
+        this.searchOnAssetType = "assetNumber";
         this.domain.charDimProperties = {};
         this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
@@ -409,9 +409,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             } else {
                 this.openAssetFamilyFindForm();
             }
-            hideModal('#assetTypeModal');
         } else {
-            showModal('#assetTypeModal');
+            showModal("#assetTypeModal");
         }
     }
 
@@ -567,6 +566,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     classificationCodeToggle() {
         this.dataChanged();
+        if ( this.domain.record.planCode == "1916" ) {
+            this.domain.record.inspectionLevel = null;  
+        }
         this.classCodeChanged();
     }
 
@@ -577,6 +579,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     methodToggle() {
+        this.domain.record.inspectionLevel = null;
         this.dataChanged();
         this.methodChanged();
     }
@@ -771,7 +774,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
-                if (includeBlank) {
+                if (includeBlank  && fieldName !== 'inspectionLevel') {
                     resultElementArrayList.push({ value: '', label: '' });
                 }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
@@ -1336,6 +1339,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         gridConfig.headerFilter =  {
             visible:     false,
             allowSearch: false
+        };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
         };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {

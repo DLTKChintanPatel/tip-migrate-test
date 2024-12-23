@@ -189,6 +189,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "poNumberValidate":          "O",
             "programValidate":           "O",
             "customerNumberValidate":    "O",
+            "customerNameValidate":      "O",
             "reqlinkedCaClsBefCompCm":   "F",
             "transferTextGenCA":         "T",
             "useCmTypeToCaTypeRel":      "F",
@@ -198,7 +199,6 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "reqChangeDesc":             "T",
             "reqChangeEffectivity":      "T",
             "reqChangePriority":         "T",
-            "reqDmNumber":               "F",
             "reqReasonForChange":        "T",
             "alwVdFromNew":              "T",
             "alwVdFromWp":               "T",
@@ -224,6 +224,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "lockPoLineFld":             "F",
             "lockSiteCode":              "F",
             "lockBuyerFld":              "F",
+            "lockCustomerName":          "F",
             "ownerValidate":             "O",
             "forceChangeDisposition":    "F",
             "validateAssignedToDueDateWp": "F",
@@ -252,6 +253,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "flowOverPartDescription": "T",
             "flowOverPoLineNumber": "T",
             "flowOverChangeDescription": "T",
+			"requireCommentOnDateExtended": "F",
         };
     }
 }

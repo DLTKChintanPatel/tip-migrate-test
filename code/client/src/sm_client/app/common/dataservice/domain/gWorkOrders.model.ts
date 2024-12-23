@@ -77,4 +77,6 @@ export interface GWorkOrders extends DomainBase {
     approvalMtsn?: number;
     attachGrpAppr?: number;
     routeNumber?: number;
+    changeCommentsMtsn?: number;
+    attachGrpChangeComments?: number;
 }

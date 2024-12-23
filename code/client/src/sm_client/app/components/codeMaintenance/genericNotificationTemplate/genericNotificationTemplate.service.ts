@@ -66,6 +66,7 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' },
                 { 'displayKey': 'CA_TASK_PLAN.DATE_EXTENDED', 'displayValue': 'Task Date Extended' },
                 { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Task Date Action Due' },
+                { 'displayKey': 'CORRECT.CA_FLW_ACTION_DUE', 'displayValue': 'Date Action Due' }
             ];
         }
         if (moduleType == 'NC') {

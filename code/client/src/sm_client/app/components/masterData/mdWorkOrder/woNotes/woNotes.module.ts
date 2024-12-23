@@ -24,7 +24,7 @@ import { woNotesState } from "./woNotes.state";
     declarations: [
         WONotesComponent
     ],
-    entryComponents: []
+    
 })
 class WONotesModule {};
 

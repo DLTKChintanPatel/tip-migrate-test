@@ -73,6 +73,7 @@ export interface ReceivingInspectionRecordDTO {
     salesOrderNumber?: string;
     salesOrderLineNumber?: string;
     customerNumber?: string;
+    customerName?: string;
     hostOrganization?: string;
     skippable?: string;
     lotsSkipped?: number;
@@ -98,4 +99,5 @@ export interface ReceivingInspectionRecordDTO {
     rStatus?: string;
     wdsProjectDesc?: string;
     purchasingUom?: string;
+    receiptNum?: string;
 }

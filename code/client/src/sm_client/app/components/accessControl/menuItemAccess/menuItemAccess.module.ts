@@ -21,7 +21,7 @@ import { MenuItemAccessDetailsModule } from "../menuItemAccess/menuItemAccessDet
     }),
   ],
   declarations: [ MenuItemAccess ],
-  entryComponents: []
+  
 })
 class MenuItemAccessModule { }
 

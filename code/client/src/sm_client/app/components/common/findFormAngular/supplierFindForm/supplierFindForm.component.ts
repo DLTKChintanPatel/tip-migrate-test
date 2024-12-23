@@ -101,7 +101,7 @@ export class SupplierFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'toolMfgOnly',
-                caption:   this.lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
+                caption:   this.lang.ASSET_MANUFACTURER,
             },
             {
                 alignment: 'center',
@@ -155,6 +155,7 @@ export class SupplierFindFormComponent implements OnInit {
             certified:            this.findFormData.certified == true ? 'T' : (this.findFormData.certified == false ? 'F' : this.findFormData.certified),
             mrpStatus:            this.findFormData.mrpStatus,
             mfgOnly:              this.findFormData.mfgOnly == true ? 'T' : (this.findFormData.mfgOnly == false ? 'F' : this.findFormData.mfgOnly),
+            calibrationSupplier:  this.findFormData.calibrationSupplier == true ? 'T' : (this.findFormData.calibrationSupplier == false ? 'F' : this.findFormData.calibrationSupplier),
             parentSupplierId:     this.findFormData.parentSupplierId,
             businessUnit:         this.userData.businessUnit,
             subtierType:          null,
@@ -222,6 +223,7 @@ export class SupplierFindFormComponent implements OnInit {
         this.parentScope = pageScope;
         this.siteReturn = siteReturn;
         this.findFormData.mfgOnly = undefined;
+        this.findFormData.calibrationSupplier = undefined;
         this.mfgReadOnly = false;
         this.readOnlySupplierAndSite = false;
         if (params ) {
@@ -271,6 +273,7 @@ type FindFormDataType = {
     subtierType?: string;        
     supplierSiteCodeMap?:  string;
     useReqBuOnly?:  boolean;
+    calibrationSupplier?: boolean;
 }
 
 type SupplierDetailsType = {

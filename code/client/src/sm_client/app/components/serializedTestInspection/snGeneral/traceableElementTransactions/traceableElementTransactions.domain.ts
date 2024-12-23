@@ -264,7 +264,8 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
             groupNumber: "",
             engineering: undefined,
             phantom: undefined,
-            manufacturing: undefined
+            manufacturing: undefined,
+            nextWorkCenter: "",
         };
     }
 

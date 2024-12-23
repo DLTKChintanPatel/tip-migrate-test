@@ -34,7 +34,7 @@ import { GtTypeUiConfigModule } from "./gtTypeUiConfig/gtTypeUiConfig.module";
     GtTypeUiConfigModule
   ],
   declarations: [ GtType ],
-  entryComponents: []
+  
 })
 class GtTypeModule { }
 

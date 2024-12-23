@@ -33,7 +33,7 @@ import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservic
 import { CustomDataFieldDTO } from "src/sm_client/app/common/dataservice/dto/customDataFieldDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.enums";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: "sfe-list",
@@ -416,7 +416,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.sfeRowData = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : {};
             let index: number = this.domain.current.gridResults.findIndex(item => item.gworkOrderOperStepsPk == this.sfeRowData.gworkOrderOperStepsPk && this.sfeRowData.workOrder === item.workOrder);
             if (this.sfeRowData.workOrder != this.domain.selectedWorkOrderData.workOrder || this.sfeRowData.gworkOrderOperStepsPk != this.domain.selectedWorkOrderData.gworkOrderOperStepsPk) {
-                super.setSelectedWorkOrderData(this.sfeRowData, false, index >= 0 ? index : 0, false, true);
+                let preventDispatchAction = lodash.size(this.domain.current.gridData) === 1 ? false : true;
+                super.setSelectedWorkOrderData(this.sfeRowData, false, index >= 0 ? index : 0, false, preventDispatchAction);
             }
             if (e.selectedRowsData.length < 1) {
                 super.subMenuDisableAll();
@@ -519,10 +520,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
             this.domain.isFromDashboard = false;
-            if (this.domain.showGroupOp != 'T') {
-                this.domain.setQueryType("SFE_WO");
-                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
-            }
+            this.domain.setQueryType("SFE_WO");
+            this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
         }
         if (this.domain.current.lastQuery) {
             this.domain.current.lastQuery.showRouteOperations = data.value;
@@ -573,13 +572,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     
     executeFromQueryBuilder(params: QueryRequestDTO) {
-        if (params.showRouteOperations == true) {
+        if (params.showRouteOperations || params.showGroupOp == 'T') {
             this.domain.current.showRouteOperations = true;
             this.domain.setQueryType("SFE_WO_ROUTE");
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
             this.domain.current.showRouteOperations = false;
-            this.showDataCapture = params.showGroupOp == "T" ? true : false;
             if (params.queryType == "SFE_WO") {
                 this.domain.setQueryType("SFE_WO");
                 this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
@@ -596,6 +594,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.current.lastQuery = params;
         if (queryType === 'SFE_WO') {
             this.domain.infoWORoute.lastQuery = params;
+        } else if (queryType === 'SFE_WO_ROUTE') {
+            this.domain.infoWO.lastQuery = params;
         }
         this.domain.current.recordIndex = 0;
         this.setOriginalOperationGridData();
@@ -603,7 +603,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         super.subMenuDisableAll();
         $log.info("executeQuery: " + queryType);
         let self = this;
-        this.domain.allowAlternateGrpInTheList = params.showGroupOp === 'T';
+        this.showDataCapture = params.showGroupOp == 'T';
         params.showRouteOperations = (queryType != 'SFE_TI' ? (params.showRouteOperations ? params.showRouteOperations : this.domain.current.showRouteOperations) : false);
         if (params.showRouteOperations) {
             this.domain.current.showRouteOperations = true;
@@ -1078,6 +1078,18 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
+            case "workOrderWithOpenNC":
+                if (!isNullOrEmptyZeroAsNotNull(data.openNcCount) ) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (val == "T") {
+                            return data.openNcCount > 0;
+                        } else if(val == "F") {
+                            return data.openNcCount < 1;
+                        }
+                    }
+                }
+                return false;
             default:
                 return false;
         }
@@ -1132,7 +1144,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         e.rowElement.classList.remove("dx-row-alt");
                     }
                     if (appliesToRow && cf.textColor) {
-                        e.rowElement.style.backgroundColor = cf.textColor;
+                        e.rowElement.style.color = cf.textColor;
                     }
                 }
             }
@@ -1172,6 +1184,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     addCustomSegmentInGrid(queryType: string, customDataFields: Map<String, CustomDataFieldDTO>, dataGrid: dxDataGrid, self: SfeListComponent): void {
+        const state = dataGrid.state();
         //Add custom elements as a column
         if (!this.domain.current.intervals) {
             this.domain.current.intervals = [];
@@ -1186,7 +1199,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             //Reset the columns because user may has changed value of "Show Route Operations" check box
             if (dataGrid) {
                 let columns: TipGridColumn[] =  queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
-                if(this.domain.showDataCapture) {
+                if (this.showDataCapture) {
                     columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
                 }
                 dataGrid.option("columns", columns as any);
@@ -1204,22 +1217,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
             if (customDataFields) {
                 let columns = queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
-                if(this.domain.showDataCapture) {
+                if (this.showDataCapture) {
                     columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
                 }
-                //Add routing info columns
-                // let routeOperationColumns = self.sfeListService.getRoutingOperationFields(self.vari[0]);
-                // if (self.domain.allowAlternateGrpInTheList && routeOperationColumns.length > 0) {
-                //     routeOperationColumns.push({
-                //         "alignment": 'center',
-                //         "dataField": 'alternateGrp',
-                //         "caption":   this.vari[0].ALTERNATE_GROUP
-                //     });
-                // }
-                // for (let i = 0; i < routeOperationColumns.length; i++) {
-                //     columns.push(routeOperationColumns[i]);
-                // }
-                var state = dataGrid.state();
                 //Add columns for custom elements
                 for (var key in customDataFields) {
                     let newColumn: TipGridColumn = {
@@ -1260,10 +1260,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 columns.push(timeDurationControl);
                 //Update the column in grid
                 dataGrid.option("columns", columns as any);
-                //If we don't restore the state of grid then grid will loose the column order and add custom fields randomly between other columns
-                dataGrid.state(state);
                 self.domain.current.gridColumns = columns;
             }
+            // If we do not restore the grid state, the column order will be lost.
+            dataGrid.state(state);
         }
     }
 

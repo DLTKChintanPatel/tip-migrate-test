@@ -39,7 +39,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import Query from "devextreme/data/query"
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
@@ -256,6 +256,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.subscribeToEventQueueService(this.riParametersDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.loadGridDataLocal();
+            this.loadData();
+            this.setAccess();
+        });
     }
 
     ngOnDestroy(): void {
@@ -284,6 +290,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.loadGridDataLocal();
             this.loadData();
             this.setAccess();
+        } else if(!objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.loadGridDataLocal();
+            this.loadData();
+            this.setAccess();
         } else {
             this.loadGridDataLocal();
         }
@@ -307,7 +317,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
 
         this.RiResultControllerFunctionalities();
-        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        this.elementComponentList.changes.subscribe(() => {
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        });
 
         if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 

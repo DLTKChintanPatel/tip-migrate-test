@@ -15,7 +15,7 @@ import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.c
 import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
 import { GetNcTypeToNcProcessReportTypeDTO } from '../../common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CaPwadmin } from '../../common/dataservice/domain/caPwadmin.model';
 import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -28,9 +28,15 @@ import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecuti
 import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExecution/shopFloorExecution.types';
 import lodash from 'lodash';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
+import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
+import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
+import { TipPaginatedGridStateInfo } from '../tipBasicComponents/grid/grid.types';
+import { isObjectNullOrEmpty } from '../../utils/objectUtils';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
-    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY";
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
 
 export type CreateTcModalRecord = {
     updateOption?: string;
@@ -54,7 +60,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     currentNcRecordIndex: number;
     currentGridResults: NcSQMListDTO[]; 
     selectedListRow: NcSQMListDTO;
-    pwAdmin: NcPwadmin;
+    pwAdmin: NcPwadmin = {};
     processEnabled: boolean;
     reassignEnabled: boolean;
     lockedNcsn: number;
@@ -97,6 +103,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     sfeClockState: SfeClock;
     stateToReturn: string;
     previousStateToReturn: string = null;
+    popupCodeSetupData: PopupSetupResponseDTO;
+    manufactuerList: GManufacturer[];
     parentncsn: number;
     ncRecordSaved: Nonconform;
     isNcHoldOrRelUpdating: boolean;
@@ -130,6 +138,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     stepOrderOkClick: Function;
@@ -178,7 +187,14 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     parentStateToReturn: string;
     modLinkNc: string;
     isHistoryModalOpen: boolean;
-
+    popupOkClickedData: popupOkClickType;
+    defaultContacts: SupplierContactDTO[];
+    isRecordRefreshing: boolean = false;
+	
+	isPivotGridUpdated?: boolean;
+	gridStateInfo?: TipPaginatedGridStateInfo;
+    ncListForDownload: NcSQMListDTO[];
+    copyNcTaskPlan: boolean = false;
 
     constructor () {
         super();
@@ -224,6 +240,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
         this.ncType = {};
+	this.selectedListRow = {};
 
     }
 
@@ -240,7 +257,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentNcRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
-        this.pwAdmin = {};
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
@@ -249,7 +265,18 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.ncDispositionHidden = false;
         this.isHistoryModalOpen = false;
         this.clearMemoText();
+        this.defaultContacts = [];
+	this.initGridStateInfo();
     }
+
+	initGridStateInfo() {
+		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
+				|| !this.previousState.includes('app.nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
+			this.gridStateInfo = {};
+			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+			this.gridStateInfo.pageData = new Map<number, any[]>();
+		}
+	}
 
     setPwAdmin (pwadmin: NcPwadmin): void {
         this.pwAdmin = pwadmin;
@@ -273,6 +300,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 
     setSelectedListRow(selectedListRow: any): void {
         this.selectedListRow = selectedListRow;
+		this.gridStateInfo.selectedHeaderRowIndex = this.currentNcRecordIndex;
     }
 
     setNcList(ncList: NcSQMListDTO[]): void {
@@ -446,13 +474,70 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.ncTypeToNcProcessReportList = null;
     }
 
-    getGridSetting() {
+    getGridSetting(): any {
         return this.gridSettings;
     }
 
-    setGridSetting(gridSetting) {
+    setGridSetting(gridSetting): void {
         this.gridSettings = gridSetting;
     }
+
+	getListGridCurrentPageResults(): NcSQMListDTO[] {
+		if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
+		} else {
+			return [];
+		}
+	}
+
+	getListGridHeaderPageResults(): NcSQMListDTO[] {
+		if (this.gridStateInfo.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
+		} else {
+			return [];
+		}
+	}
+
+	getCurrentPageSelectedRowsData(): NcSQMListDTO[] {
+		const currentPageIndex = this.gridStateInfo.currentPageIndex;
+		const currentPageData = this.gridStateInfo.pageData?.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
+		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage?.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
+
+		const selectedRowsData = [];
+		currentPageData.forEach((data, index) => {
+			if(selectedRowIndexes.includes(index)) {
+				selectedRowsData.push(data);
+			}
+		});
+
+		return selectedRowsData;
+	}
+
+	updateHeaderRowSelectedIndex(): void {
+		if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return;
+		}
+
+		const pageData = this.getListGridHeaderPageResults(); 
+		const selectedRow = pageData[this.gridStateInfo.selectedHeaderRowIndex];
+
+		if (this.selectedListRow.ncsn !== selectedRow.ncsn) {
+			const selectedIndex = pageData.findIndex(data => data.ncsn === this.selectedListRow.ncsn);
+			if(selectedIndex != -1) {
+				this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
+			}
+		}
+	}
+
+	getHeaderPageRowCount(): number {
+		if (this.gridStateInfo.selectedHeaderRowPageIndex == null) {
+			return 0;
+		} else if (this.gridStateInfo.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex).length;
+		} else {
+			return 0;
+		}
+	}
 }
 
 export default NonconformanceDomain;

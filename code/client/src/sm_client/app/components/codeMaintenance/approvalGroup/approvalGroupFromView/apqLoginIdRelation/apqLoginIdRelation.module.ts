@@ -26,7 +26,7 @@ import { ApqLoginIdRelationComponent } from "./apqLoginIdRelation.component";
     }),
   ],
   declarations: [ApqLoginIdRelationComponent],
-  entryComponents: []
+  
 })
 class ApqLoginIdRelationModule { }
 

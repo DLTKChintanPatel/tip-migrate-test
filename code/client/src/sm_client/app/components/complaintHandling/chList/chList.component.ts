@@ -26,6 +26,9 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { ShopFloorWorkOrderItem } from "../../shopFloorExecution/shopFloorExecution.types";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
 
 @Component({
     selector: "ch-list",
@@ -133,11 +136,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.queryButton = false;
 
         this.addCol = {};
-        this.addCol.radio = {
-            "model":  "SUM",
-            "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
-            "radio2": { "val": "DET", "display": "DETAIL", "check": false }
-        };
+        this.addCol.radio = this.domain.sumDelRadioValue;
         this.autoload = (this.domain.getChList().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             "queryType":    'CH',
@@ -163,6 +162,12 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                 this.loadChListGrid(this.domain.query);
             }
         });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -207,6 +212,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             let params = this.domain.query;
             this.loadChListGrid(params);
         } 
+        
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentChRecordIndex].chsn);
     }
 
     updateMapSource(): void {
@@ -223,6 +230,13 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     }
 
     queryCh($event: QueryParamsType): void {
+        if($event.params.radioChoice === "SUM") {
+            this.domain.sumDelRadioValue.radio1.check = true;
+            this.domain.sumDelRadioValue.radio2.check = false;
+        } else {
+            this.domain.sumDelRadioValue.radio1.check = false;
+            this.domain.sumDelRadioValue.radio2.check = true;
+        }
         this.loadChListGrid($event.params, $event.querySource);
     }
 
@@ -342,7 +356,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         //gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.selection = {
@@ -543,9 +556,10 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                         super.setHeaderInfo(data.chRecord);
                         this.domain.setChType(data.chRecord.chType);
                         this.domain.setChTypeObject(data.chTypeObject);
-                        if (navigateToPage) {
+                        if (navigateToPage && !this.domain.isRecordRefreshing) {
                             this.navigateToIdentificationTab(rowData);
                         }
+                        this.domain.isRecordRefreshing = false;
                     }
                 });
         }
@@ -750,6 +764,28 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             }
         }
         return true;
+    }
+
+    checkRecordLockStatusForRefreshingList(chsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       chsn,
+            "moduleCode":   "CH"
+        };
+        return firstValueFrom(this.complainthandlingservice.recordLockStatus(params)).then( result => {
+            if (result) {
+                if (!(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
+                } 
+
+                return result;
+            }
+            return null;
+        });
     }
 
 }

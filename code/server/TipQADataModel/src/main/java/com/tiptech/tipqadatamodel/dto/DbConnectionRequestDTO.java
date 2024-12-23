@@ -15,6 +15,8 @@ public class DbConnectionRequestDTO extends BaseDTO {
     private String schemaName;
     private String schemaPassword;
 
+    private String dbType;
+
     public String getDbConnUrl() {
         return dbConnUrl;
     }
@@ -39,4 +41,11 @@ public class DbConnectionRequestDTO extends BaseDTO {
         this.schemaPassword = schemaPassword;
     }
 
+    public String getDbType() {
+        return dbType;
+    }
+
+    public void setDbType(String dbType) {
+        this.dbType = dbType;
+    }
 }

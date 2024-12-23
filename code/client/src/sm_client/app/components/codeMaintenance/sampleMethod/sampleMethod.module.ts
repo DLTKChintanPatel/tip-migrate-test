@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ SampleMethod ],
-  entryComponents: []
+  
 })
 class SampleMethodModule { }
 

@@ -313,10 +313,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             }
         };
 
-        gridConfig['editing'] = {
-            "mode": 'column',
-        };
-
         gridConfig.onRowInserted = (e) => {
         };
 

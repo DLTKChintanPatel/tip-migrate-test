@@ -17,7 +17,7 @@ import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { NcPwadmin } from "../../common/dataservice/domain/ncPwadmin.model";
 import { ChCca } from "../../common/dataservice/domain/chCca.model";
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
-import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderField, QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -46,7 +46,8 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "RECORD_CHANGED"
     | "SAVE_CONFIGURATION"
     | "LANGUAGE_READY"
-    | "UI_CONFIG_LANGUAGE_CHANGED";
+    | "UI_CONFIG_LANGUAGE_CHANGED"
+    | "RECORD_REFRESHED";
 
 
 export type FindFormEventPayload = {
@@ -169,10 +170,16 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
     query: QueryBuilderQueryType;
+    sumDelRadioValue: QueryBuilderField = {
+        "model":  "SUM",
+        "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
+        "radio2": { "val": "DET", "display": "DETAIL", "check": false }
+    };
 
     updateChType: () => void;
     allTextFieldOf5WhyPopupPopulated: any;
     firstLetterAdded: boolean;
+    isRecordRefreshing: boolean = false;
 
 
     constructor() {

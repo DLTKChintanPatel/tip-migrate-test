@@ -1,14 +1,11 @@
-// LINT_TAG EFE9B2335750549DE1F607D9B02A8F6F35395F2E9B97DD5CB6524F157CDE17D1
 'use strict';
 import lodash from 'lodash';
-
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RISerialNumberService } from './RISerialNumber.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -16,12 +13,12 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
 @Component({
     selector: 'ri-serial-number-modal',
     templateUrl: './RISerialNumber.html'
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
     serialNumberParams: any;
     currentSelectedSNRecord: any;
     itemMaster: any;
@@ -42,11 +39,11 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     invalidInput: boolean;
     infoMessage: string;
     invalidSerialRangeMessage: string;
+    disOkRemoveSerialBtn: boolean;
 
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
 		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -70,6 +67,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
         this.RISerialData = this.getRiSerialData();
+        this.serialNumberParams.numberOfSn = this.RISerialData.length;
+        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
         this.clearSerialFields();
         let dataGrid = this.dataGrid.getGridInstance();
         if (dataGrid) {
@@ -125,6 +124,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     clickCancel() {
+        this.RISerialData = this.getRiSerialData();
         if (this.parentScope.cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
             this.parentScope.cancelSerialModal();
         }
@@ -133,6 +133,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     saveTransactListLocally() {
         this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.RISerialData);
         this.domain.modifiedRiIdentRec.transactList.forEach(item => item.qtySn = 1);
+        this.updateHostOrderNumber(this.domain.modifiedRiIdentRec.transactList);
         hideModal(this.riSerialNumber.nativeElement);
     }
 
@@ -177,6 +178,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                 }
                         }
                     } else {
+                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.RISerialData.push({
                                 "beginningSn":  serial,
@@ -185,6 +188,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                             });
                         }
                         this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                        this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                         this.invalidInput = false;
                     }
                 });
@@ -271,6 +275,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
+                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialsList = data.serialNumbers;
                 if (serialsList.length + this.serialNumberParams.numberOfSn <= this.getLotQuantity()) {
                     this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
@@ -281,6 +287,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         };
                     }));
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                    this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                     this.invalidInput = false;
                 } else {
                     this.invalidSerialRange = true;
@@ -294,6 +301,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         if (!this.objectIsEmpty(this.currentSelectedSNRecord)) {
             this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
+            this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
         }
     }
 
@@ -306,6 +314,14 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                 this.currentSelectedSNRecord = e.data;
             }
         };
+
+        gridConfig.onContentReady = (e) => {
+            if(this.RISerialData && this.RISerialData.length > 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.currentSelectedSNRecord  = e.component.getSelectedRowsData()[0];  
+            }
+        };
+
         return gridConfig;
     }
 

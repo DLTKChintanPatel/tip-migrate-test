@@ -88,4 +88,7 @@ export interface CmRecord extends DomainBase {
     businessUnit?: string;
     revision?: number;
     cmRecordPk?: number;
+
+    //Non-Db fields
+    customerName?: string;
 }

@@ -101,6 +101,7 @@ public class DmTypeHist  extends DomainBase {
     private Integer escNotifyRelViewNoti;
     private String defaultDocPath;
     private String useLocationFactoryRel;
+    private String requireCommentOnDateExtended;
 
     // one-to-one
     private DmTypeExtHist dmTypeExtHist;
@@ -912,6 +913,14 @@ public class DmTypeHist  extends DomainBase {
 
     public void setValidateAssignedToDueDateWr(String validateAssignedToDueDateWr) {
         this.validateAssignedToDueDateWr = validateAssignedToDueDateWr;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
 

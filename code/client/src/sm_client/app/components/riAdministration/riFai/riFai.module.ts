@@ -11,6 +11,7 @@ import { riFaiState } from "./riFai.state";
 import { RiFaiInspectModule } from "./riFaiInspect/riFaiInspect.module";
 import { RiFaiListModule } from "./riFaiList/riFaiList.module";
 import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 
 @NgModule({
@@ -24,6 +25,7 @@ import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
       RiFaiQueryModule,
       RiFaiListModule,
       RiFaiInspectModule,
+      TipDownloadFileModule,
       UIRouterModule.forChild({
           states: [
             riFaiState
