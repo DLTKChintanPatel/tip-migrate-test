@@ -18,7 +18,7 @@
     <echo>Zip Extensibility package </echo>
     <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V110.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V110" update="true"/>
     <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V110.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V110" update="true"/>
-    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV19/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V110.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V110" update="true"/>
+    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V110.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V110" update="true"/>
     <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V110"/>
     <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V110"/>
     <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV110/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V110"/>
