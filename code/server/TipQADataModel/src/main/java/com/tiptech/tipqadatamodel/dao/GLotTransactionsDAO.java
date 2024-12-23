@@ -15,10 +15,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -228,7 +228,7 @@ public class GLotTransactionsDAO extends BaseDAO {
         try {
             Session session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT * FROM G_LOT_TRANSACTIONS WHERE PART_NUMBER ");
+            sql.append(" SELECT G_LOT_TRANSACTIONS.* FROM G_LOT_TRANSACTIONS WHERE PART_NUMBER ");
             if (StringHelper.isNullorEmpty(request.getPartNumber())) {
                 sql.append(" IS NULL ") ;
             } else {

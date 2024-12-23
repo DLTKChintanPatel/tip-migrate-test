@@ -19,12 +19,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -257,7 +254,7 @@ public class StgWoPickListDAO extends BaseDAO {
 	    sql.append("        where A.BUSINESS_UNIT = T.BUSINESS_UNIT ");
         sql.append("        and A.PART_NUMBER = T.PART_NUMBER and A.BEGINNING_SN = T.BEGINNING_SN) ");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("serialNumber", serialNumber);
@@ -277,7 +274,7 @@ public class StgWoPickListDAO extends BaseDAO {
 	    sql.append("    and (T.HEAT_CODE IS NOT NULL) ");
 	    sql.append("    and T.RECEIVER_NUM = :batchLotCode ");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("batchLotCode", batchLotCode);
@@ -297,7 +294,7 @@ public class StgWoPickListDAO extends BaseDAO {
         sql.append("    and (T.HEAT_CODE IS NOT NULL OR  T.LOT_CODE IS NOT NULL OR  T.DATE_CODE IS NOT NULL )");
         sql.append("    and T.RECEIVER_NUM = :recieverNum ");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("recieverNum", recieverNum);
@@ -404,7 +401,7 @@ public class StgWoPickListDAO extends BaseDAO {
         if(serialNum == null || serialNum.isEmpty()) {
             sql.append(" GROUP BY WORK_ORDER, COMPONENT, R_STATUS ");
         }
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("component", component);
         query.setParameter("rStatus", rStatus);
@@ -424,7 +421,7 @@ public class StgWoPickListDAO extends BaseDAO {
         sql.append(" where WORK_ORDER = :workOrder and BUSINESS_UNIT = :businessUnit");
         sql.append(" AND COMPONENT = :component");
         sql.append(" order by WORK_ORDER, COMPONENT, DATE_MODIFIED");
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("component", component);
@@ -445,7 +442,7 @@ public class StgWoPickListDAO extends BaseDAO {
     public BigDecimal getRowCount(String tableName, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         String sql = "SELECT COUNT(*) FROM "+ tableName+ " WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit";
-        NativeQuery query = session.createSQLQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         BigDecimal rowCount ;
@@ -498,7 +495,7 @@ public class StgWoPickListDAO extends BaseDAO {
             sql.append(" AND SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.UL_REV = SN_UPPER_LEVEL.UL_REV AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
         }
         sql.append(" AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND  SN_UPPER_LEVEL.WORK_ORDER = :workOrder AND SN_UPPER_LEVEL.R_STATUS = 'A' AND IS_CONFIG_COMPLETE = 'F'");
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         return query.list();
@@ -517,7 +514,7 @@ public class StgWoPickListDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE G_WORK_ORDERS_PICK_LIST SET R_STATUS='A' ");
         sql.append(" WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :bu and R_STATUS = 'P'");
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("bu", businessUnit);
         query.executeUpdate();
@@ -532,7 +529,7 @@ public class StgWoPickListDAO extends BaseDAO {
                 " and (T.HEAT_CODE is not null) " +
                 " and T.RECEIVER_NUM = :BATCH_LOT_CODE ");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BU", businessUnit);
         query.setParameter("PN", partNumber);
         query.setParameter("BATCH_LOT_CODE", batchLotCode);

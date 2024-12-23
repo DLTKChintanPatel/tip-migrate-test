@@ -10,6 +10,7 @@ public class GenericCustomDataGetRequestDTO extends BaseRequestDTO {
     private String moduleName;
     private long moduleSn;
     private String screenName;
+    private boolean fromAuditTrail;
 
     public GenericCustomDataGetRequestDTO() {
     }
@@ -44,5 +45,13 @@ public class GenericCustomDataGetRequestDTO extends BaseRequestDTO {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+    }
+
+    public boolean isFromAuditTrail() {
+        return fromAuditTrail;
+    }
+
+    public void setFromAuditTrail(boolean fromAuditTrail) {
+        this.fromAuditTrail = fromAuditTrail;
     }
 }

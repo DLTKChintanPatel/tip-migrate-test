@@ -7,6 +7,7 @@ import { ReceiverFindFormComponent } from "./receiverFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipInfoDrilldownModule } from '../../tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -16,7 +17,8 @@ import { TipInfoDrilldownModule } from '../../tipInfoDrilldown/tipInfoDrilldown.
         DxCheckBoxModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipInfoDrilldownModule
+        TipInfoDrilldownModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [
         ReceiverFindFormComponent

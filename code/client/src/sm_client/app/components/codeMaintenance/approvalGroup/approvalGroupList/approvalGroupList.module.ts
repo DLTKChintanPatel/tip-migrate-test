@@ -22,7 +22,7 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
           }),
     ],
     declarations: [ ApprovalGroupListComponent ],
-    entryComponents: []
+    
 })
 class ApprovalGroupListModule {};
 

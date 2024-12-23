@@ -391,4 +391,5 @@ export interface NcTypeHistDTO {
     autoCloseBelowExtendedCost?: number;
     validateAssignedToDueDateWd?: string;
     validateAssignedToDueDateWcl?: string;
+    requireCommentOnDateExtended?: string;
 }

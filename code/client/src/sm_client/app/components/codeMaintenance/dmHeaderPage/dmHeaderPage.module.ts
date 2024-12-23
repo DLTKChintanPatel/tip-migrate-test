@@ -22,7 +22,7 @@ import { DmHeaderPageListModule } from "./dmHeaderPageList/dmHeaderPageList.modu
     DmHeaderPageListModule
   ],
   declarations: [ DmHeaderPage ],
-  entryComponents: []
+  
 })
 class DmHeaderPageModule { }
 

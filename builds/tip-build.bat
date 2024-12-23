@@ -3,7 +3,36 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd TIP\code\client
 
-call npm install
+echo Starting license key update process...
+echo %DXBuildKey%
+
+if "%DXBuildKey%"=="" (
+    echo ERROR: License key environment variable is not set!
+    exit /b 1
+)
+
+set "licenseFile=.\src\sm_client\devextreme-license.ts"
+
+if not exist "%licenseFile%" (
+    echo ERROR: License file does not exist at: %licenseFile%
+	echo Current directory is: %CD%
+    exit /b 1
+)
+
+(
+    echo // Auto-generated license file - DO NOT MODIFY
+    echo export const licenseKey = '%DXBuildKey%';
+) > "%licenseFile%"
+
+if errorlevel 1 (
+    echo ERROR: Failed to write license file
+    exit /b 1
+) else (
+    echo Successfully updated license file at: %licenseFile%
+    type "%licenseFile%"
+)
+
+call npm install --force
 
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\login.html .\src\sm_client\login.bak.html
@@ -79,6 +108,7 @@ REM Server
 cd ..
 cd server
 
+rd /s /q "TipQAWeb\src\main\webapp\WEB-INF\database_scripts"
 xcopy /s ..\..\database TipQAWeb\src\main\webapp\WEB-INF\database_scripts /e /i /Y 
 
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\pd4ml\pd4mljava\3.10.7\pd4mljava-3.10.7.jar -DgroupId=com.pd4ml -DartifactId=pd4mljava -Dversion=3.10.7 -Dpackaging=jar
@@ -94,7 +124,7 @@ goto :EOF
 set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
-set CostpointViewCompatibleVersion=1.6
+set CostpointViewCompatibleVersion=1.9
 set OracleViewCompatibleVersion=1.3
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
@@ -146,7 +176,7 @@ call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpoint
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\build_root\SQLViewUtility.jar
-copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV15.zip ..\..\..\builds\product\TIPQAcpupdatesV15.zip
+copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV19.zip ..\..\..\builds\product\TIPQAcpupdatesV19.zip
 
 cd ..
 cd ..
@@ -155,16 +185,17 @@ cd builds
 
 REM xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\Multimedia tipqa-help\helpDoc\WHP\Content\Resources\Multimedia /e /i /Y 
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\tipqa-help tipqa-help /e /i /Y 
-zip -r -p tipqa-help.zip tipqa-help
+REM zip -r -p tipqa-help.zip tipqa-help
+7z a tipqa-help.zip tipqa-help
 REM local Build change to 7z a 
 copy /B tipqa-help.zip build_root\tipqa-help.zip
 copy /B tipqa-help.zip product\tipqa-help.zip
 del .\tipqa-help.zip
 
-xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
+xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat10\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.19.0"
+call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.19.0"
 
 del .\build_root\apache-tomcat.zip
 

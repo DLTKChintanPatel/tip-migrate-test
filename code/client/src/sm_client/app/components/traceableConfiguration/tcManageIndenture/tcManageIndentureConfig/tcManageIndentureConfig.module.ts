@@ -21,7 +21,7 @@ import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.mod
     ],
 
     declarations: [ TcManageIndentureConfigComponent ],
-    entryComponents: []
+    
 })
 
 class TcManageIndentureConfigModule{ }

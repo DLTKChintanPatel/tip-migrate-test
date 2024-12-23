@@ -109,6 +109,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -302,7 +303,7 @@ public class CaTypeService {
         CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getType());
         if (!isNull(caTypeRecord)) {
             deleteCaTypeRelations(request.getType(), request.getBusinessUnit());
-            caTypeDAO.deleteCaType(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
+            caTypeDAO.deleteObjects(Arrays.asList(caTypeRecord.getCaTypeExt(), caTypeRecord));
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
         }

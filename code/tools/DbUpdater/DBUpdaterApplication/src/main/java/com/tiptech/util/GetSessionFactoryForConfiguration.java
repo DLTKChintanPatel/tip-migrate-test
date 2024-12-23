@@ -4,6 +4,9 @@ package com.tiptech.util;
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
 import com.tiptech.dbupdaterapplication.DatabaseConnection;
 import org.hibernate.SessionFactory;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 
 import java.sql.Connection;
@@ -32,12 +35,13 @@ public class GetSessionFactoryForConfiguration {
         prop.setProperty("hibernate.connection.username", connectionSettings.getUserName());
         prop.setProperty("hibernate.connection.password", connectionSettings.getPassword());
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
-        Configuration config = new Configuration();
-        config.addResource("hibernate.cfg.xml");
-        config.addProperties(prop);
-        config = config.configure();
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
-        SessionFactory sessionFactoryHost = config.buildSessionFactory();
+
+        prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
+
+        StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml").applySettings(prop) // configures settings from hibernate.cfg.xml
+                .build();
+        SessionFactory sessionFactoryHost = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
         return sessionFactoryHost;
     }
 }

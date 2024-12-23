@@ -7,7 +7,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import org.hibernate.SQLQuery;
+import org.hibernate.query.NativeQuery;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -125,7 +125,7 @@ public class AgentUtil {
         return nextStartTime;
     }
 
-    public static Date setLastRanQueryParam(SQLQuery query, Date lastRan) {
+    public static Date setLastRanQueryParam(NativeQuery query, Date lastRan) {
         if (!isNull(lastRan)) {
             query.setParameter("lastRan", simpleDateFormatter.format(lastRan));
         } else {

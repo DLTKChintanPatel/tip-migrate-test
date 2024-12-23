@@ -14,7 +14,7 @@ import { workInstructionSpecCritUsageState } from "./workInstructionSpecCritUsag
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class WorkInstructionSpecCritUsageModule { }
 

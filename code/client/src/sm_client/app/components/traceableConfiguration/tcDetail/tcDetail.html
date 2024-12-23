@@ -24,7 +24,7 @@
             </div>
             <div>
                 <button id='tcDetailButton1' class="btn btn-primary btn-sm btn-inline" type="button" name="viewIdenture"  
-                    (click)="getIndenturedList()" [disabled]="isFromUIConfig || isScreenViewOnly">{{vari[0].VIEW_INDENTURE}}</button>
+                    (click)="getIndenturedList()" [disabled]="disableViewIndenture()">{{vari[0].VIEW_INDENTURE}}</button>
             </div>
             <div>
                 <button id='tcDetailButton2' class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" 
@@ -84,7 +84,7 @@
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" *ngIf="!massDataEntry && !isFromUIConfig">
             <li *ngFor="let item of domain.partList"><a (click)="onGetPart(item)">PN : {{item.partNo}} &nbsp;&nbsp;&nbsp;&nbsp; Desc : {{item.partDesc}}</a></li>
         </ul>  
-        <form id="sfeTcDetailFrom" name="sfeTcDetailFrom" (keyup)="continueWithoutSaving = false"  novalidate>  
+        <form id="sfeTcDetailFrom" name="sfeTcDetailFrom"  novalidate>  
             <div *ngIf="!massDataEntry">
                 <div class="row">
                     <div class="col-sm-12">
@@ -257,49 +257,23 @@
                             <button id='tcDetailButton26' class="btn btn-primary btn-sm btn-inline" type="button"
                                 [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly"
                                 (click)="completeTc()">{{vari[0].COMPLETE}}</button>
-                        </div>                    <!-- <div>
-                            <button id='tcDetailButton27' class="btn btn-primary btn-sm btn-inline" type="button" (click)="saveGridChanges()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].SAVE}}</button>
                         </div>
+    
                         <div>
-                            <button id='tcDetailButton28' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].CANCEL}}</button>
-                        </div> -->
-    
-                        <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
-    
-                        <div class="">
-                            <!-- <button id='tcDetailButton29' class="btn btn-default btn-sm" (click)="clickFirst()">
-                                <span class="glyphicon glyphicon-step-backward "></span>
-                            </button>
-                            <button id='tcDetailButton30' class="btn btn-default btn-sm" (click)="clickPrevious()">
-                                <span class="glyphicon glyphicon-backward "></span>
-                            </button>
-                            <button id='tcDetailButton31' class="btn btn-default btn-sm" (click)="clickNext()">
-                                <span class="glyphicon glyphicon-forward "></span>
-                            </button>
-                            <button id='tcDetailButton32' class="btn btn-default btn-sm" (click)="clickLast()">
-                                <span class="glyphicon glyphicon-step-forward "></span>
-                            </button> -->
                             <button id='tcDetailButton33' *ngIf="!massDataEntry" class="btn btn-default btn-md" [disabled]="isLowerLevelAddDisable()"  (click)="clickAddLower()">
                                 <span class="glyphicon glyphicon-plus"></span>
                             </button>
                             <button id='tcDetailButton34' class="btn btn-default btn-md" [disabled]="isLowerLevelDeleteDisable()"  (click)="clickDeleteLower()">
                                 <span class="glyphicon glyphicon-minus"></span>
                             </button>
-                            <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="!hasEditData() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">
+                            <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
                                 <span class="glyphicon glyphicon-ok"></span>
                             </button>
-                            <button id='tcDetailButton36' class="btn btn-default btn-md" (click)="cancelGridChanges()" [disabled]="!hasEditData() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">
+                            <button id='tcDetailButton36' class="btn btn-default btn-md" (click)="cancelGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
                                 <span class="glyphicon glyphicon-remove"></span>
                             </button>
-                            <button id='tcDetailButton37' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="hasEditData() || !haveChangesBeenMade || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">{{vari[0].CANCEL}}</button>
-                            <button id='tcDetailButton38' class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" [disabled]="hasEditData() || !haveChangesBeenMade || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">{{vari[0].APPLY}}</button>
-                        
-                            <!-- <button id='tcDetailButton39' class="btn btn-default btn-sm" [disabled]=""  (click)="clickSave()">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </button>
-                            <button id='tcDetailButton40' class="btn btn-default btn-sm" [disabled]=""  (click)="clickCancel()">
-                                <span class="glyphicon glyphicon-remove"></span>
-                            </button> -->
+                            <button id='tcDetailButton37' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].CANCEL}}</button>
+                            <button id='tcDetailButton38' class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].APPLY}}</button>
                         </div>
                 </div>
             </div>
@@ -321,10 +295,6 @@
                         {templateName: 'receiverNumberViewTemplate', template: receiverNumberViewTemplate}, 
                         {templateName: 'workOrderEditTemplate', template: workOrderEditTemplate},
                         {templateName: 'workOrderViewTemplate', template: workOrderViewTemplate}, 
-                        {templateName: 'shelfLifeWipExpirationEditTemplate', template: shelfLifeWipExpirationEditTemplate},
-                        {templateName: 'shelfLifeWipExpirationViewTemplate', template: shelfLifeWipExpirationViewTemplate}, 
-                        {templateName: 'shelfLifeExpirationEditTemplate', template: shelfLifeExpirationEditTemplate},
-                        {templateName: 'shelfLifeExpirationViewTemplate', template: shelfLifeExpirationViewTemplate}, 
                         {templateName: 'containerEditTemplate', template: containerEditTemplate},
                         {templateName: 'containerViewTemplate', template: containerViewTemplate}, 
                         {templateName: 'inventoryItemNumberEditTemplate', template: inventoryItemNumberEditTemplate},
@@ -369,37 +339,6 @@
             </div>
             <div class="modal-footer">
                 <button id='tcDetailButton43' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-<!-- General warning model -->
-<div class="modal2" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton44' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningMessageOk && warningMessageOk()" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes No warning model -->
-<div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessageYesNo}}
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton45' type="button" class="btn btn-default" data-dismiss="modal" (click)="clickNo()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
-                <button id='tcDetailButton46' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickYes()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
             </div>
         </div>
     </div>
@@ -480,21 +419,6 @@
     </div>
 </div>
 
-<!-- continue model -->
-<div class="modal" #continueMessageTcDetail id="continueMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton54' type="button" class="btn btn-primary" (click)="modelContinue()" data-dismiss="modal" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
-                <button id='tcDetailButton55' type="button" class="btn btn-primary" (click)="modelCancel()" data-dismiss="modal" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- General warning model -->
 <div class="modal" id="warningMessageTcMassDataEntry" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -511,22 +435,6 @@
 
 <tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
 
-
-<!--Saving Confirmation-->
-<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" attr.title="{{vari[0].SERIAL_SELECT_WARNING }} {{vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
-                {{warningMessage}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button id='tcDetailButton57' class="btn btn-primary" type="button" data-dismiss="modal" (click)="changeState()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
-                <button id='tcDetailButton58' class="btn btn-primary" type="button" data-dismiss="modal"  attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <!-- Prior step incomplete warning -->
 <div class="modal2" #incompleteOpModalTcDetail id="incompleteOpModalTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -708,7 +616,7 @@
                 <div class='row margin-btn-rows'>
                     <div class="pull-right">
                         <button id='tcDetailButton63' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
-                        <button id='tcDetailButton64' type="button" class="btn btn-primary" data-dismiss="modal" [disabled]="isScreenViewOnly" attr.title="{{vari[0].OK}}" (click)="modifyKeyDataOk()">{{vari[0].OK}}</button>
+                        <button id='tcDetailButton64' type="button" class="btn btn-primary" data-dismiss="modal" [disabled]="isModelKeyDataFieldDisable()" attr.title="{{vari[0].OK}}" (click)="modifyKeyDataOk()">{{vari[0].OK}}</button>
                     </div>
                 </div>
                 <div class='row'>
@@ -726,7 +634,7 @@
                                 <label >{{ vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input id='tcDetail10' class="form-control required-field" list="partNumberMRUList" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" [(ngModel)]="modifyTcRecord.ulPartNumber" (blur)="getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
+                                <input id='tcDetail10' class="form-control required-field" list="partNumberMRUList" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" [(ngModel)]="modifyTcRecord.ulPartNumber" (blur)="getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
                                 <datalist id="partNumberMRUList" >
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>
@@ -738,7 +646,7 @@
                                 <label >{{ vari[0].OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" id="modifyTcRecord_ulOperation" (blur)="operationCodeBlurred(false)" [(ngModel)]="modifyTcRecord.ulOperation" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span (click)="openOperationFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" id="modifyTcRecord_ulOperation" (blur)="operationCodeBlurred(false)" [(ngModel)]="modifyTcRecord.ulOperation" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span (click)="openOperationFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -747,7 +655,7 @@
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
                                 <input id='tcDetail11' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" (change)="deviceApprovalStatusChange()"
-                                [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T' || snUpperLevel.isConfigComplete != 'T'" 
+                                [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T' || snUpperLevel.isConfigComplete != 'T'" 
                                 [(ngModel)]="modifyTcRecord.isConfigComplete" (focus)="helpModalListener(vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
                             </div>
                         </div>
@@ -757,7 +665,7 @@
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
                                 <input id='tcDetail12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T' || snUpperLevel.deviceApproved != 'T'" 
+                                [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T' || snUpperLevel.deviceApproved != 'T'" 
                                 [(ngModel)]="modifyTcRecord.deviceApproved" (focus)="helpModalListener(vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:36')" >
                             </div>
                         </div>
@@ -766,11 +674,11 @@
                                 <label >{{ vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input id='tcDetail13' class="form-control uppercase" list="workOrderMRUListMK" [(ngModel)]="modifyTcRecord.workOrder" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" (blur)="getWorkOrder(true)" type="text" [ngClass]="{'required-field': itemMasterRec.traceByWorkOrder == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
+                                <input id='tcDetail13' class="form-control uppercase" list="workOrderMRUListMK" [(ngModel)]="modifyTcRecord.workOrder" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" (blur)="getWorkOrder(true)" type="text" [ngClass]="{'required-field': itemMasterRec.traceByWorkOrder == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
                                 <datalist id="workOrderMRUListMK" >
                                     <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
                                 </datalist>
-                                <span (click)="openWorkOrderFindFormModal(true)" *ngIf="!isScreenViewOnly  && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openWorkOrderFindFormModal(true)" *ngIf="!isModelKeyDataFieldDisable()  && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -781,7 +689,7 @@
                                     <label >{{ vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input id='tcDetail14' class="form-control" [(ngModel)]="modifyTcRecord.ulLotCode" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByLotCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
+                                    <input id='tcDetail14' class="form-control" [(ngModel)]="modifyTcRecord.ulLotCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByLotCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -789,7 +697,7 @@
                                     <label >{{ vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input id='tcDetail15' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulDateCode" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByDateCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
+                                    <input id='tcDetail15' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulDateCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByDateCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -797,7 +705,7 @@
                                     <label >{{ vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input id='tcDetail16' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulHeatCode" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByHeatCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
+                                    <input id='tcDetail16' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulHeatCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByHeatCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -805,7 +713,7 @@
                                     <label >{{ vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input id='tcDetail17' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulTraceCode" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByTraceCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
+                                    <input id='tcDetail17' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulTraceCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByTraceCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -813,7 +721,7 @@
                                     <label >{{ vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input id='tcDetail18' class="form-control uppercase" list="receiverNumberMRUList" [(ngModel)]="modifyTcRecord.ulReceiverNumber" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span (click)="openReceiverFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input id='tcDetail18' class="form-control uppercase" list="receiverNumberMRUList" [(ngModel)]="modifyTcRecord.ulReceiverNumber" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span (click)="openReceiverFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     <datalist id="receiverNumberMRUList" >
                                         <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" value="{{receiverNumberMRUData}}">{{receiverNumberMRUData}}</option>
                                     </datalist>
@@ -824,8 +732,8 @@
                                     <label >{{ vari[0].INVENTORY_ITEM_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6">    
-                                    <input id='tcDetail19' class="form-control uppercase" [(ngModel)]="modifyTcRecord.inventoryItemNumber" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }" name="none" autocomplete="off">
-                                    <span (click)="openInventoryItemNumberFindForm(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input id='tcDetail19' class="form-control uppercase" [(ngModel)]="modifyTcRecord.inventoryItemNumber" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }" name="none" autocomplete="off">
+                                    <span (click)="openInventoryItemNumberFindForm(true)" *ngIf="!isModelKeyDataFieldDisable() && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div> 
                             <hr style="margin-bottom: 2px">
@@ -1450,8 +1358,11 @@
 </div>
 
 
-<!-- <tipuidform *ngIf="findFormLoaded.uid" lang="vari[0]" parentscope="vm"></tipuidform>
-<tipritraceselect *ngIf="findFormLoaded.riTraceSelect" lang="vari[0]" pagescope="vm"></tipritraceselect> -->
+<tip-ri-trace-select *ngIf="tipRiTraceSelectComponent.componentLoaded" [lang]="vari[0]"
+    (onOkClicked)="thisContext.tcDetailService.riTraceSelectGridClickOK($event, thisContext)"
+    (onCancelClicked)="thisContext.tcDetailService.riTraceSelectGridClickCancel($event, thisContext)"
+    (onEditReceiverNumber)="thisContext.tcDetailService.editReceiverNumber(thisContext)">
+</tip-ri-trace-select>
 
 <tip-uid-form [lang]="vari[0]" *ngIf="uidForm.componentLoaded"></tip-uid-form>
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
@@ -1475,10 +1386,9 @@
 
 <ng-template #llPartNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.llPartNumber" [maxLength]="20"
+        <dx-text-box [value]="options.value" [maxLength]="50"
                      [inputAttr]="{'style': 'text-transform: uppercase'}"
                      (onValueChanged)="partNumberValueChanged($event, options)"
-                     (onFocusOut)="partNumberFocusOut($event, options)"
                      >
         </dx-text-box>
         <i  *ngIf="gridCanEdit"
@@ -1498,7 +1408,8 @@
 <ng-template #traceCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.traceCode" [maxLength]="20"
+            [value]="options.value" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="traceCodeValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1514,7 +1425,8 @@
 <ng-template #inventoryItemNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.inventoryItemNumber" [maxLength]="20"
+            [value]="options.value" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
         ></dx-text-box>
     </div>
@@ -1529,39 +1441,8 @@
 <ng-template #containerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box
-            [value]="options.data.container" [maxLength]="20"
+            [value]="options.value" [maxLength]="50"
             (onValueChanged)="containerValueChanged($event, options)"
-        ></dx-text-box>
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeExpirationEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.shelfLifeExpiration" [maxLength]="20"
-            (onValueChanged)="shelfLifeExpirationValueChanged($event, options)"
-        ></dx-text-box>
-    </div>
-</ng-template>
-
-
-<ng-template #shelfLifeWipExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #shelfLifeWipExpirationEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        <dx-text-box 
-            [value]="options.data.shelfLifeWipExpiration" [maxLength]="20"
-            (onValueChanged)="shelfLifeWipExpirationValueChanged($event, options)"
         ></dx-text-box>
     </div>
 </ng-template>
@@ -1580,10 +1461,9 @@
 <ng-template #workOrderEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.workOrder" [maxLength]="20"
+            [value]="options.value" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="workOrderValueChanged($event, options)"
-            (onFocusOut) = "workOrderFocusOut($event,options)"
         ></dx-text-box>
         <i  *ngIf="gridCanEdit"
             class="fa fa-ellipsis-v pull-right form-control-feedback"
@@ -1607,10 +1487,9 @@
 <ng-template #receiverNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.data.receiverNumber" [maxLength]="20"
+            [value]="options.value" [maxLength]="50"
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="receiverNumberValueChanged($event, options)"
-            (onFocusOut) ="receiverNumberFocusOut($event,options)"
         ></dx-text-box>
         <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
@@ -1630,7 +1509,7 @@
     <div class="cell-findform-editbox"
     [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByUid, options.data.llComponentType)}">
         <dx-text-box 
-            [value]="options.data.storedUid" [maxLength]="20"
+            [value]="options.value" [maxLength]="90"
             (onValueChanged)="storedUidValueChanged($event, options)"
         ></dx-text-box>
     </div>

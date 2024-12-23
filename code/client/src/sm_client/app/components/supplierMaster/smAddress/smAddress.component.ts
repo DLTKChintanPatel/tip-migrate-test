@@ -279,6 +279,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     updateSMAddress(): void {
         console.log('updateSMAddress');
+        this.updateCustomElementValidations();
         let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
         let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
@@ -952,15 +953,11 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         if (!this.smRecord.siteCode) {
             isValid = false;
         }
-        if (this.lookUpUIElementById.get("entidLdDoDaac").isRequired && !this.smRecord.entidLdDoDaac) {
-            isValid = isValid ? false : isValid;
-        }
-        if (this.lookUpUIElementById.get("entidDCageCode").isRequired && !this.smRecord.entidDCageCode) {
-            isValid = isValid ? false : isValid;
-        }
-        if (this.lookUpUIElementById.get("entidUnDuns").isRequired && !this.smRecord.entidUnDuns) {
-            isValid = isValid ? false : isValid;
-        }
+        
+        this.criticalView.forEach((element) => {
+            isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
+        });
+
         $log.info("isValid: ", isValid);
         if (!isValid) {
             this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);

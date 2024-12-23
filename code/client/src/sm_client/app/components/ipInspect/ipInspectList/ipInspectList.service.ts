@@ -319,6 +319,11 @@ export class ipInspectListService {
             },
             {
                 "alignment": "center",
+                "dataField": 'customerName',
+                "caption":   lang.CUSTOMER_NAME
+            },
+            {
+                "alignment": "center",
                 "dataField": 'hostOrganization',
                 "caption":   lang.HOST_ORGANIZATION
             },

@@ -228,4 +228,7 @@ export interface CaType extends DomainBase, BaseInterface {
     caTypeExt?: CaTypeExt;
     validateAssignedToDueDateWca? : string;
     validateAssignedToDueDateWfl?: string;
+    requireCommentOnDateExtended?: string;
+    customerNameValidate?: string;
+    lockCustomerName?: string;
 }

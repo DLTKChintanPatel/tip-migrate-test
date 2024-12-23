@@ -32,7 +32,7 @@ import { ncDailyActivityLogState } from './ncDailyActivityLog.state';
     }),
   ],
   declarations: [ NcDailyActivityLog ],
-  entryComponents: []
+  
 })
 class NcDailyActivityLogModule { }
 

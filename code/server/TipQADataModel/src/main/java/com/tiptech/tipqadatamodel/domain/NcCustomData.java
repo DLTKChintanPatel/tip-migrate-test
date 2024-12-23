@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -16,7 +17,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 
-public class NcCustomData extends DomainBase {
+public class NcCustomData extends DomainBase implements CustomData {
     
     private long NcCustomDataPk;
     private String textValue;
@@ -240,5 +241,33 @@ public class NcCustomData extends DomainBase {
 
     public void setDocRevision(Long docRevision) {
         this.docRevision = docRevision;
+    }
+
+    public long getPk() {
+        return NcCustomDataPk;
+    }
+
+    public long getSn() {
+        return ncsn;
+    }
+
+    public void setSn(long sn) {
+        this.ncsn = sn;
+    }
+
+    public String getLetter() {
+        return ncLetter;
+    }
+
+    public void setLetter(String letter) {
+        this.ncLetter = letter;
+    }
+
+    public Long getLine() {
+        return ncLine;
+    }
+
+    public void setLine(Long line) {
+        this.ncLine = line;
     }
 }

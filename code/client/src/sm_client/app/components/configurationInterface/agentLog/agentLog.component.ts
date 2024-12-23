@@ -157,9 +157,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
         gridConfig.remoteOperations = {
             "paging": true
         };
-        gridConfig.scrolling = {
-            "mode": 'none'
-        };
+        gridConfig.scrolling.mode = 'standard';
         gridConfig.export = {
             "enabled":                 false,
             "allowExportSelectedData": false

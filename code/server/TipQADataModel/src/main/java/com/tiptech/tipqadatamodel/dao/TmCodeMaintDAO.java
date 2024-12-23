@@ -11,18 +11,12 @@ import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillPersonnelDataDTO;
 import com.tiptech.tipqadatamodel.util.Query;
 import org.hibernate.*;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -619,7 +613,7 @@ public class TmCodeMaintDAO extends BaseDAO{
     public List<TmSetup> getLatestTmSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM TM_SETUP A" );
         sb.append( " WHERE A.TMSETUP_SN = " );
         sb.append( " (SELECT MAX(B.TMSETUP_SN) " );

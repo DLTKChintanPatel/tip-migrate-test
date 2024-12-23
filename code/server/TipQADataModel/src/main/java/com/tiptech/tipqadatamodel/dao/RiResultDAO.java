@@ -11,13 +11,15 @@ import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
@@ -120,7 +122,7 @@ public class RiResultDAO extends BaseDAO {
     
     public RiNumResult getRiNumResultForImport ( RiNumResult request) {
         StringBuilder sb = new StringBuilder( 256 );
-        sb.append( "SELECT * \n" );
+        sb.append( "SELECT RI_NUM_RESULT.* \n" );
         sb.append( "FROM RI_NUM_RESULT WHERE R_STATUS = 'A'\n" );
 	sb.append( "AND (CRIT_CODE = :critCode)\n" ); 
 	sb.append( "AND CRIT_TYPE = 'S'\n" );
@@ -488,5 +490,27 @@ public class RiResultDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+
+    public List<Long> getExistingCriteriaPkList(String businessUnit, long risn, String tableName) {
+        Session session = sessionFactory.getCurrentSession();
+        String pkField = tableName.equals("RI_RESULT") ? "RI_RESULT_PK" : "RI_SRC_RESULT_PK";
+        String snField = tableName.equals("RI_RESULT") ? "RISN" : "SRCSN";
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT " + pkField + " FROM " + tableName + " RES \n");
+        sql.append("RIGHT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES." + snField + " \n");
+        sql.append("    AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' \n");
+        sql.append("    AND RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN \n");
+        sql.append("WHERE RES.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND RES." + snField + "= :risn \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("risn", risn);
+
+        List<BigDecimal> pkList = query.getResultList();
+        List<Long> response = pkList.stream().map(pk -> pk.longValue()).toList();
+        return response;
     }
 }

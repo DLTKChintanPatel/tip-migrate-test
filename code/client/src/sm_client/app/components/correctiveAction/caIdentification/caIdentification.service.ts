@@ -202,8 +202,8 @@ export class CaIdentificationService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'modLinkNum',
-                "dataType":  'string',
+                "dataField": 'modLinkSn',
+                "dataType":  'number',
                 "caption":   lang["DOCUMENT"],
                 "width":     "165px",          
                 "allowEditing": true,   

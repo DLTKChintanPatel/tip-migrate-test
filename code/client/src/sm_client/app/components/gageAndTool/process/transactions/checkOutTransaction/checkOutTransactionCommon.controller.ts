@@ -8,11 +8,12 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { FindPartNumberRequestDTO } from "../../../../../common/dataservice/dto/findPartNumberRequestDTO.model";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { PartNumberInfoRequestDTO } from "../../../../../common/dataservice/dto/partNumberInfoRequestDTO.model";
 import { CheckOutTransactionDomain } from "./checkOutTransaction.domain";
 import { CheckOutTransactionService } from "./checkOutTransaction.service";
+import { DateOfExpectedReturnForGtCheckOutRequestDTO } from "src/sm_client/app/common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Injectable({
     providedIn: 'root',
@@ -361,5 +362,62 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                 row[field] = row[field] ? dateToFrmtDateDetailedWithoutAmPm(new Date(row[field]), true) : null;
             });
         });
+    }
+
+    async resetDatesAndScreenData (commentEditable: boolean = false): Promise<void> {
+        await Promise.all([
+            this.getCurrentDBTime(),
+            this.getDateOfExpectedReturn()
+        ]);
+        this.resetScreenData(commentEditable);
+    }
+
+    async getCurrentDBTime (): Promise<void> {
+        const data = await firstValueFrom(this.checkOutTransactionService.getCurrentDBTime());
+        if (data.message) {
+            this.domain.transactionDate = new Date();
+        } else {
+            this.domain.transactionDate = new Date(data.currentDate);
+        }
+    }
+
+    async getDateOfExpectedReturn(): Promise<void> {
+        let params: DateOfExpectedReturnForGtCheckOutRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "gtType":       this.userData.gtData.gtype
+        };
+        const data = await firstValueFrom(this.checkOutTransactionService.getDateOfExpectedReturnForCheckOut(params));
+        this.domain.dateOfExpectedReturn = data.dateOfExpectedReturn ? new Date(data.dateOfExpectedReturn) : null;
+    }
+
+    resetScreenData(commentEditable: boolean = false): void {
+        this.domain.byEmpCommentEditable = commentEditable;
+        this.domain.bySuppCommentEditable = commentEditable;
+        this.domain.byCustCommentEditable = commentEditable;
+        this.domain.byTransCommentEditable = commentEditable;
+
+        this.domain.outByEmployeeInfo = {};
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailed(this.domain.transactionDate);
+        this.domain.outByEmployeeInfo.commentsText = "";
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailed(this.domain.dateOfExpectedReturn) : null;
+
+        this.domain.outToSupplierInfo = {};
+        this.domain.outToSupplierInfo.dateSent = dateToFrmtDateDetailed(this.domain.transactionDate);
+        this.domain.outToSupplierInfo.commentsText = "";
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailed(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToSupplierInfo.poReleaseNum = 0;
+        this.domain.supplierName = null;
+
+        this.domain.outToCustomerInfo = {};
+        this.domain.outToCustomerInfo.dateSent = dateToFrmtDateDetailed(this.domain.transactionDate);
+        this.domain.outToCustomerInfo.dateOfShipperDocument = dateToFrmtDate(this.domain.transactionDate);
+        this.domain.outToCustomerInfo.commentsText = "";
+        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailed(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
+
+        this.domain.outToTransferInfo = {};
+        this.domain.outToTransferInfo.commentsText = "";
+        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDate(this.domain.transactionDate);
+        this.domain.dispatchEvent("GT_SCREEN_RESET");
     }
 }

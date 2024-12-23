@@ -32,7 +32,8 @@ export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'PREP_QUERYBUILDER'
 | 'CANCEL_DATA'
 | 'LANGUAGE_READY'
-| 'SAVE_DATA';
+| 'SAVE_DATA'
+| 'RECORD_REFRESHED';
 
 export type GtCalResultExt = GtCalResult & {
     memoText?: string;
@@ -98,7 +99,10 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     allAttachmentBar: TipAttachmentBarComponent[];
     gtData: any;
     topicSubscribers: any[] = [];
-
+    accessType: string;
+    isRecordRefreshing?: boolean = false;
+    wasRecordLockbyOther?: boolean = false;
+    previousQueryScheduleAssetOnly: boolean = true;
 
     constructor () {
         super();
@@ -128,6 +132,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
         this.currentGtGridResults = [];
         this.allAttachmentBarSettings = [];
         this.validationMap = new Map();
+        this.accessType = null;
     }
 
     createRecord() {

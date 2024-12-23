@@ -250,6 +250,7 @@ public class CaTypeHistDTO {
 
     private Long dfltEffectivenessDays;
     private String useDateEffectivenessDue;
+    private String requireCommentOnDateExtended;
 
     public CaTypeHistDTO() {
     }
@@ -2126,5 +2127,13 @@ public class CaTypeHistDTO {
 
     public void setUseDateEffectivenessDue(String useDateEffectivenessDue) {
         this.useDateEffectivenessDue = useDateEffectivenessDue;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
     }
 }
