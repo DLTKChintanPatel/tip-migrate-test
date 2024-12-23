@@ -117,7 +117,6 @@ import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRespo
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
@@ -139,6 +138,7 @@ import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeWoOpStepNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SnToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
@@ -5133,14 +5133,19 @@ public class ShopFloorService {
         return resp;
     }
 
+    public void deleteSnTool(SFEToolUsageDTO req) throws Exception{
+        List<GtMasterUsage> gtMasterUsageData = sfeToolUsageDAO.getGtMasterUsageData(req);
+        sfeToolUsageDAO.deleteTool(gtMasterUsageData);
+    }
+
     public void deleteTool(SFEToolUsageDTO req) throws Exception{
         List<SFEToolUsage> sfeToolUsageList = sfeToolUsageDAO.getSFEToolUsageData(req);
         sfeToolUsageDAO.deleteSFETool(sfeToolUsageList);
     }
 
-    public void deleteToolList(SFEToolUsageListDTO req) throws Exception {
-        for (SFEToolUsageDTO sfeToolUsage : req.getSfeToolUsageList()) {
-            deleteTool(sfeToolUsage);
+    public void deleteSnToolList(SnToolUsageListDTO req) throws Exception {
+        for (SFEToolUsageDTO sfeToolUsage : req.getSnToolUsageList()) {
+            deleteSnTool(sfeToolUsage);
         }
     }
 

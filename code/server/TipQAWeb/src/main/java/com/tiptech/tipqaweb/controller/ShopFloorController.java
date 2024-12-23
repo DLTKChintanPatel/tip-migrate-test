@@ -41,7 +41,6 @@ import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRespo
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
@@ -52,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberByStepRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
@@ -977,15 +977,15 @@ public class ShopFloorController {
         return resp;
     }
 
-    @RequestMapping(value = "sf/deleteToolList", method = RequestMethod.PUT)
-    public BaseDTO sfeDeleteToolList(@RequestBody SFEToolUsageListDTO req) {
+    @RequestMapping(value = "sn/deleteToolList", method = RequestMethod.PUT)
+    public BaseDTO sfeDeleteToolList(@RequestBody SnToolUsageListDTO req) {
         BaseDTO resp = new BaseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null) {
-                    shopFloorService.deleteToolList(req);
+                    shopFloorService.deleteSnToolList(req);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");

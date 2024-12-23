@@ -61,7 +61,7 @@ import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefec
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { SFEToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageListDTO.model";
+import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
 
 @Component({
     selector: 'test-inspect-create',
@@ -2105,10 +2105,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         const deleteAssets: SFEToolUsageDTO[] = this.shopToolsDeleted.filter((deleteAsset) =>
             !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)    
         );
-        const params: SFEToolUsageListDTO = {
-            "sfeToolUsageList": deleteAssets
+        const params: SnToolUsageListDTO = {
+            "snToolUsageList": deleteAssets
         };
-        this.testInspectCreateService.sfeDeleteToolList(params).subscribe((data) => {
+        this.testInspectCreateService.snDeleteToolList(params).subscribe((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal("#warningMess");
