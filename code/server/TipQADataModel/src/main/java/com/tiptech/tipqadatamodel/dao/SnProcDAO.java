@@ -1279,7 +1279,7 @@ public class SnProcDAO extends BaseDAO {
                     SnTransCurr snTransCurr = getSnTransCurr( snProcRequest, "", serialAssignment.getSerialNum() );
                     snTransCurr.setLastOperation( snSetup.getDfltUnAsgnOpcde() );
                     GOperation lastOperation = operationDAO.getOperation(snTransCurr.getLastOperation(),buList);
-                    if(lastOperation != null && TipUtils.isNumberNullOrZero(lastOperation.getRevision())) {
+                    if(lastOperation != null && !TipUtils.isNumberNullOrZero(lastOperation.getRevision())) {
                         snTransCurr.setOpcodeRevision(lastOperation.getRevision());
                     } else {
                         snTransCurr.setOpcodeRevision(1);
