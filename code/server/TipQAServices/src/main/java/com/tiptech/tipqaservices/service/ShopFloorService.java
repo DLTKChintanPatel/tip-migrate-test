@@ -5134,7 +5134,7 @@ public class ShopFloorService {
 
     public void deleteTool(SFEToolUsageDTO req) throws Exception{
         List<SFEToolUsage> sfeToolUsageList = sfeToolUsageDAO.getSFEToolUsageData(req);
-        sfeToolUsageDAO.deleteSFETool(sfeToolUsageList);
+        shopFloorDAO.deleteObjectsUsingPkList(sfeToolUsageList, SFEToolUsage.class, "sfeToolUsagePk");
     }
 
     public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req, Session session) throws Exception {

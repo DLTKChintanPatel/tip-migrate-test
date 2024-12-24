@@ -81,6 +81,20 @@
         <drop></drop>
     </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX SFE_TOOL_USAGE002 ON SFE_TOOL_USAGE (  "MODULE", "MODULE_SN", "TOOL_NUM", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX SFE_TOOL_USAGE003 ON SFE_TOOL_USAGE (  "BUSINESS_UNIT", "TOOL_NUM", "OPERATION_CODE", "STEP_ORDER", "STEP_ORDER_SUB");
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
     <database-object>

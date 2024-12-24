@@ -53,6 +53,7 @@ public class ToolUsageService {
 
     @Autowired
     private GtTypeDOA gtTypeDao;
+
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
