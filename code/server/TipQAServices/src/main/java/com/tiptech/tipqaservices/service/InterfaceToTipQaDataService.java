@@ -1174,7 +1174,7 @@ public class InterfaceToTipQaDataService {
             }
     
             boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) < 1;
-            if (setInactive && !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+            if (setInactive && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
                 stgBomlower.setTransType("D");
             }
     
