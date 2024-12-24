@@ -394,7 +394,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
             };
             gridConfig.selection = {
-                "mode": this.domain.pwAdmin.alwProcessRptPrint? 'multiple':'single'
+                "mode": this.domain.pwAdmin.alwProcessRptPrint == 'T'? 'multiple':'single'
             };
         });
 
