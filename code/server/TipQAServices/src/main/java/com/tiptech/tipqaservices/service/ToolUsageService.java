@@ -53,10 +53,6 @@ public class ToolUsageService {
 
     @Autowired
     private GtTypeDOA gtTypeDao;
-
-    @Autowired
-    private ListUtils listUtils;
-
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
@@ -123,7 +119,7 @@ public class ToolUsageService {
     }
 
     public GtMaster writeNewToolUsageList(ToolUpdateType updateType, List<GtMasterUsage> gtMasterUsageList) throws Exception {
-        if (listUtils.isListNullOrEmpty(gtMasterUsageList)) {
+        if (ListUtils.isListNullOrEmpty(gtMasterUsageList)) {
             throw new IllegalArgumentException("GTMasterUsageList is null or empty");
         }
         toolDAO.saveGtMaserUsageList(gtMasterUsageList);
