@@ -167,6 +167,9 @@ export class TraceableBOMCommonController extends BaseComponentController {
                     this.domain.dispatchEvent('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
+        } else {
+            this.domain.traceableBOMLowerRelGridData = [];
+            this.domain.traceableBOMLowerRelOriginalGridData = [];
         }
     }
 

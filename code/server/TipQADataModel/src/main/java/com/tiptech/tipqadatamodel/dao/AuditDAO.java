@@ -69,6 +69,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -96,6 +97,11 @@ import static java.util.Objects.isNull;
 @Repository(value = "AuditDAO")
 @Transactional
 public class AuditDAO extends BaseDAO{
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
 
     private static enum AuditListCoulmns {
         supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER")),
@@ -1713,7 +1719,13 @@ public class AuditDAO extends BaseDAO{
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[i]);
+                    Object customValue = item[i];
+                    if (data.getName().contains("DATE")) {
+                        String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
+                        data.setCustomValue(dateUtils.convertToBuTimeZone((Date) customValue, buTimeZoneId));
+                    } else {
+                        data.setCustomValue(customValue);
+                    }
                     addFields.add(data);
                 }
             }
@@ -1731,7 +1743,7 @@ public class AuditDAO extends BaseDAO{
 
     public String parseFilterOptionsToSqlString (JsonNode filterOptions){
 
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  paginationUtilDAO.isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
             StringBuilder dbColumnInfo1 = new StringBuilder();
             StringBuilder baseResultInfo = new StringBuilder();
@@ -1782,7 +1794,7 @@ public class AuditDAO extends BaseDAO{
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
-            if (element.isTextual() && isLogicalOperator(element.asText())) {
+            if (element.isTextual() && paginationUtilDAO.isLogicalOperator(element.asText())) {
                 // Logical operator (and/or)
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
@@ -1794,13 +1806,13 @@ public class AuditDAO extends BaseDAO{
         return filterString.toString();
     }
 
-    private static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
-    }
-
-    private static boolean isLogicalOperator(String operator) {
-        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
-    }
+//    private static boolean isComparisonOperator(String operator) {
+//        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+//    }
+//
+//    private static boolean isLogicalOperator(String operator) {
+//        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+//    }
     
     public List<AmResult> getSavedCriteriaList(long amSn, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();

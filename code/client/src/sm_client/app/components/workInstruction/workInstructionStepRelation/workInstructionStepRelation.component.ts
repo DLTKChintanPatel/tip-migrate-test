@@ -279,7 +279,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
     opStepChanged() {
         let dataGrid = this.opListGridGrid.getGridInstance();;
         if (dataGrid && this.domain.workInstructions) {
-            dataGrid.selectRowsByIndexes(this.domain.workInstructions.selectedOperationStepIndex );
+            dataGrid.selectRowsByIndexes([this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 
@@ -379,7 +379,6 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
                 dataGrid.deselectRows(selectedKeys);
             }
             if (objectIsEmpty(this.opListGridData)) {
-                this.domain.workInstructions.specificInstructionList = [];
                 this.clearSpecificInstructionDomain();
                 this.domain.dispatchEvent('SPECIFIC_LIST_GRID_DATA_CLEARED');
                 this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');

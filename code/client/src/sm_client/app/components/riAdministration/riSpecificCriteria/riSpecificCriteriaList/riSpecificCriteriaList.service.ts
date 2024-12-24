@@ -388,6 +388,12 @@ export class RiSpecificCriteriaListService {
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
+			{
+				"id":	'specificCriteriaListGridPercentQty',
+                "alignment": 'center',
+                "dataField": 'percentQty',
+                "caption":   lang['QUANTITY_OR_PERCENTAGE']
+            },
         ];
         return columns;
     }

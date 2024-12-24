@@ -1134,7 +1134,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
         this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
             // console.log("NEW User Data", result.data);
-            if (result.message) {
+            if (result.message && result.messageType != 'INFO') {
                 this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.angularDataService.getUser().setUserData(result);
@@ -1202,6 +1202,10 @@ export default class AppComponent extends BaseComponentController implements OnI
                 // self.getUserFavorites();
                 self.updateAssetTypeStockRoom();
                 this.angularDataService.updateLoggedInUsers("ServiceCall", true);
+                sessionStorage.removeItem("overageCountExceededParams");
+			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
+					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
+				}
                 this.uiRouter.stateService.go("app.transfer", {"workFlowChangedFromFavorite": fromFavorite}, { "reload": 'app.transfer' });
                 this.prepareModuleAccessMap();
             }
