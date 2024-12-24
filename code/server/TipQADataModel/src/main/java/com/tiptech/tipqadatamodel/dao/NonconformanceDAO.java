@@ -5723,7 +5723,7 @@ public class NonconformanceDAO extends BaseDAO {
         
         query.append("	FROM \n" +
                     "	 NONCONFORM LEFT JOIN " + groupMap.get("groupTable") + " ON  \n" +
-                    "	(" + groupMap.get("joinNc") + "=" + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + ")\n" +
+                    "	(" + groupMap.get("joinNc") + "=" + groupMap.get("groupTable") + "." + groupMap.get("joinGroup") + ")\n" +
                     "	 AND (" + groupMap.get("groupTable") + ".BUSINESS_UNIT IN (:businessUnits) ) ");
         
         if(request.isWithLineAndDesc()){
