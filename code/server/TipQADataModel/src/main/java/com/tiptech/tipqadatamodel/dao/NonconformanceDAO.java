@@ -4788,9 +4788,11 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         boolean showGroupInfo = groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
         String joiNc = (", " + groupByMap.get("joinNc"));
-        sb.append(" SELECT aging.BEFORE_STAT beforeStatus, aging.AFTER_STAT afterStatus, \n"
-                + " COUNT(*) statusChangeQty, SUM(aging.DELAY_MIN) / 60.0 dailyTimeHours, \n"
-                + "AVG(aging.DELAY_MIN) / 60.0 averageHoursDelay, AVG(aging.DELAY_MIN) / 480.0 averageDaysDelay \n");
+        sb.append("""
+                SELECT aging.BEFORE_STAT beforeStatus, aging.AFTER_STAT afterStatus,
+                COUNT(*) statusChangeQty, SUM(aging.DELAY_MIN) / 60.0 dailyTimeHours,
+                AVG(aging.DELAY_MIN) / 60.0 averageHoursDelay, AVG(aging.DELAY_MIN) / 480.0 averageDaysDelay
+                """);
         if("aging.BEFORE_STAT".equals(groupByMap.get("joinNc"))) {
             joiNc = "";
         }
@@ -4810,8 +4812,10 @@ public class NonconformanceDAO extends BaseDAO {
         if(showGroupInfo) {
             sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
         }
-        sb.append(" FROM NONCONFORM nc INNER JOIN NC_AGING aging ON nc.ncsn = aging.ncsn \n"
-                + "INNER JOIN NC_TYPE ncType ON nc.NC_TYPE = ncType.TYPE_CODE \n");
+        sb.append("""
+                FROM NONCONFORM nc INNER JOIN NC_AGING aging ON nc.ncsn = aging.ncsn AND nc.BUSINESS_UNIT = aging.BUSINESS_UNIT
+                INNER JOIN NC_TYPE ncType ON nc.NC_TYPE = ncType.TYPE_CODE AND ncType.BUSINESS_UNIT IN (:businessUnits)
+                """);
         
         if(showGroupInfo) {
             sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " grp ON " + groupByMap.get("joinNc") + " = grp." + groupByMap.get("joinGroup")
