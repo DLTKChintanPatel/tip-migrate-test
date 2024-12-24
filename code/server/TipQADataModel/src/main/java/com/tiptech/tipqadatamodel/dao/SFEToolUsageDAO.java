@@ -3,14 +3,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
-import com.tiptech.tipqadatamodel.domain.SFEToolUsageHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -196,8 +194,6 @@ public class SFEToolUsageDAO extends BaseDAO{
             zNextId = getNext("SFE_TOOL_USAGE", sfeToolUsage.getBusinessUnit(), "GT_USAGE_SN");
             sfeToolUsage.setGtUsageSn(zNextId.getNextId());
         }
-        SFEToolUsageHist sfeToolUsageHist = new SFEToolUsageHist();
-        BeanUtils.copyProperties(sfeToolUsage, sfeToolUsageHist);
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -209,7 +205,6 @@ public class SFEToolUsageDAO extends BaseDAO{
             } else {
                 session.merge(sfeToolUsage);
             }
-            session.persist(sfeToolUsageHist);
             tx.commit();
             session.close();
 
@@ -238,30 +233,7 @@ public class SFEToolUsageDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperation()));
         }
 
-        List<SFEToolUsage> sfeToolUsageList = queryList(SFEToolUsage.class, conditions, session);
-        return sfeToolUsageList;
-    }
-
-    public void deleteSFETool(List<SFEToolUsage> sfeToolUsageList) throws Exception {
-        if (!ListUtils.isListNullOrEmpty(sfeToolUsageList)) {
-            Session session = sessionFactory.openSession();
-            Transaction tx = session.beginTransaction();
-            try {
-                tx.setTimeout(1000);
-                if (!sfeToolUsageList.isEmpty()) {
-                    for(SFEToolUsage sfeToolUsage : sfeToolUsageList) {
-                        session.remove(sfeToolUsage);
-                    }
-                }
-                tx.commit();
-            } catch (IllegalArgumentException iae) {
-                tx.rollback();
-                session.close();
-                throw new Exception(iae);
-            }finally{
-                session.close();
-            }
-        }
+        return queryList(SFEToolUsage.class, conditions, session);
     }
     
 }
