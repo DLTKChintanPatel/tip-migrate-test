@@ -1433,6 +1433,15 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             "boundType":        this.boundType,
             "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit
         };
+
+		if (params.filterOptions) {
+			params.filterOptions.forEach(filterOption => {
+				if (filterOption.dateValues) {
+					filterOption.dateValues = filterOption.dateValues.map(dateValue => dateToFrmtDate(dateValue));
+				}
+			})
+		}
+
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
             let message = data.message;
             if (message) {

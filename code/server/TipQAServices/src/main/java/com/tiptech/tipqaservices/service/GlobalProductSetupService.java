@@ -293,6 +293,7 @@ public class GlobalProductSetupService {
                     buFromDb.setRevisedBy(userInfo.getLoginId());
                     buFromDb.setDateRevised(currentDate);
                     buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
+                    buFromDb.getgBusinessUnitExt().setBusinessUnitRev(buFromDb.getBusinessUnitRev());
                     buFromDb.setGBusinessUnitPk(0);
                     session.saveOrUpdate(buFromDb);
                 }

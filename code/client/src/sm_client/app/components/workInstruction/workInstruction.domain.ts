@@ -1,16 +1,16 @@
-// LINT_TAG E97E496AA7A3A21B98B3A76906EBC15B2456DFE7008942904BDC8B7F3A5328FD
 'use strict';
 import $log from 'hlog';
-//import Enums from '../common/enums';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { IpSetup } from "../../common/dataservice/domain/ipSetup.model";
-//import { SfePwadmin } from "../../common/dataservice/domain/sfePwAdmin.model";
 import { RoutingListDTO } from "../../common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "../../common/dataservice/dto/workOrderQueryResult.model";
 import DataSource from "devextreme/data/data_source";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from 'lodash';
+import { SnSpecInstructions } from '../../common/dataservice/domain/snSpecInstructions.model';
+import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
+import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
 
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
@@ -44,7 +44,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     fullScreenDisable: boolean;
     dataObject: DataObject;
     screenIsViewOnly: boolean;
-    workInstructions: any;
+    workInstructions: WorkInstructionsDTO;
     ipSetup: IpSetup;
     moduleSetupCanEdit: boolean;
     planningApprovalType: string;
@@ -450,4 +450,44 @@ export interface ChangeEventMassUpdateDTO {
     planRevision?: number;
     woMaxStepOrder?: number;
     woMaxStepOrderSub?: number;
+}
+
+interface WorkOrderDTO extends GWorkOrders, WorkOrderQueryResult {
+    stepQty?: number;
+    serialNumber?: string;
+    workCenter?: string;
+    traceByInventoryItemNumber?: string;
+    woplanningApprovalType?: string;
+}
+
+interface WoOpStepDTO extends WoOpStepResultTextDTO {
+    goperationPk?: number;
+}
+
+interface WorkInstructionsDTO {
+    header?: any;
+    queryType?: string;
+    recordEdited?: boolean;
+    createdDate?: Date;
+    lastModifiedDate?: Date;
+    createdBy?: string;
+    lastModifiedBy?: string;
+    disallowApprove?: boolean;
+    workInstructionId?: number;
+    workOrderList?: WorkOrderDTO[];
+    selectedWo?: WorkOrderDTO;
+    selectedWoIndex?: number;
+    routingList?: RoutingListDTO[];
+    selectedRouting?: RoutingListDTO;
+    selectedRoutingIndex?: number;
+    opListGridData?: WoOpStepDTO[];
+    selectedOperationStep?: WoOpStepDTO;
+    selectedOperationStepIndex?: number;
+    specificInstructionsIndex?: number;
+    specificInstructionList?: SnSpecInstructions[];
+    specificInstructions?: SnSpecInstructions;
+    specificInstructionsText?: string;
+    specificInstructionsHeader?: any;
+    specificInstructionsHeaderText?: string;
+    textEdited?: boolean;
 }

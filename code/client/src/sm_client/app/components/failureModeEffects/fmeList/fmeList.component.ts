@@ -9,12 +9,13 @@ import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { Column } from 'devextreme/ui/data_grid';
 import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'fme-list',
@@ -88,7 +89,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 "pageSize": 8
             } );
             setTimeout(() => {
-                this.buildAdditionalGridColumns(this);
+                this.buildAdditionalGridColumns();
             }, 0);
             this.domain.currentGridResults = this.fmeListGridData;
         } else {
@@ -140,8 +141,10 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             superOnContentReady( e );
             $log.info( 'onContentReady', e );
+           
             let dataGrid = this.fmeListGridComponent.getGridInstance();
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.firstLoad) {
                 this.firstLoad = false;
@@ -156,6 +159,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 } else if (lastSelectedRow) {
                     this.setCurrentRecord(lastSelectedRow);
                 }
+              
             }
 
             if (this.fmeListGridData && this.fmeListGridData.length > 0) {
@@ -182,6 +186,9 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     }
                 }
             }
+          
+           e.component.endUpdate();
+           storeState(e.component, this.domain.setGridSettings.bind(this.domain));           
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -216,7 +223,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             }
         };
 
-        gridConfig.stateStoring = this.fmeListGridHelper.initGridStateStoring();
+
+        gridConfig.stateStoring = this.fmeListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.fmeListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         
@@ -256,7 +264,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 } else {
                     $log.info( "loadFmeList.messageType: " + data.messageType );
                     this.fmeListGridData = data.fmeResultDTOList ? data.fmeResultDTOList : [];
-                    this.buildAdditionalGridColumns(this);
+                    this.buildAdditionalGridColumns();
                     this.firstLoad = true;
                     this.domain.originalFmeGridData = this.fmeListGridData;
                     this.fmeMapSource = new DataSource( {
@@ -280,14 +288,12 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         this.domain.showDetailed = showDetailed;
         let dataGrid = this.fmeListGridComponent.getGridInstance();
         dataGrid.beginUpdate();
-        let summaryColumns = this.fmeListService.getSummaryPartListGridColumns(vari[0], this);
         let detailedColumns = this.fmeListService.getDetailedPartListGridColumns(vari[0], this);
-        let allColumns = summaryColumns.slice();
-        if (showDetailed) {
-            allColumns.splice(allColumns.length, 0, ...detailedColumns);
-        }
-        dataGrid.option('columns', allColumns as Column[]);
+        detailedColumns.forEach((col) => {
+            dataGrid.columnOption(col['dataField'], "visible", showDetailed);
+        })
         dataGrid.endUpdate();
+        dataGrid.state(this.domain.getGridSettings());
     }
 
     refreshData () {
@@ -313,53 +319,10 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         }
     }
 
-    buildAdditionalGridColumns(self) {
-        let dataGrid = self.fmeListGridComponent.getGridInstance();
-        let addon = [];
-        if (self.fmeListGridData && self.fmeListGridData[0] && self.fmeListGridData[0].additionalFields) {
-            addon = self.fmeListGridData[0].additionalFields;
-        }
-
-        let columns = self.fmeListService.getListGridColumns(this.vari[0], this);
-        let state = dataGrid.state();
-
-        dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        dataGrid.endUpdate();
+    buildAdditionalGridColumns() {
+        let dataGrid = this.fmeListGridComponent.getGridInstance();
+        let columns: TipGridColumn[] = this.fmeListService.getListGridColumns(this.vari[0], this);
+        GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.fmeListGridData, columns, []);
     }
 
     getRpnColor(row, rpn) {

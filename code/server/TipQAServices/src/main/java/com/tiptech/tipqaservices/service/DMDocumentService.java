@@ -1256,10 +1256,8 @@ public class DMDocumentService {
         
         DmDocument dmDocument = new DmDocument();
 
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), req.getDmDocumentPk(),
-                req.getDmTypeCode(),
-                req.getUploadedAttachment() != null ? req.getUploadedAttachment().getFilename() : null,
-                req.getDocTitle());
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+
         if (isProgramCodeDenied(req)) {
             response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
             return response;
@@ -2864,7 +2862,6 @@ public class DMDocumentService {
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         dmDocument.setWhoResp(req.getNewDmWhoResp());
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(req.getNewDmWhoResp(), dmDocument.getBusinessUnit());
-        dmDocument.setDeptNumber(acIdsBum != null ? acIdsBum.getDeptNum(): null);
 
         dmDocument.setRevision(dmDocument.getRevision() + 1);
         DmType dmType = dmTypeDAO.getDmType(businessUnits, dmDocument.getDmTypeCode());
@@ -3136,7 +3133,8 @@ public class DMDocumentService {
         String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, req.getLoginId());
         String projectNumberAccess = projectAccess.getProjectAccess(busUnit, req.getLoginId());
         long sigNumOfPrjCh = busUnit.getSigNumOfPrjCh() != null ? busUnit.getSigNumOfPrjCh() : 0L;
-        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, busUnit.getgBusinessUnitExt().getActivateAcByProgCode(),
+        String activateAcByProgCode = !isNull(busUnit.getgBusinessUnitExt()) ? busUnit.getgBusinessUnitExt().getActivateAcByProgCode() : "F";
+        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, activateAcByProgCode,
                 busUnit.getActivateProjAccs(), busUnit.getInclNullProjects(), sigNumOfPrjCh);
         if(isNull(dmRecord)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);

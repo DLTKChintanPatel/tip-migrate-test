@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -80,6 +81,7 @@ import com.tiptech.tipqadatamodel.domain.IpSkipLot;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -1735,6 +1737,7 @@ public class InspectionService {
             ipResult.setRevision( 1 );
             ipResult.setLoginId( dto.getLoginID() );
             ipResult.setRevisionDate( null );
+            ipResult.setInspectionLevel(dto.getInspectionLevel());
             long oldGrp = dto.getAttachmentGrp();
             if ( oldGrp > 0) {
                 // casing of "Ip" required for CriteriaBuilder
@@ -4934,21 +4937,47 @@ public class InspectionService {
     public IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult ( IpSpecificCriteriaRequestDTO request ) {
         IpSpecificCriteriaResponseDTO response = new IpSpecificCriteriaResponseDTO();
         List<String> businessUnits;
+
         if(request.getQueryLbu()){
             businessUnits = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
         }
+
         GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCriteriaList( request, businessUnits , false);
+        Map<String, String> planCodeToMethodMap = getPlanCodeToMethodMap(businessUnits);
+
         if(!isNull(critList)){
-            for(IpCriteria ipCriteria: critList.getIpCriteriaList()){
+            critList.getIpCriteriaList().forEach(ipCriteria -> {
                 ipCriteria.setIsInstTextRevised("F");
                 ipCriteria.setIsReviewTextRevised("F");
-            }
+                ipCriteria.setMethod(planCodeToMethodMap.getOrDefault(ipCriteria.getPlanCode(), ""));
+            });
         }
 
         response.setIpCriteriaList(critList.getIpCriteriaList());
         return response;
+    }
+
+    private Map<String, String> getPlanCodeToMethodMap( List<String> businessUnitList) {
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(businessUnitList, "IP");
+        Map<String, String> planCodeToMethodMap = new HashMap<>();
+        if(!isNull(samplePlans) && !samplePlans.isEmpty()) {
+            samplePlans.forEach(plans -> {
+                planCodeToMethodMap.put(plans.getPlanCode(), plans.generateMethod());
+            });
+        }
+
+        return planCodeToMethodMap;
+    }
+
+    private void setMethodInCriteria(IpCriteria ipCriteria) {
+        if(!isNull(ipCriteria) && !isNullorEmpty(ipCriteria.getPlanCode())) {
+            GSamplePlans samplePlan = gSamplePlanDAO.getSamplePlan(ipCriteria.getBusinessUnit(), ipCriteria.getPlanCode());
+            if(!isNull(samplePlan)) {
+                ipCriteria.setMethod(samplePlan.generateMethod());
+            }
+        }
     }
 
     private int addCriteria ( Object obj, String col, int valcnt, List<String> criteria, Map<String, Object> values ) {
@@ -5653,6 +5682,7 @@ public class InspectionService {
             }
             ipCriteria.setIsReviewTextRevised("F");
             ipCriteria.setIsInstTextRevised("F");
+            setMethodInCriteria(ipCriteria);
 
 //            String[] excludedProperties = {"ndate", "isInstTextRevised","isVisibleAttachmentRevised","isDmTempAttachmentRevised","instAttachmentRevised","ipCriteriaPk","isPopupRevised"};
 //                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||

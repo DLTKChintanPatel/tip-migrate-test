@@ -3997,6 +3997,14 @@ public class ShopFloorService {
         request.getWorkOrderOperationStep().setRouteRev(latestRouteRev);
         List<WorkOrderOperationsResponseDTO> operationStepInfoListForTheWo = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), userInfoBuList,
                 request.getRouteRev(), false, 0, "F", null, null);
+        if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+            WorkOrderOperationsResponseDTO nextOp = operationStepInfoListForTheWo.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
+                    && (!operationStep.getOperationCode().equals(request.getWorkOrderOperationStep().getOperationCode())
+                    || operationStep.getStepOrder() != request.getWorkOrderOperationStep().getStepOrder()
+                    || operationStep.getStepOrderSub() != request.getWorkOrderOperationStep().getStepOrderSub())).
+                    findFirst().orElse(new WorkOrderOperationsResponseDTO());
+            request.setNextWoOperationStep(nextOp);
+        }
         if(request.isSerializedWorkOrder()){
             response= serializedWoCompletionUpdate(request, assetCustomDataList, undefinedAssetCustomDataList, isStepReversedEarlier, userInfoBuList, gWorkOrder, operationStepInfoListForTheWo);
         }

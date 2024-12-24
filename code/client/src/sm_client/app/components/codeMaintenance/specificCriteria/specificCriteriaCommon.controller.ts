@@ -27,6 +27,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     displayToleranceWarning: boolean;
     validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; };
+    inspectionLevelDisable: boolean;
+    readOnly: boolean;
 
     constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
@@ -77,6 +79,12 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         if ( this.domain.record ) {
             this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
             this.domain.record.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.reviewText );
+            if (!this.inspectionLevelDisable && isNullOrEmpty(this.domain.record.inspectionLevel)) {
+                this.showMessageBox("ENTER_VALID_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus('inspectionLevel');
+                }); 
+                return;
+            }
             if ( this.domain.isNewRecord() ) {
                 this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
                 if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {

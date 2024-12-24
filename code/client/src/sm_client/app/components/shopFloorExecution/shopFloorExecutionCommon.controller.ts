@@ -7713,7 +7713,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    saveSessionVars(data?: any): void {
+    saveSessionVars(): void {
         let QEChoice = this.domain.QEChoice == "NO_COND" ? "WO" : this.domain.QEChoice;
         let queryType = this.domain.getQueryType();
         let userPref = {
@@ -7732,9 +7732,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.showWarningMessageOk(result.message);
             }
         });
-        if(!isNullOrUndefined(data)) {
-            this.domain.showDataCapture = data.groupOp === "T";
-        }
     }
 
 
