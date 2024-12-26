@@ -7,7 +7,6 @@ import { AmCommonCriteriaFormViewService } from './amCommonCriteriaFormView.serv
 import { AmCommonCriteriaDomain } from '../amCommonCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
@@ -25,7 +24,6 @@ import { AmCommonCriteriaHistRequestDTO } from 'src/sm_client/app/common/dataser
 import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { BaseCommonCriteriaController } from '../../../baseControllers/baseCommonCriteria.controller';
 import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
 import { AmCommonCriteriaCommonController } from '../amCommonCriteriaCommon.controller';
 import { AmCommonCriteriaService } from '../amCommonCriteria.service';
@@ -93,7 +91,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
              .then(() => {
                 this.setMemoAndAttachment();
              });
-        })
+        });
         
     }
 
@@ -545,9 +543,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 }
             } );
         }
-  }
-
-
+	}
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
@@ -578,7 +574,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 this.record.maxScore = this.convertToDecimalPlaces( this.record.maxScore );
                 this.populateDescriptionField( this.skillLevelList );
                 this.domain.critCode = this.record.critCode;      
-                this.readOnly = this.isScreenReadonly(record)
+                this.readOnly = this.isScreenReadonly(record);
                 this.setMemoAndAttachment(); 
             }
         })

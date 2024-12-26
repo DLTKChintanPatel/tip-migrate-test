@@ -6,12 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import lodash from 'lodash';
-import { removeHeadAndBodyTagsFromHTML } from 'src/sm_client/app/utils/stringUtils';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
-import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import $log from 'hlog';
 
 

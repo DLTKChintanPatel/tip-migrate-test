@@ -8,13 +8,9 @@ import {UIRouter} from '@uirouter/angular';
 import {AmCommonCriteriaService} from './amCommonCriteria.service';
 import {AmCommonCriteriaDomain} from './amCommonCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
-import { GetAuditCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model';
-import { ExtendedAmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { AmCommonCriteriaCommonController } from './amCommonCriteriaCommon.controller';
 
 @Component({
