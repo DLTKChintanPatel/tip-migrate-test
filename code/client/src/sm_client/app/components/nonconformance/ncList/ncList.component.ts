@@ -229,16 +229,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
-            this.pwAdminLoaded.then(() => {
-                this.setGridOptions();
-            });
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
-                this.pwAdminLoaded.then(() => {
-                    this.setGridOptions();
-                });
             });
         }
 
@@ -308,23 +302,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     });
                 }
             });
-    }
-    
-    setGridOptions(): void {
-        let datagrid = this.ncListGrid.getGridInstance();
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T') {
-            datagrid.option("export.enabled", true);
-            datagrid.option("export.allowExportSelectedData", true);
-        } else {
-            datagrid.option("export.enabled", false);
-            datagrid.option("export.allowExportSelectedData", false);
-        }
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessRptPrint == 'T') {
-            datagrid.option("selection.mode", "multiple");
-        } else {
-            datagrid.option("selection.mode", "single");
-        }
-        datagrid.repaint();
     }
 
     drillDownAssignedTo(index: number): void {
@@ -410,14 +387,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
     listGetGridConfig() {
         let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
-        
-        gridConfig.export = {
-            "enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
-            "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
-        };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
+
+        this.pwAdminLoaded.then(() => {
+            gridConfig.export = {
+                "enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
+                "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
+            };
+            gridConfig.selection = {
+                "mode": this.domain.pwAdmin.alwProcessRptPrint == 'T' ? 'multiple' : 'single'
+            };
+        });
 
 		const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
@@ -536,19 +515,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				}
-				const datagrid = this.ncListGrid.getGridInstance();
-				datagrid.beginUpdate();
+				const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
 
-				this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.ncList ? data.ncList : []);
-				this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(datagrid.pageIndex()));
+				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
+				this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
 				this.domain.pwAdmin = data.ncPwadmin;
 				this.ncPwAdmin = data.ncPwadmin;
-				this.setGridOptions();
-				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(datagrid.pageIndex()));
+				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
 				this.ncRowData = null;
 				this.domain.setNcData({});
 
-				datagrid.endUpdate();
 				this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
 			} 			
 

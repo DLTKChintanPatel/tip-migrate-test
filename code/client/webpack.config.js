@@ -125,7 +125,7 @@ const config = {
         ],
     },
     resolve: {
-        extensions: ['.tsx', '.ts', '.js', '.json', '.scss'],
+        extensions: ['.tsx', '.ts', '.js', '.json', '.scss', '.mjs'],
         alias: {
             hlog: path.resolve(__dirname, "src/sm_client/scripts/hiram-logger.js"),
             "jquery/globalize": path.resolve(__dirname, "src/sm_client/scripts/globalize.js"),

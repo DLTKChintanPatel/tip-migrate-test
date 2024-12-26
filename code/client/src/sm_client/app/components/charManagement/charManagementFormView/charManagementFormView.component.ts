@@ -1114,7 +1114,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     renderPdf(typedarray) {
         let self = this;
-        pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.js';
+        pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.mjs';
 
         let loadingTask = pdfjsLib.getDocument(typedarray);
         loadingTask.promise.then((pdf) => {
