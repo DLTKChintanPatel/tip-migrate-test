@@ -32,7 +32,9 @@ export class BaseCommonCriteriaController extends BaseComponentController {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     self.setReactivationFlag(true);
                     self.overWriteDataWithHistory(crit);
-                }
+                } else {
+					self.setReactivationFlag(false);
+				}
             });
         }
     }
