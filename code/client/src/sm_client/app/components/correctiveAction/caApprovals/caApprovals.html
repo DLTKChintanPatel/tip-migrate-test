@@ -101,8 +101,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span ng-show="caType.caTypeExt.reqApprRejectReason == 'P'" class="required">*</span>
-                        <!-- <select id="apprRejectReasonField" class="form-control" ng-options="item.apprRejectReason as item.apprRejectText for item in apprRejectReasons" [(ngModel)]="apprRejectReason" ng-class="{'required-field': reqApprRejectReason}"></select> -->
+                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span *ngIf="caType.caTypeExt.reqApprRejectReason == 'P'" class="required">*</span>
                         <select id="apprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
                         [ngClass]="{'required-field': reqApprRejectReason}">
                         <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
@@ -111,13 +110,12 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span ng-show="caType.caTypeExt.reqApprRejectComment == 'P'" class="required">*</span>
-                        <div id="apprRejectCommentField" dx-html-editor="getEditorConfigApprRejectComment()" ng-class="{'required-field': reqApprRejectComment}"></div>
+                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span *ngIf="caType.caTypeExt.reqApprRejectComment == 'P'" class="required">*</span>
                         <dx-html-editor id='caApprovalsHTMLEditor2' #apprRejectComments
-                        [(value)]="apprRejectComment"
-                        [readOnly]="false"
-                        [height]="350"
-                    ></dx-html-editor>
+                            [(value)]="apprRejectComment"
+                            [readOnly]="false"
+                            [height]="350">
+                        </dx-html-editor>
                     </div>
                 </div>
             </div>
@@ -166,8 +164,6 @@
                 <div class="modal-body" >
                     <div class="row">
                         <div class="col-sm-12">
-                            <!-- <textarea class="form-control textarea-smaller" rows="3" [(ngModel)]="caData.descriptionText" attr.title="{{validations.resultRemarks.tooltip}}"></textarea> -->
-                            <!-- <div id="instructionsMemoForModal" dx-html-editor="getEditorConfig2()"></div> -->
                             <dx-html-editor id='caApprovalsHTMLEditor3' #instructionComments
                                 [(value)]="caData.descriptionText"
                                 [readOnly]="false"
