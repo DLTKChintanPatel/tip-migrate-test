@@ -381,21 +381,22 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
     @Override
     public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         try {
-            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started OperationOut Agent");
+            agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started OperationOut Agent");
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.OPERATION, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneInfo = getInterfaceTimeZoneId(agentInfo);
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("SFE", "IP", "SN"), "R", agentInfo.getBusinessUnit());
+            String uniqueIdentifier;
             for(GHostTrans gHostTrans : gHostTransList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
+                uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
                 JsonNode gHostTransJSONObject;
                 if(EnumTypes.MRP_VERSION.ECC60EHP7.getValue().equals(agentInfo.getMrpVersion())) {
                     gHostTransJSONObject = prepareJSONForOperationOutECC6(gHostTrans, interfaceTimeZoneInfo);
@@ -405,19 +406,22 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 logger.debug("Operation Out Record :");
                 logger.debug(gHostTransJSONObject.toString());
                 agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
-                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
+                        "Operation Out Record \n" + gHostTransJSONObject, interfaceAgentLogDTO.getLogs());
+                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, interfaceAgentLogDTO);
                 if ("N".equals(responseStatus.getLeft())) {
                     break;
                 }
                 gHostTrans.setTranstat(responseStatus.getLeft());
-                gHostTrans.setErrorMsg(responseStatus.getRight());
+                if (!isNullorEmpty(responseStatus.getRight())) {
+                    gHostTrans.setErrorMsg(responseStatus.getRight());
+                    interfaceAgentNotificationService.handleAgentNotifications(responseStatus.getRight(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                }
                 gHostTransDAO.saveOrUpdate(gHostTrans);
             }
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentOperation", logDTO);
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentOperation", interfaceAgentLogDTO);
         } finally {
-            completeAgentLogForAgent("Operation Out", logDTO);
+            completeAgentLogForAgent("Operation Out", interfaceAgentLogDTO);
         }
         return true;
     }
@@ -432,18 +436,17 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR_APPROVAL, sapOptions.sapAgentServiceNames, agentInfo);
-
-            AgentInfoDTO vendorAgentInfo = interfaceDAO.getAgentInfo(agentInfo.getBusinessUnit(), "SAP", "Vendor",
-                    "SAPTOQA");
+            AgentInfoDTO vendorAgentInfo = interfaceDAO.getAgentInfo(agentInfo.getBusinessUnit(), "SAP", "Vendor", "SAPTOQA");
             SAPOptions vendorSapOptions = vendorAgentInfo.getInterfaceOptions().sapOptions;
             String [] companyCodeList = vendorSapOptions.vendorAllowableCompanyCodes.split(";");
             String [] purchasingOrganizationList = vendorSapOptions.vendorPurchasingOrganization.split(";");
-            List<GHostVendorStatus> vendorApprovalList = supplierStatusCodesDAO
-                    .getVendorApprovalRecords(agentInfo.getBusinessUnit());
+            List<GHostVendorStatus> vendorApprovalList = supplierStatusCodesDAO.getVendorApprovalRecords(agentInfo.getBusinessUnit());
+            String uniqueIdentifier;
             for(GHostVendorStatus gHostVendorStatus : vendorApprovalList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
+                uniqueIdentifier = "Vendor Approval - VNumber: " + gHostVendorStatus.getVNumber() + ", VStatus: " + gHostVendorStatus.getVStatus();
                 Map<String, String> responseMap = new HashMap<>();
                 List<Pair<Boolean, String>> isAgentLogPrinted = new ArrayList<>();
                 List<JsonNode> gHostVendorStatusJSONObjectList = generateCompanyPurchasingOrgCombination(gHostVendorStatus, companyCodeList, purchasingOrganizationList);
@@ -461,6 +464,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     gHostVendorStatus.setTranstat("E");
                     gHostVendorStatus.setErrorMsg(responseMap.get("E"));
                     printVendorApprovalAgentLog(logDTO, isAgentLogPrinted, gHostVendorStatusJSONObjectList, true);
+                    interfaceAgentNotificationService.handleAgentNotifications(responseMap.get("E"), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 }
                 if (!isConnectionSuccess) {
                     break;
