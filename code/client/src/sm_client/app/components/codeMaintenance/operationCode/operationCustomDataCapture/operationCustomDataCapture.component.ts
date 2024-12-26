@@ -1950,7 +1950,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     modifyPrintIcons(): void {
-        if (this.printLabel == 'T') {
+        if (this.screenIsViewOnly) {
+            uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
+        } else if (this.printLabel == 'T') {
             uiLayoutUtils.enableValidationIcons(this.customDataCaptureView);
         } else {
             uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
@@ -1958,4 +1960,3 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
     }
 }
-
