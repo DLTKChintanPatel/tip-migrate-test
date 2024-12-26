@@ -32,7 +32,7 @@ import { GtCommCritHistRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { ExtendedGtCommCrit, GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
+import { ExtendedGtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
 import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid from 'devextreme/ui/data_grid';
@@ -265,8 +265,12 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.handleTolearenceTypeSelection();
     }
 
-    loadDataOnScreen(): void {
-        this.critRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+    loadDataOnScreen(criteriaRecord?: ExtendedGtCommCrit): void {
+        if(isNullOrUndefined(criteriaRecord)) {
+            this.critRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else {
+            this.critRecord = criteriaRecord;
+        }
         this.isScreenReadOnly = (this.domain.isViewOnly() || objectIsEmpty(this.critRecord) || this.critRecord.businessUnit != this.userData.businessUnit);
         if (!objectIsEmpty(this.critRecord)) {
             this.critDate = frmtDateToDate(this.critRecord.critDate);
@@ -811,8 +815,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         })
     }
     overWriteDataWithHistory(historyData: ExtendedGtCommCrit): void {
-        this.domain.currentSelectedRecord = lodash.cloneDeep(historyData);
-        this.loadDataOnScreen();
+        this.loadDataOnScreen(historyData);
     }
     setReactivationFlag(flag: boolean): void {
         this.domain.isReactivating = flag;
