@@ -6856,8 +6856,10 @@ public class ShopFloorService {
                                 response.setUpdatedGroup(groupRecord);
                             }
                         } else {
-                            shopFloorDAO.updateOrSaveSfeBatchRecords(session, newBatchRecord, true, serialNums
-                                    , opTimeLapseBatchRelList != null && opTimeLapseBatchRelList.size() > 0 ? opTimeLapseBatchRelList.get(0) : null);
+                            if ("S".equals(opStepsWithMaxRev.getOperationStatus())) {
+                                shopFloorDAO.updateOrSaveSfeBatchRecords(session, newBatchRecord, true, serialNums,
+                                        opTimeLapseBatchRelList.isEmpty() ? null : opTimeLapseBatchRelList.get(0));
+                            }
                             dto.setBatchReocord(newBatchRecord);
                             dto.setIsNewBatch(true);
                             batchRecordDtos.add(dto);
