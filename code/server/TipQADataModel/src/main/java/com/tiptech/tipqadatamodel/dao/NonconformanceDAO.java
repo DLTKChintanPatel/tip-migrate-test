@@ -4141,7 +4141,7 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
+        sb.append(" SELECT DISTINCT " + getJoinNcWithCase(joinNc) + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
                 + " FROM NONCONFORM nc \n"
                 + " LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
                 + " LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
@@ -4152,7 +4152,7 @@ public class NonconformanceDAO extends BaseDAO {
         
         //allow blank groups 
         if(req.isShowBlank()== false){
-            sb.append("and " + joinNc + " IS NOT NULL \n");
+            sb.append("and (" + joinNc + " IS NOT NULL AND " + joinNc + " <> '') \n");
         }
  
         //add in query fields for nonconform table
@@ -4167,7 +4167,7 @@ public class NonconformanceDAO extends BaseDAO {
         sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         
-        sb.append(" GROUP BY " + joinNc + ", de." + groupDesc + " \n" 
+        sb.append(" GROUP BY " + getJoinNcWithCase(joinNc) + ", de." + groupDesc + " \n"
                 + " HAVING COUNT( * ) > :minPareto \n" 
                 + " ORDER BY groupCount DESC \n" );
 
@@ -4196,7 +4196,13 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    
+    private String getJoinNcWithCase(String joinNc) {
+        return    " CASE \n"
+                + "     WHEN " + joinNc + " IS NULL OR " + joinNc + " = '' THEN '' \n"
+                + "     ELSE " + joinNc + " \n"
+                + " END \n";
+    }
+
     public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList, boolean activeBySiteCode){
         List<NcParetoListDTO> response = new ArrayList<>();
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
@@ -4215,7 +4221,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(!isNullorEmpty(group)){
            sb.append(" and " + joinNc + " = :group \n" );
         } else {
-            sb.append(" and " + joinNc + " IS NULL \n" );
+            sb.append(" and (" + joinNc + " IS NULL OR " + joinNc + " = '') \n");
         }
                 
         
