@@ -28,11 +28,13 @@ export class BaseCommonCriteriaController extends BaseComponentController {
         if(self.isRecordActive(crit)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DEACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {                
-                self.setReactivationFlag(true);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DEACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {                  
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+					self.setReactivationFlag(true);
                     self.overWriteDataWithHistory(crit);
-                }
+                } else {
+					self.setReactivationFlag(false);
+				}
             });
         }
     }
