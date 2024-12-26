@@ -40,7 +40,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
         this.queryActiveRecords().then(data => {
              if(!isObjectNullOrEmpty(data)) {
                 this.domain.clear();
-                this.domain.originalGridData = data.gtCommCritList;
+                this.domain.originalGridData = data.gtCommCritList ?? [];
                 this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = {};
                 this.uiRouter.stateService.go("app.commoncalibration.commoncalibrationlist");
