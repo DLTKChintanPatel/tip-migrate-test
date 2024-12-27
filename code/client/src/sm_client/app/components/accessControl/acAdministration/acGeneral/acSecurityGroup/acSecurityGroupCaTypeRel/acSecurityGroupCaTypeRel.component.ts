@@ -1,4 +1,3 @@
-// LINT_TAG A992DEA669EF9F0E4F0A4AD329AF9839D8F7F1B96E22B6B7592958B9A8F69981
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
@@ -7,11 +6,10 @@ import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { SecGrpToCaTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToCaTypeRelSaveRequestDTO.model';
-import { SecGrpToCmTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToCmTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
-import BaseComponentController from '../../../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -95,14 +93,6 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if (self.relationDataEdited) {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
             }
         });
        
@@ -519,6 +509,16 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         let currentDate:any = new Date();
         currentDate = dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
     }
 }
 

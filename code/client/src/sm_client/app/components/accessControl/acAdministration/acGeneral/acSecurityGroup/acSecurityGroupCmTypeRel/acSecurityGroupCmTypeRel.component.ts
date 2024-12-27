@@ -1,6 +1,5 @@
-// LINT_TAG 10AC8C9B9F1270C1B63BCB547DF07B9A5A20D555D2C2E09101788B33E801A9DA
 'use strict';
-
+import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
@@ -9,7 +8,7 @@ import { SecGrpToCmTypeRelDTO } from "../../../../../../common/dataservice/dto/s
 import { SecGrpToCmTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToCmTypeRelSaveRequestDTO.model";
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../../../../../utils/observableUtils";
-import BaseComponentController from "../../../../../baseComponent.controller";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "../../../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
@@ -84,14 +83,6 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if (self.relationDataEdited) {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
             }
         });
     }
@@ -450,5 +441,15 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
                 }
             });
         } 
-    }   
+    } 
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
+    }  
 }
