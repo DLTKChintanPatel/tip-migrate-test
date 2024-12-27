@@ -436,7 +436,7 @@ class BaseComponentController {
         window.location.replace("../saml/logout");
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
         $log.info("Component CleanUp");
         switch (eventType) {
             case "tip:download":
