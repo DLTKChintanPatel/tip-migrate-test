@@ -534,30 +534,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     loadData(): void {
-        if(this.ncsn === this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn) {
-            if (this.domain.childNcSaved) {
-                this.getSavedDispositionData();
-                let index = 0;
-                this.ncData.nclinesD.forEach(line => {
-                    if(line.ncLetter === this.ncLineItem.ncLetter && line.lineNumber === this.ncLineItem.lineNumber) {
-                        line.childDocNcsn = this.ncLineItem.childDocNcsn;
-                        this.currentNumber = index;
-                    }
-                    index++;
-                });
-                this.saveDispositionData(false).then(() => {
-                    this.checkAutoDisplayPopup();
-                });
-            } else if(this.domain.childNcNotSaved) {
-                let message = this.vari[0]["FAILURE_CHAIN_REQUIRED"];
-                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.domain.isNcUpdating = true;
-                this.getSavedDispositionData();
-            }
-        } else {
-            this.domain.childNcSaved = false;
-            this.domain.childNcNotSaved = false;
-        }
+        this.handleChildNcCreation();
         let notFromChildNc: boolean = !(this.domain.childNcSaved || this.domain.childNcNotSaved);
         if (this.ncsn && notFromChildNc) {
             let request: NonconformanceGetRequestDTO = {
@@ -700,6 +677,33 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.initUISortingOptions();
         this.loadNCDispositionData();
         this.addApprovalGrp = false;
+    }
+
+    handleChildNcCreation(): void {
+        if(this.ncsn === this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn) {
+            if (this.domain.childNcSaved) {
+                this.getSavedDispositionData();
+                let index = 0;
+                this.ncData.nclinesD.forEach(line => {
+                    if(line.ncLetter === this.ncLineItem.ncLetter && line.lineNumber === this.ncLineItem.lineNumber) {
+                        line.childDocNcsn = this.ncLineItem.childDocNcsn;
+                        this.currentNumber = index;
+                    }
+                    index++;
+                });
+                this.saveDispositionData(false).then(() => {
+                    this.checkAutoDisplayPopup();
+                });
+            } else if(this.domain.childNcNotSaved) {
+                let message = this.vari[0]["FAILURE_CHAIN_REQUIRED"];
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.domain.isNcUpdating = true;
+                this.getSavedDispositionData();
+            }
+        } else {
+            this.domain.childNcSaved = false;
+            this.domain.childNcNotSaved = false;
+        }
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
