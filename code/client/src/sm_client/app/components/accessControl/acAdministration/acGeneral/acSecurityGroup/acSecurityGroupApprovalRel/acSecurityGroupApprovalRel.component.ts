@@ -1,4 +1,3 @@
-// LINT_TAG EA1C62FB8714FDCFEF5C0706D9B7D48EF20791C6B9D80479C11E32FC4F3BBB8B
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
@@ -9,8 +8,8 @@ import { AngularDataService } from '../../../../../../common/dataservice/angular
 import { GSecToApprGrp } from '../../../../../../common/dataservice/domain/gSecToApprGrp.model';
 import { SecGrpToApprRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToApprRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { dateToFrmtDate, frmtDateDetailedToDate } from '../../../../../../utils/dateUtils';
-import BaseComponentController from '../../../../../baseComponent.controller';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -108,14 +107,6 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-       
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if (self.relationDataEdited) {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
             }
         });
     }
@@ -459,7 +450,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
                         "approvalGroup":   data[i].approvalGroup,
                         "businessUnit":    data[i].businessUnit,
                         "whoModified":     this.userData.loginId,
-                        "dateModified":    frmtDateDetailedToDate(this.getCurrentDate(), true)
+                        "dateModified":    dateToFrmtDateDetailedWithoutAmPm(this.getCurrentDate(), true)
                     };
                     params.secGrpToApprRelList.push(secGrpToApprRel);
                     params.isDeleting = false;
@@ -521,5 +512,15 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
     onTemplateNameValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData<SecGrpToApprDTO, SecGrpToApprDTO>): void {
         options.data.approvalGroup = e.value ? e.value.toUpperCase() : "";
         this.relationDataEdited = true;
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
     }
 }
