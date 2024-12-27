@@ -4,7 +4,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import BaseComponentController from '../../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -127,16 +127,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
 
     ngOnInit(): void {
         super.onInit();
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (this.opRecordedEdited || this.recordEdited) {
-                this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
-                return false;
-            } else if (!transition.to().name.includes("routing") && this.canAddToPlan()) {
-                return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                    return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
-                });
-            }
-        });
     }
 
     ngAfterViewInit(): void {
@@ -1195,7 +1185,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     }
 
     allowUpdatingPlanRouting(){
-        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !objectIsEmpty(this.domain.routingData.gRouteCode)
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 
@@ -1203,7 +1193,20 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         
     }
 
-
-   
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType != "stateChange") {
+            return true;
+        } else if ((this.opRecordedEdited || this.recordEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        } else if (!transitionInfo.goingToState.includes("routing") && this.canAddToPlan()) {
+            return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+            });
+        }
+        return true;
+    }
 }
 
