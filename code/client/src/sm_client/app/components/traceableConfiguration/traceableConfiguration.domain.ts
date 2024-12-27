@@ -17,8 +17,9 @@ import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 import { TcGetResponseDTO } from '../../common/dataservice/dto/tcGetResponseDTO.model';
 import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { DomainEventTypes } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 
-export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
+export type TraceableConfigurationDomainEventTypes = DomainEventTypes | "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "tcManageIndentureRowChange" | "SHOW_AUDIT_TRAIL";
 
 export type TcIndentureGridDTOTypeKeys = 'useLifeLimited'|'hoursLifeLimited';
 
@@ -29,9 +30,10 @@ export interface ExtendedTcIndentureGrid extends Omit<TcIndentureGridDTO, TcInde
     textColor?: string; // text color of conditional formatting
     cellToColorMap?: Map<string, string>; // cell color should be set here
 }
+
 @Injectable({
     providedIn: 'root'
-  })
+})
 export class TraceableConfigurationDomain extends EventQueueService<TraceableConfigurationDomainEventTypes, any>  implements DomainInterface {
     memoMap: any;
     viewOnly: boolean;
@@ -101,7 +103,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     tcLowerLevelList: TcLowerLevel[];
     tcLowerLevelListCopy: TcLowerLevel[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-
     massEntryLowerLevelList: any[];
     massEntrylowerGridResults: any[];
     massEntrycurrentLowerRecord: any;
@@ -113,6 +114,8 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     prevComboFilterAppliedOnLowerLevelGrid: boolean;
     tcLowerLevelGrid: GridComponent;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    isTcDetailFromChange: boolean;
+    creatingNewRecord: boolean;
     
     constructor () {
         super();

@@ -21,7 +21,8 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
-import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
+import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
 	selector: 'tc-list',
@@ -34,7 +35,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     tcCompletionApprovalGridContainer: string;
     tcCompletionApprovalGridGenericName: string;
     messageDialogBoxService: any;
-    isScreenViewOnly: boolean;
     needListRefresh: boolean;
     tcListGridConfig: TipGridConfig<any>;
     traceableConfigList: any[];
@@ -74,77 +74,51 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     ngOnInit(): void {
-       super.onInit();
+        super.onInit();
        
-       this.domain.clear();
-       
-       this.tcListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
-       this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
-       this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
-       this.tcCompletionApprovalGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
-       this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-       let stateParams = this.tipSharedService.uiRouter.globals.params;
-       if (stateParams && stateParams.accessType) {
+        this.tcListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
+        this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
+        this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
+        this.tcCompletionApprovalGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (stateParams && stateParams.accessType) {
            this.domain.accessType = stateParams.accessType;
-       }
+        }
 
-       this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
-     
-       this.needListRefresh = false;
+        this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
+        this.needListRefresh = false;
 
-       if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
+        if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
            this.domain.tcList = [];
            this.domain.tcSelectedRow = {};
            this.domain.allSelectedListRows = [];
            this.domain.currentRecordIndex = -1;
            this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc;
-       }
-
-       var self = this;
-
-       if (!this.objectIsEmpty(this.domain.snUpperLevelFromModal)) {
-           this.openTcCompletionApprovalModal();
-       } else {
-           this.domain.tcCompletionApprovalGridData = [];
-       }
-
-    
-       this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
-           $log.info("getTcList OPERATION_CHANGED");
-           self.getTcList();
-       });
-
-       this.traceableConfigList = [];
-
-
-       if ( this.vari ) {
-           
-       } else {
-           this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-               self.vari = self.angularDataService.returnLanguage();
-               self.tcListGridConfig = self.getListGridConfig();
-           });
-   
-
-       }
-   
-
-       if ( this.domain.isShopFloorTc ) {
-        this.domain.externalDomain = this.shopfloorexecutiondomain;
-        if ( this.domain.externalDomain ) {
-            this.domain.externalDomain.tab = 'TC';
         }
-    } else {
-        this.domain.externalDomain = null;
-    }
 
-      
-       this.addCol = {};
-       this.addCol.active = {
+        if (!objectIsEmpty(this.domain.snUpperLevelFromModal)) {
+           this.openTcCompletionApprovalModal();
+        } else {
+           this.domain.tcCompletionApprovalGridData = [];
+        }
+        this.traceableConfigList = [];
+
+        if ( this.domain.isShopFloorTc ) {
+            this.domain.externalDomain = this.shopfloorexecutiondomain;
+            if ( this.domain.externalDomain ) {
+                this.domain.externalDomain.tab = 'TC';
+            }
+        } else {
+            this.domain.externalDomain = null;
+        }
+
+        this.addCol = {};
+        this.addCol.active = {
            "display": 'ACTIVE',
            "val":     true
-       };
-       this.queryArg = {
+        };
+        this.queryArg = {
            "queryType":    'SN_TC',
            "accessName":   '',
            "useDefault":   true,
@@ -152,42 +126,53 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            "autoLoad":     true,
            "ctx":          this,
            "addCol":       this.addCol
-       };
+        };
 
-      // this.loadMapSource();
+        // this.loadMapSource();
 
-       if (this.domain.externalDomain) {
+        if (this.domain.externalDomain) {
            this.getTcList();
-       } else if (this.domain.tcList.length && !this.domain.listRefreshForDetail) {
+        } else if (this.domain.tcList.length && !this.domain.listRefreshForDetail) {
            this.queryArg.autoLoad = false;
            this.traceableConfigList = this.domain.tcList;
-       } else if (this.domain.lastQuery) {
+        } else if (this.domain.lastQuery) {
            this.queryArg.autoLoad = false;
            this.domain.listRefreshForDetail = false;
            this.getTcList(this.domain.lastQuery);
-       } else {
+        } else {
            this.domain.listRefreshForDetail = false;
-       }
+        }
 
-       this.subscribeToEventQueueService(this.domain, "SEND_QB_PREP", (event) => {
-           $log.info("Broadcast for prep_querybuilder")
-           this.domain.dispatchEvent("PREP_QUERYBUILDER", self.queryArg);
-       });
-       this.activate();
-       this.getSnSetup().then(() => {
+        this.activate();
+        this.getSnSetup().then(() => {
            this.getCustomElementIdsFromUIConfig();
-       });
-       this.getSnPwadmin();
-       if (this.domain.gridSettings == undefined || this.domain.gridSettings == null) {
+        });
+        if (this.domain.gridSettings == undefined || this.domain.gridSettings == null) {
            this.domain.gridSettings = {};
-       }
-       this.firstLoad = true;
-       this.sortOptions = null;
-       this.filter = null;
+        }
+        this.firstLoad = true;
+        this.sortOptions = null;
+        this.filter = null;
+
+        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
+            this.getTcList();
+        });
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
+            this.vari = this.angularDataService.returnLanguage();
+            this.tcListGridConfig = this.getListGridConfig();
+        });
+        this.subscribeToEventQueueService(this.domain, "SEND_QB_PREP", (event) => {
+            this.domain.dispatchEvent("PREP_QUERYBUILDER", this.queryArg);
+        });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (event) => {
+            this.loadChangedTcRecord();
+        });
     }
+
     ngOnDestroy(): void {
        super.onDestroy();
     }
+
     ngAfterViewInit(): void {
         this.tcListGridHelper = new GridHelper(this.angularDataService, this.tcListGridContainer, this.tcListConfigGenericName, this.dataGrid.getGridInstance());
         this.approvalGridHelper = new GridHelper(this.angularDataService, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, this.approvalDataGrid.getGridInstance());
@@ -202,7 +187,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         );
         this.loadMapSource();
         this.tcListGridConfig = this.getListGridConfig();
-        this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
+        if(!listNullOrEmpty(this.domain.currentGridResults)) {
+            this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
+        }
     }
    
 
@@ -213,49 +200,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.tcListGridDataSource.refreshMapSource();
         
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
-    }
-
-    // Navigation
-    prevRecord () {
-        $log.info( 'prevRecord' );
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
-            this.domain.currentRecordIndex--;
-            this.loadChangedTcRecord();
-        }
-    }
-
-    nextRecord () {
-        $log.info( 'nextRecord' );
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1 ) {
-            this.domain.currentRecordIndex++;
-            this.loadChangedTcRecord();
-        }
-    }
-
-    firstRecord () {
-        $log.info( 'firstRecord' );
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-            this.domain.currentRecordIndex = 0;
-            this.loadChangedTcRecord();
-        }
-    }
-
-    lastRecord () {
-        $log.info( 'lastRecord' );
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-            this.loadChangedTcRecord();
-        }
-    }
-
-    allowPrev() {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length > 1
-            && this.domain.currentRecordIndex > 0;
-    }
-
-    allowNext() {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length > 1
-            && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
     }
 
     loadChangedTcRecord() {

@@ -14,6 +14,7 @@ import { SnUpperLevelDTO } from '../../common/dataservice/dto/snUpperLevelDTO.mo
 import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 import { TipPair } from '../../types/tipBasicTypes';
 import { TcCheckUlValidationRequestDTO } from '../../common/dataservice/dto/tcCheckUlValidationRequestDTO.model';
+import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
@@ -32,13 +33,12 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     massDataEntry: boolean;
     partNumberMRUValues: any;
     printRelAttachDisable: boolean;
-    reportTypeDisable: boolean;
-
-    
     processReport: any;
     disableLimitInput: boolean;
     disableDeviceHistoryReportOpt: boolean;
-    constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
+    isScreenViewOnly: boolean;
+
+    constructor (name: string, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
        
         super( name,tipSharedService.angularDataService,tipSharedService.uiRouter,  domain, tipSharedService );
         this.activate();
@@ -85,22 +85,24 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             this.domain.snPwadmin = this.domain.externalDomain.snPwadmin;
         }
         if ( !this.domain.snPwadmin ) {
-            let params = {
+            let params: pwAdminRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.traceableConfigurationService.getSnPwAdmin( params )).then( data => {
-                $log.info( 'getSnPwAdmin: ', data );
-                let message = data.message;
-                if ( message ) {
-                    let warningMessage = this.getVariMessage(message);
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.snPwadmin = data.snPwadmin;
-                    if ( this.domain.externalDomain ) {
-                        this.domain.externalDomain.snPwadmin = data.snPwadmin;
+            return new Promise<void>((resolve, reject) => {
+                this.traceableConfigurationService.getSnPwAdmin( params ).subscribe( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        let warningMessage = this.getVariMessage(message);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.snPwadmin = data.snPwadmin;
+                        if ( this.domain.externalDomain ) {
+                            this.domain.externalDomain.snPwadmin = data.snPwadmin;
+                        }
                     }
-                }
-            } );
+                    resolve();
+                } );
+            });
         } else {
             return Promise.resolve();
         }
@@ -878,9 +880,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         if (!objectIsEmpty(this.domain.tcSelectedRow)) {
             this.initializeUpperLvlValuesForReport();
         }
-        
 
-        //($(this.domain.processReport.nativeElement) as any).modal('show');
         showModal("#processReport");
     }
 
@@ -900,22 +900,5 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         let filteredComponentTypes = ['S', 'B'];
         return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
     }
-
-    // downloadReport() {
-    //     let params = this.prepParamsForReport();
-    //     this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
-    //         if (data.message) {
-    //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-    //           this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             if (this.validateReportRequestData()) {
-    //                 this.domain.tipDownloadFileComponent.downloadFileFromServer({method:'POST',name:'tc/getConfigurationOrHistoryReport', fields: this.prepParamsForReport()});
-    //             }
-    //         }
-    //     });
-    //     return;
-    // }
-
-
 }
 

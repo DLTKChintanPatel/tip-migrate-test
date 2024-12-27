@@ -204,10 +204,6 @@ export class TcDetailService {
         return this.angularDataService.getCheckDeviceApproval(params).pipe(map(response => response.body));
     }
 
-    getSnPwAdmin(params: pwAdminRequestDTO){
-        return this.angularDataService.getSnPwAdmin(params).pipe(map(response => response.body));
-    }
-
     recordLockStatus(params: RecordLockingRequestDTO){
         return this.angularDataService.recordLockStatus(params).pipe(map(response => response.body));
     }

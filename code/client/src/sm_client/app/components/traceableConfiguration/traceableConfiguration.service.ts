@@ -15,6 +15,7 @@ import { ToolNumLookUpRequestDTO } from "../../common/dataservice/dto/toolNumLoo
 import { TcCheckUlValidationRequestDTO } from "../../common/dataservice/dto/tcCheckUlValidationRequestDTO.model";
 import { Observable } from "rxjs";
 import { TcCheckUlValidationResponseDTO } from "../../common/dataservice/dto/tcCheckUlValidationResponseDTO.model";
+import { SnPwAdminResponseDTO } from "../../common/dataservice/dto/snPwAdminResponseDTO.model";
 
 @Injectable({
     providedIn: 'root' 
@@ -54,7 +55,7 @@ export class TraceableConfigurationService {
         return this.angularDataService.getSnSetup().pipe(map(response => response.body));
     }
 
-    getSnPwAdmin (params: pwAdminRequestDTO) {
+    getSnPwAdmin (params: pwAdminRequestDTO): Observable<SnPwAdminResponseDTO> {
         return this.angularDataService.getSnPwAdmin(params).pipe(map(response => response.body));
     }
 

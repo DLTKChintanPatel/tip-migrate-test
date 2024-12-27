@@ -1,7 +1,6 @@
 // LINT_TAG 59EB727E5B8392F57108D0E73EC3641605223809A348EC3BDA9E811D3990BC82
 'use strict';
 import $log from 'hlog';
-
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MassEntryDataService } from './tcMassDataEntry.service';
@@ -16,12 +15,12 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+
 @Component({
 	selector: 'tc-mass-datae-ntry',
     templateUrl: './tcMassDataEntry.html'
 })
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
-   
     tcLowerLevelGridContainer: string;
     tcLowerLevelConfigGenericName: string;
     snUpperLevelFilter: any;
@@ -41,11 +40,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     mapSource: any;
     upperLevelFilterElements: any;
     lowerLevelEntryElements: any;
-    isScreenViewOnly: boolean;
-  
     lowerRowData: any;
- 
-  
     tcLowerLevelGridConfig: TipGridConfig<any>;
     upperLevelAttachSettings: any;
     lowerLevelAttachSettings: any;
@@ -58,8 +53,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
     ngOnInit(): void {
         super.onInit();
-       
-        var self = this;
 
         this.tcLowerLevelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_CONTAINER;
         this.tcLowerLevelConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
@@ -87,7 +80,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         this.domain.massEntryLowerLevelList = [];
         this.tcModifiedLowerLevelList = [];
         this.snLowerLevelEntry = {};
-
         this.tcdomain = this.traceableconfigurationdomain;
 
         this.otherFilter = {
@@ -96,10 +88,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         this.tiOnly = false;
         this.tiMissing = false;
         this.partNumFilter = '';
-
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-
-     
 
         if ( this.tcdomain.isShopFloorTc ) {
             this.tcdomain.externalDomain = this.shopfloorexecutiondomain;
@@ -117,26 +106,22 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
         this.applyMenuItemAccess();
         this.tcLowerLevelListCanEdit = this.userCanEditLower;
-        $log.info( "this.domain.massEntryLowerLevelListCanEdit: ", this.tcLowerLevelListCanEdit );
-
         this.defaultUiFields();
-
         this.domain.massEntryLowerLevelList = [];
         this.mapSource = new DataSource( {
             "store":    this.domain.massEntryLowerLevelList,
             "paginate": false
-        } );
-
-       
+        });
 
         this.filterChange();
         this.activate();
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngAfterViewInit(): void {
-        
         this.massEntryGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.dataGrid.getGridInstance());
         this.massEntrytGridDataSource = new TipGridDataSource(
             this.domain.getOriginalMassEntryListGridResults.bind(this.domain),
@@ -150,7 +135,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         this.getLowerLevelList();
     }
     
-
     defaultUiFields() {
         let showTraceCodes = this.tcdomain.showTraceCodes;
 
