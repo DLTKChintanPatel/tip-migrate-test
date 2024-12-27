@@ -535,7 +535,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     loadData(): void {
         this.handleChildNcCreation();
-        let notFromChildNc: boolean = !(this.domain.childNcSaved || this.domain.childNcNotSaved);
+        let notFromChildNc: boolean = !this.domain.childNcSaved && !this.domain.childNcNotSaved;
         if (this.ncsn && notFromChildNc) {
             let request: NonconformanceGetRequestDTO = {
                 "loginId":        this.userData.loginId,
