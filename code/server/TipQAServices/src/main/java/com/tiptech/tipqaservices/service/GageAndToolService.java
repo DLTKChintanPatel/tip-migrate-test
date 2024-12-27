@@ -3964,6 +3964,8 @@ public class GageAndToolService {
             gtMasterUsage.setGtUsageSn(0);
             gtMasterUsage.setModule("GT");
             gtMasterUsage.setModuleSn(gtsn);
+            gtMasterUsage.setLoginid(record.getLoginid());
+            gtMasterUsage.setCritCode(record.getCritCode());
             if ("I".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) {
                 gtMasterUsage.setDateUsed(today);
             }
