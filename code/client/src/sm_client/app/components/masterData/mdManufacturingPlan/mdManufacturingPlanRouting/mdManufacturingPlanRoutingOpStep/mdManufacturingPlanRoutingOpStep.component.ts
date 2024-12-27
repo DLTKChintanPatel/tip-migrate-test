@@ -1,5 +1,4 @@
-// // LINT_TAG EE221F41B939622DCD8A628AEF0F5B93554E42974E0CB1AC9DC561C0A2377CA5
- 'use strict';
+'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
@@ -9,16 +8,13 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
-import { map } from 'rxjs/operators';
+import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
 import { MdManufacturingPlanRoutingOpStepService } from './mdManufacturingPlanRoutingOpStep.service';
-import { GRouteCode } from '../../../../../common/dataservice/domain/gRouteCode.model';
 import { GRouteOperationSteps } from '../../../../../common/dataservice/domain/gRouteOperationSteps.model';
 import { MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
-import { isNullOrEmptyString } from '../../../../../utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from '../../../../../utils/objectUtils';
 import { OperationFindFormComponent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkCenterFindFormComponent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { DepartmentFindFormComponent } from '../../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
@@ -48,7 +44,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     @ViewChild('opStepListGridComponent') opStepListGridComponent: GridComponent;
     @ViewChild(WorkCenterFindFormComponent)  workCenterFindFormComponent : WorkCenterFindFormComponent;
     @ViewChild(DepartmentFindFormComponent)  departmentFindFormComponent : DepartmentFindFormComponent;
-    continueWithoutSaving: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridListConfig: any;
     selectedStepCopy: any;
@@ -124,22 +119,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         
         }); 
 
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (this.opRecordedEdited || this.recordEdited) {
-                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                showModal("#generalRoutingOpWarningModal");
-            } else if (!transition.to().name.includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {
-                let goingToStateWithoutSaving = transition.to().name;
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NO_ADD_TO_PLAN, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.continueWithoutSaving = true;
-                        this.uiRouter.stateService.go(goingToStateWithoutSaving, {});
-                    }
-                });
-            }
-
-        });
-
     }
 
     ngOnDestroy(): void {
@@ -148,6 +127,16 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
 
     ngOnInit(): void {
         super.onInit();
+        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
+            if (this.opRecordedEdited || this.recordEdited) {
+                this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+                return false;
+            } else if (!transition.to().name.includes("routing") && this.canAddToPlan()) {
+                return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                });
+            }
+        });
     }
 
     ngAfterViewInit(): void {
@@ -1192,8 +1181,9 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
     }
 
-    canAddToPlan() {
-        return this.domain.findRoutingStart == true && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+    canAddToPlan(): boolean {
+        return this.domain.findRoutingStart == true && !objectIsEmpty(this.domain.routingData.gRouteCode) && 
+            this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition) {

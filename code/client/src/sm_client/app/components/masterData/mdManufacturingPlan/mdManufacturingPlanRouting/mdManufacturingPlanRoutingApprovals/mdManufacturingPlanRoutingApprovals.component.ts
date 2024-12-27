@@ -1,17 +1,15 @@
-//LINT_TAG EC05438D6800355B83B68E12EA13CEF3349A252178C416FBF567CEC45BCCC1BA
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
-import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import BaseComponentController from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
 import { MdManufacturingPlanRoutingApprovalsService } from './mdManufacturingPlanRoutingApprovals.service';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing-approvals',
@@ -57,30 +55,26 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentC
 
     ngOnInit(): void {
         super.onInit();
+        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
+            if (this.domain.routeRecordEdited) {
+                this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+                return false;
+            } else if (!transition.to().name.includes("routing") && this.canAddToPlan()) {
+                return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                });
+            }
+        });
         this.thisContext = this;
+    }
+
+    canAddToPlan(): boolean {
+        return this.domain.findRoutingStart == true && !objectIsEmpty(this.domain.routingData.gRouteCode) && 
+            this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     refreshParentData() {
         this.mdManufactruingPlanRoutingComponent.getManufacturingPlanRouteCodeData();
-    }
-
-    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 }
 
