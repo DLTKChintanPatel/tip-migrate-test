@@ -598,17 +598,23 @@ public class ManufacturingPlanDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         return getManufacturingPlan(planNumber, planRevision, businessUnitlist, planApprovalStatus, session);
     }
-    
+
     public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, List<String> businessUnitlist, String planApprovalStatus, Session session) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitlist));
-        if(!isNullorEmpty(planApprovalStatus)) {
+        if (!isNullorEmpty(planApprovalStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "planApprovalStatus", planApprovalStatus));
         }
-        
-        return querySingle(session, GManufacturingPlan.class, conditions);
+
+        List<GManufacturingPlan> resultList = queryList(GManufacturingPlan.class, conditions, session);
+        if (resultList.isEmpty()) {
+            return null;
+        }
+        return resultList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnitlist.get(0)))
+                .findFirst().orElse(resultList.get(0));
     }
     
     public boolean cancelManufacturingPlanRevision(List<Object> objectToSaveOrUpdate, List<Object> objectToDelete, List<GOperation> operationCodes) {
