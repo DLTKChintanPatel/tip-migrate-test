@@ -273,7 +273,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 
 	initGridStateInfo() {
 		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
+				|| !this.previousState?.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
 			this.gridStateInfo = {};
 			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
 			this.gridStateInfo.pageData = new Map<number, any[]>();

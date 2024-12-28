@@ -534,9 +534,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     loadData(): void {
-        this.handleChildNcCreation();
-        let notFromChildNc: boolean = !this.domain.childNcSaved && !this.domain.childNcNotSaved;
-        if (this.ncsn && notFromChildNc) {
+        let isFromChildNc: boolean = this.domain.childNcSaved || this.domain.childNcNotSaved;
+        if(isFromChildNc) {
+            this.handleChildNcCreation();
+        }
+        if (this.ncsn && !isFromChildNc) {
             let request: NonconformanceGetRequestDTO = {
                 "loginId":        this.userData.loginId,
                 "businessUnit":   this.userData.businessUnit,
@@ -563,7 +565,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
-        if(notFromChildNc) {
+        if(!isFromChildNc) {
             this.ncData = this.domain.getNcData();
             this.ncDataCopy = lodash.cloneDeep(this.ncData);
             this.ncRecord = this.ncData.ncRecord;
@@ -581,7 +583,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.ncRecord) {
             this.useDispositionManager = this.ncType.activateDispositionManager === 'T' && this.ncRecord.ncSerials !== 'F' && this.ncRecord.ncQtyNc === 1;
 
-            if(notFromChildNc) {
+            if(!isFromChildNc) {
                 this.updateNcLineItem();
             }
 
@@ -683,14 +685,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if(this.ncsn === this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn) {
             if (this.domain.childNcSaved) {
                 this.getSavedDispositionData();
-                let index = 0;
-                this.ncData.nclinesD.forEach(line => {
-                    if(line.ncLetter === this.ncLineItem.ncLetter && line.lineNumber === this.ncLineItem.lineNumber) {
-                        line.childDocNcsn = this.ncLineItem.childDocNcsn;
-                        this.currentNumber = index;
-                    }
-                    index++;
-                });
                 this.saveDispositionData(false).then(() => {
                     this.checkAutoDisplayPopup();
                 });
@@ -700,6 +694,16 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.domain.isNcUpdating = true;
                 this.getSavedDispositionData();
             }
+            let index = 0;
+            this.ncData.nclinesD.forEach(line => {
+                if(line.ncLetter === this.ncLineItem.ncLetter && line.lineNumber === this.ncLineItem.lineNumber) {
+                    line.childDocNcsn = this.ncLineItem.childDocNcsn;
+                    this.currentNumber = index;
+                }
+                index++;
+            });
+            //This make sure this.ncLineItem references the same object as this.ncData.nclinesD[this.currentNumber]
+            this.ncData.nclinesD.splice(this.currentNumber, 1, this.ncLineItem);
         } else {
             this.domain.childNcSaved = false;
             this.domain.childNcNotSaved = false;
@@ -1375,22 +1379,22 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (!listNullOrEmpty(this.ncData.nclinesD)) {
                 this.currentLetterScope.highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine;
                 this.currentLetterScope.lineNumber = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].lineNumber;
-                let currentNumber = 0;
-                if (this.currentNumber && this.currentNumber > -1) {
-                    this.ncLineItem = this.getNCLineDisposition(this.currentNumber);
-                } else {
-                    if (this.domain.currentSelectedLetter) {
-                        currentNumber = this.getCurrentSelectedLetterIndex();
+                if(!this.domain.childNcNotSaved && !this.domain.childNcSaved) {
+                    let currentNumber = 0;
+                    if (this.currentNumber && this.currentNumber > -1) {
+                        this.ncLineItem = this.getNCLineDisposition(this.currentNumber);
+                    } else {
+                        if (this.domain.currentSelectedLetter) {
+                            currentNumber = this.getCurrentSelectedLetterIndex();
+                        }
+                        this.ncLineItem = this.getNCLineDisposition(currentNumber);
                     }
-                    this.ncLineItem = this.domain.childNcNotSaved ? this.domain.ncLineItemSaved : this.getNCLineDisposition(currentNumber);
+                    this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
+                    this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
                 }
-                this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
-                this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
-                if(!this.domain.childNcNotSaved) {
-                    this.checkModifyNclineD();
-                    this.getAllocatedBasedOnLetter();
-                    this.getChildNc();
-                }
+                this.checkModifyNclineD();
+                this.getAllocatedBasedOnLetter();
+                this.getChildNc();
             } else {
                 this.ncLineItem = {};
                 this.currentLetterScope.highestLine = '';
