@@ -37,6 +37,7 @@ import {
 } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { Column } from 'devextreme/ui/data_grid';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 
 
 @Component({
@@ -118,11 +119,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     @ViewChild('recordAssetGroupsGrid') recordAssetGroupsGrid: GridComponent;
     @ViewChild(DataSegmentFindFormComponent) dataSegmentFindForm: DataSegmentFindFormComponent;
     @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
-    receiving: boolean;
-    updating: boolean;
     printLabel: string;
     labelHeader: string;
-   // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
         this.assetNumberFindFormComponent.componentSetter(element);
@@ -178,16 +176,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
             self.cancelChanges();
-        });
-
-       // this.deregisterTransitionOnStart();
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (!self.domain.saveDataDisable) {
-                let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-            return super.beforeTransitionStart(transition);
         });
         
         super.activate();
@@ -749,12 +737,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     initUISortingOptions () {
         this.sortableOptionsCustomDataCaptureView = {
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "stop":        () => {
+            stop: () => {
                 this.dataModified();
-            }
+            },
+            disabled: this.screenIsViewOnly,
         };
     }
 
@@ -1293,27 +1279,25 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             if ( result.message ) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
                 showModal("#warningMess");
-              //  angular.element( '#warningMess' ).modal( 'show' );
             }
         } );
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ( (this.isDataModified || !this.domain.saveDataDisable) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
-                  }
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
-                //this.saveData();
                 break;
         }
         return true;
@@ -1955,7 +1939,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     modifyPrintIcons(): void {
-        if (this.printLabel == 'T') {
+        if (this.screenIsViewOnly) {
+            uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
+        } else if (this.printLabel == 'T') {
             uiLayoutUtils.enableValidationIcons(this.customDataCaptureView);
         } else {
             uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
@@ -1963,4 +1949,3 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
     }
 }
-

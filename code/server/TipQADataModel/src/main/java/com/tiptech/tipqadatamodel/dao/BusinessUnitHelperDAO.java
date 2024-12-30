@@ -2623,37 +2623,39 @@ public class BusinessUnitHelperDAO extends BaseDAO{
 
     public void insertOperationExt(String operationCode, long gOperationPk, String businessUnit, Session session){
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("INSERT INTO G_OPERATION_EXT ( " +
-                "OPERATION_CODE, " +
-                "BUSINESS_UNIT, " +
-                "REVISION, " +
-                "REQ_SFE_WITNESS, " +
-                "PLAN_NUMBER, " +
-                "PLAN_REVISION, " +
-                "APPLIES_TO_TC, " +
-                "APPLIES_TO_MFG, " +
-                "CLONE_ASSOCIATED_SPEC_INST, " +
-                "ALLOW_EDIT_PIECE_LEVEL_DATA, " +
-                "WITNESS_EMAIL_TEMPLT, " +
-                "ACTION_ITEM_EMAIL_TEMPLT, " +
-                "ALW_PROC_OPEN_ACTION_ITEM, " +
-                "G_OPERATION_PK " +
-                ") VALUES ( " +
-                ":OPERATION_CODE, " +
-                ":BUSINESS_UNIT, " +
-                ":REVISION, " +
-                ":REQ_SFE_WITNESS, " +
-                ":PLAN_NUMBER, " +
-                ":PLAN_REVISION, " +
-                ":APPLIES_TO_TC, " +
-                ":APPLIES_TO_MFG, " +
-                ":CLONE_ASSOCIATED_SPEC_INST, " +
-                ":ALLOW_EDIT_PIECE_LEVEL_DATA, " +
-                ":WITNESS_EMAIL_TEMPLT, " +
-                ":ACTION_ITEM_EMAIL_TEMPLT, " +
-                ":ALW_PROC_OPEN_ACTION_ITEM, " +
-                ":G_OPERATION_PK " +
-                ") ; ");
+        sb.append("""
+                INSERT INTO G_OPERATION_EXT (
+                OPERATION_CODE,
+                BUSINESS_UNIT,
+                REVISION,
+                REQ_SFE_WITNESS,
+                PLAN_NUMBER,
+                PLAN_REVISION,
+                APPLIES_TO_TC,
+                APPLIES_TO_MFG,
+                CLONE_ASSOCIATED_SPEC_INST,
+                ALLOW_EDIT_PIECE_LEVEL_DATA,
+                WITNESS_EMAIL_TEMPLT,
+                ACTION_ITEM_EMAIL_TEMPLT,
+                ALW_PROC_OPEN_ACTION_ITEM,
+                G_OPERATION_PK
+                ) VALUES (
+                :OPERATION_CODE,
+                :BUSINESS_UNIT,
+                :REVISION,
+                :REQ_SFE_WITNESS,
+                :PLAN_NUMBER,
+                :PLAN_REVISION,
+                :APPLIES_TO_TC,
+                :APPLIES_TO_MFG,
+                :CLONE_ASSOCIATED_SPEC_INST,
+                :ALLOW_EDIT_PIECE_LEVEL_DATA,
+                :WITNESS_EMAIL_TEMPLT,
+                :ACTION_ITEM_EMAIL_TEMPLT,
+                :ALW_PROC_OPEN_ACTION_ITEM,
+                :G_OPERATION_PK
+                )
+        """);
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("OPERATION_CODE", operationCode);

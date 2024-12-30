@@ -462,7 +462,7 @@ public class NotificationTemplateService {
                 response = false;
                 showErrorLogForInactiveApprovalGroups("NC", toId, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
             } else {
-                response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null);
+                response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null, null);
             }
         } else {
             emailResponse.setSupervisorNotFound(true);
@@ -621,14 +621,16 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
-        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList);
+                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList,
+                                         GNotificationTemplate notificationTemplateForNcPredispPopup13
+                                         ) throws Exception {
+        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList, notificationTemplateForNcPredispPopup13);
     }
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList, GNotificationTemplate notificationTemplateForNcPredispPopup13 ) throws Exception {
         boolean res = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -637,7 +639,7 @@ public class NotificationTemplateService {
             tx.setTimeout(1000);
 
             res = writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                    ncTaskPlanAssignTo, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList);
+                    ncTaskPlanAssignTo, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList, notificationTemplateForNcPredispPopup13);
 
             tx.commit();
         } catch (Exception e) {
@@ -894,7 +896,7 @@ public class NotificationTemplateService {
     public void sendSingleTaskPlanEmailForNc(Nonconform ncRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
         try {
             writeEmailRecordForNc(ncRecord, notifiTemplate, null, false,
-                    assignTo, null, false, false, false, taskCodeList);
+                    assignTo, null, false, false, false, taskCodeList, null);
         } catch (Exception ex) {
             java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
                     String.format("Email not sent: NC record (%s) , Task Codes (%s)", ncRecord.getNcsn(), String.join(",", taskCodeList)), ex);
@@ -905,12 +907,12 @@ public class NotificationTemplateService {
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
         return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                null, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList);
+                null, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList, null);
 }
 
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList, GNotificationTemplate notificationTemplateForNcPredispPopup13) throws Exception {
         boolean result = false;
         String approvalGrp = "";
         if (ncRecord != null) {
@@ -935,7 +937,14 @@ public class NotificationTemplateService {
                         "NC", businessUnitList);
             }
             GNotificationTemplate notificationTemplate = new GNotificationTemplate();
-            if (notificationTemplateDb != null) {
+            if(notificationTemplateForNcPredispPopup13 != null){
+                notificationTemplateForNcPredispPopup13.setBusinessUnit(ncRecord.getBusinessUnit());
+                notificationTemplateForNcPredispPopup13.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("NC");
+                notificationTemplate.setDescription("Template Not Found");
+                BeanUtils.copyProperties(notificationTemplateForNcPredispPopup13, notificationTemplate);
+            }
+            else if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
                 notificationTemplate.setBusinessUnit(ncRecord.getBusinessUnit());
@@ -2602,7 +2611,7 @@ public class NotificationTemplateService {
                 showErrorLogForInactiveApprovalGroups("NC", toId, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
             } else {
                 response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
-                        ncTaskPlanAssignTo, false, false, false, null);
+                        ncTaskPlanAssignTo, false, false, false, null, null);
             }
             if(toId != null && !TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);

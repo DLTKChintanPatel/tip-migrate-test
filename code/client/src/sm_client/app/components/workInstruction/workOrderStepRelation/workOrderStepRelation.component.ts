@@ -635,7 +635,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         this.stepOrderAttachSettings.attachmentGrp = 0;
-        // this.domain.workInstructions.header.approvalStatus = 'NEW';
+        this.getSpecificInstructionList(this.selectedStep);
     }
 
     RowValidation(data, applyingStepList) {
@@ -712,7 +712,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     setStepQuantityWarningMessage() {
         if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber === "T" || this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0)
-            && !(parseInt(this.domain.workInstructions.selectedWo.stepQty) === this.domain.workInstructions.selectedWo.stepQty)) {
+            && parseInt(this.domain.workInstructions.selectedWo.stepQty.toString()) !== this.domain.workInstructions.selectedWo.stepQty) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
         } else {
             this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
@@ -2302,7 +2302,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
                 self.stepOrderAttachSettings.attachmentGrp = self.opStepListGridData[self.selectedStepIndex].stepOrderAttachmentGrp;
                 self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
-                self.getSpecificInstructionList(self.selectedStep, false);
+                self.getSpecificInstructionList(self.selectedStep);
             }
         } else {
             self.selectedStep = null;
@@ -2614,7 +2614,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     dataGrid.deselectRows(selectedKeys);
                 }
                 if (objectIsEmpty(this.opStepListGridData)) {
-                    this.domain.workInstructions.specificInstructionList = [];
                     this.clearSpecificInstructionDomain();
                     this.domain.dispatchEvent('SPECIFIC_LIST_GRID_DATA_CLEARED');
                     this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');

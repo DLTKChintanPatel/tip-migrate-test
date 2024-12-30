@@ -28,7 +28,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].SUPPLIER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input id='riSpecificCriteriaQuery3' type="text" class="form-control input" list="supplierMRUList" [(ngModel)]="domain.queryData.supplierNumber" ng-change="updateSiteCode()" capitalize="true" name="supplierNumber"
+                        <input id='riSpecificCriteriaQuery3' type="text" class="form-control input" list="supplierMRUList" [(ngModel)]="domain.queryData.supplierNumber" (ngModelChange)="updateSiteCode()" capitalize="true" name="supplierNumber"
                         autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:2')" >
                         <datalist id="supplierMRUList">
                             <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
