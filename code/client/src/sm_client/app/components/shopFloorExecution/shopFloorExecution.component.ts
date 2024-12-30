@@ -2817,7 +2817,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "workOrder":    this.domain.currentOperationInfo.woOperationStepRecord.workOrder
             };
             this.shopFloorExecutionService.sfeDeleteTool(params).subscribe(result => {
                 this.startOperationIfNotStarted();

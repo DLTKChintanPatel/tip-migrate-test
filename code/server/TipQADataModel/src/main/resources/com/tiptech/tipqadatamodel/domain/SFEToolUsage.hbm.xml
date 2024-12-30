@@ -40,7 +40,7 @@
             </column>
         </property>
         <property name="operationCode" type="string">
-            <column length="15" name="OPERATION">
+            <column length="15" name="OPERATION_CODE">
                 <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
                     recorded.</comment>
             </column>
