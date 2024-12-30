@@ -1715,11 +1715,13 @@ public class AuditDAO extends BaseDAO{
                         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
                         String formatedCustomDate = sdf.format(customDate);
                         data.setCustomValue(formatedCustomDate);
-                    } else {
+                    } else if (data.getName().contains("DATE")) {
                         Date customDate = (Date) customValue;
                         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
                         String formatedCustomDate = sdf.format(customDate);
                         data.setCustomValue(formatedCustomDate);
+                    } else {
+                        data.setCustomValue(customValue);
                     }
                     addFields.add(data);
                 }
