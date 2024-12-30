@@ -501,11 +501,12 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                                     this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                                 }
                             });
+                        return false;
                     }
                 }
                 super.cleanup();
-                return true;
-            default: return super.cleanup(eventType);    
+            default: super.cleanup(eventType);    
         }
+        return true;
     }
 }

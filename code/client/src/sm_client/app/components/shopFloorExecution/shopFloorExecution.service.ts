@@ -100,6 +100,7 @@ import { ValidateUserSkillsResponseDTO } from "../../common/dataservice/dto/vali
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TCMInventoryListFindFormResponseDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormResponseDTO.model";
 import { TraceableConfigurationLotCodeResponseDTO } from "../../common/dataservice/dto/traceableConfigurationLotCodeResponseDTO.model";
+import { SerialNumberByStepRequestDTO } from "../../common/dataservice/dto/serialNumberByStepRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -351,7 +352,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getCurrentDBTime();
     }
 
-    getAssignedSerialNumbersForWorkOrder(params: WorkOrderRequestDTO) {
+    getAssignedSerialNumbersForWorkOrder(params: SerialNumberByStepRequestDTO) {
         return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body));
     }
 

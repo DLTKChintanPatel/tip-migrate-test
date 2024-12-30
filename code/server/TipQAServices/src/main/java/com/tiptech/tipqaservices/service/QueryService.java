@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -124,6 +126,9 @@ public class QueryService {
 
     @Autowired
     private RiSetupDAO riSetupDAO;
+
+    @Autowired
+    private CustomElementDAO customElementDAO;
 
 
     private final Map<String, Long> RI_CUSTOM_FIELD_IDS = Map.ofEntries(
@@ -783,7 +788,14 @@ public class QueryService {
                     join.setJoinText(jtext);
                     if(jtext.contains(tName)) {
                         newSelect.setDbField(tName + "." + parts[1]);
-                        newSelect.setSelectAs(tName + "_" + parts[1]);
+
+                        if (parts[1].equalsIgnoreCase("DATE_VALUE")) {
+                            GUiElements gUiElement = customElementDAO.getUiElementByElementId(Long.parseLong(parts[2]));
+                            String selectAs = gUiElement.getElementType().equalsIgnoreCase("date") ? "DATE_VALUE" : "DATE_TIME_VALUE";
+                            newSelect.setSelectAs(tName + "_" + selectAs);
+                        } else {
+                            newSelect.setSelectAs(tName + "_" + parts[1]);
+                        }
                     }
                 }
                 joins.addJoin(join);

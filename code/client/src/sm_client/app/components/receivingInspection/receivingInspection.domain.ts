@@ -32,6 +32,7 @@ import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.co
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
+import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -88,7 +89,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[];
     currentRIIndex:number;
     firstRILoad: boolean;
-    currentSelectedRI: ReceivingInspectionRecordDTO;
+    currentSelectedRI: RiRecord;
     RIIdentDeliveryDateDetailListData:any[];
     isIdentificationTabEdited: boolean;
     isResultsTabEdited: boolean;
@@ -183,6 +184,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationStarted: boolean;
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
+    gridSettings: any;
 
     constructor() {
         super();
@@ -443,6 +445,14 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }
 

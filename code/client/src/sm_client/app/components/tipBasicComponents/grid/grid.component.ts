@@ -428,7 +428,7 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.selectedHeaderRowIndex = selectedRowIndex;
 		this.currentGridState.selectedHeaderRowPageIndex = pageIndex;
 
-		if (this.onHeaderSelectionChangedFunc) {
+		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(pageIndex)) {
 			this.onHeaderSelectionChangedFunc(this.currentGridState.pageData.get(pageIndex)[selectedRowIndex], navigateToRecord);
 		}
 	}

@@ -796,6 +796,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -9555,5 +9556,17 @@ public class CommonCodeMaintService {
         GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
         pmRecord.setEscPmDate(assetManagementService.getEscPmDate(pmRecord.getBusinessUnit(), pmRecord, gtType));
         pmRecord.setEscPmLoginid(null);
+    }
+
+    public List<GDllCodes> getDepartmentResponsibleValuesForNcPreDispPopup13(Long popupId, String businessUnit){
+        Optional<GDllCodeTypesDTO> targetCodeType = gDllCodesDAO.getGDllCodeTypes(businessUnit)
+                .stream()
+                .filter(codeType -> codeType.getDllFormSn() == popupId)
+                .findFirst();
+
+        return gDllCodesDAO.getFullGDllCodeList(businessUnit)
+                .stream()
+                .filter(gDllCodes -> gDllCodes.getCodetypeSn() == targetCodeType.get().getCodeTypeSn())
+                .collect(Collectors.toList());
     }
 }
