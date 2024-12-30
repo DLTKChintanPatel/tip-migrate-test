@@ -80,6 +80,7 @@ import jakarta.persistence.criteria.Root;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -1710,9 +1711,15 @@ public class AuditDAO extends BaseDAO{
                     Object customValue = item[i];
                     if (data.getName().contains("DATE_TIME")) {
                         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
-                        data.setCustomValue(dateUtils.convertToBuTimeZone((Date) customValue, buTimeZoneId));
+                        Date customDate = dateUtils.convertToBuTimeZone((Date) customValue, buTimeZoneId);
+                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                        String formatedCustomDate = sdf.format(customDate);
+                        data.setCustomValue(formatedCustomDate);
                     } else {
-                        data.setCustomValue(customValue);
+                        Date customDate = (Date) customValue;
+                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                        String formatedCustomDate = sdf.format(customDate);
+                        data.setCustomValue(formatedCustomDate);
                     }
                     addFields.add(data);
                 }
