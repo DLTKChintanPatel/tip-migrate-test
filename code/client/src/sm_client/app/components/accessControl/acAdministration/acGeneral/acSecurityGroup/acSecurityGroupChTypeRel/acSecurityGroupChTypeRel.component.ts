@@ -1,7 +1,6 @@
-// LINT_TAG 46A929064764F06587AC5470C22CE6D48222913F2AF78FABA0674B1F82CE57B9
 'use strict';
 import $log from 'hlog';
-import BaseComponentController from '../../../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AcSecurityGroupChTypeRelService } from './acSecurityGroupChTypeRel.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
@@ -95,14 +94,6 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if (self.relationDataEdited) {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
             }
         });
     }
@@ -544,5 +535,15 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         this.activeInactiveChTypeList = list.filter((item, index) => {
             return list.map(item => item.chType).indexOf(item.chType) == index;
         });
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
     }
 }

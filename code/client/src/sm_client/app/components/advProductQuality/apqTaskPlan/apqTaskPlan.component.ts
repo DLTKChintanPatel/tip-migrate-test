@@ -47,6 +47,7 @@ import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 import { TipTaskPlanCommonComponent, ReasonDateExtendedModalClosedEvent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -176,16 +177,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 this.initializeScreen(true);
             }
         } );
-
-        this.deregisterTransitionOnStart();
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (this.isModified) {
-                let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-            return super.beforeTransitionStart(transition);
-        });
     }
 
     ngOnDestroy(): void {
@@ -1606,4 +1597,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         TipAttachmentBarComponent.updateDmWhereUsedList([this.taskDescriptionAttachmentComponent, this.taskResultAttachmentComponent]);
     }
 
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        if (eventType != "stateChange") {
+            super.cleanup(eventType, transitionInfo);
+        } else if (this.isModified && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
+    }
 }

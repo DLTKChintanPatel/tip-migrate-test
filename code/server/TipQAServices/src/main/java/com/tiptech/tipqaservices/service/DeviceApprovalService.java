@@ -813,11 +813,11 @@ public class DeviceApprovalService {
             foundException = false;
 
             if(!receiver.getAction().equalsIgnoreCase("A")) {
-                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")) { //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
-                    resultList.add(getExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
-                }
+
                 if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")) {
                     resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
+                }else if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")) { //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
+                    resultList.add(getExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
                 }
 
                 foundException = true;
