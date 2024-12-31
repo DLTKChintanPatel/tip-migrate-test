@@ -520,10 +520,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
             this.domain.isFromDashboard = false;
-            if (this.domain.showGroupOp != 'T') {
-                this.domain.setQueryType("SFE_WO");
-                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
-            }
+            this.domain.setQueryType("SFE_WO");
+            this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
         }
         if (this.domain.current.lastQuery) {
             this.domain.current.lastQuery.showRouteOperations = data.value;
@@ -574,13 +572,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     
     executeFromQueryBuilder(params: QueryRequestDTO) {
-        if (params.showRouteOperations == true) {
+        if (params.showRouteOperations || params.showGroupOp == 'T') {
             this.domain.current.showRouteOperations = true;
             this.domain.setQueryType("SFE_WO_ROUTE");
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
             this.domain.current.showRouteOperations = false;
-            this.showDataCapture = params.showGroupOp == "T" ? true : false;
             if (params.queryType == "SFE_WO") {
                 this.domain.setQueryType("SFE_WO");
                 this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
@@ -597,6 +594,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.current.lastQuery = params;
         if (queryType === 'SFE_WO') {
             this.domain.infoWORoute.lastQuery = params;
+        } else if (queryType === 'SFE_WO_ROUTE') {
+            this.domain.infoWO.lastQuery = params;
         }
         this.domain.current.recordIndex = 0;
         this.setOriginalOperationGridData();
@@ -604,7 +603,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         super.subMenuDisableAll();
         $log.info("executeQuery: " + queryType);
         let self = this;
-        this.domain.allowAlternateGrpInTheList = params.showGroupOp === 'T';
+        this.showDataCapture = params.showGroupOp == 'T';
         params.showRouteOperations = (queryType != 'SFE_TI' ? (params.showRouteOperations ? params.showRouteOperations : this.domain.current.showRouteOperations) : false);
         if (params.showRouteOperations) {
             this.domain.current.showRouteOperations = true;
@@ -1187,7 +1186,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             //Reset the columns because user may has changed value of "Show Route Operations" check box
             if (dataGrid) {
                 let columns: TipGridColumn[] =  queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
-                if(this.domain.showDataCapture) {
+                if (this.showDataCapture) {
                     columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
                 }
                 dataGrid.option("columns", columns as any);
@@ -1205,21 +1204,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
             if (customDataFields) {
                 let columns = queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
-                if(this.domain.showDataCapture) {
+                if (this.showDataCapture) {
                     columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
                 }
-                //Add routing info columns
-                // let routeOperationColumns = self.sfeListService.getRoutingOperationFields(self.vari[0]);
-                // if (self.domain.allowAlternateGrpInTheList && routeOperationColumns.length > 0) {
-                //     routeOperationColumns.push({
-                //         "alignment": 'center',
-                //         "dataField": 'alternateGrp',
-                //         "caption":   this.vari[0].ALTERNATE_GROUP
-                //     });
-                // }
-                // for (let i = 0; i < routeOperationColumns.length; i++) {
-                //     columns.push(routeOperationColumns[i]);
-                // }
                 var state = dataGrid.state();
                 //Add columns for custom elements
                 for (var key in customDataFields) {
