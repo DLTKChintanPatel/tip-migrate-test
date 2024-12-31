@@ -7651,6 +7651,7 @@ public class InspectionService {
                         SFEToolUsageDTO sfeToolUsage = new SFEToolUsageDTO();
                         BeanUtils.copyProperties(sfeToolUsage, gWorkOrderOperationSteps);
                         sfeToolUsage.setPartNumber(gWorkOrders.getPartNumber());
+                        sfeToolUsage.setOperation(gWorkOrderOperationSteps.getOperationCode());
                         shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsage);
                         isOpStepCompleting = true;
                         opStepForEmailSending = shopFloorService.checkAndGetOpStepForCallBoardIncrement(gWorkOrderOperationSteps.getWorkOrder(),

@@ -364,6 +364,7 @@ import java.util.zip.ZipOutputStream;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 //import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 
@@ -2960,6 +2961,7 @@ public class ShopFloorService {
                     SFEToolUsageDTO sfeToolUsage = new SFEToolUsageDTO();
                     BeanUtils.copyProperties(assignStep, sfeToolUsage);
                     sfeToolUsage.setPartNumber(wo.getPartNumber());
+                    sfeToolUsage.setOperation(assignStep.getOperationCode());
                     this.saveToolUsageOnOperationStepCompletion(sfeToolUsage);
 
                     GWorkOrderOperationSteps nextOpStep = checkAndGetOpStepForCallBoardIncrement(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
@@ -4578,6 +4580,13 @@ public class ShopFloorService {
                 + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub() + ", business unit: " + request.getWorkOrderOperationStep().getBusinessUnit()
                 + ", route_rev: " + request.getWorkOrderOperationStep().getRouteRev());
             throw new Exception("OPERATION_STEP_UPDATE_FAILED");
+        } else {
+            if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+                SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+                copyProperties(request.getWorkOrderOperationStep(), sfeToolUsageDTO);
+                sfeToolUsageDTO.setOperation(request.getWorkOrderOperationStep().getOperationCode());
+                this.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+            }
         }
         
         WorkOrderOperationsResponseDTO requestedStepCorrespondingDto = operationList.stream().filter(operationRecord -> request.getWorkOrderOperationStep().getStepOrder() == operationRecord.getStepOrder() 
@@ -4790,7 +4799,16 @@ public class ShopFloorService {
                             String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
                     writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                 }
-                workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject, session);
+                boolean success = workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject, session);
+
+                if (success) {
+                    if ("C".equals(parentOperationObject.getOperationStatus())) {
+                        SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+                        copyProperties(parentOperationObject, sfeToolUsageDTO);
+                        sfeToolUsageDTO.setOperation(parentOperationObject.getOperationCode());
+                        this.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+                    }
+                }
             }
         }
         return parentOperationObject;

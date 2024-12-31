@@ -4499,12 +4499,16 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SFEToolUsage> getSFEToolUSageListForRecord(SFEToolUsageDTO req) throws Exception{
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+        if (!isNullorEmpty(req.getWorkOrder())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperation()));
         conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
         conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getStepOrderSub()));
-        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        if (!isNullorEmpty(req.getPartNumber())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+        }
         return queryList(SFEToolUsage.class, conditions);
     }
 }
