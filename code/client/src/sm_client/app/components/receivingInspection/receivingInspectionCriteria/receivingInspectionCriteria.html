@@ -260,7 +260,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12" ng-if="domain.currentSelectedRI.isSerialized == 'T' || domain.currentSelectedRI.isLotSerial == 'T'">
+                    <div class="col-md-12" *ngIf="domain.currentSelectedRI.isSerialized == 'T' || domain.currentSelectedRI.isLotSerial == 'T'">
                         <tip-grid
                             #faiDetailGrid
                             [gridContainer]= "riFaiDetailGridContainer"
@@ -519,11 +519,11 @@
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
                     <input id='receivingInspectionCriteria14' type="text" [(ngModel)]="currentCritCodeDeviceId" (onValueChanged)="dataModified()" class="form-control" capitalize="true"/>
                 </div>
-                <div ng-if="customDataMachineFunctioning">
+                <div *ngIf="customDataMachineFunctioning">
                     <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
                     <input id='receivingInspectionCriteria15' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
-                <div ng-if="customDataMachineFunctioning">
+                <div *ngIf="customDataMachineFunctioning">
                     <div class="col-md-4">
                     </div>
                     <div class="col-md-4 text-center" style="margin-top: 10px;">
