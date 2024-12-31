@@ -6,12 +6,10 @@ import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice
 import { CustomElementGetSaveDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { DataSegmentOverrideRequestDTO } from "src/sm_client/app/common/dataservice/dto/dataSegmentOverrideRequestDTO.model";
-import { GetSfeBatchRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfeBatchRecordsRequestDTO.model";
 import { MinStepSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model";
 import { SFEInstructionDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
 import { SpcCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcCriteriaListRequestDTO.model";
 import { SpcSetupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model";
-import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
 import { TimeLapseOperationDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
 import { TimeLapseWarningDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseWarningDataRequestDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
@@ -27,10 +25,6 @@ export class SfeInstructionsService {
 
     getSFEInstructionData(request: SFEInstructionDataRequestDTO) {
         return this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body));
-    }
-
-    getSfeBatchRecords(params: GetSfeBatchRecordsRequestDTO) {
-        return this.angularDataService.getSfeBatchRecords(params).pipe(map(response => response.body));
     }
 
     saveCustomElementDataForSn(request: CustomElementSaveRequestDto) {

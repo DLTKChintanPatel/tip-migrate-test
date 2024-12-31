@@ -40,7 +40,7 @@
                         <input id='tipSfeClock5' type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isNcNumberDisabled" name="none" autocomplete="off"/>
                         <span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                     </div>
-                    <div class="col-sm-5 has-feedback pull-right" ng-hide="!fromAppHeader">
+                    <div class="col-sm-5 has-feedback pull-right" *ngIf="fromAppHeader">
                         <label>{{lang[0].SFE_CURRENT_WORK_ORDER_TOGGLE}}</label>
                         <label class="switch" style="vertical-align: middle;">
                             <input id="currentWorkOrderSlider" type="checkbox" (click)="toggleCurrentWorkOrder()" [checked]="currentWorkOrderChargesOnly"

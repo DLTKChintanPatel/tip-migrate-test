@@ -1,4 +1,3 @@
-// LINT_TAG B554C31E157816EB2AFCCC6A2572DF0A76F142F30E633B8D2AD37349F4109E31
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
@@ -11,7 +10,7 @@ import { SecGrpToDmTypeRelSaveRequestDTO } from '../../../../../../common/datase
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
-import BaseComponentController from '../../../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -96,15 +95,6 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if (self.relationDataEdited) {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-        });
-        
     }
 
     ngOnDestroy(): void {
@@ -501,6 +491,16 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
         let currentDate:any = new Date();
         currentDate = dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
     }
 }
 
