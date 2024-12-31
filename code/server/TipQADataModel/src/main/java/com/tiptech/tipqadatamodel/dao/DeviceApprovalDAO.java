@@ -826,7 +826,7 @@ public class DeviceApprovalDAO extends BaseDAO{
         return snTransHistList;
     }
 
-    public List<GWorkOrderOperationSteps> getWorkOrderOperationSteps (SnUpperLevel snUpperLevel,
+    public List<GWorkOrderOperationSteps> getWorkOrderOperationStepsForTestInspections (SnUpperLevel snUpperLevel,
         boolean useAltOpDeviceApproval, boolean useDeviceHistoryOnly) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
@@ -877,6 +877,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                     sb.append("and (OPERATION_STATUS <> 'A')  ");
                 }
                 sb.append("and R_STATUS = 'A' ");
+                sb.append("and LAUNCH_EXTERNAL_TYPE = 'S' ");
                 sb.append("and STEP_SN in (  ");
                 sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS  ");
                 sb.append("  where WORK_ORDER = :WORK_ORDER ");

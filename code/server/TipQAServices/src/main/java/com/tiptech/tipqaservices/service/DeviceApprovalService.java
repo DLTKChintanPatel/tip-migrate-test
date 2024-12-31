@@ -933,7 +933,7 @@ public class DeviceApprovalService {
         // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort, LinkedHashMap preserves order.
         //  So just add it in correct order and retrieve values by keyset order
         LinkedHashMap<Integer, String> opMap = new LinkedHashMap();
-        List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
+        List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationStepsForTestInspections(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
         if (!isNull(operationStepsList) && !operationStepsList.isEmpty()) {
             operationStepsList = operationStepsList.stream()
