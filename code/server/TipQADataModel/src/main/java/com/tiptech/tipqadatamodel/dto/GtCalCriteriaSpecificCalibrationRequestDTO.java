@@ -76,6 +76,8 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
      private String isInstTextRevised;
      private String useHist;
      private List<GtCritRequiredTools> requiredToolsList;
+     private boolean active;
+     private boolean reactivate;
 
     public List<GtCritRequiredTools> getRequiredToolsList() {
         return requiredToolsList;
@@ -772,6 +774,32 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
     public void setIsInstTextRevised(String isInstTextRevised) {
         this.isInstTextRevised = isInstTextRevised;
     }
- 
-    
+
+    /**
+    * @return active
+    * */
+    public boolean isActive() {
+        return active;
+    }
+
+    /**
+     * @param active to set active
+     * */
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    /**
+     * @return reactive
+     * */
+    public boolean isReactivate() {
+        return reactivate;
+    }
+
+    /**
+     * @param reactivate to set reactivate
+     * */
+    public void setReactivate(boolean reactivate) {
+        this.reactivate = reactivate;
+    }
 }
