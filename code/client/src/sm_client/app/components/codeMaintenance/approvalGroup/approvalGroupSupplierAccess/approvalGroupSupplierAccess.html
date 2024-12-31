@@ -4,7 +4,7 @@
         <div class="col-sm-12 col-md-12 text-center">
                 <button id='approvalGroupSupplierAccessButton1' class="btn" title="New" [disabled]="addDeleteDisableForSupplierAccess()" (click)="addOrDeleteSupplierAccess(false)"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button id='approvalGroupSupplierAccessButton2' class="btn" title="Delete" [disabled]="addDeleteDisableForSupplierAccess()" (click)="addOrDeleteSupplierAccess(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='approvalGroupSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" [disabled]="!domain.currentSelectedRecord || !domain.currentSelectedRecord.approvalGroup" attr.title="{{vari[0].AUDIT_TRAIL}}" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button id='approvalGroupSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" [disabled]="!domain.currentSelectedRecord || !domain.currentSelectedRecord.approvalGroup" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'T'">{{ vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
     <div class="row">

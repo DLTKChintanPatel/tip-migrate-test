@@ -66,11 +66,6 @@
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
         </div>
-        <!-- <div class="fixed-footer-button" ng-show="domain.isFromChUIConfig && userData.isWebAdmin">
-            <div class="div-display-inline">
-                <button id='chCauseCorrectiveActionButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
     </div>
 </div>
 
@@ -119,10 +114,4 @@
 </div>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' ng-if='domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform> -->
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm' ng-if='domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
-
-<!-- Data segment find form -->
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<!-- <tipstandardtextfindform lang="vari[0]" pagescope="vm" ng-if='domain.findFormLoaded.tipstandardtextfindform'></tipstandardtextfindform> -->
