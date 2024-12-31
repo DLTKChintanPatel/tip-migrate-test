@@ -115,11 +115,6 @@
         </tip-ui-sortable>
 
         <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
-        <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig && userData.isWebAdmin && caTypeDomain && !caTypeDomain.isScreenReadOnly">
-            <div class="div-display-inline">
-                <button id='caFollowUpButton5' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
     </div>
 </div>
 
@@ -179,7 +174,6 @@
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>    
                         </span>
-                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly [(ngModel)]="standardTextModalValue"></textarea> -->
                             <dx-html-editor id='caFollowUpHTMLEditor1' #standardTextComments
                             [(value)]="standardTextModalValue"
                             [readOnly]="true"
@@ -198,16 +192,7 @@
                 </div>
 
             </div>
-            <!-- <div class="modal-footer">
-                <button id='caFollowUpButton10' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button id='caFollowUpButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">{{vari[0].OK }}</button>
-            </div> -->
         </div>
-        <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig && userData.isWebAdmin">
-            <div class="div-display-inline">
-                <button id='caFollowUpButton12' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
     </div>
 </div>
 
@@ -271,8 +256,6 @@
         </div>
     </div>
 </div>
-
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.supplier"></tipreassigneefindform> -->
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

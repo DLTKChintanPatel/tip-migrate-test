@@ -8,7 +8,7 @@ import { MdManufacturingPlanDomain } from "../mdManufacturingPlan.domain";
 import { MdManufacturingPlanFormViewService } from "./mdManufacturingPlanFormView.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from '../../../../utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
@@ -86,7 +86,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-        this.domain.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
+        this.domain.currentSelectedRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified, true);
        
         this.manufacturingPlanListGridData = [];
         this.mdManufacturingPlanComponent = mdManufacturingPlanComponent;
@@ -103,19 +103,19 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.loadSummeryChanges();
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', () => {
-            this.domain.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
+            this.domain.currentSelectedRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified, true);
             this.saveData();
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES', () => {
-            this.domain.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
+            this.domain.currentSelectedRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
             this.getSfHeaderEnableState();
         });
        
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            this.domain.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
+            this.domain.currentSelectedRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
             this.getSfHeaderEnableState();
@@ -168,7 +168,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                         this.domain.summeryChanges = tempSummaryChanges;
                     }
                     if (data.dateModified) {
-                        this.domain.currentSelectedRecord.dateModified =  frmtDateDetailedToDate(data.dateModified, true);
+                        this.domain.currentSelectedRecord.dateModified =  dateToFrmtDateDetailedWithoutAmPm(data.dateModified, true);
                     }
                     this.domain.currentSelectedRecord.whoModified = data.revisedBy;
                     this.domain.currentSelectedRecord.auditRevision = data.auditRevision;
@@ -506,6 +506,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                 if (this.domain.recordEdited &&  transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
                 break;
             case "unloadHandler":
