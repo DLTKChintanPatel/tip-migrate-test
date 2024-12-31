@@ -32,15 +32,7 @@
                     </div>
                 </div>
             </div>
-
-<!--             <div class="col-sm-3">
-                <label>{{vari[0].REVISED_BY}}</label><input id='chEvaluation1' type="text" class="form-control" [(ngModel)]="chLineItem.loginid" readonly name="none" autocomplete="off">
-            </div>
-            <div class="col-sm-3">
-                <label>{{vari[0].DATE_REVISED}}</label><input id='chEvaluation2' type="text" class="form-control" [(ngModel)]="chLineItem.ndate" readonly name="none" autocomplete="off">
-            </div> -->
         </div>
-        <!-- <tipadminuidrawer ng-show="domain.isFromChUIConfig && userData.isWebAdmin" sortable-obptions="sortableOptionsCHDrawer" elements-array="CHDrawerView" lang="vari[0]" is-visible="true"></tipadminuidrawer> -->
         <tip-admin-ui-drawer 
             connectWith="#CHEvaluationParentId .tipitem"
             [elementsArray]="CHDrawerView"
@@ -117,11 +109,6 @@
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
         </div>
-        <!-- <div class="fixed-footer-button" ng-show="domain.isFromChUIConfig && userData.isWebAdmin && chTypeDomain && !chTypeDomain.showHistory && userData.menuAccessMap.CHfrmChType506.accessType == 'E'">
-            <div class="div-display-inline">
-                <button id='chEvaluationButton9' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
     </div>
 </div>
 
@@ -186,10 +173,6 @@
         </div>
     </div>
 </div>
-
-<!-- Reassign and Find Assignee model -->
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm'></tipreassigneefindform> -->
-
 <!-- loginIdModal model -->
 <div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -255,7 +238,6 @@
                                 [readOnly]="true"
                                 [disabled]="false"
                             ></dx-html-editor>
-                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly [(ngModel)]="standardDispoModalValue"></textarea> -->
                         </div>
                     </div>
                 </div>
@@ -271,7 +253,6 @@
             </div>
             <div class="modal-footer">
                 <button id='chEvaluationButton19' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <!-- (click)="appendStandardDispo()" -->
                 <button id='chEvaluationButton20' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
             </div>
         </div>
@@ -318,13 +299,8 @@
 
 <tip-zoom-memo-form [lang]="vari[0]" *ngIf="zoomMemoFormComponent.componentLoaded"></tip-zoom-memo-form>
 
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform>
-<tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
-
-<!-- Data segment find form -->
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
-<!-- <tipstandardtextfindform lang="vari[0]" pagescope="vm" *ngIf='domain.findFormLoaded.tipstandardtextfindform'></tipstandardtextfindform> -->
 <tip-defect-code-find-form [lang]="vari[0]" *ngIf="defectCodeFindFormComponent.componentLoaded" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
 
 <tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindFormComponent.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
