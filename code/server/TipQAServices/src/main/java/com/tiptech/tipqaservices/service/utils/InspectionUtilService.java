@@ -218,6 +218,7 @@ public class InspectionUtilService {
                 SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
                 org.springframework.beans.BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
                 sfeToolUsageDTO.setPartNumber(wo.getPartNumber());
+                sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
                 shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
             }
         }
@@ -362,6 +363,7 @@ public class InspectionUtilService {
             SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
             org.springframework.beans.BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
             sfeToolUsageDTO.setPartNumber(gWorkOrders.getPartNumber());
+            sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
             shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
         }
 

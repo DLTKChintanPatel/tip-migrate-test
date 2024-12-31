@@ -133,6 +133,7 @@ public class WoCloseUtilService {
             SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
             BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
             sfeToolUsageDTO.setPartNumber(wo.getPartNumber());
+            sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
             shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
         }
 
