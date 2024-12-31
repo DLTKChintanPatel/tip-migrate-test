@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberByStepRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
@@ -970,6 +971,27 @@ public class ShopFloorController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new BaseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+
+    @RequestMapping(value = "sn/deleteToolList", method = RequestMethod.PUT)
+    public BaseDTO sfeDeleteToolList(@RequestBody SnToolUsageListDTO req) {
+        BaseDTO resp = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    shopFloorService.deleteSnToolList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
             resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

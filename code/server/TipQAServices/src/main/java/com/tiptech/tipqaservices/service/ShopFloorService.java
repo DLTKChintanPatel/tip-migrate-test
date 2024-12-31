@@ -138,6 +138,7 @@ import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeWoOpStepNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SnToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
@@ -5132,9 +5133,20 @@ public class ShopFloorService {
         return resp;
     }
 
+    public void deleteSnTool(SFEToolUsageDTO req) throws Exception{
+        List<GtMasterUsage> gtMasterUsageData = sfeToolUsageDAO.getGtMasterUsageData(req);
+        sfeToolUsageDAO.deleteTool(gtMasterUsageData);
+    }
+
     public void deleteTool(SFEToolUsageDTO req) throws Exception{
         List<SFEToolUsage> sfeToolUsageList = sfeToolUsageDAO.getSFEToolUsageData(req);
         shopFloorDAO.deleteObjectsUsingPkList(sfeToolUsageList, SFEToolUsage.class, "sfeToolUsagePk");
+    }
+
+    public void deleteSnToolList(SnToolUsageListDTO req) throws Exception {
+        for (SFEToolUsageDTO sfeToolUsage : req.getSnToolUsageList()) {
+            deleteSnTool(sfeToolUsage);
+        }
     }
 
     public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req, Session session) throws Exception {

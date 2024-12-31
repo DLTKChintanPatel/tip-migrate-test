@@ -37,28 +37,28 @@ public class SFEToolUsageDAO extends BaseDAO{
         NativeQuery query;
         List<SFEToolUsageDTO> response = new ArrayList();
         
-        sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER \n");
-        sql.append("FROM GT_MASTER_USAGE GTU \n");
+        sql.append("SELECT STU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, STU.OPERATION_CODE, STU.STEP_ORDER, STU.STEP_ORDER_SUB, STU.WORK_ORDER, STU.PART_NUMBER, STU.BUSINESS_UNIT \n");
+        sql.append("FROM SFE_TOOL_USAGE STU \n");
         sql.append("LEFT OUTER JOIN GT_MASTER GT \n");
-        sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");  
-        sql.append("  AND GTU.TOOL_NUM = GT.TOOL_NUM \n");
-        sql.append("WHERE GTU.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("  ON STU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
+        sql.append("  AND STU.TOOL_NUM = GT.TOOL_NUM \n");
+        sql.append("WHERE STU.BUSINESS_UNIT = :businessUnit \n");
         if ( !isNullorEmpty(req.getOperationCode())) {
-            sql.append("AND GTU.OPERATION = :operation \n");
+            sql.append("AND STU.OPERATION_CODE = :operation \n");
         }
         if ( req.getStepOrder() != null) {
-            sql.append("AND GTU.STEP_ORDER = :stepOrder \n");
+            sql.append("AND STU.STEP_ORDER = :stepOrder \n");
         }
         if ( req.getStepOrderSub() != null) {
-            sql.append("AND GTU.STEP_ORDER_SUB = :stepOrderSub \n");
+            sql.append("AND STU.STEP_ORDER_SUB = :stepOrderSub \n");
         }
         if ( !isNullorEmpty(req.getWorkOrder())) {
-            sql.append("AND GTU.WORK_ORDER = :workOrder \n");
+            sql.append("AND STU.WORK_ORDER = :workOrder \n");
         }
         if ( !isNullorEmpty(req.getPartNumber())) {
-            sql.append("AND GTU.PART_NUMBER = :partNumber \n");
+            sql.append("AND STU.PART_NUMBER = :partNumber \n");
         }
-        sql.append("ORDER BY GTU.TOOL_NUM" );
+        sql.append("ORDER BY STU.TOOL_NUM" );
            
         query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", req.getBusinessUnit());
@@ -92,6 +92,7 @@ public class SFEToolUsageDAO extends BaseDAO{
             dto.setStepOrderSub(stepOrderSub);
             dto.setWorkOrder((String)queryResponse[6]);
             dto.setPartNumber((String)queryResponse[7]);
+            dto.setBusinessUnit((String)queryResponse[8]);
             response.add(dto);
         }            
         return response;
@@ -231,6 +232,9 @@ public class SFEToolUsageDAO extends BaseDAO{
         }
         if (!isNullorEmpty(req.getOperation())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperation()));
+        }
+        if (!isNullorEmpty(req.getWorkOrder())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
         }
 
         return queryList(SFEToolUsage.class, conditions, session);
