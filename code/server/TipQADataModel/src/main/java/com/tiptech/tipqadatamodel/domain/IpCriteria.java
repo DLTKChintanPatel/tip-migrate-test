@@ -144,6 +144,7 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      private String error;
      private String charDimensionProperties;
      private String method;
+     private String rStatus;
 
     public String getConfigurationReportable() {
         return configurationReportable;
@@ -1081,5 +1082,13 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
 
     public void setMethod(String method) {
         this.method = method;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 }

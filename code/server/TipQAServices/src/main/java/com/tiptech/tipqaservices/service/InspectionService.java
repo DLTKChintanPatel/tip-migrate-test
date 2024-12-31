@@ -4942,16 +4942,21 @@ public class InspectionService {
             businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
         }
 
-        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCriteriaList( request, businessUnits , false);
-        Map<String, String> planCodeToMethodMap = getPlanCodeToMethodMap(businessUnits);
+        GetIpCriteriaHistAuditTrailResponseDTO critList = "I".equals(request.getActiveDeactive())
+                                                            ? inspectionDAO.getInactiveSpecificCriteriaList( request, businessUnits )
+                                                            : inspectionDAO.getActiveSpecificCriteriaList( request, businessUnits );
+		Map<String, String> planCodeToMethodMap = getPlanCodeToMethodMap(businessUnits);
 
-        if(!isNull(critList)){
-            critList.getIpCriteriaList().forEach(ipCriteria -> {
-                ipCriteria.setIsInstTextRevised("F");
-                ipCriteria.setIsReviewTextRevised("F");
-                ipCriteria.setMethod(planCodeToMethodMap.getOrDefault(ipCriteria.getPlanCode(), ""));
-            });
-        }
+        if (!isNull(critList)) {
+            if(critList.getIpCriteriaList() != null && !critList.getIpCriteriaList().isEmpty()) {
+                critList.getIpCriteriaList().forEach(ipCriteria -> {
+					ipCriteria.setIsInstTextRevised("F");
+					ipCriteria.setIsReviewTextRevised("F");
+					ipCriteria.setMethod(planCodeToMethodMap.getOrDefault(ipCriteria.getPlanCode(), ""));
+                    ipCriteria.setrStatus(request.getActiveDeactive());
+				});
+            }
+		}
 
         response.setIpCriteriaList(critList.getIpCriteriaList());
         return response;
@@ -5470,7 +5475,21 @@ public class InspectionService {
 
     }
 
+    private void reactivateIpSpeciicCriteria(SaveIpCriteriaRequestDTO request) throws Exception {
+        IpCriteriaHist ipCriteriaHist = inspectionDAO.getIpCriteriaHistory(request.getCritRecord().getCritSn(), request.getBusinessUnit()).get(0);
+        IpCriteria ipCriteria = new IpCriteria();
+
+        PropertyHelper.copyProperties( ipCriteriaHist, ipCriteria, PropertyHelper.getNullPropertyNames( ipCriteriaHist ) );
+        ipCriteria.setIpCriteriaPk(0);
+
+        inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false, null, null, true);
+    }
+
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
+        if (request.isIsReactivating()) {
+            reactivateIpSpeciicCriteria(request);
+            return request;
+        }
         List<String> businessUnitList =  businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();

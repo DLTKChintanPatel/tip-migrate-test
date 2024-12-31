@@ -9,4 +9,5 @@ export interface SaveIpCriteriaRequestDTO extends BaseRequestDTO {
     userAcceptedWarnings?: string[];
     customElement?: CustomElementCreateRequestDTO;
     isFromQIF?: boolean;
+	isReactivating?: boolean;
 }
