@@ -7023,12 +7023,22 @@ public class CommonCodeMaintService {
     public GtCalCriteriaSpecificCalibrationResponseDTO deleteGtSpecificCriteria(GtCalCriteriaSpecificCalibrationRequestDTO req) {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtCalCriteria gtCalCriteria = null;
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
-        if (gtCalCriteria == null) {
-            response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+        if(req.isReactivate()) {
+            GtCalCriteriahst gtCalCriteriahst = gtCalCriteriaSpecificDAO.getSpecCalibrationHistHighestRevision(businessUnit, req.getCritSn());
+            String[] excludedProperties = {"gtCalCriteriahstPk", "gtCalCriteriaPk"};
+            GtCalCriteria gtCalCriteria = new GtCalCriteria();
+            copyProperties(gtCalCriteriahst, gtCalCriteria, excludedProperties);
+            gtCalCriteria.setCritRev(gtCalCriteria.getCritRev() + 1);
+            gtCalCriteriaSpecificDAO.saveOrUpdate(gtCalCriteria, true, null,
+                    !isNull(gtCalCriteria.getInstMtsn()) ? gtCalCriteria.getInstMtsn() : 0L);
+        } else {
+            GtCalCriteria gtCalCriteria = null;
+            gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
+            if (gtCalCriteria == null) {
+                response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+            }
+            gtCalCriteriaSpecificDAO.deleteGtSpecCriteria(gtCalCriteria);
         }
-        gtCalCriteriaSpecificDAO.deleteGtSpecCriteria(gtCalCriteria);
         copyProperties(req, response);
         return response;
     }

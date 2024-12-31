@@ -17,6 +17,7 @@ import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWiza
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'specific-calibration',
@@ -48,6 +49,8 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.domain.saveDisable = false;
+        this.domain.queryData.active = true;
+        this.domain.queryActiveRecords = true;
         if (!lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477) && !lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType)) {
             this.domain.accessType = this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType;
         }
@@ -186,12 +189,18 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         }
     }
 
-    deleteDataFromDb (): void {
+    reactivateSelectedRecord(): void {
+        this.warningYesNoMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("SPECIFIC_CALIBRATION"));
+        showModal("#specificCalibrationYesNoParentWarningModal");
+    }
+
+    deleteDataFromDb (reactivate?: boolean): void {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
             let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
                 "critSn":       this.domain.selectedListRow.critSn,
                 "critCode":     this.domain.selectedListRow.critCode,
-                "businessUnit": this.domain.selectedListRow.businessUnit
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "reactivate":   reactivate
             };
             this.specificCalibrationService.deleteSpecificCalibration( params ).subscribe( data => {
                 if ( !lodash.isEmpty(data.message) ) {
@@ -363,6 +372,9 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                 break;
             case this.getVariMessage('USE_COMM_HISTORY'):
                 this.saveDataToDb("T");
+                break;
+            case this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("SPECIFIC_CALIBRATION")):
+                this.deleteDataFromDb(true);
                 break;
             default: {
                 let self = this;
@@ -536,5 +548,9 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.dmTemplateAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             this.domain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    isReactiveDisable(): boolean {
+        return this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit ) || listNullOrEmpty(this.domain.currentGridResults);
     }
 }
