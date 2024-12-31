@@ -93,7 +93,7 @@
                 autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:10')" />                
             </div>
             <div class="col-sm-3">
-                <button id='amCommonCriteriaFormViewButton1' class="btn btn-primary" style="margin-top:19px" (click)="openAmCommonCriteriaHistory()" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].VIEW_HISTORY }}</button>
+                <button id='amCommonCriteriaFormViewButton1' class="btn btn-primary" style="margin-top:19px" (click)="openAmCommonCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'T'">{{ vari[0].VIEW_HISTORY }}</button>
             </div>
         </div>
         

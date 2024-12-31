@@ -67,11 +67,6 @@
                     <button id='tmPersonnelToSkillRelationButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                     <button id='tmPersonnelToSkillRelationButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button id='tmPersonnelToSkillRelationButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <!-- <button id='tmPersonnelToSkillRelationButton5' class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button id='tmPersonnelToSkillRelationButton6' class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType !='E' ||vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button id='tmPersonnelToSkillRelationButton7' class="btn" title="Save" ng-click="vm.saveDataToDb(false, false)" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button id='tmPersonnelToSkillRelationButton8' class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
-                    <button id='tmPersonnelToSkillRelationButton9' class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedListRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button> -->
                 </div>
             </div>
         </div>
@@ -80,12 +75,6 @@
     
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <!--<li id="riMasterQuery" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationquery" aria-controls="tab_disposition"
-                role="tab">
-                {{vari[0].QUERY}}
-            </a>
-        </li>-->
         <li id="riMasterList" role="presentation" uiSrefActive="active" style="max-width:10em">
             <a id="tab_2" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist" aria-controls="tab_disposition"
                 role="tab">
