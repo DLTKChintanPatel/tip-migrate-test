@@ -199,4 +199,8 @@ public final class TipUtils {
             return null;
         }
     }
+
+    public static Boolean isNumberNullOrZero(Long number) {
+        return number == null || number == 0;
+    }
 }
