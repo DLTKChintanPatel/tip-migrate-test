@@ -4287,7 +4287,7 @@ public class ShopFloorService {
         if(!TipUtils.isNumberNullOrZero(request.getCurrentWoOperationStep().getOpcodeRevision())) {
             snTransCurrRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
         } else {
-            snTransCurrRecord.setOpcodeRevision(1);
+            snTransCurrRecord.setOpcodeRevision(1L);
         }
     }
 
