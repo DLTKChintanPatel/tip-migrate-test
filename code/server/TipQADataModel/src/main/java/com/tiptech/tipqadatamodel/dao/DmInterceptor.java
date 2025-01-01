@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import java.io.Serializable;
+import java.lang.reflect.Field;
 import java.util.Iterator;
 
 import org.hibernate.EmptyInterceptor;
@@ -32,11 +33,8 @@ public class DmInterceptor extends EmptyInterceptor {
                      Object[] previousState,
                      String[] propertyNames,
                      Type[] types) {
-       if ( entity instanceof GTaskCode ) {
-          System.out.println(" Update Operation");
-          return true; 
-       }
-       return false;
+       processEntity(entity);
+       return super.onFlushDirty(entity, id, currentState, previousState, propertyNames, types);
    }
 //   public Object instantiate(String entityName, EntityMode entityMode, Serializable id) {
 //        System.out.println("****************************** instantiated ***************************");
@@ -61,11 +59,8 @@ public class DmInterceptor extends EmptyInterceptor {
                     Object[] state,
                     String[] propertyNames,
                     Type[] types) {
-       if ( entity instanceof GTaskCode ) {
-          System.out.println(" Create Operation");
-          return true; 
-       }
-       return false;
+       processEntity(entity);
+       return super.onSave(entity, id, state, propertyNames, types);
    }
    
    //called before commit into database
@@ -77,4 +72,20 @@ public class DmInterceptor extends EmptyInterceptor {
    public void postFlush(Iterator iterator) {
       System.out.println("After commiting");
    }
+
+    private void processEntity(Object entity) {
+        for (Field field : entity.getClass().getDeclaredFields()) {
+            field.setAccessible(true);
+            if (field.getType() == String.class) {
+                try {
+                    String value = (String) field.get(entity);
+                    if (value != null) {
+                        field.set(entity, value.trim());
+                    }
+                } catch (IllegalAccessException e) {
+                    throw new RuntimeException("Failed to process field: " + field.getName(), e);
+                }
+            }
+        }
+    }
 }
