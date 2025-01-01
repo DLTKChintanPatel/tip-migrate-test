@@ -1282,7 +1282,7 @@ public class SnProcDAO extends BaseDAO {
                     if(lastOperation != null && !TipUtils.isNumberNullOrZero(lastOperation.getRevision())) {
                         snTransCurr.setOpcodeRevision(lastOperation.getRevision());
                     } else {
-                        snTransCurr.setOpcodeRevision(1);
+                        snTransCurr.setOpcodeRevision(1L);
                     }
                     snTransCurr.setNextOperation( EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue() );
                     snTransCurr.setNextOperationStepOrder( 0L );
@@ -2446,7 +2446,7 @@ public class SnProcDAO extends BaseDAO {
         if(!TipUtils.isNumberNullOrZero(aRequest.getOpcodeRevision())) {
             snTransCurr.setOpcodeRevision(aRequest.getOpcodeRevision());
         } else {
-            snTransCurr.setOpcodeRevision(1);
+            snTransCurr.setOpcodeRevision(1L);
         }
         snTransCurr.setNextWorkCenter(nextOp.getWorkCenter());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
