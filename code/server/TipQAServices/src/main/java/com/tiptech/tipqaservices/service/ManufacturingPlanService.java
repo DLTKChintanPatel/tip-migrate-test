@@ -4115,7 +4115,7 @@ public class ManufacturingPlanService {
         GRouteCode routeCode = previousPlanRevRouteDetails.getgRouteCode();
         List<GRouteOperationStepsDetailsDTO> routeOperationStepsForReport = new ArrayList<>();
 
-        if(currentRevRouteCode.equals(routeCode.getRouteCode())) {
+        if(!isNull(routeCode) && currentRevRouteCode.equals(routeCode.getRouteCode())) {
             copyProperties(routeCode, previousPlanRevRouteData);
             previousPlanRevRouteData.convertRouteTypeKeyToValue();
             List<GRouteOperationStepsDetailsDTO> previousPlanRevRouteOpSteps = getRouteOperationStepsDetailsForRoute(routeCode);
@@ -4181,13 +4181,13 @@ public class ManufacturingPlanService {
             }
 
             if(isRoutingListData || request.getIsWasReport()){
-                if((isRoutingListData || request.getIsWasReport()) && routeOpStepData.isEmpty()){
+                if(routeOpStepData.isEmpty()){
                     return null;
                 }
                 convertOperationStepDataForMFGReport(routeOpStepData);
             }
 
-            if(isRoutingListData == false){
+            if(!isRoutingListData) {
                 List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
                 for(GRouteOperationStepsDetailsDTO routeOperationStepsDetailsDTO : routeOpStepData){
                     GOperation operation = getOperation(operationList, routeOperationStepsDetailsDTO.getOperationCode(), request.getPlanNumber(), request.getPlanRevision());
@@ -4492,7 +4492,7 @@ public class ManufacturingPlanService {
             removeUnselectedActiveOperationData(request, operationCodeData);
         }
 
-        if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
+        if (!isNull(operationCodeData) && !operationCodeData.isEmpty()) {
 
             List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
 
@@ -4624,6 +4624,9 @@ public class ManufacturingPlanService {
         List<SnSpecInstructions> deletedSnSpecInstructionList = new ArrayList<>();
         for(SnSpecInstructions snSpecInstructions : currentSpecificInstructionList) {
             SnSpecInstructions snSpecInstructionsAtFirstRevision = manufacturingPlanDAO.getSnSpecificInstructionAtFirstRevision(snSpecInstructions, businessUnits);
+            if(isNull(snSpecInstructionsAtFirstRevision)) {
+                continue;
+            }
             String key = getSpecificInstructionMapKey(snSpecInstructionsAtFirstRevision);
             currentSpecificInstructionWithFirstRevisionMap.remove(key);
         }
