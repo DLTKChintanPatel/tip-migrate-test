@@ -22,6 +22,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { MassUpdateWorkOrderComponent } from './massUpdateWorkOrder/massUpdateWorkOrder.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { nonNegativeIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
 @Component({
     selector: 'md-routing-op-step',
@@ -815,10 +816,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 "dataType":      'number',
                 "caption":       lang["STEP_ORDER"],
                 "allowEditing":  !this.domain.isRouteReadOnly,
-                "editorOptions": {
-                    "max": 9999999999,
-                    "min": -9999999999
-                }
+                "editorOptions": nonNegativeIntegerValidation
             },
             {
                 "alignment":    'center',
@@ -833,10 +831,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 "dataType":      'number',
                 "caption":       lang["SUB_STEP_ORDER"],
                 "allowEditing":  !this.domain.isRouteReadOnly,
-                "editorOptions": {
-                    "max": 9999999999,
-                    "min": -9999999999
-                }
+                "editorOptions": nonNegativeIntegerValidation
             },
             {
                 "alignment":    'center',

@@ -7,6 +7,7 @@ import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservic
 import { SFEOperationNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEOperationNotesRequestDTO.model";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { nonNegativeIntegerValidation } from "src/sm_client/app/utils/numberUtils";
 
 
 
@@ -50,11 +51,7 @@ export class WOOpStepRelService {
                 "caption":       lang.STEP_ORDER,
                 "allowEditing":  (planNumber == 0 && isCurrentRouteRevision),
                 "cssClass":      (planNumber != 0 || !isCurrentRouteRevision) ? 'readonly' : null,
-                "editorOptions": {
-                    "max": 9999999999,
-                    "min": 0,
-                    "format": "#"
-                }
+                "editorOptions": nonNegativeIntegerValidation
             },
             {
                 "alignment":    'center', //can edit
@@ -70,11 +67,7 @@ export class WOOpStepRelService {
                 "caption":       lang.SUB_STEP_ORDER,
                 "allowEditing":  (planNumber == 0 && isCurrentRouteRevision),
                 "cssClass":      (planNumber != 0 || !isCurrentRouteRevision) ? 'readonly' : null,
-                "editorOptions": {
-                    "max": 9999999999,
-                    "min": 0,
-                    "format": "#"
-                }
+                "editorOptions": nonNegativeIntegerValidation
             },
             {
                 "alignment":     'center', //can edit
