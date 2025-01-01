@@ -291,12 +291,19 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
-    recordChanged(record: any) {
+    recordChanged(record: GTaskCode) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || (this.record.businessUnit != this.userData.businessUnit);
+        this.readOnly = this.isRecordReadonly();
         if(this.record.dateModified) this.dateModified = new Date(this.record.dateModified);
         else this.dateModified = new Date("");
     }
+
+	isRecordReadonly() : boolean {
+		return this.domain.isViewOnly() 
+			|| (objectIsEmpty(this.record) && !this.domain.isNewRecord()) 
+			|| (this.record.businessUnit != this.userData.businessUnit) 
+			|| this.domain.currentSelectedRecord?.rstatus == 'I';
+	}
 
     dataModified() {
         this.domain.recordEdited = true;
@@ -317,7 +324,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     }
 
     disableTaskCompletion() {
-        return this.domain.viewOnly || !this.record.appliesToDM;
+        return this.readOnly || this.record.appliesToDM != 'T';
     }
 
     headerChanged() {
