@@ -5,6 +5,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.aspect.TrimSpaces;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -17,7 +18,9 @@ public class GCountryCode  extends DomainBase {
 
 
      private long GCountryCodePk;
+    @TrimSpaces
      private String countryCode;
+    @TrimSpaces
      private String countryName;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
