@@ -816,6 +816,10 @@ public class BaseDAO {
         return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
     }
 
+    public String getNoLockWithNewLine() {
+        return getNolockString() + "\n";
+    }
+
     public boolean isMSSQLDatabase() {
         return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
     }

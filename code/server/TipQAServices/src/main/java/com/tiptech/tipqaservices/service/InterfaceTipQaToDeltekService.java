@@ -594,8 +594,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         long logId = interfaceAgentLogDTO.getLogId();
 
-        List<String> serialIds = hostSerialAssignments.stream().map(item -> item.getSerialnum()).collect(Collectors.toList());
-        String uniqueIdentifier = "Serial Assigments - Serial Ids: " + String.join(", ", serialIds);
+        List<String> serialIds = hostSerialAssignments.stream().map(GHostSerialAssignments::getSerialnum).collect(Collectors.toList());
+        String uniqueIdentifier = "Serial Assignments - Serial Ids: " + String.join(", ", serialIds);
         String errorMsg = "";
         String transStatTobeSaved = "";
 
@@ -619,6 +619,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
                     errorMsg = soapResponse.getMessage();
                     logger.error(errorMsg);
+                    interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     break;
                 default:
                     break;
