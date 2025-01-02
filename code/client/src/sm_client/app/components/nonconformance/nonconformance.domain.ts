@@ -195,6 +195,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 	gridStateInfo?: TipPaginatedGridStateInfo;
     ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
+    childNcSaved: boolean = false;
 
     constructor () {
         super();
@@ -267,16 +268,17 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.clearMemoText();
         this.defaultContacts = [];
 		this.initGridStateInfo();
+	    this.childNcSaved = false;
     }
 
 	initGridStateInfo() {
 		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
+				|| !this.previousState?.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
 			this.gridStateInfo = {};
 			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
 			this.gridStateInfo.pageData = new Map<number, any[]>();
-		}
-	}
+    	}
+    }
 
     setPwAdmin (pwadmin: NcPwadmin): void {
         this.pwAdmin = pwadmin;

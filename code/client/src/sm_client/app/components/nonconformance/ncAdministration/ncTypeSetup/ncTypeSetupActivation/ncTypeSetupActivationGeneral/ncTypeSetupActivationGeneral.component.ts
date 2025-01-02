@@ -10,6 +10,9 @@ import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 
 
 @Component({
@@ -26,6 +29,11 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
     messageDialogBoxService: MessageDialogBoxService;
     warningOkAction: Function;
     @ViewChild("generalActivationWarningMess") warningComponent: ElementRef;
+
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
 
     constructor(ncTypeSetupActivationGeneralService: NcTypeSetupActivationGeneralService, ncTypeSetupDomain: NcTypeSetupDomain, 
         ncTypeSetupService: NcTypeSetupService,  public tipSharedService: TipSharedService) {
@@ -286,6 +294,17 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
             hideModal(this.warningComponent.nativeElement);
         };
         action();
+    }
+
+    openLoginIdFindForm(): void {
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+        
+    loginIdFindFormGridClickOK(rows: FindFormLoginIdDTO[]): void {
+        this.domain.ncType.typeAdmin = rows[0].loginId;
+        this.domain.setEditedNcType('typeAdmin', this.domain.ncType.typeAdmin);
     }
 
     cleanup ( eventType, transitionInfo ) {
