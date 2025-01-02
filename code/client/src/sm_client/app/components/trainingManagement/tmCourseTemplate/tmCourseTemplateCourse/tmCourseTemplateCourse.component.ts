@@ -115,8 +115,8 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
             } else {
                 this.memoText = '';
                 this.domain.memoText = "";
-                this.domain.memoTextEdited = false;
             }
+            this.domain.memoTextEdited = false;
         }
     }
 
