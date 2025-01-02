@@ -5032,7 +5032,8 @@ public class CommonCodeMaintService {
             }
             GtCalCriteriahst critHist = gtCalCriteriaSpecificDAO.getSpecCalibrationHist(businessUnits, req.getCritCode(), req.getToolNum());
             if (!isNull(critHist) && isNullorEmpty(req.getUseHist())) {
-                response.setMessage("USE_COMM_HISTORY");
+                response.setMessage("DEACTIVE_RI_SPEC_CRIT_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             } else if (!isNull(critHist) && !isNullorEmpty(req.getUseHist()) && ("T").equals(req.getUseHist())) {
                 String[] excluded = {"gtCalCriteriaPk"};
