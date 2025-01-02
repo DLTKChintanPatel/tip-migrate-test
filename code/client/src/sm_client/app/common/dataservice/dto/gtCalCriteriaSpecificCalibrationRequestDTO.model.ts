@@ -54,5 +54,4 @@ export interface GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO {
     useHist?: string;
     requiredToolsList?: GtCritRequiredTools[];
     active?: boolean;
-    reactivate?: boolean;
 }

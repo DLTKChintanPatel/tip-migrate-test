@@ -7024,7 +7024,7 @@ public class CommonCodeMaintService {
     public GtCalCriteriaSpecificCalibrationResponseDTO deleteGtSpecificCriteria(GtCalCriteriaSpecificCalibrationRequestDTO req) {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        if(req.isReactivate()) {
+        if(req.isActive()) {
             GtCalCriteriahst gtCalCriteriahst = gtCalCriteriaSpecificDAO.getSpecCalibrationHistHighestRevision(businessUnit, req.getCritSn());
             String[] excludedProperties = {"gtCalCriteriahstPk", "gtCalCriteriaPk"};
             GtCalCriteria gtCalCriteria = new GtCalCriteria();

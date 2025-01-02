@@ -200,7 +200,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                 "critSn":       this.domain.selectedListRow.critSn,
                 "critCode":     this.domain.selectedListRow.critCode,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
-                "reactivate":   reactivate
+                "active":       reactivate
             };
             this.specificCalibrationService.deleteSpecificCalibration( params ).subscribe( data => {
                 if ( !lodash.isEmpty(data.message) ) {
