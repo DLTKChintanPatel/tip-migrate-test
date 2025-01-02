@@ -35,8 +35,4 @@ public class GtCommCritResponseDTO extends BaseDTO {
     public void setCommCrit(GtCommCrit commCrit) {
         this.commCrit = commCrit;
     }
-
-    }
-
-    }
 }
