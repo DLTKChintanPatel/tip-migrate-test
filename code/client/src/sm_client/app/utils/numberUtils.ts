@@ -13,7 +13,7 @@ export function removeTrailingZeros(number: number, fractionDigits: number) {
     return number;
 }
 
-export const nonNegativeIntegerValidation = {
+export const positiveIntegerValidation = {
     max: 9999999999,
     min: 1,
     format: "#",
