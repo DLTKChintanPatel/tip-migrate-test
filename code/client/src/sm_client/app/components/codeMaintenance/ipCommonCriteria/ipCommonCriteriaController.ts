@@ -317,7 +317,6 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 }
                 this.ipCommonCriteriaDomain.userAcceptedWarnings = [];
                 this.checkCustomTolerance(true);
-                this.ipCommonCriteriaDomain.isReactivating = false;
             }
         });
     }
@@ -468,6 +467,8 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.length - 1;
                 }
                 this.setRecord( data.critRecord);
+
+                this.ipCommonCriteriaDomain.isReactivating = false;
             }
             return isSuccess;
         } );
