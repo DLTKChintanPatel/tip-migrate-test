@@ -33,7 +33,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import NonconformanceService from '../../nonconformance/nonconformance.service';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
-import { nonNegativeIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
+import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
 
 
@@ -217,7 +217,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "allowEditing": true,
                 "caption":   lang.STEP_ORDER,
                 "dataType":  'number',
-                "editorOptions": nonNegativeIntegerValidation
+                "editorOptions": positiveIntegerValidation
             },
             {
                 "alignment": 'center', //can edit
@@ -231,7 +231,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "allowEditing": true,
                 "caption":   lang.SUB_STEP_ORDER,
                 "dataType":  'number',
-                "editorOptions": nonNegativeIntegerValidation
+                "editorOptions": positiveIntegerValidation
             },
             {
                 "alignment":    'center',
@@ -1958,7 +1958,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "caption":      lang.STEP_ORDER,
             "allowEditing": true,
             "dataType":     'number',
-            "editorOptions": nonNegativeIntegerValidation
+            "editorOptions": positiveIntegerValidation
         },
         {
             "alignment":    'center',
@@ -1972,7 +1972,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "caption":      lang.SUB_STEP_ORDER,
             "allowEditing": true,
             "dataType":     'number',
-            "editorOptions": nonNegativeIntegerValidation
+            "editorOptions": positiveIntegerValidation
         },
         {
             "alignment":    'center',
