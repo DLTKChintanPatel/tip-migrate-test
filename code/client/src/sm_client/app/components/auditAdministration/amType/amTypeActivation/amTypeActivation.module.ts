@@ -6,6 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { amTypeActivationState } from "./amTypeActivation.state";
 import { AmTypeActivationComponent } from "./amTypeActivation.component";
 import { CommonModule } from "@angular/common";
+import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
     imports: [
@@ -13,6 +14,7 @@ import { CommonModule } from "@angular/common";
         TipAttributeDirectivesModule,
         FormsModule,
         NotificationTemplateFindFormModule,
+        LoginIdFindFormModule,
         UIRouterModule.forChild({
             states: [
                 amTypeActivationState

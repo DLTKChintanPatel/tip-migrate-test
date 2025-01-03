@@ -1675,6 +1675,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "numMinValue":             0,
+                "integerLen":              10,
+                "floatLen":                4,
                 "ngBlurEvent":             this.positiveValue.bind(this),
                 "helpdoc_key":             "COMPLAINT_QTY"
             }
@@ -2025,7 +2027,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               35,
+                "maxlength":               240,
                 "helpdoc_key":             "ADDRESS"
             },
             {
@@ -2044,7 +2046,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               35,
+                "maxlength":               240,
                 "helpdoc_key":             "ADDRESS"
             },
             {
@@ -2063,7 +2065,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               35,
+                "maxlength":               240,
                 "helpdoc_key":             "ADDRESS"
             },
             {
@@ -2082,7 +2084,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               35,
+                "maxlength":               240,
                 "helpdoc_key":             "ADDRESS"
             },
             {
@@ -2101,7 +2103,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               25,
+                "maxlength":               60,
                 "helpdoc_key":             "CITY"
             },
             {
@@ -2139,7 +2141,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               30,
+                "maxlength":               60,
                 "helpdoc_key":             "COUNTRY"
             },
             {
@@ -2158,7 +2160,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               100,
+                "maxlength":               240,
                 "helpdoc_key":             "EMAIL_ADDRESS"
             },
             {
@@ -2234,7 +2236,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               20,
+                "maxlength":               60,
                 "helpdoc_key":             "ZIP"
             },
             {
