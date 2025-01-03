@@ -6,6 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { NcTypeSetupActivationGeneral }  from './ncTypeSetupActivationGeneral.component';
 import { ncTypeSetupActivationGeneralState } from './ncTypeSetupActivationGeneral.state';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 
 @NgModule({
@@ -13,6 +14,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     CommonModule,
     FormsModule,
     TipAttributeDirectivesModule,
+    LoginIdFindFormModule,
     UIRouterModule.forChild({
       states: [
         ncTypeSetupActivationGeneralState

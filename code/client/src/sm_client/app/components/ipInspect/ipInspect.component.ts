@@ -262,6 +262,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChildren(TipQaUiComponent) localCreateElementComponentList!: QueryList<TipQaUiComponent>;
     assigned: string[];
 
+    @ViewChild('inspectionProcessCodeGridComponent') inspectionProcessCodeGridComponent: GridComponent;
+
 
 
     constructor(public domain: IpInspectDomain, public ipInspectService: IpInspectService,
@@ -1251,7 +1253,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     openProcessCodeFindFormModal () {
-
         let params = {
             name: "ipInspect"
         }
@@ -1260,23 +1261,19 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.findFormLoaded.processCode = true;
             element.showFindForm(params, true);
         });
-        this.performNextOperation = this.addProcessCodesToInspectionProcessCode;
     }
 
-    processCodeFindFormGridClickOK ( selectedProcessCodeRows ) {
-        this.performNextOperation( selectedProcessCodeRows );
+    async processCodeFindFormGridClickOK ( selectedProcessCodeRows ) {
+        await this.addProcessCodesToInspectionProcessCode( selectedProcessCodeRows );
     }
-
-
-
     removeProcessCode () {
-        let dataGrid = getGridInstance( this.inspectionProcessCodeGridContainer );
+        let dataGrid = this.inspectionProcessCodeGridComponent.getGridInstance();
         let rowKeys = dataGrid.getSelectedRowKeys();
 
         rowKeys.forEach(( row, key ) => {
             $log.info( 'clickDelete row', row );
-            let rIndex = gridGetRowIndexByKey( this.inspectionProcessCodeGridContainer, row );
-            gridDeleteRow( this.inspectionProcessCodeGridContainer, rIndex );
+            let rIndex = dataGrid.getRowIndexByKey(row);
+            dataGrid.deleteRow(rIndex);
         } );
     }
 
