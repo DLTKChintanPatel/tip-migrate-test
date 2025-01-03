@@ -18,10 +18,14 @@
                         <div class="col-md-2 col-sm-6">
                             <label style="float:right">{{vari[0].ADMINISTRATOR}}</label>
                         </div>
-                        <div class="col-md-2 col-sm-6">
-                            <input id="activationAdministrator" type="input" class="form-control" maxlength="8" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.administrator"
-                                (ngModelChange)="dataModified()"
-                                (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:1')" />
+                        <div class="col-md-2 col-sm-6 form-group has-feedback">
+                            <input id="activationAdministrator" type="input" class="form-control" maxlength="8" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.currentBuRecord.administrator" (ngModelChange)="dataModified()"
+                                (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:1')"
+                            />
+                            <span [hidden]="screenIsViewOnly" (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -662,3 +666,5 @@
 
 <tip-notification-template-find-form [lang]="vari[0]" *ngIf="notificationTemplateFindForm.componentLoaded
 "  (onOkClicked)="notificationTemplateGridClickOK($event)"  [moduleType]="'SFE'" [templateDescriptionFromParent]="enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE"  ></tip-notification-template-find-form>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

@@ -1604,7 +1604,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getNcTypeTaskPlanTemplates(): Promise<NcTypeTaskPlanTemplate[]> {
-        this.ncData = this.domain.getNcData();
         let request: NCTypeTaskPLanTemplateRequestDTO = {
             "ncType":           this.ncData.ncType,
             "dispositionCodes": [],
