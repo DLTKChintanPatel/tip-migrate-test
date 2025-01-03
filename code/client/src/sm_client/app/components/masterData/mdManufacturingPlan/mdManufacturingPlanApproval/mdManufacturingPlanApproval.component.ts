@@ -809,5 +809,9 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
             || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
     }
+
+    getApprovedBy(): String {
+        return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
+    }
 }
 
