@@ -442,7 +442,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     populateNotNullableCheckboxData(record) {
         this.domain.dataToConvert.forEach(item => {
-            record[item] = record[item] == 'T' ? 'T' : 'F';
+            record[item] = (record[item] === 'T' || record[item] === true ) ? 'T' : 'F';
         })
         return record;
     }
