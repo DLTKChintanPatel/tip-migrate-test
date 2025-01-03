@@ -1987,7 +1987,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.fromPartSerialModal = false;
             this.domain.partSerialModalParentNc = 0;  
-        } else if (this.domain.previousState) {
+        } else if (this.domain.previousState && !this.domain.childNcNotSaved && !this.domain.childNcSaved) {
             let params = {
                 "ncsn": null,
                 "risn": null,
