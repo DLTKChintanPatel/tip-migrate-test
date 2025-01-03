@@ -7122,22 +7122,12 @@ public class ShopFloorService {
             GUiElements element = customElementDao.getGUiElementOfSpecificRevision(session, elementData.getElementId(), elementData.getRevision());
             if (element != null && "recordAsset".equals(element.getElementType())) {
                 List<SnAssetCustomData> assetCustomData = new ArrayList<>();
-                ObjectMapper mapper = new ObjectMapper();
-                String assetInputType = "assetNumber";
-                if(element.getAttributes() != null) {
-                    Clob clobObject = element.getAttributes();
-                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
-                    JsonNode attributesJson = mapper.readTree(clobString);
-                    if (attributesJson != null) {
-                        assetInputType = attributesJson.get("assetInputType").toString();
-                    }
-                }
-                if(!"undefined".equals(assetInputType)) {
+                if (elementData.getSnCustomDataPk() > 0) {
+                    assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, elementData.getSnCustomDataPk());
+                } else {
                     SnAssetCustomData customData = new SnAssetCustomData();
                     customData.setAssetValue(elementData.getTextValue());
                     assetCustomData.add(customData);
-                } else {
-                    assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, elementData.getSnCustomDataPk());
                 }
                 if(assetCustomData != null && assetCustomData.size() > 0) {
                     assetCustomData = assetCustomData.stream().filter(record -> record.getAssetValue() != null).collect(Collectors.toList());
