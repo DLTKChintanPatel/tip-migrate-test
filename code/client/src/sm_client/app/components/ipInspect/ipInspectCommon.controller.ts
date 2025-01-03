@@ -3501,8 +3501,7 @@ export class IpInspectCommonController extends BaseComponentController {
             }
 
             if ( isProcessCodeExist ) {
-                this.setIpInspectMessage( this.vari[0].DUPLICATE_PROCESS_CODE );
-                this.tipSharedService.messageDialogBoxService.show(this.getIpInspectMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox("DUPLICATE_PROCESS_CODE", this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 for ( let i = 0;i < selectedProcessCodeRows.length;i++ ) {
                     let element = {

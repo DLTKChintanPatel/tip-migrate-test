@@ -9,6 +9,8 @@ import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.co
 import { BusinessUnitActivationService } from "./businessUnitActivation.service";
 import $log from 'hlog';
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import { LoginIdFindFormComponent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
 @Component({
     selector: 'business-unit-activation',
     templateUrl: './businessUnitActivation.html',
@@ -33,6 +35,10 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     this.notificationTemplateFindForm.componentSetter(element);
     }
 
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
 
     constructor(private businessUnitActivationService: BusinessUnitActivationService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
@@ -220,5 +226,16 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
                 break;
         }
         return true;
+    }
+
+    openLoginIdFindForm(): void {
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    loginIdFindFormGridClickOK(rows: FindFormLoginIdDTO[]): void {
+        this.domain.currentBuRecord.administrator = rows[0].loginId;
+        this.dataModified();
     }
 }
