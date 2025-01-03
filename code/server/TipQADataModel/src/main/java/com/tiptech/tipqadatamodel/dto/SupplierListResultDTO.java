@@ -93,6 +93,8 @@ public class SupplierListResultDTO {
     String entidDCageCode;
     String commodityCode;
     private List<CustomDataDTO> additionalFields;
+    private String calibrationSupplier;
+    private String suppressEscalationEmail;
 
     public String getSupplier() {
         return supplier;
@@ -584,4 +586,12 @@ public class SupplierListResultDTO {
     public String getCommodityCode() { return commodityCode; }
 
     public void setCommodityCode(String commodityCode) { this.commodityCode = commodityCode; }
+
+    public String getCalibrationSupplier() { return calibrationSupplier; }
+
+    public void setCalibrationSupplier(String calibrationSupplier) { this.calibrationSupplier = calibrationSupplier; }
+
+    public String getSuppressEscalationEmail() { return suppressEscalationEmail; }
+
+    public void setSuppressEscalationEmail(String suppressEscalationEmail) { this.suppressEscalationEmail = suppressEscalationEmail; }
 }

@@ -6,6 +6,8 @@ import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 
 @Component({
     selector: 'am-type-activation',
@@ -19,6 +21,11 @@ export class AmTypeActivationComponent extends AmTypeCommonController implements
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(element: NotificationTemplateFindFormComponent) {
         this.notificationTemplateFindForm.componentSetter(element);
+    }
+
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
     }
 
     constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
@@ -47,5 +54,16 @@ export class AmTypeActivationComponent extends AmTypeCommonController implements
             this.domain.currentSelectedRecord.amTypeExt[this.templateFindFormDataField] = template.description;
             this.dataChanged();
         }
+    }
+
+    openLoginIdFindForm(): void {
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+    
+    loginIdFindFormGridClickOK(rows: FindFormLoginIdDTO[]): void {
+        this.domain.currentSelectedRecord.typeAdmin = rows[0].loginId;
+        this.dataChanged();
     }
 }

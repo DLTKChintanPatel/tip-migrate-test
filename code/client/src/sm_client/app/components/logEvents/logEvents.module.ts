@@ -35,7 +35,7 @@ import {TipAttributeDirectivesModule} from "../../common/tipAttributeDirectives/
     ],
 
     declarations: [ LogEvents ],
-    entryComponents: []
+    
 })
 
 class LogEventsModule{ }

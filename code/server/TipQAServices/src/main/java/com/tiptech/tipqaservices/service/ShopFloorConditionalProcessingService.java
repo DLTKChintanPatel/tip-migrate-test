@@ -24,10 +24,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.Locale;
 import java.util.HashSet;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "ShopFloorConditionalProcessingService")
 @Scope("singleton")
@@ -160,11 +163,33 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
                 criteriaValueItem = criteriaValueNode.get(0);
                 result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
+            case "workOrderWithOpenNC":
+                criteriaValueItem = criteriaValueNode.get(0);
+                String resultedValue = criteriaValueItem.asText();
+                result = prepareNcCounterQueryForWo("T".equals(resultedValue));
+                break;
             default:
                 break;
         }
 
         return result;
+    }
+
+    public String prepareNcCounterQueryForWo(boolean openNcRequired) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("         (SELECT COUNT (*)\n");
+        sb.append("          FROM NONCONFORM\n");
+        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n");
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
+        sb.append(")\n");
+        if(openNcRequired) {
+            sb.append("  > 0 \n");
+        } else {
+            sb.append("  < 1 \n");
+        }
+        return sb.toString();
     }
 
     private boolean doesHaveOperationRelatedConditions(Set<String> columns) {

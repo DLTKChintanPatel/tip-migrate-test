@@ -30,6 +30,11 @@ import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCusto
 import { viewAllocationsState } from '../temperatureControlledMaterial/viewAllocations/viewAllocations.state';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
+import { ViewChild } from '@angular/core';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { Subscription } from 'rxjs';
+import { PopupAdditionalParamsType } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { AmRecord } from '../../common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -44,7 +49,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
-
+    
     constructor(public name: string, 
         public auditProcessService: AuditProcessService,
         public domain: AuditProcessDomain,
@@ -104,11 +109,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', params);
     }
 
-    setRecord(record) {
-        this.setHeaderInfo(record);
-        this.domain.setSelectedListRow(record);
-        this.domain.setAuditIdentificationParams(record);
-        this.domain.setAuditResultsParams("");
+    async setRecord(record) {
+        await this.setHeaderInfo(record);
+        await this.domain.setSelectedListRow(record);
+        await this.domain.setAuditIdentificationParams(record);
+        await this.domain.setAuditResultsParams("");
     }
 
     lockAuditRecord(amsn: number): Promise<RecordLockStatusDTO> {
@@ -385,12 +390,17 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
         if(isFieldsReadOnly){
             uiLayoutUtils.updateVlidationIconAndFlowOverIconStatus(elementToView, isAdminDrawerElement);
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
     
     getAttachmentSettings(isFieldsReadOnly: boolean) {
@@ -618,6 +628,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -648,7 +659,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
-                    this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
+                    this.updateLockStatus(0, false)
                 }
 
                 return data;
@@ -724,5 +739,34 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     setCaRequired(val) {
         this.domain.caRequired = val;
+    }
+
+    isReocredReadOnly(): boolean {
+        if ( this.domain.lockedByOther || this.domain.isAuditReadOnly
+            || ( this.domain?.getSelectedListRow()?.RStatus == "I")
+            || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit)
+            || (this.domain?.getSelectedListRow()?.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getSelectedListRow().assignedTo, "AM")))
+            || (this.domain?.getSelectedListRow()?.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
+            return true;
+        }
+        return false;
+    }
+
+    openAmPopup(popupId: number, isScreenViewOnly: boolean, amRecord: AmRecord, isRequired: boolean, additionalParams: PopupAdditionalParamsType) : Promise<string> {
+        return new Promise((resolve, reject) => {
+            this.domain.tipPopupComponent.loadComponent().then((element) => {
+                let params = {
+                    popupId: popupId,
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : amRecord.amsn,
+                    record : amRecord,
+                    isRequired : isRequired,
+                    additionalParams: additionalParams ? additionalParams : {}	
+                };
+                element.openTipPopup(params);
+                resolve('');
+             });
+        });
     }
 }

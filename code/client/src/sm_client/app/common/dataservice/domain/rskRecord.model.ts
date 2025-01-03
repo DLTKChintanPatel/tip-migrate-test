@@ -76,4 +76,7 @@ export interface RskRecord extends DomainBase {
     businessUnit?: string;
     revision?: number;
     rskRecordPk?: number;
+
+    //Non DB fields
+    customerName?: string;
 }

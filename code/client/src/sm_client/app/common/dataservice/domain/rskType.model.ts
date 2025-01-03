@@ -250,4 +250,5 @@ export interface RskType extends BaseInterface {
     riskPrioritySpecRatio?: number;
     usingCaTrace?: string;
     nextRunDate?: string;
+    requireCommentOnDateExtended?: string;
 }

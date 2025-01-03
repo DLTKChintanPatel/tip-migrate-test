@@ -556,10 +556,12 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             e.cancel = this.validateGtCritsFromCopyWiz(params).then(data => {
                 if (!lodash.isEmpty(data.message)) {
                     this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_CRITERIA_CODE_NOT_CHANGED'), MESSAGE_DIALOG_BOX.OK);
+                    return Promise.resolve(true);
                 } else {
                     e.newData.validCrit = 'T';
+                    return Promise.resolve(false);
                 }
-            });
+            }).catch(() => Promise.resolve(true));
         };
         gridConfig.stateStoring = this.currentSelectedGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.currentSelectedGridHelper.getToolBarConfig(gridConfig.columns);

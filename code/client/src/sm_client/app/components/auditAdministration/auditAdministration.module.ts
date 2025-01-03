@@ -30,7 +30,7 @@ import { AuditAdministrationComponent } from "./auditAdministration.component";
       ]
   }),
   ],
-  entryComponents: [],
+  
   declarations: [AuditAdministrationComponent],
 })
 class AuditAdministrationModule { }

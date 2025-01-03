@@ -20,7 +20,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
         TmCourseTemplateCourseModule,
     ],
     declarations: [TmCourseTemplate],
-    entryComponents: []
+    
 })
 class TmCourseTemplateModule{}
 export {TmCourseTemplateModule};

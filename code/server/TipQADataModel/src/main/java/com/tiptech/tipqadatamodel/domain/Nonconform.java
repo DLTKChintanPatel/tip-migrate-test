@@ -174,8 +174,8 @@ public class Nonconform  extends DomainBase {
     private String supplierName;
     private Boolean physicalAccountability;
     private String ncProjectDesc;
-
     private String assignedToName;
+    private String customerName;
 
     public String getAssignedToName() {
         return assignedToName;
@@ -1104,6 +1104,14 @@ public class Nonconform  extends DomainBase {
 
     public void setNcProjectDesc(String ncProjectDesc) {
         this.ncProjectDesc = ncProjectDesc;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
     @Override

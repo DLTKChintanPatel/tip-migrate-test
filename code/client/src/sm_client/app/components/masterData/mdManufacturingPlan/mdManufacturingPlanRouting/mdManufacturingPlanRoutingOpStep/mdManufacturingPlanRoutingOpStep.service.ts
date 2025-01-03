@@ -6,6 +6,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { MfgPlanApplyRoutingStepsRequestDTO } from "../../../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model";
 import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
+import { positiveIntegerValidation } from "src/sm_client/app/utils/numberUtils";
 
 @Injectable({
     providedIn: 'root',
@@ -22,10 +23,8 @@ export class MdManufacturingPlanRoutingOpStepService {
             "alignment":     'center',
             "dataField":     'stepOrder',
             "caption":       lang["STEP_ORDER"],
-            "editorOptions": {
-                "max": 9999999999,
-                "min": -9999999999
-            }
+            "dataType":      'number',
+            "editorOptions": positiveIntegerValidation,
         },
         {
 				"id":	'mdManufacturingPlanRoutingOpStepGrid1',
@@ -38,11 +37,8 @@ export class MdManufacturingPlanRoutingOpStepService {
             "alignment":     'center',
             "dataField":     'stepOrderSub',
             "caption":       lang["SUB_STEP_ORDER"],
-            "editorOptions": {
-                "max": 9999999999,
-                "min": 0,
-                "format": "#"
-            }
+            "dataType":      'number',
+            "editorOptions": positiveIntegerValidation
         },
         {
 				"id":	'mdManufacturingPlanRoutingOpStepGrid3',

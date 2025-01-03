@@ -41,7 +41,7 @@ public class GUiLayout extends DomainBase{
             Clob clob = (Clob) obj[i++];
             this.layout = clob;
         }else {
-            this.layout = org.hibernate.Hibernate.getLobCreator(session).createClob((String) obj[i++]);
+            this.layout = session.getLobHelper().createClob((String) obj[i++]);
         }
         this.typeRev = ((BigDecimal) obj[i]).longValue();
         this.gUiLayoutId.setScreenName(this.screenName);

@@ -15,8 +15,7 @@ import { SpecInstComponent } from "./specInstComponent.component";
         SpecInstWithDataSegmentsModule
     ],
     declarations: [SpecInstComponent],
-    exports: [SpecInstComponent],
-    entryComponents: [SpecInstWithNoDataSegmentComponent, SpecInstWithDataSegmentsComponent]
+    exports: [SpecInstComponent]
 
     
 })

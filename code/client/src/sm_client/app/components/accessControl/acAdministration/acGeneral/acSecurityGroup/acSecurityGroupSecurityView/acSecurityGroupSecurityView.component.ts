@@ -1,9 +1,8 @@
-// LINT_TAG B399D824F250384367D111A5E6508CE9449BAD4199CA85E3833A1E6EB7567DDA
 'use strict';
-
+import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import BaseComponentController from "../../../../../baseComponent.controller";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupSecurityViewService } from "./acSecurityGroupSecurityView.service";
 import { UIRouter } from '@uirouter/core';
@@ -11,9 +10,6 @@ import { TipSharedService } from "../../../../../../sharedTools/tipSharedService
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { GSetupDTO } from "../../../../../../common/dataservice/dto/gSetupDTO.model";
-import { map } from "rxjs/operators";
-
-//import $log from 'hlog';
 
 @Component({
     selector: 'ac-security-group-security-view',
@@ -48,10 +44,6 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
 
         let self = this;
 
-        // $scope.$on('RECORD_CHANGED', function( event ){
-        //     self.record = angular.copy(self.domain.currentSelectedRecord);
-        // });
-
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             self.createRecord();
         });
@@ -64,25 +56,6 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if ( self.domain.recordEdited && transition.from().name == 'app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview') {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-        
-        });
-
-        // $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
-        //     if ( self.domain.recordEdited ) {
-        //         event.preventDefault();
-        //         let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-        //         self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-        //     }
-        //     // transitionTo() promise will be rejected with
-        //     // a 'transition prevented' error
-        // } );
     }
 
     ngOnDestroy(): void {
@@ -136,5 +109,15 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
             "allowShowSqlForReport":       "F",
             "allowDenyRskType":            "D"
         };
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
     }
 }

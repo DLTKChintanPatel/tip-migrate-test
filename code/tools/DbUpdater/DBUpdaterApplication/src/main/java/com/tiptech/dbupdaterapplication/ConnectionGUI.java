@@ -38,7 +38,7 @@ public class ConnectionGUI extends JFrame {
     public ConnectionGUI(String title) {
         setTitle(title);
         isNewDatabase = "create new database".equalsIgnoreCase(title);
-        URL iconURL = getClass().getResource("/Images/TIPQA.png");
+        URL iconURL = getClass().getResource("/Images/DeltekTip.png");
         if(iconURL != null) {
             ImageIcon icon = new ImageIcon(iconURL);
             setIconImage(icon.getImage());

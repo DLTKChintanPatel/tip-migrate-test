@@ -9,10 +9,11 @@ import { AngularDataService } from "../../../../common/dataservice/angularDataSe
 import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../../../utils/dateUtils";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
-import BaseComponentController from "../../../baseComponent.controller";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { MdRoutingDomain } from "../mdRouting.domain";
 import { MassUpdateWorkOrderComponent } from "../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component";
 import { MdRoutingRouteService } from "./mdRoutingRoute.service";
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
     selector: 'md-routing-route',
@@ -28,12 +29,13 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
     oldRouteCode: any;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
     isBUOracleERPIntegrated: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
 
     constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
-        // this.$stateParams = $stateParams;
-           this.angularDataService = angularDataService;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingRouteService = mdRoutingRouteService;
         this.vari = this.angularDataService.returnLanguage();
@@ -90,13 +92,6 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
             self.validateRecord();
-        });
-       
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (self.domain.recordEdited) {
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                showModal("#generalRoutingOpWarningModal");
-            }
         });
 
         this.appyMenuAccess();
@@ -234,6 +229,26 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
 
     openMassUpdate() {
         this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }
 

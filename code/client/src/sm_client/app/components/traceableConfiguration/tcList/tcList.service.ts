@@ -1,8 +1,5 @@
-// LINT_TAG 32A936D37E760869D30F109857A812100AD0AF47A61E672E9888F708C841E386
 'use strict';
-
 import { Injectable } from "@angular/core";
-import angular from "angular";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ConfigHistReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/configHistReportRequestDTO.model";
@@ -14,6 +11,9 @@ import { TcMassApproveRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TcMassCompleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassCompleteRequestDTO.model";
 import { TraceableConfigurationSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableConfigurationSetupRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { Observable } from "rxjs";
+import { TcLowerLevelListsForMassCompleteResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcLowerLevelListsForMassCompleteResponseDTO.model";
 @Injectable({
     providedIn: 'root' 
 })
@@ -334,8 +334,12 @@ export class DocumentViewerQueryService {
        return this.angularDataService.massCompleteTc(params).pipe(map(response => response.body));
     }
 
-    getLowerLevelListByUlsnList (params: TcLowerLevelListsForMassCompleteRequestDTO ) {
+    getLowerLevelListByUlsnList (params: TcLowerLevelListsForMassCompleteRequestDTO ): Observable<TcLowerLevelListsForMassCompleteResponseDTO> {
        return this.angularDataService.getLowerLevelListByUlsnList(params).pipe(map(response => response.body));
+    }
+
+    recordLockStatus(params: RecordLockingRequestDTO){
+        return this.angularDataService.recordLockStatus(params).pipe(map(response => response.body));
     }
 
 }

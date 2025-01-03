@@ -1,5 +1,5 @@
 import { DxDataGridComponent } from "devextreme-angular";
-import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
+import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoLoadPanelComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent,
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent,
@@ -7,8 +7,8 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
     EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
-import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
-import DevExpress from "devextreme";
+import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
+import { GridHelper } from "./gridHelper.util";
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
     id?: string;
@@ -70,6 +70,13 @@ export type PagingConfig = {
     pageSize?: DxoPagingComponent["pageSize"]
  
 }
+
+export type GridLoadingPanelConfig = {
+    showIndicator?: DxoLoadPanelComponent["showIndicator"];
+    showPane?: DxoLoadPanelComponent["showPane"];
+    text?: DxoLoadPanelComponent["text"];
+}
+
 export type ScrollingConfig = {
     mode?: DxoScrollingComponent["mode"];
     showScrollbar?: DxoScrollingComponent["showScrollbar"];
@@ -115,6 +122,7 @@ export type TipGridConfig<TRowData> = {
     pager?: DxDataGridComponent["pager"];
     remoteOperations?: DxDataGridComponent["remoteOperations"];
     columnMinWidth?: DxDataGridComponent["columnMinWidth"];
+   // summary?: DxDataGridComponent['summary'];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
@@ -159,11 +167,37 @@ export type TipGridConfig<TRowData> = {
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
-    masterDetail?: MasterDetailConfig
+    masterDetail?: MasterDetailConfig,
+    loadPanel?: GridLoadingPanelConfig,
     // preLoadEnabled?: PreLoadEnabled
 }
 
 export type TipGridDropdownDTO = {
     "key": string,
     "value": string
+}
+
+export type TipGridRowCickTrackerType = {
+	"clickTimerId"?: number,
+	"lastRowClickedId"?: number,
+}
+
+export type TipGridConfigPreparationParams = {
+	"dataSource": any, 
+	"gridContainer"?: string, 
+	"gridHelper"?: GridHelper,
+	"isListGrid"?: boolean,
+	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
+}
+
+export type TipPaginatedGridStateInfo = {
+	"currentPageIndex"?: number,
+    "pageSize"?: number,
+    "pageCount"?: number,
+    "totalCount"?: number,
+	"pageData"?: Map<number, any[]>,
+	"selectedRowIndexesInPage"?: Map<number, number[]>,
+	"selectedHeaderRowPageIndex"?: number,
+	"selectedHeaderRowIndex"?: number,
+	"shouldUpdateSelectionOnNextLoad"?: boolean,
 }

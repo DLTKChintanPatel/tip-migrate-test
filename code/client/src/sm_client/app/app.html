@@ -11,12 +11,13 @@
     <div class="app">
         <dx-load-panel
             #loadPanel
-            shadingColor="rgba(0,0,0,0.4)"
+            [(shadingColor)]="angularDataService.shadingColor"
             [(visible)]="angularDataService.loadingVisible"
-            [showIndicator]="true"
-            [showPane]="true"
-            [shading]="true"
-            [hideOnOutsideClick]="false">
+            [(showIndicator)]="angularDataService.showIndicator"
+            [(showPane)]="angularDataService.showPane"
+            [(shading)]="angularDataService.shading"
+            [hideOnOutsideClick]="false"
+            [(message)]="angularDataService.messageOfLoad">
         </dx-load-panel>
     </div>
     <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
@@ -24,24 +25,43 @@
         <div class="page-header-inner ng-scope" *ngIf="userData">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
-                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler" (click)="sideBarToggle()">
+                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler header-icon" (click)="sideBarToggle()">
                     <span class="glyphicon glyphicon-menu-hamburger" title="{{vari?.[0]?.MAIN_MENU}}" ></span>
                 </a>
-
-                <a uiSref="app.documentviewer.documentviewerquery">
+                <span >
+                    <img  src="images/workflow.png" title="Workflow"/>
+                </span>
+            
+                 <div class="dropdown module-dropdown">
+                    <div  data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
+                        id="dropdownAnchor">
+                        <a >{{tabWorkFlow == 'TIPQA' ? 'TIPQA' : 'TIPSFE' }}
+                            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer"><i class="glyphicon glyphicon-chevron-down workflow-dropdown-arrow"></i></span>
+                        </a>
+                  </div>
+                <ul class="dropdown-menu" *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
+                    <li [hidden]="tabWorkFlow === 'TIPQA'">
+                        <a (click)="switchApplication()">TIPQA</a>
+                    </li>
+                    <li [hidden]="tabWorkFlow === 'SFE'">
+                        <a (click)="switchApplication()">TIPSFE</a>
+                    </li>
+                 </ul>
+                </div>
+                <a uiSref="app.documentviewer.documentviewerquery" class="header-icon">
                     <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari?.[0]?.DOCUMENT_VIEWER}}" ></span>
                 </a>
-                <a   data-toggle="modal" (click)="showBusinessUnitInfo()">
+                <a   data-toggle="modal" (click)="showBusinessUnitInfo()" class="header-icon">
                     <span class="glyphicon glyphicon-info-sign" title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}" style="color: white;" ></span>
                 </a>
-                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" >
+                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" class="header-icon" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vari?.[0]?.DASHBOARD}}"> </span>
                 </a>
                 <!-- <a uiSref="app.transfer({'workFlow': tabWorkFlow})" target="_blank"> -->
-                <a (click)="launchNewTab()">
+                <a (click)="launchNewTab()" class="header-icon">
                     <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
-                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'">
+                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'" class="header-icon">
                     <span class="glyphicon glyphicon-time" title="{{vari?.[0]?.CLOCK_ON_OFF}}"></span>
                 </a>
             </div>
@@ -60,25 +80,6 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
-                <span class="logo-title"><b>{{vari?.[0]?.WORKFLOW_SELECT}}</b></span>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <a (click)="switchApplication('TIPQA')" >
-                    <img *ngIf="userData.moduleId == 'TIPQA'" src="images/logo_mine.png" alt="logo" class="logo-default" />
-                    <span class="logo-title" title="{{vari?.[0]?.QUALITY_MANAGEMENT_SOLUTION}}">
-                        <b>TIPQA</b></span>
-                </a>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <a (click)="switchApplication('SFE')" >
-                    <img *ngIf="userData.moduleId == 'SFE'" src="images/logo_mine.png" alt="logo" class="logo-default" />
-                    <span class="logo-title" title="{{vari?.[0]?.SHOP_FLOOR_EXECUTION}}">
-                        <b>TIPSFE</b></span>
-                </a>
-                <span *ngIf="companyName"><b>| {{companyName}}</b></span>
-                <a class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span></span>
-                </a>
-            </span>
             <!-- END RESPONSIVE MENU TOGGLER -->
             <!-- BEGIN TOP NAVIGATION MENU -->
             <div class="top-menu" id="topNavMenu">
@@ -86,15 +87,19 @@
                     <!-- BEGIN NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <div class="header-user-info">{{userData.firstName}} {{userData.lastName}} | {{userData.vendorName}} - {{userData.restrictSupplier}}
-                            | {{userData.businessUnit}}</div>
+                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
+                            <span *ngIf="(userData.firstName != null && userData.firstName != '') || (userData.lastName != null && userData.lastName != '')">
+                                | {{userData.firstName}} {{userData.lastName}}</span> 
+                            <span *ngIf="userData.restrictSupplier">| {{userData.vendorName}} - {{userData.restrictSupplier}}</span>
+                            </div>
                     </li>
                     <!-- END NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-user">
+                       
                         <a  class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
                             id="dropdownAnchor">
-                            <i class="icon-settings icon-dark"></i>
+                            <i class="glyphicon glyphicon-chevron-down arrow-down"></i>
                             <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
                             <span class="username username-hide-on-mobile"> Nick </span>
                             <i class="fa fa-angle-down"></i-->
@@ -105,10 +110,7 @@
                                 <a   (click)="openAboutModal()">{{vari?.[0]?.ABOUT}}</a>
                             </li>
                             <li>
-                                <a   (click)="openApplicationHelp()">{{vari?.[0]?.APPLICATION_HELP}}</a>
-                            </li>
-                            <li>
-                                <a data-toggle="modal" (click)="initiateChangeBU()">{{vari?.[0]?.CHANGE_BUSINESS_UNIT}}</a>
+                                <a   (click)="openResourceCenter()">{{vari?.[0]?.RESOURCE_CENTER}}</a>
                             </li>
 
                             <li>
@@ -148,7 +150,7 @@
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
-        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar" *ngIf="userData">
+        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed;" id="stickySidebar" *ngIf="userData">
             <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" >
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
@@ -189,7 +191,7 @@
 
                      <!-- <li class="nav-item" *ngIf="userData.moduleId == enums.MODULE_NAME.SFE"> -->
                     <!-- Master Data is Global -->
-                    <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && hasModuleAccess('MD')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('MD')">
                         <a (click)="megaMenu('MASTER_DATA', 'images/icons/favorites.png')" id="masterDataMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Master Data">
@@ -222,7 +224,7 @@
 
 
 
-                    <li class="nav-item side_Menu" *ngIf="(!userData.restrictSupplier && hasModuleAccess('AC') && userData.licenseInfo.ac)">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AC')">
                         <a (click)="megaMenu('AC', 'images/icons/access_control.png')" id="acMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
@@ -232,7 +234,7 @@
                     </li>
 
                     <!-- TODO: Need to remove true condition from ng-if after APQ module completion -->
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('APQ') && userData.licenseInfo.apq && isAPQEnabled && showModuleToUser('APQ'))">
+                    <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('APQ') && showModuleToUser('APQ'))">
                         <a (click)="megaMenu('APQ', 'images/icons/adv_product_quality.png')" id="apqMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/adv_product_quality.png" title="Adv. Product Quality">
@@ -241,8 +243,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item side_Menu"
-                        *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('AM') && userData.licenseInfo.am && isAMEnabled && showModuleToUser('AM')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AM') && showModuleToUser('AM')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
                         <!-- <a uiSref="app.auditprocess.auditlist"> -->
@@ -252,7 +253,7 @@
                             <span class="title">{{vari?.[0]?.AM}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('CM') && userData.licenseInfo.cm && isCMEnabled && showModuleToUser('CM'))">
+                    <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('CM') && showModuleToUser('CM'))">
                         <a (click)="megaMenu('CM', 'images/icons/change_management.png')" id="cmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/change_management.png" title="Change Management">
@@ -260,8 +261,7 @@
                             <span class="title">{{vari?.[0]?.CHANGE_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item side_Menu"
-                        *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('CA') && userData.licenseInfo.ca && isCAEnabled && showModuleToUser('CA')">
+                    <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('CA') && showModuleToUser('CA')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
                         <!-- <a uiSref="app.correctiveaction.calist"> -->
@@ -271,7 +271,7 @@
                             <span class="title">{{vari?.[0]?.CA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('CH') && userData.licenseInfo.ch && isCHEnabled && showModuleToUser('CH')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('CH') && showModuleToUser('CH')">
                         <a (click)="megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
@@ -279,7 +279,7 @@
                             <span class="title">{{vari?.[0]?.COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('DM') && userData.licenseInfo.dm && isDMEnabled && showModuleToUser('DM')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('DM') && showModuleToUser('DM')">
                         <a (click)="megaMenu('DM', 'images/icons/document_management.png')" id="dmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
@@ -287,7 +287,7 @@
                             <span class="title">{{vari?.[0]?.DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('FME') && userData.licenseInfo.fme && isFMEEnabled && showModuleToUser('FME')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('FME') && showModuleToUser('FME')">
                         <a (click)="megaMenu('FME', 'images/icons/failure_mode_effects.png')" id="fmeMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
@@ -295,8 +295,8 @@
                             <span class="title">{{vari?.[0]?.FAILURE_MODE_EFFECTS}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': userData.restrictSupplier}"
-                        *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && userData.licenseInfo.gt && isGTEnabled && !disableGT && showModuleToUser('GT')">
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && 
+                        userData.licenseInfo.gt && isGTEnabled && !disableGT && !userData.restrictSupplier && showModuleToUser('GT')">
                         <a (click)="megaMenu('GT', 'images/icons/gage_tool.png')" id="gtMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
@@ -304,7 +304,7 @@
                             <span class="title">{{vari?.[0]?.GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('IP') && userData.licenseInfo.ip && isIPEnabled && showModuleToUser('IP')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('IP') && showModuleToUser('IP')">
                         <a (click)="megaMenu('IP', 'images/icons/ip_inspection.png')" id="ipMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
@@ -312,7 +312,7 @@
                             <span class="title">{{vari?.[0]?.IN_PROCESS_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('NC') && userData.licenseInfo.nc && isNCEnabled && showModuleToUser('NC')" id="ncMenu">
+                    <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('NC') && showModuleToUser('NC')" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
                         <!-- <a uiSref="app.nonconformance.nclist"> -->
@@ -322,8 +322,7 @@
                             <span class="title">{{vari?.[0]?.NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': !userData.restrictSupplier}"
-                        *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RI') && userData.licenseInfo.ri && isRIEnabled && showModuleToUser('RI')">
+                    <li class="nav-item side_Menu" *ngIf="userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
                         <!-- <a uiSref="app.sourceinspection.sourcelist"> -->
@@ -333,8 +332,7 @@
                             <span class="title">{{vari?.[0]?.SI}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': userData.restrictSupplier}"
-                        *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RI') && userData.licenseInfo.ri &&  isRIEnabled && showModuleToUser('RI')">
+                    <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="{{vari?.[0]?.RECEIVING_INSPECTION}}">
@@ -342,7 +340,7 @@
                             <span class="title">{{vari?.[0]?.RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RSK') && userData.licenseInfo.rsk &&  isRSKEnabled && showModuleToUser('RSK')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('RSK') && showModuleToUser('RSK')">
                         <a (click)="megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/Risk_Management.png" title="{{vari?.[0]?.RISK_MANAGEMENT}}">
@@ -350,7 +348,7 @@
                             <span class="title">{{vari?.[0]?.RISK_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('SN') && userData.licenseInfo.sn && isSNEnabled && showModuleToUser('SN')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SN') && showModuleToUser('SN')">
                         <a (click)="megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
@@ -358,7 +356,7 @@
                             <span class="title">{{vari?.[0]?.SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('SPC') && userData.licenseInfo.spc && isSPCEnabled && showModuleToUser('SPC')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SPC') && showModuleToUser('SPC')">
                         <a (click)="megaMenu('SPC', 'images/icons/statistical_process_control.png')" id="spcMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
@@ -367,7 +365,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('SM') && userData.licenseInfo.sm && showModuleToUser('SM')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SM') && showModuleToUser('SM')">
                         <a (click)="megaMenu('SM', 'images/icons/supplier_management.png')" id="smMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
@@ -375,8 +373,7 @@
                             <span class="title">{{vari?.[0]?.SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu"
-                        *ngIf="hasModuleAccess('TCM') && userData && userData.licenseInfo.tcm && isTCMEnabled && userData.businessUnitObj && userData.businessUnitObj.buIsMasterBu != 'T' && showModuleToUser('TCM')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TCM') && showModuleToUser('TCM')">
                         <a (click)="megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
@@ -384,7 +381,7 @@
                             <span class="title">{{vari?.[0]?.TEMPERATURE_CONTROLLED_MATERIAL}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('TM') && userData.licenseInfo.tm && isTMEnabled && showModuleToUser('TM')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TM') && showModuleToUser('TM')">
                         <a (click)="megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
@@ -420,7 +417,7 @@
                                 <ng-container *ngFor="let fm of selectedFavoriteMenu">
                                     <li class="nav-item side_Menu" *ngIf="fm.isAMIAccess">
                                         <a (click)="updateDocumentTitle(fm);isAccessForMenuItem(fm)">
-                                            <span class="title">{{fm.name}} </span>
+                                            <span class="title">{{fm.moduleName}}: {{fm.name}} </span>
                                         </a>
                                     </li>
                                 </ng-container>
@@ -495,12 +492,6 @@
         </div>
     </div>
 
-    <div class="page-footer navbar-fixed-bottom ng-scope">
-        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. &copy; 2023 TIP Technologies, Inc. </div>
-        <div class="scroll-to-top">
-            <i class="icon-arrow-up"></i>
-        </div>
-    </div>
 </div>
 
 <!-- Manage Favorites model -->
@@ -520,7 +511,7 @@
                             <ul>
                                 <ng-container *ngFor="let fm of selectedFavoriteMenu">
                                     <li *ngIf="fm.isAMIAccess">
-                                        <a data-dismiss="modal" class="nav-link nav-toggle" (click)="isAccessForMenuItem(fm)"  > {{fm.name}} </a>
+                                        <a data-dismiss="modal" class="nav-link nav-toggle" (click)="isAccessForMenuItem(fm)"  >{{fm.moduleName}}: {{fm.name}} </a>
                                     </li>
                                   </ng-container>
                             </ul>
@@ -587,21 +578,6 @@
             </div>
             <div class="modal-footer">
                 <button id='appButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}" ><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Permission warning model -->
-<div class="modal2" id="warningMessageWorkflowSwitch" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='appButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}" (click)="switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.YES : ''}}</div></button>
-                <button id='appButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.NO : ''}}"><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.NO : '' }}</div></button>
             </div>
         </div>
     </div>

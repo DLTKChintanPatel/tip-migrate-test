@@ -129,32 +129,7 @@
                 </fieldset>
             </div>
         </div>
-        <div class="fixed-footer-button" ng-show="!isCaViewOnly">
-            <!-- <div class="div-display-inline">
-                <button id='caIdentificationButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="saveData()" *ngIf="!isCaViewOnly">{{vari[0].SAVE}}</button>
-            </div> -->
-            <!-- <div class="div-display-inline">
-                <button id='caIdentificationButton8' class="btn btn-primary btn-md" type="button" name="button" (click)="clickCancel()" *ngIf="!isCaViewOnly">{{vari[0].CANCEL}}</button>
-            </div> -->
-            <!-- <div class="div-display-inline">
-                <button id='caIdentificationButton9' class="btn btn-primary btn-md" type="button" name="button" ng-show="caPwadmin.alwReassign && !isFromCaUIConfig" (click)="reassignCaPrompt()">{{vari[0].REASSIGN}}</button>
-            </div> -->
-            <!--div class="div-display-inline">
-                <button id='caIdentificationButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="processToWCA()" *ngIf="caPwadmin.allowProcNew == 'T' && !isCaViewOnly">{{vari[0].PROCESS}}</button>
-            </div-->
-        </div>
         <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
-        <!-- <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="isFromCaUIConfig"></div> -->
-        <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig && userData.isWebAdmin && caTypeDomain && !caTypeDomain.isScreenReadOnly">
-            <div class="div-display-inline">
-                <button id='caIdentificationButton11' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
-        <!-- <div class="fixed-footer-button" ng-show="isCaViewOnly && !isFromCaUIConfig && caPwadmin.alwReassign">
-                <div class="div-display-inline">
-                    <button id='caIdentificationButton12' class="btn btn-primary btn-md" type="button" name="button" (click)="reassignCaPrompt()">{{vari[0].REASSIGN}}</button>
-                </div>
-            </div> -->
     </div>
 </div>
 
@@ -311,10 +286,10 @@
 
 <ng-template #linkedDocumentViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.data.modLinkNum}}
-        <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        {{options.data.modLinkSn > 0 ? options.data.modLinkSn : null}}
+        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkNum" class="fa fa-external-link pull-right cell-external-link"
+        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link pull-right cell-external-link"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -322,11 +297,11 @@
 <ng-template #linkedDocumentEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" >
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLinkedDocumentNumberChanged($event, options)" >
         </dx-text-box>
-        <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkNum" class="fa fa-external-link pull-right cell-external-link"
+        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link pull-right cell-external-link"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -370,5 +345,3 @@
 <tip-complaint-find-form [lang]="vari[0]" *ngIf="complaintFindForm.componentLoaded" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
 <tip-audit-find-form [lang]="vari[0]" *ngIf="auditFindForm.componentLoaded" (onOkClicked)="auditFindFormGridClickOK($event)"></tip-audit-find-form>
 <tip-change-management-find-form [lang]="vari[0]" *ngIf="changeManagementFindForm.componentLoaded" (onOkClicked)="changeManagementFindFormGridClickOK($event)"></tip-change-management-find-form>
-
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.reassign"></tipreassigneefindform> -->

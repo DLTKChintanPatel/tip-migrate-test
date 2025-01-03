@@ -28,7 +28,7 @@ import { LocationCodeBinLocationModule } from "./locationCodeBinLocation/locatio
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ LocationCode ],
-  entryComponents: []
+  
 })
 class LocationCodeModule { }
 

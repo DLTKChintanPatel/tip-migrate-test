@@ -18,7 +18,6 @@ public class RskListResultDTO extends RskRecord {
     private String assignedToName;
     private String authorName;
     private String partDescription;
-    private String customerName;
     private String supplierName;
     private Boolean isRskViewOnly;
     private List<CustomDataDTO> additionalFields;
@@ -228,14 +227,6 @@ public class RskListResultDTO extends RskRecord {
 
     public void setPartDescription(String partDescription) {
         this.partDescription = partDescription;
-    }
-
-    public String getCustomerName() {
-        return customerName;
-    }
-
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
     }
 
     public String getSupplierName() {

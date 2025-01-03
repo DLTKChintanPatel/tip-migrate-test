@@ -148,7 +148,30 @@ public class RiNumResult  extends DomainBase {
     public String getAttribute() {
         return this.attribute;
     }
-    
+
+    @Override
+    public String toString() {
+        return "RiNumResult{" +
+                "riNumResultPk=" + riNumResultPk +
+                ", risn=" + risn +
+                ", numResultSn=" + numResultSn +
+                ", critCode='" + critCode + '\'' +
+                ", measure=" + measure +
+                ", RStatus='" + RStatus + '\'' +
+                ", critType='" + critType + '\'' +
+                ", critSn=" + critSn +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", serialNum='" + serialNum + '\'' +
+                ", piece='" + piece + '\'' +
+                ", attribute='" + attribute + '\'' +
+                ", measurementType='" + measurementType + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", actionCode='" + actionCode + '\'' +
+                ", findingCode='" + findingCode + '\'' +
+                '}';
+    }
+
     public void setAttribute(String attribute) {
         this.attribute = attribute;
     }

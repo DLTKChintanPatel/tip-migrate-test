@@ -1,13 +1,13 @@
 package com.tiptech.tipqaweb.security;
 
-import javax.servlet.http.HttpServletResponseWrapper;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponseWrapper;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintWriter;
 import  java.io.IOException;
 import java.io.OutputStreamWriter;
-import javax.servlet.WriteListener;
+import jakarta.servlet.WriteListener;
 
 public class MyResponseWrapper extends  HttpServletResponseWrapper{
 

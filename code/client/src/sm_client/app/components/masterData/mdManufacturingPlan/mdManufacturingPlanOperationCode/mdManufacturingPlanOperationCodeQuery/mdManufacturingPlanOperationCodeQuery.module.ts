@@ -16,7 +16,7 @@ import { mdManufacturingPlanOperationCodeQueryState } from "./mdManufacturingPla
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class MdManufacturingPlanOperationCodeQueryModule { }
 

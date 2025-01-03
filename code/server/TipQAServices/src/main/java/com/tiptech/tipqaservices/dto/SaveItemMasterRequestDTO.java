@@ -9,6 +9,8 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 
+import java.util.Map;
+
 /**
  *
  * @author Dhaivat
@@ -18,6 +20,7 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
     private boolean isUpdating;
     private boolean isCreating;
     private boolean isActivate;
+    private Map<String, String> loadOptions;
     
 
     public ItemMasterDTO getgItemMaster() {

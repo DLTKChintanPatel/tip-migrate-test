@@ -37,7 +37,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -520,7 +520,7 @@ public class NcTypeDAO extends BaseDAO {
     }
     
     public List<NcTypeExtDTO> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom,
-                                                 String typeSrClass, List<String> viewAllowedNcTypes) throws Exception {
+                                                 String typeSrClass, List<String> viewAllowedNcTypes, String typeCode) throws Exception {
         List<NcType> NcTypesForNc = null;
         
         try {
@@ -532,6 +532,9 @@ public class NcTypeDAO extends BaseDAO {
 
             predicates.add(builder.in(root.get("typeCode")).value(ncTypesToCreate));
             predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+            if(typeCode != null && !("".equals(typeCode))) {
+                predicates.add(builder.equal(root.get("typeCode"), typeCode));
+            }
             if(!isNull(viewAllowedNcTypes)) {
                 predicates.add(builder.in(root.get("typeCode")).value(viewAllowedNcTypes));
             }

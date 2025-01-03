@@ -83,6 +83,7 @@ export interface RICriteriaRecordDTO {
     critIs100PctRequired?: string;
     accountability?: string;
     standardDeviation?: number;
+	mean?: number;
 
     // UI related fields
     isNewCriteriaRow?: boolean;

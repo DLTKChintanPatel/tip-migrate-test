@@ -21,7 +21,7 @@ import { factoryCodeState } from './factoryCode.state';
         FactoryCodeListModule
     ],
     declarations: [FactoryCode],
-    entryComponents: [],
+    
 })
 
 class FactoryCodeModule { }

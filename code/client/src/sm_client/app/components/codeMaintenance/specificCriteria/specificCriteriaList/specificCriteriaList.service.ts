@@ -373,6 +373,18 @@ export class SpecificCriteriaListService {
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
+			{
+				"id":	'specificCriteriaListGridMethod',
+                "alignment": 'center',
+                "dataField": 'method',
+                "caption":   lang['METHOD']
+            },
+			{
+				"id":	'specificCriteriaListGridPercentQty',
+                "alignment": 'center',
+                "dataField": 'percentQty',
+                "caption":   lang['QUANTITY_OR_PERCENTAGE']
+            },
         ];
         return columns;
     }

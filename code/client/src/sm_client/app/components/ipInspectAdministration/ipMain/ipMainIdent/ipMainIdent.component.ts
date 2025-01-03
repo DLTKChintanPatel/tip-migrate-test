@@ -803,7 +803,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             }
         }
         if (add > 0) {
-            let warningMessage = this.getVariMessage(rowData[0].message); // to do
+            let warningMessage = this.getVariMessage("DUPLICATE_PROCESS_CODE"); // to do
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let element = {
