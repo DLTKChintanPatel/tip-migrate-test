@@ -1930,13 +1930,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
     getIPType(findType: string): IpType {
-        for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
-            let ipType = this.domain.ipTypes[i];
-            if ( ipType.typeCode === findType ) {
-                return ipType;
-            }
-        }
-        return null;
+        return this.domain.ipTypes.find(ipType => ipType.typeCode === findType);
     }
 
     doSkipLot() {

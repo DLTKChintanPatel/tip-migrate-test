@@ -46,6 +46,7 @@ import { PartCriticalityFindFormComponent } from '../common/findFormAngular/part
 import { ProductGroupFindFormComponent } from '../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
 import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -101,7 +102,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     flagChange: boolean;
     lockedSn: number;
     ncPwAdmin: any;
-    ipSetup: any;
+    ipSetup: IpSetup;
     isShopFloorIP: boolean;
     queryCheckBoxData: any;
     allSelectedListRows: any[];

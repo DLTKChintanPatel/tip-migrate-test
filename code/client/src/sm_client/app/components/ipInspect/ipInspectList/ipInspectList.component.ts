@@ -30,6 +30,7 @@ import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     templateUrl: './ipInspectList.html',
@@ -224,7 +225,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             })
         }
 
-        this.checkRecordLockStatusForRefreshingList(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex].ipsn);
+        if(!listNullOrEmpty(this.domain.currentIpGridResults)) {
+            this.checkRecordLockStatusForRefreshingList(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex].ipsn);
+        }
     }
 
     ngOnDestroy(): void {
