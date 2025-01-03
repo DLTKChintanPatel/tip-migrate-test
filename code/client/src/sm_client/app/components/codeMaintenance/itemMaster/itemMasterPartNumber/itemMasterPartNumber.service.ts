@@ -3,9 +3,6 @@ import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {
-    GetItemMasterUiConfigRequestDTO
-} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 import {CustomDataSaveRequestDTO} from "../../../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import {
@@ -19,6 +16,7 @@ import {
     SaveUpdateIntervalControlRequestDTO
 } from "../../../../common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
 import {GetCommodityCodesRequestDTO} from "../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model";
+import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',
@@ -71,12 +69,6 @@ export class ItemMasterPartNumberService {
         );
     }
 
-    getItemMasterUiConfig(params: GetItemMasterUiConfigRequestDTO) {
-        return this.angularDataService.getItemMasterUiConfig(params).pipe(
-            map(response => response.body)
-        );
-    }
-
     saveUpdateIntervalControl(params: SaveUpdateIntervalControlRequestDTO) {
         return this.angularDataService.saveUpdateIntervalControl(params).pipe(
             map(response => response.body)
@@ -97,5 +89,76 @@ export class ItemMasterPartNumberService {
         return this.angularDataService.getCurrentDBTime();
     }
 
-
+    getIntervalControlListGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
+       let controlTypeList = [
+            { "value": 'Use', "label": lang['USE']},
+            { "value": 'Hours', "label": lang['HOURS']}
+        ];
+        let columns: Array<TipGridColumn> = [
+            {
+                "alignment": 'center',
+                "dataField": 'controlType',
+                "dataType": 'string',
+                "allowEditing": true,
+                "caption": lang['CONTROL_TYPE'],
+                "lookup": {
+                    "dataSource": controlTypeList,
+                    "valueExpr": "value",
+                    "displayExpr": "label"
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'interval',
+                "allowEditing": true,
+                "dataType": 'number',
+                "caption": lang['INTERVAL']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warnAt',
+                "allowEditing": true,
+                "dataType": 'number',
+                "caption": lang['WARN_AT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lifeLimited',
+                "allowEditing": true,
+                "dataType": 'boolean',
+                "caption": lang['LIFE_LIMITED'],
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.lifeLimited == 'T' || data.lifeLimited == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lifeLimit',
+                "allowEditing": true,
+                "dataType": 'number',
+                "caption": lang['LIFE_LIMIT'],
+                "cellTemplate": (container, options) => {
+                    container.append(`${options.data.lifeLimit || options.data.lifeLimit == 0 ? options.data.lifeLimit : ''}`);
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lifeLimitWarnAt',
+                "allowEditing": true,
+                "dataType": 'number',
+                "caption": lang['LIFE_LIMIT_WARN_AT'],
+                "cellTemplate": (container, options) => {
+                    container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemMasterRevision',
+                "caption":   lang['ITEM_MASTER_REVISION'],
+                "allowEditing": false
+            }
+        ];
+        return columns;
+    }
 }

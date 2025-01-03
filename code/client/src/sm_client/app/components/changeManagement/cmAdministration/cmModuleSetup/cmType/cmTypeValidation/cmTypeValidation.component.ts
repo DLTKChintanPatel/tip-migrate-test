@@ -21,7 +21,6 @@ export class CmTypeValidationComponent extends CmTypeCommonController implements
         super.onInit();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.cmStyle != "documentManagementChangeRequest") {
             this.domain.dmNumberReadOnly = true;
-            this.domain.currentSelectedRecord.reqDmNumber = 'F';
         }
     }
 

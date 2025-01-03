@@ -499,6 +499,12 @@ export class ReceivingInspectionListService {
         },
         {
             "alignment": 'center',
+            "dataField": 'customerName',
+            "dataType":  'string',
+            "caption":   lang["CUSTOMER_NAME"]
+        },
+        {
+            "alignment": 'center',
             "dataField": 'hostOrganization',
             "dataType":  'string',
             "caption":   lang["HOST_ORGANIZATION"]
@@ -574,6 +580,12 @@ export class ReceivingInspectionListService {
             "dataField": 'purchasingUom',
             "dataType":  'string',
             "caption":   lang["PURCHASING_UOM"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'receiptNum',
+            "dataType":  'string',
+            "caption":   lang["RECEIPT_NUMBER"]
         }
         ];
         return columns;

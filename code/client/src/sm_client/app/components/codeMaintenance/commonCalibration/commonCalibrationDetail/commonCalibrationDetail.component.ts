@@ -570,9 +570,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
             "enabled": false,
             "pageSize": 10,
         };
-        gridConfig['editing'] = {
-            "mode": 'column',
-        };
+        
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.critRecord.toolNumbersRequired == 'F') return;

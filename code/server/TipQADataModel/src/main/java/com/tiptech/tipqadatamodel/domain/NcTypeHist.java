@@ -382,12 +382,13 @@ public class NcTypeHist extends DomainBase {
     private String validateOnSubassyAppliesTo;
     private String limitSpecificOperationSteps;
     private String editReportableOnDispTab;
-
     private String useLocationFactoryRel;
     private String useLocationWorkCenterRel;
-
     private String validateAssignedToDueDateWd;
     private String validateAssignedToDueDateWcl;
+    private String requireCommentOnDateExtended;
+    private String customerNameValidate;
+    private String lockCustomerName;
     // one-to-one
     private NcTypeExtHist ncTypeExtHist;
 
@@ -3346,12 +3347,36 @@ public class NcTypeHist extends DomainBase {
         this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
     }
 
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
     public NcTypeExtHist getNcTypeExtHist() {
         return ncTypeExtHist;
     }
 
     public void setNcTypeExtHist(NcTypeExtHist ncTypeExtHist) {
         this.ncTypeExtHist = ncTypeExtHist;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 
 }

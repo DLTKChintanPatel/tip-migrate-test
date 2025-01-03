@@ -60,7 +60,7 @@ public class SupplierPerformanceCronService {
         
         if (!StringHelper.isNullorEmpty(ratingConfig)) {
             ObjectMapper mapper = new ObjectMapper();
-            mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy() {
+            mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.UpperCamelCaseStrategy () {
                 @Override
                 public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
                     final JsonProperty annotation = method.getAnnotation(JsonProperty.class);

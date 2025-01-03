@@ -87,7 +87,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                                <span ng-show="domain.gtSetup.locValidate == 'V'" class="required">*</span>
+                                <span *ngIf="domain.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <select id="locationFromCustomer" [(ngModel)]="domain.currentSelectedRecord.location"
                                     class="form-control" [disabled]="fieldReadOnly()"
                                     [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"

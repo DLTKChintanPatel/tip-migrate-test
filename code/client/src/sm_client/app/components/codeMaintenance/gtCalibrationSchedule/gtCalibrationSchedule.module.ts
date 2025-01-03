@@ -44,7 +44,7 @@ import { gtCalibrationScheduleState } from './gtCalibrationSchedule.state';
     })
   ],
   declarations: [ GtCalibrationSchedule ],
-  entryComponents: []
+  
 })
 class GtCalibrationScheduleModule { }
 

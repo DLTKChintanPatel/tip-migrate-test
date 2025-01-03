@@ -1,7 +1,7 @@
 // LINT_TAG 79A2E9343AF1FA5470B58FE5BB7A156537D1B915F50718A0767CD4B5604C99CB
 'use strict';
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { $injector, UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
@@ -472,13 +472,14 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "dataField":    'operationStatus',
             "caption":      lang["OPERATION_STATUS"],
             "cellTemplate": function (container, options) {
-                container[0].innerText = options.data.operationStatus;
+                let cellElement = $(container);
+                cellElement[0].innerText = options.data.operationStatus;
                 if (options.data.operationStatus == 'W') {
-                    container.addClass('tip-light-blue-background');
+                    cellElement.addClass('tip-light-blue-background');
                 } else if (options.data.operationStatus == 'S') {
-                    container.addClass('tip-yellow-background');
+                    cellElement.addClass('tip-yellow-background');
                 } else if (options.data.operationStatus == 'C') {
-                    container.addClass('tip-green-background');
+                    cellElement.addClass('tip-green-background');
                 }
             }
         },

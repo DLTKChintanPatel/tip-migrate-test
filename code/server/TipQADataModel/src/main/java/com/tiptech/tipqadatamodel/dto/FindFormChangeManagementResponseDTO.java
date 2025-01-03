@@ -1,6 +1,8 @@
 // LINT_TAG F7BC4224BC17539A318174847DFC90243301F66FEEC3EA4BC9645179DC562457
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
+
 public class FindFormChangeManagementResponseDTO {
     private String cmnumber;
     private String cmSummary;
@@ -10,6 +12,7 @@ public class FindFormChangeManagementResponseDTO {
     private String cmSupplier;
     private String businessUnit;
     private String cmStatus;
+    private BigDecimal cmsn;
 
     public FindFormChangeManagementResponseDTO() {}
 
@@ -75,5 +78,13 @@ public class FindFormChangeManagementResponseDTO {
 
     public void setCmStatus(String cmStatus) {
         this.cmStatus = cmStatus;
+    }
+
+    public BigDecimal getCmsn() {
+        return cmsn;
+    }
+
+    public void setCmsn(BigDecimal cmsn) {
+        this.cmsn = cmsn;
     }
 }

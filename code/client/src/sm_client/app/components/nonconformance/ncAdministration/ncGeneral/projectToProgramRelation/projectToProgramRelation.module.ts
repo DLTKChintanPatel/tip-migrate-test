@@ -28,7 +28,7 @@ import { ProjectToProgramRelationProgramCodeModule } from "./projectToProgramRel
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProjectToProgramRelation ],
-  entryComponents: []
+  
 })
 class ProjectToProgramRelationModule { }
 

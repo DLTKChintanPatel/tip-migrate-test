@@ -5,8 +5,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -49,12 +47,12 @@ public class NcTaskPlanHist  extends DomainBase {
      private Long predecessorId;
      private Long ncLetterOrd;
      private String assignTo;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateActionDue;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateExtended;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date dateActionDue;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date dateExtended;
      private String extendedBy;
      @JsonSerialize(using=UTCDateSerializer.class)
      @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -67,6 +65,10 @@ public class NcTaskPlanHist  extends DomainBase {
      private String skillLevel;
      private Long escsn;
      private Long ncTaskPlanPk;
+    private String reasonDateExtended;
+
+    //Non db field
+    private Boolean isExpanded;
 
     public NcTaskPlanHist() {
     }
@@ -388,9 +390,21 @@ public class NcTaskPlanHist  extends DomainBase {
         this.ncTaskPlanPk = ncTaskPlanPk;
     }
 
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
 
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 
+    public Boolean getExpanded() {
+        return isExpanded;
+    }
 
+    public void setExpanded(Boolean expanded) {
+        isExpanded = expanded;
+    }
 }
 
 

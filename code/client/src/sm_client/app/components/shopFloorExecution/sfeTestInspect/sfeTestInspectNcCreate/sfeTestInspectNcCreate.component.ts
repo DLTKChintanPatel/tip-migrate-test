@@ -289,7 +289,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.ncRecord.ncInspector = this.userData.loginId;
         this.ncRecord.ncDateCreat = this.getCurrentDate();
         this.ncRecord.ncQtyNc = this.entryStateParams.nonconformanceListDto.ncQtyNc;
-        this.ncRecord.ncLotQty = this.entryStateParams.nonconformanceListDto.ncQtyNc;
+        this.ncRecord.ncLotQty = this.entryStateParams.nonconformanceListDto.lotQty;
         this.ncRecord.ncQtyInsp = this.entryStateParams.nonconformanceListDto.ncQtyInsp;
         this.ncRecord.siteCode = this.defectList[0].siteCode;
         this.ncRecord.customerNumber = this.userData.restrictCustomer;

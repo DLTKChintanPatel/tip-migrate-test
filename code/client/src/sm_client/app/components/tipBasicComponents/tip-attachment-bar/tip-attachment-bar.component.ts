@@ -232,7 +232,7 @@ export class TipAttachmentBarComponent implements OnChanges {
           dmWhereUsedDTOList.push({
             attachmentGrp:   att.settings.attachmentGrp ?? 0,
             prevAttachGrp:   att.settings.prevAttachGrp ?? 0,
-            whereUsedModule: att.settings.whereUsedModule ?? att.settings.moduleType,
+            whereUsedModule: att.settings.whereUsedModule,
             moduleType:      att.settings.moduleType,
             businessUnit:    att.settings.businessUnit,
             planNumber:      att.settings.planNumber,
@@ -246,6 +246,7 @@ export class TipAttachmentBarComponent implements OnChanges {
           });
         }
       }
+      dmWhereUsedDTOList.forEach(dto => dto.whereUsedModule = dto.whereUsedModule ?? dto.moduleType);
       dmWhereUsedDTOList = dmWhereUsedDTOList.filter(dto => dto.attachmentGrp != dto.prevAttachGrp);
       if (lodash.size(dmWhereUsedDTOList)) {
         let req: DmWhereUsedRequestDTO = {

@@ -13,20 +13,17 @@ import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -108,7 +105,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append(" NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, ");
         sql.append(" NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, ");
         sql.append(" NC_TASK_CODE.TASK_PLAN_TYPE, NCD.DISPOSITION, GDC.DIS_LONG_DESC, NC_TASK_PLAN.NC_TASK_PLAN_PK, ");
-        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT, NC_TASK_PLAN.LINE_NUMBER \n");
+        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT, NC_TASK_PLAN.LINE_NUMBER, NC_TASK_PLAN.REASON_DATE_EXTENDED \n");
         sql.append("FROM NC_TASK_PLAN \n");
         sql.append("LEFT JOIN NC_TASK_CODE \n");
         sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -174,7 +171,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append(" NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, ");
         sql.append(" NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, ");
         sql.append(" NC_TASK_CODE.TASK_PLAN_TYPE, NCD.DISPOSITION, GDC.DIS_LONG_DESC, ");
-        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT, NC_TASK_PLAN.LINE_NUMBER \n");
+        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT, NC_TASK_PLAN.LINE_NUMBER, NC_TASK_PLAN.REASON_DATE_EXTENDED \n");
         sql.append("FROM NC_TASK_PLAN \n");
         sql.append("LEFT JOIN NC_TASK_CODE \n");
         sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -503,7 +500,41 @@ public class NonconformanceTaskDAO extends BaseDAO{
         //Execute query:
         return (Timestamp)query.uniqueResult();
     }
-    
+
+    public List<NcTaskPlanHist> getNcTaskPlanHistsFromDb(String businessUnit, long ncsn, List<String> letters, long[] lineNumbers ){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcTaskPlanHist> criteriaQuery = builder.createQuery(NcTaskPlanHist.class);
+        Root<NcTaskPlanHist> root = criteriaQuery.from(NcTaskPlanHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+
+        if(!isNull(letters) && letters.size() > 0){
+            if(letters.size() > 1){
+                Predicate rest1 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(0)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[0])
+                );
+                Predicate rest2 = builder.and(
+                        builder.equal(root.get("ncLetter"), letters.get(1)),
+                        builder.equal(root.get("lineNumber"), lineNumbers[1])
+                );
+                predicates.add(builder.or(rest1, rest2));
+            }else{
+                predicates.add(builder.equal(root.get("ncLetter"), letters.get(0)));
+                predicates.add(builder.equal(root.get("lineNumber"), lineNumbers[0]));
+            }
+        }
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        //If there is no letter in list, then return task plan for all letter
+
+        List<NcTaskPlanHist> ncTaskPlanHistList = session.createQuery(criteriaQuery).getResultList();
+        return ncTaskPlanHistList;
+    }
+
     public List<NcTaskPlan> getNcTaskPlansFromDb(String businessUnit, long ncsn, List<String> letters, long[] lineNumbers ){
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();

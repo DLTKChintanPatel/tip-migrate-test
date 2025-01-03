@@ -22,7 +22,7 @@ import { DmCategoryFindFormModule } from "../../../common/findFormAngular/dmCate
     }),
   ],
   declarations: [DmTypeCategoryRelation],
-  entryComponents: []
+  
 })
 class DmTypeCategoryRelationModule { }
 

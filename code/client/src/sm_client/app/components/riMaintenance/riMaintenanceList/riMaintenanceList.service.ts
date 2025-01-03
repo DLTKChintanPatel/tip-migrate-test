@@ -522,6 +522,12 @@ export class RiMaintenanceListService {
             "caption":   lang["CUSTOMER"]
         },
         {
+            "alignment": 'center',
+            "dataField": 'customerName',
+            "dataType":  'string',
+            "caption":   lang["CUSTOMER_NAME"]
+        },
+        {
 				"id":	'riMaintenanceListGrid73',
             "alignment": 'center',
             "dataField": 'hostOrganization',
@@ -584,6 +590,12 @@ export class RiMaintenanceListService {
             "dataType":  'string',
             "caption":   lang["DATE_SOURCE_INSPECTION_DUE"]
         },
+        {
+            "alignment": 'center',
+            "dataField": 'receiptNum',
+            "dataType":  'string',
+            "caption":   lang["RECEIPT_NUMBER"]
+        }
         ];
         return columns;
     }

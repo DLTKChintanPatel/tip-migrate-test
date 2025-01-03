@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
    ],
   declarations: [ AmPassFailCode ],
-  entryComponents: []
+  
 })
 class AmPassFailCodeModule { }
 

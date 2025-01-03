@@ -36,11 +36,23 @@ export function isNullOrUndefinedOrOnlySpaces(field: string) {
     return !field || !field.trim();
 }
 
+export function isMapNullOrUndefinedOrEmpty(map: Map<any, any>): boolean {
+    return map === null || map === undefined || map.size === 0;
+}
+
 // This method converts url that has multiple parameters separated by '&' to Json object. 
 // For example it will convert 'state=app.nonconformance.ncidentification&ncsn=532&businessUnit=PRD' to
 // businessUnit: "PRD"
 // ncsn: "532"
 // state: "app.nonconformance.ncidentification"
 export function getJsonObjFromUrl(url: string) {
-    return JSON.parse('{"' + decodeURI(url.replace(/&/g, "\",\"").replace(/=/g,"\":\"")) + '"}');
+    const params = new URLSearchParams(url);
+    // Initialize an empty object to store the parsed data
+    const parsedObject: any = {};
+    params.forEach((value, key) => {
+        const decodedValue = decodeURIComponent(value);
+            parsedObject[key] = decodedValue;
+    })
+    console.log(parsedObject);
+    return parsedObject;
 }

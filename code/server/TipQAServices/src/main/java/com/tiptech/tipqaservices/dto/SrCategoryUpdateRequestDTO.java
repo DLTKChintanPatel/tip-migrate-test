@@ -52,6 +52,7 @@ public class SrCategoryUpdateRequestDTO {
     private long valueForNoActiv;
     private String carryoverForNoRecpt;
     private long valueForNoRecpt;
+    private String integrateSmPartStatusDm;
     //Corrective Action
     private BigDecimal caPoints;
     private BigDecimal caLatePoints;
@@ -967,6 +968,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setNcAllowNegative(String ncAllowNegative) {
         this.ncAllowNegative = ncAllowNegative;
+    }
+
+    public String getIntegrateSmPartStatusDm() {
+        return integrateSmPartStatusDm;
+    }
+
+    public void setIntegrateSmPartStatusDm(String integrateSmPartStatusDm) {
+        this.integrateSmPartStatusDm = integrateSmPartStatusDm;
     }
 
     public boolean validate() throws Exception {

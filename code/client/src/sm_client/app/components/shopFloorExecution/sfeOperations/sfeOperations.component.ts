@@ -175,7 +175,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
             case "stateChange": {
                 const goingToState = transitionInfo.goingToState;
                 if (this.domain.isMultipleOperationStepSelected && goingToState.startsWith('app.shopfloorexecution') && !goingToState.endsWith('sfelist')) {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage("SELECT_SINGLE_STEP_BEFORE_CHANGING_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("SELECT_SINGLE_STEP_BEFORE_CHANGING_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -50,7 +50,7 @@ import { gtCalibrationHistoryState } from './gtCalibrationHistory.state';
     })
   ],
   declarations: [ GtCalibrationHistory ],
-  entryComponents: []
+  
 })
 class GtCalibrationHistoryModule { }
 

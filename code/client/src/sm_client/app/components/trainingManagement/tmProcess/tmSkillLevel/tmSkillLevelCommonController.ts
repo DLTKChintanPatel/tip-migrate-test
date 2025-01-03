@@ -14,6 +14,7 @@ import { removeHeadAndBodyTagsFromHTML } from "src/sm_client/app/utils/dxUtils/d
 import { TmSkillLevelSaveUpdateDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export interface DeleteOrReactivateEventPayload {
     isReactivating?: boolean;
@@ -71,7 +72,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
     saveDataToDb (isDeleting?: boolean, isReactivating?: boolean): void {
         $log.info( "saveDataToDb" );
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord && (isDeleting || isReactivating || this.validFrequency())) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.currentSelectedRecord.commentText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 this.domain.currentSelectedRecord.trainingText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.trainingText);
@@ -308,5 +309,18 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                 this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Training Comments", null);
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    validFrequency(): boolean {
+        this.domain.currentSelectedRecord.frequency = this.domain.currentSelectedRecord.frequency ? Number(this.domain.currentSelectedRecord.frequency) : this.domain.currentSelectedRecord.frequency;
+        if(this.domain.currentSelectedRecord.frequencyType != 'N' && !this.domain.currentSelectedRecord.frequency) {
+             this.tipSharedService.messageDialogBoxService.show('PLEASE_ENTER_A_FREQUENCY', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                setTimeout(() => {
+                    this.doFocus('tmSkillLevelDetail17');
+                }, 100);
+            });
+            return false;
+        }
+        return true;
     }
 }

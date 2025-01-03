@@ -222,6 +222,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             let standartTextFindFormEvent: StandardTextFindFormOkClickEvent = payload.payload.event;
             this.standardTextFindFormGridClickOK(standartTextFindFormEvent.memoText, standartTextFindFormEvent.attachmentGrp, standartTextFindFormEvent.attachmentGrpUpdated);
         })
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -1334,6 +1338,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage("VIEW_PERSON_APPR_GRP"), MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if ( data.contactList.length > 0 ) {
                         self.domain.defaultContacts[0] = data.contactList[0];
                         if ( data.contactList[1] ) {
@@ -1405,7 +1410,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     } else {
                         // this.updateMemosTextForLetter();
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;

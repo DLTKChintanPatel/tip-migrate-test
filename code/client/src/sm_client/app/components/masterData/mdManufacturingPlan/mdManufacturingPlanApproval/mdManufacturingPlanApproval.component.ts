@@ -351,6 +351,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
 
     changeAuthority() {
         this.activate();
+        this.loadGAApprovalsGrid();
     }
 
     generateOpCodeNotInRoutingMessage(responseMessage, opCodesList) {
@@ -807,6 +808,10 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     canApprovePlan() {
         return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
             || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
+    }
+
+    getApprovedBy(): String {
+        return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
     }
 }
 

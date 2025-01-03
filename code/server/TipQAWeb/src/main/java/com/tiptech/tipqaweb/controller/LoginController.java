@@ -35,19 +35,27 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
 import com.tiptech.tipqaweb.security.TipUser;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.context.SecurityContextHolderStrategy;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.saml.SAMLCredential;
+import org.springframework.security.saml2.provider.service.authentication.Saml2AuthenticatedPrincipal;
+import org.springframework.security.saml2.provider.service.authentication.Saml2Authentication;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -55,9 +63,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import javax.sql.rowset.serial.SerialClob;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -72,6 +80,7 @@ import java.util.concurrent.ExecutionException;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+
 import com.tiptech.tipqaweb.security.EncryptionPassPhraseGenerator;
 
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -80,9 +89,6 @@ import com.tiptech.tipqaservices.service.UserSettingsService;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -117,6 +123,11 @@ public class LoginController {
 
     @Autowired
     private UserSettingsService userSettingsService;
+
+    private SecurityContextRepository securityContextRepository =
+            new HttpSessionSecurityContextRepository();
+
+    final SecurityContextHolderStrategy securityContextHolderStrategy = SecurityContextHolder.getContextHolderStrategy();
 
 
     public LoginController() {
@@ -182,14 +193,14 @@ public class LoginController {
         boolean addTipInfoToAuth = false;
          boolean samlAuthEnabled = false;
         try{
-            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
-            logger.info("credential:"+ credential); 
-            logger.info("credential attribute:"+ credential.getAttributes().toString()); 
-            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
-            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
-            addTipInfoToAuth = true;
-            logger.info("SAML Login Enabled");
-            samlAuthEnabled = true;
+//            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
+//            logger.info("credential:"+ credential);
+//            logger.info("credential attribute:"+ credential.getAttributes().toString());
+//            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
+//            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+//            addTipInfoToAuth = true;
+//            logger.info("SAML Login Enabled");
+//            samlAuthEnabled = true;
         }catch(Throwable e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
@@ -216,7 +227,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sfs/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
+    public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request, HttpServletResponse resp) {
         UserLoginResponseDTO response = null;
 //        srAgentService.startCron(userLoginRequestDTO.getLoginId()); 
         try {
@@ -241,14 +252,18 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
                 setSessionTimeout(response, request);
             } else { 
-                SecurityContextHolder.getContext().setAuthentication(null);
+//                SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
             System.out.println(userLoginRequestDTO.toString());
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
         } catch (Throwable f) {
@@ -261,7 +276,7 @@ public class LoginController {
    }
     @LoggableAccess
     @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
+    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request, HttpServletResponse resp) throws Exception, Throwable {
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
@@ -287,7 +302,12 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
+
                 HttpSession currentSession = request.getSession();
                 if(currentSession != null){
                     currentSession.setAttribute("passphrase", passphrase);
@@ -298,11 +318,11 @@ public class LoginController {
 
             setSessionTimeout(response, request);
             } else { 
-                SecurityContextHolder.getContext().setAuthentication(null);
+//                SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
             System.out.println(userLoginRequestDTO.toString());
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
         } catch (Exception e) {
@@ -315,40 +335,41 @@ public class LoginController {
     
    @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
+
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         logger.info("sessionId :"+request.getSession().getId());
         logger.info("authentication.getName :"+authentication.getName());
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
-        boolean addTipInfoToAuth = false; 
+        boolean addTipInfoToAuth = false;
         String applicationId = null;
         boolean samlAuthEnabled = false;
         String userParams = null;
         try {
-            Object credentialObj = authentication.getCredentials();
-            SAMLCredential credential = (SAMLCredential)credentialObj;
-            logger.info("credential attribute:"+ credential.getAttributes().toString()); 
-            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
-            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            Saml2Authentication saml2Authentication = (Saml2Authentication)authentication;
+            Saml2AuthenticatedPrincipal principal = (Saml2AuthenticatedPrincipal) authentication.getPrincipal();
+            logger.info("credential loginid:"+ principal.getFirstAttribute("loginid"));
+            requestDTO.setLoginId(principal.getFirstAttribute("loginid"));
+            String relayState = principal.getFirstAttribute("relayState");
             logger.info("SAML Login Enabled");
             samlAuthEnabled = true;
-            logger.info("RelayState attribute:"+ credential.getRelayState());
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 //when switching to SFE from TIPQA
-                requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
-                applicationId = userLoginRequestDTO.getModuleId();
-            } else if(isNullorEmpty(credential.getRelayState())) {
+            requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
+            applicationId = userLoginRequestDTO.getModuleId();
+          }
+            else if(isNullorEmpty(relayState)) {
                 //saml/login
-                requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
-                applicationId = credential.getAttributeAsString("moduleId");
+                requestDTO.setModuleId(principal.getFirstAttribute("moduleId"));
+                applicationId = principal.getFirstAttribute("moduleId");
             } else {
-                if(!"SFE".equalsIgnoreCase(credential.getRelayState())) {
-                    userParams = credential.getRelayState();
+                if(!"SFE".equalsIgnoreCase(relayState)) {
+                    userParams = relayState;
                     System.out.println("userParams2: " + userParams);
                 } else {
                     //saml/login?moduleId=SFE
-                    requestDTO.setModuleId(credential.getRelayState().toUpperCase());
-                    applicationId = credential.getRelayState().toUpperCase();
+                    requestDTO.setModuleId(relayState.toUpperCase());
+                    applicationId = relayState.toUpperCase();
                     System.out.println("userParams3: " + userParams);
                 }
             }
@@ -366,7 +387,7 @@ public class LoginController {
             } else if( !isNull(userLoginRequestDTO) && isNullorEmpty(userLoginRequestDTO.getBusinessUnit()) ) {
                 requestDTO.setBusinessUnit(userInfo.getBusinessUnit());
             }
-        }       
+        }
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
 
@@ -434,7 +455,7 @@ public class LoginController {
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
-            }            
+            }
         } catch (Throwable e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());
@@ -443,7 +464,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sfs/callback", method = RequestMethod.POST)
-    public String sfsCallback(String username, String businessUnit, HttpServletRequest request){
+    public String sfsCallback(String username, String businessUnit, HttpServletRequest request, HttpServletResponse resp){
          try {
 //         Must be called from request filtered by Spring Security, otherwise SecurityContextHolder is not updated
 //             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
@@ -472,14 +493,18 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
             } else { 
                 return response.getMessage();
 //                throw new UsernameNotFoundException(message);
             }
         } catch (Exception e) {
             System.out.println("username : "+username+", businessUnit :"+businessUnit);
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return "Failed";
         }
@@ -487,7 +512,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sqm/callback", method = RequestMethod.POST)
-    public String sqmCallback(@RequestParam(name = "username", required = false) String username, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "moduleId", required = false) String moduleId, HttpServletRequest request){
+    public String sqmCallback(@RequestParam(name = "username", required = false) String username, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "moduleId", required = false) String moduleId, HttpServletRequest request, HttpServletResponse resp){
          try {
 
             UserLoginRequestDTO login = new UserLoginRequestDTO();
@@ -512,13 +537,17 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
             } else { 
                 return response.getMessage();
             }
         } catch (Exception e) {
             System.out.println("username : "+username+", businessUnit :"+businessUnit);
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return "Failed";
         }
@@ -758,5 +787,10 @@ public class LoginController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+
+    @RequestMapping(value = "/saml/logout", method = RequestMethod.GET)
+    public ResponseEntity<String> samlLogout() {
+        return new ResponseEntity<>("Success", HttpStatus.OK);
     }
 }

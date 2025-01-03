@@ -47,6 +47,7 @@
 	<parameter name="ncHoldInfoText" class="java.lang.String"/>
 	<parameter name="isNcOnHold" class="java.lang.Boolean"/>
 	<parameter name="nc5WhyPopUpDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ncCaPopupDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -443,7 +444,7 @@
 				<textFieldExpression><![CDATA[$F{authTitle}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="50">
+		<band height="40">
 			<printWhenExpression><![CDATA[new Boolean ($P{nc5WhyPopUpDataSource}  != null)]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="8" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="e2cf1ee8-40e5-42d2-a7ee-16093c8b1159">

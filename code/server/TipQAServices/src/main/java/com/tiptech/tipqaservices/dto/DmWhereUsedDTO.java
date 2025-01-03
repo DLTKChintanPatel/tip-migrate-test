@@ -4,7 +4,6 @@ import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 
 public class DmWhereUsedDTO extends DmWhereUsed {
     private long prevAttachGrp;
-    private String whereUsedModule;
 
     public DmWhereUsedDTO() {
     }
@@ -24,13 +23,5 @@ public class DmWhereUsedDTO extends DmWhereUsed {
 
     public void setPrevAttachGrp(long prevAttachGrp) {
         this.prevAttachGrp = prevAttachGrp;
-    }
-
-    public String getWhereUsedModule() {
-        return whereUsedModule;
-    }
-
-    public void setAttachmentModule(String whereUsedModule) {
-        this.whereUsedModule = whereUsedModule;
     }
 }

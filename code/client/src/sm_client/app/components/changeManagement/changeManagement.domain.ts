@@ -17,7 +17,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CmProcessQueryParams } from "./cmList/cmList.component";
 
-export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
+export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 
 export type CmDateTypeKeys = 'cmDateCreat'|'dateModified'|'dueDate'|'cmExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
 
@@ -77,6 +77,8 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     CHANAGE_MANAGEMENT_ENUMS: any;
     cmTaskPlanGridData: CmTaskPlan[];
     doNotCheckRecordLockStatus: boolean;
+    isRecordRefreshing: boolean = false;
+    gridSettings: any;
     
     constructor () {
         super();
@@ -253,5 +255,13 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
 
     getRiskAssessmentLevelList() {
         return this.riskAssessmentLevelList;
+    }
+
+    getGridSettings() {
+        return this.gridSettings;
+    }
+
+    setGridSettings(gridSettings) {
+        this.gridSettings = gridSettings;
     }
 }

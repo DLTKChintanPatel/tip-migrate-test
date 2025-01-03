@@ -19,6 +19,7 @@ import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicCompo
 import moment, { DurationInputArg2 } from 'moment';
 import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',
@@ -95,26 +96,19 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
             this.loadStockRoomLocation(row);
         });
         
-        if(this.shouldAttemptCalibrationDueDateCalculation()) {
+        if(isNullOrUndefined(this.domain.currentSelectedRecord.calDueDate) && this.shouldAttemptCalibrationDueDateCalculation()) {
             if(this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'T')) {
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     if (result.message) {
                         this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let currentDate = new Date(result.currentDate);
-                        gridRow.calDueDate = moment(currentDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
-                        gridRow.calDueDate = this.getEndOfMonthIfConfigured(gridRow.calDueDate);
-                        this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
+                        this.calculateCalDueDate(gridRow, new Date(result.currentDate));
                     }
                 });
             } else if(this.domain.currentSelectedRecord.calDueDate && this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'C')) {
-                gridRow.calDueDate = moment(this.domain.currentSelectedRecord.calDueDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
-                gridRow.calDueDate = this.getEndOfMonthIfConfigured(gridRow.calDueDate);
-                this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
+                this.calculateCalDueDate(gridRow, this.domain.currentSelectedRecord.calDueDate);
             } else if(this.domain.currentSelectedRecord.inDateCompleted) {
-                gridRow.calDueDate = moment(this.domain.currentSelectedRecord.inDateCompleted).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
-                gridRow.calDueDate = this.getEndOfMonthIfConfigured(gridRow.calDueDate);
-                this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
+                this.calculateCalDueDate(gridRow, this.domain.currentSelectedRecord.inDateCompleted);
             }
         }
 
@@ -123,7 +117,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
 
     getEndOfMonthIfConfigured(calDueDate: Date): Date {
         if(this.domain.gtSetup.calcCalibFreqEndOfMonth == 'T') {
-            return moment(calDueDate).endOf('month').toDate();
+            return moment(calDueDate).endOf('month').startOf('day').add(1, 'hour').toDate();
         } else {
             return calDueDate;
         }
@@ -148,5 +142,13 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
 
     clearAllSelection(): void {
         this.treeListComponent.getTreeListInstance().clearSelection();
+    }
+
+    calculateCalDueDate(gridRow: GridRecordInterface, dateParam: Date): void {
+        gridRow.calDueDate = this.getEndOfMonthIfConfigured(moment(dateParam)
+            .add(this.domain.currentSelectedRecord.frequency, 
+                 this.domain.currentSelectedRecord.frequencyType as DurationInputArg2)
+            .toDate());
+        this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
     }
 }

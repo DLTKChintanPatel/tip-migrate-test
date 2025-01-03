@@ -30,7 +30,7 @@ import { ProgramToNcrApprovalRelationResultModule } from "./programToNcrApproval
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProgramToNcrApprovalRelation ],
-  entryComponents: []
+  
 })
 class ProgramToNcrApprovalRelationModule { }
 

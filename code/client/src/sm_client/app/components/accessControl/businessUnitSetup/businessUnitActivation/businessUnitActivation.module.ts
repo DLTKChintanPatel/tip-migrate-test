@@ -7,6 +7,7 @@ import { NotificationTemplateFindFormModule } from "../../../common/findFormAngu
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { BusinessUnitActivationComponent } from "./businessUnitActivation.component";
 import { businessUnitActivationState } from "./businessUnitActivation.state";
+import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 
 
@@ -17,6 +18,7 @@ import { businessUnitActivationState } from "./businessUnitActivation.state";
         ReassigneeFindFormModule,
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
+        LoginIdFindFormModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitActivationState

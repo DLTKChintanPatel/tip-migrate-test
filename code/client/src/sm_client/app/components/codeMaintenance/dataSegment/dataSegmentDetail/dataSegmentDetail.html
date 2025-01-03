@@ -212,9 +212,9 @@
                             <label (mouseenter)="openHelpInfo('Applies_to')" (mouseleave)="cleanHelpTimer()" attr.title="{{vari[0].SERIALIZED_TEST_AND_INSPECTION}}">{{vari[0].SN}}</label>
                         </div>
                     </div>
-                    <hr style="background: #ddd; height: 1.5px; margin: 5px 0;" [hidden]="!userData.licenseInfo.fleetManagement">
+                    <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                     <div class="row">
-                        <div class="col-sm-12 col-md-12" [hidden]="!userData.licenseInfo.fleetManagement">
+                        <div class="col-sm-12 col-md-12">
                             <dx-check-box id="appliesToFleetManagement"
                                 [(ngModel)]="segmentRecord.appliesToFleetManagement"
                                 (ngModelChange)="dataModified(); defaultSegmentStyle();" 
@@ -284,7 +284,7 @@
             </fieldset>
             <br>
         </div>
-        <div class="col-md-4 col-sm-4" [hidden]="!userData.licenseInfo.fleetManagement || !segmentRecord?.appliesToFleetManagement">
+        <div class="col-md-4 col-sm-4" [hidden]="!segmentRecord?.appliesToFleetManagement">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].SEGMENT_STYLE}}">{{vari[0].SEGMENT_STYLE}}</legend>
                 <div class="row">
@@ -306,7 +306,7 @@
             </fieldset>
             <br>
         </div>
-        <div class="col-md-4 col-sm-4" [hidden]="!userData.licenseInfo.fleetManagement || !segmentRecord?.appliesToFleetManagement">
+        <div class="col-md-4 col-sm-4" [hidden]="segmentRecord?.appliesToFleetManagement">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].FORM_DATA}}">{{vari[0].FORM_DATA}}</legend>
                 <div class="row">
@@ -332,7 +332,7 @@
             </fieldset>
             <br>
         </div>
-        <div class="col-md-4 col-sm-4" [hidden]="!userData.licenseInfo.fleetManagement || !segmentRecord?.appliesToFleetManagement">
+        <div class="col-md-4 col-sm-4" [hidden]="!segmentRecord?.appliesToFleetManagement">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].INCREMENTAL}}">{{vari[0].INCREMENTAL}}</legend>
                 <div class="row">

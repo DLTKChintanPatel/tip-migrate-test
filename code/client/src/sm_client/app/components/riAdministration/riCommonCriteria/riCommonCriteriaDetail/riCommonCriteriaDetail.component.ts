@@ -800,7 +800,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.domain.selectedListRow = {};
         this.domain.selectedListRow.measurementType = "A";
         this.domain.selectedListRow.planCode = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
-        this.domain.selectedListRow.aql = this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : null; 
+        this.domain.selectedListRow.aql = this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : 0; 
         this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.inspLevelDflt ? this.domain.riSetup.inspLevelDflt : "";
         this.domain.selectedListRow.units2 = this.domain.riSetup.defUnits ? this.domain.riSetup.defUnits : "";
         // this.domain.selectedListRow.classification = this.domain.riSetup.dfltClassification ? this.domain.riSetup.dfltClassification : ""; // riSetup doesn't have dfltClassification field
@@ -1125,7 +1125,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.vari[0] );
         gridConfig['editing'] = {
-            "mode": 'column',
             "newRowPosition": 'last',
         };
         gridConfig.onRowClick = (e) => {
