@@ -135,6 +135,8 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                         } else {
                             this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmCourseTemplate;
                             this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex] = data.tmCourseTemplate;
+                            this.domain.tmCourseTemplateListData = lodash.cloneDeep(this.domain.originalGridData);
+                            this.domain.currentSelectedRecord = data.tmCourseTemplate;
                         }
                         this.domain.saveCancel();
                     }

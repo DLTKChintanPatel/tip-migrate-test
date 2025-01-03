@@ -1244,6 +1244,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                         this.handleCreatedNcRecordFromOtherMods();
                                     }
                                 }
+                                if(this.domain.childNcNotSaved) {
+                                    this.domain.ncLineItemSaved.childDocNcsn = this.domain.getNcData().ncRecord.ncsn;
+                                    this.domain.childNcNotSaved = false;
+                                    this.domain.childNcSaved = true;
+                                }
                             });
                         });
                     }

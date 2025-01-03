@@ -35,11 +35,14 @@
                 (ngModelChange)="domain.setEditedNcType('typeOrder', domain.ncType.typeOrder);"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:3')" >
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin form-group has-feedback">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
                 <input id='ncTypeSetupActivationGeneral3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.ncType.typeAdmin" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('typeAdmin', domain.ncType.typeAdmin);"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:4')" >
+                <span [hidden]="screenIsViewOnly" (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REPORT_TITLE}}">{{vari[0].REPORT_TITLE}}</label>
@@ -399,3 +402,5 @@
         </div>
     </div>
 </div>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
