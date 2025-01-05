@@ -3095,9 +3095,6 @@ public class ReceivingInspectionService {
         } else {
             boolean isRiNumResultEmpty = (riResultDAO.getRiNumResults(req.getRisn(), req.getBusinessUnit()).isEmpty());
 
-        }
-
-       
             List<Long> existingRiNumResultPkList = new ArrayList<>();
             boolean isRiNumResultPartiallyEmpty = false;
             if(!isRiNumResultEmpty) {
@@ -3120,8 +3117,9 @@ public class ReceivingInspectionService {
                 addAdditionalCritsToRiNumResult(session, riRecord, businessUnit, existingRiNumResultPkList, transactList, isFromInterface);
             }
             // Pull from RI_RESULT
-        if(!req.isPreview()){
-            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
+            if(!req.isPreview()){
+                recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
+            }
         }
         calculateStandardDeviationForRI(recList);
         response.setRiCriteriaRecords(recList);
