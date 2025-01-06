@@ -542,7 +542,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     cancelStepRelation(): void {
-        this.domain.recordEdited = false;
+        this.isApplied = true;
         this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
@@ -1083,7 +1083,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ((this.opRecordedEdited || !this.isApplied) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
