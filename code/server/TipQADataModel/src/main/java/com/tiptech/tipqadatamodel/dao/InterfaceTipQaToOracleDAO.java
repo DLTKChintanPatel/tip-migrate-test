@@ -4138,7 +4138,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = sessionFactory.getCurrentSession();
         Map<String, Integer> highestStepOrder = new HashMap<String, Integer>();
         StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT WORK_ORDER ,MAX(STEP_ORDER) FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+""
+        sql.append(" SELECT WORK_ORDER ,MAX(STEP_ORDER) FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString()
                 + " WHERE  BUSINESS_UNIT = :BUSINESS_UNIT GROUP BY WORK_ORDER ");
         NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
         sqlQuery.setParameter("BUSINESS_UNIT",BUSINESS_UNIT);

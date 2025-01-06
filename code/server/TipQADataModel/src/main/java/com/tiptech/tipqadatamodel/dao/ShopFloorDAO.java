@@ -3882,7 +3882,7 @@ public class ShopFloorDAO extends BaseDAO {
                 "       SN_TRANS_SPEC_INST_REL.SPEC_INST_REV \n" +
                 " FROM SN_TRANS_SPEC_INST_REL \n" +
                 " WHERE SNSN = (SELECT MIN(STEP_SN)\n " +
-                "              FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"" +
+                "              FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString() +
                 "                   WHERE WORK_ORDER = :workOrder\n" +
                 "                       AND OPERATION_CODE = :operationCode\n" +
                 "                       AND STEP_ORDER       = :stepOrder\n" +
