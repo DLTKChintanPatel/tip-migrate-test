@@ -12277,3 +12277,4 @@ ENTER_STANDARD_ASSET_NUMBER=Please enter a valid Asset Number which is setup as 
 MEAN=Mean
 ENTER_VALID_INSPECTION_LEVEL=Please enter a valid Inspection Level before continuing.
 SUPERSEDED_DOCUMENTS_SECURITY_VIEW_WARNING=You do not have proper security to view Superseded Documents.
+DEFAULT_REPORT_LAYOUT_SELECTION=Default Report Layout Selection
