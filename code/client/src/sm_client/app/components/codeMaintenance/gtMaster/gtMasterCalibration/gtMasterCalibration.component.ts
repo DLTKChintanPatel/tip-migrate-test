@@ -1046,8 +1046,12 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     openSupplierFindForm() {
         setTimeout(() => {
+            let params: any = {
+                'mfgOnly':          true,
+                'isMfgReadOnly':    false
+            }
             this.supplierFindForm.loadComponent().then(component => {
-                component.showFindForm();
+                component.showFindForm(undefined, params);
             });
         }, 0);
     }
