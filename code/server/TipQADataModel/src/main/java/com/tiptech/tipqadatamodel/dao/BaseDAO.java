@@ -712,4 +712,8 @@ public class BaseDAO {
     public boolean isMSSQLDatabase() {
         return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
     }
+
+    public String getNolockString() {
+        return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
+    }
 }
