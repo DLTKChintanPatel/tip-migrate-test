@@ -57,7 +57,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString());
         sql.append(" LEFT JOIN G_WORK_ORDERS ");
         sql.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
         sql.append(" LEFT JOIN G_OPERATION ");
@@ -149,7 +149,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, ");
         sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV ) AS ROUTE_REV, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString());
         sql.append(" LEFT JOIN G_WORK_ORDERS ");
         sql.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
         sql.append(" LEFT JOIN G_OPERATION ");
@@ -232,7 +232,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append("AND R_STATUS = 'A' ");
         sql.append("AND STEP_SN IN ( ");
         sql.append("    SELECT MAX (STEP_SN) ");
-        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"");
+        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString());
         sql.append("    WHERE WORK_ORDER = :workOrder ");
         sql.append("    AND BUSINESS_UNIT = :businessUnit ");
         sql.append("    AND ROUTE_REV <= :routeRev ");

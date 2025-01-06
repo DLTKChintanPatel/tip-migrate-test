@@ -2290,7 +2290,7 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
-        sql.append(" from G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+"");
+        sql.append(" from G_WORK_ORDER_OPERATION_STEPS gwoos " + getNolockString());
         sql.append(" where gwoos.WORK_ORDER = :WORK_ORDER ");
         sql.append(" and gwoos.BUSINESS_UNIT = :BUSINESS_UNIT ");
         sql.append(" and gwoos.OPERATION_CODE = :OPERATION_CODE ");
