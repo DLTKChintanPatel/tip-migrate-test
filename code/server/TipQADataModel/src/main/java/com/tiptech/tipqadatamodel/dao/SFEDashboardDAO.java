@@ -241,7 +241,7 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
         }
         sql.append("W.BUSINESS_UNIT \n");
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W "+getNolockString()+"\n");
         sql.append("INNER JOIN ( \n");
         sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,\n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -290,7 +290,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER, NONCONFORM.BUSINESS_UNIT, \n");
         sql.append("NONCONFORM.NC_STATUS, NTP.TASK_CODE, NTP.ASSIGN_TO \n");
         sql.append("FROM NONCONFORM \n");
-        sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
+        sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS "+getNolockString()+" ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
         sql.append("LEFT JOIN NC_TASK_PLAN NTP ON NTP.NCSN = NONCONFORM.NCSN AND NTP.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND  \n");
         sql.append("NONCONFORM.NC_STATUS = 'WCL' AND NTP.TASK_COMPLETE = 'F'  \n");
         sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId OR NTP.ASSIGN_TO = :loginId ) \n");

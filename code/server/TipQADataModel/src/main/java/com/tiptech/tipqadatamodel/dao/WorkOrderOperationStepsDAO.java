@@ -69,7 +69,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                AND (G_WORK_ORDERS.BUSINESS_UNIT =\n" +
                     "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT)\n" +
                     "         INNER JOIN (  SELECT MAX (STEP_SN) STEP_SN, BUSINESS_UNIT\n" +
-                    "                         FROM G_WORK_ORDER_OPERATION_STEPS GWOS \n" +
+                    "                         FROM G_WORK_ORDER_OPERATION_STEPS GWOS "+getNolockString()+"\n" +
                     "                           WHERE GWOS.OPERATION_CODE = :operationCode \n" +
                     "                           GROUP BY GROUP_ID, BUSINESS_UNIT) MAX_OP ON \n" +
                     "                    (MAX_OP.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" +
@@ -263,7 +263,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         }
         StringBuilder SQL_QUERY = new StringBuilder(1024);
         SQL_QUERY.append("SELECT MAX (ROUTE_REV)\n" +
-                                "                  FROM G_WORK_ORDER_OPERATION_STEPS\n" +
+                                "                  FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n" +
                                 "                 WHERE     (WORK_ORDER = :workOrder)\n" +
                                 "                       AND (ROUTE_REV <= :routeRev)\n" +
                                 "                       AND (OPERATION_CODE = :operationCode)\n" +

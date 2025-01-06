@@ -1264,7 +1264,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  ");
+        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+" ");
         sql.append("        ON IM_MATERIAL_ALLOCATION.ELEMENT_ID = G_WORK_ORDER_OPERATION_STEPS.STEP_SN ");
         sql.append("        AND IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ");

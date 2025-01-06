@@ -209,11 +209,11 @@ public class SfeClockDAO extends BaseDAO {
                 ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
                 "  FROM SFE_CLOCK \n" +
                " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" +
-               " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n"+
+               " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  "+getNolockString()+" on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n"+
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS where   \n" +
+                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS "+getNolockString()+" where   \n" +
                 "                                                   GWOS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
@@ -267,7 +267,7 @@ public class SfeClockDAO extends BaseDAO {
                 "  FROM SFE_CLOCK \n" +
                 "    LEFT JOIN TM_PERSONNEL on TM_PERSONNEL.LOGINID = SFE_CLOCK.LOGINID and TM_PERSONNEL.PISN in (SELECT MAX(PISN) from TM_PERSONNEL GROUP BY LOGINID)\n" +
                 " LEFT JOIN G_WORK_ORDERS on G_WORK_ORDERS.WORK_ORDER = SFE_CLOCK.WORK_ORDER and G_WORK_ORDERS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
-                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on " +
+                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+" on " +
                 " G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER " +
                 " and G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER " +
                 " and G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB " +
@@ -425,11 +425,11 @@ public class SfeClockDAO extends BaseDAO {
                 ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
                 "  FROM SFE_CLOCK \n" +
                 " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" +
-                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n" +
+                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+" on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS where   \n" +
+                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS "+getNolockString()+" where   \n" +
                 "                                                   GWOS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
