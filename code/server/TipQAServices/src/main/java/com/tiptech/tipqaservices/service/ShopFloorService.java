@@ -7429,7 +7429,6 @@ public class ShopFloorService {
             if(groupRecords != null && groupRecords.size() > 0) {
                 List<OperationStepBatchDTO> groupListing = new ArrayList<>();
                 for(SfeWorkOrderGroups record: groupRecords) {
-                    timeZoneConvertService.convertTimeZoneForGroupData(record);
                     GWorkOrderOperationSteps operationStep  = workOrderDAO.getLatestWorkOrderOperationStepBySnsnAndBu(record.getSnsn(), record.getBusinessUnit());
                     if(operationStep != null) {
                         List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
