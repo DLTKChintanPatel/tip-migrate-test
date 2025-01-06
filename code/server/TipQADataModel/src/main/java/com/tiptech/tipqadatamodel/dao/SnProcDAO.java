@@ -488,9 +488,9 @@ public class SnProcDAO extends BaseDAO {
 
         sb.setLength( 0 );
         sb.append( "select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB, op.OPERATION_STATUS, op.WORK_CENTER " );
-        sb.append( "from G_WORK_ORDER_OPERATION_STEPS op "+getNolockString()+"" );
+        sb.append( "from G_WORK_ORDER_OPERATION_STEPS op " + getNolockString() );
         sb.append( "where STEP_SN in ( " );
-        sb.append( "  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos "+getNolockString()+"" );
+        sb.append( "  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos " + getNolockString() );
         sb.append( "    where (WORK_ORDER = :WORK_ORDER) " );
         sb.append( "    and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) " );
         sb.append( "    and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
