@@ -871,14 +871,14 @@ public class DeviceApprovalDAO extends BaseDAO{
             if (hasRouting) {
                 sb.setLength(0);
                 sb.append("SELECT gwo.* ");
-                sb.append("from g_work_order_operation_steps gwo ");
+                sb.append("from g_work_order_operation_steps gwo " + getNolockString());
                 sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
                 if (useAltOpDeviceApproval) {
                     sb.append("and (OPERATION_STATUS <> 'A')  ");
                 }
                 sb.append("and R_STATUS = 'A' ");
                 sb.append("and STEP_SN in (  ");
-                sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS  ");
+                sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS  " + getNolockString());
                 sb.append("  where WORK_ORDER = :WORK_ORDER ");
                 sb.append("  and BUSINESS_UNIT = :BUSINESS_UNIT2 ");
                 sb.append("  and ROUTE_REV <= :ROUTE_REV ");
