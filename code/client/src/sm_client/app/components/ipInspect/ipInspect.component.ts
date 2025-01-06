@@ -14,15 +14,15 @@ import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from '../../common/stateInfoService/stateInfoService.service';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { IpTypeParamsDomain } from '../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
-import { GridComponent, getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { buildfailedOpCode, prepareSingularMessage, sortSerialNum } from '../../utils/tipUtils';
+import { prepareSingularMessage, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -51,7 +51,6 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { map } from 'rxjs/operators';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
@@ -335,7 +334,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipStatus.set("C", this.vari[0].COMPLETED);
         }
 
-        $log.info( "IPInspect Constructor for[", name, "]" );
         if (this.stateInfoService.getCurrentState().ipSelectRow) {
             this.domain.ipSelectRow = this.stateInfoService.getCurrentState().ipSelectRow;
             this.domain.inspectDetails = {};
@@ -358,12 +356,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
         // this.activate();
 
-        this.getIPTypeList().then( data => {
-            $log.info( "IPTypeList: ", data );
+        this.ipInspectService.getIPTypeList().subscribe( data => {
             if ( data.message ) {
                 this.setIpInspectMessage( this.getVariMessage( data.message ) );
-                this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(()=> {
+                this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                     this.warningClickOk();
                 });
             } else {
@@ -453,24 +449,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     getIpSetup() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.ipInspectService.getIpSetup(  )
-            .subscribe( data => {
-                $log.info( 'Get Ip Setup: ', data );
-                if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
-                } else {
-                    this.domain.ipSetup = data.ipSetup;
-                }
-            } );
-    }
-
-    getIPTypeList () {
-       return firstValueFrom(this.ipInspectService.getIPTypeList()).then( result => result );
+        this.ipInspectService.getIpSetup().subscribe( data => {
+            if ( data.message ) {
+                this.uiRouter.stateService.go( 'error', { "data": data.message } );
+            } else {
+                this.domain.ipSetup = data.ipSetup;
+            }
+        });
     }
 
     activate () {
@@ -2163,13 +2148,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
+    getDefaultRepoprtLayoutOption(): string {
+        let typeCode = this.getIPType(this.domain.ipSelectRow.typeCode);
+        return typeCode?.defaultReportLayout === "A" ? "abbreviatedSummeryReport" : "standardInspectionReport";
+    }
+
     openReportModal() {
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = true;
         this.processReport = {
             'reportOption':                    'selectedCurIp',
-            'reportLayout':                    'standardInspectionReport',
+            'reportLayout':                    this.getDefaultRepoprtLayoutOption(),
             'includeInspectionCriteria':       true,
             'includeDetailedManagementResult': true,
             'measurements':                    'printWithCriteria',
