@@ -41,6 +41,8 @@ import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locatio
 import { LocationFactoryRelListResponseDTO } from '../../common/dataservice/dto/locationFactoryRelListResponseDTO.model';
 import { Observable } from 'rxjs';
 import { GProcessCodeResponseDTO } from '../../common/dataservice/dto/gProcessCodeResponseDTO.model';
+import { InspectTypeListResponseDTO } from '../../common/dataservice/dto/inspectTypeListResponseDTO.model';
+import { IPSetupResponseDTO } from '../../common/dataservice/dto/iPSetupResponseDTO.model';
 
 
 @Injectable({
@@ -226,7 +228,7 @@ export class IpInspectService {
         return this.angularDataService.getNcPwAdmin(params).pipe(map(response => response.body));
     }
 
-    getIPTypeList() {
+    getIPTypeList(): Observable<InspectTypeListResponseDTO> {
         return this.angularDataService.getIPTypeList().pipe(map(response => response.body));
     }
 
@@ -242,7 +244,7 @@ export class IpInspectService {
         return this.angularDataService.updateIpKeyData(params).pipe(map(response => response.body));
     }
 
-    getIpSetup() {
+    getIpSetup(): Observable<IPSetupResponseDTO> {
         return this.angularDataService.getIpSetup().pipe(map(response => response.body));
     }
 
