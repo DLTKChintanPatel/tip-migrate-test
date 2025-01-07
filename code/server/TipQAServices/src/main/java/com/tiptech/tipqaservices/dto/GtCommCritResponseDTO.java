@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
+import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -18,6 +19,7 @@ public class GtCommCritResponseDTO extends BaseDTO {
     
     private GtCommCrit commCrit;
     List<GtCommCrit> gtCommCritList;
+    List<GtCommCritHist> gtCommCritHistList;
 
     public List<GtCommCrit> getGtCommCritList() {
         return gtCommCritList;
@@ -28,11 +30,19 @@ public class GtCommCritResponseDTO extends BaseDTO {
     }
     
     
-        public GtCommCrit getCommCrit() {
+    public GtCommCrit getCommCrit() {
         return commCrit;
     }
 
     public void setCommCrit(GtCommCrit commCrit) {
         this.commCrit = commCrit;
+    }
+
+    public List<GtCommCritHist> getGtCommCritHistList() {
+        return gtCommCritHistList;
+    }
+
+    public void setGtCommCritHistList(List<GtCommCritHist> gtCommCritHistList) {
+        this.gtCommCritHistList = gtCommCritHistList;
     }
 }
