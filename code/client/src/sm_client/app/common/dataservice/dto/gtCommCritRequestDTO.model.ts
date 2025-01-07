@@ -49,4 +49,6 @@ export interface GtCommCritRequestDTO extends BaseRequestDTO {
     useHist?: string;
     requiredToolsList?: GtCritRequiredTools[];
     minimumDecimalPrecision?: number;
+    getInactiveRecord?: string;
+    isReactivating?: boolean;
 }

@@ -11,8 +11,4 @@ import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 export class CommonCalibrationQueryService {
     constructor (public angularDataService: AngularDataService) {
     }
-
-    getCommonCalibration(params: GtCommCritRequestDTO): Observable<GtCommCritResponseDTO> {
-        return this.angularDataService.findCommonCriteriaList(params);
-    }
 }

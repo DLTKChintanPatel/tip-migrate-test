@@ -42,6 +42,8 @@ export interface GtCommCritHistResponseDTO extends BaseDTO {
     allowAttributeSpecs?: string;
     appliesToPmUses?: string;
     appliesToPmIntervals?: string;
-    gtCommCritPk?: number;
+    gtCommCritHistPk?: number;
+    minimumDecimalPrecision?: number;
+    appliesToPmDays?: string;
     isNew?: boolean;
 }
