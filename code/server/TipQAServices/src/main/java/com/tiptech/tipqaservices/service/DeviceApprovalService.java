@@ -1037,7 +1037,6 @@ public class DeviceApprovalService {
             gWoRoutingStepList = gWoRoutingStepList.stream()
                     .sorted(Comparator.comparingLong(GWorkOrderStepRoutingDTO::getStepOrder)
                             .thenComparingLong(GWorkOrderStepRoutingDTO::getStepOrderSub)).collect(Collectors.toList());
-            gWoRoutingStepList.remove(gWoRoutingStepList.size() - 1);
             for(GWorkOrderStepRoutingDTO gWoRoutingStep : gWoRoutingStepList) {
                 sbMsg.setLength(0);
                 foundException = false;
