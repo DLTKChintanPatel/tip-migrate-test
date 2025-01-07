@@ -99,11 +99,14 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     assetNumberFindFormOpenedFrom: string;
     instructionsAttachmentComponent: TipAttachmentBarComponent;
     dmTemplateAttachmentComponent: TipAttachmentBarComponent;
+    buIndependent: boolean;
+    queryActiveRecords: boolean;
 
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
 
     constructor () {
         super();
+        this.buIndependent = false;
         CC.set( this, {} );
         this.clearAll();
     }
@@ -135,6 +138,26 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
             "critDate":          null,
             "whoModified":       null,
             "critStatus":        null,
+        };
+    }
+
+    clearQueryData(): void {
+        this.queryData = {
+            "toolNum":               "",
+            "skillLevel":            "",
+            "classification":        "",
+            "critCode":              "",
+            "critDesc":              "",
+            "newArticle":            undefined,
+            "calArticle":            undefined,
+            "appliesToPmNewArticle": undefined,
+            "appliesToPmQuarterly":  undefined,
+            "appliesToPmUses":       undefined,
+            "appliesToPmWeekly":     undefined,
+            "appliesToPmSemiAnnual": undefined,
+            "appliesToPmMonthly":    undefined,
+            "appliesToPmAnnual":     undefined,
+            "active":                true,
         };
     }
     
@@ -239,5 +262,9 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
 
     dumpToLog () {
         $log.info( 'specificCalibrationDomain ', CC.get( this ) );
+    }
+
+    isBuIndependent() {
+        return this.buIndependent;
     }
 }
