@@ -1230,7 +1230,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
 
-    public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc, String RStatus){
+    public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc, String RStatus, boolean queryActiveInactive){
 
         StringBuilder sb = new StringBuilder();
 
@@ -1257,11 +1257,14 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(" WHERE 1 = 1 \n");
         sb.append(" AND ACC.BUSINESS_UNIT IN :businessUnitList \n");
 
-        if(!isNullorEmpty(RStatus)){
-            sb.append(" AND ACC.R_STATUS = :RStatus \n");
-        } else {
-            sb.append(" AND ACC.R_STATUS = 'A' \n");
+        if(!queryActiveInactive) {
+            if(!isNullorEmpty(RStatus)){
+                sb.append(" AND ACC.R_STATUS = :RStatus \n");
+            } else {
+                sb.append(" AND ACC.R_STATUS = 'A' \n");
+            }
         }
+
         sb.append(" AND ACC.CRIT_REV = (select max(tr.CRIT_REV) from AM_COMM_CRIT tr where ACC.CRIT_CODE = tr.CRIT_CODE and ACC.BUSINESS_UNIT = tr.BUSINESS_UNIT) \n");
         if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
@@ -1280,7 +1283,7 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnits);
-        if(!isNullorEmpty(RStatus)){
+        if(!queryActiveInactive && !isNullorEmpty(RStatus)){
             query.setParameter("RStatus", RStatus);
         }
 
