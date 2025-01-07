@@ -19,6 +19,7 @@ public class GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
     private boolean usingChildren;
+    private String querActiveInactive;
 
     public String getCommonCritCode() {
         return commonCritCode;
@@ -62,6 +63,14 @@ public class GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
 
     public boolean isUsingChildren() {
         return usingChildren;
+    }
+
+    public String getQuerActiveInactive() {
+        return querActiveInactive;
+    }
+
+    public void setQuerActiveInactive(String querActiveInactive) {
+        this.querActiveInactive = querActiveInactive;
     }
 
     public void setUsingChildren(boolean usingChildren) {
