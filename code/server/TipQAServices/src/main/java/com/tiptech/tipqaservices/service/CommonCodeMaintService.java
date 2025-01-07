@@ -5039,7 +5039,8 @@ public class CommonCodeMaintService {
             }
             GtCalCriteriahst critHist = gtCalCriteriaSpecificDAO.getSpecCalibrationHist(businessUnits, req.getCritCode(), req.getToolNum());
             if (!isNull(critHist) && isNullorEmpty(req.getUseHist())) {
-                response.setMessage("USE_COMM_HISTORY");
+                response.setMessage("DEACTIVE_RI_SPEC_CRIT_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             } else if (!isNull(critHist) && !isNullorEmpty(req.getUseHist()) && ("T").equals(req.getUseHist())) {
                 String[] excluded = {"gtCalCriteriaPk"};
@@ -7030,12 +7031,22 @@ public class CommonCodeMaintService {
     public GtCalCriteriaSpecificCalibrationResponseDTO deleteGtSpecificCriteria(GtCalCriteriaSpecificCalibrationRequestDTO req) {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtCalCriteria gtCalCriteria = null;
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
-        if (gtCalCriteria == null) {
-            response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+        if(req.isActive()) {
+            GtCalCriteriahst gtCalCriteriahst = gtCalCriteriaSpecificDAO.getSpecCalibrationHistHighestRevision(businessUnit, req.getCritSn());
+            String[] excludedProperties = {"gtCalCriteriahstPk", "gtCalCriteriaPk"};
+            GtCalCriteria gtCalCriteria = new GtCalCriteria();
+            copyProperties(gtCalCriteriahst, gtCalCriteria, excludedProperties);
+            gtCalCriteria.setCritRev(gtCalCriteria.getCritRev() + 1);
+            gtCalCriteriaSpecificDAO.saveOrUpdate(gtCalCriteria, true, null,
+                    !isNull(gtCalCriteria.getInstMtsn()) ? gtCalCriteria.getInstMtsn() : 0L);
+        } else {
+            GtCalCriteria gtCalCriteria = null;
+            gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
+            if (gtCalCriteria == null) {
+                response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+            }
+            gtCalCriteriaSpecificDAO.deleteGtSpecCriteria(gtCalCriteria);
         }
-        gtCalCriteriaSpecificDAO.deleteGtSpecCriteria(gtCalCriteria);
         copyProperties(req, response);
         return response;
     }
