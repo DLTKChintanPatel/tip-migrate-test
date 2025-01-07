@@ -330,7 +330,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         response.setRiCommCritList(riCommCritDAO.getRiCommonCriteriaList(request.getCritCode(), request.getCritDesc(), request.getClassification(), request.getRevisedDateFrom(), request.getRevisedDateTo(),
                 request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
 
-        if(!isNullorEmpty(request.getCritCode()) && (response.getRiCommCritList() == null || response.getRiCommCritList().isEmpty()) && "T".equals(request.shouldQueryRecordFromHistory())) {
+        if(!isNullorEmpty(request.getCritCode())
+                && (response.getRiCommCritList() == null || response.getRiCommCritList().isEmpty())
+                && "T".equals(request.shouldQueryRecordFromHistory())) {
             RiCommCritHist histRecord = riCommCritDAO.getRiCommonCriteriaHistRecord(request.getCritCode(), request.getBusinessUnit());
             response.setRiCommCritHistList(List.of(histRecord));
         }
