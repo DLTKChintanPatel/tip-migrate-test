@@ -12278,3 +12278,5 @@ MEAN=Mean
 ENTER_VALID_INSPECTION_LEVEL=Please enter a valid Inspection Level before continuing.
 SUPERSEDED_DOCUMENTS_SECURITY_VIEW_WARNING=You do not have proper security to view Superseded Documents.
 DEFAULT_REPORT_LAYOUT_SELECTION=Default Report Layout Selection
+ACTIVE_COMM_CRIT_EXIST=A duplicate Active Common criteria already exists in the database. Please re-enter.
+DEACTIVE_COMM_CRIT_EXIST=This Common Criteria Code already exists as a historic record. Do you wish to use the historic data?
