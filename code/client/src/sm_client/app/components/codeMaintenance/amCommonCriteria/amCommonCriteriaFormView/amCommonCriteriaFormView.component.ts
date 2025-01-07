@@ -7,9 +7,8 @@ import { AmCommonCriteriaFormViewService } from './amCommonCriteriaFormView.serv
 import { AmCommonCriteriaDomain } from '../amCommonCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -17,7 +16,7 @@ import lodash from 'lodash';
 import { dateToFrmtDate} from 'src/sm_client/app/utils/dateUtils';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
+import { AmCommCrit, ExtendedAmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -25,27 +24,22 @@ import { AmCommonCriteriaHistRequestDTO } from 'src/sm_client/app/common/dataser
 import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
-
-
-
- interface ExtAmCommCrit extends Omit<AmCommCrit, ""> {
-    minimumDecimalPrecision?: number,
-    instText?: string,
-    reviewText?: string
-}
+import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
+import { AmCommonCriteriaCommonController } from '../amCommonCriteriaCommon.controller';
+import { AmCommonCriteriaService } from '../amCommonCriteria.service';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'am-common-criteria-form-view',
     templateUrl: './amCommonCriteriaFormView.html'
 })
-export class AmCommonCriteriaFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedAmCommCrit> {
     amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;
     angularDataService: AngularDataService;
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    record: ExtAmCommCrit;
+    record: ExtendedAmCommCrit;
     vari: any[];
     readOnly: boolean;
     skillLevelDesc: string;
@@ -77,8 +71,8 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
 
     constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteriaFormView", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        uiRouter: UIRouter, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService) {
+        super("amCommonCriteriaFormView", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService, amCommonCrteriaService);
 
         this.amCommonCriteriaFormViewService = amCommonCriteriaFormViewService;
         this.domain = amCommonCriteriaDomain;
@@ -97,7 +91,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
              .then(() => {
                 this.setMemoAndAttachment();
              });
-        })
+        });
         
     }
 
@@ -292,7 +286,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         }
     }
 
-    filterBy(record: ExtAmCommCrit, item: ExtAmCommCrit) {
+    filterBy(record: ExtendedAmCommCrit, item: ExtendedAmCommCrit) {
         return item.critSn == record.critSn;
     }
 
@@ -549,9 +543,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                 }
             } );
         }
-  }
-
-
+	}
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
@@ -573,7 +565,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         return true;
     }
 
-    recordChanged(record: ExtAmCommCrit) {
+    recordChanged(record: ExtendedAmCommCrit) {
         this.record = record;
         this.loadDescriptionListsData().then((resolve: boolean) => {
             if(resolve) {
@@ -582,10 +574,16 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                 this.record.maxScore = this.convertToDecimalPlaces( this.record.maxScore );
                 this.populateDescriptionField( this.skillLevelList );
                 this.domain.critCode = this.record.critCode;      
-                this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
+                this.readOnly = this.isScreenReadonly(record);
                 this.setMemoAndAttachment(); 
             }
         })
+    }
+
+    isScreenReadonly(record: ExtendedAmCommCrit): boolean {
+        return this.domain.isNewRecord() ? false 
+                : (this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+                || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
 
     
@@ -601,6 +599,35 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         this.instructionAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    onCriteriaCodeInserted(): void {
+        if(!isObjectNullOrEmpty(this.record.critCode)) {
+            this.validateAndUpdateCommonCriteria(this);
+        }
+    }
+    
+    getCriteriaDetails(): Promise<ExtendedAmCommCrit> {
+        this.domain.queryData.critCode = this.record.critCode;
+        return this.getCommonCriteriaList(true).then(critList => {
+            if(listNullOrEmpty(critList)) {
+                return null;
+            } else {
+                return critList[0];
+            }
+        })
+    }
+
+    overWriteDataWithHistory(historyData: ExtendedAmCommCrit): void {
+        this.recordChanged(historyData);
+    }
+
+    setReactivationFlag(flag: boolean): void {
+        this.domain.histReactivate = flag ? 'T' : 'F';
+    }
+
+    isRecordActive(record: ExtendedAmCommCrit): boolean {
+        return record.rstatus === 'A';
     }
 }
 
