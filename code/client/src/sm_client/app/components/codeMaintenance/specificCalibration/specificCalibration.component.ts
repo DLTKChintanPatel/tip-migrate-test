@@ -195,7 +195,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     deleteDataFromDb (reactivate?: boolean): void {
-        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
+        if ( (!this.domain.deleteDisable || !this.domain.queryData.active) && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
             let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
                 "critSn":       this.domain.selectedListRow.critSn,
                 "critCode":     this.domain.selectedListRow.critCode,
