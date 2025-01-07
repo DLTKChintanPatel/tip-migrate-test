@@ -4,6 +4,9 @@ import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice
 import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
 import { ValidatePermissionToDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { QueryIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryIpCommonCriteriaRequestDTO.model";
+import { FindFormIpCommonCriteriaResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn : 'root'
@@ -17,8 +20,8 @@ export class IpCommonCriteriaService {
             map(response => response.body)
         );
     }
-
-    queryIpCommonCriteria(params) {
+    
+    queryIpCommonCriteria(params: QueryIpCommonCriteriaRequestDTO): Observable<FindFormIpCommonCriteriaResponseDTO> {
         return this.angularDataService.queryIpCommonCriteria(params).pipe(
             map(response => response.body)
         );
@@ -53,5 +56,4 @@ export class IpCommonCriteriaService {
             map(res => res.body)
         );
     }
-
 }

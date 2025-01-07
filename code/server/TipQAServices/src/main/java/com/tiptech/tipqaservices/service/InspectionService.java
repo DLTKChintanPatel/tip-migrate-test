@@ -61,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
@@ -4936,7 +4937,7 @@ public class InspectionService {
         IpSpecificCriteriaResponseDTO response = new IpSpecificCriteriaResponseDTO();
         List<String> businessUnits;
 
-        if(request.getQueryLbu()){
+        if (request.getQueryLbu()) {
             businessUnits = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
@@ -4945,6 +4946,7 @@ public class InspectionService {
         GetIpCriteriaHistAuditTrailResponseDTO critList = "I".equals(request.getActiveDeactive())
                                                             ? inspectionDAO.getInactiveSpecificCriteriaList( request, businessUnits )
                                                             : inspectionDAO.getActiveSpecificCriteriaList( request, businessUnits );
+															
 		Map<String, String> planCodeToMethodMap = getPlanCodeToMethodMap(businessUnits);
 
         if (!isNull(critList)) {
@@ -4959,6 +4961,7 @@ public class InspectionService {
 		}
 
         response.setIpCriteriaList(critList.getIpCriteriaList());
+        response.setIpCriteriaHistList(critList.getIpCriteriaHistList());
         return response;
     }
 
@@ -5847,7 +5850,8 @@ public class InspectionService {
         }
         IpCommCrit ipCommonCriteria = null;
         long ipCommCritPk = 0;
-        if(request.isIsUpdating()){
+
+        if(request.isIsCreating() || request.getIsReactivating()) {
             List<IpCommCrit> ipCommonCriteriaList =
                     criteriaDAO.queryIpCommonCriteriaList(
                             businessUnitList,
@@ -5870,18 +5874,17 @@ public class InspectionService {
                             null,
                             false,
                             null);
-            if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
-                ipCommonCriteria = ipCommonCriteriaList.get(0);
-                ipCommCritPk = ipCommonCriteria.getIpCommCritPk();
-                requestData.setCritRev(ipCommonCriteria.getCritRev()+1);
+
+            if(isNull(ipCommonCriteriaList) || ipCommonCriteriaList.size() == 0) {
+                ipCommonCriteria = new IpCommCrit();
             }
-            else{
-                request.setMessage("IP_CRIT_NOT_FOUND");
+            else {
+                request.setMessage("DUPLICATE_CRITERIA_RECORD");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return request;
             }
         }
-        else if(request.isIsCreating()){
+        else if(request.isIsUpdating()) {
             List<IpCommCrit> ipCommonCriteriaList =
                     criteriaDAO.queryIpCommonCriteriaList(
                             businessUnitList,
@@ -5904,10 +5907,15 @@ public class InspectionService {
                             null,
                             false,
                             null);
-            if(isNull(ipCommonCriteriaList) || ipCommonCriteriaList.size() == 0) {
-                ipCommonCriteria = new IpCommCrit();
-            } else {
-                request.setMessage("DUPLICATE_CRITERIA_RECORD");
+
+            if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0) {
+                ipCommonCriteria = ipCommonCriteriaList.get(0);
+                ipCommCritPk = ipCommonCriteria.getIpCommCritPk();
+                requestData.setCritRev(ipCommonCriteria.getCritRev()+1);
+            }
+
+            else {
+                request.setMessage("IP_CRIT_NOT_FOUND");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return request;
             }
@@ -5975,7 +5983,11 @@ public class InspectionService {
                 }
             }
 
-            if (request.isIsCreating()) {
+            if(request.getIsReactivating()) {
+                IpCommCritHist hist = criteriaDAO.getIpCommonCriteriaHistWithMaxRev(request.getBusinessUnit(), request.getCritRecord().getCritCode());
+                ipCommonCriteria.setCritRev(hist.getCritRev() + 1L);
+            }
+            else if (request.isIsCreating()) {
                 ipCommonCriteria.setCritRev(1L);
             }
 
