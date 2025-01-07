@@ -636,4 +636,19 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         this.tabUrlMap.set("ncClosure", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencclosure" : "app.nonconformance.ncclosure"); 
         this.tabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
     }
+
+	reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_CRITERIA);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.saveData(this.domain.record, true).then((isSaved) => {
+						if (isSaved) {
+							this.headerButtonRowComponent.removeFromGrid();
+						}
+					});
+                }
+            });
+    }
 }
