@@ -13,6 +13,7 @@ export class BaseCommonCriteriaController extends BaseComponentController {
         super(name, angularDataService, uiRouter, domain, tipSharedService);
     }
 
+	// Must implement the commonCriteriaValidation.interface.ts in the component where this function is used.
     validateAndUpdateCommonCriteria(self): void {
         self.getCriteriaDetails().then(crit => {
             if(isObjectNullOrEmpty(crit)) {
