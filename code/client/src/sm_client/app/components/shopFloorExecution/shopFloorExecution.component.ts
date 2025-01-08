@@ -485,6 +485,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
     
+    requiredTraceableElementWarningMessage: string;
+
+
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
@@ -5030,6 +5033,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.isTcLowerUpdated = true;
                     }
+                } else if (this.isTraceableElement(e.dataField)) {
+                    e.editorOptions.onKeyDown = (e) => {
+                        this.keyPressOnTracalbeElementField(e.event);
+                    };
                 }
             }
         };
@@ -12783,5 +12790,75 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isReportDownloadButtonDisabled(): boolean {
         return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
+    }
+
+   keyPressOnTracalbeElementField(event: any) {
+        if (event?.key === 'Enter' || event?.key === 'Tab') {
+            event.SuppressKeyPress = true;
+            this.saveRecordTraceabilityGridChanges();
+        }
+    }
+
+    validateRequiredTraceableFields(): boolean {
+        this.requiredTraceableElementWarningMessage = "";
+        let message: string = "Please Enter the required field ";
+        let emptyRequiredDataField: string;
+        let tclowerLevelDataGrid = this.tcLowerLevelGrid.getGridInstance();
+        let currentLowerLevelRowIndex = tclowerLevelDataGrid.getSelectedRowKeys()[0];
+
+        if (this.lowerLevelRowsSelected) {
+            if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceBySerialNumber === 'T' 
+                && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].llSerialNumber)) {
+                this.requiredTraceableElementWarningMessage = (message + "LL Serial Number\n");
+                emptyRequiredDataField= "llSerialNumber";
+            } else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByLotCode === 'T' 
+                       && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].lotCode)) {
+                this.requiredTraceableElementWarningMessage = (message + "Lot Code\n");
+                emptyRequiredDataField= "lotCode";
+            } else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByDateCode === 'T' 
+                       && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].dateCode)) {
+                this.requiredTraceableElementWarningMessage = (message + "Date Code\n");
+                emptyRequiredDataField= "dateCode";
+            } else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByHeatCode === 'T' 
+                       && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].heatCode)) {
+                this.requiredTraceableElementWarningMessage = (message + "Heat Code\n");
+                emptyRequiredDataField= "heatCode";
+            } else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByTraceCode === 'T' 
+                       && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceCode)) {
+                this.requiredTraceableElementWarningMessage = (message + "Trace Code\n");
+                emptyRequiredDataField= "traceCode";
+            } else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByWorkOrder === 'T' 
+                       && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].workOrder)) {
+                this.requiredTraceableElementWarningMessage += (message + "Work Order\n");
+                emptyRequiredDataField= "workOrder";
+            } else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByShelfLife === 'T' 
+                       && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].shelfLifeExpiration)) {
+                this.requiredTraceableElementWarningMessage = (message + "Shelf Life Expiration\n");
+                emptyRequiredDataField= "shelfLifeExpiration";
+            } else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByInventoryItemNumber === 'T' 
+                       && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].inventoryItemNumber)) {
+                this.requiredTraceableElementWarningMessage = (message + "Inventory Itecm Number\n");
+                emptyRequiredDataField= "inventoryItemNumber";
+            } /*else if (this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceByUid === 'T' 
+                         && isNullOrEmptyString(this.domain.tcLowerLevelList[currentLowerLevelRowIndex].traceuid)) {
+                return false;
+            }*/ 
+        }
+
+        if(!isNullOrEmptyString(this.requiredTraceableElementWarningMessage)) {
+            this.messageDialogBoxService.show(this.requiredTraceableElementWarningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                tclowerLevelDataGrid.focus(tclowerLevelDataGrid.getCellElement(currentLowerLevelRowIndex, emptyRequiredDataField));
+                tclowerLevelDataGrid.editCell(currentLowerLevelRowIndex, emptyRequiredDataField);
+            });
+            return false;
+        } else {
+            return true;
+        }
+
+    }
+
+    isTraceableElement(elementName: string): boolean {
+        let traceableElements: string[] = ['llSerialNumber', 'lotCode', 'dateCode', 'heatCode', 'shelfLifeExpiration', 'inventoryItemNumber'];
+        return traceableElements.some(element => element === elementName);
     }
 }
