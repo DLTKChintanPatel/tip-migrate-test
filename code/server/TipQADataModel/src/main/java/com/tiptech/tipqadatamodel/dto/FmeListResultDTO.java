@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
@@ -72,7 +73,7 @@ public class FmeListResultDTO extends FmeRecord {
     public FmeListResultDTO() {
     }
 
-    public FmeListResultDTO(Object [] item, List<SelectDTO> selects) {
+    public FmeListResultDTO(Object [] item, List<SelectDTO> selects, DateUtils dateUtils) {
         int index = 0;
         this.setFmesn(((BigDecimal) item[index++]).longValue());
         this.setFmenumber((String) item[index++]);
@@ -188,13 +189,13 @@ public class FmeListResultDTO extends FmeRecord {
         this.setRiskPriorityExtrColor((String) item[index++]);
         this.setFmeProjectDesc((String) item[index++]);
 
-        if ( selects.size() > 0 ) {
+        if (!selects.isEmpty()) {
             this.additionalFields = new ArrayList<>();
             for ( SelectDTO s : selects ) {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[index++]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[index++], this.getBusinessUnit()));
                 additionalFields.add(data);
             }
         }
