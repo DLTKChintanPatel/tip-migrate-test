@@ -2,6 +2,11 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +19,8 @@ import java.util.Set;
 public class NcListEscalationRequestDTO {
     private String ncType;
     private String ncnumber;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date nextEscDate;
     private List<String> selectedNcStatus;
     private String businessUnit;
