@@ -8,6 +8,7 @@ public class MemoRequestDTO extends BaseDTO {
     private String rStatus;
     private long mtsn;
     private String businessUnit;
+    private String useHistory;
     
     public MemoRequestDTO() {
     }
@@ -55,7 +56,15 @@ public class MemoRequestDTO extends BaseDTO {
     public String getModuleType() {
         return moduleType;
     }
-    
+
+    public String getUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(String useHistory) {
+        this.useHistory = useHistory;
+    }
+
     @Override
     public String toString(){
         StringBuilder strBu = new StringBuilder(100)

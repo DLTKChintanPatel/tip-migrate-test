@@ -15,4 +15,5 @@ export interface PartStatusResponseDTO {
     message?: string;
     siteCode?: string;
     usesSubTierSuppliers?: string;
+    hostMrpType?: string;
 }

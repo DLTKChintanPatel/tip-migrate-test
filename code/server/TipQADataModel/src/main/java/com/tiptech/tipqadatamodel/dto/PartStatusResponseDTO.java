@@ -38,7 +38,8 @@ public class PartStatusResponseDTO {
     private String commRefNum;
     private String message;
     private String siteCode;
-    private String usesSubTierSuppliers; 
+    private String usesSubTierSuppliers;
+    private String hostMrpType;
 
     public PartStatusResponseDTO() {
     }
@@ -164,5 +165,11 @@ public class PartStatusResponseDTO {
         this.usesSubTierSuppliers = usesSubTierSuppliers;
     }
 
-    
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
 }

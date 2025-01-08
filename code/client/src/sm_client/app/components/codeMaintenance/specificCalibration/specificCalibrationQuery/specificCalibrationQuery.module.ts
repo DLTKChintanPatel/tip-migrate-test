@@ -9,6 +9,7 @@ import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillL
 import { ToolTypeFindFormModule } from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
 import { SpecificCalibrationQueryComponent } from "./specificCalibrationQuery.component";
 import { specificCalibrationQueryState } from "./specificCalibrationQuery.state";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 
 @NgModule({
     imports: [
@@ -24,6 +25,7 @@ import { specificCalibrationQueryState } from "./specificCalibrationQuery.state"
         SkillLevelFindFormModule,
         ToolTypeFindFormModule,
         AssetNumberFindFormModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
     ],
     declarations: [SpecificCalibrationQueryComponent]
 })
