@@ -13,6 +13,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import lodash from 'lodash';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'nc-escalation-query',
@@ -78,7 +79,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
         let params = {
             "ncType":              this.domain.queryData.ncType ? this.domain.queryData.ncType : null,
             "ncnumber":            this.domain.queryData.ncnumber ? this.domain.queryData.ncnumber : null,
-            "nextEscDate":         this.domain.queryData.nextEscDate ? this.domain.queryData.nextEscDate : null,
+            "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
             "businessUnit":        this.userData.businessUnit,
             "selectedNcStatus":    this.domain.queryData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,

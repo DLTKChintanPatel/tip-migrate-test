@@ -6,12 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import lodash from 'lodash';
-import { removeHeadAndBodyTagsFromHTML } from 'src/sm_client/app/utils/stringUtils';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
-import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import $log from 'hlog';
 
 
@@ -139,6 +134,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
             this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
             this.domain.dispatchEvent('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
             this.domain.customDataEdited = false;
+            this.domain.isReactivatingRecord = false;
         });
     }
 
@@ -146,15 +142,8 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
         this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
+        this.domain.isReactivatingRecord = false;
         this.uiRouter.stateService.go("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
-    }
-
-    reactivateClickNo() {
-        this.saveDataToDb(false, true, false);
-    }
-
-    reactivateClickYes() {
-        this.saveDataToDb(false, true, true);
     }
 
     deleteWarning(): void {
@@ -172,7 +161,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
 					.then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
-							this.saveDataToDb(true, false, false);
+							this.saveDataToDb(true);
 						}
 					});
 			} else {

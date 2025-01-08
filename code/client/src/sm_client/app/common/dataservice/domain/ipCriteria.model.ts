@@ -94,4 +94,5 @@ export interface IpCriteria extends DomainBase {
     error?: string;
     charDimensionProperties?: string;
 	method?: string;
+	rStatus?: string;
 }

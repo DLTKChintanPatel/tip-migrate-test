@@ -124,6 +124,7 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
     private Clob charDimensionPropertiesClob;
     //non-db field
     private String charDimensionProperties;
+    private String method;
 
     public String getConfigurationReportable() {
         return configurationReportable;
@@ -838,5 +839,13 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
     public void setCharDimensionProperties(String charDimensionProperties) throws Exception {
         this.charDimensionProperties = charDimensionProperties;
         this.charDimensionPropertiesClob = StringHelper.stringToClob(charDimensionProperties);
+    }
+
+    public String getMethod() {
+        return method;
+    }
+
+    public void setMethod(String method) {
+        this.method = method;
     }
 }

@@ -15,6 +15,7 @@ import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/datas
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SpecificCriteriaService } from './specificCriteria.service';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {
     domain: SpecificCriteriaDomain;
@@ -277,16 +278,20 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         recordCopy.requiredToolsList = this.domain.requiredToolsList;
         recordCopy.instText = this.domain.memoText;
         this.convertDataForServer(recordCopy);
-        let params: SaveIpCriteriaRequestDTO = {
-            "critRecord":           recordCopy,
+		this.saveData(recordCopy, false);
+    }
+
+	saveData(record: IpCriteria, isReactivating?: boolean): Promise<boolean> {
+		let params: SaveIpCriteriaRequestDTO = {
+            "critRecord":           record,
             "businessUnit":         this.userData.businessUnit,
             "isCreating":           this.domain.isNewRecord(),
-            "isUpdating":           recordCopy.ipCriteriaPk > 0 ? true : false,
+            "isUpdating":           record.ipCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings,
-            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
+            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null,
+			"isReactivating":		isReactivating
         };
-        this.specificCriteriaService.saveIpCriteriaRecord(params)
-            .subscribe(data => {
+        return firstValueFrom(this.specificCriteriaService.saveIpCriteriaRecord(params)).then(data => {
                 $log.info('saveUpdateExportLicense: ', data);
                 let messages = ['IP_CRIT_EXIST', 'IP_CRIT_NOT_FOUND'];
                 if (data.message) {
@@ -298,7 +303,9 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     } else {
                         this.handleValidationErrors( data.message );
                     }
-                } else {
+
+					return false;
+                } else if (!isReactivating) {
                     this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                     this.domain.currentSelectedRecord = data.critRecord;
                     this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -306,8 +313,10 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     this.domain.clearFlags();
                     this.changeRecordTo(data.critRecord);
                 }
+
+				return true;
             });
-    }
+	}
 
     filterBy(record: IpCriteria, item: IpCriteria) {
         return item.ipCriteriaPk == record.ipCriteriaPk;
