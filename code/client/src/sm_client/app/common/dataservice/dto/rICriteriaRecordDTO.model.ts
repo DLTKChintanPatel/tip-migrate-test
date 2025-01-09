@@ -30,6 +30,7 @@ export interface RICriteriaRecordDTO {
     toolNumbersRequired?: string;
     minimumNumberToolsRequired?: number;
     charDimensionProperties?: string;
+    intCritType?: string;
     componentPartDesc?: string;
     ncStatus?: string;
     serialNum?: string;

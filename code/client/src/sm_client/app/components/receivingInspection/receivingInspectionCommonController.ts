@@ -1962,7 +1962,13 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return measurementPass;
     }
 
-    loadCriteriaBeforeInitiation(): void {
+    async loadCriteriaBeforeInitiation(): Promise<void> {
+        if (this.domain.initiationData.faiIncomplete == 'T') {
+            const choice = await this.showMessageBox('FAI_ON_FILE', this.enums.MESSAGE_DIALOG_BOX.YESNO);
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                this.domain.initiationData.faiIncomplete = 'F';
+            }
+        }
         this.domain.dispatchEvent("LOAD_CRITERIA_BEFORE_INITIATE");
     }
 }

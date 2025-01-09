@@ -2127,20 +2127,21 @@ public class InspectionDAO extends BaseDAO {
         return ipCommCrit;
     }
 
-    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit ) {
-        return getSiCommCriteria( critCode, critRev, businessUnit, false );
+    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiCommCriteria(session, critCode, critRev, businessUnit, useHistory);
     }
 
-    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
+    public RiCommCritIntfc getRiCommCriteria(Session session, String critCode, Long critRev, String businessUnit, boolean useHistory) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiCommCritIntfc riCommCrit = null;
         if ( useHistory ) {
-            riCommCrit = querySingle(RiCommCritHist.class, conditions);
+            riCommCrit = querySingle(session, RiCommCritHist.class, conditions);
         } else {
-            riCommCrit = querySingle(RiCommCrit.class, conditions);
+            riCommCrit = querySingle(session, RiCommCrit.class, conditions);
         }
         return riCommCrit;
     }

@@ -28,6 +28,7 @@ import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.m
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -142,6 +143,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     validateInitialization(validateRiIdentification?: boolean): void {
         this.performNextStep = null;
+        this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDate(item.dateTransact);
@@ -164,14 +166,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.domain.suffixFocusId = 'Initiation';
                 this.valueChanged();
                 this.handleValidationErrors(data.message, false, true);
+            } else if (this.domain.isInitiationCompleting) {
+                this.performNextStep = this.saveInitializationData;
+                this.saveInitializationData();
             } else {
-                if(this.domain.isInitiationCompleting) {
-                    this.performNextStep = this.saveInitializationData;
-                    this.saveInitializationData();
-                } else {
-                    this.valueChanged();
-                    this.loadCriteriaBeforeInitiation();
-                }
+                this.valueChanged();
+                this.loadCriteriaBeforeInitiation();
             }
         });
     }
@@ -191,7 +191,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.reinspectRecord();
             }
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
             this.domain.initiationRecordsSavedLocally = false;
             this.okOrCancelClickedInInitiationModal = true;
             this.domain.modifiedRiIdentRec.riRecord.inspRequired = this.domain.requireRiInspection === "T" ? "T" : "F";
@@ -443,10 +442,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 // We are using first article inspections
                 self.checkInspectType().then( chkData => {
                     let dateCompleted = null;
-                    if (chkData.completeFai && chkData.completeFai.dateCompleted) {
+                    if (chkData.completeFai?.dateCompleted) {
                         dateCompleted = new Date(chkData.completeFai.dateCompleted);
                     }
-                    self.inspectionParams.faiIncomplete = chkData.completeFai ? false : true;
+                    self.inspectionParams.faiIncomplete = (listNullOrEmpty(chkData.riFaiList) || chkData.completeFai) ? 'F' : 'T';
                     if (chkData.completeFai && chkData.refDate && dateCompleted && dateCompleted < chkData.refDate && !chkData.hasReg) {
                         self.inspectionParams.iitype = 'F';
                         self.initialFaiMessage('FAI_EXPIRED');
@@ -493,7 +492,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "supplier":      this.domain.currentSelectedRI.supplier,
                 "siteCode":      this.domain.currentSelectedRI.siteCode,
                 "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
-                "reinspect":     this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
+                "reinspect":     this.domain.currentSelectedRI.reinspect,
                 "faiIncomplete": 'F',
                 "programCode":   this.domain.currentSelectedRI.programCode,
                 "wdsProject":    this.domain.currentSelectedRI.wdsProject,
@@ -1001,15 +1000,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.inspectionParams.wdsProject = rowData[0].project;
     }
 
-    updateIdentificationTabFieldsAndHideModal(): void {
-        let keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
-            "supplier", "siteCode", "programCode", "wdsProject"];
-        keys.forEach(key => {
-            this.domain.modifiedRiIdentRec.riRecord[key] = this.inspectionParams[key];
-        });
-        this.hideModal();
-    }
-
     inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): any {
         let riInitiateModalValidatedFields: any = {
             "supplier":             riRecord.supplier,
@@ -1023,7 +1013,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "partRevision":         riRecord.partRevision,
             "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "iitype":               riRecord.iitype ? riRecord.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
-            "reinspect":            riRecord.reinspect == 'T' ? true : false,
+            "reinspect":            riRecord.reinspect == 'T',
             "faiIncomplete":        "F"
         }
 
