@@ -261,7 +261,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" UPDATE G_WORK_ORDER_OPERATION_STEPS ");
             sql.append(" SET G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS = (G_WORK_ORDERS.ORDER_QTY * G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS)\n");
-            sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS ");
+            sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString());
             sql.append(" JOIN G_WORK_ORDERS ");
             sql.append(" ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
