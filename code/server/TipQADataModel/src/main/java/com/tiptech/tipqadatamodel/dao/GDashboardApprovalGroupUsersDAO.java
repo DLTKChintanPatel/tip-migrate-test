@@ -1085,7 +1085,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" SELECT \n");
         sql.append(" 	gwoos.BUSINESS_UNIT, goe.APPROVAL_GROUP, COUNT(1) AS TOTCNT \n");
         sql.append(" FROM \n");
-        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos " + getNolockString() + "\n");
         sql.append(" INNER JOIN \n");
         sql.append("    (SELECT \n");
         sql.append("    gwoos2.WORK_ORDER, \n");
@@ -1093,7 +1093,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("    gwoos2.STEP_ORDER, \n");
         sql.append("    gwoos2.STEP_ORDER_SUB, \n");
         sql.append("    MAX(gwoos2.ROUTE_REV) ROUTE_REV \n");
-        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2" + getNolockString() + "\n");
         sql.append("    GROUP BY \n");
         sql.append("    gwoos2.WORK_ORDER, \n");
         sql.append("    gwoos2.BUSINESS_UNIT, \n");

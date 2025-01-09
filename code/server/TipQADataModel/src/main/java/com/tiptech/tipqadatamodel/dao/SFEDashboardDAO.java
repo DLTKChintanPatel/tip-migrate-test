@@ -62,7 +62,7 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
             sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
         }
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W" + getNolockString() + "\n");
         sql.append("INNER JOIN ( \n");
         sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -122,10 +122,10 @@ public class SFEDashboardDAO extends BaseDAO {
         }
         sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR, \n" +
                 "gwoos.OPERATION_HOURS \n" +
-                "FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n" +
+                "FROM G_WORK_ORDER_OPERATION_STEPS gwoos" + getNolockString() + "\n" +
                 "INNER JOIN (\n" +
                 "    SELECT OPERATOR , MAX(STEP_SN) STEP_SN \n" +
-                "    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n" +
+                "    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2" + getNolockString() + "\n" +
                 "    WHERE BUSINESS_UNIT =:businessUnit\n" +
                 "    GROUP BY OPERATOR \n" +
                 ") b ON gwoos.STEP_SN  = b.STEP_SN AND gwoos.OPERATOR  = b.OPERATOR\n" +
@@ -342,7 +342,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,WOS.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
         sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE, \n");
         sql.append("WOS.BUSINESS_UNIT \n");
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS" + getNolockString() + "\n");
         sql.append("LEFT JOIN G_WORK_ORDERS WO ON  WOS.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_PRIORITY SP ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_WORK_ORDER_PRIORITY SWOP ON SP.PRIORITY = SWOP.PRIORITY \n");
