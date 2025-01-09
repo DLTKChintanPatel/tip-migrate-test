@@ -2808,7 +2808,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
         sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
         sb.append("   (SELECT MAX (STEP_SN) \n ");
-        sb.append("    FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append("    FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n ");
         sb.append("    WHERE     WORK_ORDER = :workOrder \n ");
         sb.append("    AND BUSINESS_UNIT = :businessUnit \n ");
         sb.append("    AND ROUTE_REV <= :routeRev \n ");
