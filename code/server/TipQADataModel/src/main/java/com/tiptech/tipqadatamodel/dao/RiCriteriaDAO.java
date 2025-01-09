@@ -49,10 +49,13 @@ public class RiCriteriaDAO extends BaseDAO{
     
     @Autowired
     private DateUtils dateUtils;
-    
+
     public RiCriteria getRiCriteria(long critSn, long critRev, List<String> busUnit) {
         Session session = sessionFactory.getCurrentSession();
-
+        return getRiCriteria(session, critSn, critRev, busUnit);
+    }
+    
+    public RiCriteria getRiCriteria(Session session, long critSn, long critRev, List<String> busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
         Root<RiCriteria> root = criteria.from(RiCriteria.class);

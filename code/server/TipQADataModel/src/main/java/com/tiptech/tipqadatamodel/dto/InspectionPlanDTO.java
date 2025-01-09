@@ -36,7 +36,7 @@ public class InspectionPlanDTO extends BaseDTO {
     private BigDecimal sampleSize;
     private String measurementReq;
     private String manufacturer;
-    private long instMtsn;
+    private Long instMtsn;
     private String receiverNum;
     private Long critCodeOrder;
     private String inspectionLevel;
@@ -85,8 +85,11 @@ public class InspectionPlanDTO extends BaseDTO {
     private BigDecimal negativeTolerance;
     private BigDecimal bilateralTolerance;
     private BigDecimal positiveTolerance;
-
     private String accountability;
+    private String intCritType;
+    private String faiComplete;
+    private String blankCritDesc;
+    private String originatingBusinessUnit;
 
     public InspectionPlanDTO() {
     }
@@ -296,11 +299,11 @@ public class InspectionPlanDTO extends BaseDTO {
         this.manufacturer = manufacturer;
     }
 
-    public long getInstMtsn() {
+    public Long getInstMtsn() {
         return instMtsn;
     }
 
-    public void setInstMtsn(long instMtsn) {
+    public void setInstMtsn(Long instMtsn) {
         this.instMtsn = instMtsn;
     }
 
@@ -662,6 +665,38 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setAccountability(String accountability) {
         this.accountability = accountability;
+    }
+
+    public String getIntCritType() {
+        return intCritType;
+    }
+
+    public void setIntCritType(String intCritType) {
+        this.intCritType = intCritType;
+    }
+
+    public String getFaiComplete() {
+        return faiComplete;
+    }
+
+    public void setFaiComplete(String faiComplete) {
+        this.faiComplete = faiComplete;
+    }
+
+    public String getBlankCritDesc() {
+        return blankCritDesc;
+    }
+
+    public void setBlankCritDesc(String blankCritDesc) {
+        this.blankCritDesc = blankCritDesc;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
     }
 
     @Override
