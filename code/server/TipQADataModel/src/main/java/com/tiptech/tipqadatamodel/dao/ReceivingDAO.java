@@ -1887,7 +1887,8 @@ public class ReceivingDAO extends BaseDAO {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[i++]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
+                i++;
                 additionalFields.add(data);
             }
             dto.setAdditionalFields(additionalFields);
