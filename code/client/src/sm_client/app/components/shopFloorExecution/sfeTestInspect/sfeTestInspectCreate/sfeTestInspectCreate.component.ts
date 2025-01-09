@@ -2164,8 +2164,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     saveToolNumEntered(toolNumEntry: any, shopToolsGridData: SFEToolUsageDTO[]) {
         //add tool to grid.
         let newTool: SFEToolUsageDTO = {
-            "moduleSn":        0,
-            "module":          "SN",
+            "moduleSn":        this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+            "module":          "SFE",
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
             "dateUsed":        null,

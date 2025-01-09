@@ -6,12 +6,14 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -113,11 +115,11 @@ public class WoCloseUtilService {
 
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
         Boolean shouldSendEmail = false;
-
+        GWorkOrders wo = null;
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             shouldSendEmail = "C".equals(newStatus) || "S".equals(newStatus);
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
-            GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
+            wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
             WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
                     wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
@@ -126,6 +128,13 @@ public class WoCloseUtilService {
                 gWorkOrderOperationSteps.setOperationStatus("S");
                 woCloseVerificationMsg = workOrderCompleteResponse.getResults() == null ? null : String.join("\n", workOrderCompleteResponse.getResults());
             }
+        }
+        if ("C".equals(gWorkOrderOperationSteps.getOperationStatus()) && wo!= null) {
+            SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+            BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
+            sfeToolUsageDTO.setPartNumber(wo.getPartNumber());
+            sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
+            shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
         }
 
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);

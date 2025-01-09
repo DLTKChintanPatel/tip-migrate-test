@@ -2923,6 +2923,7 @@ import { WorkInstructionListResponseDTO } from './dto/workInstructionListRespons
 import { WorkInstructionListRequestDTO } from './dto/workInstructionListRequestDTO.model';
 import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO.model';
 import { WorkinstructionListForWorkOrderRequestDTO } from './dto/workinstructionListForWorkOrderRequestDTO.model';
+import { SnToolUsageListDTO } from './dto/snToolUsageListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13589,5 +13590,9 @@ saveOrUpdateAccessControlModule(params) {
 
     sendTaskPlanAssignEmails(params: TaskPlanEmailRequestDTO) {
         return this.doPut<BaseDTO>('sendTaskPlanAssignEmails', params);
+    }
+
+    snDeleteToolList(params: SnToolUsageListDTO) {
+        return this.doPut<BaseDTO>('sn/deleteToolList', params);
     }
 }
