@@ -79,6 +79,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
 
     queryOk(): void {
         this.domain.toolNum = "";
+        this.domain.queryActiveRecords = this.domain.queryData.active;
         this.domain.queryData = this.domain.queryData ? this.domain.queryData : {};
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
             "businessUnit":          this.userData.businessUnit,
@@ -95,7 +96,8 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
             "appliesToPmWeekly":     this.domain.queryData.appliesToPmWeekly,
             "appliesToPmSemiAnnual": this.domain.queryData.appliesToPmSemiAnnual,
             "appliesToPmMonthly":    this.domain.queryData.appliesToPmMonthly,
-            "appliesToPmAnnual":     this.domain.queryData.appliesToPmAnnual
+            "appliesToPmAnnual":     this.domain.queryData.appliesToPmAnnual,
+            "active":                this.domain.queryData.active
         };
         this.specificCalibrationService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
@@ -114,25 +116,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
                 this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationlist');
             }
         });
-    }
-
-    queryClear(): void {
-        this.domain.queryData = {
-            "toolNum":               "",
-            "skillLevel":            "",
-            "classification":        "",
-            "critCode":              "",
-            "critDesc":              "",
-            "newArticle":            undefined,
-            "calArticle":            undefined,
-            "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly":  undefined,
-            "appliesToPmUses":       undefined,
-            "appliesToPmWeekly":     undefined,
-            "appliesToPmSemiAnnual": undefined,
-            "appliesToPmMonthly":    undefined,
-            "appliesToPmAnnual":     undefined
-        };
     }
 
     openSkillLevelFindForm(): void {

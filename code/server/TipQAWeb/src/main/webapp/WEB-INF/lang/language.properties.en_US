@@ -12277,3 +12277,7 @@ ENTER_STANDARD_ASSET_NUMBER=Please enter a valid Asset Number which is setup as 
 MEAN=Mean
 ENTER_VALID_INSPECTION_LEVEL=Please enter a valid Inspection Level before continuing.
 SUPERSEDED_DOCUMENTS_SECURITY_VIEW_WARNING=You do not have proper security to view Superseded Documents.
+DEFAULT_REPORT_LAYOUT_SELECTION=Default Report Layout Selection
+ACTIVE_COMM_CRIT_EXIST=A duplicate Active Common criteria already exists in the database. Please re-enter.
+DEACTIVE_COMM_CRIT_EXIST=This Common Criteria Code already exists as a historic record. Do you wish to use the historic data?
+PERSONNEL_ID_NOT_ALLOWED_IN_CURRENT_BU_PLEASE_UPDATE_BU_ACCESS=The entered Personnel ID does not have access to this Business Unit, please have your System Administrator update the user's Business Unit Access for this Business Unit in the Personnel Master before attempting again.

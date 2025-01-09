@@ -3683,6 +3683,10 @@ public class ShopFloorService {
         List<String> criteria = new ArrayList<>();
         List<String> joins = new ArrayList<>();
         Map<String, Date> dates = new HashMap<>();
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
 
         String str = likeOrEqual("G_WORK_ORDERS.WORK_ORDER", req.getWorkOrder());
         if (!str.isEmpty()) {
@@ -3859,7 +3863,7 @@ public class ShopFloorService {
         }
 
         if(req.isExcludeWorkOrderOpSteps()) {
-            joins.add(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS GWOOS ON G_WORK_ORDERS.WORK_ORDER = GWOOS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOOS.BUSINESS_UNIT ");
+            joins.add(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS GWOOS "+ lockString +" ON G_WORK_ORDERS.WORK_ORDER = GWOOS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOOS.BUSINESS_UNIT ");
             criteria.add(" GWOOS.WORK_ORDER IS NULL ");
         }
 
@@ -4292,6 +4296,11 @@ public class ShopFloorService {
         snTransCurrRecord.setOperresp(userInfo.getLoginId());
         snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
         snTransCurrRecord.setOperator(userInfo.getLoginId());
+        if(!TipUtils.isNumberNullOrZero(request.getCurrentWoOperationStep().getOpcodeRevision())) {
+            snTransCurrRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
+        } else {
+            snTransCurrRecord.setOpcodeRevision(1L);
+        }
     }
 
     public void updateBatchRecordsOnOperationCompletion(Session session, SfeBatchRecords batchRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, long minStepSn, Date now) throws Exception {
@@ -7461,7 +7470,6 @@ public class ShopFloorService {
             if(groupRecords != null && groupRecords.size() > 0) {
                 List<OperationStepBatchDTO> groupListing = new ArrayList<>();
                 for(SfeWorkOrderGroups record: groupRecords) {
-                    timeZoneConvertService.convertTimeZoneForGroupData(record);
                     GWorkOrderOperationSteps operationStep  = workOrderDAO.getLatestWorkOrderOperationStepBySnsnAndBu(record.getSnsn(), record.getBusinessUnit());
                     if(operationStep != null) {
                         List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());

@@ -8,16 +8,16 @@ import {UIRouter} from '@uirouter/angular';
 import {AmCommonCriteriaService} from './amCommonCriteria.service';
 import {AmCommonCriteriaDomain} from './amCommonCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
+import { AmCommonCriteriaCommonController } from './amCommonCriteriaCommon.controller';
 
 @Component({
 	selector: 'am-common-criteria',
     templateUrl: './amCommonCriteria.html'
   })
-export class AmCommonCriteria extends BaseComponentController implements OnInit, OnDestroy{
+export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
     amCommonCriteriaService: AmCommonCriteriaService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -29,7 +29,8 @@ export class AmCommonCriteria extends BaseComponentController implements OnInit,
     constructor(amCommonCriteriaService: AmCommonCriteriaService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteria", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        super("amCommonCriteria", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
+        
 
         this.domain = amCommonCriteriaDomain;
         this.angularDataService = angularDataService;
@@ -76,7 +77,7 @@ export class AmCommonCriteria extends BaseComponentController implements OnInit,
                 "memoText":            this.domain.memoText,
                 "memoTextEdited":      this.domain.memoTextEdited,
                 "isDeleting":          isReactivating == true ? false : true,
-                "histReactivate":      isReactivating == true ? 'Y' : this.domain.histReactivate
+                "histReactivate":      isReactivating == true ? 'T' : this.domain.histReactivate
             };
             this.amCommonCriteriaService.deleteAmCommonCriteria( params ).subscribe( data => {
                 if ( data.message ) {

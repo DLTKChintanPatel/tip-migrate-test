@@ -19,6 +19,8 @@ import { SmPartStatusComponent } from './smPartStatus.component';
 import { DmDocumentListResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentListResultDTO.model';
 import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
 import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
+import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
 
 @Injectable({
     providedIn: 'root',
@@ -87,14 +89,15 @@ export class SmPartStatusService {
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "caption":      lang['PART_SUPPLIER_STATUS'],
-                "cellTemplate": (container, options) => {
-                    $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
+                "cellTemplate": (container, options: ColumnCellTemplateData<PartStatusResponseDTO, PartStatusResponseDTO>) => {
+                    $(container)[0].innerText = this.getSupplierStatusCellValue(options.data);
                 },
                 "lookup": {
                     "dataSource":  self.supplierStatusList,
                     "valueExpr":   'supplierStatus',
                     "displayExpr": 'supplierStatus'
-                }
+                },
+                "calculateCellValue": (data: PartStatusResponseDTO) => this.getSupplierStatusCellValue(data)
             },
             {
                 "alignment":    'center',
@@ -163,6 +166,20 @@ export class SmPartStatusService {
 
         ];
         return columns;
+    }
+
+    getSupplierStatusCellValue(data: PartStatusResponseDTO): string {
+        const cellValue = data.supplierStatus ?? '';
+        if (data.hostMrpType != 'DELTEK') {
+            return cellValue;
+        } else if (cellValue == 'Y') {
+            return 'Approved';
+        } else if (cellValue == 'N') {
+            return 'Not Approved';
+        } else if (cellValue == 'P') {
+            return 'Preferred';
+        }
+        return cellValue;
     }
 
     getDmDocumentModalListGridColumns(lang: Map<string, string>): TipGridColumn[] {

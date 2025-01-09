@@ -700,7 +700,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     convertStringToDateFieldForSpecificFields(object: any, dateFieldList: string[]) {
         dateFieldList.forEach(dateFieldKey => {
             if(!lodash.isUndefined(object[dateFieldKey])) {
-                object[dateFieldKey] = frmtDateToDate(object[dateFieldKey]); 
+                object[dateFieldKey] = dateToFrmtDate(object[dateFieldKey]); 
             }
         })
     }

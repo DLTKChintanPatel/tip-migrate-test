@@ -290,7 +290,7 @@ public class ChangeManagementDAO extends BaseDAO{
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new CmListResultDTO(item, selects, showDetail));
+                response.add(new CmListResultDTO(item, selects, showDetail, dateUtils));
             }
         }
         return response;

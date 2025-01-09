@@ -72,6 +72,7 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
     accessType: string;
     test: string;
     gridSettings: any;
+    isReactivating: boolean;
 
     constructor() {
         super();
@@ -129,6 +130,7 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
         this.customDataEdited = false;
         this.allAttachmentBarComponents = [];
         this.usingChildren = false;
+        this.isReactivating = false;
     }
 
     clear () {}

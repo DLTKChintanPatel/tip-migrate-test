@@ -268,8 +268,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
 
             List<Object[]> queryResponse = query.list();
 
-            for (Object item[] : queryResponse) {
-                response.add(new FmeListResultDTO(item, selects));
+            for (Object[] item: queryResponse) {
+                response.add(new FmeListResultDTO(item, selects, dateUtils));
             }
         }
         return response;

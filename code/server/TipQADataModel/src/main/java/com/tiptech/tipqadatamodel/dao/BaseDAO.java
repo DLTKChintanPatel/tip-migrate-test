@@ -761,6 +761,7 @@ public class BaseDAO {
             if (isNewRecord) {
                 session.persist(updatedRecord);
             } else {
+                trimObjectProperties(Arrays.asList(updatedRecord));
                 session.merge(updatedRecord);
             }
             T auditRecord = auditClass.getDeclaredConstructor().newInstance();
@@ -822,6 +823,60 @@ public class BaseDAO {
 
     public boolean isMSSQLDatabase() {
         return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+    }
+
+
+    /**
+     * Trims string properties of objects in a list, ignoring properties that contain only spaces.
+     * Modifies objects in place.
+     * @param objects List of objects to process
+     * @param <T> Type of objects in the list
+     */
+    public <T> void trimObjectProperties(List<T> objects) {
+        objects.forEach(this::trimSingleObject);
+    }
+
+    /**
+     * Trims string properties of a single object, including inherited properties.
+     * Modifies the object in place.
+     * @param object Object to process
+     * @param <T> Type of the object
+     */
+    private <T> void trimSingleObject(T object) {
+        try {
+            Class<?> currentClass = object.getClass();
+            while (currentClass != null && currentClass != Object.class) {
+                processFieldsForClass(object, currentClass);
+                currentClass = currentClass.getSuperclass();
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error processing object: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Processes all fields for a specific class in the hierarchy.
+     * @param object Object to modify
+     * @param classToProcess The class whose fields need to be processed
+     */
+    private void processFieldsForClass(Object object, Class<?> classToProcess) {
+        try {
+            Field[] fields = classToProcess.getDeclaredFields();
+
+            for (Field field : fields) {
+                field.setAccessible(true);
+                Object value = field.get(object);
+
+                if (value instanceof String && value != null) {
+                    String stringValue = (String) value;
+                    if (!stringValue.isBlank()) {
+                        field.set(object, stringValue.trim());
+                    }
+                }
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error processing fields for class " + classToProcess.getName() + ": " + e.getMessage(), e);
+        }
     }
 
     public <T, K> List<K> extractPropertyValues(List<T> entityList, Class<T> entityClass, String propertyName) {
