@@ -2,10 +2,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
@@ -33,28 +37,28 @@ public class SFEToolUsageDAO extends BaseDAO{
         NativeQuery query;
         List<SFEToolUsageDTO> response = new ArrayList();
         
-        sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER \n");
-        sql.append("FROM GT_MASTER_USAGE GTU \n");
+        sql.append("SELECT STU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, STU.OPERATION_CODE, STU.STEP_ORDER, STU.STEP_ORDER_SUB, STU.WORK_ORDER, STU.PART_NUMBER, STU.BUSINESS_UNIT \n");
+        sql.append("FROM SFE_TOOL_USAGE STU \n");
         sql.append("LEFT OUTER JOIN GT_MASTER GT \n");
-        sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");  
-        sql.append("  AND GTU.TOOL_NUM = GT.TOOL_NUM \n");
-        sql.append("WHERE GTU.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("  ON STU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
+        sql.append("  AND STU.TOOL_NUM = GT.TOOL_NUM \n");
+        sql.append("WHERE STU.BUSINESS_UNIT = :businessUnit \n");
         if ( !isNullorEmpty(req.getOperationCode())) {
-            sql.append("AND GTU.OPERATION = :operation \n");
+            sql.append("AND STU.OPERATION_CODE = :operation \n");
         }
         if ( req.getStepOrder() != null) {
-            sql.append("AND GTU.STEP_ORDER = :stepOrder \n");
+            sql.append("AND STU.STEP_ORDER = :stepOrder \n");
         }
         if ( req.getStepOrderSub() != null) {
-            sql.append("AND GTU.STEP_ORDER_SUB = :stepOrderSub \n");
+            sql.append("AND STU.STEP_ORDER_SUB = :stepOrderSub \n");
         }
         if ( !isNullorEmpty(req.getWorkOrder())) {
-            sql.append("AND GTU.WORK_ORDER = :workOrder \n");
+            sql.append("AND STU.WORK_ORDER = :workOrder \n");
         }
         if ( !isNullorEmpty(req.getPartNumber())) {
-            sql.append("AND GTU.PART_NUMBER = :partNumber \n");
+            sql.append("AND STU.PART_NUMBER = :partNumber \n");
         }
-        sql.append("ORDER BY GTU.TOOL_NUM" );
+        sql.append("ORDER BY STU.TOOL_NUM" );
            
         query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", req.getBusinessUnit());
@@ -88,6 +92,7 @@ public class SFEToolUsageDAO extends BaseDAO{
             dto.setStepOrderSub(stepOrderSub);
             dto.setWorkOrder((String)queryResponse[6]);
             dto.setPartNumber((String)queryResponse[7]);
+            dto.setBusinessUnit((String)queryResponse[8]);
             response.add(dto);
         }            
         return response;
@@ -182,6 +187,57 @@ public class SFEToolUsageDAO extends BaseDAO{
                 session.close();
             }
         }        
+    }
+
+    public void saveSFEToolUsage(SFEToolUsage sfeToolUsage, boolean isNew) throws Exception {
+        ZNextId zNextId = null;
+        if (isNew) {
+            zNextId = getNext("SFE_TOOL_USAGE", sfeToolUsage.getBusinessUnit(), "GT_USAGE_SN");
+            sfeToolUsage.setGtUsageSn(zNextId.getNextId());
+        }
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (isNew) {
+                session.persist(sfeToolUsage);
+            } else {
+                session.merge(sfeToolUsage);
+            }
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public List<SFEToolUsage> getSFEToolUsageData(SFEToolUsageDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        if (req.getStepOrder() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+        }
+        if(req.getStepOrderSub() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getStepOrderSub()));
+        }
+        if (!isNullorEmpty(req.getOperation())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperation()));
+        }
+        if (!isNullorEmpty(req.getWorkOrder())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+        }
+
+        return queryList(SFEToolUsage.class, conditions, session);
     }
     
 }

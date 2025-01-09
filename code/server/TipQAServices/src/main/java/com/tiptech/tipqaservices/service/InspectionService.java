@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
@@ -142,6 +143,7 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
@@ -7677,6 +7679,11 @@ public class InspectionService {
                         copyProperties(gWorkOrderOperationSteps, opStepForEmailSending);
                     } else {
                         gWorkOrderOperationSteps.setOperationStatus("C");
+                        SFEToolUsageDTO sfeToolUsage = new SFEToolUsageDTO();
+                        BeanUtils.copyProperties(sfeToolUsage, gWorkOrderOperationSteps);
+                        sfeToolUsage.setPartNumber(gWorkOrders.getPartNumber());
+                        sfeToolUsage.setOperation(gWorkOrderOperationSteps.getOperationCode());
+                        shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsage);
                         isOpStepCompleting = true;
                         opStepForEmailSending = shopFloorService.checkAndGetOpStepForCallBoardIncrement(gWorkOrderOperationSteps.getWorkOrder(),
                                 gWorkOrderOperationSteps.getBusinessUnit(),

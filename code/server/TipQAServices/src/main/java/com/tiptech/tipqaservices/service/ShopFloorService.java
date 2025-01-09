@@ -138,6 +138,7 @@ import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeWoOpStepNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SnToolUsageListDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
@@ -175,6 +176,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -362,6 +364,7 @@ import java.util.zip.ZipOutputStream;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 //import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 
@@ -2955,6 +2958,11 @@ public class ShopFloorService {
                     }
                     assignStep.setQtyMfg(BigDecimal.valueOf(tmpList.size()));
                     workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
+                    SFEToolUsageDTO sfeToolUsage = new SFEToolUsageDTO();
+                    BeanUtils.copyProperties(assignStep, sfeToolUsage);
+                    sfeToolUsage.setPartNumber(wo.getPartNumber());
+                    sfeToolUsage.setOperation(assignStep.getOperationCode());
+                    this.saveToolUsageOnOperationStepCompletion(sfeToolUsage);
 
                     GWorkOrderOperationSteps nextOpStep = checkAndGetOpStepForCallBoardIncrement(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
                             assignStep.getOperationCode(), assignStep.getStepOrder(),
@@ -4581,6 +4589,13 @@ public class ShopFloorService {
                 + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub() + ", business unit: " + request.getWorkOrderOperationStep().getBusinessUnit()
                 + ", route_rev: " + request.getWorkOrderOperationStep().getRouteRev());
             throw new Exception("OPERATION_STEP_UPDATE_FAILED");
+        } else {
+            if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+                SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+                copyProperties(request.getWorkOrderOperationStep(), sfeToolUsageDTO);
+                sfeToolUsageDTO.setOperation(request.getWorkOrderOperationStep().getOperationCode());
+                this.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+            }
         }
         
         WorkOrderOperationsResponseDTO requestedStepCorrespondingDto = operationList.stream().filter(operationRecord -> request.getWorkOrderOperationStep().getStepOrder() == operationRecord.getStepOrder() 
@@ -4793,7 +4808,16 @@ public class ShopFloorService {
                             String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
                     writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                 }
-                workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject, session);
+                boolean success = workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject, session);
+
+                if (success) {
+                    if ("C".equals(parentOperationObject.getOperationStatus())) {
+                        SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+                        copyProperties(parentOperationObject, sfeToolUsageDTO);
+                        sfeToolUsageDTO.setOperation(parentOperationObject.getOperationCode());
+                        this.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+                    }
+                }
             }
         }
         return parentOperationObject;
@@ -5120,10 +5144,14 @@ public class ShopFloorService {
 
     public SFEToolUsageSaveResponseDTO saveTool(SFEToolUsageDTO req) throws Exception{
         SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
-        RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
+        SFEToolUsage sfeToolUsage = new SFEToolUsage();
+        BeanUtils.copyProperties(req, sfeToolUsage);
+        sfeToolUsage.setOperationCode(req.getOperation());
+        sfeToolUsage.setWhoModified(req.getLoginid());
+        sfeToolUsage.setDateModified(dateUtils.getCurrentSQLDate());
+        sfeToolUsageDAO.saveSFEToolUsage(sfeToolUsage, true);
+        GtMaster toolRecord = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
 
-        BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
         if(toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
             req.setToolFamily(toolRecord.getToolFamily());
@@ -5132,11 +5160,20 @@ public class ShopFloorService {
         return resp;
     }
 
-    public void deleteTool(SFEToolUsageDTO req) throws Exception{
-        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+    public void deleteSnTool(SFEToolUsageDTO req) throws Exception{
         List<GtMasterUsage> gtMasterUsageData = sfeToolUsageDAO.getGtMasterUsageData(req);
-        BeanUtils.copyProperties(req, gtMasterUsage);
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
+    }
+
+    public void deleteTool(SFEToolUsageDTO req) throws Exception{
+        List<SFEToolUsage> sfeToolUsageList = sfeToolUsageDAO.getSFEToolUsageData(req);
+        shopFloorDAO.deleteObjectsUsingPkList(sfeToolUsageList, SFEToolUsage.class, "sfeToolUsagePk");
+    }
+
+    public void deleteSnToolList(SnToolUsageListDTO req) throws Exception {
+        for (SFEToolUsageDTO sfeToolUsage : req.getSnToolUsageList()) {
+            deleteSnTool(sfeToolUsage);
+        }
     }
 
     public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req, Session session) throws Exception {
@@ -9596,6 +9633,34 @@ public class ShopFloorService {
         // need to save transaction to lock data segments and instructions
         req.getWorkOrderOperationStep().setDateCodeQuantity(0L);
         return req;
+    }
+
+    public GtMasterUsage getGtMasterUsageFromSFEToolUsage(SFEToolUsage toolUsage) throws Exception {
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        gtMasterUsage.setPartNumber(toolUsage.getPartNumber());
+        gtMasterUsage.setWorkOrder(toolUsage.getWorkOrder());
+        gtMasterUsage.setOperation(toolUsage.getOperationCode());
+        gtMasterUsage.setStepOrder(toolUsage.getStepOrder());
+        gtMasterUsage.setStepOrderSub(toolUsage.getStepOrderSub());
+        gtMasterUsage.setBusinessUnit(toolUsage.getBusinessUnit());
+        gtMasterUsage.setToolNum(toolUsage.getToolNum());
+        gtMasterUsage.setModule(toolUsage.getModule());
+        gtMasterUsage.setModuleSn(toolUsage.getModuleSn());
+        gtMasterUsage.setLoginid(userInfo.getLoginId());
+        gtMasterUsage.setDateUsed(dateUtils.getCurrentSQLDate());
+        return gtMasterUsage;
+    }
+
+
+    public void saveToolUsageOnOperationStepCompletion(SFEToolUsageDTO req) throws Exception{
+        List<SFEToolUsage> sfeToolUsageList = shopFloorDAO.getSFEToolUSageListForRecord(req);
+        if (!ListUtils.isListNullOrEmpty(sfeToolUsageList)) {
+            List<GtMasterUsage> gtMasterUsageList = new ArrayList<>();
+            for (SFEToolUsage toolUsage: sfeToolUsageList) {
+                gtMasterUsageList.add(getGtMasterUsageFromSFEToolUsage(toolUsage));
+            }
+            toolUsageService.writeNewToolUsageList(ToolUpdateType.Tool, gtMasterUsageList);
+        }
     }
 }
 

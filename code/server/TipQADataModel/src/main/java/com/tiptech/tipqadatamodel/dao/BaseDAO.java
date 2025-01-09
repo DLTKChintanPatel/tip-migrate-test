@@ -1,6 +1,7 @@
 // LINT_TAG 7890AD2DE81C3C0F553397CB96FE349979AF9331E6C5275BD860A21694DCCF9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import jakarta.persistence.criteria.CriteriaDelete;
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -18,6 +20,9 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
+import org.hibernate.stat.SessionStatistics;
+import org.hibernate.stat.Statistics;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,6 +44,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
@@ -160,12 +166,18 @@ public class BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
+            Statistics stats = sessionFactory.getStatistics();
+            stats.clear();
+            stats.setStatisticsEnabled(true);
             tx.setTimeout(1000);
             for(Object object : objects) {
                 session.delete(object);
             }
             tx.commit();
             success = true;
+            System.out.println("For Loop Delete Stat of query execution: " + stats);
+            System.out.println("Query: " + Arrays.toString(stats.getQueries()));
+            stats.setStatisticsEnabled(false);
         } catch (Exception e) {
             tx.rollback();
             success = false;
@@ -864,6 +876,59 @@ public class BaseDAO {
             }
         } catch (Exception e) {
             throw new RuntimeException("Error processing fields for class " + classToProcess.getName() + ": " + e.getMessage(), e);
+        }
+    }
+
+    public <T, K> List<K> extractPropertyValues(List<T> entityList, Class<T> entityClass, String propertyName) {
+        return entityList.stream()
+                .map(entity -> {
+                    try {
+                        Field field = entityClass.getDeclaredField(propertyName);
+                        field.setAccessible(true);
+                        return (K) field.get(entity);
+                    } catch (NoSuchFieldException | IllegalAccessException e) {
+                        throw new RuntimeException("Error accessing property: " + propertyName, e);
+                    }
+                })
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Deletes objects based on their unique key like primary key values.
+     *
+     * @param <T> The type of the object.
+     * @param <K> The type of the object's unique. E.g: primary key as long.
+     * @param objectList The list of objects to delete.
+     * @param domain The class of the object.
+     * @param primaryKeyProperty The name of the primary key property.
+     */
+
+    public <T, K> boolean deleteObjectsUsingPkList(List<T> objectList, Class<T> domain, String primaryKeyProperty) {
+        List<K> primaryKeyList = extractPropertyValues(objectList, domain, primaryKeyProperty);
+        if (primaryKeyList == null || primaryKeyList.isEmpty()|| primaryKeyProperty == null) {
+            return false;
+        }
+        try (Session session = sessionFactory.openSession()) {
+            Statistics stats =  sessionFactory.getStatistics();
+            stats.clear();
+            stats.setStatisticsEnabled(true);
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            CriteriaBuilder cb = session.getCriteriaBuilder();
+            CriteriaDelete<T> cd = cb.createCriteriaDelete(domain);
+            Root<T> root = cd.from(domain);
+            cd.where(root.get(primaryKeyProperty).in(primaryKeyList));
+            long deleteCount = session.createMutationQuery(cd).executeUpdate();
+            tx.commit();
+            System.out.println("Deleted " + deleteCount + " rows from " + domain.getSimpleName());
+            System.out.println("Pk based Delete Stat of query execution: " + stats);
+            System.out.println("Query: " + Arrays.toString(stats.getQueries()));
+            stats.setStatisticsEnabled(false);
+            session.close();
+            return true;
+        } catch (Exception e) {
+            logger.error("Error deleting objects using primary key list: {}", e.getMessage());
+            return false;
         }
     }
 }

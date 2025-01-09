@@ -4583,10 +4583,6 @@ public class ReceivingInspectionService {
             req.setBusinessUnit(riRecord.getBusinessUnit());
             req.setRisn(riRecord.getRisn());
             response = getRiIdentificationRecord(req);
-
-            if (dto.isCompleteInspection()) {
-                insertToolUsageForRI(riRecord, dto);
-            }
         } else {
 
             response.setMessage(message);
@@ -4596,7 +4592,7 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    private void insertToolUsageForRI(RiRecord riRecord, RIIdentificationRecordDTO dto) throws Throwable {
+    private void insertToolUsageForRI(RiRecord riRecord, RiResultSaveRequestDTO dto) throws Throwable {
         RecordToolUsageRequestDTO reqtool = new RecordToolUsageRequestDTO();
         reqtool.setModuleSn(dto.getRisn());
         reqtool.setWhoModified(userInfo.getLoginId());
@@ -6698,6 +6694,7 @@ public class ReceivingInspectionService {
                 }
             }
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
+            insertToolUsageForRI(riRecord, req);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
         if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
