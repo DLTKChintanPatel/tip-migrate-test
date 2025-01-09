@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -320,7 +321,7 @@ public class SnProcDAO extends BaseDAO {
             
             if(aRequest != null){
                 snTransHist.setOperation(aRequest.getOperationCode());
-                snTransHist.setOpcodeRevision(aRequest.getOpCodeRevision());
+                snTransHist.setOpcodeRevision(aRequest.getOpcodeRevision());
                 snTransHist.setDateCodeQuantity(aRequest.getDateCodeQuantity());
                 snTransHist.setDefectnum(aRequest.getDefectCode());
                 snTransHist.setDefectQty(aRequest.getDefectQty());
@@ -487,9 +488,9 @@ public class SnProcDAO extends BaseDAO {
 
         sb.setLength( 0 );
         sb.append( "select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB, op.OPERATION_STATUS, op.WORK_CENTER " );
-        sb.append( "from G_WORK_ORDER_OPERATION_STEPS op " );
+        sb.append( "from G_WORK_ORDER_OPERATION_STEPS op " + getNolockString() );
         sb.append( "where STEP_SN in ( " );
-        sb.append( "  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos " );
+        sb.append( "  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos " + getNolockString() );
         sb.append( "    where (WORK_ORDER = :WORK_ORDER) " );
         sb.append( "    and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) " );
         sb.append( "    and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
@@ -1277,6 +1278,12 @@ public class SnProcDAO extends BaseDAO {
                     logger.info("Serial Number: " + gSerialAssign.getSerialnum() + " has been deleted.");
                     SnTransCurr snTransCurr = getSnTransCurr( snProcRequest, "", serialAssignment.getSerialNum() );
                     snTransCurr.setLastOperation( snSetup.getDfltUnAsgnOpcde() );
+                    GOperation lastOperation = operationDAO.getOperation(snTransCurr.getLastOperation(),buList);
+                    if(lastOperation != null && !TipUtils.isNumberNullOrZero(lastOperation.getRevision())) {
+                        snTransCurr.setOpcodeRevision(lastOperation.getRevision());
+                    } else {
+                        snTransCurr.setOpcodeRevision(1L);
+                    }
                     snTransCurr.setNextOperation( EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue() );
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
@@ -2277,9 +2284,9 @@ public class SnProcDAO extends BaseDAO {
         GOperation gOperation = operationDAO.getOperation(aRequest.getOperationCode(), businessUnits); 
         inspectionOperation = gOperation != null && Objects.equals(gOperation.getOpControlInspection(), "T");
         if ((gOperation != null) && (gOperation.getRevision() > 0)) {
-            aRequest.setOpCodeRevision(gOperation.getRevision());
+            aRequest.setOpcodeRevision(gOperation.getRevision());
         } else {
-            aRequest.setOpCodeRevision(1L);
+            aRequest.setOpcodeRevision(1L);
         }
     }
     
@@ -2428,6 +2435,11 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setWhoModified(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
+        if(!TipUtils.isNumberNullOrZero(aRequest.getOpcodeRevision())) {
+            snTransCurr.setOpcodeRevision(aRequest.getOpcodeRevision());
+        } else {
+            snTransCurr.setOpcodeRevision(1L);
+        }
         snTransCurr.setNextWorkCenter(nextOp.getWorkCenter());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         if (EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue().equals(nextOp.getOperationCode())

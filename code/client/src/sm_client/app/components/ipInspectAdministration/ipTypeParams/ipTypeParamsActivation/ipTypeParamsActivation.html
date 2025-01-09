@@ -35,10 +35,13 @@
                     <div class="col-md-2 col-sm-3 col-xs-6 ">
                         <label>{{vari[0].ADMINISTRATOR}}</label>
                     </div>
-                    <div class="col-md-3 col-sm-3 col-xs-6  ">
-                        <input id='ipTypeParamsActivation3' maxlength="8" type="text" class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
-                        [(ngModel)]="domain.selectedListRow.typeAdmin" name="none" autocomplete="off"
+                    <div class="col-md-3 col-sm-3 col-xs-6 form-group has-feedback">
+                        <input id='ipTypeParamsActivation3' maxlength="8" type="text" class="form-control" name="none" autocomplete="off" [disabled]="!domain.setScreenAccess()"
+                        [(ngModel)]="domain.selectedListRow.typeAdmin" (ngModelChange)="dataChanged()" 
                         (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:3')" />
+                        <span [hidden]="!domain.setScreenAccess()" (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
             </fieldset>
@@ -291,3 +294,5 @@
         </div>
     </div>
 </div>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

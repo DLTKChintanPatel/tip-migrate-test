@@ -1930,13 +1930,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
     getIPType(findType: string): IpType {
-        for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
-            let ipType = this.domain.ipTypes[i];
-            if ( ipType.typeCode === findType ) {
-                return ipType;
-            }
-        }
-        return null;
+        return this.domain.ipTypes.find(ipType => ipType.typeCode === findType);
     }
 
     doSkipLot() {
@@ -3501,8 +3495,7 @@ export class IpInspectCommonController extends BaseComponentController {
             }
 
             if ( isProcessCodeExist ) {
-                this.setIpInspectMessage( this.vari[0].DUPLICATE_PROCESS_CODE );
-                this.tipSharedService.messageDialogBoxService.show(this.getIpInspectMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox("DUPLICATE_PROCESS_CODE", this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 for ( let i = 0;i < selectedProcessCodeRows.length;i++ ) {
                     let element = {

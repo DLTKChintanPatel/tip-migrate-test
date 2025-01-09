@@ -117,7 +117,7 @@ public class SFEToolUsageDAO extends BaseDAO{
                 "   AND GTU.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n" +
                 "   AND GTU.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" +
                 "   AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN (SELECT MAX(STEP_SN)\n" +
-                "                                               FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1\n" +
+                "                                               FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 "+getNolockString()+"\n" +
                 "                                               WHERE G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = :workOrder\n" +
                 "                                               AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit\n" +
                 "                                               GROUP BY GROUP_ID)\n" +

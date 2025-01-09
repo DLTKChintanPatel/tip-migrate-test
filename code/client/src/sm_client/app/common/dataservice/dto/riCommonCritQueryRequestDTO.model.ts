@@ -10,4 +10,5 @@ export interface RiCommonCritQueryRequestDTO {
     businessUnit?: string;
     includeChildBu?: boolean;
     machineDataDeviceId?: string;
+    queryRecordFromHistory?: string;
 }

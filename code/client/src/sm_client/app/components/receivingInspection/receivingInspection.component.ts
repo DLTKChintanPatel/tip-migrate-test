@@ -941,9 +941,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
         params.preview = true;
+    
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
-            $log.info("previewCriteria results: ", data);
+         console.log("previewCriteria results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
