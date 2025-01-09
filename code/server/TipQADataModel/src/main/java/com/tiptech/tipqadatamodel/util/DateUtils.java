@@ -964,5 +964,18 @@ public class DateUtils {
         }
     }
 
+    public Date getStartOfDay (Date date) {
+        return removeTime(date);
+    }
+
+    public Date getEndOfDay (Date date) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(getStartOfDay(date));
+
+        calendar.add(Calendar.DAY_OF_MONTH, 1);
+        calendar.add(Calendar.MILLISECOND, -1);
+
+        return calendar.getTime();
+    }
 }
 
