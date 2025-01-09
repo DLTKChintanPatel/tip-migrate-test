@@ -20,4 +20,5 @@ export interface PersonnelIdResponseDTO {
     email?: string;
     tmPersonnelPk?: number;
     tmPersonnelBumPk?: number;
+    allowBuAccess?: string;
 }
