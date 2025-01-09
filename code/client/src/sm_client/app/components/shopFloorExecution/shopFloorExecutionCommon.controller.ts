@@ -8699,7 +8699,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     
             if (dupExits) {
                 validation.validated = false;
-                validation.message = "The Asset Number " + toolNum + ", has already been entered.";
+                validation.message = "The Asset Number " + toolNum + " has already been entered.";
                 validation.askToContinue = false;
                 validation.toolNumDesc = "";
                 resolve(validation);
