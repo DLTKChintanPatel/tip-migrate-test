@@ -933,6 +933,29 @@ public class ShopFloorController {
         return response;
     }
 
+    @RequestMapping(value = "sfe/getSFEAssetUsageTool", method = RequestMethod.PUT)
+    public SFEToolUsageResponseDTO getSFEAssetUsageTool(@RequestBody SFEToolUsageRequestDTO req) {
+        SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = shopFloorService.getSFEAssetUsageTool(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SFEToolUsageResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+
+        return response;
+    }
+
     @RequestMapping(value = "sf/saveTool", method = RequestMethod.PUT)
     public SFEToolUsageSaveResponseDTO sfeSaveTool(@RequestBody SFEToolUsageDTO req) {
         SFEToolUsageSaveResponseDTO resp = null;
@@ -955,6 +978,28 @@ public class ShopFloorController {
         return resp;
     }
 
+    @RequestMapping(value = "sfe/saveAssetUsageTool", method = RequestMethod.PUT)
+    public SFEToolUsageSaveResponseDTO sfeSaveAssetUsageTool(@RequestBody SFEToolUsageDTO req) {
+        SFEToolUsageSaveResponseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    resp = shopFloorService.saveSfeAssetUsageTool(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new SFEToolUsageSaveResponseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+
     @RequestMapping(value = "sf/deleteTool", method = RequestMethod.PUT)
     public BaseDTO sfeDeleteTool(@RequestBody SFEToolUsageDTO req) {
         BaseDTO resp = null;
@@ -964,6 +1009,28 @@ public class ShopFloorController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req.validate()) {
                     shopFloorService.deleteTool(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new BaseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+
+    @RequestMapping(value = "sfe/deleteAssetUsageTool", method = RequestMethod.PUT)
+    public BaseDTO sfeDeleteAssetUsageTool(@RequestBody SFEToolUsageDTO req) {
+        BaseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.validate()) {
+                    shopFloorService.deleteSFEAssetUsageTool(req);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");

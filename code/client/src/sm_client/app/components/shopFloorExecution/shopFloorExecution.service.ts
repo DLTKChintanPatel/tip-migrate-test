@@ -384,6 +384,18 @@ export class ShopFloorExecutionService {
         return this.angularDataService.sfeDeleteTool(params).pipe(map(response => response.body));
     }
 
+    getSFEAssetUsageData(params: SFEToolUsageRequestDTO) {
+        return this.angularDataService.getSFEAssetUsageData(params).pipe(map(response => response.body));
+    }
+
+    saveSFEAssetUsageTool(params: SFEToolUsageDTO) {
+        return this.angularDataService.saveSFEAssetuUsageTool(params).pipe(map(response => response.body));
+    }
+
+    deleteSFEAssetUsageTool(params: SFEToolUsageDTO) {
+        return this.angularDataService.deleteSFEAssetUsageTool(params).pipe(map(response => response.body));
+    }
+
     getCustomDataCalcRunTimeDataForSn(params: GetCustomDataCalcRunTimeDataForSnRequestDTO) {
         return this.angularDataService.getCustomDataCalcRunTimeDataForSn(params).pipe(map(response => response.body));
     }
