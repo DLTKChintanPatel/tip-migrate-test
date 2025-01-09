@@ -10,7 +10,7 @@ import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterCalibrationService } from "./gtMasterCalibration.service";
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -909,9 +909,9 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.domain.gtMaster.lastCalDate = frmtDateToDate(this.domain.gtMaster.lastCalDate);
-        this.domain.gtMaster.calDueDate = frmtDateToDate(this.domain.gtMaster.calDueDate);
-        this.domain.gtMaster.freqChangeDate = frmtDateToDate(this.domain.gtMaster.freqChangeDate);
+        this.domain.gtMaster.lastCalDate = dateToFrmtDate(this.domain.gtMaster.lastCalDate);
+        this.domain.gtMaster.calDueDate = dateToFrmtDate(this.domain.gtMaster.calDueDate);
+        this.domain.gtMaster.freqChangeDate = dateToFrmtDate(this.domain.gtMaster.freqChangeDate);
     }
 
     populateCodes() {
