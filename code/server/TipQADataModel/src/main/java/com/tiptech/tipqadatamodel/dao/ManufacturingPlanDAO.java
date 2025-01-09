@@ -41,6 +41,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -971,6 +972,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
+                        trimObjectProperties(Arrays.asList(changeRecord));
                         session.merge(changeRecord);
                     } catch (Exception ex) {
                     }
@@ -986,6 +988,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
+                        trimObjectProperties(Arrays.asList(changeRecord));
                         session.merge(changeRecord);
                     } catch (Exception ex) {
                     }
@@ -1001,6 +1004,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
+                        trimObjectProperties(Arrays.asList(changeRecord));
                         session.merge(changeRecord);
                     } catch (Exception ex) {
                     }
