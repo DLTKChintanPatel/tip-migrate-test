@@ -764,7 +764,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                             this.customElementData[elementIdList[i]] = "";
                             break;
                         case 'date':
-                        case 'datetime':
                             this.customElementData[elementIdList[i]] = "";
                             break;
                         case 'timeControlled':
