@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -54,7 +55,10 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -69,6 +73,9 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     public List<NcGeneralContractDataDTO> getContractList(String contract, List<String> businessUnits) {
         List<NcGeneralContractDataDTO> response = new ArrayList<>();
@@ -1411,7 +1418,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             predicates.add(builder.in(root.get("ncStatus")).value(request.getSelectedNcStatus()));
         }
         if (!isNull(request.getNextEscDate())) {
-            predicates.add(builder.equal(root.get("nextEscDate"), request.getNextEscDate()));
+            Date startOfDay = dateUtils.getStartOfDay(request.getNextEscDate());
+            Date endOfDay = dateUtils.getEndOfDay(request.getNextEscDate());
+
+            predicates.add(builder.between(root.get("nextEscDate"), startOfDay, endOfDay));
         }
         predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
         Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
