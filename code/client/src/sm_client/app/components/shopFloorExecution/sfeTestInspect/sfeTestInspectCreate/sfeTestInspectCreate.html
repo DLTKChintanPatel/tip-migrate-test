@@ -92,11 +92,11 @@
                             </div>
                             <div>
                                 <label>{{vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" id="operationCode"  [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" name="none" autocomplete="off">
+                                <input type="text" class="form-control" id="operationCode"  [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -186,7 +186,7 @@
                         [disabled]="recordIsViewOnly || disableStandardRemarkButton || inspectionViewOnly">{{vari[0].STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly">
                         {{vari[0].TIMESTAMP}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly || disOkButton" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!isSerialized || inspectionViewOnly" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>

@@ -43,14 +43,12 @@ import { ValidateInventoryForSingleUseItemNumberRequestDTO } from "../../common/
 import { WoBOMRequestDTO } from "../../common/dataservice/dto/woBOMRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
-import { UserSettingsResponseDTO } from "../../common/dataservice/dto/userSettingsResponseDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { WorkOrderOperationRequestDTO } from "../../common/dataservice/dto/workOrderOperationRequestDTO.model";
 import { SkillLevelOverrideDTO } from "../../common/dataservice/dto/skillLevelOverrideDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
-import { WorkOrderRequestDTO } from "../../common/dataservice/dto/workOrderRequestDTO.model";
 import { GetGSerialAssignRecordsRequestDTO } from "../../common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
 import { SFEToolUsageRequestDTO } from "../../common/dataservice/dto/sFEToolUsageRequestDTO.model";
 import { ApplyCustomElementChangesToAllBatchInAGroupRequestDTO } from "../../common/dataservice/dto/applyCustomElementChangesToAllBatchInAGroupRequestDTO.model";
@@ -101,6 +99,7 @@ import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TCMInventoryListFindFormResponseDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormResponseDTO.model";
 import { TraceableConfigurationLotCodeResponseDTO } from "../../common/dataservice/dto/traceableConfigurationLotCodeResponseDTO.model";
 import { SerialNumberByStepRequestDTO } from "../../common/dataservice/dto/serialNumberByStepRequestDTO.model";
+import { SnToolUsageListDTO } from "../../common/dataservice/dto/snToolUsageListDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -375,13 +374,9 @@ export class ShopFloorExecutionService {
     validateToolNumber(toolNum: string, gageValidate: string, preventInactiveRecords?: boolean) {
         return this.angularDataService.validateToolNumber(toolNum, gageValidate, preventInactiveRecords).pipe(map(response => response.body));
     }
-
-    sfeSaveTool(params: SFEToolUsageDTO) {
-        return this.angularDataService.sfeSaveTool(params).pipe(map(response => response.body));
-    }
-
-    sfeDeleteTool(params: SFEToolUsageDTO) {
-        return this.angularDataService.sfeDeleteTool(params).pipe(map(response => response.body));
+    
+    snDeleteToolList(params: SnToolUsageListDTO) {
+        return this.angularDataService.snDeleteToolList(params).pipe(map(response => response.body));
     }
 
     getSFEAssetUsageData(params: SFEToolUsageRequestDTO) {
