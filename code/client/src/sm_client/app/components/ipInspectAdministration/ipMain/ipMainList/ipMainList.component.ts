@@ -130,6 +130,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
                     this.domain.currentIpRecordIndex = 0;
                     this.changeSelectedRow();
                 }
+                this.buildAdditionalGridColumns();
             }
         });
     }
@@ -209,5 +210,15 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         if (!(this.domain.inspectDetails.ipRec.ipsn && this.domain.inspectDetails.ipRec.ipsn == this.domain.ipSelectRow.ipsn)) {
             this.getInspectionData();
         }
+    }
+
+
+    buildAdditionalGridColumns() {
+        let dataGrid = this.gridComponent.getGridInstance();
+        let columns = this.ipMainListService.getIpMaintenanceListColumns(this.vari[0]);
+
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.ipMaintenanceListGridData, columns, [ 'IP_TRANSACT_SN' ]);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
+        return additionalColumns;
     }
 }
