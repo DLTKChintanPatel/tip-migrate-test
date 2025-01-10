@@ -56,4 +56,8 @@ export interface InspectionPlanDTO extends BaseDTO {
     bilateralTolerance?: number;
     positiveTolerance?: number;
     accountability?: string;
+    intCritType?: string;
+    faiComplete?: string;
+    blankCritDesc?: string;
+    originatingBusinessUnit?: string;
 }

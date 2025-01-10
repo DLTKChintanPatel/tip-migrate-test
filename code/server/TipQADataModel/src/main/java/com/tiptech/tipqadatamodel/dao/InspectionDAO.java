@@ -2127,20 +2127,21 @@ public class InspectionDAO extends BaseDAO {
         return ipCommCrit;
     }
 
-    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit ) {
-        return getSiCommCriteria( critCode, critRev, businessUnit, false );
+    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiCommCriteria(session, critCode, critRev, businessUnit, useHistory);
     }
 
-    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
+    public RiCommCritIntfc getRiCommCriteria(Session session, String critCode, Long critRev, String businessUnit, boolean useHistory) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiCommCritIntfc riCommCrit = null;
         if ( useHistory ) {
-            riCommCrit = querySingle(RiCommCritHist.class, conditions);
+            riCommCrit = querySingle(session, RiCommCritHist.class, conditions);
         } else {
-            riCommCrit = querySingle(RiCommCrit.class, conditions);
+            riCommCrit = querySingle(session, RiCommCrit.class, conditions);
         }
         return riCommCrit;
     }
@@ -2165,14 +2166,16 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public RiCriteria getSiCriteria ( long critSn, Long critRev, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiCriteria(session, critSn, critRev, businessUnit);
+    }
+
+    public RiCriteria getRiCriteria(Session session, long critSn, Long critRev, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        RiCriteria riCriteria = null;
-
-        riCriteria = querySingle(RiCriteria.class, conditions);
-        return riCriteria;
+        return querySingle(session, RiCriteria.class, conditions);
     }
 
     public List<IpNumResult> getIpNumResultByIPSN ( long ipsn, String businessUnit ) {
