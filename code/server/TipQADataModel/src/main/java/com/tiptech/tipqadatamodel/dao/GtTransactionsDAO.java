@@ -253,7 +253,7 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
 
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
 
                 records.add(newRec);
             }
@@ -338,7 +338,7 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
 
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
                 
                 records.add(newRec);
             }
@@ -450,7 +450,7 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
 
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
                 
                 records.add(newRec);
             }
@@ -565,7 +565,7 @@ public class GtTransactionsDAO extends BaseDAO {
                 }
                 i++;
 
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
 
                 records.add(newRec);
             }
@@ -587,14 +587,14 @@ public class GtTransactionsDAO extends BaseDAO {
         return sql;
     }
 
-    private List<CustomDataDTO> getAdditionalFields(Object[] item, int i, List<SelectDTO> selects) {
+    private List<CustomDataDTO> getAdditionalFields(Object[] item, int i, List<SelectDTO> selects, String bu) {
         List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
             for ( SelectDTO s : selects ) {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[i]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], bu));
                 addFields.add(data);
 
                 i++;
