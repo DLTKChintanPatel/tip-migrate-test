@@ -676,6 +676,10 @@ public class CustomDataCaptureService {
             qType = "CM";
             getTypeField(session, qType, field, opGroup);
         }
+        if ("T".equals(elem.getAppliesToCM()) && "RSK".equals(module)) {
+            qType = "RSK";
+            getTypeField(session, qType, field, opGroup);
+        }
     }
 
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
