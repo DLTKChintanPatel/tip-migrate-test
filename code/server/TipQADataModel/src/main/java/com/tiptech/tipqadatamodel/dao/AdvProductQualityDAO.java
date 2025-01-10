@@ -261,7 +261,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new ApqListResultDTO(item, selects, showTaskPlanningDetail));
+                response.add(new ApqListResultDTO(item, selects, showTaskPlanningDetail, dateUtils));
             }
 
 //            response = postProcesApqList(response, businessUnit);
