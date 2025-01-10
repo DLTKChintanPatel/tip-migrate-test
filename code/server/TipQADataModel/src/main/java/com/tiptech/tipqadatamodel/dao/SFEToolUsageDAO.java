@@ -110,8 +110,8 @@ public class SFEToolUsageDAO extends BaseDAO{
         List<SFEToolUsageDTO> response = new ArrayList();
 
         sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER, GTU.BUSINESS_UNIT \n");
-        sql.append("FROM GT_MASTER_USAGE GTU \n");
-        sql.append("LEFT OUTER JOIN GT_MASTER GT \n");
+        sql.append("FROM GT_MASTER_USAGE GTU").append(getNolockString()).append("\n");
+        sql.append("LEFT OUTER JOIN GT_MASTER GT").append(getNolockString()).append("\n");
         sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
         sql.append("  AND GTU.TOOL_NUM = GT.TOOL_NUM \n");
         sql.append("WHERE GTU.BUSINESS_UNIT = :businessUnit \n");
