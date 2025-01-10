@@ -1,7 +1,42 @@
 // LINT_TAG E3D5B62753E552434F86D244FCC3B21882B9151F18A66A2983200EAFC1E5B0DD
 package com.tiptech.tipqadatamodel.dao;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GStandardDeviation;
+import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
+import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.IpCriteria;
+import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
+import com.tiptech.tipqadatamodel.domain.IpMaster;
+import com.tiptech.tipqadatamodel.domain.IpNumCustDataCalcHist;
+import com.tiptech.tipqadatamodel.domain.IpNumResult;
+import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
+import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
+import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.domain.IpResultAudit;
+import com.tiptech.tipqadatamodel.domain.IpSampLevel;
+import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.RiCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiNumResult;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 
-import com.tiptech.tipqadatamodel.domain.*;
+
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
@@ -739,7 +774,7 @@ public class InspectionDAO extends BaseDAO {
         query.executeUpdate();
     }
 
-    public List<IpResult> getIpResultList ( String businessUnit, long ipsn, String faiComplete) {
+    public List<IpResult> getFaiIncompleteResultList ( String businessUnit, long ipsn) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
@@ -747,7 +782,7 @@ public class InspectionDAO extends BaseDAO {
 
         groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
         groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "faiComplete", null));
-        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NE, "faiComplete", faiComplete));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "faiComplete", "F"));
 
         List<IpResult> ipResultList = queryList(IpResult.class, conditions, null, groupQueryConditionList);
         if ( ipResultList == null ) {
