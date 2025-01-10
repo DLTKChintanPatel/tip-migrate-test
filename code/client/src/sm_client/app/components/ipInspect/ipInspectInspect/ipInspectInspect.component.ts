@@ -23,7 +23,7 @@ import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
 import {IpNumCustDataCalcHistDTO} from "../../../common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
-import {isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
@@ -515,7 +515,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
-                if (  this.inspectionData && this.inspectionData.ipTypeObj && this.inspectionData.ipTypeObj.activateFaiButton && this.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.faiComplete == 'T' ) {
+                if (  e.data.internalCritType == "U" ) {
                     $log.info( 'faiComplete', e );
                     $(e.rowElement).addClass('tip-yellow-background');
                 }
