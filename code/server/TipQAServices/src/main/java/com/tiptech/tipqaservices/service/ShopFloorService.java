@@ -4191,6 +4191,7 @@ public class ShopFloorService {
                             
                             transactOnOperationCompletion(session, request, i, acIdsBum, batchRecordsForTheSpecifiedSerial, minStepSn, groupNoteMtsn, groupNoteAttachGrp, snTransCurrRecord, serialAssignRecord);
                         }
+                        updateToolUsageForAssetNumber(request, session);
                     }
                     endTime = LocalDateTime.now();
                     logger.error("sntransCurrUpdate takes " + ChronoUnit.MILLIS.between(startTime, endTime));
@@ -4271,7 +4272,6 @@ public class ShopFloorService {
             if (transactionRecord.getSnTransHistSn() != null) {
                 customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(),
                         userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), serialNumber, batchNumber, session);
-                updateToolUsageForAssetNumber(request, session);
             }
         }
     }
@@ -5112,6 +5112,30 @@ public class ShopFloorService {
         inspectionDAO.saveGHostTrans(ghostTransRecord);
     }
 
+    private List<SFEToolUsageDTO> removeDuplicateToolFromList(List<SFEToolUsageDTO> toolList ) {
+        List<SFEToolUsageDTO> uniqueToolList = new ArrayList<>();
+        boolean unique = true;
+        for(SFEToolUsageDTO tool: toolList){
+            if(uniqueToolList.size() < 1){
+                uniqueToolList.add(tool);
+                continue;
+            }
+            for(int i=0; i< uniqueToolList.size(); i++){
+                if(!tool.getToolNum().equals(uniqueToolList.get(i).getToolNum())){
+                    unique = true;
+                }else{
+                    unique = false;
+                    break;
+                }
+            }
+            if(unique){
+                uniqueToolList.add(tool);
+            }
+        }
+        return uniqueToolList;
+    }
+
+
     public SFEToolUsageResponseDTO getSFEToolUsage(SFEToolUsageRequestDTO request) throws Exception{
         if (isNull(request)){
             throw new IllegalArgumentException(objToString(request, SFEToolUsageRequestDTO.class));
@@ -5120,29 +5144,41 @@ public class ShopFloorService {
         response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsage(request));
 
         //Remove duplicate from List
-        List<SFEToolUsageDTO> toolList = new ArrayList<>();
-        boolean unique = true;
-        for(SFEToolUsageDTO tool: response.getSfeToolUsage()){
-            if(toolList.size() < 1){
-                toolList.add(tool);
-            }
-            for(int i=0; i< toolList.size(); i++){
-                if(!tool.getToolNum().equals(toolList.get(i).getToolNum())){
-                    unique = true;
-                }else{
-                    unique = false;
-                }
-            }
-            if(unique){
-                toolList.add(tool);
-            }
+        List<SFEToolUsageDTO> toolList = this.removeDuplicateToolFromList(response.getSfeToolUsage());
+        response.setSfeToolUsage(toolList);
+        response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationCode(), request.getOpcodeRevision(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public SFEToolUsageResponseDTO getSFEAssetUsageTool(SFEToolUsageRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(objToString(request, SFEToolUsageRequestDTO.class));
         }
+        SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
+        response.setSfeToolUsage(sfeToolUsageDAO.getSFEAssetUsageTool(request));
+
+        //Remove duplicate from List
+        List<SFEToolUsageDTO> toolList = this.removeDuplicateToolFromList(response.getSfeToolUsage());
         response.setSfeToolUsage(toolList);
         response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationCode(), request.getOpcodeRevision(), request.getBusinessUnit()));
         return response;
     }
 
     public SFEToolUsageSaveResponseDTO saveTool(SFEToolUsageDTO req) throws Exception{
+        SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
+        RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
+
+        BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
+        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        if(toolRecord != null) {
+            req.setToolNumDesc(toolRecord.getToolNumDesc());
+            req.setToolFamily(toolRecord.getToolFamily());
+        }
+        resp.setSfeToolUsageDTO(req);  //return new values to caller.
+        return resp;
+    }
+
+    public SFEToolUsageSaveResponseDTO saveSfeAssetUsageTool(SFEToolUsageDTO req) throws Exception{
         SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
         SFEToolUsage sfeToolUsage = new SFEToolUsage();
         BeanUtils.copyProperties(req, sfeToolUsage);
@@ -5166,6 +5202,13 @@ public class ShopFloorService {
     }
 
     public void deleteTool(SFEToolUsageDTO req) throws Exception{
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        List<GtMasterUsage> gtMasterUsageData = sfeToolUsageDAO.getGtMasterUsageData(req);
+        BeanUtils.copyProperties(req, gtMasterUsage);
+        sfeToolUsageDAO.deleteTool(gtMasterUsageData);
+    }
+
+    public void deleteSFEAssetUsageTool(SFEToolUsageDTO req) throws Exception{
         List<SFEToolUsage> sfeToolUsageList = sfeToolUsageDAO.getSFEToolUsageData(req);
         shopFloorDAO.deleteObjectsUsingPkList(sfeToolUsageList, SFEToolUsage.class, "sfeToolUsagePk");
     }
@@ -7151,22 +7194,12 @@ public class ShopFloorService {
             GUiElements element = customElementDao.getGUiElementOfSpecificRevision(session, elementData.getElementId(), elementData.getRevision());
             if (element != null && "recordAsset".equals(element.getElementType())) {
                 List<SnAssetCustomData> assetCustomData = new ArrayList<>();
-                ObjectMapper mapper = new ObjectMapper();
-                String assetInputType = "assetNumber";
-                if(element.getAttributes() != null) {
-                    Clob clobObject = element.getAttributes();
-                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
-                    JsonNode attributesJson = mapper.readTree(clobString);
-                    if (attributesJson != null) {
-                        assetInputType = attributesJson.get("assetInputType").toString();
-                    }
-                }
-                if(!"undefined".equals(assetInputType)) {
+                if (elementData.getSnCustomDataPk() > 0) {
+                    assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, elementData.getSnCustomDataPk());
+                } else {
                     SnAssetCustomData customData = new SnAssetCustomData();
                     customData.setAssetValue(elementData.getTextValue());
                     assetCustomData.add(customData);
-                } else {
-                    assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, elementData.getSnCustomDataPk());
                 }
                 if(assetCustomData != null && assetCustomData.size() > 0) {
                     assetCustomData = assetCustomData.stream().filter(record -> record.getAssetValue() != null).collect(Collectors.toList());
