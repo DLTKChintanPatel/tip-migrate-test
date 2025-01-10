@@ -203,9 +203,17 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
                         "store":    this.domain.originalGridData,
                         "paginate": false
                     });
+
+					this.buildAdditionalGridColumns();
                 }
             });
         }
+    }
+
+	buildAdditionalGridColumns() {
+        let dataGrid = this.routingListGridComponent.getGridInstance();
+        let columns = this.getListGridColumns(this.vari[0]);
+        GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
     }
 
     getListGridColumns(lang : Map<string, string>) {
