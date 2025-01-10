@@ -22,7 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
-import { Component, ElementRef, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
@@ -37,13 +37,14 @@ import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../.
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 // For handling the common functionality
 @Component({
@@ -1711,21 +1712,28 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 }
                 attachListToCombine.push(attachment);
             }
-            let list: CombineAttachmentRequestDTO = {
-                attachListToCombine: attachListToCombine,
-                destBusinessUnit:    criterion.businessUnit,
-                destModuleType:      "NC"
+            if(!listNullOrEmpty(attachListToCombine)) {
+                let list: CombineAttachmentRequestDTO = {
+                    attachListToCombine: attachListToCombine,
+                    destBusinessUnit:    criterion.businessUnit,
+                    destModuleType:      "NC"
+                }
+                allAttachListToCombine.push(list);
             }
-            allAttachListToCombine.push(list);
         });
         if(allAttachListToCombine.length > 0) {
             let params: AllCombineAttachmentRequestDTO = {
                 allAttachListToCombine: allAttachListToCombine,
             }
             const data = await firstValueFrom(this.receivingInspectionService.getCombinedAttachmentGrp(params));
-            let combinedAttachGrpList = data.combinedAttachmentGrpList;
-            for ( let i = 0; i < criteriaList.length; i++) {
-                listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+            if(!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let combinedAttachGrpList = data.combinedAttachmentGrpList;
+                for ( let i = 0; i < criteriaList.length; i++) {
+                    listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+                }
             }
             return Promise.resolve();
         } else {
