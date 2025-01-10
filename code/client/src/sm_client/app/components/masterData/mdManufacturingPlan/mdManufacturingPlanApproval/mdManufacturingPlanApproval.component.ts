@@ -23,6 +23,7 @@ import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GPlanAppr } from '../../../../common/dataservice/domain/gPlanAppr.model';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'md-manufacturing-plan-approval',
@@ -77,6 +78,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     @ViewChild('updateCommentsAttachment') updateCommentsAttachmentBar: TipAttachmentBarComponent;
     updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
+    isRowSelected: boolean;
        
     constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -90,6 +92,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         this.checkDisabled = true;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.isRowSelected = false;
 
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
@@ -275,6 +278,8 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.setSelectedRowDataList(e.selectedRowsData);
+            var dataGrid = this.gaApprovalsGridComponent.getGridInstance();
+            this.isRowSelected = dataGrid.getSelectedRowsData().length == 0 ? false: true;
             // this.selectedRowDataList.forEach(row => {
             //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
             //         this.isAllNotPlanItemSelected = true;
@@ -351,6 +356,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
 
     changeAuthority() {
         this.activate();
+        this.loadGAApprovalsGrid();
     }
 
     generateOpCodeNotInRoutingMessage(responseMessage, opCodesList) {
@@ -804,9 +810,20 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         this.setupAttachBars(this.updatecommentsAttachSettings);
     }
 
-    canApprovePlan() {
+    canApprovePlan(): boolean {
         return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
-            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
+            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected)
+            || !this.isRowSelected;
+    }
+
+    getApprovedBy(): String {
+        return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
+    }
+
+    canMarkRequirementAsNotApplicable(): boolean {
+        return this.sfeSetup.allowApprovalOverride != 'T' || this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
+        || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected) 
+        || !this.isRowSelected;
     }
 }
 
