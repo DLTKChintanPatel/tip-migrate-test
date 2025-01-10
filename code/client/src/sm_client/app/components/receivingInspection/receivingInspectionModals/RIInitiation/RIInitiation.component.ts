@@ -1000,8 +1000,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.inspectionParams.wdsProject = rowData[0].project;
     }
 
-    inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): any {
-        let riInitiateModalValidatedFields: any = {
+    inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): RICriteriaRequestDTO {
+        let riInitiateModalValidatedFields: RICriteriaRequestDTO = {
             "supplier":             riRecord.supplier,
             "siteCode":             riRecord.siteCode,
             "manufacturer":         riRecord.manufacturer,
@@ -1011,13 +1011,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "wdsProject":           riRecord.wdsProject,
             "poNumber":             this.domain.modifiedRiIdentRec.riRecord.poNumber,
             "partRevision":         riRecord.partRevision,
-            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "iitype":               riRecord.iitype ? riRecord.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
-            "reinspect":            riRecord.reinspect == 'T',
-            "faiIncomplete":        "F"
+            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
         }
 
-        let identificationTabValidatedFields: any = {
+        let identificationTabValidatedFields: RICriteriaRequestDTO = {
             "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
             "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
             "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,

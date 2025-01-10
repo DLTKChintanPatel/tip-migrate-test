@@ -32,6 +32,7 @@ export interface RICriteriaRequestDTO extends RequestDTO {
     checkForAutomation?: boolean;
     selectedSourceInspection?: number;
     validateRiIdentification?: boolean;
+    programCode?: string;
     wdsProject?: string;
     contract?: string;
     partCriticalityCode?: string;
