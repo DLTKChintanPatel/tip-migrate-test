@@ -1290,9 +1290,14 @@ public class InspectionService {
         }
 
 
-        List<InspectionCriteriaDTO> criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
-        req.setSpecificCriteriaDTOList( criteriaDTOList );
+        List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList<>();
 
+        if(isNull(req.getFaiIpsn()) || req.getFaiIpsn() == 0) {
+            criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
+        } else {
+            criteriaDTOList = getFaiIncompleteCriteriaList(req);
+        }
+        req.setSpecificCriteriaDTOList( criteriaDTOList );
         InspectionResponseDTO response1 = new InspectionResponseDTO();
         response1.setSpecificCriteriaDTOList(criteriaDTOList);
         response1.setBusinessUnit(userInfo.getBusinessUnit());
@@ -1369,6 +1374,25 @@ public class InspectionService {
         return response;
     }
 
+    private List<InspectionCriteriaDTO> getFaiIncompleteCriteriaList(IPInspectionResponseDTO req) throws Exception {
+        List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList<>();
+        List<IpResult> resList = inspectionDAO.getFaiIncompleteResultList(req.getIpRec().getBusinessUnit(), req.getFaiIpsn());
+        for (IpResult ipResult : resList) {
+            InspectionCriteriaDTO criteriaDTO = new InspectionCriteriaDTO();
+            if ("D".equals(ipResult.getCritType()) || "S".equals(ipResult.getCritType())) {
+                IpCriteriaHist ipCriteriaHist = inspectionDAO.getIpCriteriaHistory(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
+                copyProperties(ipCriteriaHist, criteriaDTO);
+            } else if (!"X".equals(ipResult.getCritType())) {
+                IpCommCritHist ipCommCritHist = inspectionDAO.getIpCommonCriteriaHistory(ipResult.getCritCode(), ipResult.getOriginatingBusinessUnit(), ipResult.getCritRev());
+                copyProperties(ipCommCritHist, criteriaDTO);
+            }
+            copyProperties(ipResult, criteriaDTO, new String[]{"measure", "passQty", "failQty", "faiComplete",
+                    "operationStatus", "defectCode", "ncNumber", "ncStatus"});
+            criteriaDTO.setInternalCritType("U");
+            criteriaDTOList.add(criteriaDTO);
+        }
+        return criteriaDTOList;
+    }
     private String validateIpTraceability(List<SerialDTO> serialList, String partNumber, String businessUnit, String validationType) {
         GItemMaster itemMaster = itemDAO.getItemMaster(partNumber, businessUnit);
         List<String> failedValidation = new ArrayList<>();
@@ -1636,21 +1660,10 @@ public class InspectionService {
                     sList[i] = list.get( i ).getSerialNum();
                 }
                 //
-                List<String> excludeList = new ArrayList<>();
-                if ( req.getFaiIpsn() != null && req.getFaiIpsn() > 0 ) {
-                    // get list of faiComplete results, add critCode to list
-                    Map<String, Object> criteria = new HashMap<>();
-                    criteria.put( "faiComplete", "T" );
 
-                    List<IpResult> resList = inspectionDAO.getIpResultList( req.getIpRec().getBusinessUnit(), req.getFaiIpsn(), criteria );
-
-                    for ( IpResult ipr : resList ) {
-                        excludeList.add( ipr.getCritCode() );
-                    }
-                }
 
                 // create records
-                createIPResultRecords( ipRecord, ipSetup, ipType, req.getSpecificCriteriaDTOList(), sList, excludeList,  req.getProcessCodeList() );
+                createIPResultRecords( ipRecord, ipSetup, ipType, req.getSpecificCriteriaDTOList(), sList,  req.getProcessCodeList() );
 
                 if ( ipRecord.getIptype() == "F" && ( ipRecord.getIpFirstRecptId() == null || ipRecord.getIpFirstRecptId() == 0 ) ) {
                     // create ip_first_receipt
@@ -1706,7 +1719,7 @@ public class InspectionService {
         return response;
     }
 
-    private void createIPResultRecords ( IpRecord ipRecord, IpSetup ipSetup, IpType ipType, List<InspectionCriteriaDTO> criteriaDTOList, String[] serialNos, List<String> excludeList ,List<String> processCodeList ) throws Exception {
+    private void createIPResultRecords ( IpRecord ipRecord, IpSetup ipSetup, IpType ipType, List<InspectionCriteriaDTO> criteriaDTOList, String[] serialNos,List<String> processCodeList ) throws Exception {
         List<InspectionCriteriaDTO> critList = new ArrayList();
         LocalDateTime periodDate = null;
         Date currentDBDate = dateUtils.getCurrentUTCDate();
@@ -1729,9 +1742,7 @@ public class InspectionService {
         }
 
         for ( InspectionCriteriaDTO dto : criteriaDTOList ) {
-            if ( excludeList.contains( dto.getCritCode() ) ) {
-                continue;
-            }
+
             IpResult ipResult = new IpResult();
             ipResult = DTOHelper.inspectionCriteriaDTOToIpResult( ipResult, dto );
             ipResult.setIpsn( ipRecord.getIpsn() );
@@ -2203,7 +2214,7 @@ public class InspectionService {
         } else {
             ipNumResult.setPiece( "" );
         }
-        ipNumResult.setMeasurementType( dto.getMeasurementType() );
+        ipNumResult.setMeasurementType( "X".equals(dto.getCritType()) ? "A" : dto.getMeasurementType() );
         ipNumResult.setDisplayNumber( displayNum );
         ipNumResult.setDataCollection(dto.getDataCollection());
         ipNumResult.setDateCapture(dto.getDateCapture());
@@ -2211,9 +2222,9 @@ public class InspectionService {
         if ( StringUtils.isNotEmpty(serial) ) {
             ipNumResult.setSerialNum( serial );
         }
-        if ( !ipNumResult.getCritType().equals( "X" ) ) {
-            inspectionDAO.saveIpNumResult( ipNumResult );
-        }
+
+        inspectionDAO.saveIpNumResult( ipNumResult );
+
         return ipNumResult;
     }
 
@@ -2450,6 +2461,7 @@ public class InspectionService {
             BeanUtils.copyProperties( inspectionCriteriaDTO, ipResult );
 
             inspectionCriteriaDTO.setPk( ipResult.getIpResultPk() );
+            inspectionCriteriaDTO.setInternalCritType(ipResult.getIntCritType());
             inspectionCriteriaDTO.setLoginID( ipResult.getLoginId() );
             inspectionCriteriaDTO.setCritSN( ipResult.getCritSn() );
             inspectionCriteriaDTO.setFaiComplete( ipResult.getFaiComplete() );
@@ -6099,7 +6111,7 @@ public class InspectionService {
 
     public GetIpCommonCriteriaHistAuditTrailResponseDTO getIpCommonCriteriaHistory(IpCommonCriteriaBaseRequestDTO request) throws Exception{
         GetIpCommonCriteriaHistAuditTrailResponseDTO response = new GetIpCommonCriteriaHistAuditTrailResponseDTO();
-        response.setIpCommonCriteriaHistList(inspectionDAO.getIpCommonCriteriaHistory(request.getCritCode(), request.getBusinessUnit()));
+        response.setIpCommonCriteriaHistList(inspectionDAO.getIpCommonCriteriaHistoryList(request.getCritCode(), request.getBusinessUnit()));
         return response;
     }
 
