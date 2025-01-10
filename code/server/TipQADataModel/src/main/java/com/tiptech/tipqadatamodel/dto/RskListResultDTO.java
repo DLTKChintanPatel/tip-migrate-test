@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -85,7 +86,7 @@ public class RskListResultDTO extends RskRecord {
     public RskListResultDTO() {
     }
 
-    public RskListResultDTO(Object [] item, List<SelectDTO> selects) {
+    public RskListResultDTO(Object [] item, List<SelectDTO> selects, DateUtils dateUtils) {
         int index = 0;
         this.setRsksn(((BigDecimal) item[index++]).longValue());
         this.setRsknumber((String) item[index++]);
@@ -199,7 +200,7 @@ public class RskListResultDTO extends RskRecord {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[index++]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[index++], this.getBusinessUnit()));
                 additionalFields.add(data);
             }
         }
