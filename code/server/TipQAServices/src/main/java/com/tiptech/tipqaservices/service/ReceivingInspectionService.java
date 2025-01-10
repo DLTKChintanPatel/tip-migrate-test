@@ -1751,7 +1751,8 @@ public class ReceivingInspectionService {
         for (RiResult riResult: faiIncompleteResultList) {
             InspectionPlanDTO inspectionPlanDTO = new InspectionPlanDTO();
             if ("D".equals(riResult.getCritType()) || "S".equals(riResult.getCritType())) {
-                RiCriteria riCriteria = riCriteriaDAO.getRiCriteria(session, riResult.getCritSn(), riResult.getCritRev(), buList);
+                RiCriteria riCriteria = inspectionDAO.getRiCriteria(session, riResult.getCritSn(),
+                        riResult.getCritRev(), riResult.getOriginatingBusinessUnit());
                 copyProperties(riCriteria, inspectionPlanDTO);
             } else if (!"X".equals(riResult.getCritType())) {
                 RiCommCritIntfc riCommCrit = inspectionDAO.getRiCommCriteria(session, riResult.getCritCode(),
