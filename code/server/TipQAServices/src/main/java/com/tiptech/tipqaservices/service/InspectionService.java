@@ -1289,29 +1289,13 @@ public class InspectionService {
 
 
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList<>();
+
         if(isNull(req.getFaiIpsn()) || req.getFaiIpsn() == 0) {
             criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
         } else {
-            // get list of faiComplete results, add critCode to list
-
-            List<IpResult> resList = inspectionDAO.getIpResultList( req.getIpRec().getBusinessUnit(), req.getFaiIpsn(), "T");
-            for( IpResult ipResult: resList) {
-                InspectionCriteriaDTO criteriaDTO = new InspectionCriteriaDTO();
-                if ("D".equals(ipResult.getCritType()) || "S".equals(ipResult.getCritType())) {
-                    IpCriteriaHist ipCriteriaHist = inspectionDAO.getIpCriteriaHistory(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
-                    copyProperties(ipCriteriaHist, criteriaDTO);
-                } else if (!"X".equals(ipResult.getCritType())) {
-                    IpCommCritHist ipCommCritHist = inspectionDAO.getIpCommonCriteriaHistory(ipResult.getCritCode(), ipResult.getOriginatingBusinessUnit(), ipResult.getCritRev());
-                    copyProperties(ipCommCritHist, criteriaDTO);
-                }
-                copyProperties( ipResult, criteriaDTO, new String[] {"measure", "passQty", "failQty", "faiComplete",
-                                                                   "operationStatus", "defectCode", "ncNumber", "ncStatus"} );
-                criteriaDTO.setInternalCritType("U");
-                criteriaDTOList.add(criteriaDTO);
-            }
+            criteriaDTOList = getFaiIncompleteCriteriaList(req);
         }
         req.setSpecificCriteriaDTOList( criteriaDTOList );
-
         InspectionResponseDTO response1 = new InspectionResponseDTO();
         response1.setSpecificCriteriaDTOList(criteriaDTOList);
         response1.setBusinessUnit(userInfo.getBusinessUnit());
@@ -1388,6 +1372,25 @@ public class InspectionService {
         return response;
     }
 
+    private List<InspectionCriteriaDTO> getFaiIncompleteCriteriaList(IPInspectionResponseDTO req) throws Exception {
+        List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList<>();
+        List<IpResult> resList = inspectionDAO.getFaiIncompleteResultList(req.getIpRec().getBusinessUnit(), req.getFaiIpsn());
+        for (IpResult ipResult : resList) {
+            InspectionCriteriaDTO criteriaDTO = new InspectionCriteriaDTO();
+            if ("D".equals(ipResult.getCritType()) || "S".equals(ipResult.getCritType())) {
+                IpCriteriaHist ipCriteriaHist = inspectionDAO.getIpCriteriaHistory(ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit());
+                copyProperties(ipCriteriaHist, criteriaDTO);
+            } else if (!"X".equals(ipResult.getCritType())) {
+                IpCommCritHist ipCommCritHist = inspectionDAO.getIpCommonCriteriaHistory(ipResult.getCritCode(), ipResult.getOriginatingBusinessUnit(), ipResult.getCritRev());
+                copyProperties(ipCommCritHist, criteriaDTO);
+            }
+            copyProperties(ipResult, criteriaDTO, new String[]{"measure", "passQty", "failQty", "faiComplete",
+                    "operationStatus", "defectCode", "ncNumber", "ncStatus"});
+            criteriaDTO.setInternalCritType("U");
+            criteriaDTOList.add(criteriaDTO);
+        }
+        return criteriaDTOList;
+    }
     private String validateIpTraceability(List<SerialDTO> serialList, String partNumber, String businessUnit, String validationType) {
         GItemMaster itemMaster = itemDAO.getItemMaster(partNumber, businessUnit);
         List<String> failedValidation = new ArrayList<>();
