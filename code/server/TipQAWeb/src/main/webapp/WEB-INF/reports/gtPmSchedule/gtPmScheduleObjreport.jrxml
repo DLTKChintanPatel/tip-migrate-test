@@ -165,8 +165,10 @@
 				<textFieldExpression><![CDATA[$F{locationCode}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="654" y="14" width="98" height="14" uuid="12da3a5d-21c0-4814-8644-3e6c0179eaf8"/>
-				<textElement textAlignment="Center">
+				<reportElement positionType="FixRelativeToBottom" x="619" y="14" width="130" height="14" uuid="12da3a5d-21c0-4814-8644-3e6c0179eaf8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{statCodeLoginFullName}]]></textFieldExpression>
