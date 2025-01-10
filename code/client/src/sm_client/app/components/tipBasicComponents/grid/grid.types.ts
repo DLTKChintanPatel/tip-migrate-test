@@ -200,4 +200,11 @@ export type TipPaginatedGridStateInfo = {
 	"selectedHeaderRowPageIndex"?: number,
 	"selectedHeaderRowIndex"?: number,
 	"shouldUpdateSelectionOnNextLoad"?: boolean,
+    "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>
+}
+
+export type TipPaginatedGridRowMetaData = {
+    "rowIndex"? : number,
+    "pageIndex"? : number,
+    "rowData"? : any
 }
