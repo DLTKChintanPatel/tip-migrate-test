@@ -964,5 +964,8 @@ public class DateUtils {
         }
     }
 
+    public Date getStartOfDay (Date date) {
+        return removeTime(date);
+    }
 }
 
