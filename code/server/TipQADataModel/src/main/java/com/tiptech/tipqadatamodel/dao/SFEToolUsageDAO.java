@@ -26,7 +26,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 @Transactional
 public class SFEToolUsageDAO extends BaseDAO{
     
-    public List<SFEToolUsageDTO> getSFEToolUsage(SFEToolUsageRequestDTO req) throws Exception{
+    public List<SFEToolUsageDTO> getSFEAssetUsageTool(SFEToolUsageRequestDTO req) throws Exception{
         if (req == null){
             return null;//Malformed input.
         }
@@ -95,6 +95,78 @@ public class SFEToolUsageDAO extends BaseDAO{
             dto.setBusinessUnit((String)queryResponse[8]);
             response.add(dto);
         }            
+        return response;
+    }
+
+    public List<SFEToolUsageDTO> getSFEToolUsage(SFEToolUsageRequestDTO req) throws Exception{
+        if (req == null){
+            return null;//Malformed input.
+        }
+        StringBuilder sql = new StringBuilder(2048);
+
+        Session session = sessionFactory.getCurrentSession();
+        //session.beginTransaction();
+        NativeQuery query;
+        List<SFEToolUsageDTO> response = new ArrayList();
+
+        sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER, GTU.BUSINESS_UNIT \n");
+        sql.append("FROM GT_MASTER_USAGE GTU").append(getNolockString()).append("\n");
+        sql.append("LEFT OUTER JOIN GT_MASTER GT").append(getNolockString()).append("\n");
+        sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
+        sql.append("  AND GTU.TOOL_NUM = GT.TOOL_NUM \n");
+        sql.append("WHERE GTU.BUSINESS_UNIT = :businessUnit \n");
+        if ( !isNullorEmpty(req.getOperationCode())) {
+            sql.append("AND GTU.OPERATION = :operation \n");
+        }
+        if ( req.getStepOrder() != null) {
+            sql.append("AND GTU.STEP_ORDER = :stepOrder \n");
+        }
+        if ( req.getStepOrderSub() != null) {
+            sql.append("AND GTU.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+        if ( !isNullorEmpty(req.getWorkOrder())) {
+            sql.append("AND GTU.WORK_ORDER = :workOrder \n");
+        }
+        if ( !isNullorEmpty(req.getPartNumber())) {
+            sql.append("AND GTU.PART_NUMBER = :partNumber \n");
+        }
+        sql.append("ORDER BY GTU.TOOL_NUM" );
+
+        query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if ( !isNullorEmpty(req.getOperationCode())) {
+            query.setParameter("operation", req.getOperationCode());
+        }
+        if ( req.getStepOrder() != null) {
+            query.setParameter("stepOrder", req.getStepOrder());
+        }
+        if ( req.getStepOrderSub() != null) {
+            query.setParameter("stepOrderSub", req.getStepOrderSub());
+        }
+        if ( !isNullorEmpty(req.getWorkOrder())) {
+            query.setParameter("workOrder", req.getWorkOrder());
+        }
+        if ( !isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        //Convert query response to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            SFEToolUsageDTO dto = new SFEToolUsageDTO();
+            dto.setToolNum((String)queryResponse[0]);
+            dto.setToolNumDesc((String)queryResponse[1]);
+            dto.setToolFamily((String)queryResponse[2]);
+            dto.setOperation((String)queryResponse[3]);
+            Long stepOrder = queryResponse[4] == null ? null : ((Number) queryResponse[4]).longValue();
+            dto.setStepOrder(stepOrder);
+            Long stepOrderSub = queryResponse[5] == null ? null : ((Number) queryResponse[5]).longValue();
+            dto.setStepOrderSub(stepOrderSub);
+            dto.setWorkOrder((String)queryResponse[6]);
+            dto.setPartNumber((String)queryResponse[7]);
+            dto.setBusinessUnit((String)queryResponse[8]);
+            response.add(dto);
+        }
         return response;
     }
 

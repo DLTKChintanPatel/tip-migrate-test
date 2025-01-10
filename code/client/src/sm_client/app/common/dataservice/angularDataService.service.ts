@@ -10523,6 +10523,18 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('sf/deleteTool', params, true);
     }
 
+    getSFEAssetUsageData(params: SFEToolUsageRequestDTO) {
+        return this.doPut<SFEToolUsageResponseDTO>('sfe/getSFEAssetUsageTool', params);
+    }
+
+    saveSFEAssetuUsageTool(params: SFEToolUsageDTO) {
+        return this.doPut<SFEToolUsageSaveResponseDTO>('sfe/saveAssetUsageTool', params, true);
+    }
+
+    deleteSFEAssetUsageTool(params: SFEToolUsageDTO) {
+        return this.doPut<SFEToolUsageSaveResponseDTO>('sfe/deleteAssetUsageTool', params, true);
+    }
+
     getCustomDataCalcRunTimeDataForSn(params: GetCustomDataCalcRunTimeDataForSnRequestDTO) {
         return this.doPut<GetCustomDataCalcRunTimeDataForSnResponseDTO>('sn/dataCapture/getCustDataCalcRunTimeForSn', params);
     }
