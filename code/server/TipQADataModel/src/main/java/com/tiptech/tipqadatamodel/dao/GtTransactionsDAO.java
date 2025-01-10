@@ -1,8 +1,11 @@
 // LINT_TAG AACFD7A272C0E638BBD815BC810720B8226A081CFB5E8C3A5D9A22A0BDF0C381
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -179,6 +182,8 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("GT_TOOL_USE.TOOL_USE_IN_MTSN, \n");
         sql.append("GT_TOOL_USE.TOOL_USE_OUT_MTSN \n");
 
+        sql.append(getSelectsQuery(qOptions.getSelects()));
+
         // From
         baseFromJoin("GT_TOOL_USE", sql);
         
@@ -246,6 +251,9 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+                i++;
+
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
 
                 records.add(newRec);
             }
@@ -270,6 +278,8 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("GT_TRANS_USE.GT_TRANS_USE_PK, \n");
         sql.append("GT_TRANS_USE.TRANS_USE_IN_MTSN, \n");
         sql.append("GT_TRANS_USE.TRANS_USE_OUT_MTSN \n");
+
+        sql.append(getSelectsQuery(qOptions.getSelects()));
         
         // From
         baseFromJoin("GT_TRANS_USE", sql);
@@ -326,6 +336,9 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+                i++;
+
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
                 
                 records.add(newRec);
             }
@@ -356,6 +369,8 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("GT_CUST_TRANS.GT_CUST_TRANS_PK, \n");
         sql.append("GT_CUST_TRANS.CUST_USE_IN_MTSN, \n");
         sql.append("GT_CUST_TRANS.CUST_USE_OUT_MTSN \n");
+
+        sql.append(getSelectsQuery(qOptions.getSelects()));
         
         // From
         baseFromJoin("GT_CUST_TRANS", sql);
@@ -433,6 +448,9 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+                i++;
+
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
                 
                 records.add(newRec);
             }
@@ -464,6 +482,8 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("GT_VEND_USE.RELEASE_NUM, \n");
         sql.append("GT_MASTER.CONTRACT_AUTH_DOC, \n");
         sql.append("GT_MASTER.CONTRACT_AUTH_DATE \n");
+
+        sql.append(getSelectsQuery(qOptions.getSelects()));
 
         // From
         baseFromJoin("GT_VEND_USE", sql);
@@ -543,10 +563,44 @@ public class GtTransactionsDAO extends BaseDAO {
                 if(item[i] != null) {
                     newRec.setContractAuthDate((Date) item[i]);
                 }
+                i++;
+
+                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects()));
+
                 records.add(newRec);
             }
         }
         
         return records;
+    }
+
+    private StringBuilder getSelectsQuery (List<SelectDTO> selects) {
+        StringBuilder sql = new StringBuilder(4096);
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        return sql;
+    }
+
+    private List<CustomDataDTO> getAdditionalFields(Object[] item, int i, List<SelectDTO> selects) {
+        List<CustomDataDTO> addFields = new ArrayList<>();
+        if ( selects != null && selects.size() > 0 ) {
+            for ( SelectDTO s : selects ) {
+                CustomDataDTO data = new CustomDataDTO();
+                data.setName(s.getSelectAs());
+                data.setDisplayName(s.getDisplayKey());
+                data.setCustomValue(item[i]);
+                addFields.add(data);
+
+                i++;
+            }
+        }
+
+        return addFields;
     }
 }
