@@ -670,9 +670,13 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     checkInTransactionDataResponse(params: TransactionInRequestDTO): Observable<TransactionInResponseDTO> {
         if (this.domain.screenName == "FromSupplier") {
-            let dateFields: string[] = ["shipperDate", "lastCalDate", "dueDate", "outDate", "contractAuthDate", "supplierAuthDate", "calDueDate", "inDateCompleted","inDate"];
+            let dateFields: string[] = ["shipperDate", "lastCalDate", "contractAuthDate", "supplierAuthDate", "calDueDate", "inDateCompleted","inDate"];
+            let dateTimeFields: string[] = ["outDate", "dueDate"];
             params.transactionList.forEach(transactRecord => {
                 this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
+            });
+            params.transactionList.forEach(transactRecord => {
+                this.convertFieldsToDateTimeFormat(transactRecord, dateTimeFields);
             });
             return this.checkInTransactionService.saveGtTransactionInFromSupplier(params as SaveGtTransactionInFromSupplierRequestDTO);
         } else if (this.domain.screenName == "TransferIn") {
