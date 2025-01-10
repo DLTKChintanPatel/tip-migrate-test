@@ -1419,7 +1419,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         }
         if (!isNull(request.getNextEscDate())) {
             Date startOfDay = dateUtils.getStartOfDay(request.getNextEscDate());
-            Date endOfDay = dateUtils.getEndOfDay(request.getNextEscDate());
+            Date endOfDay = dateUtils.getLastTimeOfDate(request.getNextEscDate());
 
             predicates.add(builder.between(root.get("nextEscDate"), startOfDay, endOfDay));
         }
