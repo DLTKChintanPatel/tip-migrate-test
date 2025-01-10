@@ -6589,6 +6589,40 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             });
     }
 
+    // This method get data from SFE_TOOL_USAGE table only for Asset Usage button
+    loadAssetUsageData(openShopDataModal: boolean, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
+        let params: SFEToolUsageRequestDTO = {
+            "operationCode":  objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
+            "stepOrder":      objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
+            "stepOrderSub":   objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
+            "partNumber":     objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.partNumber : groupManagementInfo.partNumber,
+            "workOrder":      objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
+            "businessUnit":   this.userData.businessUnit,
+            "opcodeRevision": objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision
+        };
+        return firstValueFrom(this.shopFloorExecutionService.getSFEAssetUsageData(params))
+            .then(data => {
+                $log.info('get shopTools Data: ', data);
+                if (data.message) {
+                    this.showWarningMessageOk(data.message);
+                } else {
+                    if (openShopDataModal) {
+                        showModal("#assetUsageModal");
+                        this.doFocus("#barCodeInputAssetUsageModal");
+                    }
+                    if (data.sfeToolUsage) {
+                        this.shopToolsGridData = data.sfeToolUsage;
+                    } else {
+                        this.shopToolsGridData = [];
+                    }
+                    this.reqToolListingData = data.requiredToolsList ? data.requiredToolsList : [];
+                    this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                    this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig();
+                    this.reqToolSatisfied();
+                }
+            });
+    }
+
     getSfeRequiredToolListingGridConfig(): TipGridConfig<OpCritRequiredToolsExtended> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.sfeRequiredToolListingGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.shopFloorExecutionService.getSfeRequiredToolListingGridColumns(this.vari[0]);
@@ -8665,7 +8699,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     
             if (dupExits) {
                 validation.validated = false;
-                validation.message = "The Asset Number " + toolNum + ", has already been entered.";
+                validation.message = "The Asset Number " + toolNum + " has already been entered.";
                 validation.askToContinue = false;
                 validation.toolNumDesc = "";
                 resolve(validation);
