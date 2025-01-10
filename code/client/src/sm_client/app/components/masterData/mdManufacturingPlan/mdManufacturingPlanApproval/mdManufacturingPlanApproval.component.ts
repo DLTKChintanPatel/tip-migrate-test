@@ -77,6 +77,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     @ViewChild('updateCommentsAttachment') updateCommentsAttachmentBar: TipAttachmentBarComponent;
     updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
+    isRowSelected: boolean;
        
     constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -90,6 +91,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         this.checkDisabled = true;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.isRowSelected = false;
 
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
@@ -275,22 +277,8 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.setSelectedRowDataList(e.selectedRowsData);
-            // this.selectedRowDataList.forEach(row => {
-            //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
-            //         this.isAllNotPlanItemSelected = true;
-            //         return;
-            //     } else {
-            //         this.isAllNotPlanItemSelected = false;
-            //     }
-            // });
-
-            // let deselectRows = [];
-            // this.selectedRowDataList.forEach(row => {
-            //     if (row.planItem != this.planItem || row.planApprovalStatus) {
-            //         deselectRows.push(row);
-            //     }
-            // });
-            // e.component.deselectRows(deselectRows);
+            var dataGrid = this.gaApprovalsGridComponent.getGridInstance();
+            this.isRowSelected = dataGrid.getSelectedRowsData().length == 0 ? false: true;
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -804,9 +792,16 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         this.setupAttachBars(this.updatecommentsAttachSettings);
     }
 
-    canApprovePlan() {
+    canApprovePlan(): boolean {
         return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
-            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
+            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected)
+            || !this.isRowSelected;
+    }
+
+    canMarkRequirementAsNotApplicable(): boolean {
+        return this.sfeSetup.allowApprovalOverride != 'T' || this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
+        || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected) 
+        || !this.isRowSelected;
     }
 }
 
