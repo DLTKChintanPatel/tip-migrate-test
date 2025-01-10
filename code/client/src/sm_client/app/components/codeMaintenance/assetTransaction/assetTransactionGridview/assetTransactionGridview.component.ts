@@ -20,6 +20,7 @@ import { AssetTransactionComponent } from '../assetTransaction.component';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionGridviewService } from './assetTransactionGridview.service';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
 	selector: 'asset-transaction-grid-view',
@@ -91,7 +92,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
 
     ngOnDestroy(): void {
         super.onDestroy();
-      }
+    }
   
     ngOnInit(): void {
         super.onInit();
@@ -101,6 +102,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     ngAfterViewInit(): void{
         this.routingListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.routingListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
+		this.buildAdditionalGridColumns();
     }
 
     updateGridRow() {
@@ -203,9 +205,23 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
                         "store":    this.domain.originalGridData,
                         "paginate": false
                     });
+
+					this.buildAdditionalGridColumns();
                 }
             });
         }
+    }
+
+	buildAdditionalGridColumns() {
+		if(listNullOrEmpty(this.domain.originalGridData)) {
+			return;
+		}
+
+        setTimeout(() => {
+			let dataGrid = this.routingListGridComponent.getGridInstance();
+			let columns = this.getListGridColumns(this.vari[0]);
+			GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
+		}, 10);
     }
 
     getListGridColumns(lang : Map<string, string>) {
