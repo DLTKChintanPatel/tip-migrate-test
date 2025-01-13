@@ -78,7 +78,7 @@ public class SaveIpCriteriaRequestDTO extends BaseRequestDTO {
 
     public void setFromQIF(boolean fromQIF) { isFromQIF = fromQIF; }
 
-    public Boolean isIsReactivating() {
+    public Boolean getIsReactivating() {
         return isReactivating;
     }
 
