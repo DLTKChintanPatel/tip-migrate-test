@@ -548,7 +548,7 @@ public class NonconformSplitService {
                     List<Long> newLetList = newDispLetters.get(key);
                     if(newLetList == null) {
                         newLetList = new ArrayList<Long>();
-                        newLetters.put(key, newLetList);
+                        newDispLetters.put(key, newLetList);
                     }
                     newLetList.add(old);
                 }
@@ -678,7 +678,7 @@ public class NonconformSplitService {
                 for(String key : lineDmoveList) {
                     String dlet = key.substring(0, 1);
                     String dnumStr = StringHelper.extractEndingNumber(key);
-                    long dlineNum = Long.getLong(dnumStr);
+                    long dlineNum = Long.parseLong(dnumStr);
                     NclineD curLineD = getLetterLineD(curDLines, dlet, dlineNum);
                     if(curLineD != null) {
                         didx++;
@@ -746,22 +746,24 @@ public class NonconformSplitService {
                         
                         // do NC_DISP_MANAGER TODO
                         NcDispManager oldMgr = nonconformanceDAO.getNcDispManager(session, req.getNcsn(), dlet, dlineNum, busUnit);
-                        NcDispManager newMgr = new NcDispManager();
-                        copyProperties(oldMgr, newMgr, mexclude);
-                        newMgr.setNcsn(rec.ncRec.getNcsn());
-                        newMgr.setNcLetter(newLetter);
-                        newMgr.setLineNumber(didx);
-                        if(curDispLetters.get(key).isEmpty()) {
-                            newMgr.setRevision(oldMgr.getRevision() + 1);
-                        } else {
-                            newMgr.setRevision(1L);
-                        }
-                        newMgr.setWhoModified(userInfo.getLoginId());
-                        newMgr.setDateModified(utilDAO.getCurrentUTCDate());
-                        nonconformanceDAO.writeNcDispManager(session, newMgr);
-                        if(curDispLetters.get(key).isEmpty()) {
-                            nonconformanceDAO.moveNcDispManagerHist(session, busUnit, ncOrig.getNcsn(), rec.ncRec.getNcsn(), dlet, newLetter, dlineNum, didx);
+                        if( oldMgr != null ) {
+                            NcDispManager newMgr = new NcDispManager();
+                            copyProperties(oldMgr, newMgr, mexclude);
+                            newMgr.setNcsn(rec.ncRec.getNcsn());
+                            newMgr.setNcLetter(newLetter);
+                            newMgr.setLineNumber(didx);
+                            if(curDispLetters.get(key).isEmpty()) {
+                                newMgr.setRevision(oldMgr.getRevision() + 1);
+                            } else {
+                                newMgr.setRevision(1L);
+                            }
+                            newMgr.setWhoModified(userInfo.getLoginId());
+                            newMgr.setDateModified(utilDAO.getCurrentUTCDate());
+                            nonconformanceDAO.writeNcDispManager(session, newMgr);
+                            if(curDispLetters.get(key).isEmpty()) {
+                                nonconformanceDAO.moveNcDispManagerHist(session, busUnit, ncOrig.getNcsn(), rec.ncRec.getNcsn(), dlet, newLetter, dlineNum, didx);
 //                            nonconformanceDAO.deleteNcDispManager(session, oldMgr);
+                            }
                         }
                     }
                 }
