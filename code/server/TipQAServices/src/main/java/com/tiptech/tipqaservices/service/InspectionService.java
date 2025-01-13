@@ -5503,7 +5503,7 @@ public class InspectionService {
     }
 
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
-        if (request.isIsReactivating()) {
+        if (request.getIsReactivating()) {
             reactivateIpSpeciicCriteria(request);
             return request;
         }
