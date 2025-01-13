@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -948,5 +949,23 @@ public class DateUtils {
         return date;
     }
 
+    public Object convertDateTimeOfCustomDataSegmentToBuTime(String customDataName, Object customValue, String businessUnit) {
+        if (customDataName.contains("DATE_TIME")) {
+            String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
+            Date customDate = this.convertToBuTimeZone((Date) customValue, buTimeZoneId);
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+            return sdf.format(customDate);
+        } else if (customDataName.contains("DATE")) {
+            Date customDate = (Date) customValue;
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+            return sdf.format(customDate);
+        } else {
+            return customValue;
+        }
+    }
+
+    public Date getStartOfDay (Date date) {
+        return removeTime(date);
+    }
 }
 

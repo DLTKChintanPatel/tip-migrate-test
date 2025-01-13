@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -62,7 +63,7 @@ public class CmListResultDTO extends CmRecord {
     public CmListResultDTO() {
     }
 
-    public CmListResultDTO(Object [] item, List<SelectDTO> selects, boolean showDetail) {
+    public CmListResultDTO(Object [] item, List<SelectDTO> selects, boolean showDetail, DateUtils dateUtils) {
         int index = 0;
         this.setCmsn(((BigDecimal) item[index++]).longValue());
         this.setCmnumber((String) item[index++]);
@@ -140,13 +141,13 @@ public class CmListResultDTO extends CmRecord {
             this.setTaskPlanLastEscLoginid((String) item[index++]);
         }
 
-        if ( selects.size() > 0 ) {
+        if (!selects.isEmpty()) {
             this.additionalFields = new ArrayList<>();
             for ( SelectDTO s : selects ) {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[index++]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[index++], this.getBusinessUnit()));
                 additionalFields.add(data);
             }
         }

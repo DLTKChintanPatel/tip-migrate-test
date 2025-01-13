@@ -1301,14 +1301,14 @@ public class DMDocumentDAO extends BaseDAO {
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if ( selects.size() > 0 ) {
+            if (!selects.isEmpty()) {
                 int z = 80;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[z]);
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[z], dto.getBusinessUnit()));
                     addFields.add(data);
                 }
             }

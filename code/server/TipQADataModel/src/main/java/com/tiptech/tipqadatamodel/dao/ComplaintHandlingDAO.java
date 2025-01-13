@@ -1460,14 +1460,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if (selects.size() > 0) {
+            if (!selects.isEmpty()) {
                 int i = idx;
                 for (SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[i]);
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
                     addFields.add(data);
                 }
             }

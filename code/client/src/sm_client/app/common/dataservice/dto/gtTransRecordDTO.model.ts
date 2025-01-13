@@ -1,3 +1,4 @@
+import { CustomDataDTO } from "./customDataDTO.model";
 
 export interface GtTransRecordDTO {
     businessUnit?: string;
@@ -62,4 +63,5 @@ export interface GtTransRecordDTO {
     dueDate?: any;
     contractAuthDate?: any;
     contractDate?: any;
+	additionalFields?: CustomDataDTO[];
 }

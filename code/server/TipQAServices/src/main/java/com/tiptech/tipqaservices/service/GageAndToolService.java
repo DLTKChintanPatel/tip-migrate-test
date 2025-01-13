@@ -3006,10 +3006,6 @@ public class GageAndToolService {
                 request.getGtype(), request.getStockRoom());
         //convert UTC time zone to BU time zone
         String buTimeZone = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
-        for(GtTransactionInFromSupplierDTO dto: transactionList) {
-            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), "UTC", buTimeZone): null);
-            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), "UTC", buTimeZone): null);
-        }
         List<String> toolNumList = transactionList.stream().map(GtTransactionInFromSupplierDTO::getToolNum)
                 .distinct().toList();
         Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
@@ -3028,10 +3024,6 @@ public class GageAndToolService {
                 request.getGtype(), request.getStockRoom());
         //convert UTC time zone to BU time zone
         String buTimeZone = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
-        for(GtTransactionInByEmployeeRequestDTO dto: transactionList) {
-            dto.setOutDate(dto.getOutDate() != null? dateUtils.convertToTimeZone(dto.getOutDate(), "UTC", buTimeZone): null);
-            dto.setDueDate(dto.getDueDate() != null? dateUtils.convertToTimeZone(dto.getDueDate(), "UTC", buTimeZone): null);
-        }
         List<String> toolNumList = transactionList.stream().map(GtTransactionInByEmployeeRequestDTO::getToolNum)
                 .distinct().toList();
         Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
@@ -3964,6 +3956,8 @@ public class GageAndToolService {
             gtMasterUsage.setGtUsageSn(0);
             gtMasterUsage.setModule("GT");
             gtMasterUsage.setModuleSn(gtsn);
+            gtMasterUsage.setLoginid(record.getLoginid());
+            gtMasterUsage.setCritCode(record.getCritCode());
             if ("I".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) {
                 gtMasterUsage.setDateUsed(today);
             }

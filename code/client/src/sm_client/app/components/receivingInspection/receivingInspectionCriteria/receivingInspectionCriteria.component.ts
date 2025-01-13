@@ -39,7 +39,7 @@ import { RICriteriaAuxRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { EditorPreparingEvent, RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { RIInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIInspectSaveRequestDTO.model';
 import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
@@ -777,10 +777,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             "mode": 'none'
         };
         gridConfig.height = 300;
-        gridConfig.onRowPrepared = ( e ) => {
+        gridConfig.onRowPrepared = (e: RowPreparedEvent<RICriteriaRecordDTO, RICriteriaRecordDTO>) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
-                if (this.domain.riSetup.activateFirstArticle == 'T' && e.data.firstarticle == 'T') {
+                if (e.data.intCritType == 'U') {
                     $log.info( 'faiComplete', e );
                     $(e.rowElement).addClass('tip-yellow-background');
                 }

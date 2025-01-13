@@ -2849,7 +2849,7 @@ public class WorkOrderDAO extends BaseDAO {
         
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" DELETE \n");
-        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" WHERE WORK_ORDER = :workOrder \n ");
         sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
         
@@ -3690,7 +3690,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" DELETE \n");
-        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" WHERE WORK_ORDER = :workOrder \n ");
         sb.append(" AND CHANGE_EVENT_NUM = :changeEventNum \n ");
         sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");

@@ -25,6 +25,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.criteria.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -189,7 +190,28 @@ public class ToolDAO extends BaseDAO {
 
         session.saveOrUpdate(gtMasterUsage);
        
-    } 
+    }
+
+    public void saveGtMaserUsageList(List<GtMasterUsage> gtMasterUsageList) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for (GtMasterUsage gtMasterUsage : gtMasterUsageList) {
+                saveGtMasterUsage(session, gtMasterUsage);
+            }
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
     
     public void saveGtMaster(GtMaster gtMaster) throws Exception {
         Transaction tx = null;

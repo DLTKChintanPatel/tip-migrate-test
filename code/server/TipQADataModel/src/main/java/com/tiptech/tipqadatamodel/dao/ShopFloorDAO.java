@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
+import com.tiptech.tipqadatamodel.domain.SFEToolUsage;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
@@ -4493,5 +4495,20 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return sql.toString();
+    }
+
+    public List<SFEToolUsage> getSFEToolUSageListForRecord(SFEToolUsageDTO req) throws Exception{
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (!isNullorEmpty(req.getWorkOrder())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperation()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getStepOrderSub()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        if (!isNullorEmpty(req.getPartNumber())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+        }
+        return queryList(SFEToolUsage.class, conditions);
     }
 }
