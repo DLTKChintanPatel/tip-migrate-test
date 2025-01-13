@@ -1,6 +1,5 @@
 // LINT_TAG E3D5B62753E552434F86D244FCC3B21882B9151F18A66A2983200EAFC1E5B0DD
 package com.tiptech.tipqadatamodel.dao;
-
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -30,18 +29,14 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.NclineD;
-import com.tiptech.tipqadatamodel.domain.NclineDHist;
-import com.tiptech.tipqadatamodel.domain.NclineHist;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+
+
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
@@ -779,19 +774,17 @@ public class InspectionDAO extends BaseDAO {
         query.executeUpdate();
     }
 
-    public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {
+    public List<IpResult> getFaiIncompleteResultList ( String businessUnit, long ipsn) {
         List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        Iterator it = criteria.entrySet().iterator();
-        while ( it.hasNext() ) {
-            Map.Entry pair = (Map.Entry) it.next();
-            System.out.println( pair.getKey() + " = " + pair.getValue() );
-            conditions.add(new QueryCondition(ConditionType.EQ, (String) pair.getKey(), pair.getValue()));
-        }
+        groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "faiComplete", null));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "faiComplete", "F"));
 
-        List<IpResult> ipResultList = queryList(IpResult.class, conditions);
+        List<IpResult> ipResultList = queryList(IpResult.class, conditions, null, groupQueryConditionList);
         if ( ipResultList == null ) {
             ipResultList = new ArrayList<>();
         }
@@ -1120,7 +1113,7 @@ public class InspectionDAO extends BaseDAO {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[i]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], newRec.getBusinessUnit()));
                 addFields.add(data);
             }
         }
@@ -2127,20 +2120,21 @@ public class InspectionDAO extends BaseDAO {
         return ipCommCrit;
     }
 
-    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit ) {
-        return getSiCommCriteria( critCode, critRev, businessUnit, false );
+    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiCommCriteria(session, critCode, critRev, businessUnit, useHistory);
     }
 
-    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
+    public RiCommCritIntfc getRiCommCriteria(Session session, String critCode, Long critRev, String businessUnit, boolean useHistory) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiCommCritIntfc riCommCrit = null;
         if ( useHistory ) {
-            riCommCrit = querySingle(RiCommCritHist.class, conditions);
+            riCommCrit = querySingle(session, RiCommCritHist.class, conditions);
         } else {
-            riCommCrit = querySingle(RiCommCrit.class, conditions);
+            riCommCrit = querySingle(session, RiCommCrit.class, conditions);
         }
         return riCommCrit;
     }
@@ -2165,14 +2159,16 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public RiCriteria getSiCriteria ( long critSn, Long critRev, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiCriteria(session, critSn, critRev, businessUnit);
+    }
+
+    public RiCriteria getRiCriteria(Session session, long critSn, Long critRev, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        RiCriteria riCriteria = null;
-
-        riCriteria = querySingle(RiCriteria.class, conditions);
-        return riCriteria;
+        return querySingle(session, RiCriteria.class, conditions);
     }
 
     public List<IpNumResult> getIpNumResultByIPSN ( long ipsn, String businessUnit ) {
@@ -3022,7 +3018,7 @@ public class InspectionDAO extends BaseDAO {
         return response;
     }
 
-    public List<IpCommCritHist> getIpCommonCriteriaHistory (String critCode, String businessUnit) throws Exception {
+    public List<IpCommCritHist> getIpCommonCriteriaHistoryList (String critCode, String businessUnit) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -3031,6 +3027,26 @@ public class InspectionDAO extends BaseDAO {
 
         List<IpCommCritHist> critAuditTrailList = queryList(IpCommCritHist.class, conditions, orders);
         return critAuditTrailList;
+    }
+
+    public IpCommCritHist getIpCommonCriteriaHistory (String critCode, String businessUnit, Long critRev) throws Exception {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+
+        List<IpCommCritHist> critAuditTrailList = queryList(IpCommCritHist.class, conditions);
+        return critAuditTrailList.isEmpty() ? null : critAuditTrailList.get(0);
+    }
+
+    public IpCriteriaHist getIpCriteriaHistory(long critSn, Long critRev, String businessUnit) {
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        return querySingle(IpCriteriaHist.class, conditions);
+
     }
         
     public IpCriteria getIpCriteriaByCritSn(long critSn, String businessUnit) throws Exception {

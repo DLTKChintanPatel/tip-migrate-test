@@ -771,7 +771,6 @@ public class SupplierMasterDAO extends BaseDAO{
         if(!isNullorEmpty(siteCode)){
             sql.append("AND S.SITE_CODE = :siteCode \n");
         }
-        
                                         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -785,23 +784,23 @@ public class SupplierMasterDAO extends BaseDAO{
         Date date;
         for(Object item[] : queryResponse){
             PartStatusResponseDTO partStatus = new PartStatusResponseDTO();
-            
             partStatus.setSupplierNumber((String)item[0]);
-            partStatus.setSiteCode((String)item[3]);
             partStatus.setPartNumber((String)item[1]);
-            partStatus.setPartDesc((String)item[13]);
-            partStatus.setCommRefNum((String)item[14]);
             partStatus.setSupplierStatus((String)item[2]);
+            partStatus.setSiteCode((String)item[3]);
+            partStatus.setWhoModified((String)item[4]);
+            date = DateUtils.getDateFromISOString((String)item[5]);
+            partStatus.setDateModified(date);
+            partStatus.setHostMrpType((String)item[6]);
+            partStatus.setHostOrganization((String)item[7]);
+            partStatus.setBusinessUnit((String)item[9]);
             date = DateUtils.getDateFromISOString((String)item[10]);
             partStatus.setEffectiveFrom(date);
             date = DateUtils.getDateFromISOString((String)item[11]);
             partStatus.setEffectiveTo(date);
-            partStatus.setWhoModified((String)item[4]);
-            date = DateUtils.getDateFromISOString((String)item[5]);
-            partStatus.setDateModified(date);
-            partStatus.setHostOrganization((String)item[7]);
-            partStatus.setBusinessUnit((String)item[9]);
             partStatus.setSrPartNumberStatusPk(((BigDecimal)item[12]).longValueExact());
+            partStatus.setPartDesc((String)item[13]);
+            partStatus.setCommRefNum((String)item[14]);
             partStatus.setUsesSubTierSuppliers((String)item[15]);
            response.add(partStatus);
         }

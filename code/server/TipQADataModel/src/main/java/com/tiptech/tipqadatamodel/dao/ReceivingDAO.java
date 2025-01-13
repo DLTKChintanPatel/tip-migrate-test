@@ -925,16 +925,21 @@ public class ReceivingDAO extends BaseDAO {
     }
 
 
-    public List<String> getFaiIncompleteCritCodes(Session session, String businessUnit, long risn) {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT CRIT_CODE FROM RI_RESULT WHERE RISN = :risn AND BUSINESS_UNIT = :businessUnit AND FAI_COMPLETE = 'F' ORDER BY CRIT_CODE_ORDER ASC ");
+    public List<RiResult> getFaiIncompleteResultList(Session session, String businessUnit, long risn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("risn", risn);
+        groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "faiComplete", null));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "faiComplete", "F"));
 
-        return query.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "critCodeOrder"));
+
+        return queryList(RiResult.class, conditions, session, orders, groupQueryConditionList);
     }
 
     @Transactional
@@ -1081,7 +1086,8 @@ public class ReceivingDAO extends BaseDAO {
                 sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
             }
         }
-        sql.append("  RES.MEAN  \n"); //    111 / 112
+        sql.append("  RES.MEAN,  \n");
+        sql.append("  RES.INT_CRIT_TYPE  \n");
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
@@ -1322,7 +1328,8 @@ public class ReceivingDAO extends BaseDAO {
                 }
                 i++;
             }
-            dto.setMean((BigDecimal) item[i]);
+            dto.setMean((BigDecimal) item[i++]);
+            dto.setIntCritType((String) item[i]);
 
             response.add(dto);
         }
@@ -1887,7 +1894,8 @@ public class ReceivingDAO extends BaseDAO {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[i++]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
+                i++;
                 additionalFields.add(data);
             }
             dto.setAdditionalFields(additionalFields);

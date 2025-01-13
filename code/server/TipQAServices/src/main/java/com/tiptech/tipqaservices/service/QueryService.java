@@ -1567,6 +1567,9 @@ public class QueryService {
             case "FME_CUSTOM_DATA":
                 columnName = "FMESN";
                 break;
+            case "RSK_CUSTOM_DATA":
+                columnName = "RSKSN";
+                break;
             default:
                 break;
         }

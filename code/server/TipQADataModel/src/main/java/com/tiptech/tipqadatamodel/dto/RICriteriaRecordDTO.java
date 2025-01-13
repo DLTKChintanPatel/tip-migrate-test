@@ -38,6 +38,7 @@ public class RICriteriaRecordDTO {
     private String toolNumbersRequired;
     private Long minimumNumberToolsRequired;
     private String charDimensionProperties;
+    private String intCritType;
     
     // misc tables
     private String componentPartDesc; // gItemMaster
@@ -62,7 +63,7 @@ public class RICriteriaRecordDTO {
     private String componentPartNumber;
     private String referenceLocation;
     private String whoModified;
-    private long instMtsn;
+    private Long instMtsn;
     private long attachmentGrp;
     private long attachmentGrpTemplate;
     private long attachmentGrpViewable;
@@ -379,11 +380,11 @@ public class RICriteriaRecordDTO {
         this.componentPartDesc = componentPartDesc;
     }
 
-    public long getInstMtsn() {
+    public Long getInstMtsn() {
         return instMtsn;
     }
 
-    public void setInstMtsn(long instMtsn) {
+    public void setInstMtsn(Long instMtsn) {
         this.instMtsn = instMtsn;
     }
 
@@ -681,6 +682,14 @@ public class RICriteriaRecordDTO {
 
     public void setCharDimensionProperties(String charDimensionProperties) {
         this.charDimensionProperties = charDimensionProperties;
+    }
+
+    public String getIntCritType() {
+        return intCritType;
+    }
+
+    public void setIntCritType(String intCritType) {
+        this.intCritType = intCritType;
     }
 
     public String getGdtPrimary() {

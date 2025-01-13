@@ -80,7 +80,6 @@ import jakarta.persistence.criteria.Root;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -1713,28 +1712,13 @@ public class AuditDAO extends BaseDAO{
             int i = 49;
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if ( selects.size() > 0 ) {
-
+            if (!selects.isEmpty()) {
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    Object customValue = item[i];
-                    if (data.getName().contains("DATE_TIME")) {
-                        String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
-                        Date customDate = dateUtils.convertToBuTimeZone((Date) customValue, buTimeZoneId);
-                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-                        String formatedCustomDate = sdf.format(customDate);
-                        data.setCustomValue(formatedCustomDate);
-                    } else if (data.getName().contains("DATE")) {
-                        Date customDate = (Date) customValue;
-                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-                        String formatedCustomDate = sdf.format(customDate);
-                        data.setCustomValue(formatedCustomDate);
-                    } else {
-                        data.setCustomValue(customValue);
-                    }
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], businessUnitList.get(0)));
                     addFields.add(data);
                 }
             }

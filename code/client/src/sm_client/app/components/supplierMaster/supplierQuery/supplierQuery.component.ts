@@ -135,6 +135,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         });
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         setTimeout(() => {
+            this.updatePivotDataSource();
             this.setPivotGridConfig();
         }, 100);
     }
@@ -309,8 +310,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     } else {
                         self.pivotGridConfig = {};
                         self.loadPivotGrid = false;
-                        this.updatePivotDataSource();
                         self.smListGridData = data.supplierListResponseDTO;
+                        this.updatePivotDataSource();
                         this.firstLoad = true;
                         self.mapSource = new DataSource({
                             "store":    this.smListGridData,
@@ -466,14 +467,13 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     buildAdditionalGridColumns(): any {
         let dataGrid = this.getGridInstance();
         let columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
-
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.currentGridResults, columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.smListGridData, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 
     updatePivotDataSource(): void {
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.currentGridResults,
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.smListGridData,
             this.buildAdditionalGridColumns());
     }
 

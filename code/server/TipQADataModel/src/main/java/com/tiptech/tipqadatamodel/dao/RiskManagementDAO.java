@@ -283,7 +283,7 @@ public class RiskManagementDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new RskListResultDTO(item, selects));
+                response.add(new RskListResultDTO(item, selects, dateUtils));
             }
         }
         return response;

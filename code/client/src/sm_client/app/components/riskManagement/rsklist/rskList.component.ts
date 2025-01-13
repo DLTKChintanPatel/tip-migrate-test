@@ -305,9 +305,9 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 } else {
                     $log.info( "loadRskList.messageType: " + data.messageType );
                     this.rskListGridData = data.rskResultDTOList ? data.rskResultDTOList : [];
+                    this.domain.originalRskGridData = this.rskListGridData;
                     this.buildAdditionalGridColumns();
                     this.firstLoad = true;
-                    this.domain.originalRskGridData = this.rskListGridData;
                     this.createMapSource();
                     this.domain.currentGridResults = this.rskListGridData;
                     this.domain.currentRskRecordIndex = 0;

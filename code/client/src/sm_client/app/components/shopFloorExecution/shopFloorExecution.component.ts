@@ -2757,8 +2757,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         //add tool to grid.
         let newTool: SFEToolUsageDTO = {
-            "moduleSn":        0,
-            "module":          "SN",
+            "moduleSn":        this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+            "module":          "SFE",
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
             "dateUsed":        null,
@@ -2772,7 +2772,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         $log.info('New Tool entered. ', newTool);
         //Save to database
-        return firstValueFrom(this.saveTool(newTool)).then(result => {
+        return firstValueFrom(this.shopFloorExecutionService.saveSFEAssetUsageTool(newTool)).then(result => {
             if (result.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
             } else if (result.sfeToolUsageDTO) {
@@ -2786,10 +2786,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.toolNumEntry.toolNumDesc = "";
             this.startOperationIfNotStarted();
         });
-    }
-
-    saveTool(sfeToolUsageRec: SFEToolUsageDTO): Observable<SFEToolUsageSaveResponseDTO> {
-        return this.shopFloorExecutionService.sfeSaveTool(sfeToolUsageRec);
     }
 
     deleteTool(): void {
@@ -2817,9 +2813,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "workOrder":    this.domain.currentOperationInfo.woOperationStepRecord.workOrder
             };
-            this.shopFloorExecutionService.sfeDeleteTool(params).subscribe(result => {
+            this.shopFloorExecutionService.deleteSFEAssetUsageTool(params).subscribe(result => {
                 this.startOperationIfNotStarted();
             }); //Delete from database.
             shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
@@ -8016,7 +8013,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     assetUsage() {
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            this.loadShopRecordToolsData(true);
+            this.loadAssetUsageData(true);
         } else {
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();

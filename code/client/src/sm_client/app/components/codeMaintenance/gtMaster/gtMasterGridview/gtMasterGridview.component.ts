@@ -14,7 +14,7 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { TipPivotGridComponent } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
@@ -354,21 +354,21 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.loadGTAssetTransData(params);
                     this.domain.originalGridData = data.gtMasterResponseList;
                     for (let item of this.domain.originalGridData) {
-                        item.dateModified = frmtDateToDate(item.dateModified);
-                        item.lastActivityDate = frmtDateToDate(item.lastActivityDate);
-                        item.lastCalDate = frmtDateToDate(item.lastCalDate);
-                        item.calDueDate = frmtDateToDate(item.calDueDate);
-                        item.purchaseDate  = frmtDateToDate(item.purchaseDate);
-                        item.contractAuthDate = frmtDateToDate(item.contractAuthDate);
-                        item.contractPostDate = frmtDateToDate(item.contractPostDate);
+                        item.dateModified = dateToFrmtDate(item.dateModified);
+                        item.lastActivityDate = dateToFrmtDate(item.lastActivityDate);
+                        item.lastCalDate = dateToFrmtDate(item.lastCalDate);
+                        item.calDueDate = dateToFrmtDate(item.calDueDate);
+                        item.purchaseDate  = dateToFrmtDate(item.purchaseDate);
+                        item.contractAuthDate = dateToFrmtDate(item.contractAuthDate);
+                        item.contractPostDate = dateToFrmtDate(item.contractPostDate);
                         item.invDate = frmtDateToDate(item.invDate);
                         item.invRefDocDate = frmtDateToDate(item.invRefDocDate);
-                        item.invPostDate = frmtDateToDate(item.invPostDate);
-                        item.dateService = frmtDateToDate(item.dateService);
-                        item.dueDate = frmtDateToDate(item.dueDate);
-                        item.freqChangeDate = frmtDateToDate(item.freqChangeDate);
-                        item.recalcCalStatusDate = frmtDateToDate(item.recalcCalStatusDate);
-                        item.pmDueDate = frmtDateToDate(item.pmDueDate);
+                        item.invPostDate = dateToFrmtDate(item.invPostDate);
+                        item.dateService = dateToFrmtDate(item.dateService);
+                        item.dueDate = dateToFrmtDate(item.dueDate);
+                        item.freqChangeDate = dateToFrmtDate(item.freqChangeDate);
+                        item.recalcCalStatusDate = dateToFrmtDate(item.recalcCalStatusDate);
+                        item.pmDueDate = dateToFrmtDate(item.pmDueDate);
                     }
                     this.updatePivotDataSource();
                     this.routingListGridData = this.domain.originalGridData;

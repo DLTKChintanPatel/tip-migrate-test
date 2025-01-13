@@ -745,6 +745,8 @@ public class ItemDAO extends BaseDAO {
             session.persist(gItemMasterExt);
         } else {
             gItemMaster.setRevision(gItemMaster.getRevision() + 1);
+            trimObjectProperties(Arrays.asList(gItemMaster));
+            trimObjectProperties(Arrays.asList(gItemMasterExt));
             session.merge(gItemMaster);
             session.merge(gItemMasterExt);
         }

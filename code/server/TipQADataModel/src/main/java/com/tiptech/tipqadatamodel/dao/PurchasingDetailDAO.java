@@ -894,21 +894,17 @@ public class PurchasingDetailDAO extends BaseDAO {
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer, List<String> faiIncomplete) { 
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request, customer, faiIncomplete);
+        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request, customer);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer, List<String> faiIncomplete) {
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) {
 
         if(isNull(reqCritApproval)) {}
 
         List<InspectionPlanDTO> response = new ArrayList<>();
-
-        if (!isNull(faiIncomplete) && faiIncomplete.isEmpty()) {
-            return response;
-        }
 
         //Criteria may exist without part, supplier and po number
 //        if (!StringHelper.isNullorEmpty(request.getPartNumber())
@@ -1028,9 +1024,6 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (StringUtils.isNotEmpty(request.getSourceInsp())) {
                 sql.append(" AND RIC.SOURCE_INSP = 'T' \n");
             }
-            if (!isNull(faiIncomplete)) {
-                sql.append(" AND RIC.CRIT_CODE IN (:faiIncomplete) \n");
-            }
             
             sql.append(" AND RIC.CRIT_CODE <> 'DFLT' \n");
             //If T, then only display certified, else display both certified and noncertified
@@ -1086,9 +1079,6 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             if (StringUtils.isNotEmpty(customer)) {
                 query.setParameter("restrictCustomer", customer);
-            }
-            if (!isNull(faiIncomplete)) {
-                query.setParameterList("faiIncomplete", faiIncomplete);
             }
 
             List<Object[]> qryResponse = query.list();
@@ -1148,15 +1138,11 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
     
     private List<InspectionPlanDTO> getInspectionPlanCommonCriteriaFor(Session session, INSP_PLAN_CRIT_TYPE critType,   
-            List<String> businessUnits, String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode, List<String> faiIncomplete) { 
+            List<String> businessUnits, String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) {
 
         if(isNull(reqCritApproval)) {}
 
         List<InspectionPlanDTO> response = new ArrayList<>();
-
-        if (!isNull(faiIncomplete) && faiIncomplete.isEmpty()) {
-            return response;
-        }
 
         StringBuilder sql = new StringBuilder(512);
 
@@ -1217,14 +1203,6 @@ public class PurchasingDetailDAO extends BaseDAO {
         if (StringUtils.isNotEmpty(request.getAppliesToCertify()) && "T".equals(request.getAppliesToCertify())) {
             sql.append(" AND COMM.APPLIES_TO_CERTIFY = 'T' \n");
         }
-//            else {
-//                sql.append(" AND (COMM.APPLIES_TO_CERTIFY <> 'T' OR COMM.APPLIES_TO_CERTIFY IS NULL) \n");
-//            }
-//        }
-
-        if (!isNull(faiIncomplete)) {
-            sql.append(" AND COMM.CRIT_CODE IN (:faiIncomplete) \n");
-        }
 
 
 //        if (("T").equals(reqCritApproval)) {
@@ -1241,9 +1219,6 @@ public class PurchasingDetailDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getWarehouse())){
             query.setParameter("warehouse", request.getWarehouse());
         }
-        if(!isNull(faiIncomplete)) {
-            query.setParameterList("faiIncomplete", faiIncomplete);
-        }
 
         List<Object[]> qryResponse = query.list();
 
@@ -1256,41 +1231,41 @@ public class PurchasingDetailDAO extends BaseDAO {
         
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForCommodityToCommonCriteria(List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, List<String> faiIncomplete) { 
+            String reqCritApproval, InspectionPlanRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForCommodityToCommonCriteria(session, businessUnits, reqCritApproval, request, faiIncomplete);
+        return getInspectionPlanForCommodityToCommonCriteria(session, businessUnits, reqCritApproval, request);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForCommodityToCommonCriteria(Session session, List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, List<String> faiIncomplete) { 
+            String reqCritApproval, InspectionPlanRequestDTO request) {
 
-        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.COMMODITY, businessUnits, reqCritApproval, request, "", faiIncomplete);
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.COMMODITY, businessUnits, reqCritApproval, request, "");
     }
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForPartGroupToCommonCriteria(List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, List<String> faiIncomplete) {
+            String reqCritApproval, InspectionPlanRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForPartGroupToCommonCriteria(session, businessUnits, reqCritApproval, request, faiIncomplete);
+        return getInspectionPlanForPartGroupToCommonCriteria(session, businessUnits, reqCritApproval, request);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForPartGroupToCommonCriteria(Session session, List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, List<String> faiIncomplete) { 
+            String reqCritApproval, InspectionPlanRequestDTO request) {
     
-        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.PART_GROUP, businessUnits, reqCritApproval, request, "", faiIncomplete);
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.PART_GROUP, businessUnits, reqCritApproval, request, "");
     }
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode, List<String> faiIncomplete) {
+            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForClauseToCommonCriteria(session, businessUnits, reqCritApproval, request, clauseCode, faiIncomplete);
+        return getInspectionPlanForClauseToCommonCriteria(session, businessUnits, reqCritApproval, request, clauseCode);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(Session session, List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode, List<String> faiIncomplete) { 
+            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) {
         
-        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, reqCritApproval, request, clauseCode, faiIncomplete);
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, reqCritApproval, request, clauseCode);
     }
     
     @Transactional

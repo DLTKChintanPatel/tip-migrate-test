@@ -15,7 +15,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
-import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { SfeTestInspCreateSetup, ValidateToolNumberPromiseType } from "../../../shopFloorExecution/shopFloorExecution.types";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
@@ -35,10 +35,7 @@ import { ComponentRefDesFromBOMRequestDTO } from "src/sm_client/app/common/datas
 import { CellPreparedEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { ValidatePNReqestDTO } from "src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { Observable } from "rxjs";
-import { SFEToolUsageSaveResponseDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageSaveResponseDTO.model";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { CaVoidDTO } from "src/sm_client/app/common/dataservice/dto/caVoidDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
 import { OperationFindFormComponent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
@@ -56,11 +53,11 @@ import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipI
 import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
 import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
-import { NcTypeSetupHistoryModule } from "../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupHistory/ncTypeSetupHistory.module";
 import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
 
 @Component({
     selector: 'test-inspect-create',
@@ -78,7 +75,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     showCustom: boolean;
     shopDataDisabled: boolean;
     isOperationFail: boolean;
-    shopToolsGridData: any[];
+    shopToolsGridData: SFEToolUsageDTO[];
+    shopToolsAdded: SFEToolUsageDTO[];
+    shopToolsDeleted: SFEToolUsageDTO[];
     dataObject: any & SfeTestInspCreateSetup;
     partNumberMRUValues: any;
     workOrderMRUValues: any;
@@ -186,6 +185,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     defectCode: string;
     defectCodeList: string[];
     orginalDefectCodeList: GDefectCodes[];
+    isQueryParamsChanged: boolean;
+
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindFormComponent.componentSetter(element);
@@ -244,6 +245,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.isOperationFail = false;
         this.inspectionQuantity = 0;
         this.shopToolsGridData = [];
+        this.shopToolsAdded = [];
+        this.shopToolsDeleted = [];
         this.dataObject = {};
         this.showCustom = false;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -258,7 +261,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.standardTextGridContainer = 'standardTextGridContainer';
         this.tiBOMGridContainer = 'tiBOMGridContainer'; 
         this.tiBOMPartRevGridContainer = 'tiBOMPartRevGridContainer';
-        this.shopToolsGridData = [];
         this.multiDefectGridCanEdit = true;
         this.validateUnAuthorizedAccess('SNfrmSnTestInsp5');
         this.initProperties();
@@ -277,7 +279,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.addNewDefCode = false;
         this.copyNewDefCode = false;
         this.serialWorkOrderSelectionLock = false;
-      
+        this.isQueryParamsChanged = true;
     }
 
     ngOnDestroy(): void {
@@ -548,6 +550,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.dataObject.partNumber = selectedRow.partNumber;
             this.dataObject.itemMasterPartRev = selectedRow.partRevision;
             this.lastPartNumber = this.dataObject.partNumber;
+            this.queryParamsChanged();
         }
     }
 
@@ -789,9 +792,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             row.supplier = row.supplier ? row.supplier.toUpperCase() : row.supplier;
             row.siteCode = row.siteCode ? row.siteCode.toUpperCase() : row.siteCode;
         });
-        let temp = [];
-        this.dataObject.toolUsageData = this.shopToolsGridData;
-        this.dataObject.toolUsageData.forEach(function (item) {
+        const temp: string[] = [];
+        this.dataObject.toolUsageData = this.shopToolsAdded;
+        this.dataObject.toolUsageData.forEach((item) => {
             temp.push(item.toolNum);
         });
 
@@ -878,12 +881,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
             this.updateDmWhereUsedList();
-            response = response;
             let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-            if (response && response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
+            if (response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
                 woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-            woCloseVerificationMsgPromise.then(modalEndAction => {
+            woCloseVerificationMsgPromise.then(() => {
                 this.dataObject.ncsn = null; //Clear out any saved nonconformance.
                 if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
                     if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
@@ -985,8 +987,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     }
                 }
                 this.isAfterNcCreation = false;
+                this.deleteToolList();
             });
             this.showCompletionModal();
+            this.queryParamsChanged();
             // this.$scope.$emit('UPDATE_OP_STATUS');
         });
     }
@@ -1510,7 +1514,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     shopData(): void {
-        if (this.dataObject && this.dataObject.workOrder) {
+        if (this.dataObject?.workOrder && this.isQueryParamsChanged) {
             let params: SFEToolUsageRequestDTO = {
                 "operationCode": this.dataObject.operationCode,
                 "stepOrder":     this.dataObject.stepOrder,
@@ -1528,16 +1532,17 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         showModal("#shopDataModal");
                         if (data.sfeToolUsage) {
                             this.shopToolsGridData = data.sfeToolUsage;
+                            this.isQueryParamsChanged = false;
                         } else {
                             this.shopToolsGridData = [];
                         }
+                        this.shopToolsAdded = [];
+                        this.shopToolsDeleted = [];
                         this.shopToolsGridConfig = this.getShopToolsGridConfig();
                     }
                 });
         } else {
             showModal("#shopDataModal");
-            this.shopToolsGridData = [];
-            this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
     }
 
@@ -2009,14 +2014,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 let str = this.getVariMessage(validation.message);
                 this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.saveToolNumEntered(this.toolNumEntry));
                 } else {
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
             } else {
-                this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData);
+                this.saveToolNumEntered(this.toolNumEntry);
             }
         });
     }
@@ -2030,7 +2035,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     
             if (dupExits) {
                 validation.validated = false;
-                validation.message = "The Asset Number " + toolNum + ", has already been entered.";
+                validation.message = "The Asset Number " + toolNum + " has already been entered.";
                 validation.askToContinue = false;
                 validation.toolNumDesc = "";
                 resolve(validation);
@@ -2049,9 +2054,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         });
     }
 
-    saveToolNumEntered(toolNumEntry: any, shopToolsGridData: SFEToolUsageDTO[]) {
+    saveToolNumEntered(toolNumEntry: any) {
         //add tool to grid.
-        let self = this;
         let newTool: SFEToolUsageDTO = {
             "moduleSn":        0,
             "module":          "SN",
@@ -2066,22 +2070,15 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "stepOrderSub":    this.dataObject.stepOrderSub,
             "gtMasterUsagePk": 0
         };
-        $log.info('New Tool entered. ', newTool);
-        //Save to database
-        return firstValueFrom(this.saveTool(newTool)).then(result => {
-            if (result.sfeToolUsageDTO) {
-                shopToolsGridData.push(result.sfeToolUsageDTO);
-            }
-        }).then(() => {
-            this.toolNumEntry.toolBeingValidated = false;
-            this.doFocus('txtToolNumber');
-            this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
-            this.toolNumEntry.toolNumDesc = "";
-        });
-    }
-
-    saveTool(sfeToolUsageRec: SFEToolUsageDTO): Observable<SFEToolUsageSaveResponseDTO> {
-        return this.testInspectCreateService.sfeSaveTool(sfeToolUsageRec);
+        const assetIndex = this.shopToolsDeleted.findIndex((assetItem) => assetItem.toolNum === newTool.toolNum);
+        if (assetIndex == -1) {
+            this.shopToolsAdded.push(newTool);
+        }
+        this.shopToolsGridData.push(newTool);
+        this.toolNumEntry.toolBeingValidated = false;
+        this.doFocus('txtToolNumber');
+        this.toolNumEntry.toolNum = "";     //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";
     }
 
     deleteTool(): void {
@@ -2089,29 +2086,41 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let rows = dataGrid.getSelectedRowKeys();
         let toolRow = rows[0];
         if (toolRow) {
-            this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
+            this.deleteToolData(toolRow.toolNum);
         }
     }
 
-    deleteToolData(toolNum, shopToolsGridData) {
+    deleteToolData(toolNum: string) {
         let index: number = -1;
-        for (let i = 0; (i < shopToolsGridData.length) && (index == -1); i++) {
-            if (shopToolsGridData[i].toolNum === toolNum) {
+        for (let i = 0; (i < this.shopToolsGridData.length) && (index == -1); i++) {
+            if (this.shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }
         }
-
         if (index > -1) {
-            let params: SFEToolUsageDTO = {
-                "toolNum":      shopToolsGridData[index].toolNum,
-                "operation":    this.dataObject.operationCode,
-                "stepOrder":    this.dataObject.stepOrder,
-                "stepOrderSub": this.dataObject.stepOrderSub,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.testInspectCreateService.sfeDeleteTool(params).subscribe(result => result); //Delete from database.
-            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            const assetIndex = this.shopToolsAdded.findIndex((assetItem) => assetItem.toolNum === deletedAsset[0].toolNum);
+            if (assetIndex !== -1) {
+                this.shopToolsAdded.splice(assetIndex, 1);
+            } else {
+                this.shopToolsDeleted.push(deletedAsset[0]);
+            }
         }
+    }
+
+    deleteToolList(): void {
+        const deleteAssets: SFEToolUsageDTO[] = this.shopToolsDeleted.filter((deleteAsset) =>
+            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)    
+        );
+        const params: SnToolUsageListDTO = {
+            "snToolUsageList": deleteAssets
+        };
+        this.testInspectCreateService.snDeleteToolList(params).subscribe((data) => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                showModal("#warningMess");
+            }
+        });
     }
 
     showStandardText() {
@@ -2548,7 +2557,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.dataObject.operationCode = selectRow[0].operationCode;
                 this.getDefectCodeList();
                 this.getSelectedSerials();
-
+                this.queryParamsChanged();
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -2640,6 +2649,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.dataObject.itemMasterPartRev = rowData[0].partRevision;
             this.lastPartNumber = this.dataObject.partNumber;
             this.getWorkOrder();
+            this.queryParamsChanged();
         }
     }
 
@@ -3007,6 +3017,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.defectCodeList = this.orginalDefectCodeList;
         this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
         this.lastOperationCode = "";
+    }
+
+    queryParamsChanged(): void {
+        this.isQueryParamsChanged = true;
     }
 }
 

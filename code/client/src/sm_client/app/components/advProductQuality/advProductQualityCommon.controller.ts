@@ -449,7 +449,6 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             this.customElementData[elementIdList[i]] = "";
                             break;
                         case 'date':
-                        case 'datetime':
                             this.customElementData[elementIdList[i]] = "";
                             break;
                         case 'timeControlled':
@@ -529,7 +528,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData(apqRecord: ExtendedApqRecord) {
+    saveCustomElementsData(apqRecord: ExtendedApqRecord): Promise<void> {
         let dataToSave = this.createCustomElementDataDto();
         if (apqRecord && apqRecord.apqsn) {
             let params: ApqCustomDataSaveRequestDTO = {
@@ -539,15 +538,16 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "apqsn": apqRecord.apqsn,
                 "screenName": this.name
             };
-            firstValueFrom(this.advProductQualityService.saveCustomElementDataForApq(params)).then(data => {
+            return firstValueFrom(this.advProductQualityService.saveCustomElementDataForApq(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.showWarningMessage(message);
+                    return Promise.reject();
                 }
-                return [];
+                return Promise.resolve();
             });
         }
-        return Promise.resolve([]);
+        return Promise.resolve();
     }
 
     validateRequiredCustomFields(viewList = []) {

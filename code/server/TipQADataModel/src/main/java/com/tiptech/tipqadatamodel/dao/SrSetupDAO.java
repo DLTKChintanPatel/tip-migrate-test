@@ -206,6 +206,7 @@ public class SrSetupDAO extends BaseDAO{
                     session.delete(scale);
                 }
                 session.flush();
+                trimObjectProperties(srNcScale);
                 for (SrNcScale scale : srNcScale) {
                     session.merge(scale);
                 }

@@ -40,6 +40,7 @@ import { AllCombineAttachmentRequestDTO } from "../../common/dataservice/dto/all
 import { Observable } from "rxjs";
 import { RiCustomDataGetResponseDTO } from "../../common/dataservice/dto/riCustomDataGetResponseDTO.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { CombineAttachmentResponseDTO } from "../../common/dataservice/dto/combineAttachmentResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -230,7 +231,7 @@ export class ReceivingInspectionService {
     }
 
     
-    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO): Observable<CombineAttachmentResponseDTO> {
         return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
     }
 
