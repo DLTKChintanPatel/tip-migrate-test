@@ -290,6 +290,7 @@
 <div *ngIf="element.elementType == 'tippopupinputwithdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
 		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" style="text-align: left;">
 		<input id="{{element.id}}Text" type="text" class="form-control" readonly

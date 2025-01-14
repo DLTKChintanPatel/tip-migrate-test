@@ -302,11 +302,18 @@ public class GUserSettingsDAO extends BaseDAO{
 
     @Transactional
     public boolean unlockStaleRecords(Date currentDateMinusTwelveHours) {
+        List<String> loginIds = getLoginIdsFromAudit();
+        List<String> loginIdsWithQuote = new ArrayList<>();
+        for (String loginId : loginIds) {
+            loginIdsWithQuote.add(StringHelper.stringToSQLString(loginId));
+        }
         int deleteCount = 0;
         try {
             StringBuilder sb = new StringBuilder(1024);
             sb.append("DELETE FROM G_LOCK_FILE \n");
-            sb.append(" WHERE (LOCK_BY NOT IN (SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT) AND LOCK_BY != 'system')\n");
+            sb.append(" WHERE (\n");
+            sb.append(getNotInClause("LOCK_BY", loginIdsWithQuote));
+            sb.append(" AND  LOCK_BY != 'system') \n");
             sb.append(" OR (LOCK_BY = 'system' AND LOCK_DATE <= :lastDayTime)\n");
 
             Session session = sessionFactory.getCurrentSession();
@@ -322,11 +329,18 @@ public class GUserSettingsDAO extends BaseDAO{
 
     @Transactional
     public List<String> getBusinessUnitListForLockFile(Date currentDateMinusTwelveHours) {
+        List<String> loginIds = getLoginIdsFromAudit();
+        List<String> loginIdsWithQuote = new ArrayList<>();
+        for (String loginId : loginIds) {
+            loginIdsWithQuote.add(StringHelper.stringToSQLString(loginId));
+        }
         List<String> businessUnitList;
         try {
             StringBuilder sb = new StringBuilder(1024);
             sb.append("SELECT BUSINESS_UNIT FROM G_LOCK_FILE \n");
-            sb.append(" WHERE (LOCK_BY NOT IN (SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT) AND LOCK_BY != 'system')\n");
+            sb.append(" WHERE (\n");
+            sb.append(getNotInClause("LOCK_BY", loginIdsWithQuote));
+            sb.append(" AND  LOCK_BY != 'system') \n");
             sb.append(" OR (LOCK_BY = 'system' AND LOCK_DATE <= :lastDayTime)\n");
 
             Session session = sessionFactory.getCurrentSession();
@@ -417,5 +431,21 @@ public class GUserSettingsDAO extends BaseDAO{
 
     private boolean isLoginId(String loginId) {
         return loginId.equals(loginId.toLowerCase());
+    }
+
+    @Transactional
+    public List<String> getLoginIdsFromAudit() {
+        List<String> loginIdList = new ArrayList<>();
+        try {
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append("SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT \n");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            loginIdList = query.list();
+        } catch (Exception ex) {
+            logger.error(ex);
+            throw ex;
+        }
+        return loginIdList;
     }
 }

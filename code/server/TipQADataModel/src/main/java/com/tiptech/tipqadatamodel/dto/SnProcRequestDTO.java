@@ -30,7 +30,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private String designate;
     private String compVend;
     private String siteCode;    
-    private Long OpCodeRevision;
+    private Long opcodeRevision;
     private Long ncsn;
     private String ncnumber;
     private String ncLetter;
@@ -65,6 +65,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private Date opdatetime;
     private Date hostLastImportDate;
     private String personnelId;
+    private boolean fromTestInspectScreen;
 
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList<>();
@@ -183,12 +184,12 @@ public class SnProcRequestDTO extends BaseDTO {
         this.traceCode = traceCode;
     }
 
-    public Long getOpCodeRevision() {
-        return OpCodeRevision;
+    public Long getOpcodeRevision() {
+        return opcodeRevision;
     }
 
-    public void setOpCodeRevision(Long OpCodeRevision) {
-        this.OpCodeRevision = OpCodeRevision;
+    public void setOpcodeRevision(Long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
     }
 
     public Long getNcsn() {
@@ -494,5 +495,13 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setPersonnelId(String personnelId) {
         this.personnelId = personnelId;
+    }
+
+    public boolean isFromTestInspectScreen() {
+        return fromTestInspectScreen;
+    }
+
+    public void setFromTestInspectScreen(boolean fromTestInspectScreen) {
+        this.fromTestInspectScreen = fromTestInspectScreen;
     }
 }

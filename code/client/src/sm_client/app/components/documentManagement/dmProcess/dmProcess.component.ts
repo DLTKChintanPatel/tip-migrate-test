@@ -1676,6 +1676,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     } else {
                         //set new dmRecord
                         this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                        
 
                         //reset domain copy
                         this.domain.makeDmCopy();

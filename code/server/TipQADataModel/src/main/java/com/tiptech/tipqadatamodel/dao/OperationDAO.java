@@ -106,7 +106,6 @@ public class OperationDAO extends BaseDAO {
     }
 
     public GOperation getOperationByHist(Long gOperationHistPk, Session session) {
-        logger.error("TWJ-8760: Starting  getOperationByHist ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "GOperationHistPk", gOperationHistPk));
         GOperationHist gOpHist = querySingle(session, GOperationHist.class, conditions);
@@ -134,10 +133,8 @@ public class OperationDAO extends BaseDAO {
             if(StringHelper.isNullorEmpty(gOp.getCommonOperation())) {
                 gOp.setCommonOperation("T");
             }
-            logger.error("TWJ-8760: End of getOperationByHist ");
             return gOp;
         } else {
-            logger.error("TWJ-8760: End of getOperationByHist ");
             return null;
         }
     }
@@ -162,7 +159,6 @@ public class OperationDAO extends BaseDAO {
     
     public GOperation getOperationByRev(String operationCode, List<String> businessUnits, Long planNumber, Long planRevision,
                                         long revision, Session session) {
-        logger.error("TWJ-8760: Starting  getOperationByRev ");
 
         GOperation operationObj = new GOperation();
         GOperation operationObjCurrent = getOperation(session, operationCode, planNumber, planRevision, businessUnits);
@@ -197,7 +193,6 @@ public class OperationDAO extends BaseDAO {
                 operationObj.setAllowEditPieceLevelData(ext == null ? "F" : ext.getAllowEditPieceLevelData());
             }
         }
-        logger.error("TWJ-8760: End of getOperationByRev ");
         return operationObj;
     }
     
@@ -435,7 +430,6 @@ public class OperationDAO extends BaseDAO {
 //    }
     
     public GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, Long planNumber, Long planRevision, long revision){
-        logger.error("TWJ-8760: Starting  getOperationCodeExtensionByRev ");
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
@@ -456,7 +450,6 @@ public class OperationDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
 
         GOperationExt result = querySingle(session, GOperationExt.class, conditions);
-        logger.error("TWJ-8760: End of getOperationCodeExtensionByRev ");
         return result;
     }
     
@@ -1531,11 +1524,11 @@ public class OperationDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT DISTINCT OP_CRIT_REQ_TOOLS.* FROM OP_CRIT_REQ_TOOLS\n" +
-                "LEFT JOIN G_WORK_ORDER_OPERATION_STEPS \n" +
+                "LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n" +
                 "ON OP_CRIT_REQ_TOOLS.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n" +
                 "AND OP_CRIT_REQ_TOOLS.REVISION = G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION \n" +
                 "AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN (SELECT MAX(STEP_SN)\n" +
-                "       FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1\n" +
+                "       FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 "+getNolockString()+"\n" +
                 "       WHERE G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = :workOrder \n" +
                 "       AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:businessUnitList) \n" +
                 "       GROUP BY GROUP_ID)\n" +
@@ -1565,12 +1558,10 @@ public class OperationDAO extends BaseDAO {
 
     public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber,
                                               Long planRevision, long opcodeRevision, Session session) {
-        logger.error("TWJ-8760: Starting  getOperationCodeForStep ");
         GOperation operation = getOperationByRev(operationCode, businessUnitList, planNumber, planRevision, opcodeRevision, session);
         if (isNull(operation) || operation.getGOperationPk() == 0) {
             operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision, session);
         }
-        logger.error("TWJ-8760: End of getOperationCodeForStep ");
         return operation;
     }
 

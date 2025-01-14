@@ -1,6 +1,13 @@
 // LINT_TAG 37DF5A08C65B5D7728F27E6C64956749BA0578605D550C980F157BD316A41FFC
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -14,18 +21,28 @@ public class GtTransactionInFromSupplierDTO {
     private String vname;
     private String siteCode;
     private String shipperNumber; // GT_VEND_USE
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date shipperDate; // GT_VEND_USE
     private String partNumber;
     private String partDesc;
     private String partRevision;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date lastCalDate;
     private String poNumber;
     private Long lineNumber;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dueDate;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date outDate; // GT_VEND_USE
     private String outStockRoom; // GT_VEND_USE
     private String contractAuthDoc;
     private String gtStatusCode;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date contractAuthDate;
 
     
@@ -33,8 +50,14 @@ public class GtTransactionInFromSupplierDTO {
     private BigDecimal calibrationCost;
     private String certificateNum;
     private String supplierAuthDoc;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date supplierAuthDate;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date calDueDate;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date inDateCompleted; // GT_VEND_USE
     private Long outMtsn;
     private String location;
@@ -51,6 +74,8 @@ public class GtTransactionInFromSupplierDTO {
     private long usesCount;
     private String businessUnit;
     private String commentInText;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date inDate;
     private String useAssetStockLocRel;
     private List<GtAssetToStockRoomDTO> assetToStockRoomLocationList;

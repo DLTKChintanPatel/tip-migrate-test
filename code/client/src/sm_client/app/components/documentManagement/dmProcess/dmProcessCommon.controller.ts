@@ -395,9 +395,14 @@ export class DmProcessCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = this.dataUpdated.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataUpdated();
     }
 
     dataUpdated(): void {
@@ -633,6 +638,9 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     listGridSelect(rowData: DmDocument, nav: boolean = false, override: boolean = false, ignoreRowDataUse = false): void {
+        if(this.domain.isFetchingDmRecord) {
+            return;
+        }
         $log.info('listGridSelect', rowData);
         if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
@@ -652,8 +660,10 @@ export class DmProcessCommonController extends BaseComponentController {
                 "loginId":      self.userData.loginId,
                 "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
             };
+            this.domain.isFetchingDmRecord = true;
             this.dmProcessService.getDmRecord(request)
                 .subscribe(data => {
+                    this.domain.isFetchingDmRecord = false;
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
                         this.uiRouter.stateService.go('app.dashboard');

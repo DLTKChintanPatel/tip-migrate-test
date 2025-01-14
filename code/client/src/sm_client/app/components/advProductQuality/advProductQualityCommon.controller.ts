@@ -317,8 +317,13 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.tipUiDataModified();
     }
 
     getAttachmentSettings(isReadOnly: boolean) {
@@ -398,6 +403,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             }
         }
 
+        this.clearCustomDataElementValues(elementIdList);
+
         if (apqRecord && apqRecord.apqsn && elementIdList.length > 0) {
             let params: ApqCustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
@@ -415,6 +422,45 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     }
                 }
             });
+        }
+    }
+
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
+                    switch (this.lookUpUIElementById.get(key).elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+
+                            this.customElementData[elementIdList[i]] = "";
+                            if (this.lookUpUIElementById.get(key).attachmentSettings) {
+                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
+                            }
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
         }
     }
 
@@ -482,7 +528,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData(apqRecord: ExtendedApqRecord) {
+    saveCustomElementsData(apqRecord: ExtendedApqRecord): Promise<void> {
         let dataToSave = this.createCustomElementDataDto();
         if (apqRecord && apqRecord.apqsn) {
             let params: ApqCustomDataSaveRequestDTO = {
@@ -492,15 +538,16 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "apqsn": apqRecord.apqsn,
                 "screenName": this.name
             };
-            firstValueFrom(this.advProductQualityService.saveCustomElementDataForApq(params)).then(data => {
+            return firstValueFrom(this.advProductQualityService.saveCustomElementDataForApq(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.showWarningMessage(message);
+                    return Promise.reject();
                 }
-                return [];
+                return Promise.resolve();
             });
         }
-        return Promise.resolve([]);
+        return Promise.resolve();
     }
 
     validateRequiredCustomFields(viewList = []) {
@@ -629,7 +676,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             'dueDate': 'DATE_DUE',
             'category': 'CATEGORY_CODE',
             'riskAssessmentLevel': 'RISK_ASSESSMENT_LEVEL',
-            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE'
+            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE',
+            'customerName': 'CUSTOMER_NAME'
         };
     }
 
@@ -666,7 +714,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
-                    const element = this.lookUpUIElementById.get(key)
+                    // Some elements are being stored as String representation of Numbers for custom elements. Unary check placed to cast to Number when encountered
+                    // so save can be performed
+                    const element = isNaN(+key) ? this.lookUpUIElementById.get(key) : this.lookUpUIElementById.get(Number(key));
                     data.elementId = key;
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {

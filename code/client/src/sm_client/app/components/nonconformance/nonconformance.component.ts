@@ -71,6 +71,7 @@ import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
+import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -404,7 +405,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.showSqlDisable = true;
             this.processReport.showSqlQueryOnReport = false;
         } else {
-            this.printRelAttachDisable = false;
+            this.printRelAttachDisable = this.reportTypeList.length > 0 ? false : this.printRelAttachDisable;
             this.showSqlDisable = false;
         }
     }
@@ -488,9 +489,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
-    downloadReport(reportType: string): void {
+    async downloadReport(reportType: string): Promise<void> {
         if (this.validateRequestData()) {
-            let fields = this.prepParamsForReport();
+            let fields = await this.prepParamsForReport();
             this.confirmDownload().then( proceed => {
                 if (proceed) {
                     this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
@@ -527,20 +528,21 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     validateRequestData(): boolean {
         let isValid = true;
-        if (!this.domain.headerInfo.ncsn || !this.userData.businessUnit) {
+        if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) || !this.userData.businessUnit) {
             $log.info("Select Nonconformance before continue.");
             isValid = false;
         }
         return isValid;
     }
 
-    emailReport(): void {
-        this.confirmDownload().then( proceed => {
+    emailReport() {
+        this.confirmDownload().then( async proceed => {
             if (proceed) {
                 if (this.processReport.useEmail) {
                     this.getVendorContactAndSend();
                 } else {
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()});
+                    let emailParams = await this.prepParamsForReport();
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams});
                 }
             }
         });
@@ -557,7 +559,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return isNull(value) ? REQUIRED_LINE_NUM_FOR_TIP_POPUP.DEFAULT_VALUE : value;
     }
 
-    prepParamsForReport(): NcReportRequestDTO {
+    async prepParamsForReport(): Promise<NcReportRequestDTO> {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
@@ -575,9 +577,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.ncsn = this.domain.headerInfo.ncsn;
         } else {
-            params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
+            if (this.domain.lastQuery) {
+                await this.loadListForNcReportDownload(this.domain.lastQuery, undefined, true);
+                params.ncsnList = this.domain.ncListForDownload.map(item => item.ncsn);
+            }
         }
-        params.ncsn = this.domain.headerInfo.ncsn;
+        if(!isNullOrEmptyZeroAsNotNull(this.domain.headerInfo.ncsn)) {
+            params.ncsn = this.domain.headerInfo.ncsn;
+        }
         return params;
     }
 
@@ -701,7 +708,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
 
         this.nonconformanceService.getVendorContactInfoForMassEmail(params)
-            .subscribe( data => {
+            .subscribe( async data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -711,21 +718,24 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
                         "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
+                    let emailParams = await this.prepParamsForReport();
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
                 }
             } );
     }
     
     isEditingRecord(): boolean {
-        return (this.domain.currentGridResults && (this.domain.isNcUpdating || this.domain.isNcCreating));
+        return (this.domain.isNcUpdating || this.domain.isNcCreating);
     }
 
     allowPrev(): boolean {
-        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
+        return (this.domain.getHeaderPageRowCount() > 0 && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
     }
 
     allowNext(): boolean {
-        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+        return (this.domain.getHeaderPageRowCount() > 0
+			&& !this.isEditingRecord() 
+			&& this.domain.currentNcRecordIndex < (this.domain.getHeaderPageRowCount() - 1)) ? true : false;
     }
 
     allowReverse(): boolean {
@@ -758,8 +768,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return true;
         }
         if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction') ||
-                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            !(this.checkCurrentPage('causecorrectiveaction')
+                || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory') 
+                || (this.domain.ncType.moveCcaToCls === 'F' && (this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals'))))) {
             return true;
         }
         if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && (row.ncStatus === 'SPR' || row.ncStatus === 'WPD') &&
@@ -830,13 +841,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            if (!listNullOrEmpty(this.domain.getCurrentGridResults()) && this.domain.getSelectedListRow()) {
-                this.domain.isNcUpdating = false;
-                this.domain.isNcCreating = false;
-                this.domain.isNcCreateInit = false;
-                this.dmWhereUsedDataChanged = false;
-                this.domain.dispositionManagerDispositionChanged = false;
-                this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex]);
+			this.domain.isNcUpdating = false;
+			this.domain.isNcCreating = false;
+			this.domain.isNcCreateInit = false;
+			this.dmWhereUsedDataChanged = false;
+			this.domain.dispositionManagerDispositionChanged = false;
+
+            if (this.domain.getHeaderPageRowCount() > 0 && this.domain.getSelectedListRow()) {
+                this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
                 if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                     this.unlockNc(this.domain.ncData.ncsn);
                 }
@@ -861,15 +873,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     lastRecord(): void {
-        this.navigateNcRecord(this.domain.currentGridResults.length);
+        this.navigateNcRecord(this.domain.getHeaderPageRowCount());
     }
 
     navigateNcRecord(indexMove: number): void {
-        if (this.domain.currentGridResults) {
+		const currentPageRowCnt = this.domain.getHeaderPageRowCount();
+        if (currentPageRowCnt > 0) {
             if (indexMove == 0) {
                 this.selectNcGridRow(0);
-            } else if (indexMove >= this.domain.currentGridResults.length - 1) {
-                this.selectNcGridRow(this.domain.currentGridResults.length - 1);
+            } else if (indexMove >= currentPageRowCnt - 1) {
+                this.selectNcGridRow(currentPageRowCnt - 1);
             } else {
                 this.selectNcGridRow(this.domain.currentNcRecordIndex + indexMove);
             }
@@ -881,7 +894,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.unlockNc(this.domain.ncData.ncsn);
             this.domain.currentNcRecordIndex = index;
             this.clearSelectedLetterAndLine();
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex]);
+            this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
         }
     }
 
@@ -1330,6 +1343,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.splitBySerial = false;
                 this.splitByLot = false;
                 this.splitByLetter = false;
+
                 showModal("#splitTypeChoice");
             }
         });
@@ -1714,34 +1728,69 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             hideModal("#splitLetterChoose");
             // show NEW message
             let warningMessage = this.getVariMessage("SPLIT_NC_REVERSED_TO_NEW");
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                let params: NonconformSplitLetterRequestDTO = {};
-                params.ncsn = this.domain.selectedListRow.ncsn;
-                params.businessUnit = this.userData.businessUnit;
-                if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
-                    params.splitFromDisposition = true;
-                } else {
-                    params.splitFromDisposition = false;
-                }
-                params.splitList = selected;
-                params.newNcQuantity = newNcQty;
-                this.nonconformanceService.splitNcLetter(params).subscribe(data => {
-                    $log.info("splitNcLetter result: ", data);
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.setNcData(data.nonconformanceDTO);
-                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
-                        this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
-                        this.clearSelectedLetterAndLine();
-                        this.domain.dispatchEvent('NC_RECORD_CHANGED');
-                        this.navigateToIdentification(null, true);
-                        this.splitByChoices();
-                        this.letterLists = null;
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                // prompt user for task planning copy based on nc type setup
+                if (this.domain.ncData.nclinesD.length > 0) {
+                    if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "P") {
+                        // Will prompt with yes/no and all lines associated
+                        
+                        // Build replacement string based on ncLinesD with required task planning
+                        var linesWithTaskPlan = "";
+                        for (var i = 0; i < this.domain.ncData.nclinesD.length; i++) {
+                            linesWithTaskPlan += this.domain.ncData.nclinesD[i].ncLetter;
+                            if (i != this.domain.ncData.nclinesD.length - 1) linesWithTaskPlan += ", ";
+                        }
+
+                        // Display NC Split Yes/No prompt
+                        let message = this.getVariMessage("NONCONFORMANCE_SPLIT_ONE_OR_MORE_NC_LETTER").replace('%1%', linesWithTaskPlan);
+                        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.domain.copyNcTaskPlan = true;
+                            }
+                            this.ncLetterSplit(selected, newNcQty);
+                        });
+
+                    } else if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "A") {
+                        this.domain.copyNcTaskPlan = true;
+                        let message = this.getVariMessage("NONCONFORMANCE_SPLIT_AUTO");
+                        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {   
+                            this.ncLetterSplit(selected, newNcQty);
+                        });
                     }
-                    this.unlockNc(this.domain.ncData.ncsn, false);
-                });
+                } else {
+                    this.ncLetterSplit(selected, newNcQty);
+                }
             });
+        });
+    }
+    
+    ncLetterSplit(selected, newNcQty) {
+        let params: NonconformSplitLetterRequestDTO = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
+            params.splitFromDisposition = true;
+        } else {
+            params.splitFromDisposition = false;
+        }
+        params.splitList = selected;
+        params.newNcQuantity = newNcQty;
+        params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
+        this.nonconformanceService.splitNcLetter(params).subscribe(data => {
+            $log.info("splitNcLetter result: ", data);
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.setNcData(data.nonconformanceDTO);
+                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
+                this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
+                this.clearSelectedLetterAndLine();
+                this.domain.dispatchEvent('NC_RECORD_CHANGED');
+                this.navigateToIdentification(null, true);
+                this.splitByChoices();
+                this.letterLists = null;
+            }
+            this.unlockNc(this.domain.ncData.ncsn, false);
         });
     }
 
@@ -1938,7 +1987,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.fromPartSerialModal = false;
             this.domain.partSerialModalParentNc = 0;  
-        } else if (this.domain.previousState) {
+        } else if (this.domain.previousState && !this.domain.childNcNotSaved && !this.domain.childNcSaved) {
             let params = {
                 "ncsn": null,
                 "risn": null,
@@ -2138,7 +2187,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     e.editorOptions.disabled = true;
                 } else {
                     e.editorOptions.disabled = false;
-                    e.editorOptions.classList.add( "uppercase" );
+                    e.editorElement.classList.add( "uppercase" );
+                    e.editorOptions.onValueChanged = (args) => {
+                        $log.info('onValueChanged', args);
+                        e.setValue(args.value.toUpperCase());
+                    };
+                    e.component.selectRowsByIndexes([e.row.data.index]);
                 }
             }
         };
@@ -2150,7 +2204,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataFirst(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2165,7 +2219,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataPrev(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2180,7 +2234,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataNext(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2195,7 +2249,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     allowKeyDataLast(): boolean {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -2264,13 +2318,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (this.keyDataSavedRow) {
                 for (let i = 0; i < this.keyDataGridData.length; i++) {
                     if (this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
-                        this.keyDataGridData[i] = this.keyDataSavedRow;
+                        this.keyDataGridData[i] = lodash.cloneDeep(this.keyDataCurrentData[i]);
                     }
                 }
             }
             this.keyDataModified = false;
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
+            this.firstKeyData();
         }
     }
 
@@ -3271,5 +3326,50 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     shouldRecNumBeVisibleInHeader() {
         return !isNullOrEmpty(this.domain.headerInfo.ncRecNum);
+    }
+
+	areNavigationButtonsHidden(): boolean {
+		return this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist';
+	}
+
+    async loadListForNcReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(params);
+        } 
+        this.domain.lastQuery = params;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        if (params) {       
+                if(!isNullOrUndefined(downloadReport) && downloadReport) {
+                    params.exportingData = true;
+                } else {
+                    params.exportingData = false;
+                }
+                params.requireTotalCount = true;
+                
+                return firstValueFrom(this.angularDataService.queryNcList(params).pipe(
+                    map(res => res.body)
+                )).then((response)=>{
+                    if(response){
+                        if (response.message && response.messageType != "INFO") {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            return Promise.resolve({
+                                "data":       [],
+                                "totalCount": 0
+                            });
+                        } else {
+                            if (response.message) {
+                                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                            if (downloadReport) {
+                                this.domain.ncListForDownload = response.ncList;
+                            }
+                            return Promise.resolve({
+                                "data": this.domain.getNcList(),
+                                "totalCount": response.totalCount
+                            });
+                        }
+                    }
+                });         
+         }
     }
 }

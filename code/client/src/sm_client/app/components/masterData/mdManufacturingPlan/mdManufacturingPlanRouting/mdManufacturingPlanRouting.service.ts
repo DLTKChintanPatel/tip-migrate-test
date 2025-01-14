@@ -10,6 +10,7 @@ import { MfgPlanApplyRoutingStepsRequestDTO } from '../../../../common/dataservi
 import { RoutingDataRequestDTO } from '../../../../common/dataservice/dto/routingDataRequestDTO.model';
 import { RoutingListRequestDTO } from '../../../../common/dataservice/dto/routingListRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 @Injectable({
     providedIn: 'root',
 })
@@ -144,7 +145,9 @@ export class MdManufacturingPlanRoutingService {
             "alignment":    'center',
             "dataField":    'stepOrder',
             "caption":      lang["STEP_ORDER"],
-            "allowEditing": true
+            "allowEditing": true,
+            "dataType":     'number',
+            "editorOptions": positiveIntegerValidation
         },
         {
             "alignment":    'center',
@@ -157,11 +160,8 @@ export class MdManufacturingPlanRoutingService {
             "dataField":    'stepOrderSub',
             "caption":      lang["SUB_STEP_ORDER"],
             "allowEditing": true,
-            "editorOptions": {
-                "max": 9999999999,
-                "min": 0,
-                "format": "#"
-            }
+            "dataType":     'number',
+            "editorOptions": positiveIntegerValidation
         },
         {
             "alignment":    'center',

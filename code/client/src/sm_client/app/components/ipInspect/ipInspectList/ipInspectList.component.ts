@@ -30,6 +30,7 @@ import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     templateUrl: './ipInspectList.html',
@@ -224,7 +225,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             })
         }
 
-        this.checkRecordLockStatusForRefreshingList(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex].ipsn);
+        if(!listNullOrEmpty(this.domain.currentIpGridResults)) {
+            this.checkRecordLockStatusForRefreshingList(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex].ipsn);
+        }
     }
 
     ngOnDestroy(): void {
@@ -459,6 +462,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     this.loadPivotGrid = false;
                     this.domain.ipInspectListGridData = data.records;
                     this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
+                    this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
                     this.domain.ipInspectListGridDataSource.refreshMapSource();
                     this.updatePivotDataSource();
                     if (this.domain.currentIpGridResults.length > 0) {
@@ -487,6 +491,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             //     this.setPivotGridConfig();
             // }, 100);
         }
+        this.domain.dataGrid.getGridInstance().state(this.domain.getGridSetting());
     }
 
     changeSelectedRow () {

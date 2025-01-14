@@ -41,6 +41,17 @@ export default class MessageDialogBoxService {
                 initialState: currentInitialState
             });
 
+            setTimeout(() => {
+                const modals = document.querySelectorAll('.modal');
+                if (modals.length > 0) {
+                    const topModal = modals[modals.length - 1] as HTMLElement; // Get the latest modal
+                    if (topModal) {
+                        topModal.style.zIndex = `${1050 + modals.length * 10}`; // Increment z-index dynamically
+                        topModal.focus(); // Bring to focus
+                    }
+                }
+            }, 0);
+
             if (onModalReady) {
                 onModalReady(this.bsModalRef);
             }

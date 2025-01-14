@@ -101,6 +101,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -569,6 +570,30 @@ public class LookupService {
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
         response.setgItemMasterList(filteredItemMaster);
+        return response;
+    }
+
+    public FindPartNumberResponseDTO findPartNumberListWithPagination(FindPartNumberRequestDTO request) {
+        FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
+        String loginId = userInfo.getLoginId();
+        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
+        List<GItemMaster> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<GItemMaster>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+
+        response.setgItemMasterList(resultList);
+        if(request.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
         return response;
     }
 
@@ -1159,11 +1184,24 @@ public class LookupService {
         List<String> businessUnits;
         if(req.getQueryLbu()) {
             businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        } else {
+        }
+        else {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
+
         List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(),req.getAccountabilityType(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.getPrvntIfPriorCritIncmp(), req.getApproved(), req.getCompleted(), req.isRequireRevision(), req.getMachineDataDeviceId());
-        response.setCommonCriteriaList(commCritList);
+        if(commCritList != null && !commCritList.isEmpty()) {
+            response.setCommonCriteriaList(commCritList);
+            response.setIsActiveList("T");
+        }
+        else if(!isNullorEmpty(req.getCritCode()) && "T".equals(req.getGetInactiveRecord())) {
+            IpCommCritHist hist = critieraDAO.getIpCommonCriteriaHistWithMaxRev(req.getBusinessUnit(), req.getCritCode());
+            if(hist != null) {
+                response.setCommonCriteriaHistList(List.of(hist));
+                response.setIsActiveList("F");
+            }
+        }
+
         return response;
     }
 

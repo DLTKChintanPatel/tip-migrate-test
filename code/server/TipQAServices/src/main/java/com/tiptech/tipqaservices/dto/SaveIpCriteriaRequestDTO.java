@@ -24,6 +24,7 @@ public class SaveIpCriteriaRequestDTO extends BaseRequestDTO {
     private List<String> userAcceptedWarnings;
     private CustomElementCreateRequestDTO customElement;
     private boolean isFromQIF;
+    private Boolean isReactivating;
 
     public IpCriteria getCritRecord () {
         return critRecord;
@@ -76,4 +77,12 @@ public class SaveIpCriteriaRequestDTO extends BaseRequestDTO {
     public boolean isFromQIF() { return isFromQIF; }
 
     public void setFromQIF(boolean fromQIF) { isFromQIF = fromQIF; }
+
+    public Boolean getIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(Boolean reactivating) {
+        isReactivating = reactivating;
+    }
 }

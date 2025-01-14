@@ -707,7 +707,7 @@ public class SourceInspectionService {
             } else {  //Common Criteria. 
                 RiCommCritIntfc riCommCrit = null;  //JPC 4/4/16 ID#32281 If criteria approval is enabled then pull criteria info from history.
                 if (!"T".equalsIgnoreCase(riSetup.getReqCritApproval())) {
-                    riCommCrit = inspectionDAO.getSiCommCriteria(riResult.getCritCode(), riResult.getCritRev(), riResult.getOriginatingBusinessUnit());
+                    riCommCrit = inspectionDAO.getSiCommCriteria(riResult.getCritCode(), riResult.getCritRev(), riResult.getOriginatingBusinessUnit(), false);
                 }
 
                 if (riCommCrit == null) {

@@ -1,6 +1,7 @@
 // LINT_TAG 7890AD2DE81C3C0F553397CB96FE349979AF9331E6C5275BD860A21694DCCF9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import jakarta.persistence.criteria.CriteriaDelete;
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -18,6 +20,9 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
+import org.hibernate.stat.SessionStatistics;
+import org.hibernate.stat.Statistics;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,14 +34,17 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Expression;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
@@ -158,12 +166,18 @@ public class BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
+            Statistics stats = sessionFactory.getStatistics();
+            stats.clear();
+            stats.setStatisticsEnabled(true);
             tx.setTimeout(1000);
             for(Object object : objects) {
                 session.delete(object);
             }
             tx.commit();
             success = true;
+            System.out.println("For Loop Delete Stat of query execution: " + stats);
+            System.out.println("Query: " + Arrays.toString(stats.getQueries()));
+            stats.setStatisticsEnabled(false);
         } catch (Exception e) {
             tx.rollback();
             success = false;
@@ -320,7 +334,12 @@ public class BaseDAO {
             case NULL:
                 return builder.isNull(getExpressionConsideringCompositeId(queryCondition, root));
             case NOT_IN:
-               return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in(queryCondition.fieldValue));
+                if(queryCondition.fieldValue instanceof Collection<?>){
+                    return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in((Collection<?>) queryCondition.fieldValue));
+                }
+                else{
+                    return builder.not(getExpressionConsideringCompositeId(queryCondition, root).in(queryCondition.fieldValue));
+                }
             case NOT_NULL:
                 return builder.isNotNull(getExpressionConsideringCompositeId(queryCondition, root));
             case GE:
@@ -742,11 +761,174 @@ public class BaseDAO {
             if (isNewRecord) {
                 session.persist(updatedRecord);
             } else {
+                trimObjectProperties(Arrays.asList(updatedRecord));
                 session.merge(updatedRecord);
             }
             T auditRecord = auditClass.getDeclaredConstructor().newInstance();
             BeanUtils.copyProperties(updatedRecord, auditRecord);
             session.persist(auditRecord);
+        }
+    }
+
+    public <T> void evictEntities(Session session, List<T> entities) {
+        if (session != null && entities != null && !entities.isEmpty()) {
+            for (T entity : entities) {
+                session.evict(entity);
+            }
+        }
+    }
+
+    public String getNotInClause(String property, List<?> values) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" ( \n");
+        if (property != null && values!= null && !values.isEmpty()) {
+            for (List<?> chunkList: ListUtils.partition(values, 999)) {
+                sql.append(" "+ property +" NOT IN (" + StringUtils.join(chunkList, ",") + ") AND \n");
+            }
+            sql.setLength(sql.length() - 6);
+        } else {
+            sql.append(" 1 = 1 \n");
+        }
+        sql.append(" ) \n");
+        return sql.toString();
+    }
+
+    /**
+     * Checks if a trimmed string starts with "AND " or "OR " (case-insensitive).
+     *
+     * @param input The string to check. Can be null or contain leading/trailing spaces.
+     * @return true if the trimmed string starts with "AND" or "OR" (case-insensitive), false otherwise.
+     *         Returns false if the input is null.
+     */
+    public static boolean startsWithAndOr(String input) {
+        if (input == null) {
+            return false;
+        }
+        input = input.trim();
+        String lowerInput = input.toLowerCase();
+        return lowerInput.startsWith("and ") || lowerInput.startsWith("or ");
+    }
+
+    public String getCaseSensitiveCollation() {
+        return isMSSQLDatabase() ? " COLLATE SQL_Latin1_General_Cp1_CS_AS " : " ";
+    }
+
+    public String getNolockString() {
+        return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
+    }
+
+    public String getNoLockWithNewLine() {
+        return getNolockString() + "\n";
+    }
+
+    public boolean isMSSQLDatabase() {
+        return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+    }
+
+
+    /**
+     * Trims string properties of objects in a list, ignoring properties that contain only spaces.
+     * Modifies objects in place.
+     * @param objects List of objects to process
+     * @param <T> Type of objects in the list
+     */
+    public <T> void trimObjectProperties(List<T> objects) {
+        objects.forEach(this::trimSingleObject);
+    }
+
+    /**
+     * Trims string properties of a single object, including inherited properties.
+     * Modifies the object in place.
+     * @param object Object to process
+     * @param <T> Type of the object
+     */
+    private <T> void trimSingleObject(T object) {
+        try {
+            Class<?> currentClass = object.getClass();
+            while (currentClass != null && currentClass != Object.class) {
+                processFieldsForClass(object, currentClass);
+                currentClass = currentClass.getSuperclass();
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error processing object: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Processes all fields for a specific class in the hierarchy.
+     * @param object Object to modify
+     * @param classToProcess The class whose fields need to be processed
+     */
+    private void processFieldsForClass(Object object, Class<?> classToProcess) {
+        try {
+            Field[] fields = classToProcess.getDeclaredFields();
+
+            for (Field field : fields) {
+                field.setAccessible(true);
+                Object value = field.get(object);
+
+                if (value instanceof String && value != null) {
+                    String stringValue = (String) value;
+                    if (!stringValue.isBlank()) {
+                        field.set(object, stringValue.trim());
+                    }
+                }
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error processing fields for class " + classToProcess.getName() + ": " + e.getMessage(), e);
+        }
+    }
+
+    public <T, K> List<K> extractPropertyValues(List<T> entityList, Class<T> entityClass, String propertyName) {
+        return entityList.stream()
+                .map(entity -> {
+                    try {
+                        Field field = entityClass.getDeclaredField(propertyName);
+                        field.setAccessible(true);
+                        return (K) field.get(entity);
+                    } catch (NoSuchFieldException | IllegalAccessException e) {
+                        throw new RuntimeException("Error accessing property: " + propertyName, e);
+                    }
+                })
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Deletes objects based on their unique key like primary key values.
+     *
+     * @param <T> The type of the object.
+     * @param <K> The type of the object's unique. E.g: primary key as long.
+     * @param objectList The list of objects to delete.
+     * @param domain The class of the object.
+     * @param primaryKeyProperty The name of the primary key property.
+     */
+
+    public <T, K> boolean deleteObjectsUsingPkList(List<T> objectList, Class<T> domain, String primaryKeyProperty) {
+        List<K> primaryKeyList = extractPropertyValues(objectList, domain, primaryKeyProperty);
+        if (primaryKeyList == null || primaryKeyList.isEmpty()|| primaryKeyProperty == null) {
+            return false;
+        }
+        try (Session session = sessionFactory.openSession()) {
+            Statistics stats =  sessionFactory.getStatistics();
+            stats.clear();
+            stats.setStatisticsEnabled(true);
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            CriteriaBuilder cb = session.getCriteriaBuilder();
+            CriteriaDelete<T> cd = cb.createCriteriaDelete(domain);
+            Root<T> root = cd.from(domain);
+            cd.where(root.get(primaryKeyProperty).in(primaryKeyList));
+            long deleteCount = session.createMutationQuery(cd).executeUpdate();
+            tx.commit();
+            System.out.println("Deleted " + deleteCount + " rows from " + domain.getSimpleName());
+            System.out.println("Pk based Delete Stat of query execution: " + stats);
+            System.out.println("Query: " + Arrays.toString(stats.getQueries()));
+            stats.setStatisticsEnabled(false);
+            session.close();
+            return true;
+        } catch (Exception e) {
+            logger.error("Error deleting objects using primary key list: {}", e.getMessage());
+            return false;
         }
     }
 }

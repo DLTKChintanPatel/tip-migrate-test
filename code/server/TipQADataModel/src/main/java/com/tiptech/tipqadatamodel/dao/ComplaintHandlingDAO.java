@@ -282,6 +282,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Root<ChClosure> root = criteria.from(ChClosure.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
                 builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.orderBy(builder.asc(root.get("chLetter")));
         List<ChClosure> chClosures = session.createQuery(criteria).getResultList();
         return chClosures;
     }
@@ -466,7 +467,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             BeanUtils.copyProperties(chProduct, chProductHist);
             BeanUtils.copyProperties(chProductStd, chProductStdHist);
             session.save(chProductHist);
-            session.save(chProductStd);
+            session.save(chProductStdHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -1459,14 +1460,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if (selects.size() > 0) {
+            if (!selects.isEmpty()) {
                 int i = idx;
                 for (SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[i]);
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
                     addFields.add(data);
                 }
             }
@@ -3035,7 +3036,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 dto.setInvoiceDocNumber((String) item[i++]);
                 dto.setCustomerQarNumber((String) item[i++]);
                 if (item[i] != null) {
-                    dto.setValue(((BigDecimal) item[i]).longValue());
+                    dto.setValue((BigDecimal) item[i]);
                 }
                 i++;
                 if (item[i] != null) {

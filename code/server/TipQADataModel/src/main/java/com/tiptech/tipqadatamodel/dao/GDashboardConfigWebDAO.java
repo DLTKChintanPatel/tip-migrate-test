@@ -192,6 +192,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             }
         } catch (Exception ex) {
             ex.printStackTrace();
+            LOGGER.error("Error executing query to get aggregate value." + ex.getStackTrace());
         }
         return value;
     }

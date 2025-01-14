@@ -12,6 +12,7 @@ public class RiCustomDataGetRequestDTO {
     private List<Long> elementId;
     private long risn;
     private String businessUnit;
+    private String screenName;
 
     public List<Long> getElementId() {
         return elementId;
@@ -36,6 +37,9 @@ public class RiCustomDataGetRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+    public String getScreenName() { return screenName; }
+
+    public void setScreenName(String screenName) { this.screenName = screenName; }
     
     public boolean validate() throws Exception {
         boolean result;

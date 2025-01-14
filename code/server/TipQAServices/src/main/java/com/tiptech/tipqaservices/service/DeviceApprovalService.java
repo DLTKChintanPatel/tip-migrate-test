@@ -813,11 +813,11 @@ public class DeviceApprovalService {
             foundException = false;
 
             if(!receiver.getAction().equalsIgnoreCase("A")) {
-                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")) { //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
-                    resultList.add(getExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
-                }
+
                 if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")) {
                     resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
+                }else if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")) { //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
+                    resultList.add(getExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
                 }
 
                 foundException = true;
@@ -933,13 +933,12 @@ public class DeviceApprovalService {
         // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort, LinkedHashMap preserves order.
         //  So just add it in correct order and retrieve values by keyset order
         LinkedHashMap<Integer, String> opMap = new LinkedHashMap();
-        List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
+        List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationStepsForTestInspections(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
         if (!isNull(operationStepsList) && !operationStepsList.isEmpty()) {
             operationStepsList = operationStepsList.stream()
                     .sorted(Comparator.comparingLong(GWorkOrderOperationSteps::getStepOrder)
                             .thenComparingLong(GWorkOrderOperationSteps::getStepOrderSub)).collect(Collectors.toList());
-            operationStepsList.remove(operationStepsList.size() - 1);
         }
 
         for(GWorkOrderOperationSteps operationStep : operationStepsList) {
@@ -1038,7 +1037,6 @@ public class DeviceApprovalService {
             gWoRoutingStepList = gWoRoutingStepList.stream()
                     .sorted(Comparator.comparingLong(GWorkOrderStepRoutingDTO::getStepOrder)
                             .thenComparingLong(GWorkOrderStepRoutingDTO::getStepOrderSub)).collect(Collectors.toList());
-            gWoRoutingStepList.remove(gWoRoutingStepList.size() - 1);
             for(GWorkOrderStepRoutingDTO gWoRoutingStep : gWoRoutingStepList) {
                 sbMsg.setLength(0);
                 foundException = false;

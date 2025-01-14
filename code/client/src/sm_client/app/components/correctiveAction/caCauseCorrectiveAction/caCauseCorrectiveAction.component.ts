@@ -40,6 +40,7 @@ import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "..
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -2162,17 +2163,18 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
                 this.caLineItem.isPreventTextRevised = 'T';
             }
-            this.correctiveActionAttachSettings.attachmentGrp = null;
-            this.preventiveActionAttachSettings.attachmentGrp = null;
-            this.caLineItem.attachGrpCa = null;
-            this.caLineItem.attachGrpPa = null;
-            this.correctiveActionAttachSettings.isViewOnly = true;
-            this.preventiveActionAttachSettings.isViewOnly = true;
-            this.lookUpUIElementById.get("correctiveActionDescription").isReadOnly = true;
-            this.lookUpUIElementById.get("preventiveActionDescription").isReadOnly = true;
-        //     this.lookUpUIElementById.correctCode.isReadOnly = true;
-        // } else {
-        //     this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
+            if(!this.correctiveActionAttachSettings?.attachmentGrp) {
+                this.correctiveActionAttachSettings.attachmentGrp = null;
+                this.caLineItem.attachGrpCa = null;
+                this.correctiveActionAttachSettings.isViewOnly = true;
+                this.lookUpUIElementById.get("correctiveActionDescription").isReadOnly = true;
+            }
+            if(!this.preventiveActionAttachSettings?.attachmentGrp) {
+                this.preventiveActionAttachSettings.attachmentGrp = null;
+                this.caLineItem.attachGrpPa = null;
+                this.preventiveActionAttachSettings.isViewOnly = true;    
+                this.lookUpUIElementById.get("preventiveActionDescription").isReadOnly = true;
+            }
         }
         this.enableDisableFields();
     }
@@ -2538,7 +2540,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
-        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', this.assignToTemp );
+        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp });
     }
 
 	contWithoutSave(): void {
@@ -2721,7 +2723,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     shouldDisableTaskPlanningButton() {
-        return this.caLineItem.detailTaskPlanReq == 'F' || this.isStatusViewOnly;
+        return isNullOrUndefined(this.caLineItem.detailTaskPlanReq) || this.caLineItem.detailTaskPlanReq == 'F';
     }
 
     shouldHideTaskPlanningButton() {

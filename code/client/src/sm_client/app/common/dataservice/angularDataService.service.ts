@@ -2915,6 +2915,15 @@ import { CombineAttachmentResponseDTO } from './dto/combineAttachmentResponseDTO
 import { ManufacturingPlanResponseDTO } from './dto/manufacturingPlanResponseDTO.model';
 import { ManufacturingPlanRequestDTO } from './dto/manufacturingPlanRequestDTO.model';
 import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
+import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
+import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
+import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
+import { TaskPlanEmailRequestDTO } from './dto/TaskPlanEmailRequestDTO.model';
+import { WorkInstructionListResponseDTO } from './dto/workInstructionListResponseDTO.model';
+import { WorkInstructionListRequestDTO } from './dto/workInstructionListRequestDTO.model';
+import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO.model';
+import { WorkinstructionListForWorkOrderRequestDTO } from './dto/workinstructionListForWorkOrderRequestDTO.model';
+import { SnToolUsageListDTO } from './dto/snToolUsageListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4293,6 +4302,10 @@ export class AngularDataService {
 
     getPartNumberList(params: FindPartNumberRequestDTO) {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
+    }
+
+    getPartNumberListWithPagination(params: FindPartNumberRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('find/partNumberListWithPagination', params).pipe(map(response => response.body));
     }
 
     getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
@@ -10479,7 +10492,7 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('saveSkillOverride', params);
     }
 
-    getAssignedSerialNumbersForWorkOrder(params: WorkOrderRequestDTO) {
+    getAssignedSerialNumbersForWorkOrder(params: SerialNumberByStepRequestDTO) {
         return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/getAssignedSerialNumbersForWO', params);
     }
 
@@ -10508,6 +10521,18 @@ export class AngularDataService {
 
     sfeDeleteTool(params: SFEToolUsageDTO) {
         return this.doPut<BaseDTO>('sf/deleteTool', params, true);
+    }
+
+    getSFEAssetUsageData(params: SFEToolUsageRequestDTO) {
+        return this.doPut<SFEToolUsageResponseDTO>('sfe/getSFEAssetUsageTool', params);
+    }
+
+    saveSFEAssetuUsageTool(params: SFEToolUsageDTO) {
+        return this.doPut<SFEToolUsageSaveResponseDTO>('sfe/saveAssetUsageTool', params, true);
+    }
+
+    deleteSFEAssetUsageTool(params: SFEToolUsageDTO) {
+        return this.doPut<SFEToolUsageSaveResponseDTO>('sfe/deleteAssetUsageTool', params, true);
     }
 
     getCustomDataCalcRunTimeDataForSn(params: GetCustomDataCalcRunTimeDataForSnRequestDTO) {
@@ -10636,10 +10661,6 @@ export class AngularDataService {
 
     getCustomElementsFromBothOpAndSpecInst(params: SFEInstructionDataRequestDTO) {
         return this.doPut<GetCustomElementsFromBothOpAndSpecInstResponseDTO>('sf/getCustomElementsFromBothOpAndSpecInst', params);
-    }
-
-    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
-        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
     getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
@@ -10852,13 +10873,14 @@ export class AngularDataService {
         return this.doPut<InspectListResponseDTO>('ip/getIPInspectListForPartNumber', params, true);
     }
 
-    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string, serialList?: string[]) {
         const params: NonconformanceListRequestDTO = {
             "partNum": partNumber,
             "businessUnit": this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
             "showLimitedRecord": isShowLimitedRecord,
-            "ncStatus": ncStatus
+            "ncStatus": ncStatus,
+            "serialsList": serialList
         };
         return this.doPut<NonconformanceListResponseDTO>('getNonconformanceList', params, true);
     }
@@ -13366,12 +13388,12 @@ saveOrUpdateAccessControlModule(params) {
         );
     }
 
-    getWorkInstructionList(params: any) {
-        return this.doPut<any>('getWorkInstructionList', params);
+    getWorkInstructionList(params: WorkInstructionListRequestDTO) {
+        return this.doPut<WorkInstructionListResponseDTO>('getWorkInstructionList', params);
     }
 
-    getWorkinstructionListForWorkOrder(params: any) {
-        return this.doPut<any>("getWorkinstructionListForWorkOrder", params);
+    getWorkinstructionListForWorkOrder(params: WorkinstructionListForWorkOrderRequestDTO) {
+        return this.doPut<WorkInstructionListResponseDTO>("getWorkinstructionListForWorkOrder", params);
     }
 
     cancelChangeEvent(params: any) {
@@ -13568,5 +13590,21 @@ saveOrUpdateAccessControlModule(params) {
 
     getDmViewerGridConfigFromGSetup(params?) {
         return this.doPut<GSetupDTO>("getDmViewerGridConfigFromGSetup", params);
+    }
+
+    getSplitterSettings(params: GetSplitterSettingsRequestDTO) {
+        return this.doPut<SplitterSettingsDTO>("getSplitterSettings", params);
+    }
+
+    setSplitterSettings(params: SplitterSettingsDTO) {
+        return this.doPut<SetSplitterSettingsResponseDTO>('setSplitterSettings', params);
+    }
+
+    sendTaskPlanAssignEmails(params: TaskPlanEmailRequestDTO) {
+        return this.doPut<BaseDTO>('sendTaskPlanAssignEmails', params);
+    }
+
+    snDeleteToolList(params: SnToolUsageListDTO) {
+        return this.doPut<BaseDTO>('sn/deleteToolList', params);
     }
 }

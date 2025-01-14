@@ -100,6 +100,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     uiLayout: LoadLayoutResponseDTO;
     doNotCheckRecordLockStatus: boolean;
     isRecordRefreshing?: boolean = false;
+    gridSettings: any;
 
     constructor() {
         super();
@@ -250,5 +251,13 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
 
     getCategoryList() {
         return this.categoryList;
+    }
+
+    getGridSettings() {
+        return this.gridSettings;
+    }
+
+    setGridSettings(gridSettings) {
+        this.gridSettings = gridSettings;
     }
 }

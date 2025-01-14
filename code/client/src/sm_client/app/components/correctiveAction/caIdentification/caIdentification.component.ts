@@ -82,6 +82,7 @@ import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhere
 import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
+import { getCustomerName, populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -613,14 +614,29 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	/** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
 	bindDataToScreen() {
 		this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
-
+		let customerNamePromise: Promise<string> = Promise.resolve("");
 		this.populateCodes();
 		if (this.domain.getIsCaCreating()) {
 			this.caRecord.caDateCreat = dateToFrmtDate(new Date());
-			if (this.userData.restrictCustomer) {
-				this.caRecord.customerNumber = this.userData.restrictCustomer;
+			if (this.userData.restrictCustomer || !isNullOrEmptyString(this.caRecord.customerNumber)) {
+				if(!isNullOrUndefined(this.userData.restrictCustomer)) {
+					this.caRecord.customerNumber = this.userData.restrictCustomer;
+				}
+				customerNamePromise = getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService);
 			}
 		}
+		customerNamePromise.then(customerName => {
+			if(isNullOrEmptyString(this.caRecord.customerName)) {
+				this.caRecord.customerName = customerName;
+			}
+			this.loadUILayoutAndGetDefaultContacts();
+		})
+		.catch(error => {
+			this.loadUILayoutAndGetDefaultContacts();
+		});
+	}
+
+	loadUILayoutAndGetDefaultContacts(): void {
 		this.loadUILayoutIdentification();
 		if (this.userData.restrictSupplier) {
 			this.caRecord.businessUnit = this.userData.businessUnit;
@@ -804,6 +820,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
 			this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
 			this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
+			this.setElementState("customerName", !this.userData.restrictCustomer ? this.caType.lockCustomerName : "T", this.caType.customerNameValidate, "F");
 			this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
 			this.setElementState("fracasIdentifier", "F'", this.domain.caPwadmin?.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
 			this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
@@ -954,7 +971,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			return false;
 		}
 		let supplierFieldId = ["caSupplier"];
-		let disableWhenSupRestricted = ["siteCode", "caContract", "caProject", "customerNumber"];
+		let disableWhenSupRestricted = ["siteCode", "caContract", "caProject", "customerNumber", "customerName"];
 		if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
 			|| disableWhenSupRestricted.includes(element as string)) {
 			return true;
@@ -1183,6 +1200,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.lookUpUIElementById.get("caLn").isRequired = false;
 				this.lookUpUIElementById.get("releaseNum").isRequired = false;
 			}
+			this.caType.customerNameValidate = this.lookUpUIElementById.get("customerName").validationType;
+			this.caType.lockCustomerName = this.lookUpUIElementById.get("customerName").isLocked ? "T" : "F";
 		}
 	}
 
@@ -1766,6 +1785,26 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
+                "bindValue":               "customerName",
+                "ngClickEvent":        	   this.openCustomerFindForm.bind(this),
+                "ngChangeEvent":      	   this.dataModified.bind(this),
+                "maxlength":               80,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "CUSTOMER_NAME"
             },
         ];
         this.popupView = [];
@@ -2722,6 +2761,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "bindValue":               "customerNumber",
                 "ngClickEvent":        	   this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":      	   this.dataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.caRecord, this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -3363,6 +3403,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
 		if (this.caRecord) {
 			this.caRecord.customerNumber = selectedRow[0].customer;
+			this.caRecord.customerName = selectedRow[0].customerName;
 			this.dataModified();
 			// this.focusId = "customerNumber";
 			// this.doFocus();
@@ -4590,6 +4631,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 let row = rows[rowIndex];
                 row.rStatus = "I";
                 this.caLinkedDocumentGridDataDeleteData.push(row);
+				this.caLinkedDocToBeSaved = true;
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
                     if (this.caLinkedDocumentGridData[i].casn == row.casn &&
                                    this.caLinkedDocumentGridData[i].modLinkFrom == row.modLinkFrom &&
@@ -5016,8 +5058,15 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.caRecord.salesOrderNumber =  data.nonconformanceList[0].salesOrderNumber;
                 this.caRecord.salesOrderLineNumber = data.nonconformanceList[0].salesOrderLineNumber;
                 this.caRecord.workSupervisor =    data.nonconformanceList[0].workSupervisor;
-                this.lookupPartNumber();
-                this.onSupplierChange();
+				getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    this.caRecord.customerName = customerName;
+					this.lookupPartNumber();
+					this.onSupplierChange();
+                })
+                .catch(error => {
+					this.lookupPartNumber();
+					this.onSupplierChange();
+                });
             }
         });
     }
@@ -5067,8 +5116,15 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.caRecord.salesOrderNumber =  data.correctiveActionList[0].salesOrderNumber;
                 this.caRecord.salesOrderLineNumber = data.correctiveActionList[0].salesOrderLineNumber;
                 this.caRecord.workSupervisor =    data.correctiveActionList[0].workSupervisor;
-                this.lookupPartNumber();
-                this.onSupplierChange();
+                getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    this.caRecord.customerName = customerName;
+					this.lookupPartNumber();
+					this.onSupplierChange();
+                })
+                .catch(error => {
+					this.lookupPartNumber();
+					this.onSupplierChange();
+                });
             }
         });
     }
@@ -5081,6 +5137,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         this.tipSharedService.angularDataService.findFormGetComplaintList(params).subscribe(data =>{
             if (data?.complaintList && data?.complaintList.length == 1 && data?.complaintList[0]) {
                 this.caRecord.customerNumber = data.complaintList[0].customerNumber;
+				getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    this.caRecord.customerName = customerName;
+                })
+                .catch(error => {
+					this.caRecord.customername = "";
+                });
             }
         });
     }

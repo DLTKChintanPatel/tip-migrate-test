@@ -108,6 +108,9 @@ public class FmeRecord extends DomainBase {
     private long revision;
     private long fmeRecordPk;
 
+    //non-db field(s)
+    private String customerName;
+
   public long getFmesn() {
     return fmesn;
   }
@@ -715,4 +718,12 @@ public class FmeRecord extends DomainBase {
   public void setFmeRecordPk(long fmeRecordPk) {
     this.fmeRecordPk = fmeRecordPk;
   }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
 }

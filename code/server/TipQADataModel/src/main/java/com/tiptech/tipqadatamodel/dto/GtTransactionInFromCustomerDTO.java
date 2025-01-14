@@ -1,6 +1,11 @@
 // LINT_TAG D6BAEE54A9D9783C1215126FDAFCD6438F2D74A009FB64E423C11B79364D3E2E
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -14,7 +19,11 @@ public class GtTransactionInFromCustomerDTO {
     private String partRevision;
     private String transOutDisplayMessage;
     private String gtStatusCode;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date statusCodeDate;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date recalcCalStatusDate;
     private String customerName; //
     private String inStockRoom; //CUST TRANS
@@ -28,8 +37,14 @@ public class GtTransactionInFromCustomerDTO {
     private String receivingDocument;//CUST TRANS
     private String contractAuthDoc;
     private String location;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date contractAuthDate;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date contractPostDate;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date calDueDate;
     
     // Additional Fields
@@ -43,6 +58,8 @@ public class GtTransactionInFromCustomerDTO {
     private long intervalCount;
     private String commentInText;
     private long outMtsn;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date inDate;
     private String useAssetStockLocRel;
     private List<GtAssetToStockRoomDTO> assetToStockRoomLocationList;

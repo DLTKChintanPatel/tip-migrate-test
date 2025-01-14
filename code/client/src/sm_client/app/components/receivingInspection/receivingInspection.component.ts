@@ -200,9 +200,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
-            this.setInitialPreviewCriteriaFields();
-            this.handlePreviewCriteria();
             this.updateIdentificationTabFieldsAndHideModal();
+            this.previewCriteriaFields = lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord);
+            this.handlePreviewCriteria();
         });
 
         this.subscribeToEventQueueService(this.domain, 'START_RI_INITIATION', () => {
@@ -595,7 +595,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     RIInitiationClickOK(e?:any) {
-        this.domain.clearRiInitiateFlags();
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
@@ -625,31 +624,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             }
         });
     }
-
-
-
-
-
-
-
-
-
-
-
-    doInitiation() {
-        if (this.domain.initiationData.faiIncomplete == 'T') {
-            this.tipShardService.messageDialogBoxService.show(this.getVariMessage('FAI_ON_FILE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                    this.domain.initiationData.faiIncomplete = 'F';
-                }
-                this.actuallyDoInitiation(true);
-            });
-        } else {
-            this.actuallyDoInitiation(true);
-        }
-    }
-
-    actuallyDoInitiation (checkForAutomation) {
+    
+    doInitiation(checkForAutomation: boolean = true): void {
         this.domain.suffixFocusId = 'Initiation';
         this.skipUsingSourceInspection = false;
         this.skipUsingCertifiedSupPart = false;
@@ -676,12 +652,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "commRefNum":               this.domain.modifiedRiIdentRec.riRecord?.commRefNum,
         };
         this.saveFunction = this.RIInitiationClickOK;
-        return this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
+        this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             if (data.message) {
                 if (data.message == 'RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART') {
                     this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                            this.actuallyDoInitiation(false);
+                            this.doInitiation(false);
                         } else {
                             this.skipUsingCertifiedSupPart = true;
                             this.doSkipLot({}, false);
@@ -693,7 +669,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     message = message.replace("%1%", sourceInspection);
                     this.tipShardService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                            this.actuallyDoInitiation(false);
+                            this.doInitiation(false);
                         } else {
                             this.skipUsingSourceInspection = true;
                             this.sourceInspectionUsed = sourceInspection;
@@ -701,7 +677,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         }
                     });
                 } else {
-                    this.performNextStep = this.actuallyDoInitiation;
+                    this.performNextStep = this.doInitiation;
                     this.domain.performNextStepParams = [ checkForAutomation ];
                     setTimeout(() => {
                         this.handleValidationErrors(data.message);
@@ -726,6 +702,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 promise.then(() => {
                     this.clearRecordChanged();
                     this.unlockRecord(this.domain.currentSelectedRI.risn);
+                    this.domain.clearIdentificationTab();
+                    this.domain.clearRiInitiateFlags();
                     // this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     // this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
@@ -940,9 +918,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
         params.preview = true;
+    
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
-            $log.info("previewCriteria results: ", data);
+         console.log("previewCriteria results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
@@ -1927,11 +1906,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
     }
 
-    updateIdentificationTabFieldsAndHideModal() {
-        this.domain.initiationRecordsSavedLocally = false;
-        this.domain.riInitiationModal.loadComponent().then((element)=> {
-            element.updateIdentificationTabFieldsAndHideModal();
-        });
+    updateIdentificationTabFieldsAndHideModal(): void {
+        const keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
+            "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete"];
+        keys.forEach(key => this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key]);
+        this.hideRiInitiationModal();
     }
 }
 

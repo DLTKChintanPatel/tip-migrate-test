@@ -515,7 +515,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
-                if (  this.inspectionData && this.inspectionData.ipTypeObj && this.inspectionData.ipTypeObj.activateFaiButton && this.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.faiComplete == 'T' ) {
+                if (  e.data.internalCritType == "U" ) {
                     $log.info( 'faiComplete', e );
                     $(e.rowElement).addClass('tip-yellow-background');
                 }

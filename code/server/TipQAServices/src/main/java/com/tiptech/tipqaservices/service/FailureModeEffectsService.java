@@ -1,13 +1,13 @@
 // LINT_TAG AD901C667879689C9E2A3BF7BF230BCA43E813EDD9AA0EBBA5377AF6240C7402
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FmeEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO;
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -234,6 +235,9 @@ public class FailureModeEffectsService extends BaseDAO {
     @Autowired
     private AccessControlDAO accessControlDAO;
 
+    @Autowired
+    private CustomerDAO customerDAO;
+
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
 
@@ -384,6 +388,12 @@ public class FailureModeEffectsService extends BaseDAO {
         resultPair = validationService.validateCustomer(session, fmeRecord.getCustomerNumber(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName") ? "O" : fmeTypeHist.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(fmeRecord.getCustomerNumber(), fmeRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerName", validation.getText());
         }
     }
 
@@ -615,6 +625,12 @@ public class FailureModeEffectsService extends BaseDAO {
         if (!isNull(fmeRecord)) {
             fmeType = typeHist;
             additionalInfoDTO = getFmeAdditionalInfo(session, fmeRecord, businessUnitList);
+            if(!isNull(fmeRecord) && !isNullorEmpty(fmeRecord.getCustomerNumber())) {
+                GCustomer gCustomer = customerDAO.getCustomerRecord(fmeRecord.getCustomerNumber(), businessUnitList);
+                if(!isNull(gCustomer)) {
+                    fmeRecord.setCustomerName(gCustomer.getCustomerName());
+                }
+            }
             isFmeViewOnly = isFmeTypeViewOnly(fmeType);
         }
 
@@ -1507,6 +1523,10 @@ public class FailureModeEffectsService extends BaseDAO {
 
     private void updateTaskPlan(FmeTaskPlanDTO taskPlanFromReq, FmeTaskPlan taskPlanOrig, FmeTypeHist fmeType, String loginId, FmeTaskPlan priorTaskPlan) { //NOPMD
         Date dateToday = dateUtils.getCurrentUTCDate();
+
+        if(isNull(taskPlanFromReq.getDateExtended())){
+            taskPlanFromReq.setReasonDateExtended("");
+        }
 
         // Clear escalation fields on clear of assignedTo field
         if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {

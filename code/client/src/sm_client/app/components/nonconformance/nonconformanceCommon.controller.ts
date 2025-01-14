@@ -947,10 +947,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            if (this.domain.currentGridResults !== this.domain.ncResults) {
-                this.domain.currentGridResults.push(row);
-            }
-            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            this.domain.currentNcRecordIndex = this.domain.getListGridCurrentPageResults().length - 1;
             this.domain.setSelectedListRow(row);
         }
     }
@@ -1066,7 +1063,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
 
 		return elementToView;
@@ -1607,7 +1604,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getNcTypeTaskPlanTemplates(): Promise<NcTypeTaskPlanTemplate[]> {
-        this.ncData = this.domain.getNcData();
         let request: NCTypeTaskPLanTemplateRequestDTO = {
             "ncType":           this.ncData.ncType,
             "dispositionCodes": [],

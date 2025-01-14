@@ -6,12 +6,12 @@ import $log from 'hlog';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
-import angular from 'angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
+import lodash from 'lodash';
 
 @Component({
 	selector: 'work-instruction-specific-instructions-list',
@@ -123,7 +123,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                 }
                 self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex];
-                self.domain.workInstructions.specificInstructionsHeader = angular.copy(self.domain.workInstructions.specificInstructions);
+                self.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(self.domain.workInstructions.specificInstructions);
                 self.getInstructionText();
             }
         };
@@ -220,9 +220,9 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             if (this.domain.workInstructions.specificInstructionList.length > 0 ) {
                 if (!this.domain.workInstructions || !this.domain.workInstructions.specificInstructionsHeader || this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
                     this.domain.workInstructions.recordEdited = false;
-                    dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
                     this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
-                    this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                    this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
+                    dataGrid.selectRows([this.domain.workInstructions.specificInstructions], false);
                     this.getInstructionText();
                 }
             }
@@ -245,7 +245,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                             this.domain.workInstructions.recordEdited = false;
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                             this.domain.workInstructions.specificInstructionsText = data.memoHtml;
-                            this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
+                            this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
                         }
                     });
             } else {

@@ -698,7 +698,7 @@
                         style="width:80%" name="none" autocomplete="off">
                 </div>
                 <div class="col-xs-4" style="margin-left:-10%;">
-                    <button id='adjustBtn' [disabled]="disableEditRecord()" class="btn btn-md bg-primary" type="button"
+                    <button id='adjustBtn' [disabled]="disableAdjustButton()" class="btn btn-md bg-primary" type="button"
                                 (click)="openAdjustmentModal()">
                     {{vari[0].ADJUST}}
                 </button>
@@ -716,6 +716,7 @@
                     (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:41')">
                     <dx-html-editor id='inventoryHTMLEditor1' #inventoryTabMemoEditor
                         [(value)]="memoText"
+						(onValueChanged)="onCommentUpdated()"
                         [readOnly]="disableEditRecord()">
                     </dx-html-editor>
                 </div>

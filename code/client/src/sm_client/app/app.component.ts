@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef } from '@angular/core';
+import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef, AfterContentChecked } from '@angular/core';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
 import BaseComponentController from './components/baseComponent.controller';
@@ -26,7 +26,6 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
-import { environment } from 'src/environments/environment';
 import { map } from 'rxjs/operators';
 import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 import { DomSanitizer } from "@angular/platform-browser";
@@ -43,7 +42,7 @@ import { off } from 'devextreme/events';
     selector: 'app',
     templateUrl: './app.html',
 })
-export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit {
+export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -151,6 +150,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     userEnabledModulesOrig: GSetupModuleExt[];
     userEnabledModulesCopy: GSetupModuleExt[];
     selectedFavorite: favoriteItemType;
+    moduleAccessMap: Map<string, boolean>;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
@@ -198,7 +198,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.domain.dispatchEvent('ESCAPE_PRESSED_MODAL_CLOSED');
             console.log('Modal closing success');
         } else {
-            console.log('Key : ' + event.key);
             switch (event.key) {
                 case "F5": //F5 button
                 event.preventDefault();
@@ -235,14 +234,13 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
-        this.vari = this.angularDataService.returnLanguage();
         this.fetchUserEnabedModulesData();
         this.domain = appDomain;
         this.context = this;
         context1 = this;
-        this.vari = [];
-        this.vari.push({});
+        this.vari = [{}];
     }
+
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM", "SFE" ];
         this.selectedModule = this.module[0];
@@ -990,6 +988,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                         }
                         this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
                     }
+                    this.prepareModuleAccessMap();
                 }
             });
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -1135,7 +1134,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
         this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
             // console.log("NEW User Data", result.data);
-            if (result.message) {
+            if (result.message && result.messageType != 'INFO') {
                 this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.angularDataService.getUser().setUserData(result);
@@ -1203,7 +1202,12 @@ export default class AppComponent extends BaseComponentController implements OnI
                 // self.getUserFavorites();
                 self.updateAssetTypeStockRoom();
                 this.angularDataService.updateLoggedInUsers("ServiceCall", true);
+                sessionStorage.removeItem("overageCountExceededParams");
+			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
+					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
+				}
                 this.uiRouter.stateService.go("app.transfer", {"workFlowChangedFromFavorite": fromFavorite}, { "reload": 'app.transfer' });
+                this.prepareModuleAccessMap();
             }
         });
         $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -1497,7 +1501,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                 if (this.vari) {
                     this.updateAssetTypeStockRoom();
                 }
-            })
+                this.prepareModuleAccessMap();
+            });
         } else {
             //If userData does not returned from the server try again
             setTimeout(this.waitForUserData, 1000);
@@ -1766,7 +1771,30 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    hasModuleAccess(moduleName) {
+    prepareModuleAccessMap(): void {
+        this.moduleAccessMap = new Map<string, boolean>();
+        let isNotSFE = this.userData.moduleId != this.enums.MODULE_NAME.SFE;
+        this.moduleAccessMap.set('AC', this.hasModuleAccess('AC') && !this.userData.restrictSupplier && this.userData.licenseInfo.ac);
+        this.moduleAccessMap.set('AM', this.hasModuleAccess('AM') && isNotSFE && this.userData.licenseInfo.am && this.isAMEnabled);
+        this.moduleAccessMap.set('APQ', this.hasModuleAccess('APQ') && isNotSFE && this.userData.licenseInfo.apq && this.isAPQEnabled);
+        this.moduleAccessMap.set('CA', this.hasModuleAccess('CA') && isNotSFE && this.userData.licenseInfo.ca && this.isCAEnabled);
+        this.moduleAccessMap.set('CH', this.hasModuleAccess('CH') && isNotSFE && this.userData.licenseInfo.ch && this.isCHEnabled);
+        this.moduleAccessMap.set('CM', this.hasModuleAccess('CM') && isNotSFE && this.userData.licenseInfo.cm && this.isCMEnabled);
+        this.moduleAccessMap.set('DM', this.hasModuleAccess('DM') && isNotSFE && this.userData.licenseInfo.dm && this.isDMEnabled);
+        this.moduleAccessMap.set('FME', this.hasModuleAccess('FME') && isNotSFE && this.userData.licenseInfo.fme && this.isFMEEnabled);
+        this.moduleAccessMap.set('IP', this.hasModuleAccess('IP') && isNotSFE && this.userData.licenseInfo.ip && this.isIPEnabled);
+        this.moduleAccessMap.set('MD', this.hasModuleAccess('MD') && !this.userData.restrictSupplier);
+        this.moduleAccessMap.set('NC', this.hasModuleAccess('NC') && isNotSFE && this.userData.licenseInfo.nc && this.isNCEnabled);
+        this.moduleAccessMap.set('RI', this.hasModuleAccess('RI') && isNotSFE && this.userData.licenseInfo.ri && this.isRIEnabled);
+        this.moduleAccessMap.set('RSK', this.hasModuleAccess('RSK') && isNotSFE && this.userData.licenseInfo.rsk && this.isRSKEnabled);
+        this.moduleAccessMap.set('SM', this.hasModuleAccess('SM') && isNotSFE && this.userData.licenseInfo.sm);
+        this.moduleAccessMap.set('SN', this.hasModuleAccess('SN') && isNotSFE && this.userData.licenseInfo.sn && this.isSNEnabled);
+        this.moduleAccessMap.set('SPC', this.hasModuleAccess('SPC') && isNotSFE && this.userData.licenseInfo.spc && this.isSPCEnabled);
+        this.moduleAccessMap.set('TCM', this.hasModuleAccess('TCM') && this.userData.licenseInfo.tcm && this.isTCMEnabled && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu != 'T');
+        this.moduleAccessMap.set('TM', this.hasModuleAccess('TM') && isNotSFE && this.userData.licenseInfo.tm && this.isTMEnabled);
+    }
+
+    hasModuleAccess(moduleName: string): boolean {
         if (this.vari) {
             let availableMenuItems = [];
             switch (moduleName) {
@@ -3301,7 +3329,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnLogEvents5') && this.userData.licenseInfo.fleetManagement,
+                                        "isVisible":  this.userCanViewPage('SNfrmSnLogEvents5'),
                                         "name":       lang.LOG_EVENTS,
                                         "url":        "app.logevents.logeventsquery",
                                         "parentName": "app.logevents",
@@ -3317,7 +3345,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147') && this.userData.licenseInfo.fleetManagement,
+                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147'),
                                         "name":       lang.MTBF_REPORTING,
                                         "url":        "app.snreports.mtbfreporting",
                                         "parentName": "app.snreports",
@@ -3368,7 +3396,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214') && this.userData.licenseInfo.fleetManagement,
+                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214'),
                                         "name":       lang.EVENTS,
                                         "url":        "app.codemaintenance.events.eventsquery",
                                         "parentName": "app.codemaintenance.events",

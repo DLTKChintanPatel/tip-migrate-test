@@ -20,4 +20,5 @@ export interface TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO {
     manufactureDate?: string;
     newRemainingContainerQty?: number;
     remainingContainerQtyUpdate?: number;
+	massReasonForAdjustmentOfContainerQty?: string;
 }

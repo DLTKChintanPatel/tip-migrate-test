@@ -270,11 +270,11 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(request.getFirstname())) {
-            query.setParameter("firstname", request.getFirstname());
+            query.setParameter("firstname", request.getFirstname().trim());
         }
 
         if (!isNullorEmpty(request.getLastname())) {
-            query.setParameter("lastname", request.getLastname());
+            query.setParameter("lastname", request.getLastname().trim());
         }
 
         if (!isNullorEmpty(request.getDepartmentNumber())) {
@@ -1748,7 +1748,7 @@ public class AccessControlDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT LOGINID \n");
-        sql.append(" FROM AC_IDS_BUM ");
+        sql.append(" FROM AC_IDS_BUM").append(getNolockString()).append("\n");
         sql.append(" WHERE (SUPERVISOR = :loginid) ");
         sql.append(" AND (ALLOW_BU_ACCESS = 'T') ");
 

@@ -579,12 +579,10 @@ public class GSerialAssignDAO extends BaseDAO {
     }
 
     public List<GSerialAssign> getGSerialAssignRecordByPk(List<Long> GSerialAssignPks){
-        logger.error("TWJ-8760: Starting  getGSerialAssignRecordByPk ");
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "GSerialAssignPk", GSerialAssignPks));
         List<GSerialAssign> record = queryList(GSerialAssign.class, conditions, session);
-        logger.error("TWJ-8760: End of getGSerialAssignRecordByPk ");
         return record;
     }
     
@@ -994,7 +992,7 @@ public class GSerialAssignDAO extends BaseDAO {
     public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
                                     String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
                                     String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
-                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess, String workShift, String engineering, String manufacturing, String phantom, String groupNumber ){
+                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess, String workShift, String engineering, String manufacturing, String phantom, String groupNumber, String nextWorkCenter ){
         
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
@@ -1030,7 +1028,8 @@ public class GSerialAssignDAO extends BaseDAO {
                     "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
                     "             AS PRIORITY, \n" +
                     "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER,\n" +
-                    "       WOS.STEP_SN \n"+
+                    "       WOS.STEP_SN, \n"+
+                    "       SN_TRANS_HIST.NEXT_WORK_CENTER \n" +
                     "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
         if(!isNullorEmpty(toolNumber)){
@@ -1045,7 +1044,7 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append(" LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
                     "            ON SN_TRANS_HIST.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
                 "                   AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n");
-        sql.append("    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS\n"
+        sql.append("    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS "+getNolockString()+"\n"
                 + "          ON SN_TRANS_HIST.WORK_ORDER = WOS.WORK_ORDER\n"
                 + "          AND SN_TRANS_HIST.OPERATION = WOS.OPERATION_CODE\n"
                 + "          AND SN_TRANS_HIST.STEP_ORDER = WOS.STEP_ORDER\n"
@@ -1053,7 +1052,7 @@ public class GSerialAssignDAO extends BaseDAO {
                 + "          LEFT JOIN SFE_WORK_ORDER_GROUPS\n"
                 + "          ON  (SFE_WORK_ORDER_GROUPS.SNSN = (\n"
                 + "                  SELECT MIN(STEP_SN)\n"
-                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B\n"
+                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B "+getNolockString()+"\n"
                 + "                  WHERE WOS.WORK_ORDER = WOS_B.WORK_ORDER\n"
                 + "                  AND WOS.OPERATION_CODE = WOS_B.OPERATION_CODE\n"
                 + "                  AND WOS.STEP_ORDER = WOS_B.STEP_ORDER\n"
@@ -1356,6 +1355,14 @@ public class GSerialAssignDAO extends BaseDAO {
                 sql.append(" AND (SN_TRANS_HIST.NCNUMBER = :ncNumber) \n");
             }
         }
+        if(!isNullorEmpty(nextWorkCenter)){
+            if(nextWorkCenter.contains("%") || nextWorkCenter.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.NEXT_WORK_CENTER like :nextWorkCenter) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.NEXT_WORK_CENTER = :nextWorkCenter) \n");
+            }
+        }
         sql.append("ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
                     "         SN_TRANS_HIST.PART_NUMBER,\n" +
                     "         SN_TRANS_HIST.OPDATETIME \n");
@@ -1514,6 +1521,9 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         if(!isNullorEmpty(ncNumber)) {
             query.setParameter("ncNumber", ncNumber);
+        }
+        if(!isNullorEmpty(nextWorkCenter)){
+            query.setParameter("nextWorkCenter", nextWorkCenter);
         }
 
         List<Object[]> qlist = query.list();

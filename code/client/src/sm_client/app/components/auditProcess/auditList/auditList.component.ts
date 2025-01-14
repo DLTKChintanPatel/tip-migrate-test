@@ -24,6 +24,7 @@ import { firstValueFrom } from '../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { ColumnMappingUtil, ColumnMetadata } from '../../tipBasicComponents/grid/columnMappingUtil.util';
 
 @Component({
     selector: 'audit-list',
@@ -54,6 +55,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     isExporting: boolean = false;
     lastSelectedRow: any;
+    firstQuery: boolean = true;
    
     constructor(private auditListService: AuditListService, 
             public auditProcessService: AuditProcessService, 
@@ -363,11 +365,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
         this.domain.currentAuditRecordIndex = 0;
         this.domain.lastQuery = params;
+        this.firstQuery = true;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         if (params) {
             this.customStore = new CustomStore({
                 "key": "amsn",
                 "load": (loadOptions) => {
+                    const self = this;
                      let map = new Map<string, string>();
                         [
                             'filter',
@@ -387,7 +391,22 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                             'userData',
                             'isExport',
                         ].forEach(function (i) {
-                            const optionValue = loadOptions[i as keyof LoadOptions];
+                            let optionValue = loadOptions[i as keyof LoadOptions];
+                            if (i === 'sort' && Array.isArray(optionValue)) {
+                                optionValue = optionValue.map((sortOption: { selector: string; desc?: boolean }) => {
+                                    if (sortOption.selector.startsWith('additionalFields')) {
+                                        const newSelector = ColumnMappingUtil.getMapping(sortOption.selector);
+                                        if (newSelector && newSelector.name &&  typeof newSelector.name === 'string') { 
+                                            sortOption.selector = newSelector.name;
+                                        }
+                                    }
+                                    return sortOption;
+                                });
+                            }
+
+                            if (i === 'filter' && Array.isArray(optionValue)) {
+                                optionValue = self.replaceFilterSelectors(optionValue);
+                            }
                             if (i in loadOptions && !isNullOrEmpty(optionValue)) {
                                  map.set(i, JSON.stringify(optionValue));
                             }
@@ -400,7 +419,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                         if(plainObject){
                             params.loadOptions = plainObject;
                             this.domain.loadOptions = plainObject; 
-                        }                  
+                        }                
                         if(this.isExporting ){
                             params.exportingData = true;
                         }else{
@@ -426,6 +445,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                                 this.domain.setQuery(params);
                                 this.domain.auditListGridData = data.auditResponseDTO;
                                 this.domain.currentGridResults = this.domain.auditListGridData;
+
+                                if (this.firstQuery) {
+                                    this.loadPivotGrid = true;
+                                    this.buildAdditionalGridColumns();
+                                    this.updatePivotDataSource();
+                                    this.setPivotGridConfig();
+                                    this.firstQuery = false;
+                                }
                                
                                 this.mapSource =   new DataSource({
                                     "store":    this.domain.auditListGridData,
@@ -463,14 +490,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     
                 }
             });
-             setTimeout(() => {
-                if (this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
-                    this.loadPivotGrid = true;
-                    this.buildAdditionalGridColumns();
-                    this.setPivotGridConfig();
-                    this.setPivotGridConfig();
-                }
-            }, 100);
         }
     }
 
@@ -535,6 +554,26 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             }
 
             return null;
+        });
+    }
+
+    replaceFilterSelectors(filterArray: any[]){
+        return filterArray.map((item) => {
+            if (Array.isArray(item)) {
+                if (typeof item[0] === 'string' && item[0].startsWith('additionalFields')) {
+                    const newSelector = ColumnMappingUtil.getMapping(item[0]);
+                    if (newSelector && newSelector.name &&  typeof newSelector.name === 'string') {
+                        item[0] = newSelector.name;
+                        if(newSelector.type === 'datetime'){
+                            const unixTimestamp = item[2]; 
+                            const dateTime = new Date(unixTimestamp).toISOString().slice(0, 19).replace("T", " ");
+                            item[2] = dateTime;
+                        }
+                    }
+                }
+                return this.replaceFilterSelectors(item);
+            }
+            return item; 
         });
     }
 

@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -342,10 +343,17 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<Nonconform> getNonconformance(Session session, List<Long> ncsnList, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.IN, "ncsn", ncsnList));
-        return queryList(Nonconform.class, conditions, session);
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT NONCONFORM.* FROM NONCONFORM  \n");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" AND ( \n");
+        sql.append(getInClause("ncsn", ncsnList));
+        sql.append(") \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(Nonconform.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        List<Nonconform> nonconformList = query.list();
+        return nonconformList;
     }
     
     public Nonconform getNonconformance(Session session, long ncsn, String businessUnit) {
@@ -2282,7 +2290,7 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
-        sql.append(" from G_WORK_ORDER_OPERATION_STEPS gwoos ");
+        sql.append(" from G_WORK_ORDER_OPERATION_STEPS gwoos " + getNolockString());
         sql.append(" where gwoos.WORK_ORDER = :WORK_ORDER ");
         sql.append(" and gwoos.BUSINESS_UNIT = :BUSINESS_UNIT ");
         sql.append(" and gwoos.OPERATION_CODE = :OPERATION_CODE ");
@@ -2290,7 +2298,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" and gwoos.STEP_ORDER_SUB = :STEP_ORDER_SUB ");
         sql.append(" and gwoos.STEP_SN in ( \n");
         sql.append(" SELECT MAX(STEP_SN) \n");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
         sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
@@ -4133,18 +4141,18 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
-                + " FROM NONCONFORM nc \n"
-                + " LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
-                + " LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
-                + " LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+        sb.append(" SELECT DISTINCT " + getJoinNcWithCase(joinNc) + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
+                + " FROM NONCONFORM nc" + getNoLockWithNewLine()
+                + " LEFT JOIN NCLINE_D lnd" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n"
+                + " LEFT JOIN NCLINE ln" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n"
+                + " LEFT JOIN " + groupTable + " de" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
         
         //allow blank groups 
         if(req.isShowBlank()== false){
-            sb.append("and " + joinNc + " IS NOT NULL \n");
+            sb.append("and (" + joinNc + " IS NOT NULL AND " + joinNc + " <> '') \n");
         }
  
         //add in query fields for nonconform table
@@ -4159,7 +4167,7 @@ public class NonconformanceDAO extends BaseDAO {
         sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         
-        sb.append(" GROUP BY " + joinNc + ", de." + groupDesc + " \n" 
+        sb.append(" GROUP BY " + getJoinNcWithCase(joinNc) + ", de." + groupDesc + " \n"
                 + " HAVING COUNT( * ) > :minPareto \n" 
                 + " ORDER BY groupCount DESC \n" );
 
@@ -4188,7 +4196,13 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    
+    private String getJoinNcWithCase(String joinNc) {
+        return    " CASE \n"
+                + "     WHEN " + joinNc + " IS NULL OR " + joinNc + " = '' THEN '' \n"
+                + "     ELSE " + joinNc + " \n"
+                + " END \n";
+    }
+
     public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList, boolean activeBySiteCode){
         List<NcParetoListDTO> response = new ArrayList<>();
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
@@ -4196,10 +4210,10 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT DISTINCT nc.NCNUMBER, nc.NC_STATUS, nc.NC_DATE_CREAT, nc.NC_SUMMARY, nc.NCSN \n"
-                + " FROM NONCONFORM nc \n"
-                + " LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
-                + " LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
-                + " LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
+                + " FROM NONCONFORM nc" + getNoLockWithNewLine()
+                + " LEFT JOIN NCLINE_D lnd" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n"
+                + " LEFT JOIN NCLINE ln" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n"
+                + " LEFT JOIN " + groupTable + " de" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
@@ -4207,7 +4221,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(!isNullorEmpty(group)){
            sb.append(" and " + joinNc + " = :group \n" );
         } else {
-            sb.append(" and " + joinNc + " IS NULL \n" );
+            sb.append(" and (" + joinNc + " IS NULL OR " + joinNc + " = '') \n");
         }
                 
         
@@ -4780,9 +4794,11 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         boolean showGroupInfo = groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
         String joiNc = (", " + groupByMap.get("joinNc"));
-        sb.append(" SELECT aging.BEFORE_STAT beforeStatus, aging.AFTER_STAT afterStatus, \n"
-                + " COUNT(*) statusChangeQty, SUM(aging.DELAY_MIN) / 60.0 dailyTimeHours, \n"
-                + "AVG(aging.DELAY_MIN) / 60.0 averageHoursDelay, AVG(aging.DELAY_MIN) / 480.0 averageDaysDelay \n");
+        sb.append("""
+                SELECT aging.BEFORE_STAT beforeStatus, aging.AFTER_STAT afterStatus,
+                COUNT(*) statusChangeQty, SUM(aging.DELAY_MIN) / 60.0 dailyTimeHours,
+                AVG(aging.DELAY_MIN) / 60.0 averageHoursDelay, AVG(aging.DELAY_MIN) / 480.0 averageDaysDelay
+                """);
         if("aging.BEFORE_STAT".equals(groupByMap.get("joinNc"))) {
             joiNc = "";
         }
@@ -4802,8 +4818,10 @@ public class NonconformanceDAO extends BaseDAO {
         if(showGroupInfo) {
             sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
         }
-        sb.append(" FROM NONCONFORM nc INNER JOIN NC_AGING aging ON nc.ncsn = aging.ncsn \n"
-                + "INNER JOIN NC_TYPE ncType ON nc.NC_TYPE = ncType.TYPE_CODE \n");
+        sb.append("""
+                FROM NONCONFORM nc INNER JOIN NC_AGING aging ON nc.ncsn = aging.ncsn AND nc.BUSINESS_UNIT = aging.BUSINESS_UNIT
+                INNER JOIN NC_TYPE ncType ON nc.NC_TYPE = ncType.TYPE_CODE AND ncType.BUSINESS_UNIT IN (:businessUnits)
+                """);
         
         if(showGroupInfo) {
             sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " grp ON " + groupByMap.get("joinNc") + " = grp." + groupByMap.get("joinGroup")
@@ -5715,7 +5733,7 @@ public class NonconformanceDAO extends BaseDAO {
         
         query.append("	FROM \n" +
                     "	 NONCONFORM LEFT JOIN " + groupMap.get("groupTable") + " ON  \n" +
-                    "	(" + groupMap.get("joinNc") + "=" + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + ")\n" +
+                    "	(" + groupMap.get("joinNc") + "=" + groupMap.get("groupTable") + "." + groupMap.get("joinGroup") + ")\n" +
                     "	 AND (" + groupMap.get("groupTable") + ".BUSINESS_UNIT IN (:businessUnits) ) ");
         
         if(request.isWithLineAndDesc()){

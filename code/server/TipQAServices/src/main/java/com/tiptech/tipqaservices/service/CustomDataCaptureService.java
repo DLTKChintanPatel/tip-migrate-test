@@ -676,6 +676,10 @@ public class CustomDataCaptureService {
             qType = "CM";
             getTypeField(session, qType, field, opGroup);
         }
+        if ("T".equals(elem.getAppliesToCM()) && "RSK".equals(module)) {
+            qType = "RSK";
+            getTypeField(session, qType, field, opGroup);
+        }
     }
 
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
@@ -833,7 +837,6 @@ public class CustomDataCaptureService {
     }
 
     public GetCustomElementsInBatchResponseDTO getCustomElementsInBatch(GetCustomElementsInBatchRequestDTO request) throws SQLException {
-        LOGGER.error("TWJ-8760: Starting getCustomElementsInBatch  ");
         GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
         List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
         List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
@@ -844,12 +847,10 @@ public class CustomDataCaptureService {
             }
         }
         response.setResponseDTOList(responseDTOS);
-        LOGGER.error("TWJ-8760: End of getCustomElementsInBatch " + response);
         return response;
     }
 
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
-        LOGGER.error("TWJ-8760: Starting getElementsByCustomRecord  ");
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
         if (session != null) {
@@ -966,7 +967,6 @@ public class CustomDataCaptureService {
         response.setgUiRecordsToElements(recordsToElements);
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
-        LOGGER.error("TWJ-8760: End of getElementsByCustomRecord ");
         return response;
     }
 
@@ -1128,7 +1128,6 @@ public class CustomDataCaptureService {
 
 
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
-        LOGGER.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
         List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, request.getrStatus());
@@ -1137,7 +1136,6 @@ public class CustomDataCaptureService {
             response.setAssetCustomData(availableRecordAssetData);
         }
         response.setCustomElementsData(savedData);
-        LOGGER.error("TWJ-8760: End of getSnCustomElementsDataAll ");
         return response;
     }
 
@@ -1227,7 +1225,7 @@ public class CustomDataCaptureService {
         RiCustomDataGetResponseDTO response = new RiCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
-            List<RiCustomData> savedData = customElementDao.getRiCustomElementsData(request.getRisn(), elementIdList, request.getBusinessUnit());
+            List<RiCustomData> savedData = customElementDao.getRiCustomElementsData(request.getRisn(), elementIdList, request.getBusinessUnit(), request.getScreenName());
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -1570,8 +1568,9 @@ public class CustomDataCaptureService {
     public CustomElementSaveResponseDTO saveRiCustomData(RiCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
-        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
-            success = this.saveRiCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getRisn(), req.getBusinessUnit());
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
+            success = this.saveRiCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getRisn(),
+                    req.getScreenName(), req.getBusinessUnit());
         }
         response.setSuccess(success);
         return response;
@@ -2478,10 +2477,10 @@ public class CustomDataCaptureService {
         return success;
     }
 
-    public boolean saveRiCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long risn, String businessUnit) throws Exception {
+    public boolean saveRiCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long risn, String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
-            RiCustomData customDataOld = customElementDao.getAlreadyRiSavedDataForElement(elementData.getElementId(), risn, businessUnit);
+            RiCustomData customDataOld = customElementDao.getAlreadyRiSavedDataForElement(elementData.getElementId(), risn, businessUnit, screenName);
             RiCustomData customData = new RiCustomData();
             if(customDataOld != null) {
                 if((StringHelper.isNullorEmpty(customDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : customDataOld.getTextValue().equals(elementData.getTextValue()))
@@ -2499,16 +2498,18 @@ public class CustomDataCaptureService {
                 BeanUtils.copyProperties(customDataOld, customData);
                 customData.setRiCustomDataPk(0);
                 customData.setRevision(customData.getRevision() + 1);
+                customData.setScreenName(screenName);
             } else {
                 customData.setRevision(1);
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setBusinessUnit(businessUnit);
+                customData.setScreenName(screenName);
                 customData.setRisn(risn);
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
-                long mtsn = memoService.saveMemo("RI", businessUnit, elementData.getMemoText(), customData.getTextMtsn());
+                long mtsn = memoService.saveMemo("RI", businessUnit, elementData.getMemoText(), 0l);
                 customData.setTextMtsn(mtsn);
             } else {
                 customData.setTextMtsn(elementData.getTextMtsn());

@@ -232,7 +232,7 @@ public class SerialNumberRangeService {
                 }
             }
         }
-        if (isSuccessful && req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) {
+        if (isSuccessful && ( isNull(req.getQuantity()) || (req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) )) {
             errMessage = "SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY";
             messageCode = 0;
             messageText = errMessage;
@@ -325,6 +325,21 @@ public class SerialNumberRangeService {
                 errMessage = "SN_MET_ENDING_SN_THRESHOLD";
             }
         }
+
+        if (isSuccessful) {
+            for (String serial : serials) {
+                if (serial.length() > 40) {
+                    errMessage = "SERIAL_IS_TOO_LONG";
+                    messageCode = 0;
+                    messageText = errMessage;
+                    errorSerial = serial;
+                    errorPattern = null;
+                    isSuccessful = false;
+                    break;
+                }
+            }
+        }
+
 
         if ( isSuccessful ) {
             responseDTO.setSerialNumbers( serials );
@@ -464,10 +479,10 @@ public class SerialNumberRangeService {
                 return serials;
             }
 
-            String lastSn = serials.get( serials.size() - 1 );
-            if (!isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
+            String lastSn = serials.get(serials.size() - 1);
+            if (!isNullorEmpty(endingSn) && !lastSn.equals(endingSn)) {
                 isSuccessful = false;
-                if ( serials.size() == 1000) {
+                if (serials.size() == 1000) {
                     errMessage = "START_END_SERIAL_INVALID";
                     messageCode = 0;
                 } else {
@@ -477,6 +492,7 @@ public class SerialNumberRangeService {
                 }
                 serials.clear();
             }
+
         }
 
         return serials;
@@ -582,14 +598,15 @@ public class SerialNumberRangeService {
                 return serials;
             }
 
-            String lastSn = serials.get( serials.size() - 1 );
-            if ( !isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
+            String lastSn = serials.get(serials.size() - 1);
+            if (!isNullorEmpty(endingSn) && !lastSn.equals(endingSn)) {
                 serials.clear();
                 isSuccessful = false;
                 messageCode = 1;
                 messageText = lastSn;
                 errMessage = "Ending Serial Number does not match expected value of " + lastSn;
             }
+
         }
 
         return serials;
@@ -857,6 +874,7 @@ public class SerialNumberRangeService {
                     response.removeAll(duplicateSerials);
                 }
             }
+
             if (startingQuantity > 0) {
                 if (response.size() == startingQuantity) {
                     quantityReached = true;

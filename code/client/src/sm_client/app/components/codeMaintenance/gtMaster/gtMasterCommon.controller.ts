@@ -529,8 +529,13 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified(this);
     }
 
     getAttachmentSettings() {
@@ -759,7 +764,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                             this.customElementData[elementIdList[i]] = "";
                             break;
                         case 'date':
-                        case 'datetime':
                             this.customElementData[elementIdList[i]] = "";
                             break;
                         case 'timeControlled':

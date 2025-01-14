@@ -199,7 +199,7 @@
                     <hr class="sqm-hr">
                     <div class="equal-margin">
                         <label attr.title="{{vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" >{{vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
-                        <select id='supplierCategoryDropdown2' [(ngModel)]="srCertFromSmPn" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:10')">
+                        <select id='supplierCategoryDropdown2' class="form-control" [(ngModel)]="srCertFromSmPn" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:10')">
                             <option *ngFor="let item of certValue | keyvalue" [ngValue]="item.key">{{item.value}}</option>
                         </select>
                     </div>

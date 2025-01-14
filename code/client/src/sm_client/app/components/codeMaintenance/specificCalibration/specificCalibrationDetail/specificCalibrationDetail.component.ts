@@ -535,7 +535,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = this.domain.modifiedCritRecord || this.isDataModified ? false : true;
-        if ( this.domain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.domain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) || !this.domain.queryActiveRecords ) {
             this.isScreenReadOnly = true;this.preloadQtyType = true;
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;

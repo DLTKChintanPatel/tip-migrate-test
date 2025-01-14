@@ -522,7 +522,7 @@ public class SchedulerService {
     private Long getValueForFreeformConfig(GDashboardConfigWeb request, List<Object[]> response, List<Long> columnList) {
         Long value = null;
         try {
-            value = gDashboardConfigWebDAO.getAggregateValue(TipUtils.clobToString(request.getQuery()), null);
+            value = gDashboardConfigWebDAO.getAggregateValue(TipUtils.clobToStringWithNewLine(request.getQuery()), null);
 
             if (StringHelper.isNullorEmpty(request.getDrillDownTable())) {
                 response = null;

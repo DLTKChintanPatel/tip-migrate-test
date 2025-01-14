@@ -25,6 +25,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.criteria.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,9 +48,9 @@ public class ToolDAO extends BaseDAO {
         return gtMaster;        
     }
     
-    public GtStatus getToolStatus(String gtStatusCode, String businessUnit) {
+    public GtStatus getToolStatus(String gtStatusCode, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "gtStatusCode", gtStatusCode));
         GtStatus gtStatus = querySingle(GtStatus.class, conditions);
         return gtStatus;  
@@ -189,7 +190,28 @@ public class ToolDAO extends BaseDAO {
 
         session.saveOrUpdate(gtMasterUsage);
        
-    } 
+    }
+
+    public void saveGtMaserUsageList(List<GtMasterUsage> gtMasterUsageList) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for (GtMasterUsage gtMasterUsage : gtMasterUsageList) {
+                saveGtMasterUsage(session, gtMasterUsage);
+            }
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
     
     public void saveGtMaster(GtMaster gtMaster) throws Exception {
         Transaction tx = null;

@@ -188,6 +188,7 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
             "lockPlannerFld":              "F",
             "lockProgramFld":              "F",
             "lockCustomerNumber":          "F",
+            "lockCustomerName":            "F",
             "lockPoLineFld":               "F",
             "lockSiteCode":                "F",
             "lockBuyerFld":                "F",
@@ -197,6 +198,7 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
             "contractValidate":            'O',
             "projectValidate":             'O',
             "customerNumberValidate":      'O',
+            "customerNameValidate":        'O',
             "programValidate":             'O',
             "ownerValidate":               'O',
             "businessUnit":                userData.businessUnit,
@@ -385,6 +387,7 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
             "useRskTypeToCaTypeRel":       "F",
             "limitTaskPlanComplete":       'N',
             "usingCaTrace":                "F",
+            "requireCommentOnDateExtended":"F",
         };
     }
 }

@@ -54,6 +54,7 @@ import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGrou
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { GProcessCodeResponseDTO } from "../../common/dataservice/dto/gProcessCodeResponseDTO.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
+import { populateCustomerName } from "../../utils/customerUtils";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -785,7 +786,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
                 this.setIpInspectMessage( errorMsg );
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(()=> {
                         this.warningClickOk();
                     });
@@ -1425,7 +1426,8 @@ export class IpInspectCommonController extends BaseComponentController {
         let promises = [];
         this.ipInspectGridData = [];
         this.ncGridData = [];
-        let ncStatus = showLimitedRecord ? null : 'CLS';
+        let ncStatus = null;
+        let serialList = this.domain.inspectDetails.serialList?.map(item => item.serialNum);
         let partNumber = null;
         if (this.newRec && this.newRec.partNumber) {
             partNumber = this.newRec.partNumber;
@@ -1446,7 +1448,7 @@ export class IpInspectCommonController extends BaseComponentController {
             promises.push(prom);
         }
         if ( this.displayNCList ) {
-            let prom = firstValueFrom(this.ipInspectService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus )).then( data => {
+            let prom = firstValueFrom(this.ipInspectService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus, serialList)).then( data => {
                 this.ncGridData = data.nonconformanceList;
                 $log.info("ncGridData", this.ncGridData);
             });
@@ -1928,13 +1930,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
     getIPType(findType: string): IpType {
-        for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
-            let ipType = this.domain.ipTypes[i];
-            if ( ipType.typeCode === findType ) {
-                return ipType;
-            }
-        }
-        return null;
+        return this.domain.ipTypes.find(ipType => ipType.typeCode === findType);
     }
 
     doSkipLot() {
@@ -2528,6 +2524,21 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":     this.newRec,
                 "bindValue":      "customerNumber",
                 "ngClickEvent":   this.openCustomerFind.bind(this),
+                "ngBlurEvent":    () => populateCustomerName(this.newRec, this.angularDataService),
+            
+            },
+            {
+                "id":               "customerName",
+                "maxlength":        80,
+                "elementType":      "mixedcasesearchableinputnouserentry",
+                "displayLabelID":   "CUSTOMER_NAME",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSource":       this.newRec, 
+                "bindValue":        "customerName",
+                "ngClickEvent":     this.openCustomerFind.bind(this),
             
             },
             {
@@ -2875,20 +2886,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     iptypeChange () {
         this.headerText();
-        if ( this.iptypeSetFlag && this.newRec.iptype != 'F' && this.myType.notifyFai === 'T' ) {
-            // this is now shown in the banner of the faiCheckAdjust() method server call is needed to Tell if FAI is needed
-            // let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.newRec.partNumber );
-            // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            //     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-            //         this.newRec.iptype = 'F';
-            //         this.headerText ();
-            //     } else {
-            //         this.domain.ipDto.faiIpsn = null;
-            //         this.domain.focusId = "iptype";
-            //         this.doFocus();
-            //     }
-            // });
-        } else if ( this.iptypeSetFlag && this.newRec.iptype != 'F' ) {
+        if ( this.iptypeSetFlag && this.newRec.iptype != 'F' ) {
             this.domain.ipDto.faiIpsn = null;
         }
     }
@@ -3484,8 +3482,7 @@ export class IpInspectCommonController extends BaseComponentController {
             }
 
             if ( isProcessCodeExist ) {
-                this.setIpInspectMessage( this.vari[0].DUPLICATE_PROCESS_CODE );
-                this.tipSharedService.messageDialogBoxService.show(this.getIpInspectMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox("DUPLICATE_PROCESS_CODE", this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 for ( let i = 0;i < selectedProcessCodeRows.length;i++ ) {
                     let element = {
@@ -4199,9 +4196,11 @@ export class IpInspectCommonController extends BaseComponentController {
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent): void {
         if (selectedRows && selectedRows.length > 0) {
             if (this.domain.eventScope == "ipCreateModal") {
-                this.newRec.customerNumber = selectedRows[0].customer;;
+                this.newRec.customerNumber = selectedRows[0].customer;
+                this.newRec.customerName = selectedRows[0].customerName;
             } else {
-                this.domain.inspectDetails.ipRec.customerNumber = selectedRows[0].customer;;
+                this.domain.inspectDetails.ipRec.customerNumber = selectedRows[0].customer;
+                this.domain.inspectDetails.ipRec.customerName = selectedRows[0].customerName;
                 this.valChanged();
             }
         }

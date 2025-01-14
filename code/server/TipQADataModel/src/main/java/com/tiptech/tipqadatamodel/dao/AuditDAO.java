@@ -69,6 +69,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -96,6 +97,11 @@ import static java.util.Objects.isNull;
 @Repository(value = "AuditDAO")
 @Transactional
 public class AuditDAO extends BaseDAO{
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
 
     private static enum AuditListCoulmns {
         supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER")),
@@ -160,6 +166,7 @@ public class AuditDAO extends BaseDAO{
             }
             return null;
         }
+
     }
     
     final static Logger logger = LogManager.getLogger(AuditDAO.class);
@@ -1152,6 +1159,10 @@ public class AuditDAO extends BaseDAO{
         String filterString = "";
         String lockString = "";
         String currentDate = "";
+        if(selects != null && selects.size() > 0){
+            updateEnumWithCustomFields(selects);
+        }
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             lockString = "WITH (NOLOCK)";
             currentDate = "GETDATE()";
@@ -1577,10 +1588,14 @@ public class AuditDAO extends BaseDAO{
             sql.append("ORDER BY PR.AMSN");
         }else if(!sortSelector.isEmpty()){
             Map<String, String> columnInfo = AuditListCoulmns.getMappedColumn(sortSelector);
-
-            if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
+            if(columnInfo == null){
+                columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+            }
+            if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2") && !columnInfo.containsKey("aliasName1"))
             {
                 sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
+            }else if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2") && columnInfo.containsKey("aliasName1")){
+                sql.append("ORDER BY PR."+columnInfo.get("aliasName1")+" "+sortOrder);
             }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
                     (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
                 if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
@@ -1697,14 +1712,13 @@ public class AuditDAO extends BaseDAO{
             int i = 49;
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if ( selects.size() > 0 ) {
-
+            if (!selects.isEmpty()) {
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[i]);
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], businessUnitList.get(0)));
                     addFields.add(data);
                 }
             }
@@ -1722,7 +1736,7 @@ public class AuditDAO extends BaseDAO{
 
     public String parseFilterOptionsToSqlString (JsonNode filterOptions){
 
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  paginationUtilDAO.isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
             StringBuilder dbColumnInfo1 = new StringBuilder();
             StringBuilder baseResultInfo = new StringBuilder();
@@ -1732,7 +1746,9 @@ public class AuditDAO extends BaseDAO{
             String[] splitValue = null;
 
             Map<String, String> mappedColumn = AuditListCoulmns.getMappedColumn(column);
-
+            if(mappedColumn == null){
+                mappedColumn = DynamicColumnManager.getDynamicColumnProperties(column);
+            }
 
             if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
 
@@ -1771,7 +1787,7 @@ public class AuditDAO extends BaseDAO{
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
-            if (element.isTextual() && isLogicalOperator(element.asText())) {
+            if (element.isTextual() && paginationUtilDAO.isLogicalOperator(element.asText())) {
                 // Logical operator (and/or)
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
@@ -1783,13 +1799,13 @@ public class AuditDAO extends BaseDAO{
         return filterString.toString();
     }
 
-    private static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
-    }
-
-    private static boolean isLogicalOperator(String operator) {
-        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
-    }
+//    private static boolean isComparisonOperator(String operator) {
+//        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+//    }
+//
+//    private static boolean isLogicalOperator(String operator) {
+//        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+//    }
     
     public List<AmResult> getSavedCriteriaList(long amSn, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
@@ -2616,7 +2632,7 @@ public class AuditDAO extends BaseDAO{
             sql.append(" ORDER BY AM_RECORD.AMSN\n");
            
             Session session = sessionFactory.getCurrentSession();
-            System.out.println(sql.toString());
+
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(!isNull(request.getAmSn()) && request.getAmSn() != 0){
                 query.setParameter("amSn", request.getAmSn());
@@ -5049,4 +5065,21 @@ public class AuditDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(AmTypeToPfCodeRel.class, conditions);
     }
+
+    public void updateEnumWithCustomFields(List<SelectDTO> customFieldsAM){
+        for(SelectDTO entry: customFieldsAM){
+            System.out.println("entry getDbField"+entry.getDbField());
+            String[] dbProperties = entry.getDbField().split("\\.");
+            System.out.println("entry dbProperties"+dbProperties[0]);
+            System.out.println("entry dbProperties"+dbProperties[1]);
+            if(dbProperties.length == 2) {
+                String dbField = dbProperties[0];
+                String dbColumn = dbProperties[1];
+                DynamicColumnManager.addDynamicColumn(entry.getDisplayKey(), Map.of("dbName", dbField, "columnName1", dbColumn, "aliasName1", entry.getSelectAs()));
+            }
+        }
+
+    }
+
+
 }

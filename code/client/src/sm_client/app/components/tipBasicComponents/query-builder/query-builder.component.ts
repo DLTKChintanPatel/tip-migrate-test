@@ -1288,7 +1288,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
-                element.dataSource[element.bindValue] = "";
+                if (["date", "doubledate"].includes(op.valueType)) {
+                    element.dataSource[element.bindValue] = null;
+                } else {
+                    element.dataSource[element.bindValue] = "";
+                }
                 this.setCriteriaElementType(element, op);
                 if (!["date", "number", "doubledate", "doublenumber"].includes(op.valueType)) {
                     switch (op.valueType) {
@@ -2105,8 +2109,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findFormLoad["supplier"] = true;
         this.findFormLoad["siteCode"] = false;
         this.findFormLoad["supplierName"] = false;
+        let params: any = {
+            'mfgOnly':          true,
+            'isMfgReadOnly':    false
+        }
         setTimeout( () => {
-            this.supplierFindFormComponent.showFindForm(this, null, false, this.findElementMulti);
+            this.supplierFindFormComponent.showFindForm(this, this.queryBuilderConfig.queryType == 'GT_PR' ? params : null, false, this.findElementMulti);
         });
     }
 

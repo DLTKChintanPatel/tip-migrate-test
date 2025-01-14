@@ -796,6 +796,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -4941,16 +4942,18 @@ public class CommonCodeMaintService {
     public GtCommCritResponseDTO getCommonCalibration(GtCommCritRequestDTO req) {
         GtCommCritResponseDTO response = new GtCommCritResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtCommCrit> commcrit = gtCommCritDAO.getCommonCalibration(businessUnits, req);
-        List<GtCommCrit> commcritList = new ArrayList<GtCommCrit>();
-        for (GtCommCrit cc : commcrit) {
-            GtCommCrit gtCommCrit = new GtCommCrit();
+        List<GtCommCrit> commcritList = gtCommCritDAO.getCommonCalibration(businessUnits, req);
 
-            copyProperties(cc, gtCommCrit);
-
-            commcritList.add(gtCommCrit);
+        if(commcritList != null && !commcritList.isEmpty()) {
+            response.setGtCommCritList(commcritList);
         }
-        response.setGtCommCritList(commcritList);
+        else if(!isNullorEmpty(req.getCritCode()) && "T".equals(req.getGetInactiveRecord())) {
+            GtCommCritHist critHist = gtCommCritDAO.getCommonCalibrationHistWithMaxRev(businessUnits, req.getCritCode());
+            if(critHist != null) {
+                response.setGtCommCritHistList(List.of(critHist));
+            }
+        }
+
         return response;
     }
 
@@ -4960,17 +4963,10 @@ public class CommonCodeMaintService {
         GtCommCrit gtCommCrit = null;
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         GtCommCrit newGtCommCrit = new GtCommCrit();
-        if (req.isIsNew()) {
+        if (req.isIsNew() || req.getIsReactivating()) {
             if (!isNull(gtCommCrit)) {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
-            }
-            GtCommCritHist critHist = gtCommCritDAO.getCommonCalibrationHist(businessUnits, req.getCritCode());
-            if (!isNull(critHist) && isNullorEmpty(req.getUseHist())) {
-                response.setMessage("USE_COMM_HISTORY");
-                return response;
-            } else if (!isNull(critHist) && !isNullorEmpty(req.getUseHist()) && ("T").equals(req.getUseHist())) {
-                copyProperties(critHist, req);
             }
         } else if (!isNull(gtCommCrit)) {
             BeanUtils.copyProperties(gtCommCrit, newGtCommCrit);
@@ -4978,19 +4974,31 @@ public class CommonCodeMaintService {
             response.setMessage("CRITERIA_RECORD_NOT_FOUND");
             return response;
         }
+
         String[] excluded = {"gtCommCritPk", "businessUnit", "whoModified"};
         copyProperties(req, newGtCommCrit, excluded);
         if (req.isIsNew()) {
             newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
         }
-        newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
+        if(req.getIsReactivating()) {
+            GtCommCritHist hist = gtCommCritDAO.getCommonCalibrationHistWithMaxRev(businessUnits, req.getCritCode());
+            newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
+            newGtCommCrit.setCritRev(hist.getCritRev() + 1);
+        }
+        else {
+            newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
+        }
+
         newGtCommCrit.setCritDate(dateUtils.getCurrentUTCDate());
         newGtCommCrit.setWhoModified(userInfo.getLoginId());
+
         if ("T".equals(req.getIsInstTextRevised())) {
             newGtCommCrit.setInstMtsn(memoService.saveMemo("GT", newGtCommCrit.getBusinessUnit(), req.getInstText(), newGtCommCrit.getInstMtsn()));
         }
         long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
-        gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew(), req.getRequiredToolsList(), memoHistMtsn);
+
+        gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew() || req.getIsReactivating(), req.getRequiredToolsList(), memoHistMtsn);
+
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         response.setCommCrit(gtCommCrit);
         return response;
@@ -5031,7 +5039,8 @@ public class CommonCodeMaintService {
             }
             GtCalCriteriahst critHist = gtCalCriteriaSpecificDAO.getSpecCalibrationHist(businessUnits, req.getCritCode(), req.getToolNum());
             if (!isNull(critHist) && isNullorEmpty(req.getUseHist())) {
-                response.setMessage("USE_COMM_HISTORY");
+                response.setMessage("DEACTIVE_RI_SPEC_CRIT_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             } else if (!isNull(critHist) && !isNullorEmpty(req.getUseHist()) && ("T").equals(req.getUseHist())) {
                 String[] excluded = {"gtCalCriteriaPk"};
@@ -6874,6 +6883,12 @@ public class CommonCodeMaintService {
             responseList.setMessage("INVALID_ASSET_NUMBER");
             return false;
         }
+
+        if (!("T".equals(response.get(0).getCalStandard()))) {
+            responseList.setMessage("ENTER_STANDARD_ASSET_NUMBER");
+            return false;
+        }
+
         if (!response.get(0).getGtype().equals(req.getGtype()) || !response.get(0).getStockRoom().equals(req.getStockRoom())) {
             responseList.setMessage("PLEASE_ENTER_A_VALID_STANDARD_ASSET_NUMBER_FROM_THE_CURRENTLY_SELECTED_STOCK_ROOM_ASSET_TYPE_COMBINATION");
             return false;
@@ -7016,12 +7031,22 @@ public class CommonCodeMaintService {
     public GtCalCriteriaSpecificCalibrationResponseDTO deleteGtSpecificCriteria(GtCalCriteriaSpecificCalibrationRequestDTO req) {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtCalCriteria gtCalCriteria = null;
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
-        if (gtCalCriteria == null) {
-            response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+        if(req.isActive()) {
+            GtCalCriteriahst gtCalCriteriahst = gtCalCriteriaSpecificDAO.getSpecCalibrationHistHighestRevision(businessUnit, req.getCritSn());
+            String[] excludedProperties = {"gtCalCriteriahstPk", "gtCalCriteriaPk"};
+            GtCalCriteria gtCalCriteria = new GtCalCriteria();
+            copyProperties(gtCalCriteriahst, gtCalCriteria, excludedProperties);
+            gtCalCriteria.setCritRev(gtCalCriteria.getCritRev() + 1);
+            gtCalCriteriaSpecificDAO.saveOrUpdate(gtCalCriteria, true, null,
+                    !isNull(gtCalCriteria.getInstMtsn()) ? gtCalCriteria.getInstMtsn() : 0L);
+        } else {
+            GtCalCriteria gtCalCriteria = null;
+            gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
+            if (gtCalCriteria == null) {
+                response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+            }
+            gtCalCriteriaSpecificDAO.deleteGtSpecCriteria(gtCalCriteria);
         }
-        gtCalCriteriaSpecificDAO.deleteGtSpecCriteria(gtCalCriteria);
         copyProperties(req, response);
         return response;
     }
@@ -7512,6 +7537,9 @@ public class CommonCodeMaintService {
         } else {
             GSamplePlans samplePlan = new GSamplePlans();
             copyProperties(request.getSampleMethod(), samplePlan);
+            if(samplePlan.getTipDefault() == null) {
+                samplePlan.setTipDefault("F");
+            }
             gSamplePlanDAO.saveOrUpdate(samplePlan);
             GSamplePlansExt ext = new GSamplePlansExt();
             samplePlan = gSamplePlanDAO.getSamplePlan(samplePlan.getBusinessUnit(), samplePlan.getPlanCode());
@@ -9546,5 +9574,17 @@ public class CommonCodeMaintService {
         GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
         pmRecord.setEscPmDate(assetManagementService.getEscPmDate(pmRecord.getBusinessUnit(), pmRecord, gtType));
         pmRecord.setEscPmLoginid(null);
+    }
+
+    public List<GDllCodes> getDepartmentResponsibleValuesForNcPreDispPopup13(Long popupId, String businessUnit){
+        Optional<GDllCodeTypesDTO> targetCodeType = gDllCodesDAO.getGDllCodeTypes(businessUnit)
+                .stream()
+                .filter(codeType -> codeType.getDllFormSn() == popupId)
+                .findFirst();
+
+        return gDllCodesDAO.getFullGDllCodeList(businessUnit)
+                .stream()
+                .filter(gDllCodes -> gDllCodes.getCodetypeSn() == targetCodeType.get().getCodeTypeSn())
+                .collect(Collectors.toList());
     }
 }

@@ -1,29 +1,21 @@
-// LINT_TAG D372F032B3995B6B29BEA291D4515C2AA7EF933E33857BC810D900140086250A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
-import BaseComponentController from '../../../baseComponent.controller';
-
-
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { LoadLayoutRequestDTO } from '../../../../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { Subject } from 'rxjs';
-import { CreateOperationTimeLapseResponseDTO } from '../../../../common/dataservice/dto/createOperationTimeLapseResponseDTO.model';
 import { OperationTimeLapseData } from '../../../../common/dataservice/domain/operationTimeLapseData.model';
 import { map } from 'rxjs/operators';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
@@ -44,6 +36,8 @@ import {
     AssetFamilyFindFormComponent
 } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { Column } from 'devextreme/ui/data_grid';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 
 
 @Component({
@@ -51,8 +45,6 @@ import { Column } from 'devextreme/ui/data_grid';
     templateUrl: './operationCustomDataCapture.html'
   })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
-    operationCustomDataCaptureService : OperationCustomDataCaptureService;
-    domain : OperationCodeDomain;
     enableCustomDataCapture: boolean;
     dateModified: any;
     whoModified: any;
@@ -79,7 +71,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     originalOperationRecord: any;
     isNew: boolean;
     isFromMfgPlan: boolean;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     clickedElement: any;
     originalCustomDataCaptureView: any;
     customDataCalcGridData: any;
@@ -128,11 +119,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     @ViewChild('recordAssetGroupsGrid') recordAssetGroupsGrid: GridComponent;
     @ViewChild(DataSegmentFindFormComponent) dataSegmentFindForm: DataSegmentFindFormComponent;
     @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
-    receiving: boolean;
-    updating: boolean;
     printLabel: string;
     labelHeader: string;
-   // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
         this.assetNumberFindFormComponent.componentSetter(element);
@@ -143,12 +131,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
 
-    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("operationCustomDataCapture", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, 
+        public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain) {
+        super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     
         super.activate();
-        this.operationCustomDataCaptureService = operationCustomDataCaptureService;
-        this.domain = operationcodedomain;
         let self = this;
         this.enableCustomDataCapture = false;
         this.dateModified = "";
@@ -164,11 +151,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
         this.domain.createNewDisable = false;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.clickedElement = {};
         this.customDataCalcGridData = {};
        
@@ -189,16 +176,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
             self.cancelChanges();
-        });
-
-       // this.deregisterTransitionOnStart();
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (!self.domain.saveDataDisable) {
-                let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-            return super.beforeTransitionStart(transition);
         });
         
         super.activate();
@@ -252,6 +229,20 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
+        }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!lodash.isEqual(this.operationRecord, {})) {
+                if (this.operationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                } else {
+                    if (!objectIsEmpty(this.mdManufacturingPlanDomain) && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
+                        && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
+                    }
+                }
+                this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
+                this.screenIsViewOnly = this.screenIsViewOnly  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
+            }
         }
     }
 
@@ -379,8 +370,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
     }
 
-    saveOperationData() {
-        let d = $.Deferred();
+    saveOperationData(): Promise<void> {
         if (this.operationRecord && this.operationRecord.operationCode) {
             if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
                 this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
@@ -395,7 +385,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     "operationCodeToDefectCodeList":  [],
                     "requiredToolsList":              this.requiredToolsList
                 };
-                return this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params).subscribe(data => {
+                return firstValueFrom(this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params)).then(data => {
                     if (data.message == "NO_DATA_CHANGES") {
                         console.log("No data changes for the operation");
                     } else if ( data.message ) {
@@ -412,12 +402,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     }
                 });
             } else {
-                d.resolve([]);
-                return d.promise;
+                return Promise.resolve();
             }
         } else {
-            d.resolve([]);
-            return d.promise;
+            return Promise.resolve();
         }
     }
 
@@ -749,12 +737,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     initUISortingOptions () {
         this.sortableOptionsCustomDataCaptureView = {
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "stop":        () => {
+            stop: () => {
                 this.dataModified();
-            }
+            },
+            disabled: this.screenIsViewOnly,
         };
     }
 
@@ -1293,27 +1279,25 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             if ( result.message ) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
                 showModal("#warningMess");
-              //  angular.element( '#warningMess' ).modal( 'show' );
             }
         } );
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ( (this.isDataModified || !this.domain.saveDataDisable) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
-                  }
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
-                //this.saveData();
                 break;
         }
         return true;
@@ -1955,7 +1939,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     modifyPrintIcons(): void {
-        if (this.printLabel == 'T') {
+        if (this.screenIsViewOnly) {
+            uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
+        } else if (this.printLabel == 'T') {
             uiLayoutUtils.enableValidationIcons(this.customDataCaptureView);
         } else {
             uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
@@ -1963,4 +1949,3 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
     }
 }
-

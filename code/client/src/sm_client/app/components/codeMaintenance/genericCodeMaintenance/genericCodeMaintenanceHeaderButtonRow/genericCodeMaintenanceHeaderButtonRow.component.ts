@@ -67,7 +67,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     isReactiveDisable() {
-        return this.domain.isViewOnly() || this.checkBusinessUnit();
+        return this.checkBusinessUnit();
     }
 
 	prevRecord() {

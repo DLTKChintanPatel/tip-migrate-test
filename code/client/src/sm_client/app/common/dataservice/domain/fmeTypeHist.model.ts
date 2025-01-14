@@ -89,4 +89,6 @@ export interface FmeTypeHist extends DomainBase {
     failureModeVal?: string;
     usingCaTrace?: string;
     requireCommentOnDateExtended?: string;
+    lockCustomerName?: string;
+    customerNameValidate?: string;
 }

@@ -156,7 +156,7 @@
                 <button id='traceableResultButton21' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowScrap != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('S', 'qtyScrap')"> {{vari[0].SHORT_FORM_SCR}} </button>
                 <button id='traceableResultButton22' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowDestroy != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('D', 'qtyDestroyed')"> {{vari[0].SHORT_FORM_DIT}} </button>
                 <button id='traceableResultButton23' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !openAllowed() || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4.5em" (click)="openTraceable()"> {{vari[0].SHORT_FORM_OPEN}} </button>
-                <button id='traceableResultButton24' type="button" class="btn btn-primary"  ng-if="domain.currentSelectedRI.isSerialized != 'T'" [disabled]="isFromRiUIConfig || !canSplit() || fieldReadOnly || quantityDisabled()" (click)="openSplit()">{{vari[0].SPLIT}}</button>
+                <button id='traceableResultButton24' type="button" class="btn btn-primary"  *ngIf="domain.currentSelectedRI.isSerialized != 'T'" [disabled]="isFromRiUIConfig || !canSplit() || fieldReadOnly || quantityDisabled()" (click)="openSplit()">{{vari[0].SPLIT}}</button>
                 <button id='traceableResultButton25' type="button" class="btn btn-primary" [attr.title]="vari[0].VIEW_SPC_PAST_RESULTS" [disabled]="isFromRiUIConfig" (click)="viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
             </div>
         </div>
@@ -322,7 +322,7 @@
             </div>
             <div class="modal-footer">
                 <button id='traceableResultButton27' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="resetTraceableRiQuantitiesAndActionCode()">{{vari[0].CANCEL}}</button>
-                <button id='traceableResultButton28' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(true)">{{vari[0].OK}}</button>
+                <button id='traceableResultButton28' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(this, true)">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
