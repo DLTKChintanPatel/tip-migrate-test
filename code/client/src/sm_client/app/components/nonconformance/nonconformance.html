@@ -51,17 +51,79 @@
         </h4>
     </div>
     <div class="pull-right" style="display: inline-block;">
-        <button id='nonconformanceButton2' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
-        <button id='nonconformanceButton3' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
-        <button id='nonconformanceButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button id='nonconformanceButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button id='nonconformanceButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button id='nonconformanceButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button id='nonconformanceButton8' class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button id='nonconformanceButton10' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button id='nonconformanceButton11' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button id='nonconformanceButton12' class="btn" title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
-        <button id='nonconformanceButton13' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='lockRecordBtn' 
+			class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
+			[hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" 
+			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
+				<i class="fa fa-lock fa-lg"></i>
+		</button>
+        <button id='lockRecordBtn' 
+			class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+			[hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" 
+			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
+				<i class="fa fa-unlock fa-lg"></i>
+		</button>
+        <button id='navigateToFirstBtn' 
+			class="btn" title="Beginning" 
+			[hidden]="areNavigationButtonsHidden()"
+			[disabled]="!allowPrev()" 
+			(click)="firstRecord()">
+				<i class="glyphicon glyphicon-step-backward noMargin"></i>
+		</button>
+        <button id='navigateToPrevBtn' 
+			class="btn" title="Back" 
+			[hidden]="areNavigationButtonsHidden()"
+			[disabled]="!allowPrev()" 
+			(click)="prevRecord()">
+				<i class="glyphicon glyphicon-backward noMargin"></i>
+		</button>
+        <button id='navigateToNextBtn' 
+			class="btn" title="Forward" 
+			[hidden]="areNavigationButtonsHidden()"
+			[disabled]="!allowNext()" 
+			(click)="nextRecord()">
+				<i class="glyphicon glyphicon-forward noMargin"></i>
+		</button>
+        <button id='navigateToLastBtn' 
+			class="btn" title="End" 
+			[hidden]="areNavigationButtonsHidden()"
+			[disabled]="!allowNext()" 
+			(click)="lastRecord()">
+				<i class="glyphicon glyphicon-step-forward noMargin"></i>
+		</button>
+        <button id='createNewBtn' 
+			*ngIf="domain.userHasEditAccess"
+			class="btn" title="New" 
+			[disabled]="!canCreate()" 
+			(click)="createNc()">
+				<i class="glyphicon glyphicon-plus noMargin"></i>
+		</button>
+        <button id='saveBtn' 
+			*ngIf="domain.userHasEditAccess"
+			class="btn" title="Save" 
+			[disabled]="!saveOrCancelData()" 
+			(click)="saveData()">
+				<i class="glyphicon glyphicon-ok noMargin"></i>
+		</button>
+        <button id='cancelBtn' 
+			class="btn" title="Cancel" 
+			[disabled]="!saveOrCancelData()" 
+			(mousedown)="cancelChanges()" 
+			*ngIf="domain.userHasEditAccess">
+				<i class="glyphicon glyphicon-remove noMargin"></i>
+		</button>
+        <button id='auditTrailBtn' 
+			class="btn" title="{{vari[0].AUDIT_TRAIL}}" 
+			(click)="showNcAuditTrails()" 
+			[hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+				<i class="fa fa-history"></i>
+		</button>
+        <button id='printReportBtn' 
+			class="btn" title="Report" 
+			[disabled]="!allowPrintReport()" 
+			(click)="openReportModal()">
+				<i class="glyphicon glyphicon-download-alt noMargin"></i>
+		</button>
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
@@ -474,8 +536,8 @@
                 <h5 class="modal-title text-center">{{vari[0].NC_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button id='nonconformanceButton49' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button id='nonconformanceButton50' type="button" style="margin-left: 10px;" [disabled]="!reportTypeList || reportTypeList.length == 0" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button id='nonconformanceButton51' type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || reportTypeList.length == 0 || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='nonconformanceButton50' type="button" style="margin-left: 10px;" [disabled]="!reportTypeList" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='nonconformanceButton51' type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                     <!-- <input id='nonconformance4' type="checkbox" [(ngModel)]="processReport.showPrinterOptions"/>
                     <label>{{vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
                 </div>
@@ -527,7 +589,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input id='nonconformance9' type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
+                                        <input id='nonconformance9' type="checkbox" [(ngModel)]="processReport.includePopUpInformation" [disabled]="includePopUpInfoDisable"/>
                                     </div>
                                 </div>
                             </div>

@@ -11,7 +11,6 @@ import { workInstructionSpecificInstructionsService } from "./workInstructionSpe
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import angular from 'angular';
 import { getFirstTinyMCEEditorHtmlElement, removeSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
@@ -164,7 +163,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     setSpecificInstruction(data) {
         this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
-        this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+        this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
         this.getInstructionText();
         this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
     }
@@ -172,8 +171,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     cancelChanges() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.workInstructions.specificInstructionsHeaderText = "";
-            this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-            this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
+            this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
+            this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
             this.displaySpecInstDetail = false;
@@ -197,7 +196,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             this.domain.workInstructions.recordEdited = false;
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                             this.domain.workInstructions.specificInstructionsText = data.memoHtml;
-                            this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
+                            this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
                         }
                     });
             } else {
@@ -428,7 +427,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             this.domain.workInstructions.specificInstructionsIndex = 0;
                             this.domain.workInstructions.specificInstructionList.push(data.snSpecificInstruction);
                             this.domain.workInstructions.specificInstructions = data.snSpecificInstruction;
-                            this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                            this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
                             this.domain.dispatchEvent('SAVE_ELEMENT_REL');
                         } else {
                             if (!this.domain.workInstructions.specificInstructionList) {
@@ -437,7 +436,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             }
                             this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.snSpecificInstruction;
                             this.domain.workInstructions.specificInstructions = data.snSpecificInstruction;
-                            this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                            this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
                             this.domain.dispatchEvent('SAVE_ELEMENT_REL');
                         }
                         if (data.planApprovalStatus) {
@@ -462,7 +461,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
-            saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
+            saveHtml = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsHeaderText);
         }
         let elements: any = editorElement.getElementsByClassName("customElement");
         let redundantElementIds = [];
@@ -503,7 +502,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     generalWorkSpecInstructionWarningModalClickOK() {
         if (this.warningMessage == this.vari[0].PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING) {
             setTimeout(()=> {
-                angular.element('#workInstructionSpecificInstructionRouteCode').focus();
+                $('#workInstructionSpecificInstructionRouteCode').focus();
             }, 200);
         }
     }
@@ -528,8 +527,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     this.warningMessage = data.message;
                     showModal('#generalWorkSpecInstructionWarningModal');
                 } else {
-                    this.clearSpecificInstructionDomain();
-
                     //After deleting wo specific instruction, non wo specific instructions should be fetched.
                     this.getSpecificInstructionList(this.domain.workInstructions.selectedOperationStep);
                 }
@@ -602,7 +599,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let params = {
             "businessUnit":         this.userData.businessUnit,
             "isNew":                false,
-            "workOrderRecord":      this.convertDatesForServer(angular.copy(this.domain.workInstructions.selectedWo)),
+            "workOrderRecord":      this.convertDatesForServer(lodash.cloneDeep(this.domain.workInstructions.selectedWo)),
             "woOperationStepsList": this.updatedOpSteps,
             "skipSpecificRouting":  true,
         };
@@ -622,7 +619,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     convertDatesForServer(elem) {
-        let newElem = angular.copy(elem);
+        let newElem = lodash.cloneDeep(elem);
         if (newElem.adddate) {
             newElem.adddate = dateToFrmtDate(newElem.adddate);
         }
@@ -683,7 +680,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if (this.domain.current?.gridResults && this.domain.current.gridResults.length > this.domain.current.recordIndex) {
             this.domain.current.gridResults[this.domain.current.recordIndex] = workOrder;
         }
-        let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
+        let manufacturingPlanRequired = lodash.cloneDeep(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
         this.domain.workInstructions.selectedWo = workOrder;
         this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
         this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
@@ -695,7 +692,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     getConcatSeparator() {
-        return "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+        return "<p style=\"margin-bottom:11px;\"><span style=\"font-family:'Open Sans',sans-serif;color:#000000;font-size:14px;\">*************************************************</span></p>";
     }
 
     suppressElementIfNeeded(text) {

@@ -148,7 +148,6 @@ public class AttachmentsService {
     }
     
     public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest, boolean doNotMarkAsViewed) throws SQLException {
-        logger.error("TWJ-8760: Starting  getAttachment ");
         AttachmentResponseDTO response = null;
 
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
@@ -231,7 +230,6 @@ public class AttachmentsService {
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
             }
         }
-        logger.error("TWJ-8760: End of getAttachment ");
         return response;
     }
     
@@ -257,10 +255,19 @@ public class AttachmentsService {
                                                    String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber, boolean isForApprovalGroup) throws Throwable {
 
         DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber, docRev);
-        if(!isNull(dmnotification)){
-            dmnotification.setIsVerified("T");
-            dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());
-            dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
+        if(!isNull(dmnotification)) {
+            boolean isRecordEdited = false;
+            if(!"T".equals(dmnotification.getIsVerified())) {
+                dmnotification.setIsVerified("T");
+                isRecordEdited = true;
+            }
+            if(isNull(dmnotification.getDocReviewDate())) {
+                dmnotification.setDocReviewDate(dateUtils.getCurrentUTCDate());
+                isRecordEdited = true;
+            }
+            if(isRecordEdited) {
+                dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
+            }
         }else if(isNull(dmnotification) && !isForApprovalGroup){
             DmNotifications dmNotificationNewObj =  new DmNotifications(0, dmsn, loginId,
                     businessUnit, 1L, null, null, dateUtils.getCurrentUTCDate(), docRev, null, "T", supplier, siteCode, customerNumber);

@@ -745,7 +745,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             'owner':                'OWNER',
             'dueDate':              'DATE_DUE',
             'category':             'CATEGORY_CODE',
-            'fmeDocumentCompleted': 'FMEA_DOCUMENT_COMPLETE'
+            'fmeDocumentCompleted': 'FMEA_DOCUMENT_COMPLETE',
+            'customerName':         'CUSTOMER_NAME'
         };
     }
 
@@ -885,8 +886,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     getAttachmentSettings(isReadOnly: boolean) {

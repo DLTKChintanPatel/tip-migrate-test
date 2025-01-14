@@ -1757,6 +1757,12 @@ public class SupplierMasterService {
         return response;
     }
 
+    public boolean createOrUpdatePartStatus ( SrPartNumberStatus partStatus) throws Exception {
+        long supplierRevision = gVendorDAO.getMaxSupplierRevision(partStatus.getSupplierNumber(), partStatus.getBusinessUnit());
+        boolean success = srPartNumberStatusDAO.updateSmRecord( partStatus, supplierRevision);
+        return success;
+    }
+
     public PartStatusResponseDTO getPartStatusRecord ( PartStatusRequestDTO req ) {
         PartStatusResponseDTO response = new PartStatusResponseDTO();
         SrPartNumberStatus record = null;

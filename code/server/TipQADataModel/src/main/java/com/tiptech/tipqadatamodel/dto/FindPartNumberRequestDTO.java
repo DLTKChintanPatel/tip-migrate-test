@@ -13,7 +13,7 @@ import java.util.Set;
  *
  * @author Dhaivat
  */
-public class FindPartNumberRequestDTO {
+public class FindPartNumberRequestDTO extends  PaginationRequestDTO{
 
     private String businessUnit;
     private String partNumber;

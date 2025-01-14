@@ -45,7 +45,7 @@ public class MemoService {
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit) {
         logger.debug("Getting memo text.");
-        return getMemoText(req, businessUnit, false);
+        return getMemoText(req, businessUnit, "T".equals(req.getUseHistory()));
     }
     
     public MemoResponseDTO getMemoTextAudit(MemoRequestDTO req, String businessUnit) {
@@ -63,7 +63,6 @@ public class MemoService {
     }
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory, Session session) {
-        logger.error("TWJ-8760: Starting  getMemoText ");
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
         }
@@ -141,7 +140,6 @@ public class MemoService {
                 }
             }
         }
-        logger.error("TWJ-8760: End of getMemoText ");
         return memoResponseDTO;
     }
 

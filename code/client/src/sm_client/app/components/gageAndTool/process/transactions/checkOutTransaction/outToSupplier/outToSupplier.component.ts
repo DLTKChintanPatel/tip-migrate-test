@@ -16,7 +16,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
@@ -75,10 +75,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.domain.screenName = "OutToSupplier";
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.infoDrillDownSupplierType = INFO_DRILLDOWN_TYPE.SUPPLIER;
-
-        this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
-            this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-        })
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -89,13 +85,14 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.setDefaultOutToSupplierInfo();
         this.loadTreeList();
         this.setEditorConfig();
+        this.resetDatesAndScreenData();
     }
 
     setDefaultOutToSupplierInfo(): void {
         this.domain.supplierName = null;
         this.domain.outToSupplierInfo = {};
-        this.domain.outToSupplierInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
+        this.domain.outToSupplierInfo.dateSent = dateToFrmtDateDetailed(this.domain.transactionDate);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailed(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToSupplierInfo.poReleaseNum = 0;
     }
 
@@ -111,7 +108,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
             "mfgOnly": (this.domain.gtSetup && this.domain.gtSetup.toolMfgOnly == 'T') ? true : false
         };
         this.supplierFindFormComponent.loadComponent().then(component => {
-            component.showFindForm(this, params);
+            component.showFindForm(this, null);
         })
     }
 

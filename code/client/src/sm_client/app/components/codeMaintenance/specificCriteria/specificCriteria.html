@@ -96,8 +96,12 @@
         </div>
     </div>
     
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
-        (onDelete)="deleteSelectedRecord()">
+    <tip-code-maintenance-header-button-row headerButtonRow 
+		[lang]="vari[0]" [domain]="domain"
+        (onDelete)="deleteSelectedRecord()" 
+		[showReactivateButton]="true"
+		[statusFieldName]="'rStatus'"
+		(onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">

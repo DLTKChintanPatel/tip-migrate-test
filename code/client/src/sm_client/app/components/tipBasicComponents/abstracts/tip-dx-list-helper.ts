@@ -1,4 +1,3 @@
-import angular from "angular";
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
 import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
@@ -72,9 +71,12 @@ export class TipDxListHelper {
             "type": 'custom',
             "customLoad": () => {
                 if (!setSelectedRowKeysEmpty) {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) : this.getGridLayout();
                 } else {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=>state.selectedRowKeys = []);
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state) => state.selectedRowKeys = []);
                 }
                 
             },
@@ -92,18 +94,22 @@ export class TipDxListHelper {
             "type": 'custom',
             "customLoad": () => {
                 if (!setSelectedRowKeysEmpty) {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state) => {
-                        //state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
-                        state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
-                        return state;
-                    });
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state) => {
+                            //state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
+                            state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
+                            return state;
+                        });
                 } else {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=> {
-                        state.selectedRowKeys = [];
-                        // state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
-                        state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
-                        return state;
-                    });
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state)=> {
+                            state.selectedRowKeys = [];
+                            // state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
+                            state.pageSize = state.pageSize !== undefined ? state.pageSize : 20;  // Default pageSize
+                            return state;
+                        });
                 }
                 
             },
@@ -115,6 +121,10 @@ export class TipDxListHelper {
         };
         return config;
     } 
+
+    getGridLayout (): Promise<any> {
+        return this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+    }
 
     handleGridConfigSaveClick() {
         showModal('#' + this.container + 'Config');
@@ -197,7 +207,7 @@ export class TipDxListHelper {
         //Update the map with changed configuration
         this.configListMap.delete(newConfig.configPk)
         this.configListMap.set(newConfig.configPk, newConfig);
-        this.selectedLayoutConfig = angular.copy(newConfig);
+        this.selectedLayoutConfig = lodash.cloneDeep(newConfig);
 
         this.configList = this.configList.filter((x) => {
             if (x.value !== newConfig.configPk) {
@@ -352,7 +362,7 @@ export class TipDxListHelper {
                 }
             }
         }
-        this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+        this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
     }
 
     onValueChangedGridConfig(selectedValue) {
@@ -372,7 +382,7 @@ export class TipDxListHelper {
                     this.securityGroups[securityGroup] = isEnabled;
                 }
             }
-            this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+            this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
             //Get the grid config from map
             if(this.instance instanceof dxPivotGrid) {
                 this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata)
@@ -460,69 +470,6 @@ export class TipDxListHelper {
                 }
             }
         });
-    }
-
-    static initDragging ( gridInstance, popupContent ) {
-        let scrollElement = $(popupContent).find(".dx-scrollable");
-        if(scrollElement.length > 0) {
-            scrollElement.addClass('dx-scrollable-native dx-scrollable-native-generic');
-        }
-
-        $(popupContent).find(".dx-scrollable-scrollbar").remove();
-        
-        ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).draggable( {
-            "cursor": "move",
-            "helper": 'clone',
-            "scroll": true,
-            "start":  function ( event, ui ) {
-                var $originalRow = $( this ),
-                    $clonedRow = ui.helper;
-                var $originalRowCells = $originalRow.children(),
-                    $clonedRowCells = $clonedRow.children();
-                for ( var i = 0; i < $originalRowCells.length; i++ ) {
-                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-                }
-                $clonedRow
-                    .width( $originalRow.width() )
-                    .addClass( 'drag-helper' );
-            }
-        } );
-    
-        ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).droppable( {
-            "hoverClass": 'column-chooser-drop-hover',
-            "drop":       function ( event, ui ) {
-                gridInstance.beginUpdate();
-                let columnChooserView = gridInstance.getView( "columnChooserView" );
-                let visibleColumns = columnChooserView._columnsController._columns;
-                let draggingRowKey = TipDxListHelper.getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
-                let targetRowKey = TipDxListHelper.getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
-    
-                let draggingIndex = null;
-                let targetIndex = null;
-                let draggingColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
-                let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
-    
-                draggingIndex = draggingRowKey;
-                targetIndex = targetRowKey;
-                var draggingDirection = ( targetColumn.visibleIndex < draggingColumn.visibleIndex ) ? 1 : -1;
-                var moveTo = lodash.cloneDeep( visibleColumns[targetColumn.visibleIndex] );
-                for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
-                    if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) ) {
-                        let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
-                        visibleColumns[dataIndex].visibleIndex = updatedIndex;
-                    }
-                }
-                visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
-                visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
-                let allOptions = gridInstance.option();
-                allOptions.customizeColumns( visibleColumns, true );
-                gridInstance.option("columns", visibleColumns);
-                gridInstance.endUpdate();
-                gridInstance.refresh();
-    
-                // gridInstance.repaint();
-            }
-        } );
     }
     
 

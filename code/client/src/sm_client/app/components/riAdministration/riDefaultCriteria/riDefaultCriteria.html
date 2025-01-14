@@ -31,7 +31,6 @@
             </div>
             <div class="col-md-3">
                 <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
-                <!-- <span ng-show="isRequired" class="required">*</span> -->
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                         <select id='riDefaultCriteriaDropdown1'  [(ngModel)]="critRecord.classification" [disabled]="domain.isViewOnly()" (ngModelChange)="classCodeChanged()" class="form-control"
@@ -47,7 +46,6 @@
             </div>
             <div class="col-md-3">
                 <label>{{ vari[0].SKILL_LEVEL }}</label>
-                <!-- <span ng-show="isRequired" class="required">*</span> -->
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                         <select id='riDefaultCriteriaDropdown2' (ngModelChange)="skillLevelChanged()" [(ngModel)]="critRecord.skillLevel" class="form-control" 
@@ -147,7 +145,6 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" style="height:58px;">
                         <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label>
-                        <!-- <span ng-show="isRequired" class="required">*</span> -->
                        
                         <tip-attachment-bar 
                             #dmTemplateToolbar
@@ -159,7 +156,6 @@
                     </div>
                     <div class="col-sm-6" style="height:58px;">
                         <label>{{ vari[0].VISIBLE_ATTACHMENT }}</label>
-                        <!-- <span ng-show="isRequired" class="required">*</span> -->
                        
                         <tip-attachment-bar 
                             #visibleAttachment
@@ -179,7 +175,6 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{ vari[0].METHOD }}</label>
-                            <!-- <span ng-show="isRequired" class="required">*</span> -->
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                     <select id='riDefaultCriteriaDropdown4' [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()" class="form-control" 
@@ -212,7 +207,6 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{ vari[0].INSPECTION_LEVEL }}</label>
-                            <!-- <span ng-show="isRequired" class="required">*</span> -->
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                     <select id='riDefaultCriteriaDropdown6' [(ngModel)]="critRecord.inspectionLevel" class="form-control"
@@ -499,15 +493,12 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
-                    <!-- <span ng-show="element.isRequired" class="required">*</span> -->
                     <span class="pull-right">
                         <button id='riDefaultCriteriaButton3' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <!-- <div  dx-html-editor="getEditorConfig()"
-                    (focus)=></div> -->
                     <div id="instructionsMemoContainer">
                         <dx-html-editor id='riDefaultCriteriaHTMLEditor1' #commentsHtmlEditor
                             [(value)]="critRecord.instText"

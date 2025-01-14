@@ -36,17 +36,21 @@
                 <button id='specificCalibrationButton4' class="btn" title="End" (click)="lastRecord()" [disabled]="!domain.saveDataDisable || (domain.currentGridResults ? domain.currentCritRecordIndex >= domain.currentGridResults.length - 1 : true)">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" id="createNewCritButton" title="New" (click)="createNewCrit()" [disabled]="domain.createNewDisable">
+                <button class="btn" id="createNewCritButton" *ngIf="domain.queryActiveRecords" title="New" (click)="createNewCrit()" [disabled]="domain.createNewDisable">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" id="deleteRecordButton" title="Delete" (click)="deleteRecord()" [disabled]="domain.deleteDisable">
+                <button class="btn" id="deleteRecordButton" *ngIf="domain.queryActiveRecords" title="Delete" (click)="deleteRecord()" [disabled]="domain.deleteDisable">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" id="saveRecordButton" title="Save" (click)="saveRecord()" [disabled]="domain.saveDataDisable">
+                <button class="btn" id="saveRecordButton" *ngIf="domain.queryActiveRecords" title="Save" (click)="saveRecord()" [disabled]="domain.saveDataDisable">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" id="cancelRecordChangesButton" title="Cancel" (mousedown)="cancelRecordChanges()" [disabled]="domain.saveDataDisable">
+                <button class="btn" id="cancelRecordChangesButton" *ngIf="domain.queryActiveRecords" title="Cancel" (mousedown)="cancelRecordChanges()" [disabled]="domain.saveDataDisable">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+                <button id='reactivateRecordButton' class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" 
+                    *ngIf="!domain.queryActiveRecords" (click)="reactivateSelectedRecord()">
+                    {{ vari[0].REACTIVATE }}
                 </button>
             </div>
         </div>

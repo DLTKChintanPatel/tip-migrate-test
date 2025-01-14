@@ -100,6 +100,7 @@ public class AmType  extends DomainBase {
     private String notiTempltAudited;
     private String notiTempltEscalation;
     private String useAmTypePassFailCodeRel;
+    private String customerNameValidate;
 
     public AmTypeExt getAmTypeExt() {
         return amTypeExt;
@@ -778,6 +779,13 @@ public class AmType  extends DomainBase {
         return "AmType{" + "amTypePk=" + amTypePk + ", auditTypeCode=" + auditTypeCode + ", typeRev=" + typeRev + ", typeDesc=" + typeDesc + ", typeOrder=" + typeOrder + ", typeAdmin=" + typeAdmin + ", revDate=" + revDate + ", whoModified=" + whoModified + ", freqType=" + freqType + ", freqNumber=" + freqNumber + ", pgrpGrpOrder=" + pgrpGrpOrder + ", commGrpOrder=" + commGrpOrder + ", specGrpOrder=" + specGrpOrder + ", auditGrpOrder=" + auditGrpOrder + ", RStatus=" + RStatus + ", procGrpOrder=" + procGrpOrder + ", locationValidate=" + locationValidate + ", supplierValidate=" + supplierValidate + ", projectValidate=" + projectValidate + ", processValidate=" + processValidate + ", factoryValidate=" + factoryValidate + ", commodityValidate=" + commodityValidate + ", partgroupValidate=" + partgroupValidate + ", pnValidate=" + pnValidate + ", assigneeDelay=" + assigneeDelay + ", auditedDelay=" + auditedDelay + ", escNotify=" + escNotify + ", escOverdue=" + escOverdue + ", schedDateRelTo=" + schedDateRelTo + ", alwDateInspEdit=" + alwDateInspEdit + ", statusRequired=" + statusRequired + ", pventClsWOpnCa=" + pventClsWOpnCa + ", businessUnit=" + businessUnit + ", VUpdateResults=" + VUpdateResults + ", VPercentage=" + VPercentage + ", VLowRating=" + VLowRating + ", VHiRating=" + VHiRating + ", lockFactoryFld=" + lockFactoryFld + ", lockProjectFld=" + lockProjectFld + ", resetEscIfReassign=" + resetEscIfReassign + ", allowCompleteWithoutCa=" + allowCompleteWithoutCa + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", typeCostPopup=" + typeCostPopup + ", popupComplete=" + popupComplete + ", lockDateCompleted=" + lockDateCompleted + ", passCritInstToCa=" + passCritInstToCa + ", reqPassFail=" + reqPassFail + ", clearSupplier=" + clearSupplier + ", clearProject=" + clearProject + ", clearLocation=" + clearLocation + ", clearFactory=" + clearFactory + ", programValidate=" + programValidate + ", customerValidate=" + customerValidate + ", lockSiteCode=" + lockSiteCode + ", clearSiteCode=" + clearSiteCode + ", reqSupSiteCode=" + reqSupSiteCode + ", useTypeToCaTypeRel=" + useTypeToCaTypeRel + ", forceSummary=" + forceSummary + ", alwDateCompleteEdit=" + alwDateCompleteEdit + ", showAuditScoring=" + showAuditScoring + ", activateScheduleComments=" + activateScheduleComments + ", reqApprovalBeforeComplete=" + reqApprovalBeforeComplete + ", fracasValidate=" + fracasValidate + ", siteCodeValidate=" + siteCodeValidate + ", showTabProcessCode=" + showTabProcessCode + ", showTabCommCode=" + showTabCommCode + ", showTabPartGroup=" + showTabPartGroup + ", showTabPartNumber=" + showTabPartNumber + '}';
     }
 
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
 }
 
 

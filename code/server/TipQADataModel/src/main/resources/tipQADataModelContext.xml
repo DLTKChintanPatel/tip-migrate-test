@@ -23,6 +23,12 @@
           class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
         <property name="dataSource" ref="dataSource" />
         <property name="configLocation" value="classpath:hibernate.cfg.xml" />
+        <property name="hibernateProperties">
+            <props>
+                <!-- Specify the interceptor class -->
+                <prop key="hibernate.session_factory.interceptor">com.tiptech.tipqadatamodel.interceptors.HibernateInterceptor</prop>
+            </props>
+        </property>
     </bean>
 
     <tx:annotation-driven order="0" />

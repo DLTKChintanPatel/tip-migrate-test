@@ -179,6 +179,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_INITIALIZE_LAYOUT', () => {
             this.initializeUILayout();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS', () => {
+            this.saveCustomElementsData();
+        });
         
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
             this.initializeUILayout();
@@ -230,7 +234,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.subscribeToEventQueueService(this.domain, 'EDIT_RECEIVING_INSPECTION_IDENTIFICATION', () => {
               this.setIdentificationToEditMode()
-        })
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
+            $log.info('SI record added');
+            this.domain.currentSelectedRI = arg.payload ?? {};
+            this.initializeRiIdentificationFields();
+        });
     
     }
 
@@ -734,6 +744,25 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RECEIPT_NUMBER"
             },
+            {
+                "id":                      "customerName",
+                "elementType":             "input",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               80,
+                "bindValue":               "customerName",
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CUSTOMER_NAME"
+            }
         ];
         this.revisionView = [
             {

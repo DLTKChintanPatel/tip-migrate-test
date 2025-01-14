@@ -88,7 +88,7 @@ public class SfeClockDAO extends BaseDAO {
         sb.append(" sc.CLOCK_FROM_MACHINE\n");
         sb.append("FROM\n");
         sb.append("SFE_CLOCK sc\n");
-        sb.append("JOIN G_WORK_ORDER_OPERATION_STEPS gwoos\n");
+        sb.append("JOIN G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+"\n");
         sb.append("ON sc.WORK_ORDER = gwoos.WORK_ORDER\n");
         sb.append("AND sc.OPERATION_CODE = gwoos.OPERATION_CODE\n");
         sb.append("AND sc.STEP_ORDER = gwoos.STEP_ORDER\n");
@@ -149,7 +149,6 @@ public class SfeClockDAO extends BaseDAO {
     }
 
     public List<SfeClockSubDTO> getSfeClockData (String workOrder, String businessUnit, Long stepOrder, Long stepOrderSub) {
-        logger.error("TWJ-8760: Starting  getSfeClockData ");
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, " +
@@ -163,11 +162,11 @@ public class SfeClockDAO extends BaseDAO {
                 ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
                 "  FROM SFE_CLOCK \n" +
                " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" +
-               " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n"+
+               " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  "+getNolockString()+" on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n"+
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS where   \n" +
+                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS "+getNolockString()+" where   \n" +
                 "                                                   GWOS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
@@ -185,7 +184,6 @@ public class SfeClockDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SQLquery " + sql);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -204,7 +202,6 @@ public class SfeClockDAO extends BaseDAO {
             SfeClockSubDTO record = new SfeClockSubDTO(element);
             sfeClockList.add(record);
         }
-        logger.error("TWJ-8760: End of getSfeClockData " + sfeClockList);
         return sfeClockList;
     }
 
@@ -221,7 +218,7 @@ public class SfeClockDAO extends BaseDAO {
                 "  FROM SFE_CLOCK \n" +
                 "    LEFT JOIN TM_PERSONNEL on TM_PERSONNEL.LOGINID = SFE_CLOCK.LOGINID and TM_PERSONNEL.PISN in (SELECT MAX(PISN) from TM_PERSONNEL GROUP BY LOGINID)\n" +
                 " LEFT JOIN G_WORK_ORDERS on G_WORK_ORDERS.WORK_ORDER = SFE_CLOCK.WORK_ORDER and G_WORK_ORDERS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
-                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on " +
+                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+" on " +
                 " G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER " +
                 " and G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER " +
                 " and G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB " +
@@ -365,53 +362,6 @@ public class SfeClockDAO extends BaseDAO {
             return null;
         }
     }
-
-    public boolean getClockOnOrOffStateForOperation ( String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String loginid ) {
-        boolean clockOn = false;
-        StringBuilder sb = new StringBuilder( 1048 );
-        sb.append( "SELECT COUNT (*) AS CLOCKED_ON_COUNT\n"
-                + "  FROM SFE_CLOCK\n"
-                + " WHERE     (WORK_ORDER = :workOrder)\n"
-                + "       AND (OPERATION_CODE = :operationCode)\n"
-                + "       AND (STEP_ORDER = :stepOrder)\n"
-                + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
-                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
-                + "       AND (LOGINID = :loginId)\n"
-                + "       AND (TRANSACT_TYPE = 'I')" );
-        // Session session = sessionFactory.openSession();
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.setParameter( "workOrder", workOrder );
-        query.setParameter( "operationCode", operationCode );
-        query.setParameter( "stepOrder", Long.valueOf( stepOrder ) );
-        query.setParameter( "stepOrderSub", Long.valueOf( stepOrderSub ) );
-        query.setParameter( "businessUnit", businessUnit );
-        query.setParameter( "loginId", loginid );
-        long clockOnCount = ( (Number) query.uniqueResult() ).longValue();
-
-        StringBuilder sb2 = new StringBuilder( 1048 );
-        sb2.append( "SELECT COUNT (*) AS CLOCKED_OFF_COUNT\n"
-                + "  FROM SFE_CLOCK\n"
-                + " WHERE     (WORK_ORDER = :workOrder)\n"
-                + "       AND (OPERATION_CODE = :operationCode)\n"
-                + "       AND (STEP_ORDER = :stepOrder)\n"
-                + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
-                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
-                + "       AND (LOGINID = :loginId)\n"
-                + "       AND (TRANSACT_TYPE = 'O')" );
-        NativeQuery query2 = session.createNativeQuery( sb2.toString() );
-        query2.setParameter( "workOrder", workOrder );
-        query2.setParameter( "operationCode", operationCode );
-        query2.setParameter( "stepOrder", Long.valueOf( stepOrder ) );
-        query2.setParameter( "stepOrderSub", Long.valueOf( stepOrderSub ) );
-        query2.setParameter( "businessUnit", businessUnit );
-        query2.setParameter( "loginId", loginid );
-        long clockOffCount = ( (Number) query2.uniqueResult() ).longValue();
-        if ( !isNull( clockOnCount ) && !isNull( clockOffCount ) ) {
-            clockOn = clockOnCount > clockOffCount;
-        }
-        return clockOn;
-    }
     
     public List<SfeClockSubDTO> getClockedInForWOStep(String busUnit, String wo, String opCode, Long step, Long stepSub, String machine, String allowAllWorkOrderTime, String loginId) {
         List<SfeClockSubDTO> sfeClockList = new ArrayList<>();
@@ -426,11 +376,11 @@ public class SfeClockDAO extends BaseDAO {
                 ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
                 "  FROM SFE_CLOCK \n" +
                 " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" +
-                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n" +
+                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+" on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB\n" +
                 "                                           AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS where   \n" +
+                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS "+getNolockString()+" where   \n" +
                 "                                                   GWOS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
                 "                                                   AND GWOS.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +

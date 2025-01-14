@@ -833,14 +833,24 @@ public class ManufacturingPlanService {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GRouteCode routeCode = gRouteCodeDAO.getRouteCode(
-                req.getRouteCode().getRouteCode(),
-                businessUnitList, req.getRouteCode().getRoutingSequenceId(),
-                req.getRouteCode().getRouteNumber(),
-                req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision(),
-                req.getRouteCode().getMrpRouteRev(), 
-                req.getRouteCode().getAlternate());
+
+        GRouteCode routeCode;
+        if(req.isUseHistory()) {
+            routeCode = gRouteCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(),
+                    req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(),
+                    businessUnitList, "I", req.getRouteCode().getRouteNumber(), req.getRouteCode().getMrpRouteRev(),
+                    req.getRouteCode().getAlternate());
+            routeCode.setRStatus("A");
+        } else {
+            routeCode = gRouteCodeDAO.getRouteCode(
+                    req.getRouteCode().getRouteCode(),
+                    businessUnitList, req.getRouteCode().getRoutingSequenceId(),
+                    req.getRouteCode().getRouteNumber(),
+                    req.getRouteCode().getPlanNumber(),
+                    req.getRouteCode().getPlanRevision(),
+                    req.getRouteCode().getMrpRouteRev(),
+                    req.getRouteCode().getAlternate());
+        }
 
         logger.error("TEMP : Route Code Record retrieved from DB is : "+routeCode);
 
@@ -3269,11 +3279,14 @@ public class ManufacturingPlanService {
                                 session.update(changeRecord);
                             }
 
-                            manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
+                            Map<SnSpecInstructions,SnSpecInstructions> instructionsMap = manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
                                     request.getPlanRevision(),
                                     request.getBusinessUnit(),
                                     userInfo.getLoginId(),
                                     session);
+                            for (Map.Entry<SnSpecInstructions,SnSpecInstructions> entry : instructionsMap.entrySet()) {
+                                updateSnInstructionsDataSegments(entry.getValue(), entry.getKey());
+                            }
 
                             changeRecord = updateChangeEventForAll(request.getPlanNumber(),
                                     request.getPlanRevision(),
@@ -4102,7 +4115,7 @@ public class ManufacturingPlanService {
         GRouteCode routeCode = previousPlanRevRouteDetails.getgRouteCode();
         List<GRouteOperationStepsDetailsDTO> routeOperationStepsForReport = new ArrayList<>();
 
-        if(currentRevRouteCode.equals(routeCode.getRouteCode())) {
+        if(!isNull(routeCode) && currentRevRouteCode.equals(routeCode.getRouteCode())) {
             copyProperties(routeCode, previousPlanRevRouteData);
             previousPlanRevRouteData.convertRouteTypeKeyToValue();
             List<GRouteOperationStepsDetailsDTO> previousPlanRevRouteOpSteps = getRouteOperationStepsDetailsForRoute(routeCode);
@@ -4168,13 +4181,13 @@ public class ManufacturingPlanService {
             }
 
             if(isRoutingListData || request.getIsWasReport()){
-                if((isRoutingListData || request.getIsWasReport()) && routeOpStepData.isEmpty()){
+                if(routeOpStepData.isEmpty()){
                     return null;
                 }
                 convertOperationStepDataForMFGReport(routeOpStepData);
             }
 
-            if(isRoutingListData == false){
+            if(!isRoutingListData) {
                 List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
                 for(GRouteOperationStepsDetailsDTO routeOperationStepsDetailsDTO : routeOpStepData){
                     GOperation operation = getOperation(operationList, routeOperationStepsDetailsDTO.getOperationCode(), request.getPlanNumber(), request.getPlanRevision());
@@ -4201,7 +4214,7 @@ public class ManufacturingPlanService {
     private GOperation getOperation(List<GOperation> operationList, String operationCode, long planNumber, long planRevision) {
         return operationList.stream()
                 .filter(op -> op.getOperationCode().equals(operationCode) &&
-                        op.getRevision() == planRevision &&
+                        op.getPlanRevision() == planRevision &&
                         op.getPlanNumber() == planNumber)
                 .findFirst()
                 .orElseGet(() -> operationList.stream()
@@ -4479,7 +4492,7 @@ public class ManufacturingPlanService {
             removeUnselectedActiveOperationData(request, operationCodeData);
         }
 
-        if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
+        if (!isNull(operationCodeData) && !operationCodeData.isEmpty()) {
 
             List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
 
@@ -4611,6 +4624,9 @@ public class ManufacturingPlanService {
         List<SnSpecInstructions> deletedSnSpecInstructionList = new ArrayList<>();
         for(SnSpecInstructions snSpecInstructions : currentSpecificInstructionList) {
             SnSpecInstructions snSpecInstructionsAtFirstRevision = manufacturingPlanDAO.getSnSpecificInstructionAtFirstRevision(snSpecInstructions, businessUnits);
+            if(isNull(snSpecInstructionsAtFirstRevision)) {
+                continue;
+            }
             String key = getSpecificInstructionMapKey(snSpecInstructionsAtFirstRevision);
             currentSpecificInstructionWithFirstRevisionMap.remove(key);
         }

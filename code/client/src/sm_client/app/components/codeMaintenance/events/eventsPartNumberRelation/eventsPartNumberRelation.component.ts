@@ -73,11 +73,6 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
         this.allEventPartNumberRelList = [];
         this.eventPartNumberRelList = [];
 
-        if (!this.userData.licenseInfo.fleetManagement) {
-            this.navigateToUnAuthorizedState('NOT_AUTHORIZED');
-            return;
-        }
-
         this.eventPartNumberRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER;
         this.eventPartNumberRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME;
 

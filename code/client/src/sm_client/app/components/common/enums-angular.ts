@@ -2818,6 +2818,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Popup Audit Trail Grid
   POPUP_AUDIT_TRAIL_GRID_CONTAINER = "popupAuditTrailGridContainer",
   POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME = "popupAuditTrailGridGenericName",
+
+  POPUP_CODE_SETUP_GRID_CONTAINER = "popupCodeSetupGridContainer",
+  POPUP_CODE_SETUP_GRID_GENERIC_NAME = "popupCodeSetupGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

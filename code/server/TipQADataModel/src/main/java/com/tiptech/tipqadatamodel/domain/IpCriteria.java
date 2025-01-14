@@ -143,6 +143,8 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      // Non DB field
      private String error;
      private String charDimensionProperties;
+     private String method;
+     private String rStatus;
 
     public String getConfigurationReportable() {
         return configurationReportable;
@@ -1072,5 +1074,21 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
     public void setCharDimensionProperties(String charDimensionProperties) throws Exception {
         this.charDimensionProperties = charDimensionProperties;
         this.charDimensionPropertiesClob = StringHelper.stringToClob(charDimensionProperties);
+    }
+
+    public String getMethod() {
+        return method;
+    }
+
+    public void setMethod(String method) {
+        this.method = method;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 }

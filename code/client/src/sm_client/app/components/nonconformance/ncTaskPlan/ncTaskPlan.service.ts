@@ -15,6 +15,7 @@ import { ExtendedNonconform } from "../nonconformanceCommon.controller";
 import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 import { Observable } from "rxjs";
 import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
+import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -66,8 +67,8 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang["TASK_CODE_DESC"],
-                "allowEditing": ncPwAdmin.allowEditDescTaskPlanTemp == 'T',
-                "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
+                "allowEditing": ncPwAdmin.allowEditDescTaskPlan == 'T',
+                "cssClass":     (ncPwAdmin.allowEditDescTaskPlan == 'F') ? 'readonly' : ''
             },
             {
                 "alignment":        'center',
@@ -361,5 +362,9 @@ export class NcTaskPlanService {
             "securityGroups": userData.securityGroups,
         };
         return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
+    }
+
+    sendTaskPlanAssignEmails(request: TaskPlanEmailRequestDTO) {
+        return this.angularDataService.sendTaskPlanAssignEmails(request).pipe(map(result => result.body));
     }
 }

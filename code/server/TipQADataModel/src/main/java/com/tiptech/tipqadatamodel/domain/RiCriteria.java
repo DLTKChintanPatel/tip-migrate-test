@@ -130,6 +130,7 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String machineDataDeviceId;
      private String machineDataTestName;
      private String charDimensionProperties;
+     private String method;
 
     public RiCriteria() {
     }
@@ -843,6 +844,13 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
         return clonedObj;
     }
     
+    public String getMethod() {
+        return method;
+    }
+
+    public void setMethod(String method) {
+        this.method = method;
+    }
 }
 
 

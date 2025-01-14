@@ -1846,6 +1846,7 @@ public class InterfaceService {
             String agentType = request.getAgentType();
             String hostMrpType = request.getHostMrpType();
             GetAgentMaintenanceGridGenericDataDTO gridResults = new GetAgentMaintenanceGridGenericDataDTO();
+            boolean shouldShowAllRecords = interfaceDAO.isShowAllToggleEnabled(request.getFilteredStatuses());
             switch(agentType) {
                 case "ASL":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "asl".equals(request.getParentTable())) {
@@ -1887,7 +1888,7 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(bomUpperGridDataQueryDTO));
                     }
                     gridResults.setStgBomUpperData(stgBomUpperData);
-                    if(!stgBomUpperData.isEmpty()) {
+                    if(shouldShowAllRecords || !stgBomUpperData.isEmpty()) {
                         List <FilterOptionsDTO> bomChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("bomUpperId", "=", "number");
                         List<Long> filterChildValues = stgBomUpperData.stream().map(StgBomUpper::getBomUpperId).collect(Collectors.toList());
@@ -1896,7 +1897,9 @@ public class InterfaceService {
                         bomLowerGridDataQueryDTO.setHostMrpType(null);
                         bomChildTableFilterOptions.add(childFilter);
                         bomLowerGridDataQueryDTO.setFilterOptions(bomChildTableFilterOptions);
-                        List<StgBomLower> stgBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(bomLowerGridDataQueryDTO);
+                        List<StgBomLower> stgBomLowerData = shouldShowAllRecords
+                                ? interfaceDAO.getStgBomLowerWithOrphanData(bomLowerGridDataQueryDTO)
+                                : interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(bomLowerGridDataQueryDTO);
                         gridResults.setStgBomLowerData(stgBomLowerData);
                     } else {
                         gridResults.setStgBomLowerData(new ArrayList<>());
@@ -1938,7 +1941,7 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(customerGridDataQueryDTO));
                     }
                     gridResults.setStgCustomerData(stgCustomerData);
-                    if(!stgCustomerData.isEmpty()) {
+                    if(shouldShowAllRecords || !stgCustomerData.isEmpty()) {
                         List <FilterOptionsDTO> customerChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("customerNumber", "=", "string");
                         List<String> filterChildValues = stgCustomerData.stream().map(StgCustomer::getCustomerNumber).collect(Collectors.toList());
@@ -1997,7 +2000,7 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(personnelGridDataQueryDTO));
                     }
                     gridResults.setStgPersonnelData(stgPersonnelData);
-                    if(!stgPersonnelData.isEmpty()) {
+                    if(shouldShowAllRecords || !stgPersonnelData.isEmpty()) {
                         List <FilterOptionsDTO> personnelChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("personnelId", "=", "string");
                         List<String> filterChildValues = stgPersonnelData.stream().filter( stgPersonnel -> stgPersonnel.getPersonnelId() != null).
@@ -2049,7 +2052,7 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(receiverGridDataQueryDTO));
                     }
                     gridResults.setStgReceiverData(stgReceiverData);
-                    if(!stgReceiverData.isEmpty()) {
+                    if(shouldShowAllRecords || !stgReceiverData.isEmpty()) {
                         List<FilterOptionsDTO> receiverChildTablesFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("receiverNum", "=", "string");
                         List<String> filterChildValues = stgReceiverData.stream().map(StgReceiver::getReceiverNum).collect(Collectors.toList());
@@ -2117,7 +2120,7 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(vendorGridDataQueryDTO));
                     }
                     gridResults.setStgVendorData(stgVendorData);
-                    if(!stgVendorData.isEmpty()) {
+                    if(shouldShowAllRecords || !stgVendorData.isEmpty()) {
                         List<FilterOptionsDTO> vendorChildTablesFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("vNumber", "=", "string");
                         List<String> filterChildValues = stgVendorData.stream().map(StgVendor::getVNumber).collect(Collectors.toList());
@@ -2150,7 +2153,7 @@ public class InterfaceService {
                             response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(workOrderGridDataQueryDTO));
                         }
                         gridResults.setStgWorkOrderData(stgWorkOrderData);
-                        if (!stgWorkOrderData.isEmpty()) {
+                        if (shouldShowAllRecords || !stgWorkOrderData.isEmpty()) {
                             List<FilterOptionsDTO> workOrderChildTablesFilterOptions = new ArrayList<>();
                             FilterOptionsDTO childFilter = new FilterOptionsDTO("workOrder", "=", "string");
                             List<String> filterChildValues = stgWorkOrderData.stream().map(StgWorkOrder::getWorkOrder).collect(Collectors.toList());
@@ -2168,7 +2171,7 @@ public class InterfaceService {
                             workOrderBomUpperGridDataQueryDTO.setFilterOptions(workOrderChildTablesFilterOptions);
                             List<StgBomUpper> stgWoBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderBomUpperGridDataQueryDTO);
                             gridResults.setStgBomUpperData(stgWoBomUpperData);
-                            if (!stgWorkOrderRouteHeaderData.isEmpty()) {
+                            if (shouldShowAllRecords || !stgWorkOrderRouteHeaderData.isEmpty()) {
                                 List<FilterOptionsDTO> routerHeaderChildTableFilterOptions = new ArrayList<>();
                                 FilterOptionsDTO childFilterForOperationStep = new FilterOptionsDTO("workOrderRouteHeaderId", "=", "number");
                                 List<Long> filterChildValuesOperationStep = stgWorkOrderRouteHeaderData.stream().map(StgWorkOrderRouteHeader::getWorkOrderRouteHeaderId).collect(Collectors.toList());
@@ -2182,7 +2185,7 @@ public class InterfaceService {
                             } else {
                                 gridResults.setStgWorkOrderOperationSteps(new ArrayList<>());
                             }
-                            if (!stgWoBomUpperData.isEmpty()) {
+                            if (shouldShowAllRecords || !stgWoBomUpperData.isEmpty()) {
                                 List<FilterOptionsDTO> bomChildTableFilterOptions = new ArrayList<>();
                                 FilterOptionsDTO childFilterForBomLower = new FilterOptionsDTO("bomUpperId", "=", "number");
                                 List<Long> filterChildValuesBom = stgWoBomUpperData.stream().map(StgBomUpper::getBomUpperId).collect(Collectors.toList());
@@ -2191,7 +2194,9 @@ public class InterfaceService {
                                 bomChildTableFilterOptions.add(childFilterForBomLower);
                                 workOrderBomLowerGridDataQueryDTO.setFilterOptions(bomChildTableFilterOptions);
                                 workOrderBomLowerGridDataQueryDTO.setHostMrpType(null);
-                                List<StgBomLower> stgWorBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderBomLowerGridDataQueryDTO);
+                                List<StgBomLower> stgWorBomLowerData = shouldShowAllRecords
+                                        ? interfaceDAO.getStgBomLowerWithOrphanData(workOrderBomLowerGridDataQueryDTO)
+                                        : interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderBomLowerGridDataQueryDTO);
                                 gridResults.setStgBomLowerData(stgWorBomLowerData);
                             } else {
                                 gridResults.setStgBomLowerData(new ArrayList<>());
@@ -2235,7 +2240,7 @@ public class InterfaceService {
                         }
                         gridResults.setgHostTransData(gHostTransData);
                         if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
-                            if(!gHostTransData.isEmpty()) {
+                            if(shouldShowAllRecords || !gHostTransData.isEmpty()) {
                                 List<FilterOptionsDTO> receiverOutChildTableFilterOptions = new ArrayList<>();
                                 FilterOptionsDTO childFilter = new FilterOptionsDTO("qaOrderNumber", "=", "string");
                                 List<String> filterChildValues = gHostTransData.stream().map(GHostTrans::getQaOrderNumber).collect(Collectors.toList());
@@ -2350,8 +2355,8 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(stgGtCalRecordGridDataQueryDTO));
                     }
                     List<Long> calRecordIds = stgGtCalRecordData.stream().map(StgGtCalRecord::getStgGtCalRecordId).collect(Collectors.toList());
-                    List<StgGtCalResult> stgGtCalResultData = calRecordIds.size() > 0 ? stgGtCalRecordDAO.getCalResultChildrenData(calRecordIds) : new ArrayList<>();
-                    List<StgGtCalStdUsed> stgGtCalStdUsedData = calRecordIds.size() > 0 ? stgGtCalRecordDAO.getCalStdUsedChildrenData(calRecordIds) : new ArrayList<>();
+                    List<StgGtCalResult> stgGtCalResultData = calRecordIds.size() > 0 ? stgGtCalRecordDAO.getCalResultChildrenData(calRecordIds, shouldShowAllRecords) : new ArrayList<>();
+                    List<StgGtCalStdUsed> stgGtCalStdUsedData = calRecordIds.size() > 0 ? stgGtCalRecordDAO.getCalStdUsedChildrenData(calRecordIds, shouldShowAllRecords) : new ArrayList<>();
                     gridResults.setStgGtCalRecordData(stgGtCalRecordData);
                     gridResults.setStgGtCalResultData(stgGtCalResultData);
                     gridResults.setStgGtCalStdUsedData(stgGtCalStdUsedData);
@@ -2373,8 +2378,8 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(ncHeaderGridDataQueryDTO));
                     }
                     List<Long> headerIds = stgNcHeaderData.stream().map(StgNcHeader::getHeaderId).collect(Collectors.toList());
-                    List<StgNcDetail> stgNcDetailData = headerIds.size() > 0 ? stgNonconformDAO.getStgDetails(headerIds) : new ArrayList<>();
-                    List<StgNcSerial> stgNcSerialData = headerIds.size() > 0 ? stgNonconformDAO.getStgSerials(headerIds) : new ArrayList<>();
+                    List<StgNcDetail> stgNcDetailData = headerIds.size() > 0 ? stgNonconformDAO.getStgDetails(headerIds, shouldShowAllRecords) : new ArrayList<>();
+                    List<StgNcSerial> stgNcSerialData = headerIds.size() > 0 ? stgNonconformDAO.getStgSerials(headerIds, shouldShowAllRecords) : new ArrayList<>();
                     gridResults.setStgNcHeaderData(stgNcHeaderData);
                     gridResults.setStgNcDetailData(stgNcDetailData);
                     gridResults.setStgNcSerialData(stgNcSerialData);
@@ -2540,6 +2545,8 @@ public class InterfaceService {
                     break;
                 case "ReceiverOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    req.getSavedOrUpdatedObj().getgHostTransDispData().stream().forEach(
+                            item -> item.getgHostTrans().setGHostTransPk(item.getgHostTransPk()));
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
                     break;
                 case "Operation":

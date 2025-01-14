@@ -33,6 +33,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import NonconformanceService from '../../nonconformance/nonconformance.service';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
+import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
 
 
@@ -214,7 +215,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrder',
                 "allowEditing": true,
-                "caption":   lang.STEP_ORDER
+                "caption":   lang.STEP_ORDER,
+                "dataType":  'number',
+                "editorOptions": positiveIntegerValidation
             },
             {
                 "alignment": 'center', //can edit
@@ -227,11 +230,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "dataField": 'stepOrderSub',
                 "allowEditing": true,
                 "caption":   lang.SUB_STEP_ORDER,
-                "editorOptions": {
-                    "max": 9999999999,
-                    "min": 0,
-                    "format": "#"
-                }
+                "dataType":  'number',
+                "editorOptions": positiveIntegerValidation
             },
             {
                 "alignment":    'center',
@@ -628,7 +628,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         this.stepOrderAttachSettings.attachmentGrp = 0;
-        // this.domain.workInstructions.header.approvalStatus = 'NEW';
+        this.getSpecificInstructionList(this.selectedStep);
     }
 
     RowValidation(data, applyingStepList) {
@@ -705,7 +705,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     setStepQuantityWarningMessage() {
         if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber === "T" || this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0)
-            && !(parseInt(this.domain.workInstructions.selectedWo.stepQty) === this.domain.workInstructions.selectedWo.stepQty)) {
+            && parseInt(this.domain.workInstructions.selectedWo.stepQty.toString()) !== this.domain.workInstructions.selectedWo.stepQty) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
         } else {
             this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
@@ -1956,7 +1956,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "alignment":    'center',
             "dataField":    'stepOrder',
             "caption":      lang.STEP_ORDER,
-            "allowEditing": true
+            "allowEditing": true,
+            "dataType":     'number',
+            "editorOptions": positiveIntegerValidation
         },
         {
             "alignment":    'center',
@@ -1969,11 +1971,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "dataField":    'stepOrderSub',
             "caption":      lang.SUB_STEP_ORDER,
             "allowEditing": true,
-            "editorOptions": {
-                "max": 9999999999,
-                "min": 0,
-                "format": "#"
-            }
+            "dataType":     'number',
+            "editorOptions": positiveIntegerValidation
         },
         {
             "alignment":    'center',
@@ -2288,7 +2287,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
                 self.stepOrderAttachSettings.attachmentGrp = self.opStepListGridData[self.selectedStepIndex].stepOrderAttachmentGrp;
                 self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
-                self.getSpecificInstructionList(self.selectedStep, false);
+                self.getSpecificInstructionList(self.selectedStep);
             }
         } else {
             self.selectedStep = null;
@@ -2600,7 +2599,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     dataGrid.deselectRows(selectedKeys);
                 }
                 if (objectIsEmpty(this.opStepListGridData)) {
-                    this.domain.workInstructions.specificInstructionList = [];
                     this.clearSpecificInstructionDomain();
                     this.domain.dispatchEvent('SPECIFIC_LIST_GRID_DATA_CLEARED');
                     this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');

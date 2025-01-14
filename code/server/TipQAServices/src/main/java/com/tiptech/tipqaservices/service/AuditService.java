@@ -408,6 +408,9 @@ public class AuditService {
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
     }
@@ -667,59 +670,70 @@ public class AuditService {
         return req;
     }
 
-    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws Exception {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
         String businessUnit = amRecord.getBusinessUnit();
         ValidationType validation = ValidationType.Off;
 
-        validation = ValidationType.fromString(amType.getSupplierValidate());
+        List<String> screensForUILayout = new ArrayList<>();
+        screensForUILayout.add("auditIdentification");
+        screensForUILayout.add("auditResult");
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(amType.getAuditTypeCode(), amType.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
+
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSupplierValidate());
         resultPair = validationService.validateSupplier(amRecord.getSupplier(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("SUPPLIER", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getSiteCodeValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSiteCodeValidate());
         resultPair = validationService.validateSupplierSite(amRecord.getSiteCode(), businessUnit, validation, amRecord.getSupplier());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("SITE_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getLocationValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("siteCode")? "O" : amType.getLocationValidate());
         resultPair = validationService.validateLocation(amRecord.getLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.AM, "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("LOCATION_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getFactoryValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("factoryCode")? "O" : amType.getFactoryValidate());
         resultPair = validationService.validateFactory(amRecord.getFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.AM);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("FACTORY_CODE", validation.getText(), null));
         }
 
-        validation = ValidationType.fromString(amType.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("programCode")? "O" : amType.getProgramValidate());
         resultPair = validationService.validateProgram(amRecord.getProgramCode(), businessUnit, validation, "F", "", "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("PROGRAM_CODE", validation.getText(), amRecord.getProgramCode()));
         }
 
-        validation = ValidationType.fromString(amType.getCustomerValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber")? "O" : amType.getCustomerValidate());
         resultPair = validationService.validateCustomer(amRecord.getCustomerNumber(), businessUnits, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), amRecord.getProgramCode()));
+            fails.add(new ValidationResponse("CUSTOMER", validation.getText(), amRecord.getProgramCode()));
         }
 
-        validation = ValidationType.fromString(amType.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("project")? "O" : amType.getProjectValidate());
         resultPair = validationService.validateProject(amRecord.getProject(), businessUnit, validation, "F", amRecord.getProgramCode());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("PROJECT", validation.getText(), amRecord.getProgramCode()));
         }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-        validation = ValidationType.fromString(amType.getFracasValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fracasIdentifier")? "O" : amType.getFracasValidate());
         resultPair = validationService.validateFracasIdentifier(amRecord.getFracasIdentifier(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("FRACAS_IDENTIFIER", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("customerName")? "O" : amType.getCustomerNameValidate());
+        resultPair = validationService.validateCustomerName(amRecord.getCustomerNumber(), amRecord.getCustomerName(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), null));
         }
 
         String tempMessage = "";
@@ -1769,7 +1783,7 @@ public class AuditService {
         GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         List<String> businessUnitList = null;
         if ("T".equals(gBusUnit.getBuIsMasterBu())) {
-            if(req.isUsingChildren()) {
+            if(req.isUsingChildren() || "T".equals(req.getQuerActiveInactive())) {
                 businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
             } else {
                 businessUnitList = new ArrayList<>();
@@ -1779,7 +1793,7 @@ public class AuditService {
             businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
 //        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommCritList(request.getCommonCritCode(), businessUnitList, request.getDescription());
-        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, req.getCommonCritCode(), req.getDescription(), req.getrStatus());
+        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, req.getCommonCritCode(), req.getDescription(), req.getrStatus(), "T".equals(req.getQuerActiveInactive()));
         response.setAuditCommonCriteriaList(amCommonCritList);
         return response;
     }
@@ -1804,14 +1818,9 @@ public class AuditService {
                 auditDAO.updateCommonCriteria(saveCrit, true, false, new AmCommCrit());
                 response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
             }
-            //if current record is active
-            else if(amCrit.getRStatus().equals("A")){
-                response.setMessage("DUPLICATE_COMMON_CRITERIA_CODE_EXISTS");
-            }
             else{
-                if(!isNullorEmpty(request.getHistReactivate())){
                     //use history
-                    if(request.getHistReactivate().equals("Y")){
+                    if("T".equals(request.getHistReactivate())){
                         AmCommCrit saveCrit = new AmCommCrit();
                         BeanUtils.copyProperties(amCrit, saveCrit);
                         saveCrit.setCritRev(saveCrit.getCritRev() + 1);
@@ -1835,9 +1844,6 @@ public class AuditService {
                         auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
                         response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
                     }
-                }else{
-                   response.setMessage("USE_AM_COMM_HISTORY");
-                }
             }
         }
         else if(request.isIsDeleting()){
@@ -1864,7 +1870,7 @@ public class AuditService {
             saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
 
-            if (!isNullorEmpty(request.getHistReactivate()) && request.getHistReactivate().equals("Y")) {
+            if (!isNullorEmpty(request.getHistReactivate()) && "T".equals(request.getHistReactivate())) {
                 //On reactivation, if criteria has instruction then move it from AM_MEMO_HIST to AM_MEMO_TEXT
                 String memoTextHist = memoService.getMemoText(new MemoRequestDTO("AM", "A",saveCrit.getInstMtsn()),  saveCrit.getBusinessUnit(), true).getMemoHtml();
                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), memoTextHist, 0L));
@@ -3376,19 +3382,13 @@ public class AuditService {
            amResult.setRevisionDate(dateUtils.getCurrentUTCDate());
            amResult.setSkillLevel(commonCrit.getSkillLevel());
            amResult.setResultMtsn(Long.valueOf(0));
-//           amResult.setPfCode(null);
-           amResult.setScore(new BigDecimal(BigInteger.ZERO));
            amResult.setCaRequired("F");
-//           amResult.setCaNumber("");
            amResult.setCritCodeOrder((commonCrit.getCritCodeOrder() != null) ? commonCrit.getCritCodeOrder(): Long.valueOf(0));
-
            amResult.setCritGroupOrder(criteriaGroupOrd);
-//           amResult.setOperationStatus(null);
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
            amResult.setAttachmentGrpTemplate(commonCrit.getAttachmentGrpTemplate());
-//           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(Long.valueOf(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
            if (commonCrit.getAttachmentGrp() > 0) {
@@ -3417,17 +3417,12 @@ public class AuditService {
            amResult.setRevisionDate(dateUtils.getCurrentUTCDate());
            amResult.setSkillLevel(specificCrit.getSkillLevel());
            amResult.setResultMtsn(Long.valueOf(0));
-//           amResult.setPfCode(null);
-           amResult.setScore(new BigDecimal(BigInteger.ZERO));
            amResult.setCaRequired("F");
-//           amResult.setCaNumber("");
            amResult.setCritCodeOrder((specificCrit.getCritCodeOrder() != null) ? specificCrit.getCritCodeOrder(): Long.valueOf(0));
            amResult.setCritGroupOrder(criteriaGroupOrd);
-//           amResult.setOperationStatus(null);
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-//           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
            if ( specificCrit.getAttachmentGrp() > 0) {

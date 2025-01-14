@@ -391,6 +391,8 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
             "nextRunDate":               null,
             "validateAssignedToDueDateWp": 'F',
             "requireCommentOnDateExtended": 'F',
+            "lockCustomerName":          'F',
+            "customerNameValidate":      'O',
         };
     }
 
@@ -415,7 +417,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     populateNotNullableData(record) {
         let defaultOValueFields = ["poNumberValidate", "snValidate", "pnValidate", "contractValidate", 
-            "projectValidate","customerNumberValidate", "programValidate", "ownerValidate"
+            "projectValidate","customerNumberValidate", "programValidate", "ownerValidate", "customerNameValidate"
         ];
 
         let defaultTValueFields = ["useEmailForApq"];
@@ -440,7 +442,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     populateNotNullableCheckboxData(record) {
         this.domain.dataToConvert.forEach(item => {
-            record[item] = record[item] == 'T' ? 'T' : 'F';
+            record[item] = (record[item] === 'T' || record[item] === true ) ? 'T' : 'F';
         })
         return record;
     }

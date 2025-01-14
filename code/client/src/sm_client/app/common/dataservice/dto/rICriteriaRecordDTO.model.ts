@@ -30,6 +30,7 @@ export interface RICriteriaRecordDTO {
     toolNumbersRequired?: string;
     minimumNumberToolsRequired?: number;
     charDimensionProperties?: string;
+    intCritType?: string;
     componentPartDesc?: string;
     ncStatus?: string;
     serialNum?: string;
@@ -83,6 +84,7 @@ export interface RICriteriaRecordDTO {
     critIs100PctRequired?: string;
     accountability?: string;
     standardDeviation?: number;
+	mean?: number;
 
     // UI related fields
     isNewCriteriaRow?: boolean;

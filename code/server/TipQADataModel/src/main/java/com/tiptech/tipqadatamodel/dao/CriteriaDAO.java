@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.IpProcessToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -1118,6 +1120,35 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
 
+    public IpCommCritHist getIpCommonCriteriaHistWithMaxRev(String businessUnit, String critCode){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+
+        CriteriaQuery<IpCommCritHist> criteriaQuery = builder.createQuery(IpCommCritHist.class);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<IpCommCritHist> root = criteriaQuery.from(IpCommCritHist.class);
+        Root<IpCommCritHist> subRoot = subquery.from(IpCommCritHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(subRoot.get("critCode"), critCode));
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("critRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("critRev"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        IpCommCritHist response = session.createQuery(criteriaQuery).uniqueResult();
+
+        if(response != null) {
+            response.setIsReviewTextRevised("F");
+        }
+
+        return response;
+    }
+
     public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc){
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT ");
@@ -1199,7 +1230,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
 
-    public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc, String RStatus){
+    public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc, String RStatus, boolean queryActiveInactive){
 
         StringBuilder sb = new StringBuilder();
 
@@ -1226,11 +1257,14 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(" WHERE 1 = 1 \n");
         sb.append(" AND ACC.BUSINESS_UNIT IN :businessUnitList \n");
 
-        if(!isNullorEmpty(RStatus)){
-            sb.append(" AND ACC.R_STATUS = :RStatus \n");
-        } else {
-            sb.append(" AND ACC.R_STATUS = 'A' \n");
+        if(!queryActiveInactive) {
+            if(!isNullorEmpty(RStatus)){
+                sb.append(" AND ACC.R_STATUS = :RStatus \n");
+            } else {
+                sb.append(" AND ACC.R_STATUS = 'A' \n");
+            }
         }
+
         sb.append(" AND ACC.CRIT_REV = (select max(tr.CRIT_REV) from AM_COMM_CRIT tr where ACC.CRIT_CODE = tr.CRIT_CODE and ACC.BUSINESS_UNIT = tr.BUSINESS_UNIT) \n");
         if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
@@ -1249,7 +1283,7 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnits);
-        if(!isNullorEmpty(RStatus)){
+        if(!queryActiveInactive && !isNullorEmpty(RStatus)){
             query.setParameter("RStatus", RStatus);
         }
 

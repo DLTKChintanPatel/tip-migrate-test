@@ -223,116 +223,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workinstructionsteprelation', {}, { "reload": 'app.workinstruction.workinstructionsteprelation' });
     }
 
-    navigateToSpecificInstructionTab () {
-        if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
-        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
-        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionlist")) {
-            if (this.domain.workInstructions.queryType == "routing") {
-                this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
-            } else {
-                this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
-            }
-        }
-    }
-
-    navigationToIpSpecificCriteriaTab() {
-        if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' );
-        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist');
-        }
-    }
-
-    clearSpecificInstructionDomain () {
-        this.domain.workInstructions.recordEdited = false;
-        this.domain.workInstructions.specificInstructionsIndex = 0;
-        this.domain.workInstructions.specificInstructions = [];
-        this.domain.workInstructions.specificInstructionsHeader = {};
-        this.domain.workInstructions.specificInstructionsText = "";
-        this.domain.workInstructions.specificInstructionsHeaderText = "";
-    }
-
-    getSpecificInstructionList (selectedOpStep) {
-        if (this.objectIsEmpty(selectedOpStep)) {
-            return;
-        }
-        this.clearSpecificInstructionDomain();
-        let selectedRecord = this.domain.workInstructions.header;
-        let params = {
-            "businessUnit":     this.userData.businessUnit,
-            "operationCode":    selectedOpStep.operationCode,
-            "partNumber":       selectedRecord ? selectedRecord.partNumber : null,
-            "partRevision":     selectedRecord ? selectedRecord.partRevision : null,
-            "workOrder":        selectedRecord ? selectedRecord.workOrder : null,
-            "stepOrder":        selectedOpStep.stepOrder,
-            "stepOrderSub":     selectedOpStep.stepOrderSub,
-            "routeCode":        selectedRecord.routeCode,
-            "routeNumber":      selectedRecord.routingNumber,
-            'planNumber':       selectedOpStep ? selectedOpStep.planNumber : null,
-            'planRevision':     selectedOpStep ? selectedOpStep.planRevision : null,
-            'manageByRoute':    this.domain.workInstructions.queryType == 'routing' ? true : false,
-            'opcodeRevision':   selectedOpStep.opcodeRevision,
-            'goperationHistPk': selectedOpStep.goperationHistPk
-
-        };
-        this.workInstructionService.getWorkInstructionList( params )
-            .subscribe( data => {
-                $log.info( 'workInstruction: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
-                } else {
-                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
-                    if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList)
-                        || this.domain.workInstructions.specificInstructionList.length == 0) {
-                        if (this.domain.workInstructions.queryType == 'routing') {
-                            params.routeCode = null;
-                            params.routeNumber = null;
-                            this.workInstructionService.getWorkInstructionList(params)
-                                .subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
-                                    if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
-                                        this.navigationToIpSpecificCriteriaTab();
-                                    } else {
-                                        this.navigateToSpecificInstructionTab();
-                                    }
-                                    // if (navigate) {
-                                    // }
-                                });
-                        } else {
-                            params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
-                            params.routeCode = selectedRecord.templateRouteCodeUsed;
-                            params.routeNumber = selectedRecord.templateRouteNumberUsed;
-                            this.workInstructionService.getWorkInstructionList(params)
-                                .subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
-                                    if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
-                                        this.navigationToIpSpecificCriteriaTab();
-                                    } else {
-                                        this.navigateToSpecificInstructionTab();
-                                    }
-                                    // if (navigate) {
-                                    // }
-                                });
-                        }
-                    } else {
-                        this.domain.dispatchEvent("OP_STEP_CHANGED");
-                        if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
-                            this.navigationToIpSpecificCriteriaTab();
-                        } else {
-                            this.navigateToSpecificInstructionTab();
-                        }
-                        // if (navigate) {
-                        // }
-                    }
-                }
-            } );
-    }
-
     openWorkOrderFindForm () {
         if ( this.domain.workInstructions.queryType == 'workOrder' ) {
             showModal( '#WorkOrderFind' );
@@ -504,26 +394,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
     }
 
-    getWorkOrderSpecificInstructionList(selectedRecord) {
-        this.clearSpecificInstructionDomain();
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "planNumber":   selectedRecord ? selectedRecord.planNumber : null,
-            "planRevision": selectedRecord ? selectedRecord.planRevision : null,
-            "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
-        };
-        this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(res => res.body))
-            .subscribe( data => {
-                $log.info( 'workInstruction: ', data );
-                if ( data.message ) {
-                    this.warningMessage = data.data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
-                } else {
-                    this.domain.workInstructions.specificInstructionList = data.specInstructionList;
-                }
-            } );
-    }
-
     changeEventDisabled() {
         let disabled = true;
         if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
@@ -538,6 +408,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.workInstructions.header.planNumber == 0 && isNullOrEmpty(this.domain.planningApprovalType)) {
+                        this.domain.planningApprovalTypeForChangeEvent = null;
                         showModal("#planApprovalTypeSelectModal");
                     } else {
                         this.initChangeEvent();

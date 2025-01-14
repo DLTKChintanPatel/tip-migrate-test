@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -67,7 +68,7 @@ public class ApqListResultDTO extends ApqRecord {
     public ApqListResultDTO() {
     }
 
-    public ApqListResultDTO(Object [] item, List<SelectDTO> selects, boolean showTaskPlanningDetail) {
+    public ApqListResultDTO(Object [] item, List<SelectDTO> selects, boolean showTaskPlanningDetail, DateUtils dateUtils) {
         int index = 0;
         this.setApqsn(((BigDecimal) item[index++]).longValue());
         this.setApqnumber((String) item[index++]);
@@ -161,8 +162,9 @@ public class ApqListResultDTO extends ApqRecord {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[index++]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[index],this.getBusinessUnit()));
                 additionalFields.add(data);
+                index++;
             }
         }
     }

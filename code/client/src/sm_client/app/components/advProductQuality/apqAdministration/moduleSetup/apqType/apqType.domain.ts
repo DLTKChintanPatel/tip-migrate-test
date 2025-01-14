@@ -84,7 +84,8 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
             "lockCustomerNumber",
             "lockPoLineFld",
             "lockSiteCode",
-            "lockBuyerFld"
+            "lockBuyerFld",
+            "lockCustomerName"
         ];
         this.saveDataWarningModalActive = false;
     }
