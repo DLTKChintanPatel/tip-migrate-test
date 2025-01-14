@@ -498,6 +498,7 @@ public class SnProcDAO extends BaseDAO {
         sb.append( "    group by GROUP_ID) " );
         sb.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A') " );
         sb.append( "and op.WORK_ORDER = :WORK_ORDER " );
+        sb.append( "and op.LAUNCH_EXTERNAL_TYPE != 'P' \n" );
         sb.append( "order by STEP_ORDER, STEP_ORDER_SUB " );
 
         NativeQuery opQuery = session.createNativeQuery( sb.toString() );
@@ -1120,7 +1121,7 @@ public class SnProcDAO extends BaseDAO {
         GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
         List<GWorkOrderOperationSteps> stepList = null;
         if(wo != null) {
-            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"), true);
         }
         GWorkOrderOperationSteps nextStep = null;
         if(stepList != null && !stepList.isEmpty()) {
