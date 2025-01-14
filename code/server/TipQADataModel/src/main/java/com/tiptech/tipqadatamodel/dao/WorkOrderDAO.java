@@ -144,15 +144,15 @@ public class WorkOrderDAO extends BaseDAO {
         return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, ignoreAltOperationFilter);
     }
 
-    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev,  List<String> operationStatusList) {
-        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, false, operationStatusList);
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev,  List<String> operationStatusList, boolean ignoreParentOperation) {
+        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, false, operationStatusList, ignoreParentOperation);
     }
 
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {
-        return getGWorkOrderOperationSteps(session, workOrder, businessUnit, routeRev, ignoreAltOperationFilter, null);
+        return getGWorkOrderOperationSteps(session, workOrder, businessUnit, routeRev, ignoreAltOperationFilter, null, false);
     }
 
-    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter, List<String> operationStatusList) {
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter, List<String> operationStatusList, boolean ignoreParentOperation) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op " + getNolockString());
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos " + getNolockString());
@@ -166,6 +166,9 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A')");
         if (!ListUtils.isListNullOrEmpty(operationStatusList)) {
             sql.append(" and OPERATION_STATUS in :operationStatusList ");
+        }
+        if (ignoreParentOperation) {
+            sql.append(" and LAUNCH_EXTERNAL_TYPE != 'P' ");
         }
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
 

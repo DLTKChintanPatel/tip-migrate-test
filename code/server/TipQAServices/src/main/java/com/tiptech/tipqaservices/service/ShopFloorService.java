@@ -2808,7 +2808,7 @@ public class ShopFloorService {
         GWorkOrders wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), buList);
         List<GWorkOrderOperationSteps> stepList = null;
         if(wo != null) {
-            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"), true);
         }
 
         List<GSerialAssignDTO> aList = request.getSerialAssignments();
@@ -4006,7 +4006,7 @@ public class ShopFloorService {
                 request.getRouteRev(), false, 0, "F", null, null);
         if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
             WorkOrderOperationsResponseDTO nextOp = operationStepInfoListForTheWo.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
-                    && (!operationStep.getOperationCode().equals(request.getWorkOrderOperationStep().getOperationCode())
+                    && (!"P".equals(operationStep.getLaunchExternalType())) && (!operationStep.getOperationCode().equals(request.getWorkOrderOperationStep().getOperationCode())
                     || operationStep.getStepOrder() != request.getWorkOrderOperationStep().getStepOrder()
                     || operationStep.getStepOrderSub() != request.getWorkOrderOperationStep().getStepOrderSub())).
                     findFirst().orElse(new WorkOrderOperationsResponseDTO());
@@ -9646,7 +9646,7 @@ public class ShopFloorService {
         req.setCurrentWoOperationStep(currentStep);
         List<GWorkOrderOperationSteps> stepList = null;
         if(wo != null) {
-            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"));
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"), true);
         }
         GWorkOrderOperationSteps nextStep = null;
         if(stepList != null && !stepList.isEmpty()) {
