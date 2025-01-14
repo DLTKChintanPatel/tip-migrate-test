@@ -528,6 +528,7 @@ public class TestInspectSaveService {
             List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(procResponse.getSnTransSnDTOList().stream().map(snTransCurrInfo -> snTransCurrInfo.getSnTransHistSn()).collect(Collectors.toList()),
                     requestDTO.getBusinessUnit());
             GWorkOrderOperationSteps nextOp = gWorkOrderOperationStepsList.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
+                    && (!"P".equals(operationStep.getLaunchExternalType()))
                     && (!operationStep.getOperationCode().equals(opStepFromRequest.getOperationCode())
                     || operationStep.getStepOrder() != opStepFromRequest.getStepOrder()
                     || operationStep.getStepOrderSub() != opStepFromRequest.getStepOrderSub())).findFirst().orElse(null);
