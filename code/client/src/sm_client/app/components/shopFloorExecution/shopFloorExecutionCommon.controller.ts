@@ -5557,7 +5557,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             for (let i = 0; i < gridData.length; i++) {
                 if ((operationCode != gridData[i].operationCode || stepOrder != gridData[i].stepOrder
                     || stepOrderSub != gridData[i].stepOrderSub || !completeAllOrCloseWo) && 
-                    (gridData[i].operationStatus == "S" || gridData[i].operationStatus == "W")) {
+                    ((gridData[i].operationStatus == "S" || gridData[i].operationStatus == "W") && gridData[i].launchExternalType != "P")) {
                     return gridData[i]
                 }
             }
