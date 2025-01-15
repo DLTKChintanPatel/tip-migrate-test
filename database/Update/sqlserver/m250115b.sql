@@ -1,12 +1,12 @@
 
 /*
    Quality Database Modification Oracle Script
-   Copyright (C) TIP Technologies, Inc. 1989-2024
+   Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: ENOSIS
-   date: 12/31/2024
+   date: 01/15/2025
    versions: 10.19
    issue: 2289518
-   desc: Add SFE_TOOL_USAGE table.
+   desc: Move data from GT_MASTER_USAGE to SFE_TOOL_USAGE table.
 */
 BEGIN TRANSACTION;
 
@@ -17,7 +17,7 @@ DECLARE
     @max_id int,
     @bu nvarchar(3),
     @allDone int;
-SELECT @filename = 'm241231a';
+SELECT @filename = 'm250115b';
 
 EXEC @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
@@ -29,44 +29,6 @@ END
 ELSE
 BEGIN
     PRINT 'execute ' + @filename;
-    SET @ex = dbo.tableExists('SFE_TOOL_USAGE');
-    IF @ex < 1
-    BEGIN
-        CREATE TABLE SFE_TOOL_USAGE (
-            GT_USAGE_SN numeric(10,0) NOT NULL,
-            MODULE_SN numeric(10,0) NOT NULL,
-            MODULE nvarchar(3) NOT NULL,
-            TOOL_NUM nvarchar(32) NOT NULL,
-            PART_NUMBER nvarchar(50) NULL,
-            BUSINESS_UNIT nvarchar(3) NOT NULL,
-            WORK_ORDER nvarchar(50) NULL,
-            OPERATION_CODE nvarchar(15) NULL,
-            STEP_ORDER numeric(10,0) NULL,
-            STEP_ORDER_SUB numeric(10,0) NULL,
-            WHO_MODIFIED nvarchar(8) NULL,
-            DATE_MODIFIED datetime NULL,
-            SFE_TOOL_USAGE_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
-            CONSTRAINT SFE_TOOL_USAGE_PK PRIMARY KEY (SFE_TOOL_USAGE_PK)
-        );
-    END;
-    SET @ex = dbo.indexExists('SFE_TOOL_USAGE', 'SFE_TOOL_USAGE001');
-    IF @ex < 1
-    BEGIN
-        CREATE UNIQUE INDEX SFE_TOOL_USAGE001 ON SFE_TOOL_USAGE (GT_USAGE_SN ASC, BUSINESS_UNIT ASC);
-    END;
-
-    SET @ex = dbo.indexExists('SFE_TOOL_USAGE', 'SFE_TOOL_USAGE002');
-    IF @ex < 1
-    BEGIN
-        CREATE INDEX SFE_TOOL_USAGE002 ON SFE_TOOL_USAGE (  MODULE ASC  , MODULE_SN ASC  , TOOL_NUM ASC  , BUSINESS_UNIT ASC  );  
-    END;
-
-    SET @ex = dbo.indexExists('SFE_TOOL_USAGE', 'SFE_TOOL_USAGE003');
-    IF @ex < 1
-    BEGIN
-        CREATE INDEX SFE_TOOL_USAGE003 ON SFE_TOOL_USAGE (  BUSINESS_UNIT ASC  , TOOL_NUM ASC  , OPERATION_CODE ASC  , STEP_ORDER ASC  , STEP_ORDER_SUB ASC  );
-    END;
-
     SET @allDone = 0;
     SET @ex = dbo.tableExists('SFE_TOOL_USAGE') & dbo.tableExists('GT_MASTER_USAGE') & dbo.tableExists('G_WORK_ORDER_OPERATION_STEPS');
     IF @ex > 0
@@ -122,6 +84,12 @@ BEGIN
                 SELECT @max_id = COALESCE(MAX(GT_USAGE_SN) + 1, 1) 
                 FROM SFE_TOOL_USAGE 
                 WHERE BUSINESS_UNIT = @bu;
+                -- Check if the record exists in Z_NEXT_ID
+                IF EXISTS (SELECT 1 FROM Z_NEXT_ID WHERE table_name = 'SFE_TOOL_USAGE' AND field_name = 'GT_USAGE_SN' AND business_unit = @bu)
+                BEGIN
+                    -- Delete the existing record
+                    DELETE FROM Z_NEXT_ID WHERE table_name = 'SFE_TOOL_USAGE' AND field_name = 'GT_USAGE_SN' AND business_unit = @bu;
+                END
 
                 -- Insert the max value into Z_NEXT_ID table
                 INSERT INTO Z_NEXT_ID (table_name, field_name, next_id, business_unit) VALUES ('SFE_TOOL_USAGE', 'GT_USAGE_SN', @max_id, @bu);
@@ -136,7 +104,7 @@ BEGIN
         BEGIN CATCH
             SET @allDone = 0;
             ROLLBACK TRANSACTION;
-            PRINT 'Error occurred during migration or deletion. Transaction rolled back.';
+            PRINT 'Error: ' + ERROR_MESSAGE();
         END CATCH
     END;
     IF @allDone > 0
