@@ -1523,9 +1523,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if(this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let offendingRecords = this.auditCriteriaGridData
             .filter(row => {
-                return row.minScore != null && 
+                return (row.minScore != null && 
                        row.maxScore != null && 
-                       row.amResult.score == null;
+                       row.amResult.score == null) &&
+                       this.getPfStatusFromCode(row.amResult.pfCode) != 'N';
             })
             .map(row => row.amResult.critCode);
             if (offendingRecords.length > 0) {
@@ -3212,7 +3213,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
     }
 
-    getPfStatusFromCode(code: string): string {
+    getPfStatusFromCode(code: string | null): string | undefined {
         return this.pfCodeToStatus.get(code);
     }
 
