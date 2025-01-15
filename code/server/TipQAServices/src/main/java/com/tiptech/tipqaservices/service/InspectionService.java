@@ -5498,7 +5498,7 @@ public class InspectionService {
 
         PropertyHelper.copyProperties( ipCriteriaHist, ipCriteria, PropertyHelper.getNullPropertyNames( ipCriteriaHist ) );
         ipCriteria.setIpCriteriaPk(0);
-        ipCriteria.setCritRev(ipCriteria.getCritRev() + 1);
+        ipCriteria.setCritRev(ipCriteria.getCritRev() + 1L);
 
         inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false, null, null, true);
     }
@@ -6038,11 +6038,7 @@ public class InspectionService {
 
             ipCommonCriteria.setAql(utilService.setDefaultAqlIfNull(ipCommonCriteria.getPlanCode(), ipCommonCriteria.getAql(), ipSetup.getAqlDflt()));
 
-//            if (request.isIsCreating()) {
-//                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
-//            } else if(request.isIsUpdating()){
             inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList(), instMtsnForHist, reviewMtsnForHist);
-//            }
 
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
 
