@@ -42,13 +42,7 @@ export class DataSegmentFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.segmentTypeList = this.getSegmentTypeList();
-        if (this.embeddedHtml) {
-            this.findFormData.dataCaptureLevel = "O";
-            this.fromEmbeded = true;
-        } else {
-            this.fromEmbeded = false;
-        }
+        this.setUp();
         this.setDefaultValues();
         this.prepareGridInfo();
     }
@@ -399,8 +393,18 @@ export class DataSegmentFindFormComponent implements OnInit {
         this.disableAppliesToOperation = params && params.disableAppliesToOperation;
         this.forEventType = params && params.forEventType ? params.forEventType : null;
         this.forEventBusinessUnit = params && params.forEventBusinessUnit ? params.forEventBusinessUnit : null;
-        this.getSegmentTypeList(params.fromEngr);
+        this.setUp(params.fromEngr);
         this.setDefaultValues();
+    }
+
+    setUp(fromEngr?: boolean): void {
+        this.segmentTypeList = this.getSegmentTypeList(fromEngr);
+        if (this.embeddedHtml) {
+            this.findFormData.dataCaptureLevel = "O";
+            this.fromEmbeded = true;
+        } else {
+            this.fromEmbeded = false;
+        }
     }
 }
 
