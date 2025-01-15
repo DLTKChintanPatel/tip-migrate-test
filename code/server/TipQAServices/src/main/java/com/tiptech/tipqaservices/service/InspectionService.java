@@ -5498,6 +5498,7 @@ public class InspectionService {
 
         PropertyHelper.copyProperties( ipCriteriaHist, ipCriteria, PropertyHelper.getNullPropertyNames( ipCriteriaHist ) );
         ipCriteria.setIpCriteriaPk(0);
+        ipCriteria.setCritRev(ipCriteria.getCritRev() + 1);
 
         inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false, null, null, true);
     }
