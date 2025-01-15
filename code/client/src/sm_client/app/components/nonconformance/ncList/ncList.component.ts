@@ -523,7 +523,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				this.ncPwAdmin = data.ncPwadmin;
 				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
 				this.ncRowData = null;
-				this.domain.setNcData({});
+				if(!lodash.size(this.domain.getNcList())) {
+                    this.domain.setNcData({});
+                } 
 
 				this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
 			} 			
