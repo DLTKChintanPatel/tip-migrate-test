@@ -114,7 +114,10 @@ public class TestInspectSaveService {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
         boolean activateOutboundTestInsp = "T".equals(gBusinessUnit.getActivateOutboundTestInsp());
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
-        GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(requestDTO.getWorkOrder(), gWorkOrder.getRouteRev(), requestDTO.getOperationCode(), requestDTO.getStepOrder(), requestDTO.getStepOrderSub(), requestDTO.getBusinessUnit());
+        GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(
+                requestDTO.getWorkOrder(), isNull(gWorkOrder.getRouteRev()) ? 0 : gWorkOrder.getRouteRev(),
+                requestDTO.getOperationCode(), isNull(requestDTO.getStepOrder()) ? 0 : requestDTO.getStepOrder(),
+                isNull(requestDTO.getStepOrderSub()) ? 0 : requestDTO.getStepOrderSub(), requestDTO.getBusinessUnit());
         boolean doOutbound = activateOutboundTestInsp && !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record.
 
         if(isNull(requestDTO)){
