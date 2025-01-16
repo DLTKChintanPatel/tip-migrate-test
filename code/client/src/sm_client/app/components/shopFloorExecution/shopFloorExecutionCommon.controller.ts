@@ -32,7 +32,7 @@ import { hideModal, openTabFunction, showModal } from "../../utils/htmlComponent
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { dateToFrmtDate, frmtDateToDate } from "../../utils/dateUtils";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
-import { TipQaDropDownSelectOptions, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GetMaterialAllocationListRequestDTO } from "../../common/dataservice/dto/getMaterialAllocationListRequestDTO.model";
 import { findDataGridByContainerName, GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { MaterialAllocationDTO } from "../../common/dataservice/dto/materialAllocationDTO.model";
@@ -230,7 +230,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     groupNoteAttachSettings: TipAttachmentSettings;
     memoHeight: number;
     customRecordDetail: GUiCustomRecords;
-    instCustomElementAttachmentBarComponents: TipAttachmentBarComponent[];
     customInstElementsDataFromDb: SnCustomData[];
     failedValidationList: FailedValidation[];
     elementToOverride: FailedValidation;
@@ -2170,8 +2169,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     }
                     if (this.customDataCaptureView[i].elementType === 'attachmentbarWithTextarea') {
                         this.customDataCaptureView[i].attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
-                        // this.customElementAttachmentBarSettings.push(this.customDataCaptureView[i].attachmentSettings);
-                        this.customDataCaptureView[i].attachmentSaveEvent = () => {
+                        this.customDataCaptureView[i].attachmentSaveEvent = (event?: Event, element?: TipQaUiElement) => {
+                            element.attachmentSettings.attachmentGrp = event as unknown as number;
                             this.customeElementDataUpdated();
                             if (!this.customElementData[this.customDataCaptureView[i].id]) {
                                 this.customElementData[this.customDataCaptureView[i].id] = "";
@@ -2454,7 +2453,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     cancelCustomElementsData(groupManagementInfo?: OperationStepBatchDTO, customDTO?: any): void {
         let sfeBatchRecordsPk = lodash.clone(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        const customElementList = objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
+        TipAttachmentBarComponent.cancelAttachmentBars(this.getCustomElementAttachmentComponents(customElementList)).then(() => {
             this.unlockBatchRecord(sfeBatchRecordsPk).then(data => {
                 this.isCustomElementEdited = false;
                 this.domain.isBatchRecordEdited = false;
@@ -7198,7 +7198,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let promise = new Promise<void>((resolve) => resolveFunc = resolve);
         let elementTypesThatRequiresToFetchMetaData = this.getElementTypesThatRequiresToFetchMetaData();
         if (this.customDataCaptureInstView != null) {
-            this.instCustomElementAttachmentBarComponents = [];
             this.customDataCaptureInstView.forEach(element => {
                 element.drawRedBackGround = false;
                 element.embeddedHtml = true;
@@ -7263,9 +7262,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
-                    this.domain.allAttachmentBarComponents.push(element.attachmentBarComponent);
-                    this.instCustomElementAttachmentBarComponents.push(element.attachmentBarComponent);
-                    element.attachmentSaveEvent = () => {
+                    element.attachmentSaveEvent = (event?: Event, element?: TipQaUiElement) => {
+                        element.attachmentSettings.attachmentGrp = event as unknown as number;
                         this.customeElementDataInstUpdated();
                         if (!this.customElementData[element.id]) {
                             this.customElementData[element.id] = "";
@@ -9458,5 +9456,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             return true;
         }
         return false;
+    }
+
+    getCustomElementAttachmentComponents(customElementList: SfeTipQaUiElement[]): TipAttachmentBarComponent[] {
+        return customElementList.filter(element => element.attachmentBarComponent).map(element => element.attachmentBarComponent);
     }
 }
