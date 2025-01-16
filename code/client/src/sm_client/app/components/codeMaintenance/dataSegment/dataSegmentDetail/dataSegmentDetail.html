@@ -44,11 +44,11 @@
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RADIO_GROUP_OPTIONS}}">{{vari[0].RADIO_GROUP_OPTIONS}}({{vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input id='dataSegmentDetail6' type="text" class="form-control" [(ngModel)]="segmentRecord.radioGroupOptions" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail6' type="text" trimCommaSeparatedString class="form-control" [(ngModel)]="segmentRecord.radioGroupOptions" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'dropdown'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DROP_DOWN_OPTIONS}}">{{vari[0].DROP_DOWN_OPTIONS}}({{vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input id='dataSegmentDetail7' type="text" class="form-control" [(ngModel)]="segmentRecord.dropDownOptions" [disabled]="domain.viewOnly || screenIsViewOnly" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off">
+                    <input id='dataSegmentDetail7' type="text" trimCommaSeparatedString class="form-control" [(ngModel)]="segmentRecord.dropDownOptions" [disabled]="domain.viewOnly || screenIsViewOnly" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id != 'timeControlled'">
                     <div class="equal-margin" *ngIf="selectedElementType?.id == 'input' || selectedElementType?.id == 'number'">
