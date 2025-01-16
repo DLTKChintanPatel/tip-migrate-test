@@ -933,9 +933,7 @@ public class BaseDAO {
     }
 
     public QueryCondition getNullOrEqCondition(String column, String value) {
-        if (value == null) {
-            return new QueryCondition(ConditionType.NULL, column, null);
-        }
-        return new QueryCondition(ConditionType.EQ, column, value);
+        ConditionType conditionType = value == null ? ConditionType.NULL : ConditionType.EQ;
+        return new QueryCondition(conditionType, column, value);
     }
 }
