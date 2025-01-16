@@ -931,4 +931,12 @@ public class BaseDAO {
             return false;
         }
     }
+
+    public void addNullOrEqCondition(List<QueryCondition> conditions, String column, String value) {
+        if (value == null) {
+            conditions.add(new QueryCondition(ConditionType.NULL, column, null));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, column, value));
+        }
+    }
 }
