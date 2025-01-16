@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { PlanningApprovalTypeFormViewState } from './planningApprovalTypeFormView.state';
 import { PlanningApprovalTypeFormViewComponent } from './planningApprovalTypeFormView.component';
@@ -14,6 +15,7 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     GridModule,
     DevExtremeModule,
     DxCheckBoxModule,

@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { consumableInventoryFormViewState } from './consumableInventoryFormView.state';
@@ -13,6 +14,7 @@ import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     TipAttributeDirectivesModule,
     DxHtmlEditorModule,

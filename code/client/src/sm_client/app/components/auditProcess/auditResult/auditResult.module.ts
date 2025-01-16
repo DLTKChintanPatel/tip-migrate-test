@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { auditResultState } from "./auditResult.state";
@@ -22,6 +23,7 @@ import { DxNumberBoxModule } from "devextreme-angular";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         GridModule,
         UIRouterModule.forChild({
             states: [auditResultState]

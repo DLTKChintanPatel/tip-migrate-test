@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riPriorityByPartNumberQueryState } from './riPriorityByPartNumberQuery.state';
 import { RiPriorityByPartNumberQuery } from './riPriorityByPartNumberQuery.component';
@@ -13,6 +14,7 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     PartNumberFindFormModule,

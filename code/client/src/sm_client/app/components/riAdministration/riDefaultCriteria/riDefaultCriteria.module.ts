@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { RiDefaultCriteria }  from './riDefaultCriteria.component';
@@ -13,6 +14,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GridModule,
     DxTextBoxModule,

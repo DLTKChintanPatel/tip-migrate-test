@@ -1,4 +1,5 @@
 import { UIRouterModule } from '@uirouter/angular';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { dataManagerState } from './dataManager.state';
@@ -14,6 +15,7 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         GridModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         NotificationTemplateFindFormModule,
         TipQaUiModule,

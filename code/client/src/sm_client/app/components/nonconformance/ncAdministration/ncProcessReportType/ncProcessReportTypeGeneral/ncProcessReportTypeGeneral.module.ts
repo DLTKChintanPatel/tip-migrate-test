@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { ncProcessReportTypeGeneralState } from './ncProcessReportTypeGeneral.state';
@@ -8,6 +9,7 @@ import {TipAttributeDirectivesModule} from "../../../../../common/tipAttributeDi
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
