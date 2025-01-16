@@ -10,6 +10,7 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
 import { GridHelper } from "./gridHelper.util";
 
+
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
     id?: string;
   };
@@ -122,7 +123,6 @@ export type TipGridConfig<TRowData> = {
     pager?: DxDataGridComponent["pager"];
     remoteOperations?: DxDataGridComponent["remoteOperations"];
     columnMinWidth?: DxDataGridComponent["columnMinWidth"];
-   // summary?: DxDataGridComponent['summary'];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
@@ -170,6 +170,7 @@ export type TipGridConfig<TRowData> = {
     masterDetail?: MasterDetailConfig,
     loadPanel?: GridLoadingPanelConfig,
     // preLoadEnabled?: PreLoadEnabled
+    
 }
 
 export type TipGridDropdownDTO = {
@@ -200,7 +201,8 @@ export type TipPaginatedGridStateInfo = {
 	"selectedHeaderRowPageIndex"?: number,
 	"selectedHeaderRowIndex"?: number,
 	"shouldUpdateSelectionOnNextLoad"?: boolean,
-    "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>
+    "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,
+    "selectedRowDataAcrossPagesList"?: TipPaginatedGridRowMetaData[]
 }
 
 export type TipPaginatedGridRowMetaData = {

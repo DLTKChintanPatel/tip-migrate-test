@@ -20,6 +20,7 @@ import {ItemMasterQueryModule} from "./itemMasterQuery/itemMasterQuery.module";
 import {ItemMasterRelatedSegmentsModule} from "./itemMasterRelatedSegments/itemMasterRelatedSegments.module";
 import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -44,7 +45,8 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         DxHtmlEditorModule,
         FormsModule,
         TipInfoDrilldownModule,
-        TipAuditTrailModule
+        TipAuditTrailModule,
+        TipNavigationBarModule
     ],
     declarations: [ItemMaster],
     

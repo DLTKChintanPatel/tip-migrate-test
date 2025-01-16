@@ -53,7 +53,6 @@ export class GridComponent implements OnInit, OnChanges {
 			this.gridConfig = GridComponent.getGridDefaultConfig<any>('gridContainer');
 			this.setLoadIndicatorAfterPause();
 		}
-
 		this.rowClickTracker = {};
 	}
 
@@ -286,7 +285,8 @@ export class GridComponent implements OnInit, OnChanges {
 				"showInfo": true,
 				"showNavigationButtons": true,
 				"allowedPageSizes": [20, 50, 100],
-				"displayMode": 'compact'
+				"displayMode": 'compact',
+				"infoText": 'Page {0} of {1} ({2})'
 			},
 			"scrolling": {
 				"mode": 'standard',
@@ -375,17 +375,16 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
-		$log.info('onSelectionChanged', e);
-
+		$log.info('paginatedListGridSelectionChangeHandler', e);
 		const deselectedRowIndexes = this.getRowIndexesByRowKeys(e.currentDeselectedRowKeys);
 		let { currentPageIndex, selectedRowIndexesInPage, selectedHeaderRowIndex } = this.currentGridState;
 		let currentPageSelectedRowIndexes = this.getSelectedRowsInPage(currentPageIndex);
 		
 		currentPageSelectedRowIndexes = currentPageSelectedRowIndexes.filter(idx => !deselectedRowIndexes.includes(idx));
 		if (deselectedRowIndexes.includes(selectedHeaderRowIndex) && !listNullOrEmpty(currentPageSelectedRowIndexes)) {
-			this.updateHeaderRowSelection(currentPageSelectedRowIndexes[0], currentPageIndex, false);
-		}
-
+			this.updateHeaderRowSelection(currentPageSelectedRowIndexes[currentPageSelectedRowIndexes.length - 1], currentPageIndex, false);
+		} 
+		
 		if (e.currentSelectedRowKeys.length > 0) {
 			currentPageSelectedRowIndexes.push(...this.getRowIndexesByRowKeys(e.currentSelectedRowKeys));
 		}
@@ -395,7 +394,6 @@ export class GridComponent implements OnInit, OnChanges {
 
 	selectGridCurrentPageRowsByIndex(selectedRowIndexes: number[], keepPreviousSelections?: boolean, navigateToRecord?: boolean): void {
 		this.getGridInstance().selectRows(this.getRowKeysByRowIndexes(selectedRowIndexes), keepPreviousSelections);
-
 		const { currentPageIndex, selectedRowIndexesInPage, selectedHeaderRowIndex } = this.currentGridState;
 
 		if (!keepPreviousSelections) {
@@ -559,6 +557,8 @@ export class GridComponent implements OnInit, OnChanges {
 
 		return customStore;
 	}
+
+	
 
 	extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
 		let map = new Map<string, string>();
