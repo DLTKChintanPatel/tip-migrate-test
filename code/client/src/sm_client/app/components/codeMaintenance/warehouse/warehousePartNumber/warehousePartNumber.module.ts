@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { warehousePartNumberState } from "./warehousePartNumber.state";
@@ -12,6 +13,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         GridModule,
         DxCheckBoxModule,
         UIRouterModule.forChild({

@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
@@ -12,6 +13,7 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
         CommonModule,
         TipAttributeDirectivesModule,
         FormsModule,
+		TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         UIRouterModule.forChild({
             states: [

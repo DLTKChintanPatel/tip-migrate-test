@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { assetInventoryQueryState } from './assetInventoryQuery.state';
 import { AssetInventoryQuery } from './assetInventoryQuery.component';
@@ -15,6 +16,7 @@ import { StockRoomLocFindFormModule } from '../../../common/findFormAngular/stoc
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     LoginIdFindFormModule,
     AssetNumberFindFormModule,
     SupplierFindFormModule,

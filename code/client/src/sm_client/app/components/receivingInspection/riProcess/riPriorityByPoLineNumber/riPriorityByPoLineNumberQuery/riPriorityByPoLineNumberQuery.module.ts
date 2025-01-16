@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riPriorityByPoLineNumberQueryState } from './riPriorityByPoLineNumberQuery.state';
 import { RiPriorityByPoLineNumberQuery } from './riPriorityByPoLineNumberQuery.component';
@@ -13,6 +14,7 @@ import { PoNumberFindFormModule } from "src/sm_client/app/components/common/find
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     PoNumberFindFormModule,
     GenericCodeMaintenanceQueryModule,

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 
@@ -47,6 +48,7 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         BrowserModule,
         TipDownloadFileModule,
         TipSfeClockModule,

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -15,6 +16,7 @@ import { TmSchedulingModule } from "./tmScheduling/tmScheduling.module";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,

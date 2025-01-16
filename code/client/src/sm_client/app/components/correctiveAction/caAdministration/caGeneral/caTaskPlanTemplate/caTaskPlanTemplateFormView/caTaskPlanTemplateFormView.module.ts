@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { CommonModule } from "@angular/common";
 import { DxCheckBoxModule, DxHtmlEditorModule, DxRadioGroupModule, DxTextBoxModule } from "devextreme-angular";
@@ -17,6 +18,7 @@ import { CaCodeFindFormModule } from "src/sm_client/app/components/common/findFo
     GridModule,
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     DxTextBoxModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,

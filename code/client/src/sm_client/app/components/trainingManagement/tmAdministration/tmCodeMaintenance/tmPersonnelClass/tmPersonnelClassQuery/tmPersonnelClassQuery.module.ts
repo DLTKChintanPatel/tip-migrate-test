@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { tmPersonnelClassQueryState } from './tmPersonnelClassQuery.state';
 import { TmPersonnelClassQuery } from './tmPersonnelClassQuery.component';
@@ -10,6 +11,7 @@ import { CommonModule } from '@angular/common';
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     DxCheckBoxModule,
     CommonModule,
     TipAttributeDirectivesModule,

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { contractToLocationRelationQueryState } from './contractToLocationRelationQuery.state';
 import { ContractToLocationRelationQuery } from './contractToLocationRelationQuery.component';
@@ -13,6 +14,7 @@ import { ContractFindFormModule } from "../../../../../common/findFormAngular/co
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

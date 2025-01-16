@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { dmEscalationQueryState } from './dmEscalationQuery.state';
 import { DmEscalationQuery } from './dmEscalationQuery.component';
@@ -14,6 +15,7 @@ import { DmTypeFindFormModule } from "../../../common/findFormAngular/dmTypeFind
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     DmNumberFindFormModule,

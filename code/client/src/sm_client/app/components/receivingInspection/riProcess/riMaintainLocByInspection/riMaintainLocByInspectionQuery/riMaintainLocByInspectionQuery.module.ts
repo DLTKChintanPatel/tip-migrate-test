@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riMaintainLocByInspectionQueryState } from './riMaintainLocByInspectionQuery.state';
 import { RiMaintainLocByInspectionQuery } from './riMaintainLocByInspectionQuery.component';
@@ -19,6 +20,7 @@ import {ReceiverFindFormModule} from "../../../../common/findFormAngular/receive
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
