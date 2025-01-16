@@ -368,7 +368,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.methodChanged();
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
-                this.loadInstructionMemoText(this.ipCommonCriteriaDomain.isReactivating ? "T" : "F");
+                this.loadInstructionMemoText(this.ipCommonCriteriaDomain.isReactivating ? "T" : "F").then(() => {
+					if (this.critRecord.instMtsn != null && this.critRecord.instMtsn != 0 
+						&& !isNullOrEmptyString(this.instructionMemoText) && this.ipCommonCriteriaDomain.isReactivating) {
+						this.critRecord.isInstTextRevised = 'T';
+					}
+				});
             }
             this.updateHeaderInfo( this.critRecord );
             this.getRequiredToolsGridList(this.critRecord);
