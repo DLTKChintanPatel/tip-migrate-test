@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { countryCodeQueryState } from './countryCodeQuery.state';
 import { CountryCodeQuery } from './countryCodeQuery.component';
@@ -14,6 +15,7 @@ import { CountryCodeFindFormModule } from "../../../common/findFormAngular/count
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

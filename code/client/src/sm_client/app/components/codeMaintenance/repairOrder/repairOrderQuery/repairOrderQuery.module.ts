@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { repairOrderQueryState } from './repairOrderQuery.state';
 import { RepairOrderQuery } from './repairOrderQuery.component';
@@ -15,6 +16,7 @@ import { CustomerFindFormModule } from "../../../common/findFormAngular/customer
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryModule,

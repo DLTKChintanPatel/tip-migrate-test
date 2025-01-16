@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { tcmTransactionInState } from "./tcmTransactionIn.state";
 import { CommonModule } from "@angular/common";
@@ -19,6 +20,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         CommonModule,
         GridModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttachmentBarModule,
         UIRouterModule.forChild({
             states: [tcmTransactionInState]

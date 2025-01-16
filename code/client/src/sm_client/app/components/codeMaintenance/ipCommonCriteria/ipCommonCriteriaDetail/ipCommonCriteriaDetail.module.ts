@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { ipCommonCriteriaDetailState } from './ipCommonCriteriaDetail.state';
 import { IpCommonCriteriaDetail } from './ipCommonCriteriaDetail.component';
@@ -17,6 +18,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     GridModule,
     AssetNumberFindFormModule,
     AssetFamilyFindFormModule,
