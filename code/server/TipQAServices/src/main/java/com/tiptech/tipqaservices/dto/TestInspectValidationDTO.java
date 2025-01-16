@@ -4,11 +4,13 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
+import java.util.List;
+
 public class TestInspectValidationDTO extends BaseDTO{
 
     private boolean isSuccessful;
     private boolean createNc;
-    private String failedField;
+    private List<String> failedFields;
     private String validationTypeOfFailure;
     
     public TestInspectValidationDTO() {
@@ -34,12 +36,12 @@ public class TestInspectValidationDTO extends BaseDTO{
         this.createNc = createNc;
     }
 
-    public String getFailedField() {
-        return failedField;
+    public List<String> getFailedFields() {
+        return failedFields;
     }
 
-    public void setFailedField(String failedField) {
-        this.failedField = failedField;
+    public void setFailedFields(List<String> failedFields) {
+        this.failedFields = failedFields;
     }
 
     public String getValidationTypeOfFailure() {
