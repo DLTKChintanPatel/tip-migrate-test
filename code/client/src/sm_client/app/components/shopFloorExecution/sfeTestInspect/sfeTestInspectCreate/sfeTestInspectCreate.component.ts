@@ -237,11 +237,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
-        this.domain.allAttachmentBarComponents = [
-            this.standardRemarkAttachmentComponent,
-            this.resultAttachmentComponent,
-            this.standardRemarkAttachSettings
-        ];
     }
 
     initMiscProperties(): void {
