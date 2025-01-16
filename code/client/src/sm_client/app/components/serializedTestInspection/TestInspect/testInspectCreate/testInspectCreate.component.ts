@@ -58,6 +58,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
+import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationResponseDTO.model";
 
 @Component({
     selector: 'test-inspect-create',
@@ -149,7 +150,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     validationWarningMessage: any;
     supplierNumberField: boolean;
     lastOperationCode: any;
-    validRtn: any;
+    validRtn: TestInspectValidationResponseDTO;
     isToolsValidationFail: any;
     skipPartValidation: any;
     skipSupplierValidation: any;
@@ -740,27 +741,33 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.isToolsValidationFail = validRtn.toolsValidationFail ? validRtn.toolsValidationFail : false;
             if (!validRtn.validated && (validRtn.message == "SERIAL_NUM_CANNOT_BE_TRANSACTED")) {
                 let stringOfFailedSerials = "";
-                for (let i = 0; i < validRtn.failedSerialNumList.length; i++) {
-                    stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.failedSerialNumList[i];
+                for (const field of validRtn.failedSerialNumList) {
+                    stringOfFailedSerials += " " + field;
                 }
                 this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED;
                 this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
-                showModal('#warningMess');
+                this.showOkWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this));
             } else if (validRtn.validated && validRtn.askToContinue) {
                 this.warningMessage = validRtn.message + "\rDo you wish to continue?";
                 this.warningMessOkEvent = this.pre2DoTestInspectComplete;
-                showModal('#warningMessYesNo');
+                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this), this.warningMessNoClick.bind(this));
             } else if (!validRtn.validated) {
                 this.warningMessage = validRtn.message.includes("YES_NO") ? this.vari[0][validRtn.message] : validRtn.message;
+                if  (validRtn.failedFields.length > 0) {
+                    let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
+                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                    }
+                    this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
+                }
                 if (this.warningMessage.includes("?")) {
                     this.warningMessOkEvent = this.pre2DoTestInspectComplete;
-                    showModal('#warningMessYesNo');
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessageYesClick.bind(this), this.warningMessNoClick.bind(this));
                 } else {
-                    showModal('#warningMess');
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this));
                 }
             } else if (validRtn.message && validRtn.messageType == 'ERROR') {
-                this.warningMessage = validRtn.message;
-                showModal('#warningMess');
+                this.showOkWarningMessageForTestInspCret(validRtn.message, this.warningMessOkClick.bind(this));
             } else {
                 this.pre2DoTestInspectComplete();
             }
@@ -1693,15 +1700,24 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
 
         this.testInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
-            if (!validRtn.validated) {
+            if (!validRtn.validated && validRtn.message == "YES_NO_VARIABLE") {
+                this.warningMessage = validRtn.message;
+                if  (validRtn.failedFields.length > 0) {
+                    let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
+                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                    }
+                    this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
+                }
+                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+            } else if (!validRtn.validated) {
                 this.warningMessage = validRtn.message;
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else if (validRtn.validated && validRtn.askToContinue) {
                 this.warningMessage = validRtn.message + "\r Do you wish to continue?";
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this))
+                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
             } else if (validRtn.message && validRtn.messageType == 'ERROR') {
-                this.warningMessage = validRtn.message;
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                this.showOkWarningMessageForTestInspCret(validRtn.message);
             } else {
                 this.doCreateNC();
             }
@@ -2313,6 +2329,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     warningMessOkClick(): void {
         this.warningMessOkEvent(this.toolNumEntry, this.shopToolsGridData);
         this.warningMessOkEvent = this.defaultWarningOkEvent;
+    }
+
+    warningMessageYesClick(): void {
+        this.validRtn.askToContinue = true;
+        this.warningMessOkClick();
     }
 
     warningMessNoClick(): void {
