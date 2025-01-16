@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { SerialNumAssignmentsQuery }  from './serialNumAssignmentsQuery.component';
@@ -16,8 +17,7 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
+  imports: [TipTrimSpaceModule, CommonModule,
     UIRouterModule.forChild({
       states: [
         SerialNumAssignmentsQueryState

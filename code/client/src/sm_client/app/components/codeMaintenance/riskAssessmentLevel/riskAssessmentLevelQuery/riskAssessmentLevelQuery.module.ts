@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riskAssessmentLevelQueryState } from './riskAssessmentLevelQuery.state';
 import { RiskAssessmentLevelQuery } from './riskAssessmentLevelQuery.component';
@@ -12,6 +13,7 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
   imports: [
     DxCheckBoxModule,
     FormsModule,
+		TipTrimSpaceModule,
     BrowserModule,
     CommonModule,
     TipAttributeDirectivesModule,

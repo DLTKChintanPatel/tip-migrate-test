@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { rskTrackingReportState } from "./rskTrackingReport.state";
@@ -25,6 +26,7 @@ import {TipDateFieldModule} from "../../../tipBasicComponents/tip-date-field/tip
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         BrowserModule,
         TipDateFieldModule,
         UIRouterModule.forChild({

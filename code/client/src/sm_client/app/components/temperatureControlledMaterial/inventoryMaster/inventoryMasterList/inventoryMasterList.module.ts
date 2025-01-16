@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { UIRouterModule } from "@uirouter/angular";
@@ -16,6 +17,7 @@ import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condit
     imports:[
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         GridModule,
         UIRouterModule.forChild({
             states: [inventoryMasterListState]

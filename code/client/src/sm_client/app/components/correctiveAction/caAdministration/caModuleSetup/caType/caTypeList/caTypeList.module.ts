@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
@@ -12,6 +13,7 @@ import { CommonModule } from "@angular/common";
     CommonModule,
     GridModule,
     FormsModule,
+		TipTrimSpaceModule,
     DownloadModuleTypeSettingsModule,
     UIRouterModule.forChild({
       states: [

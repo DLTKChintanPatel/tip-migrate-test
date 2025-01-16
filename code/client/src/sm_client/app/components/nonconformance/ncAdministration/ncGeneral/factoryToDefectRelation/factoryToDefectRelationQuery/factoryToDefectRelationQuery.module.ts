@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { factoryToDefectRelationQueryState } from './factoryToDefectRelationQuery.state';
 import { FactoryToDefectRelationQuery } from './factoryToDefectRelationQuery.component';
@@ -13,6 +14,7 @@ import { FactoryFindFormModule } from "src/sm_client/app/components/common/findF
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

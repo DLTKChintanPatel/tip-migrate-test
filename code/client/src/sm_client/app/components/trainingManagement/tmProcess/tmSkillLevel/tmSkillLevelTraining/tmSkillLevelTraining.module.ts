@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
@@ -17,6 +18,7 @@ import { CourseTemplateFindFormModule } from 'src/sm_client/app/components/commo
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     TipAttributeDirectivesModule,
     DxTextBoxModule,

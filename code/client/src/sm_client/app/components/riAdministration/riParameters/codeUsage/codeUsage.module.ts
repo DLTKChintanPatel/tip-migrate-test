@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 
 import { codeusageState } from './codeusage.state';
@@ -11,6 +12,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({

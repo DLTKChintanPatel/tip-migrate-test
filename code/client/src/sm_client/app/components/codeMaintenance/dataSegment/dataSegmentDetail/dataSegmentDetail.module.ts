@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { dataSegmentDetailState } from './dataSegmentDetail.state';
 import { DataSegmentDetail } from './dataSegmentDetail.component';
@@ -18,6 +19,7 @@ import { InventoryItemNumberFindFormModule } from "../../../common/findFormAngul
         DxCheckBoxModule,
         DxTextBoxModule,
         FormsModule,
+		TipTrimSpaceModule,
         GridModule,
         TipAttributeDirectivesModule,
         TipQaUiModule,

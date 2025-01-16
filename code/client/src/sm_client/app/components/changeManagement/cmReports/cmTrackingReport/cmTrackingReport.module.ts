@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { cmTrackingReportState } from "./cmTrackingReport.state";
@@ -26,6 +27,7 @@ import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFind
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         BrowserModule,
         TipDateFieldModule,
         UIRouterModule.forChild({
