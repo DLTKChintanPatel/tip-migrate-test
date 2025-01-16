@@ -458,4 +458,11 @@ public class UtilDAO extends BaseDAO {
         }
         return;
     }
+
+    public long getLongValueWithNullCheck(Object dbValue) {
+        if(isNull(dbValue)) {
+            return 0L;
+        }
+        return ((Number) dbValue).longValue();
+    }
 }

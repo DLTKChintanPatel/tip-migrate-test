@@ -4917,7 +4917,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if(locationCodesByIdList != null && locationCodesByIdList.size() > 0) {
                             Object[] LocationCodeRecord = locationCodesByIdList.get(0);
                             if(locationCodesByIdList.size() > 1) {
-                                long locationId = getLongValueWithNullCheck(locationCodesByIdList.get(1)[4]);
+                                long locationId = utilDAO.getLongValueWithNullCheck(locationCodesByIdList.get(1)[4]);
                                 if(locationId == lineShipToLocationId.longValue()) {
                                     LocationCodeRecord = locationCodesByIdList.get(1);
                                 }
@@ -5017,13 +5017,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent "+ subAgentName);
         return  response;
-    }
-
-    private long getLongValueWithNullCheck(Object dbValue) {
-        if(isNull(dbValue)) {
-            return 0L;
-        }
-        return ((Number) dbValue).longValue();
     }
 
     private void populateProjectTaskIdFormReceiver(SessionFactory sessionFactoryORA, StgReceiver stgReceiver) throws Exception {
