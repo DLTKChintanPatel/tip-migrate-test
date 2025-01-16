@@ -71,7 +71,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        addNullOrEqCondition(conditions, "hostOrganization", hostOrganization);
+        conditions.add(getNullOrEqCondition("hostOrganization", hostOrganization));
         SrPartNumberStatus partNumberStatus = querySingle(session, SrPartNumberStatus.class, conditions);
         return partNumberStatus;
     }
