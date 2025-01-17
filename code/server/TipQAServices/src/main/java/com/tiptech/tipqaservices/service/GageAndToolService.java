@@ -2966,7 +2966,6 @@ public class GageAndToolService {
                         oldGtMaster.setTotalNumUses(oldGtMaster.getTotalNumUses() + 1);
                         oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
                     }
-                    oldGtMaster.setCalDueDate(null);
                     oldGtMaster.setDateModified(dateUtils.getCurrentUTCDate());
                     oldGtMaster.setWhoModified(userInfo.getLoginId());
 
