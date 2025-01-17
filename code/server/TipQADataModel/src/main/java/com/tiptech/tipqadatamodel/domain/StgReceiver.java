@@ -58,6 +58,8 @@ public class StgReceiver extends StgMasterBase {
     private String isSerialControlled;
     private String isTraceableControlled;
 
+    private String country;
+
     public String getWorkOrder() {
         return workOrder;
     }
@@ -464,6 +466,14 @@ public class StgReceiver extends StgMasterBase {
 
     public void setIsTraceableControlled(String isTraceableControlled) {
         this.isTraceableControlled = isTraceableControlled;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
     }
 
     @Override

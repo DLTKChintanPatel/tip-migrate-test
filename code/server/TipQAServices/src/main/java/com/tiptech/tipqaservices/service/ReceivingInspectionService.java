@@ -4685,12 +4685,6 @@ public class ReceivingInspectionService {
         if(riSetup.getCommGrpOrd() == null) {
             riSetup.setCommGrpOrd(Long.valueOf(1));
         }
-        if(StringUtils.isEmpty(riSetup.getCountry())) {
-            riSetup.setCountry("USA");
-        }
-        if(StringUtils.isEmpty(riSetup.getCountryOfMelt())) {
-            riSetup.setCountryOfMelt("USA");
-        }
         if(StringUtils.isEmpty(riSetup.getDefUnits())) {
             riSetup.setDefUnits("EA");
         }
