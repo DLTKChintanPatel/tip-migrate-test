@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { NcNcToCaRelation }  from './ncNcToCaRelation.component';
@@ -11,6 +12,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     UIRouterModule.forChild({
       states: [

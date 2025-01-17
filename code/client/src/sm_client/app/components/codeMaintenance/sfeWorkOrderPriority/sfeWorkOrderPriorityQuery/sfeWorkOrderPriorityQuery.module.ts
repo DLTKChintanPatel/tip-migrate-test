@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { sfeWorkOrderPriorityQueryState } from './sfeWorkOrderPriorityQuery.state';
 import { SfeWorkOrderPriorityQuery } from './sfeWorkOrderPriorityQuery.component';
@@ -12,6 +13,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

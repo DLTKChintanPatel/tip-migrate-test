@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { repairOrderFormViewState } from './repairOrderFormView.state';
@@ -15,6 +16,7 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     DxCheckBoxModule,

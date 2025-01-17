@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { chPersonOrApprovalGroupQueryState } from './chPersonOrApprovalGroupQuery.state';
 import { ChPersonOrApprovalGroupQuery } from './chPersonOrApprovalGroupQuery.component';
@@ -14,6 +15,7 @@ import { DepartmentFindFormModule } from "../../../common/findFormAngular/depart
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

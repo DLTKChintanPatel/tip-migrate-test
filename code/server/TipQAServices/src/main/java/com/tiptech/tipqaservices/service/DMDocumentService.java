@@ -3809,13 +3809,7 @@ public class DMDocumentService {
     public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {
         DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
 
-        List<String> buList;
-
-        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
-            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        } else{
-            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        }
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         //Update the allow deny map in userInfo
         Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), buList,

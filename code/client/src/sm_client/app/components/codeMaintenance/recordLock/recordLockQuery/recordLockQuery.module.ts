@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { recordLockQueryState } from './recordLockQuery.state';
 import { RecordLockQuery } from './recordLockQuery.component';
@@ -11,6 +12,7 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
 @NgModule({
     imports: [
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,

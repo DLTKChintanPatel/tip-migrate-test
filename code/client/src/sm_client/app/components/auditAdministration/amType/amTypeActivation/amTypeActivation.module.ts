@@ -1,4 +1,5 @@
 import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
@@ -13,6 +14,7 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
         CommonModule,
         TipAttributeDirectivesModule,
         FormsModule,
+		TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         LoginIdFindFormModule,
         UIRouterModule.forChild({

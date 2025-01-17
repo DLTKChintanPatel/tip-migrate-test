@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { viewDpmResultsQueryState } from './viewDpmResultsQuery.state';
 import { ViewDpmResultsQuery } from './viewDpmResultsQuery.component';
@@ -16,6 +17,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

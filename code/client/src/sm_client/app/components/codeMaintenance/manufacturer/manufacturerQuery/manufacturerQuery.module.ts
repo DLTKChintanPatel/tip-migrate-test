@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { manufacturerQueryState } from './manufacturerQuery.state';
 import { ManufacturerQuery } from './manufacturerQuery.component';
@@ -12,6 +13,7 @@ import { CountryCodeFindFormModule } from '../../../common/findFormAngular/count
 @NgModule({
     imports: [
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,

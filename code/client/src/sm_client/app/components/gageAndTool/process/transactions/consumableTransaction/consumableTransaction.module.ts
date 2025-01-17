@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { NgModule } from '@angular/core'; 
 import { FormsModule } from '@angular/forms';
@@ -14,6 +15,7 @@ import { OutTransactionModule } from './outTransaction/outTransaction.module';
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         InTransactionModule,
         OutTransactionModule,
         LoginIdFindFormModule,

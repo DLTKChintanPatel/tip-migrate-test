@@ -1,4 +1,5 @@
 import { UIRouterModule } from '@uirouter/angular';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -13,6 +14,7 @@ import { ChartWizardComponent } from './chartWizard.component';
         CommonModule,
         GridModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [

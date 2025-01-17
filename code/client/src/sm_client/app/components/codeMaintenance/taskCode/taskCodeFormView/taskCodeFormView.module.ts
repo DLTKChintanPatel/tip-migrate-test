@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { TaskCodeFormViewState } from './taskCodeFormView.state';
 import { TaskCodeFormView } from './taskCodeFormView.component';
@@ -13,6 +14,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     DxCheckBoxModule,
     CommonModule,
     SkillLevelFindFormModule,

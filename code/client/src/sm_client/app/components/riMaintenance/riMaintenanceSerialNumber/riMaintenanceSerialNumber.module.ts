@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -10,6 +11,7 @@ import { RiMaintenanceSerialNumber } from "./riMaintenanceSerialNumber.component
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
     GridModule,
     ],
     declarations: [RiMaintenanceSerialNumber],

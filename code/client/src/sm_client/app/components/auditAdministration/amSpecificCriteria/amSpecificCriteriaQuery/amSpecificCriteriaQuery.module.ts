@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { amSpecificCriteriaQueryState } from './amSpecificCriteriaQuery.state';
 import { AmSpecificCriteriaQuery } from './amSpecificCriteriaQuery.component';
@@ -18,6 +19,7 @@ import { ProcessFindFormModule } from "../../../common/findFormAngular/processFi
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryModule,
