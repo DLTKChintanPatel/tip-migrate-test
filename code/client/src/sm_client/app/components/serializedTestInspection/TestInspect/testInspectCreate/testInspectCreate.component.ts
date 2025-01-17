@@ -753,7 +753,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this), this.warningMessNoClick.bind(this));
             } else if (!validRtn.validated) {
                 this.warningMessage = validRtn.message.includes("YES_NO") ? this.vari[0][validRtn.message] : validRtn.message;
-                if  (validRtn.failedFields.length > 0) {
+                if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
                         stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
@@ -1702,7 +1702,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.testInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
             if (!validRtn.validated && validRtn.message == "YES_NO_VARIABLE") {
                 this.warningMessage = validRtn.message;
-                if  (validRtn.failedFields.length > 0) {
+                if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
                         stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
