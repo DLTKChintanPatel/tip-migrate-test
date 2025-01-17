@@ -7155,7 +7155,7 @@ public class InterfaceToTipQaDataService {
                     currentReceiverNum = riRecord.getReceiverNum();
                 }
                 Boolean doUpdateCountryMultiple = Boolean.FALSE;
-                if((isNullorEmpty(riRecord.getCountry()) && !isNullorEmpty(stgReceiver.getCountry())) || (!isNullorEmpty(riRecord.getCountry()) && !riRecord.getCountry().equals(stgReceiver.getCountry()))) {
+                if(!isNullorEmpty(riRecord.getCountry()) && !isNullorEmpty(stgReceiver.getCountry()) && !riRecord.getCountry().equals(stgReceiver.getCountry())) {
                     doUpdateCountryMultiple = Boolean.TRUE;
                 }
 
@@ -7196,22 +7196,7 @@ public class InterfaceToTipQaDataService {
                     riRecord.setManufacturer(stgReceiver.getManufacturer());
                     riRecord.setPartNumber(stgReceiver.getPartNumber());
                     riRecord.setPartRevision(stgReceiver.getPartRevision());
-                    if(!isNullorEmpty(stgReceiver.getCountry())) {
-                        riRecord.setCountry(stgReceiver.getCountry());
-                    } else {
-                        List<GWarehouse> warehouseList = null;
-                        if (!isNullorEmpty(stgReceiver.getWarehouse())) {
-                            warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
-                        }
-                        if(warehouseList != null && !isNullorEmpty(warehouseList.get(0).getCountry())) {
-                            riRecord.setCountry(warehouseList.get(0).getCountry());
-                        } else {
-                            RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
-                            if(!isNullorEmpty(riSetup.getCountry())) {
-                                riRecord.setCountry(riSetup.getCountry());
-                            }
-                        }
-                    }
+                    populateCountryFieldOfRiRecord(riRecord, stgReceiver, businessUnits);
                 } else {
                     BigDecimal lotQty = stgReceiver.getLotQty();
                     if (isCombined && lotQty != null && (!riRecord.getHostOrderNumber().equals(stgReceiver.getHostOrderNumber()))) {
@@ -7452,6 +7437,25 @@ public class InterfaceToTipQaDataService {
             response = false;
         }
         return response;
+    }
+
+    private void populateCountryFieldOfRiRecord(RiRecord riRecord, StgReceiver stgReceiver, List<String> businessUnits) {
+        if(!isNullorEmpty(stgReceiver.getCountry())) {
+            riRecord.setCountry(stgReceiver.getCountry());
+        } else {
+            List<GWarehouse> warehouseList = null;
+            if (!isNullorEmpty(stgReceiver.getWarehouse())) {
+                warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
+            }
+            if(warehouseList != null && !isNullorEmpty(warehouseList.get(0).getCountry())) {
+                riRecord.setCountry(warehouseList.get(0).getCountry());
+            } else {
+                RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
+                if(!isNullorEmpty(riSetup.getCountry())) {
+                    riRecord.setCountry(riSetup.getCountry());
+                }
+            }
+        }
     }
 
     private Map<String, String> getDefaultReceiverFields(String businessUnit, GItemMaster itemMaster) {
