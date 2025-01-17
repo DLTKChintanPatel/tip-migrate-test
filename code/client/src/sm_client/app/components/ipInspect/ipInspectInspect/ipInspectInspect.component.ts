@@ -667,7 +667,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             }
                             e.row.data.measure = args.value !== '' ? args.value : null;
                             this.setHasChanged();
-                            this.dataModified();
+                            this.dataModified(e.row.data);
                             this.calculatePassFailQty(e.row.data);
                         }
 
