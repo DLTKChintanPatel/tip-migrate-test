@@ -199,6 +199,9 @@
                 <comment>Denotes if the StgReceiver record is traced (by Lot Code, Trace Code, Heat Code, Date Code, Shelf Life) or not</comment>
             </column>
         </property>
+        <property name="country" type="string">
+            <column name="COUNTRY" length="3"/>
+        </property>
     </class>
 
   <database-object>

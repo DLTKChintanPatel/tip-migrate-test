@@ -125,7 +125,7 @@ set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
 set CostpointViewCompatibleVersion=1.9
-set OracleViewCompatibleVersion=1.3
+set OracleViewCompatibleVersion=1.4
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb

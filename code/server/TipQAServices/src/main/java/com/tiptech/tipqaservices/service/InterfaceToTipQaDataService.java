@@ -7154,6 +7154,10 @@ public class InterfaceToTipQaDataService {
                 if (!newRecord) {
                     currentReceiverNum = riRecord.getReceiverNum();
                 }
+                Boolean doUpdateCountryMultiple = Boolean.FALSE;
+                if((isNullorEmpty(riRecord.getCountry()) && !isNullorEmpty(stgReceiver.getCountry())) || (!isNullorEmpty(riRecord.getCountry()) && !riRecord.getCountry().equals(stgReceiver.getCountry()))) {
+                    doUpdateCountryMultiple = Boolean.TRUE;
+                }
 
                 applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord, new HashMap<>(),
                         propertiesToSkip);
@@ -7192,7 +7196,22 @@ public class InterfaceToTipQaDataService {
                     riRecord.setManufacturer(stgReceiver.getManufacturer());
                     riRecord.setPartNumber(stgReceiver.getPartNumber());
                     riRecord.setPartRevision(stgReceiver.getPartRevision());
-
+                    if(!isNullorEmpty(stgReceiver.getCountry())) {
+                        riRecord.setCountry(stgReceiver.getCountry());
+                    } else {
+                        List<GWarehouse> warehouseList = null;
+                        if (!isNullorEmpty(stgReceiver.getWarehouse())) {
+                            warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
+                        }
+                        if(warehouseList != null && !isNullorEmpty(warehouseList.get(0).getCountry())) {
+                            riRecord.setCountry(warehouseList.get(0).getCountry());
+                        } else {
+                            RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
+                            if(!isNullorEmpty(riSetup.getCountry())) {
+                                riRecord.setCountry(riSetup.getCountry());
+                            }
+                        }
+                    }
                 } else {
                     BigDecimal lotQty = stgReceiver.getLotQty();
                     if (isCombined && lotQty != null && (!riRecord.getHostOrderNumber().equals(stgReceiver.getHostOrderNumber()))) {
@@ -7227,7 +7246,9 @@ public class InterfaceToTipQaDataService {
 
                 if (isCombined) {
                     riRecord.setHostOrderNumber("MULTIPLE");
-
+                    if(Boolean.TRUE.equals(doUpdateCountryMultiple)) {
+                        riRecord.setCountry("MULTIPLE");
+                    }
                     if (currentReceiverNum != null && riRecord.getReceiverNum() != null) {
                         String[] currentRecevierNumArr;
                         String[] riRecordReceiverNumArr;
