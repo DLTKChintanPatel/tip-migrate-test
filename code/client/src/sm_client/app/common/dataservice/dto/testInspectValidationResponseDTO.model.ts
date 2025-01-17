@@ -7,6 +7,6 @@ export interface TestInspectValidationResponseDTO extends BaseDTO {
     failedSerialNumList?: string[];
     workOrderOperationsList?: WorkOrderOperationsResponseDTO[];
     toolsValidationFail?: boolean;
-    failedField?: string;
+    failedFields?: string[];
     validationTypeOfFailure?: string;
 }
