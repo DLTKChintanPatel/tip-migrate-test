@@ -5,7 +5,7 @@
    Date: 01/16/2025
    Versions: 10.19
    Issue: 2298071
-   Desc: Insert Column COUNTRY in table STG_RECEIVER
+   Desc: Insert Column COUNTRY in table STG_RECEIVER, RI_RECORD, RI_RECORD_AUDIT
 */
 
 DECLARE 
@@ -13,6 +13,8 @@ filename varchar(10);
 res NUMBER;
 column_exists EXCEPTION;
 PRAGMA EXCEPTION_INIT(column_exists, -1430);
+column_not_exists EXCEPTION;
+PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 
 BEGIN
 	filename := 'o250116b';
@@ -33,9 +35,25 @@ BEGIN
 
 			BEGIN
 				Execute Immediate
-				'ALTER TABLE STG_RECEIVER add COUNTRY VARCHAR2(3 char)'; 
+				'ALTER TABLE STG_RECEIVER add COUNTRY VARCHAR2(8 char)'; 
 				EXCEPTION
 					WHEN column_exists THEN
+						NULL;
+			END;
+			
+			BEGIN
+				Execute Immediate
+				'ALTER TABLE RI_RECORD MODIFY COUNTRY VARCHAR2(8 char)'; 
+				EXCEPTION
+					WHEN column_not_exists THEN
+						NULL;
+			END;
+			
+			BEGIN
+				Execute Immediate
+				'ALTER TABLE RI_RECORD_AUDIT MODIFY COUNTRY VARCHAR2(8 char)'; 
+				EXCEPTION
+					WHEN column_not_exists THEN
 						NULL;
 			END;
 

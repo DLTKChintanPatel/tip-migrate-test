@@ -5,7 +5,7 @@
    Date: 01/16/2025
    Versions: 10.19
    Issue: 2298071
-   Desc: Insert Column COUNTRY in table STG_RECEIVER
+   Desc: Insert Column COUNTRY in table STG_RECEIVER, RI_RECORD, RI_RECORD_AUDIT
 */
 
 DECLARE @filename varchar(10)
@@ -28,7 +28,13 @@ ELSE
 		-- ----------------------------------------------------------------------
 
 		IF COL_LENGTH('STG_RECEIVER','COUNTRY') IS NULL
-			ALTER TABLE STG_RECEIVER add COUNTRY NVARCHAR(3);
+			ALTER TABLE STG_RECEIVER add COUNTRY NVARCHAR(8);
+			
+		IF COL_LENGTH('RI_RECORD','COUNTRY') IS NOT NULL
+			ALTER TABLE RI_RECORD ALTER COLUMN COUNTRY NVARCHAR(8);
+			
+		IF COL_LENGTH('RI_RECORD_AUDIT','COUNTRY') IS NOT NULL
+			ALTER TABLE RI_RECORD_AUDIT ALTER COLUMN COUNTRY NVARCHAR(8);
 
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
