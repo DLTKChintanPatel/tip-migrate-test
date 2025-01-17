@@ -264,7 +264,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
                                 <input id='specificCalibrationDetail12' type="radio" name="preloadDataCaptureGrid" (change)="preloadChanged()" [disabled]="isScreenReadOnly"
-                                    [(ngModel)]="critRecord.preloadQtyType" [value]="1" (click)="getValue()"
+                                    [(ngModel)]="critRecord.preloadQtyType" value="1" (click)="getValue()"
                                     (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:27')" >
                                 {{vari[0].ONE_ROW_PER_CRITERIA}}
                             </label>
@@ -274,7 +274,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
                                 <input id='specificCalibrationDetail13' type="radio" name="preloadDataCaptureGrid" (change)="preloadChanged()" [disabled]="isScreenReadOnly"
-                                    [(ngModel)]="critRecord.preloadQtyType" [value]="'S'" (click)="getValue()"
+                                    [(ngModel)]="critRecord.preloadQtyType" value="S" (click)="getValue()"
                                     (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:29')" >
                                 {{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
                             </label>
