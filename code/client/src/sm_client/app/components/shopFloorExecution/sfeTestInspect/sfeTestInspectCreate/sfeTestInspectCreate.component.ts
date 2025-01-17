@@ -886,7 +886,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
             if (!validRtn.validated && validRtn.message == "YES_NO_VARIABLE") {
                 this.warningMessage = validRtn.message;
-                if  (validRtn.failedFields.length > 0) {
+                if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
                         stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);

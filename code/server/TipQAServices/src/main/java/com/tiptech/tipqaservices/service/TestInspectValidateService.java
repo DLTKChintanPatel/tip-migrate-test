@@ -613,8 +613,8 @@ public class TestInspectValidateService {
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
+                responseDTO.setFailedFields(failedFields);
                 if(!resultPair.isSuccessful) {
-                    responseDTO.setFailedFields(failedFields);
                     return responseDTO;
                 }
             } else {
@@ -634,8 +634,8 @@ public class TestInspectValidateService {
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
+                responseDTO.setFailedFields(failedFields);
                 if(!resultPair.isSuccessful) {
-                    responseDTO.setFailedFields(failedFields);
                     return responseDTO;
                 }
             }
