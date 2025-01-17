@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { tmEscalationFormViewState } from './tmEscalationFormView.state';
@@ -10,6 +11,7 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     LoginIdFindFormModule,

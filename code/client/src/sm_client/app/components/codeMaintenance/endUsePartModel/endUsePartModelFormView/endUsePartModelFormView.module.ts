@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { EndUsePartModelFormViewState } from './endUsePartModelFormView.state';
 import { EndUsePartModelFormView } from './endUsePartModelFormView.component';
@@ -10,6 +11,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
     TipAttachmentBarModule,

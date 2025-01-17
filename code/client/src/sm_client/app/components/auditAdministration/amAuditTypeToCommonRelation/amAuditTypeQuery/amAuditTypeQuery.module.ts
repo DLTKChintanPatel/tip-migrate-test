@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { amAuditTypeQueryState } from './amAuditTypeQuery.state';
 import { AmAuditTypeQuery } from './amAuditTypeQuery.component';
@@ -11,6 +12,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMainten
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({

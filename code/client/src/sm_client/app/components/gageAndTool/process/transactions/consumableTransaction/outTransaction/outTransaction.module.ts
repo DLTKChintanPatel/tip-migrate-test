@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { OutTransactionState } from './outTransaction.state';
 import { OutTransaction } from './outTransaction.component';
@@ -17,6 +18,7 @@ import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-f
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     GridModule,
     DxHtmlEditorModule,
     WorkOrderFindFormModule,

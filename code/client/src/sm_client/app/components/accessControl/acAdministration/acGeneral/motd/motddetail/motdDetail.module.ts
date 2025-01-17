@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { motdDetailState } from "./motdDetail.state";
@@ -13,6 +14,7 @@ import { MotdPopUpModule } from "../motdPopUp/motdPopUp.module";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttachmentBarModule,
         DxCheckBoxModule,
         MotdPopUpModule,

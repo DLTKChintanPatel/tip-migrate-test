@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 
 import { complaintCodeQueryState } from './complaintCodeQuery.state';
@@ -10,6 +11,7 @@ import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirec
 @NgModule({
     imports: [
         FormsModule,
+		TipTrimSpaceModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Query, QueryList, TemplateRef, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
@@ -19,7 +19,7 @@ import { GetGUiAssetSpecDataRequestDTO } from "src/sm_client/app/common/dataserv
 import { GUiAssetSpecData } from "src/sm_client/app/common/dataservice/domain/gUiAssetSpecData.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { SfeSnCustomElementDataDTO, SfeTipQaUiElement } from "../shopFloorExecution.types";
-import { frmtDateDetailedToDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TimeLapseOperationDataRowDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRowDTO.model";
 import { findDataGridByContainerName, GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -40,6 +40,7 @@ import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { TipZoomZoomImageComponent } from "../../common/tipZoomZoomImage/tipZoomZoomImage.component";
 import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
 @Component({
     selector: "sfe-instructions",
@@ -64,7 +65,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     mfgComplete: number;
     acceptedQty: number;
     ncrQty: number;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
     retrievalMethods: {
         Method: string
     }[];
@@ -102,7 +102,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.domain.tab = 'INST';
 
         this.allAttachmentBarSettings = [];
-        this.allAttachmentBarComponents = [];
         this.instructionData = null;
         this.domain.fullScreenDisable = false;
        
@@ -446,8 +445,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(true);
-                    this.allAttachmentBarComponents.push(element.attachmentBarComponent);
-                    element.attachmentSaveEvent = () => {
+                    element.attachmentSaveEvent = (event?: Event, element?: TipQaUiElement) => {
+                        element.attachmentSettings.attachmentGrp = event as unknown as number;
                         this.customeElementDataInstUpdated();
                         if (!this.customElementInstData[element.id]) {
                             this.customElementInstData[element.id] = "";
@@ -1023,7 +1022,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     saveInstCustomElementsData(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarComponents).then(()  => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.getCustomElementAttachmentComponents(this.customDataCaptureInstView)).then(()  => {
             let dataToSaveOperationLevel = this.createCustomElementDataDto();
             this.customElementInstSaveData = dataToSaveOperationLevel;
             this.validateCustomElementsInstData(dataToSaveOperationLevel);
@@ -1187,12 +1186,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         case 'datetime':
                         case 'datetimewithstamp':
                         case 'timeLapseEvent': {
-                            data.dateValue = this.customElementInstData[key] ? frmtDateDetailedToDate(this.customElementInstData[key], true) : null;
+                            data.dateValue = this.customElementInstData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key], true) : null;
                             break;
                         }
                         case 'timeControlled': {//TODO
-                            data.startTime = this.customElementInstData[key + 'ev2'] ? frmtDateDetailedToDate(this.customElementInstData[key + 'ev2'], true) : null;
-                            data.endTime = this.customElementInstData[key + 'ev3'] ? frmtDateDetailedToDate(this.customElementInstData[key + 'ev3'], true) : null;
+                            data.startTime = this.customElementInstData[key + 'ev2'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev2'], true) : null;
+                            data.endTime = this.customElementInstData[key + 'ev3'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev3'], true) : null;
                             data.elapsedTime = this.customElementInstData[key];
                             data.textValue = this.customElementInstData[key + 'oven'];
                             break;
@@ -1434,20 +1433,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
         uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView], this);
 
-        // if (this.customDataCaptureInstView.length > 0) {
-        //     for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
-        //         if (this.customElementInstData[this.customDataCaptureInstView[i].id] == undefined && this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
-        //             this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings(true);
-        //             this.customDataCaptureInstView[i].attachmentSaveEvent = () => {
-        //                 this.customeElementDataInstUpdated();
-        //                 if (!this.customElementInstData[this.customDataCaptureInstView[i].id]) {
-        //                     this.customElementInstData[this.customDataCaptureInstView[i].id] = "";
-        //                 }
-        //             };
-        //         }
-        //     }
-        // }
-
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
         if (recordAssetElements && recordAssetElements.length > 0) {
@@ -1539,7 +1524,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     setRecordInstDataCapture(transHistSn: number): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.getCustomElementAttachmentComponents(this.customDataCaptureInstView)).then(() => {
             let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
             let promise1 = this.loadCustomElements();
             let readOnlyLogic = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep)
@@ -1554,7 +1539,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     cancelInstCustomElementsData(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.getCustomElementAttachmentComponents(this.customDataCaptureInstView)).then(() => {
             this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
                 this.domain.customElementsUpdated = false;
                 this.setSpecificInstructions();
@@ -1718,7 +1703,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     cancelCustomDataChanges(customCalcElement: SfeTipQaUiElement): void {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.getCustomElementAttachmentComponents(this.customDataCaptureInstView)).then(() => {
             this.customDataCalcGridData.set(customCalcElement.id, lodash.cloneDeep(this.currentCustomGrid.get(customCalcElement.id)));
             this.editCustomDataRow.set(customCalcElement.id as unknown as number,  false);
             this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
@@ -1864,12 +1849,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         case 'datetime':
                         case 'datetimewithstamp':
                         case 'timeLapseEvent': {
-                            data.dateValue = this.customElementInstData[key] ? frmtDateDetailedToDate(this.customElementInstData[key], true) : null;
+                            data.dateValue = this.customElementInstData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key], true) : null;
                             break;
                         }
                         case 'timeControlled': {//TODO
-                            data.startTime = this.customElementInstData[key + 'ev2'] ? frmtDateDetailedToDate(this.customElementInstData[key + 'ev2'], true) : null;
-                            data.endTime = this.customElementInstData[key + 'ev3'] ? frmtDateDetailedToDate(this.customElementInstData[key + 'ev3'], true) : null;
+                            data.startTime = this.customElementInstData[key + 'ev2'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev2'], true) : null;
+                            data.endTime = this.customElementInstData[key + 'ev3'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev3'], true) : null;
                             data.elapsedTime = this.customElementInstData[key];
                             data.textValue = this.customElementInstData[key + 'oven'];
                             break;

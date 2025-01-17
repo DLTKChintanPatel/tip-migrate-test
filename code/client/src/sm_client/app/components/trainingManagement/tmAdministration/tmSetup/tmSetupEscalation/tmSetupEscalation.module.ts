@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { TmSetupEscalation } from "./tmSetupEscalation.component";
@@ -12,6 +13,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         PersonnelIdFindFormModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({

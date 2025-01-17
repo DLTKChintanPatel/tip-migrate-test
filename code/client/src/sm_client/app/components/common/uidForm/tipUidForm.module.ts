@@ -1,6 +1,7 @@
 // LINT_TAG 1BBFB7CD88E78ADE019C28310DA1D85834270DF8C6A3F091D72546EABF1CEDC0
 'use strict';
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -16,6 +17,7 @@ import { CommonModule } from "@angular/common";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         FindFormModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,

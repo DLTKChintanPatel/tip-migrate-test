@@ -1,4 +1,5 @@
 import {NgModule} from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {UIRouterModule} from "@uirouter/angular";
 import {globalProductParametersPasswordRequirementsState} from "./globalProductParametersPasswordRequirements.state";
 import {
@@ -14,6 +15,7 @@ import {
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         UIRouterModule.forChild({
             states: [
                 globalProductParametersPasswordRequirementsState

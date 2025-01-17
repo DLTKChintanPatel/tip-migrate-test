@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { ncProcessReportTypeIntroductionState } from './ncProcessReportTypeIntroduction.state';
 import { NcProcessReportTypeIntroduction } from './ncProcessReportTypeIntroduction.component';
@@ -12,6 +13,7 @@ import {DxHtmlEditorModule} from "devextreme-angular";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
