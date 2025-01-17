@@ -60,6 +60,7 @@ public class SrCategoryUpdateRequestDTO {
     private String includeLateTasks;
      private String caStatusRate;
      private String ncAllowNegative;
+     private String useCaCcaCode;
 
     //Receiving
     private String winOrScaleDel;
@@ -976,6 +977,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setIntegrateSmPartStatusDm(String integrateSmPartStatusDm) {
         this.integrateSmPartStatusDm = integrateSmPartStatusDm;
+    }
+
+    public String getUseCaCcaCode() {
+        return useCaCcaCode;
+    }
+
+    public void setUseCaCcaCode(String useCaCcaCode) {
+        this.useCaCcaCode = useCaCcaCode;
     }
 
     public boolean validate() throws Exception {
