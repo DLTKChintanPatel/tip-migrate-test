@@ -5,7 +5,7 @@
    Date: 01/16/2025
    Versions: 10.19
    Issue: 2298071
-   Desc: Insert Column COUNTRY in table STG_RECEIVER, RI_RECORD, RI_RECORD_AUDIT
+   Desc: Insert Column COUNTRY in table STG_RECEIVER and update column length of COUNTRY column in RI_RECORD, RI_RECORD_AUDIT
 */
 
 DECLARE @filename varchar(10)
