@@ -107,4 +107,5 @@ export interface SrCategoryUpdateRequestDTO {
     lockParentVNumberFld?: string;
     ncAllowNegative?: string;
     integrateSmPartStatusDm?: string;
+    useCaCcaCode?: string;
 }
