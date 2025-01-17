@@ -200,7 +200,9 @@
             </column>
         </property>
         <property name="country" type="string">
-            <column name="COUNTRY" length="3"/>
+            <column name="COUNTRY" length="8">
+                <comment>Denotes the Country Origin of a Receipt</comment>
+            </column>
         </property>
     </class>
 

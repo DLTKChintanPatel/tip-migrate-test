@@ -776,7 +776,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":    "COUNTRY_OF_MELT",
             "maxlength":         3,
             "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T',
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
             "ngChangeEvent":     this.valueChanged.bind(this),
