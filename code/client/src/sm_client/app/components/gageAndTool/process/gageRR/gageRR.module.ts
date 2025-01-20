@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -17,8 +18,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
-    imports: [
-        CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule,
         UIRouterModule.forChild({
             states: [
                 gageRRState

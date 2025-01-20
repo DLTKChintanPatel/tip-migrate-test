@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { subscriptionIdentifierFormViewState } from './subscriptionIdentifierFormView.state';
 import { SubscriptionIdentifierFormView } from './subscriptionIdentifierFormView.component';
@@ -11,6 +12,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     BrowserModule,
     CommonModule,
     TipAttributeDirectivesModule,

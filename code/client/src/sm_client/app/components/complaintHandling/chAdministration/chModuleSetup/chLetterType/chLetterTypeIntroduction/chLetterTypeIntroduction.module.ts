@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { chLetterTypeIntroductionState } from "./chLetterTypeIntroduction.state";
@@ -11,6 +12,7 @@ import { FormsModule } from "@angular/forms";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         DxCheckBoxModule,
         DxHtmlEditorModule,
         UIRouterModule.forChild({

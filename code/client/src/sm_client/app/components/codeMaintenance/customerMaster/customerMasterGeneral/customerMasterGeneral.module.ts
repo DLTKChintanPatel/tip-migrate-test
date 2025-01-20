@@ -1,4 +1,5 @@
 import {NgModule} from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
 import {CustomerMasterGeneralState} from "./customerMasterGeneral.state";
@@ -10,6 +11,7 @@ import {CommonModule} from "@angular/common";
 @NgModule({
     imports: [
         FormsModule,
+		TipTrimSpaceModule,
         CommonModule,
         UIRouterModule.forChild({
             states: [

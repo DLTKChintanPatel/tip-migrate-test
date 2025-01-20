@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { charManagementQueryState } from './charManagementQuery.state';
 import { CharManagementQuery } from './charManagementQuery.component';
@@ -13,6 +14,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../codeMaintenanc
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

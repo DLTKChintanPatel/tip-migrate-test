@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { ChangeLanguageComponent } from "./admin/userpref/changeLanguage.component";
 import { EnableLanguageComponent } from "./admin/userpref/enableLanguage.component";
@@ -21,6 +22,7 @@ import { EnabledModulesComponent } from "./admin/userpref/enabledModules.compone
     imports: [
         BrowserModule,
         FormsModule,
+		TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
         GridModule

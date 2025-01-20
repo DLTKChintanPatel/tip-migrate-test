@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { chVoidComplaintQueryState } from './chVoidComplaintQuery.state';
 import { ChVoidComplaintQuery } from './chVoidComplaintQuery.component';
@@ -17,6 +18,7 @@ import { ComplaintFindFormModule } from 'src/sm_client/app/components/common/fin
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     PartNumberFindFormModule,
     SourceCodeFindFormModule,
     CustomerFindFormModule,

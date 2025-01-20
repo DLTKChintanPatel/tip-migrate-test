@@ -27,9 +27,6 @@ export class ItemMasterService {
         this.angularDataService = angularDataService;
     }
 
-    private navigationSubject  = new Subject<NavAction>();
-    navigate$ = this.navigationSubject.asObservable();
-
     getPlanningApprovalTypes(params: GPlanningApprovalTypeListRequestDTO) {
         return this.angularDataService.getPlanningApprovalTypeList(params).pipe(
             map(response => response.body)
@@ -280,15 +277,4 @@ export class ItemMasterService {
         return columns;
     }
 
-    navigate(navAction: NavAction, e: MouseEvent) {
-        e.preventDefault();
-        e.stopPropagation();
-        console.log('Navigation triggered: auditProcesService', navAction);
-        this.navigationSubject.next(navAction);
-    }
-
-}
-
-export interface NavAction {
-    action: 'first' | 'previous' | 'next' | 'last' ;
 }

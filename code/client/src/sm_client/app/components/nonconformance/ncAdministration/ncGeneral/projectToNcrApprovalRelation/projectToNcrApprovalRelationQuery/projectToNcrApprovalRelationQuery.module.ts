@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { projectToNcrApprovalRelationQueryState } from './projectToNcrApprovalRelationQuery.state';
 import { ProjectToNcrApprovalRelationQuery } from './projectToNcrApprovalRelationQuery.component';
@@ -14,6 +15,7 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     ProjectFindFormModule,

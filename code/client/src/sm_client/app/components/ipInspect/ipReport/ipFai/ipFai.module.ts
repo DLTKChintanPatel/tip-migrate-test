@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
 import { IpFai } from './ipFai.component';
 import { UIRouterModule } from '@uirouter/angular';
@@ -16,6 +17,7 @@ import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     PartNumberFindFormModule,
     WorkOrderFindFormModule,
     TipDateFieldModule,

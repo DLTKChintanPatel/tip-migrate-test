@@ -1922,7 +1922,7 @@ public class AuditService {
                 }
                 //if current record is active
                 else if(amCrit.getRStatus().equals("A")){
-                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                    response.setMessage("RI_SPEC_CRIT_EXIST");
                 }
                 else{
                     if(!isNullorEmpty(request.getHistReactivate())){
@@ -1956,7 +1956,7 @@ public class AuditService {
                                 request.getAmCriteria().getAuditType(), businessUnitList, request.getAmCriteria().getProcessCode()));
                         }
                     }else{
-                       response.setMessage("USE_AM_SPECIFIC_HISTORY");
+                       response.setMessage("DEACTIVE_RI_SPEC_CRIT_EXIST");
                     }
                 }
             }
