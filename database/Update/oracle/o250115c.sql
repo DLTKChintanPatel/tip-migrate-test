@@ -63,14 +63,7 @@ BEGIN
         AND GENERIC_NAME = 'GLOBAL_SETTING'
         AND SPECIFIC_NAME = 'LANGUAGE_PREFERENCES'
         AND SETTING_TYPE = '7'
-        AND EXISTS (
-            SELECT 1
-            FROM G_USER_SETTINGS
-            WHERE MODULE = 'WEB'
-              AND GENERIC_NAME = 'GLOBAL_SETTING'
-              AND SPECIFIC_NAME = 'LANGUAGE_PREFERENCES'
-              AND SETTING_TYPE = '7'
-        );
+        AND LOGINID IS NOT NULL;
     END;
 
 
