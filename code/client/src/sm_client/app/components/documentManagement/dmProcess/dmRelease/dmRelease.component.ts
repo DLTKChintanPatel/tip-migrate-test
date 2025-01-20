@@ -26,6 +26,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../commo
 import { DmCustomersDTO } from '../../../../common/dataservice/dto/dmCustomersDTO.model';
 import { DmSupplierDTO } from '../../../../common/dataservice/dto/dmSupplierDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     templateUrl: './dmRelease.html',
@@ -65,9 +66,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 	
 	constructor (private dmReleaseService: DmReleaseService, tipSharedService: TipSharedService,
-		domain: DmProcessDomain, dmProcessService: DmProcessService ) {
-		super( 'dmRelease', domain, tipSharedService, dmProcessService);    
-
+		domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService ) {
+		super( 'dmRelease', domain, tipSharedService, dmProcessService, notificationService);    
+        this.notificationService = notificationService;
     }
 
 	ngOnInit(): void {
@@ -466,7 +467,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
-                    this.unlockDocument(this.domain.dmData.dmRecord.dmsn > 0);
+                    this.unlockDocument();
                 }
                 this.domain.makeDmCopy();
                 if (this.notificationEdited) {

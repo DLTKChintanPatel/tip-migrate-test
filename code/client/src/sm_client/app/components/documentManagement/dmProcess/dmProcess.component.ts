@@ -124,7 +124,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         public dmProcessService: DmProcessService, notificationService: NotificationService) {
-        super("dmProcess", domain, tipSharedService, dmProcessService);
+        super("dmProcess", domain, tipSharedService, dmProcessService, notificationService);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
         this.thisContext = this;

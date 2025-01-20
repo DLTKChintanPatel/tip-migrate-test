@@ -125,7 +125,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-            super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService);
+            super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
             this.domain = dmProcessDomain;
         this.notificationService = notificationService;
         
