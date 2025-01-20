@@ -679,7 +679,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T',
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord ,
+            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
             "ngChangeEvent":    this.valueChanged.bind(this),
         },
