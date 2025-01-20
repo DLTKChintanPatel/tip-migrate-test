@@ -19,6 +19,7 @@ import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/t
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     templateUrl: './dmList.html',
@@ -53,8 +54,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     pivotDataSource: PivotGridDataSource;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
-        private dmListService: DmListService, public dmProcessService: DmProcessService) {
-            super("dmList", domain, tipSharedService, dmProcessService);
+        private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService) {
+            super("dmList", domain, tipSharedService, dmProcessService, notificationService);
     }
 
     ngOnInit(): void {

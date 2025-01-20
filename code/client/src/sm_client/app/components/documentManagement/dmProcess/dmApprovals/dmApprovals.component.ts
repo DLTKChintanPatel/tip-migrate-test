@@ -26,6 +26,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 export type changeApprType = {
     from?: string;
@@ -66,8 +67,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     @ViewChild("modalInstructionsMemoContainer") modalInstructionsMemoContainerComponent: DxHtmlEditorComponent;
 
 	constructor (private dmApprovalsService: DmApprovalsService, tipSharedService: TipSharedService,
-		domain: DmProcessDomain, dmProcessService: DmProcessService ) {
-		super( 'dmApprovals', domain, tipSharedService, dmProcessService);
+		domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService ) {
+		super( 'dmApprovals', domain, tipSharedService, dmProcessService, notificationService);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -124,9 +125,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    if (this.notificationService) {
-                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
-                    }
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
         });
