@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { SfeQueryBuilderComponent } from "./sfe-query-builder.component";
@@ -11,6 +12,7 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
 @NgModule({
     imports: [
         FormsModule,
+		TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
         TipQaUiModule,

@@ -1,4 +1,5 @@
 import { TipAttachmentBarModule } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
@@ -16,6 +17,7 @@ import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfo
     imports: [
       CommonModule,
       FormsModule,
+		TipTrimSpaceModule,
       GridModule,
       AssetNumberFindFormModule,
       AssetFamilyFindFormModule,

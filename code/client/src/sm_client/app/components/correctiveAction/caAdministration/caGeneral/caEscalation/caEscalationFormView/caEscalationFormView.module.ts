@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { caEscalationFormViewState } from './caEscalationFormView.state';
@@ -15,6 +16,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     CommonModule,

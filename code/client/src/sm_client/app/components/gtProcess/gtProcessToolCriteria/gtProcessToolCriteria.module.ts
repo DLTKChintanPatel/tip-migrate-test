@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { gtProcessToolCriteriaState } from './gtProcessToolCriteria.state';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
@@ -21,6 +22,7 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     GridModule,
     DxTextBoxModule,
     DxHtmlEditorModule,

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { viewConsumableTransactionsQueryState } from './viewConsumableTransactionsQuery.state';
 import { ViewConsumableTransactionsQuery } from './viewConsumableTransactionsQuery.component';
@@ -14,6 +15,7 @@ import { ConsumableInventoryFindFormModule } from '../../../../common/findFormAn
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     WorkOrderFindFormModule,
     GenericCodeMaintenanceQueryModule,

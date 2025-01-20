@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { chEscalationQueryState } from './chEscalationQuery.state';
 import { ChEscalationQuery } from './chEscalationQuery.component';
@@ -13,6 +14,7 @@ import { ComplaintFindFormModule } from "../../../common/findFormAngular/complai
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     ComplaintFindFormModule,

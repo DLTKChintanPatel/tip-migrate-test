@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { caEscalationQueryState } from './caEscalationQuery.state';
 import { CaEscalationQuery } from './caEscalationQuery.component';
@@ -16,6 +17,7 @@ import { CorrectiveActionFindFormModule } from "src/sm_client/app/components/com
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryModule,

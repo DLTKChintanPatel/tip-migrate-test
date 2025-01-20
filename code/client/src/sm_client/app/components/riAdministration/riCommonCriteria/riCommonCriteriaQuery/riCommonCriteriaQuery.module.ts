@@ -1,4 +1,5 @@
 import { RiCommonCriteriaQuery } from './riCommonCriteriaQuery.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
@@ -14,6 +15,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 @NgModule({
     imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     GridModule,
     CommonCriteriaFindFormModule,

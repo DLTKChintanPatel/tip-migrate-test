@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { GtProcess }  from './gtProcess.component';
@@ -17,6 +18,7 @@ import { GtProcessPmResultsModule } from "./gtResults/gtProcessPmResults/gtProce
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     TipEmailReportModule,
     GridModule,

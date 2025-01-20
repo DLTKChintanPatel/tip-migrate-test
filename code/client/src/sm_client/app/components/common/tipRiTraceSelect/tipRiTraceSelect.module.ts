@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
 import { TipRiTraceSelectComponent } from './tipRiTraceSelect.component';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +12,7 @@ import { GridModule } from '../../tipBasicComponents/grid/grid.module';
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     GridModule
   ],
   exports: [
