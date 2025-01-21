@@ -26,6 +26,7 @@ import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataser
 import { copyProperties, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-child-document',
@@ -62,8 +63,8 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain,
-        DmProcessService: DmProcessService, tipSharedService: TipSharedService) {
-        super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService);
+        DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
     }

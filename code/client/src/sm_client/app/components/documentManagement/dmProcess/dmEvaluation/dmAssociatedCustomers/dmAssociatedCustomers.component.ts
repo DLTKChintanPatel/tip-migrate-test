@@ -26,6 +26,7 @@ import { FindFormCustomerResponseDTO } from 'src/sm_client/app/common/dataservic
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRelRequestDTO.model';
 import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-customers',
@@ -57,8 +58,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     }
 
     constructor(relationService: DmAssociatedCustomerService, DmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService) {
-        super("dmAssociatedCustomers", DmProcessDomain, tipSharedService, dmProcessService);
+        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("dmAssociatedCustomers", DmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
         this.todayDate = new Date();
