@@ -409,7 +409,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         doLogout = false;
                         let rows = [];
                         for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                            if (this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
+                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk || 
+                                this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                                 rows.push(this.domain.ipInspectInspectionGridData[i]);
                             }
                         }
