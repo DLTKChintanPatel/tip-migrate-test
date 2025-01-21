@@ -5500,7 +5500,30 @@ public class InspectionService {
         ipCriteria.setIpCriteriaPk(0);
         ipCriteria.setCritRev(ipCriteria.getCritRev() + 1L);
 
-        inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false, null, null, true);
+        Long instMtsnForHist = null;
+        Long reviewMtsnForHist = null;
+
+        if(ipCriteria.getInstMtsn() > 0L) {
+            MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", ipCriteria.getInstMtsn(), ipCriteria.getBusinessUnit(), "T");
+            String memoText = memoService.getMemoText(memoReq, ipCriteria.getBusinessUnit(), true).getText();
+
+            long instMtsn = this.saveMemoText(memoText, ipCriteria.getBusinessUnit(), 0L);
+            instMtsnForHist = this.getMtsnForMemoHist("IP", ipCriteria.getBusinessUnit(), ipCriteria.getInstMtsn());
+
+            ipCriteria.setInstMtsn(instMtsn);
+        }
+
+        if(ipCriteria.getReviewCommentsMtsn() > 0) {
+            MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", ipCriteria.getReviewCommentsMtsn(), ipCriteria.getBusinessUnit(), "T");
+            String memoText = memoService.getMemoText(memoReq, ipCriteria.getBusinessUnit(), true).getText();
+
+            long reviewMtsn = this.saveMemoText(memoText, ipCriteria.getBusinessUnit(), 0L);
+            reviewMtsnForHist = this.getMtsnForMemoHist("IP", ipCriteria.getBusinessUnit(), ipCriteria.getReviewCommentsMtsn());
+
+            ipCriteria.setReviewCommentsMtsn(reviewMtsn);
+        }
+
+        inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false, instMtsnForHist, reviewMtsnForHist);
     }
 
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
