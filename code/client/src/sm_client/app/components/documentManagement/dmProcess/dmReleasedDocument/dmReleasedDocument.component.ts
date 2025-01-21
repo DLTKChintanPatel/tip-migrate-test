@@ -45,7 +45,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
-        super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService);
+        super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.domain = dmProcessDomain;
         this.notificationService = notificationService;
         this.angularDataService = angularDataService;
@@ -67,9 +67,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                         this.showWarningMessage(warningMessage);
                     }
                 } else {
-                    if (this.notificationService) {
-                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
-                    }
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
         });
