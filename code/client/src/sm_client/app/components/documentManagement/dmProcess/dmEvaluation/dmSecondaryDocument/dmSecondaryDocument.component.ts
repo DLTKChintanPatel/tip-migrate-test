@@ -11,6 +11,7 @@ import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components
 import $log from 'hlog';
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 
 @Component({
     selector: 'dm-secondary-document',
@@ -25,8 +26,8 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
     angularDataService: AngularDataService;
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, 
-			private dmSecondaryDocumentService: DmSecondaryDocumentService,  angularDataService : AngularDataService) {
-        super("dmParentDocument", domain, tipSharedService, dmProcessService);
+			private dmSecondaryDocumentService: DmSecondaryDocumentService,  angularDataService : AngularDataService, notificationService: NotificationService) {
+        super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService);
         this.domain = domain;
         this.angularDataService = angularDataService;
         var self = this;
