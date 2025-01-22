@@ -3071,7 +3071,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     // This method saves the Ip Criteria and it's history record for maintenance screen
-    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> requiredToolList, Long instMtsnForHist, Long reviewMtsnForHist) throws Exception {
+    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> requiredToolList, Long instMtsnForHist, Long reviewMtsnForHist, boolean isNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -3083,7 +3083,12 @@ public class InspectionDAO extends BaseDAO {
             ipResultHist.setInstMtsn(instMtsnForHist);
             ipResultHist.setReviewCommentsMtsn(reviewMtsnForHist);
 
-            session.saveOrUpdate( ipCommonCriteria );
+            if(isNew){
+                session.save( ipCommonCriteria );
+            }
+            else{
+                session.update( ipCommonCriteria );
+            }
             session.save( ipResultHist );
             if (requiredToolList != null) {
                 for (IpCritRequiredTools item : requiredToolList) {
