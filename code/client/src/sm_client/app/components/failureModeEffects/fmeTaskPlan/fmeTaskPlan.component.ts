@@ -273,6 +273,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isModified) {
+                    this.lockFmeRecord(this.fmeRecord.fmesn);
                     this.saveButtonClick();
                 }
                 

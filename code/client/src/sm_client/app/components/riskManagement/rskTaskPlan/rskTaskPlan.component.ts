@@ -135,7 +135,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.setEditorConfigTaskDescription();
     }
     
-    activate(isLockingFmeRecord?: boolean): void {
+    activate(isLockingRskRecord?: boolean): void {
         this.rskRecord = this.domain.getRskRecord();
         this.rskTaskPlanForCaList = [];
         this.rskTaskPlanGridData = [];
@@ -147,7 +147,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.assignToField = "assignTo";
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
-            if(isLockingFmeRecord) {
+            if(isLockingRskRecord) {
                 this.lockRskRecord(this.rskRecord.rsksn);
             }
             this.subscribeRskRecord();
@@ -255,6 +255,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isModified) {
+                    this.lockRskRecord(this.rskRecord.rsksn);
                     this.saveButtonClick();
                 }
             };
