@@ -196,6 +196,8 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                     }
                     
                 });
+        } else {
+            this.gtAssetToStockRoomLocationGridData = [];
         }
     }
 
