@@ -584,6 +584,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                             this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
                             this.updateViews();
                             this.fillMemoText();
+                            this.unlockDocument();
+                            this.dmRecordLocked = false;
                         }
                     });
             }
@@ -715,6 +717,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     saveTaskPlanAttachments(attachmentGrp: number): void {
         let row = this.getSelectedRow();
         if (row != null) {
+            this.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
+            this.dmRecordLocked = true;
             row.attachGrpTaskPlan = attachmentGrp;
             this.isRowUpdated = true;
             this.saveTaskPlans(true);
@@ -725,6 +729,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     saveResultAttachments(attachmentGrp: number): void {
         let row: GTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
+            this.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
+            this.dmRecordLocked = true;
             row.attachGrpTaskResult = attachmentGrp;
             this.isRowUpdated = true;
             this.saveTaskPlans(true);
