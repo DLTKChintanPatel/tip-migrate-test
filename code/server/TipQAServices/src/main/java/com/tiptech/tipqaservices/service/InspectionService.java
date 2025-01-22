@@ -6061,7 +6061,7 @@ public class InspectionService {
 
             ipCommonCriteria.setAql(utilService.setDefaultAqlIfNull(ipCommonCriteria.getPlanCode(), ipCommonCriteria.getAql(), ipSetup.getAqlDflt()));
 
-            inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList(), instMtsnForHist, reviewMtsnForHist);
+            inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList(), instMtsnForHist, reviewMtsnForHist, request.isIsCreating());
 
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
 
