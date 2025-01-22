@@ -212,14 +212,19 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             "showCheckBoxesMode": 'always'
         };
 
+        // this.gridConfig.pager = {
+        //     "visible": true,
+        //     "showInfo": true,
+        //     "showNavigationButtons": true,
+        //     "allowedPageSizes":     [ 20, 50, 100 ],
+        //     "displayMode": 'compact',
+        //     "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
+        // };
+
         this.gridConfig.pager = {
-            "visible": true,
-            "showInfo": true,
-            "showNavigationButtons": true,
-            "allowedPageSizes":     [ 20, 50, 100 ],
-            "displayMode": 'compact',
+            ...this.gridConfig.pager,
             "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
-        };
+        }
 
         let superOnContentReady = this.gridConfig.onContentReady;
 
@@ -236,14 +241,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.gridConfig.onSelectionChanged = (e) => {
             superOnSelectionChanged(e);
             this.onSelectionChangedHandler(e);
-            this.gridConfig = {
-                ...this.gridConfig,
-                "pager": {
-                  ...this.gridConfig.pager,
-                  "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
-                }
-              };
-          
+            e.component.option('pager.infoText', 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})');
         } 
         this.gridConfig.onRowClick = (e) => {
            
@@ -373,7 +371,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             
         }
        
-       
 	}
 
     onSelectionChangedHandler(e){
@@ -415,7 +412,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 (entry) => entry.rowData?.partNumber === key
               );
             console.log("entryToRemove", indexToRemove);
-            // Remove the entry if found
             if (indexToRemove !== -1) {
                 const listLengthBeforeRemoval = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length;
                 this.domain.gridStateInfo.selectedRowDataAcrossPagesList.splice(indexToRemove, 1);
@@ -424,7 +420,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 }
             }
             setTimeout(() => { 
-            if(key.toString().trim() === this.domain.currentSelectedRecord?.partNumber?.toString().trim() && this.domain.getSelectedRowDataAcrossPages().length > 0 && this.domain.allSelectedRecordIndex && Number(this.domain.allSelectedRecordIndex) > -1){
+            if(key.toString().trim() === this.domain.currentSelectedRecord?.partNumber?.toString().trim() && this.domain.getSelectedRowDataAcrossPages().length > 0 && !isNullOrUndefined(this.domain.allSelectedRecordIndex) && Number(this.domain.allSelectedRecordIndex) > -1){
                 let updateSelectedRowData = this.domain.getSelectedRowDataAcrossPages()[this.domain.allSelectedRecordIndex];
                 this.setRecord(updateSelectedRowData);
                 this.domain.setCurrentSelectedRecord(updateSelectedRowData);    
