@@ -1,7 +1,7 @@
 // LINT_TAG EB22FC438F18737F8D387E17083822E5823835B0990C9836BFE61DF4271B16EB
 'use strict';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupPopupService } from './ncTypeSetupPopup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -14,12 +14,15 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { PopupAdditionalParamsType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
+import { showModal } from '../../../../../utils/htmlComponentUtils';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Component({
 	selector: 'nc-type-setup-popup',
 	templateUrl: './ncTypeSetupPopup.html'
   })
-export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
+export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,6 +32,9 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popupListforCA: GDllForms[];
     popupListforPur : GDllForms[];
     fiveWhyPopUpTitle: string;
+    popUp75SerialNumGridConfig: TipGridConfig<any>;
+    popUp75PnGridConfig: TipGridConfig<any>;
+
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.popup5WhyComponent.componentSetter(element);
@@ -70,6 +76,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             this.manageScreenAccess();
         });
+    }
+
+    ngAfterViewInit(): void {
+        this.popUp75SerialNumGridConfig = this.getPopup75SerialNumGridConfig();
+        this.popUp75PnGridConfig = this.getPopup75PnGridConfig();
     }
 
     ngOnDestroy(): void {
@@ -175,6 +186,10 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
                 element.openPopup5Why(params);
              });
+        } else if(typePopup === 67) {
+            showModal("#popUp67Modal");
+        } else if(typePopup === 75) {
+            showModal("#popUp75Modal");
         } else {
             this.tipPopupComponent.loadComponent().then((element) => {
                 let additionalParams: PopupAdditionalParamsType = {
@@ -330,5 +345,22 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A')
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
         };
+    }
+
+    getPopup75SerialNumGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = this.ncTypeSetupPopupService.getPopup75SerialNumGridColumns(this.vari[0]);
+        gridConfig.height = 250;
+        gridConfig.showBorders = true;
+        return gridConfig;
+    }
+
+    getPopup75PnGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = this.ncTypeSetupPopupService.getPopup75GridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 250;
+        return gridConfig;
     }
 }
