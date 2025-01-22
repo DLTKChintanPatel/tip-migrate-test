@@ -140,7 +140,8 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
             "isNew":             this.domain.newRecord,
             "useHistory":        this.useHistory,
             "isCommentsUpdated": this.domain.isCommentsUpdated,
-            "comments":          this.domain.comments
+            "comments":          this.domain.comments,
+            "businessUnit":      this.userData.businessUnit
         };
 
         if (this.validateRskType(params.rskType)) {
