@@ -1186,6 +1186,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
         this.serialWorkOrderSelectionLock = false;
+        this.ncCreationDone = false;
     }
 
     clearAll(): void {
