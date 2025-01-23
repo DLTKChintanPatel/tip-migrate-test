@@ -21,6 +21,8 @@ import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/datase
 import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
 import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
 import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
+import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -268,5 +270,9 @@ export class SmPartStatusService {
     saveSupplierDMRelRecord(params: GDmVendorRelRequestFromSmDTO) {
         return this.angularDataService.saveDmAssociateRecordFromSm(params)
             .pipe(map(response => response.body));
+    }
+
+    deleteAssociateSuplRecord(params: GDmVendorRelRequestDTO): Observable<ResultDTO> {
+        return this.angularDataService.deleteAssociateSuplRecord(params).pipe(map(response => response.body));
     }
 }
