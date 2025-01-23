@@ -2929,12 +2929,8 @@ public class InspectionDAO extends BaseDAO {
         return list;
     }
 
-    public void saveIpCriteriaAndHist ( IpCriteria ipCriteria , boolean isNewRecord, Long instMtsnForHist, Long reviewMtsnForHist) throws Exception {
-        saveIpCriteriaAndHist(ipCriteria, isNewRecord, instMtsnForHist, reviewMtsnForHist, false);
-    }
-
     // This method saves the Ip Criteria and it's history record for maintenance screen
-    public void saveIpCriteriaAndHist ( IpCriteria ipCriteria , boolean isNewRecord, Long instMtsnForHist, Long reviewMtsnForHist, boolean isReactivating) throws Exception {
+    public void saveIpCriteriaAndHist ( IpCriteria ipCriteria , boolean isNewRecord, Long instMtsnForHist, Long reviewMtsnForHist) throws Exception {
         ZNextId zNextIdIpCrit = null;
 
         if (isNewRecord) {
@@ -2947,14 +2943,12 @@ public class InspectionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
-            if (!isReactivating) {
-                IpCriteriaHist ipResultHist = new IpCriteriaHist();
-                PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+            IpCriteriaHist ipResultHist = new IpCriteriaHist();
+            PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
 
-                ipResultHist.setInstMtsn(instMtsnForHist);
-                ipResultHist.setReviewCommentsMtsn(reviewMtsnForHist);
-                session.save( ipResultHist );
-            }
+            ipResultHist.setInstMtsn(instMtsnForHist);
+            ipResultHist.setReviewCommentsMtsn(reviewMtsnForHist);
+            session.save( ipResultHist );
 
             session.saveOrUpdate( ipCriteria );
 
@@ -3077,7 +3071,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     // This method saves the Ip Criteria and it's history record for maintenance screen
-    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> requiredToolList, Long instMtsnForHist, Long reviewMtsnForHist) throws Exception {
+    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> requiredToolList, Long instMtsnForHist, Long reviewMtsnForHist, boolean isNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -3089,7 +3083,12 @@ public class InspectionDAO extends BaseDAO {
             ipResultHist.setInstMtsn(instMtsnForHist);
             ipResultHist.setReviewCommentsMtsn(reviewMtsnForHist);
 
-            session.saveOrUpdate( ipCommonCriteria );
+            if(isNew){
+                session.save( ipCommonCriteria );
+            }
+            else{
+                session.update( ipCommonCriteria );
+            }
             session.save( ipResultHist );
             if (requiredToolList != null) {
                 for (IpCritRequiredTools item : requiredToolList) {
