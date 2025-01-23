@@ -70,6 +70,9 @@ public class GlobalProductSetupService {
 
     @Autowired
     private UserDAO userDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     public List<GSetupModule> modulesToList(Long clientModules) {
         long modules = 0;
@@ -293,8 +296,8 @@ public class GlobalProductSetupService {
                     buFromDb.setRevisedBy(userInfo.getLoginId());
                     buFromDb.setDateRevised(currentDate);
                     buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
-                    buFromDb.getgBusinessUnitExt().setBusinessUnitRev(buFromDb.getBusinessUnitRev());
                     buFromDb.setGBusinessUnitPk(0);
+                    businessUnitService.addBusinessUnitExtension(buFromDbOld, buFromDb);
                     session.saveOrUpdate(buFromDb);
                 }
             }
