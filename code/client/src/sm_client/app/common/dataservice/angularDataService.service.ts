@@ -2924,6 +2924,7 @@ import { WorkInstructionListRequestDTO } from './dto/workInstructionListRequestD
 import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO.model';
 import { WorkinstructionListForWorkOrderRequestDTO } from './dto/workinstructionListForWorkOrderRequestDTO.model';
 import { SnToolUsageListDTO } from './dto/snToolUsageListDTO.model';
+import { SupplierPartNumberRelResponseDTO } from './dto/supplierPartNumberRelResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -8782,7 +8783,7 @@ export class AngularDataService {
     }
 
     getSupplierPartNumberRelList(params: GDmItemMasterRequestDTO) {
-        return this.doPut<ResultDTO>("dm/getSupplierPartNumberRelList", params);
+        return this.doPut<SupplierPartNumberRelResponseDTO>("dm/getSupplierPartNumberRelList", params);
     }
 
     deleteAssociatePartNumRecord(params: GDmItemMasterRel) {

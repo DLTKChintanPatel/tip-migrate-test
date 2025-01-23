@@ -50,27 +50,57 @@
 </div>
 
 <!-- Find suppliers to associate to the DM record -->
-<div class="modal" id="SupplierPartNumberModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="SupplierPartNumberModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-bottom: 5px">
         <div class="modal-content" style="width: 1000px;">
             <div class="modal-header">
-                <h3 class="modal-title" style="font-weight: bold">{{vari[0].FIND_SUPPIERS_TO_ASSOCIATE_TO_THE_DM_RECORD}}</h3>
+                <h4 class="modal-title" style="font-weight: bold">
+                    @if (isDeletingAssociatedPN) {
+                        {{vari[0].ASSOCIATED_PART_NUMBER_DELETION_FROM_DM_WARNING}}
+                    } @else {
+                        {{vari[0].FIND_SUPPIERS_TO_ASSOCIATE_TO_THE_DM_RECORD}}
+                    }
+                </h4>
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <label>{{vari[0].SUPPLIER_LIST}}</label>
-                                <tip-grid
-                                    #supplierPartNumberGrid
-                                    [gridContainer]="supplierPartNumberGridContainer"
-                                    [gridConfig]="supplierPartNumberGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="supplierPartNumberGridData"
-                                ></tip-grid>
+                    @if (isDeletingAssociatedPN) {
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="row">
+                                        <div class="col-sm-12">{{vari[0].PART_NUMBER}}</div>
+                                        <div class="col-sm-12">
+                                            <input type="text" class="form-control" id="SupplierPartNumberModalPnId" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="row">
+                                        <div class="col-sm-12">{{vari[0].PART_NUMBER_DESCRIPTION}}</div>
+                                        <div class="col-sm-12">
+                                            <input type="text" class="form-control" id="SupplierPartNumberModalPnDescriptionId" readonly>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    }
+                    <div class="col-sm-12">
+                        <label>
+                            @if (isDeletingAssociatedPN) {
+                                {{vari[0].SUPPLIER_ASSOCIATION}}
+                            } @else {
+                                {{vari[0].SUPPLIER_LIST}}
+                            }
+                        </label>
+                        <tip-grid
+                            #supplierPartNumberGrid
+                            [gridContainer]="supplierPartNumberGridContainer"
+                            [gridConfig]="supplierPartNumberGridConfig"
+                            [lang]="vari[0]"
+                            [results]="supplierPartNumberGridData"
+                        ></tip-grid>
                     </div>
                 </div>
             </div>
