@@ -1436,6 +1436,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             } else {
                 if (data.ipTypeRecord) {
                     this.ipTypeParamsDomain.saveIpTypeCallback( data.ipTypeRecord, params.isCreating );
+                    this.updateRecordsToElementsRelation();
                 }
                 return true;
             }
