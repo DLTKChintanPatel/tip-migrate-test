@@ -28,7 +28,6 @@ import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVen
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
@@ -64,6 +63,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     @ViewChild(PartNumberFindFormComponent) set supplierFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
+    isDeletingAssociatedPN: boolean = false;
 
     constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
@@ -147,7 +147,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
 
     getSupplierPartNumberGridConfig(): TipGridConfig<SupplierPartNumberRelDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.supplierPartNumberGridContainer);
-        gridConfig.columns = this.relationService.getSupplierPartNumberGridColumns(this.vari[0]);
+        gridConfig.columns = this.relationService.getSupplierPartNumberGridColumns(this.vari[0], this.isDeletingAssociatedPN);
         gridConfig.selection = {
             "mode": "multiple"
         };
@@ -157,18 +157,18 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     openSupplierPartNumberGrid(params: GDmItemMasterRequestDTO): void {
         this.supplierPartNumberGridData = [];
         this.supplierPartNumberGridConfig = this.getSupplierPartNumberGridConfig();
-        this.relationService.getSupplierPartNumberRelList(params)
-            .subscribe(data => {
-                $log.info('Received: supplierPartNumberRelList', data);
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.supplierPartNumberGridData = data.supplierPartNumberRelList;
-                    if(this.supplierPartNumberGridData.length > 0) {
-                        showModal('#SupplierPartNumberModal');
-                    }
+        this.relationService.getSupplierPartNumberRelList(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.supplierPartNumberGridData = data.supplierPartNumberRelList;
+                if(this.supplierPartNumberGridData.length > 0) {
+                    showModal('#SupplierPartNumberModal');
+                } else if(this.isDeletingAssociatedPN) {
+                    this.openDeleteRelationConfirmationForNoRelation();
                 }
-            });
+            }
+        });
     }
 
     associateSupplierSiteCodeWithDM(): void {
@@ -207,6 +207,9 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                 });
             } else {
                 this.showWarningMessage("ENTER_VALID_DOCUMENT_NUMBER");
+            }
+            if(this.isDeletingAssociatedPN) {
+                this.deleteRelation();
             }
         }
     }
@@ -294,34 +297,40 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.modifiedList = [];
     }
 
+    prepareGItemMasterRequestDTO(warningsAccepted: boolean = false): GDmItemMasterRequestDTO {
+        let records = [];
+        let nullOrEmptyPNFound = false;
+        for (var i = 0; i < this.modifiedList.length;i++) {
+            let rec: GDmItemMasterRel = {
+                "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
+                "dmsn":               this.modifiedList[i].dmsn,
+                "partNumber":         this.modifiedList[i].partNumber,
+                "businessUnit":       this.modifiedList[i].businessUnit,
+            };
+            if (isNullOrEmptyString(this.modifiedList[i].partNumber)) {
+                nullOrEmptyPNFound = true;
+                break;
+            }
+            records.push(rec);
+        }
+        if (nullOrEmptyPNFound) {
+            this.showWarningMessage("PART_CERTIFICATION_BLANK_WARN");
+            return;
+        }
+        let params: GDmItemMasterRequestDTO = {
+            "dmsn":                this.domain.dmData.dmRecord.dmsn,
+            "businessUnit":        this.userData.businessUnit,
+            "dmItemMasterRelList": records,
+            "warningsAccepted":    warningsAccepted
+        };
+
+        return params;
+    }
+
     saveRelationChanges(warningsAccepted: boolean = false): void {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            let records = [];
-            let nullOrEmptyPNFound = false;
-            for (var i = 0; i < this.modifiedList.length;i++) {
-                let rec: GDmItemMasterRel = {
-                    "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
-                    "dmsn":               this.modifiedList[i].dmsn,
-                    "partNumber":         this.modifiedList[i].partNumber,
-                    "businessUnit":       this.modifiedList[i].businessUnit,
-                };
-                if (isNullOrEmptyString(this.modifiedList[i].partNumber)) {
-                    nullOrEmptyPNFound = true;
-                    break;
-                }
-                records.push(rec);
-            }
-            if (nullOrEmptyPNFound) {
-                this.showWarningMessage("PART_CERTIFICATION_BLANK_WARN");
-                return;
-            }
-            let params: GDmItemMasterRequestDTO = {
-                "dmsn":                this.domain.dmData.dmRecord.dmsn,
-                "businessUnit":        this.userData.businessUnit,
-                "dmItemMasterRelList": records,
-                "warningsAccepted":    warningsAccepted
-            };
+            let params = this.prepareGItemMasterRequestDTO(warningsAccepted);
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
                     if (data.message === "INVALID_PART_NUM" && this.domain.dmData && this.domain.dmData.dmType && this.domain.dmData.dmType.pnValidate === 'L') {
@@ -344,7 +353,12 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
     }
 
-    openDeleteRelationConfirmation() {
+    openDeleteRelationConfirmation(): void {
+        this.isDeletingAssociatedPN = true;
+        this.openSupplierPartNumberGrid(this.prepareGItemMasterRequestDTO());
+    }
+    
+    openDeleteRelationConfirmationForNoRelation(): void {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -365,6 +379,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
             } else {
                 this.removeFromRelationGrid();
             }
+            this.isDeletingAssociatedPN = false;
         });
     }
 
