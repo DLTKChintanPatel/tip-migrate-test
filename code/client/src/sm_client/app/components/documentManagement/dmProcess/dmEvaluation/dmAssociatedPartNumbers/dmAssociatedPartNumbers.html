@@ -71,7 +71,7 @@
                                     <div class="row">
                                         <div class="col-sm-12">{{vari[0].PART_NUMBER}}</div>
                                         <div class="col-sm-12">
-                                            <input type="text" class="form-control" id="SupplierPartNumberModalPnId" readonly>
+                                            <input type="text" class="form-control" id="SupplierPartNumberModalPnId" [ngModel]="gridData[selectedRelationIndex].partNumber" readonly>
                                         </div>
                                     </div>
                                 </div>
@@ -79,7 +79,7 @@
                                     <div class="row">
                                         <div class="col-sm-12">{{vari[0].PART_NUMBER_DESCRIPTION}}</div>
                                         <div class="col-sm-12">
-                                            <input type="text" class="form-control" id="SupplierPartNumberModalPnDescriptionId" readonly>
+                                            <input type="text" class="form-control" id="SupplierPartNumberModalPnDescriptionId" [ngModel]="gridData[selectedRelationIndex].partDesc" readonly>
                                         </div>
                                     </div>
                                 </div>

@@ -4,4 +4,5 @@ export interface GDmItemMasterRequestDTO {
     businessUnit?: string;
     dmItemMasterRelList?: GDmItemMasterRel[];
     warningsAccepted?: boolean;
+    deletingAssociatedPN?: boolean;
 }
