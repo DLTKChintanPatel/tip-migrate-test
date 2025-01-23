@@ -1857,12 +1857,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     validateOpenNcBeforeCompletingOperation(operationStepObj: ShopFloorWorkOrderStep|OperationStepBatchDTO, 
             isStepAlreadyReversedFromComplete: boolean): boolean {
-        if (!this.domain.workOrderSerializable && !isStepAlreadyReversedFromComplete) {
-            if (operationStepObj.openNcCount > 0) {
-                this.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-        }
+        //if (!this.domain.workOrderSerializable && !isStepAlreadyReversedFromComplete) {
+        //    if (operationStepObj.openNcCount > 0) {
+        //        this.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), MESSAGE_DIALOG_BOX.OK);
+        //        return false;
+        //    }
+        //}
         return true;
     }
 
