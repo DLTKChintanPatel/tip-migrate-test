@@ -3097,8 +3097,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.llcustText = this.domain.lowerLevelComments;
             this.isTcLowerUpdated = true;
         }
-        
-        this.dataModified();
     }
 
     saveLowerLevelAttachments ( attachmentGrp ) {
@@ -3112,7 +3110,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.attachmentGrp = attachmentGrp;
             this.isTcLowerUpdated = true;
         }
-        this.dataModified();
     }
 
     updateUpperLevelCommentsText () {
@@ -6081,7 +6078,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     canModifyKeyData() {
-        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == 'E';
+        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == 'E'
+        && !this.isScreenViewOnly;
     }
     
     isUpperLevelElementsReadonly() {
