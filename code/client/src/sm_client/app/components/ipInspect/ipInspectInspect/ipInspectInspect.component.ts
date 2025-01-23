@@ -1196,14 +1196,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     //save on change criteria. Validates all rows for criteria
     validateCriteria(rows: InspectionSaveCritDTO[]) {
-        return Promise.all([
-            this.forceDefectValidation(rows),
-            this.requireTextValidation(this.ipType, rows),
-            this.requirePassFailValidation(rows),
-            this.duplicateSnCheckValidation(),
-            this.validatePassFailQty(rows),
-            this.validateSerialNumberforMeasurement(rows),
-        ]);
+        return [
+            () => this.forceDefectValidation(rows),
+            () => this.requireTextValidation(this.ipType, rows),
+            () => this.requirePassFailValidation(rows),
+            () => this.duplicateSnCheckValidation(),
+            () => this.validatePassFailQty(rows),
+            () => this.validateSerialNumberforMeasurement(rows),
+        ].reduce((previousPromise, currentPromise) => {
+            return previousPromise.then(currentPromise);
+        }, Promise.resolve());
     }
 
     validatePassFailQty(rows: InspectionSaveCritDTO[]) {
