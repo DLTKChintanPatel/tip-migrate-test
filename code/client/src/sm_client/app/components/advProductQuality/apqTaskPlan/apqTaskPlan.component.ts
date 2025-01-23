@@ -702,6 +702,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateDmWhereUsedList();
                     this.prepareApqTaskPlanGridData(isSaveButtonClicked);
                     this.setCurrentSelectedTask(this.apqTaskPlanGridData);
+                    this.unlockApq(this.apqRecord.apqsn);
                     return true;
                 }
             });
@@ -845,6 +846,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     saveTaskDescriptionAttachments(attachmentGrp) {
         let row = this.getSelectedRow();
         if (row != null) {
+            this.lockApqRecord(this.apqRecord.apqsn);
             this.isModified = true;
             row.attachGrpTaskPlan = attachmentGrp;
         }
@@ -853,6 +855,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     saveTaskResultsAttachments(attachmentGrp) {
         let row = this.getSelectedRow();
         if (row != null) {
+            this.lockApqRecord(this.apqRecord.apqsn);
             this.isModified = true;
             row.attachGrpResult = attachmentGrp;
         }
