@@ -29,6 +29,7 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-part-numbers',
@@ -65,8 +66,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
 
     constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService) {
-        super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService);
+        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = dmProcessDomain;
         this.todayDate = new Date();

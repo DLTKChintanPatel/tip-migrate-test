@@ -4853,6 +4853,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setInspOrigin("R");
                         hostRecordDateList.add((Date) queryResult[10]);
                         asnFlag = (String) queryResult[33];
+                        stgReceiver.setCountry((String) queryResult[34]);
                     } else {
                         stgReceiver.setReleaseNum( Long.parseLong(queryResult[5].toString()));
                         BigDecimal orderNumber = (BigDecimal) queryResult[3];
@@ -5122,7 +5123,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewColumns.append(" WORK_ORDER, ");
             viewColumns.append(" STEP_ORDER, ");
             viewColumns.append(" STEP_ORDER_DESC, ");
-            viewColumns.append(" ASN_FLAG ");
+            viewColumns.append(" ASN_FLAG, ");
+            viewColumns.append(" COUNTRY_OF_ORIGIN ");
         } else if("TIPQA_INTERNAL_RECEIVER_V".equals(viewName)) {
             viewColumns.append(" LAST_UPDATE_DATE, ");
             viewColumns.append(" RECEIPT_NUM, ");

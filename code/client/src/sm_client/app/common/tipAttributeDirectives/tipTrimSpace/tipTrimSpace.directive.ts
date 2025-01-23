@@ -11,10 +11,13 @@ export class TipTrimSpaceDirective {
     const element = this.elementRef.nativeElement;
     const value = element.value;
     const trimmedValue = value.trim();
-    element.value = trimmedValue;
 
-    // Dispatch input event to ensure any other listeners are notified
-    const event = new Event('input', { bubbles: true });
-    element.dispatchEvent(event);
+    if(value !== trimmedValue) {
+      element.value = trimmedValue;
+
+      // Dispatch input event to ensure any other listeners are notified
+      const event = new Event('input', { bubbles: true });
+      element.dispatchEvent(event);
+    }
   }
 }

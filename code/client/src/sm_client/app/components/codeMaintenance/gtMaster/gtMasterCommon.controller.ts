@@ -427,7 +427,11 @@ export class GtMasterCommonController extends BaseComponentController  {
                     }
                     return result.lockStatus;
                 });
+            } else {
+                return Promise.resolve({});
             }
+        } else {
+            return Promise.resolve({});
         }
     }
 

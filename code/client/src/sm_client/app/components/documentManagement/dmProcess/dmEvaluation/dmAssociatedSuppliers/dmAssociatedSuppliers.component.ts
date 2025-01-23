@@ -23,6 +23,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-suppliers',
@@ -55,8 +56,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     }
 
     constructor(angularDataService: AngularDataService, relationService: DmAssociatedSuppliersService, DmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService) {
-        super("dmAssociatedSuppliers", DmProcessDomain, tipSharedService, dmProcessService);
+        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("dmAssociatedSuppliers", DmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
         this.angularDataService = angularDataService;
