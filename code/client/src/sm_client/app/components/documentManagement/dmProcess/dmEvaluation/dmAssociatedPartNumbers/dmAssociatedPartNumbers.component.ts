@@ -300,28 +300,33 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     prepareGItemMasterRequestDTO(warningsAccepted: boolean = false): GDmItemMasterRequestDTO {
         let records = [];
         let nullOrEmptyPNFound = false;
-        for (var i = 0; i < this.modifiedList.length;i++) {
-            let rec: GDmItemMasterRel = {
-                "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
-                "dmsn":               this.modifiedList[i].dmsn,
-                "partNumber":         this.modifiedList[i].partNumber,
-                "businessUnit":       this.modifiedList[i].businessUnit,
-            };
-            if (isNullOrEmptyString(this.modifiedList[i].partNumber)) {
-                nullOrEmptyPNFound = true;
-                break;
+        if(this.isDeletingAssociatedPN) {
+            records.push(this.gridData[this.selectedRelationIndex]);
+        } else {
+            for (var i = 0; i < this.modifiedList.length; i++) {
+                let rec: GDmItemMasterRel = {
+                    "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
+                    "dmsn":               this.modifiedList[i].dmsn,
+                    "partNumber":         this.modifiedList[i].partNumber,
+                    "businessUnit":       this.modifiedList[i].businessUnit,
+                };
+                if (isNullOrEmptyString(this.modifiedList[i].partNumber)) {
+                    nullOrEmptyPNFound = true;
+                    break;
+                }
+                records.push(rec);
             }
-            records.push(rec);
-        }
-        if (nullOrEmptyPNFound) {
-            this.showWarningMessage("PART_CERTIFICATION_BLANK_WARN");
-            return;
+            if (nullOrEmptyPNFound) {
+                this.showWarningMessage("PART_CERTIFICATION_BLANK_WARN");
+                return;
+            }
         }
         let params: GDmItemMasterRequestDTO = {
-            "dmsn":                this.domain.dmData.dmRecord.dmsn,
-            "businessUnit":        this.userData.businessUnit,
-            "dmItemMasterRelList": records,
-            "warningsAccepted":    warningsAccepted
+            "dmsn":                 this.domain.dmData.dmRecord.dmsn,
+            "businessUnit":         this.userData.businessUnit,
+            "dmItemMasterRelList":  records,
+            "warningsAccepted":     warningsAccepted,
+            "deletingAssociatedPN": this.isDeletingAssociatedPN
         };
 
         return params;
