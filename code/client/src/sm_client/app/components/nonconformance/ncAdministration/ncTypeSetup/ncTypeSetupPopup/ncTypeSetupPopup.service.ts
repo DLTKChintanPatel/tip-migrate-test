@@ -7,6 +7,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
 import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
 import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
   providedIn: 'root',
@@ -52,4 +53,53 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_DISP_POPUP_7,
       ]
     }
+
+    getPopup75SerialNumGridColumns(lang: Map<string, string>): TipGridColumn[] {
+      let columns: TipGridColumn[] = [
+          {
+              "alignment":    'center',
+              "dataField":    'sn',
+              "caption":      lang["TRACEABLE_SERIAL_NUMBER"],
+              "allowEditing": false
+          }
+      ];
+      return columns;
+  }
+
+  getPopup75GridColumns(lang: Map<string, string>): TipGridColumn[] {
+      let columns: TipGridColumn[] = [
+          {
+              "alignment": 'center',
+              "dataField": 'partNumber',
+              "caption":   lang["DETAIL_SUBCOMPONENT_PART_NUMBER"],
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'serialNumber',
+              "caption":   lang["SERIAL_NUMBER"],
+          },
+          {
+              "alignment":    'center',
+              "dataField":    'partDesc',
+              "caption":      lang["PART_DESCRIPTION"],
+          },
+          {
+              "alignment":    'center',
+              "dataField":    'partCritDesc',
+              "caption":      lang["PART_CRITICALITY_DESC"],
+          },
+          {
+              "alignment":    'center',
+              "dataField":    'whoModified',
+              "caption":      lang["REVISED_BY"],
+          },
+          {
+              "alignment":    'center',
+              "dataField":    'dateModified',
+              "caption":      lang["DATE_REVISED"]
+          }
+      ];
+      return columns;
+  }
+
 }
