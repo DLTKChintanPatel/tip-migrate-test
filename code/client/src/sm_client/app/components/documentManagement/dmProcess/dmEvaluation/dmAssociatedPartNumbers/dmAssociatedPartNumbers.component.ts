@@ -154,7 +154,15 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         };
         gridConfig.onSelectionChanged = ( e ) => {
             if(this.isDeletingAssociatedPN) {
+                const deselectedRow = e.currentDeselectedRowKeys[0];
                 const selectedRows = e.selectedRowsData;
+
+                if(deselectedRow) {
+                    const matchingRows = this.supplierPartNumberGridData
+                        .filter(row => row.supplierNumber === deselectedRow.supplierNumber && row.siteCode === deselectedRow.siteCode)
+                        .map(row => row.srPartNumberStatusPk);
+                    e.component.deselectRows(matchingRows);
+                }
                 if (selectedRows) {
                     const matchingRowIds = new Set<number>();
                     selectedRows.forEach(selectedRow => {
