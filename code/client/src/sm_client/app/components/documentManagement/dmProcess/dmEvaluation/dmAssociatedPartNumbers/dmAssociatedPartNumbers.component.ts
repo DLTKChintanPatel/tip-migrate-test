@@ -18,7 +18,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DmProcessCommonController } from '../../dmProcessCommon.controller';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { GDmItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmItemMasterRequestDTO.model';
 import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -29,6 +29,7 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'dm-associated-part-numbers',
@@ -151,6 +152,20 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         gridConfig.selection = {
             "mode": "multiple"
         };
+        gridConfig.onSelectionChanged = ( e ) => {
+            if(this.isDeletingAssociatedPN) {
+                const selectedRows = e.selectedRowsData;
+                if (selectedRows) {
+                    const matchingRowIds = new Set<number>();
+                    selectedRows.forEach(selectedRow => {
+                        this.supplierPartNumberGridData
+                            .filter(row => row.supplierNumber === selectedRow.supplierNumber && row.siteCode === selectedRow.siteCode)
+                            .forEach(row => matchingRowIds.add(row.srPartNumberStatusPk));
+                    });
+                    e.component.selectRows([...matchingRowIds], true);
+                }
+            }
+        };
         return gridConfig;
     }
 
@@ -172,7 +187,25 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
 
     associateSupplierSiteCodeWithDM(): void {
-        let selectedRows: SupplierPartNumberRelDTO[] = this.supplierPartNumberGrid.getGridInstance().getSelectedRowsData();
+        if (this.domain.dmData.dmRecord.dmsn > 0) {
+            let selectedRows: SupplierPartNumberRelDTO[] = this.supplierPartNumberGrid.getGridInstance().getSelectedRowsData();
+            if(this.isDeletingAssociatedPN) {
+                this.deleteDmSmPnRelation(selectedRows);
+            } else {
+                this.createDmSupplierRelation(selectedRows);
+            }
+        } else {
+            this.showWarningMessage("ENTER_VALID_DOCUMENT_NUMBER");
+        }
+    }
+
+    supplierPartNumberModalClosed(): void {
+        if(this.isDeletingAssociatedPN) {
+            this.isDeletingAssociatedPN = false;
+        }
+    }
+
+    createDmSupplierRelation(selectedRows: SupplierPartNumberRelDTO[]): void {
         let dataToSave = [];
         selectedRows.forEach((row) => {
             let gDmVendorRel: GDmVendorRel = {
@@ -195,23 +228,45 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                 "ignoreDuplicate":          true,
                 "autoAssociateSuppliers":   true
             };
-            if (params.dmsn > 0) {
-                this.relationService.saveSupplierDMRelRecord(params).subscribe(data => {
-                    if ((data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE") && (data.message != "DEFAULT_MESSAGE")) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        if(data.suppliers && data.suppliers.length > 0) {
-                            this.domain.dmData.suppliers = lodash.cloneDeep(data.suppliers);
-                        }
+            this.relationService.saveSupplierDMRelRecord(params).subscribe(data => {
+                if ((data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE") && (data.message != "DEFAULT_MESSAGE")) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    if(data.suppliers && data.suppliers.length > 0) {
+                        this.domain.dmData.suppliers = lodash.cloneDeep(data.suppliers);
                     }
-                });
-            } else {
-                this.showWarningMessage("ENTER_VALID_DOCUMENT_NUMBER");
-            }
-            if(this.isDeletingAssociatedPN) {
-                this.deleteRelation();
-            }
+                }
+            });
         }
+    }
+
+    deleteDmSmPnRelation(selectedRows?: SupplierPartNumberRelDTO[]): void {
+        if(isNullOrUndefined(selectedRows) || listNullOrEmpty(selectedRows)) {
+            //* no SM-DM relation has been selected for removal. remove SM-DM relation only.
+            this.deleteRelation();
+        } else {
+            let params: GDmVendorRelRequestDTO = {
+                "dmVendorRelList":  this.getDmSmRelListToDelete(selectedRows)
+            };
+            this.relationService.deleteSupplierDmRelationRecords(params).subscribe(response => {
+                if(response.success) {
+                    //* remove SM-DM relation from domain
+                    let filteredData = this.domain.dmData.suppliers.filter(supplier => {
+                        return !params.dmVendorRelList.some(vendorRel => vendorRel.GDmVendorRelPk == supplier.GDmVendorRelPk)
+                    });
+                    this.domain.dmData.suppliers = lodash.cloneDeep(filteredData);
+                    //* remove PN-DM relation
+                    this.deleteRelation();
+                } else {
+                    this.showWarningMessage(response.message);
+                }
+            });
+        }
+    }
+
+    getDmSmRelListToDelete(selectedRows: SupplierPartNumberRelDTO[]): GDmVendorRel[] {
+        let filteredData = this.domain.dmData.suppliers.filter(supplier => selectedRows.some(row => row.supplierNumber == supplier.supplier && row.siteCode == supplier.siteCode));
+        return filteredData;
     }
 
     showFindFormEllipsis(data: DmItemDTO): boolean {

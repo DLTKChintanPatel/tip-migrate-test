@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author CSD5597
  */
-public class GDmItemMasterRequestDTO {
+public class GDmItemMasterRequestDTO extends BaseDTO {
     private long dmsn;
     private String businessUnit;
     private List<GDmItemMasterRel> dmItemMasterRelList;
