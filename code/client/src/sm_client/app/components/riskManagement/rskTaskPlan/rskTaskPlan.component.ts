@@ -112,10 +112,10 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             if (this.isModified) {
                 this.saveTaskPlans().then(() => {
                     this.isModified = false;
-                    this.activate();
+                    this.activate(true);
                 });
             } else {
-                this.activate();
+                this.activate(true);
             }
         });
 
@@ -131,11 +131,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     ngAfterViewInit(): void {
         this.rskTaskPlanGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
         this.rskTaskPlanForCaGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanForCaGridContainer, this.rskTaskPlanForCaGridGenericName, this.rskTaskPlanForCaGrid.getGridInstance());
-        this.activate();
+        this.activate(false);
         this.setEditorConfigTaskDescription();
     }
     
-    activate(): void {
+    activate(isLockingRskRecord?: boolean): void {
         this.rskRecord = this.domain.getRskRecord();
         this.rskTaskPlanForCaList = [];
         this.rskTaskPlanGridData = [];
@@ -147,7 +147,9 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.assignToField = "assignTo";
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
-            this.lockRskRecord(this.rskRecord.rsksn);
+            if(isLockingRskRecord) {
+                this.lockRskRecord(this.rskRecord.rsksn);
+            }
             this.subscribeRskRecord();
         }
 
@@ -228,27 +230,32 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data.severity = args.value;
                         this.updateRiskRatio(e.row.data);
+                        this.lockRskRecord(this.rskRecord.rsksn);
                     };
                 } else if (e.dataField == "likelihood") {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data.likelihood = args.value;
                         this.updateRiskRatio(e.row.data);
+                        this.lockRskRecord(this.rskRecord.rsksn);
                     };
                 } else if (e.dataField == "reEvalSeverity") {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data.reEvalSeverity = args.value;
                         this.updateReEvalRiskRatio(e.row.data);
+                        this.lockRskRecord(this.rskRecord.rsksn);
                     };
                 } else if (e.dataField == "reEvalLikelihood") {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data.reEvalLikelihood = args.value;
                         this.updateReEvalRiskRatio(e.row.data);
+                        this.lockRskRecord(this.rskRecord.rsksn);
                     };
                 }
             }
 
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isModified) {
+                    this.lockRskRecord(this.rskRecord.rsksn);
                     this.saveButtonClick();
                 }
             };
@@ -331,6 +338,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             }
         };
 
+        gridConfig.onRowUpdated = ( e ) =>{
+            $log.info( 'onRowUpdated', e );
+            this.lockRskRecord(this.rskRecord.rsksn);
+        }
+
         gridConfig.stateStoring = this.rskTaskPlanGridHelper.initGridStateStoring()
         gridConfig.toolbar = this.rskTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
@@ -376,6 +388,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         if (index > -1) {
             this.rskTaskPlanGridData[index][field] = loginId;
             this.isModified = true;
+            this.lockRskRecord(this.rskRecord.rsksn);
         }
     }
 
@@ -960,6 +973,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                                 this.resequence();
                                 this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
                                 this.originalRskTaskPlanGridData = lodash.cloneDeep(this.rskTaskPlanGridData);
+                                this.unlockRsk(this.rskRecord.rsksn);
                                 return true;
                             }
                         });
@@ -1055,6 +1069,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         // this.rskTaskPlanGrid.getGridInstance().selectRowsByIndexes([this.selectedRskTaskPlanRowIndex]);
         this.rskTaskPlanGrid.getGridInstance().selectRows([taskObject], false);
+        this.lockRskRecord(this.rskRecord.rsksn);
     }
 
     incrementTaskSequeceNumberForTaskPlans(index: number, currentGrid: RskTaskPlanDTO[]): void {
@@ -1127,6 +1142,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 } else if (rows[0].loginId) {
                     this.rskTaskPlanGridData[index][this.assignToField] = rows[0].loginId;
                 }
+                this.lockRskRecord(this.rskRecord.rsksn);
             }
         }
     }
