@@ -88,7 +88,11 @@ public class GUserSettingsDAO extends BaseDAO{
         }
         if (gUserSettings == null) {
             gUserSettings = new GUserSettings();
-            gUserSettings.setLoginid(loginId);
+            if("7".equals(settingType)){
+                gUserSettings.setLoginid(null);
+            }else{
+                gUserSettings.setLoginid(loginId);
+            }
             gUserSettings.setModule(MODULE);
             gUserSettings.setSettingType(settingType);
             gUserSettings.setGenericName(genericName);

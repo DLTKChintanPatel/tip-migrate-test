@@ -177,7 +177,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         
 
         if (this.gridCanEdit && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
-            if (!this.navigatingBackToProcessing) {
+            if (!this.navigatingBackToProcessing && loadGridData) {
                 this.lockCm(this.cmRecord.cmsn);
             }
             this.subscribeCmRecord();
@@ -348,6 +348,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         gridConfig.onRowUpdated = ( e ) =>{
             $log.info( 'onRowUpdated', e );
+            this.lockCmRecord(this.cmRecord.cmsn);
             let rowNeedsToBeUpdate: CmTaskPlanDTO = this.cmTaskPlanGridData.find(taskPlan => this.checkIfTaskPlansAreSame(taskPlan, e.data));
             if (rowNeedsToBeUpdate) {
                 lodash.merge(rowNeedsToBeUpdate, e.data);
@@ -536,6 +537,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                         let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
                     }
+                    super.unlockCm(this.cmRecord.cmsn);
                     return true;
                 }
             });
@@ -582,6 +584,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     updateTaskDescriptionText(): void {
+        this.lockCmRecord(this.cmRecord.cmsn);
         let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
             this.isModified = true;
@@ -609,6 +612,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     updateTaskResultsText(): void {
+        this.lockCmRecord(this.cmRecord.cmsn);
         let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
             this.isModified = true;
@@ -676,6 +680,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     saveTaskDescriptionAttachments(attachmentGrp: number): void {
         let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
+            this.lockCmRecord(this.cmRecord.cmsn);
             this.isModified = true;
             row.attachGrpTaskPlan = attachmentGrp;
         }
@@ -684,6 +689,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     saveTaskResultsAttachments(attachmentGrp: number): void {
         let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
+            this.lockCmRecord(this.cmRecord.cmsn);
             this.isModified = true;
             row.attachGrpResult = attachmentGrp;
         }
@@ -796,6 +802,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     insertTaskByCmTaskCode(): void {
+        this.lockCmRecord(this.cmRecord.cmsn);
         let selectedRows: GTaskCode[] = this.cmTaskCodeGrid.getGridInstance().getSelectedRowsData();
         hideModal('#CmTaskCodeModal');
         let lastSequence: number = Math.max(this.findLastSequenceNumber(), 1);;
@@ -966,6 +973,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     insertTaskUsingTemplate(): void {
+        this.lockCmRecord(this.cmRecord.cmsn);
         hideModal('#CmTaskPlanTemplateModal');
         let lastSequence: number = 0;
         let selectedRowsCopy: GTaskPlanTemplateLowerDetailsDTO[] = lodash.cloneDeep(this.taskPlanTemplateLower);
@@ -1044,6 +1052,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 } else if (rows[0].loginId) {
                     this.cmTaskPlanGridData[index].assignTo = rows[0].loginId;
                 }
+                this.lockCmRecord(this.cmRecord.cmsn);
             }
         }
     }
@@ -1131,6 +1140,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             this.cmTaskPlanGridData[index].taskCode = taskCodeData.taskCode;
             this.cmTaskPlanGridData[index].taskDesc = taskCodeData.taskDesc;
             this.isModified = true;
+            this.lockCmRecord(this.cmRecord.cmsn);
         }
     }
 
