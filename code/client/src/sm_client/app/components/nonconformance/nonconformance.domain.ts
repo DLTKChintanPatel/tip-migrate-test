@@ -277,6 +277,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 			this.gridStateInfo = {};
 			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
 			this.gridStateInfo.pageData = new Map<number, any[]>();
+			this.gridStateInfo.allSelectedRows = [];
     	}
     }
 
