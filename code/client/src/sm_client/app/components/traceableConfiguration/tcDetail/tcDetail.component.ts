@@ -2677,6 +2677,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.enableTcLowerApply = false;
             this.confirmRowButtonClicked = false;
             this.isTcDetailFromChange = false;
+            this.isTcLowerUpdated = false;
             if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
                 this.unlockRecord(this.snUpperLevel.ulsn);
             }
@@ -3096,7 +3097,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.isLowerLevelTextRevised = true;
             row.llcustText = this.domain.lowerLevelComments;
             this.isTcLowerUpdated = true;
-            this.lockIfUnlocked();
+            this.dataModified();
         }
     }
 
@@ -3110,7 +3111,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.isModified = true;
             row.attachmentGrp = attachmentGrp;
             this.isTcLowerUpdated = true;
-            this.lockIfUnlocked();
+            this.dataModified();
         }
     }
 
