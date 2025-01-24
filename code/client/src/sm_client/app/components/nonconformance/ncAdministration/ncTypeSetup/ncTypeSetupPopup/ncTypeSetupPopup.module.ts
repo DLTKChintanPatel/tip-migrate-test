@@ -8,6 +8,7 @@ import { NcTypeSetupPopup }  from './ncTypeSetupPopup.component';
 import { ncTypeSetupPopupState } from '././ncTypeSetupPopup.state';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/
     TipAttributeDirectivesModule,
     Popup5WhyModule,
     TipPopupModule,
+    GridModule,
     UIRouterModule.forChild({
       states: [
         ncTypeSetupPopupState
