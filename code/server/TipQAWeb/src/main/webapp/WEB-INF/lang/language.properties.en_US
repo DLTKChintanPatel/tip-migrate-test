@@ -12283,5 +12283,4 @@ DEACTIVE_COMM_CRIT_EXIST=This Common Criteria Code already exists as a historic 
 PERSONNEL_ID_NOT_ALLOWED_IN_CURRENT_BU_PLEASE_UPDATE_BU_ACCESS=The entered Personnel ID does not have access to this Business Unit, please have your System Administrator update the user's Business Unit Access for this Business Unit in the Personnel Master before attempting again.
 LOCK_COUNTRY_OF_MELT=Lock Country of Melt
 LOCK_COUNTRY_OF_ORIGIN=Lock Country of Origin
-NC_COST_POPUP=NC Cost Popup
 TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
