@@ -8805,7 +8805,7 @@ export class AngularDataService {
         return this.doPut<GDmVendorRelResponseDTO>("dm/saveGDmVendorRelFromSm", params);
     }
 
-    deleteAssociateSuplRecord(params: GDmVendorRel) {
+    deleteAssociateSuplRecord(params: GDmVendorRelRequestDTO) {
         return this.doPut<ResultDTO>('dm/deleteGDmVendorRel', params);
     }
 

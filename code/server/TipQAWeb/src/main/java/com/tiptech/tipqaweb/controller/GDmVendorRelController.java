@@ -91,7 +91,7 @@ public class GDmVendorRelController {
     }
 
     @RequestMapping(value = "dm/deleteGDmVendorRel", method = RequestMethod.PUT)
-    public ResultDTO deleteGDmVendorRel(@RequestBody GDmVendorRel req) {
+    public ResultDTO deleteGDmVendorRel(@RequestBody GDmVendorRelRequestDTO req) {
         ResultDTO response = new ResultDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"DMtsEvaluation659"};
@@ -105,7 +105,6 @@ public class GDmVendorRelController {
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
