@@ -508,6 +508,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "mode":          'cell',
             "allowUpdating": this.ipInspectInspectiongridCanEdit,
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig.paging = {
             "pageSize": 10
         };
@@ -952,7 +955,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 ) {
                     let rows: InspectionSaveCritDTO[] = [];
                     for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                        if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk) {
+                        if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk 
+                            ||  this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                             rows.push(this.domain.ipInspectInspectionGridData[i]);
                         }
                     }
@@ -1196,14 +1200,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     //save on change criteria. Validates all rows for criteria
     validateCriteria(rows: InspectionSaveCritDTO[]) {
-        return Promise.all([
-            this.forceDefectValidation(rows),
-            this.requireTextValidation(this.ipType, rows),
-            this.requirePassFailValidation(rows),
-            this.duplicateSnCheckValidation(),
-            this.validatePassFailQty(rows),
-            this.validateSerialNumberforMeasurement(rows),
-        ]);
+        return [
+            () => this.forceDefectValidation(rows),
+            () => this.requireTextValidation(this.ipType, rows),
+            () => this.requirePassFailValidation(rows),
+            () => this.duplicateSnCheckValidation(),
+            () => this.validatePassFailQty(rows),
+            () => this.validateSerialNumberforMeasurement(rows),
+        ].reduce((previousPromise, currentPromise) => {
+            return previousPromise.then(currentPromise);
+        }, Promise.resolve());
     }
 
     validatePassFailQty(rows: InspectionSaveCritDTO[]) {
@@ -2117,12 +2123,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                 this.tipSharedService.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
-                        if (rowData.length == 1 || (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk)) {
-                            this.domain.setFlagChange(false);
-                            this.unlockIP( false );
-                            this.resetSaveChecks();
-                            this.isInAutoAcceptMode = false;
-                        }
+                        this.domain.setFlagChange(false);
+                        this.unlockIP( false );
+                        this.resetSaveChecks();
+                        this.isInAutoAcceptMode = false;
+                        
                         return Promise.resolve();
                     }
                 });

@@ -1197,6 +1197,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (attachmentGrp != row.attachGrpTaskPlan) {
                 row.attachGrpTaskPlan = attachmentGrp;
                 this.isRowUpdated = true;
+                if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                    super.lockNc(this.ncRecord.ncsn);
+                }
             }
         }
     }
@@ -1210,6 +1213,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (attachmentGrp != row.attachGrpResult) {
                 row.attachGrpResult = attachmentGrp;
                 this.isRowUpdated = true;
+                if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                    super.lockNc(this.ncRecord.ncsn);
+                }
             }
         }
     }

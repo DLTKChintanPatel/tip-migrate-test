@@ -298,7 +298,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.dmTemplateAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.visibleAttachmentSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpViewable', 0);
         this.visibleAttachmentSettings.isViewOnly = isAttachmentReadOnly;
-        this.loadInstructionMemoText();
+        this.loadInstructionMemoText(this.domain.record.rStatus == 'I');
     }
 
     getAttachmentSettings() {
@@ -431,7 +431,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.methodChanged();
             if (!this.domain.isRecordEdited()) {
                 if (!this.domain.record.isInstTextRevised || this.domain.record.isInstTextRevised == "F") {
-                    this.loadInstructionMemoText();
+                    this.loadInstructionMemoText(this.domain.record.rStatus == 'I');
                 }
             }
             if (!fromExternal) {
@@ -715,10 +715,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    loadInstructionMemoText () {
+    loadInstructionMemoText (useHistory?: boolean) {
         let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "IP",
             "rStatus":      "A",
+			"useHistory":   useHistory ? "T" : "F",
             "mtsn":         this.domain.record.instMtsn,
             "businessUnit": this.domain.record.businessUnit
         };
@@ -1077,7 +1078,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     loadAuditInstructionMemoText (rowData: IpCriteriaHist) {
         let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "IP",
-            "rStatus":      "A",
+            "useHistory":    "T",
             "mtsn":         rowData.instMtsn,
             "businessUnit": rowData.businessUnit
         };
