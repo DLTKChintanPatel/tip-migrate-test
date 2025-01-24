@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestFromSmDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import org.apache.logging.log4j.LogManager;
@@ -29,6 +30,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+
+import java.util.ArrayList;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -171,6 +174,7 @@ public class GDmVendorRelService {
 
     public ResultDTO deleteGDmVendorRel(GDmVendorRelRequestDTO req) {
         ResultDTO response = new ResultDTO();
+        List<Pair<GDmVendorRel, Long>> gDmVendorListToDelete = new ArrayList<>();
         try {
             for (GDmVendorRel dmVendorRel : req.getDmVendorRelList()) {
                 GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(dmVendorRel.getDmsn(),
@@ -178,8 +182,9 @@ public class GDmVendorRelService {
                         dmVendorRel.getSiteCode(),
                         dmVendorRel.getBusinessUnit());
                 long latestRevision = gVendorDAO.getMaxSupplierRevision(dmVendorRel.getSupplier(), req.getBusinessUnit());
-                gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
+                gDmVendorListToDelete.add(new Pair<>(gDmVendorRel, latestRevision));
             }
+            gDmVendorRelDAO.deleteGDmVendorRelList(gDmVendorListToDelete, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
             response.setSuccess(true);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
