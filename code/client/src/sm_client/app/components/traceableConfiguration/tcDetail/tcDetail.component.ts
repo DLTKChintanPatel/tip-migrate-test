@@ -3096,6 +3096,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.isLowerLevelTextRevised = true;
             row.llcustText = this.domain.lowerLevelComments;
             this.isTcLowerUpdated = true;
+            this.lockIfUnlocked();
         }
     }
 
@@ -3109,6 +3110,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.isModified = true;
             row.attachmentGrp = attachmentGrp;
             this.isTcLowerUpdated = true;
+            this.lockIfUnlocked();
         }
     }
 
