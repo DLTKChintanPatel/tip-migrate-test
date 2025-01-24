@@ -1366,7 +1366,7 @@ public class SupplierMasterDAO extends BaseDAO{
     }
 
 
-    public List<SupplierPartNumberRelDTO> getSupplierPartNumberRelList(String businessUnit, List<String> partNumberList, Long dmsn){
+    public List<SupplierPartNumberRelDTO> getSupplierPartNumberRelList(String businessUnit, List<String> partNumberList, Long dmsn, boolean isDeletingAssociatedPN){
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT S.SUPPLIER_NUMBER, \n");             // 0
@@ -1383,12 +1383,18 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
         sql.append("INNER JOIN G_VENDOR G_VENDOR ON S.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER \n");
         sql.append("     AND S.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND G_VENDOR.R_STATUS = 'A' \n");
+        sql.append("INNER JOIN SR_SETUP SS ON SS.SR_CATEGORY = G_VENDOR.SR_CATEGORY AND SS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
         sql.append("INNER JOIN SR_VALID_STATUS SVS ON SVS.SUPPLIER_STATUS = S.SUPPLIER_STATUS \n");
         sql.append("     AND SVS.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
         sql.append("WHERE S.BUSINESS_UNIT = :businessUnit  \n");
         sql.append("     AND S.PART_NUMBER in ( :partNumberList )  \n");
+        sql.append("     AND SS.INTEGRATE_SM_PART_STATUS_DM = 'T'");
         sql.append("     AND SVS.STATUS_CODE != 'D'  \n");
-        sql.append("     AND S.SR_PART_NUMBER_STATUS_PK NOT IN ( \n");
+        sql.append("     AND S.SR_PART_NUMBER_STATUS_PK ");
+        if(!isDeletingAssociatedPN) {
+            sql.append("NOT ");
+        }
+        sql.append("IN ( \n");
         sql.append("SELECT SR_PART_NUMBER_STATUS_PK \n");
         sql.append("FROM ( \n");
         sql.append("SELECT S1.SR_PART_NUMBER_STATUS_PK, S1.SUPPLIER_NUMBER, S1.SITE_CODE, S1.BUSINESS_UNIT \n");

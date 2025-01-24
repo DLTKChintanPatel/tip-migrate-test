@@ -5,9 +5,10 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
-import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
 import lodash from "lodash";
+import { Observable } from 'rxjs';
+import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -26,9 +27,8 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
             .pipe(map(response => response.body));
     }
 
-    deleteRelationRecord(params: GDmVendorRel) {
-        return this.angularDataService.deleteAssociateSuplRecord(params)
-            .pipe(map(response => response.body));
+    deleteRelationRecord(params: GDmVendorRelRequestDTO): Observable<ResultDTO> {
+        return this.angularDataService.deleteAssociateSuplRecord(params).pipe(map(response => response.body));
     }
 
 }
