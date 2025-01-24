@@ -44,6 +44,10 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
             .pipe(map(response => response.body));
     }
 
+    deleteSupplierDmRelationRecords(params: GDmVendorRelRequestDTO): Observable<ResultDTO> {
+        return this.angularDataService.deleteAssociateSuplRecord(params).pipe(map(response => response.body));
+    }
+
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {

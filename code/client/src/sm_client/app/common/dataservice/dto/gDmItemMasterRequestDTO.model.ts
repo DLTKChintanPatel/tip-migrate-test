@@ -1,5 +1,7 @@
 import { GDmItemMasterRel } from '../domain/gDmItemMasterRel.model';
-export interface GDmItemMasterRequestDTO {
+import { BaseDTO } from './baseDTO.model';
+
+export interface GDmItemMasterRequestDTO extends BaseDTO {
     dmsn?: number;
     businessUnit?: string;
     dmItemMasterRelList?: GDmItemMasterRel[];

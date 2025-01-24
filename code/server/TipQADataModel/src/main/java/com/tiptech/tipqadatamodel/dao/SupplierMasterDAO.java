@@ -1383,10 +1383,12 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
         sql.append("INNER JOIN G_VENDOR G_VENDOR ON S.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER \n");
         sql.append("     AND S.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND G_VENDOR.R_STATUS = 'A' \n");
+        sql.append("INNER JOIN SR_SETUP SS ON SS.SR_CATEGORY = G_VENDOR.SR_CATEGORY AND SS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
         sql.append("INNER JOIN SR_VALID_STATUS SVS ON SVS.SUPPLIER_STATUS = S.SUPPLIER_STATUS \n");
         sql.append("     AND SVS.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
         sql.append("WHERE S.BUSINESS_UNIT = :businessUnit  \n");
         sql.append("     AND S.PART_NUMBER in ( :partNumberList )  \n");
+        sql.append("     AND SS.INTEGRATE_SM_PART_STATUS_DM = 'T'");
         sql.append("     AND SVS.STATUS_CODE != 'D'  \n");
         sql.append("     AND S.SR_PART_NUMBER_STATUS_PK ");
         if(!isDeletingAssociatedPN) {
