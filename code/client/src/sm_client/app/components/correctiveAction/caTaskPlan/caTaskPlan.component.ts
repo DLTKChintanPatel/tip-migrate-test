@@ -764,6 +764,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.isModified = false;
 
 								this.caTaskPlanSaved = true;
+								if (this.caRecord && this.caRecord.casn > 0 ) {
+									super.unlockCa( this.caRecord.casn );
+								}
 							}
 						});
 				}
@@ -1165,6 +1168,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             row = this.targetRow;
         }
         if ( row != null ) {
+			this.lockCaRecord(this.caRecord.casn);
             this.isModified = true;
             row.attachGrpTaskPlan = attachmentGrp;
         }
@@ -1176,6 +1180,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             row = this.targetRow;
         }
         if ( row != null ) {
+			this.lockCaRecord(this.caRecord.casn);
             this.isModified = true;
             row.attachGrpFollowup = attachmentGrp;
         }

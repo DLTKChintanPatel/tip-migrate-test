@@ -3510,7 +3510,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("    AND vr.SUPPLIER = :supplier\n");
         sql.append("    AND vr.SITE_CODE = :siteCode\n");
         sql.append("    AND vr.BUSINESS_UNIT = :businessUnit\n");
-        sql.append("    AND (dd.DM_STATUS <> 'VD' AND dd.DM_STATUS <> 'OBS')\n");
+        sql.append("    AND (dd.DM_STATUS <> 'VD')\n");
         sql.append(")\n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());

@@ -130,7 +130,7 @@ export class CharManagement extends CharManagementCommonController implements On
     }
 
     createTesseractWorker(data?: any) {
-        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('/TipQAWeb'));
+        let url = data;
         if (isNullOrEmptyString(url)) {
             this.getIpAndCreateTesseractWorker();
             return;

@@ -98,7 +98,7 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
         this.queryRecordsForListTab().then( data => {
             if (data != null) {
                 this.ipCommonCriteriaDomain.clearList();
-                this.ipCommonCriteriaDomain.criteriaGridData = lodash.cloneDeep(data.commonCriteriaList);
+                this.ipCommonCriteriaDomain.criteriaGridData = lodash.cloneDeep(data.commonCriteriaList ?? []);
                 for ( let row of this.ipCommonCriteriaDomain.criteriaGridData ) {
                     row.isInstTextRevised = 'F';
                     row.isReviewTextRevised = 'F';

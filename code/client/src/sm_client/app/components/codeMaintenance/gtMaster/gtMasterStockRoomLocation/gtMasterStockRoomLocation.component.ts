@@ -12,7 +12,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../comm
 import { GridComponent, getAllSortOptions } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import DataSource from 'devextreme/data/data_source';
-import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -54,6 +54,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     originalGridIndex: number;
     gtLocationList: GtLocationResponseDTO[];
     assetToStockRoomLocationGridHelper: GridHelper;
+    tabViewOnly: boolean;
 
     @ViewChild(GridComponent) assetToStockRoomLocationGridComponent: GridComponent;
     
@@ -77,6 +78,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.assetToStockRoomLocationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_GENERIC_NAMER;
         this.gtAssetToStockRoomLocationGridData = [];
         this.gridCanEdit = !this.domain.viewOnly;
+        this.tabViewOnly = this.domain.viewOnly;
         this.gridSettings = {};
         this.originalGridData = [];
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -190,11 +192,35 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                     } else {
                         this.originalGridData = data.assetToStockRoomLocationList;
                         this.initiateGrid();
+                        this.recordLockStatusTrigger();
                     }
+                    
                 });
         } else {
             this.gtAssetToStockRoomLocationGridData = [];
         }
+    }
+
+    recordLockStatusTrigger(): void {
+        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+        this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
+            if (!objectIsEmpty(data)) {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && this.domain.lockedByOther) {
+                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                    this.setScreenViewOnly();
+                    if (data.lockedBy != this.userData.loginId) {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                    }
+                }
+            }
+        });
     }
 
     saveGtMaster() {
@@ -453,6 +479,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.deletedRow = null;
         this.deletedIndex = null;
         this.isMultiSelect = false;
+        this.unlockGtMaster(this.domain.gtMaster.toolNum);
     }
 
     rowCancelChanges() {
@@ -575,5 +602,10 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
             params.push(param);
         })
         return params;
+    }
+
+    setScreenViewOnly(): void {
+        this.tabViewOnly = true;
+        this.gridCanEdit = false;
     }
  }
