@@ -4086,50 +4086,52 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     createPieceLeveCustomElemenetDataDto(specificElemSet: number[]): SfeSnCustomElementDataDTO[] {
         let customElementDataDTO: SfeSnCustomElementDataDTO[] = [];
         //For each element id, loop through serial num and get the value
-        for (let elementId of this.elementMap.keys()) {
-            if (specificElemSet && specificElemSet.length > 0
-                && !specificElemSet.includes(Number(elementId))) {
-                continue;
+        if (this.elementMap && this.elementMap.size > 0) {
+            for (let elementId of this.elementMap.keys()) {
+                if (specificElemSet && specificElemSet.length > 0
+                    && !specificElemSet.includes(Number(elementId))) {
+                    continue;
+                }
+                this.pieceLevelElementsGridData.forEach((rowData) => {
+                    let data: SfeSnCustomElementDataDTO = {};
+                    data.elementId = elementId as number;
+                    data.guiElementsFk = this.elementMap.get(elementId).guiElementsPk;
+                    data.serialNum = rowData.serialNum;
+                    if (rowData.pieceSequence != null) {
+                        data.pieceSequence = rowData.pieceSequence;
+                    }
+                    if (rowData.isNewPieceDataRow != null) {
+                        data.isNewPieceDataRow = rowData.isNewPieceDataRow;
+                    }
+                    switch (this.elementMap.get(elementId).elementType) {
+                        case 'input':
+                        case 'dropdown': {
+                            data.textValue = rowData[elementId];
+                            break;
+                        }
+                        case 'checkbox': {
+                            data.textValue = rowData[elementId] == true ? 'T' : 'F';
+                            break;
+                        }
+                        case 'number': {
+                            data.numberValue = (rowData[elementId] != null) ? Number(rowData[elementId]) : rowData[elementId];
+                            data.numMaxValue = this.elementMap.get(elementId).tempNumMaxValue;//TODO- Need this for validation
+                            data.numMinValue = this.elementMap.get(elementId).tempNumMinValue;//TODO
+                            break;
+                        }
+                        case 'date':
+                        case 'datetime': {
+                            data.dateValue = rowData[elementId] ? dateToFrmtDateDetailedWithoutAmPm(rowData[elementId], true) : null;
+                            break;
+                        }
+                        default: {
+                            break;
+                        }
+                    }
+                    data.screenName = "shopData";
+                    customElementDataDTO.push(data);
+                });
             }
-            this.pieceLevelElementsGridData.forEach((rowData) => {
-                let data: SfeSnCustomElementDataDTO = {};
-                data.elementId = elementId as number;
-                data.guiElementsFk = this.elementMap.get(elementId).guiElementsPk;
-                data.serialNum = rowData.serialNum;
-                if (rowData.pieceSequence != null) {
-                    data.pieceSequence = rowData.pieceSequence;
-                }
-                if (rowData.isNewPieceDataRow != null) {
-                    data.isNewPieceDataRow = rowData.isNewPieceDataRow;
-                }
-                switch (this.elementMap.get(elementId).elementType) {
-                    case 'input':
-                    case 'dropdown': {
-                        data.textValue = rowData[elementId];
-                        break;
-                    }
-                    case 'checkbox': {
-                        data.textValue = rowData[elementId] == true ? 'T' : 'F';
-                        break;
-                    }
-                    case 'number': {
-                        data.numberValue = (rowData[elementId] != null) ? Number(rowData[elementId]) : rowData[elementId];
-                        data.numMaxValue = this.elementMap.get(elementId).tempNumMaxValue;//TODO- Need this for validation
-                        data.numMinValue = this.elementMap.get(elementId).tempNumMinValue;//TODO
-                        break;
-                    }
-                    case 'date':
-                    case 'datetime': {
-                        data.dateValue = rowData[elementId] ? dateToFrmtDateDetailedWithoutAmPm(rowData[elementId], true) : null;
-                        break;
-                    }
-                    default: {
-                        break;
-                    }
-                }
-                data.screenName = "shopData";
-                customElementDataDTO.push(data);
-            });
         }
         return customElementDataDTO;
     }

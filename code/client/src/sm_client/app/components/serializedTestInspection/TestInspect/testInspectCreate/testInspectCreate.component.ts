@@ -744,7 +744,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 for (const field of validRtn.failedSerialNumList) {
                     stringOfFailedSerials += " " + field;
                 }
-                this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED;
+                this.warningMessage = this.getVariMessage("SERIAL_NUM_CANNOT_BE_TRANSACTED");
                 this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
                 this.showOkWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this));
             } else if (validRtn.validated && validRtn.askToContinue) {
@@ -752,7 +752,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.warningMessOkEvent = this.pre2DoTestInspectComplete;
                 this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this), this.warningMessNoClick.bind(this));
             } else if (!validRtn.validated) {
-                this.warningMessage = validRtn.message.includes("YES_NO") ? this.vari[0][validRtn.message] : validRtn.message;
+                this.warningMessage = validRtn.message.includes("YES_NO") ? this.getVariMessage(validRtn.message) : validRtn.message;
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
                     for (let i = 1; i < validRtn.failedFields.length; i++) {
@@ -1186,6 +1186,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
         this.serialWorkOrderSelectionLock = false;
+        this.ncCreationDone = false;
     }
 
     clearAll(): void {
