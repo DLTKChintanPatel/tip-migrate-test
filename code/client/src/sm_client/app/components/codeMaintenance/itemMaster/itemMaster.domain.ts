@@ -175,6 +175,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.uiConfig = {};
         this.initGridStateInfo();
         this.allSelectedListRows = [];
+        this.loadOptions = {};
     }
 
     initGridStateInfo() {

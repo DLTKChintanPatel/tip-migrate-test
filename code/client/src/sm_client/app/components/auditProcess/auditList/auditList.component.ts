@@ -60,6 +60,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     listQueryInitiated: boolean;
     clickTimer: any;
     lastRowCLickedId: number;
+    optionsApplied: boolean;
    
     constructor(private auditListService: AuditListService, 
             public auditProcessService: AuditProcessService, 
@@ -128,6 +129,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
 		}
+        this.optionsApplied = false;
         this.setupNavigationParameters();
         super.onDestroy();
     }
@@ -144,7 +146,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             });
         }
        
-
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.setupGrid();
 
@@ -279,10 +280,40 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
             superOnContentReady(e);
+            this.onLoadData(e);
             this.auditListGridContentReadyHandler(e);
             e.component.endUpdate();
         };
 
+        this.gridConfig.onOptionChanged = (e) => { 
+            if (e.fullName === 'paging.pageSize') {
+                const newPageSize = e.value;
+                const oldPageSize = e.previousValue;
+               
+                if(!isNullOrUndefined(newPageSize) && !isNullOrUndefined(oldPageSize) && !isNullOrUndefined(this.domain.gridStateInfo?.selectedRowDataAcrossPagesList)
+                && this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
+                    console.log("onOptionChanged oldPageSize ",oldPageSize, " newPagesize ", newPageSize);
+                    this.updateSelectedRowsForNewPageSize(oldPageSize, newPageSize);
+                }
+            }
+
+            if (e.fullName.includes('sortOrder') || e.fullName.includes('filterValue')) {
+                const currentSort = e.component?.getDataSource()?.sort() || [];
+                const currentFilter = e.component?.getCombinedFilter(true) || [];
+        
+                // Update based on whether loadOptions is a Map or object
+                if (this.domain.loadOptions instanceof Map) {
+                    this.domain.loadOptions.set('sort', JSON.stringify(currentSort));
+                    this.domain.loadOptions.set('filter', JSON.stringify(currentFilter));
+                } else {
+                    this.domain.loadOptions = {
+                        ...this.domain.loadOptions,
+                        sort: JSON.stringify(currentSort),
+                        filter: JSON.stringify(currentFilter)
+                    };
+                }
+            }
+        };    
         this.gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.event.key);
             switch ( e.event.key ) {
@@ -309,6 +340,69 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(this.gridConfig.columns);
         this.gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         this.gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
+    }
+
+    onLoadData(e) {
+        if (this.domain.loadOptions && !this.optionsApplied) {
+            const sortParams = this.domain.loadOptions instanceof Map 
+                ? this.domain.loadOptions.get('sort')
+                : this.domain.loadOptions['sort'];
+    
+            const filterParams = this.domain.loadOptions instanceof Map
+                ? this.domain.loadOptions.get('filter')
+                : this.domain.loadOptions['filter'];
+    
+            // Parse sort params if they exist
+            if (sortParams) {
+                const parsedSortParams = typeof sortParams === 'string' 
+                    ? JSON.parse(sortParams)
+                    : sortParams;
+    
+                parsedSortParams.forEach(sortItem => {
+                    e.component?.columnOption(
+                        sortItem.selector,
+                        'sortOrder',
+                        sortItem.desc ? 'desc' : 'asc'
+                    );
+                });
+            }
+    
+            // Parse filter params if they exist
+            if (filterParams) {
+                const parsedFilterParams = typeof filterParams === 'string'
+                    ? JSON.parse(filterParams)
+                    : filterParams;
+                    
+                e.component?.filter(parsedFilterParams);
+            }
+    
+            this.optionsApplied = true;
+        }
+    }
+
+    updateSelectedRowsForNewPageSize(oldPageSize: any, newPageSize: any) {
+        const updatedSelectedRows: TipPaginatedGridRowMetaData[] = [];
+
+        this.domain.gridStateInfo?.selectedRowDataAcrossPagesList.forEach(selectedRow => {
+          // Calculate the absolute position of the row across all pages
+            const absoluteRowPosition = 
+            (selectedRow.pageIndex * oldPageSize) + selectedRow.rowIndex;
+    
+          // Calculate new page index and row index based on new page size
+          const newPageIndex = Math.floor(absoluteRowPosition / newPageSize);
+          const newRowIndex = absoluteRowPosition % newPageSize;
+    
+          // Create updated row entry
+          updatedSelectedRows.push({
+            ...selectedRow,
+            pageIndex: newPageIndex,
+            rowIndex: newRowIndex
+          });
+        });
+    
+        // Update the selected rows list
+        this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
+        this.domain.gridStateInfo.selectedRowDataAcrossPagesList.push(...updatedSelectedRows);
     }
     onSelectionChangedHandler(e: SelectionChangedEvent) {
         const dataGrid = this.auditListGridComponent.getGridInstance();
@@ -456,6 +550,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     queryData(queryParams: QueryParamsType) {
+        if(this.domain.gridStateInfo){
+            this.domain.gridStateInfo = {};
+            this.domain.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+            this.domain.gridStateInfo.pageData = new Map<number, any[]>();
+            this.domain.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
+            this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
+        }
+        this.domain.loadOptions = {};
         this.listQueryInitiated = true;
         this.loadAuditList(queryParams.params, queryParams.querySource);
     }
@@ -467,6 +569,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.domain.lastQuery = params;
         this.firstQuery = true;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        if(this.domain.loadOptions && Object.keys(this.domain.loadOptions).length > 0)
+        {
+            params.loadOptions = this.domain.loadOptions;
+        } 
         if (params) {
             this.customStore = new CustomStore({
                 "key": "amsn",
@@ -516,10 +622,24 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                         map.forEach((value, key) => {
                             plainObject[key] = value;
                         });
-                        if(plainObject){
-                            params.loadOptions = plainObject;
-                            this.domain.loadOptions = plainObject; 
-                        }                
+                        if(plainObject && params.loadOptions && Object.keys(params.loadOptions).length > 0) {
+                            const previousOptions = params.loadOptions;
+                            params.loadOptions = {
+                                ...plainObject,
+                                // Only preserve sort and filter if new values aren't provided
+                                sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
+                                filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
+                            };
+                         }else if(plainObject){
+                             params.loadOptions = plainObject;
+                         } 
+                         if (loadOptions.skip !== undefined) {
+                             params.loadOptions['skip'] = JSON.stringify(loadOptions.skip);
+                         }
+                         if (loadOptions.take !== undefined) {
+                             params.loadOptions['take'] = JSON.stringify(loadOptions.take);
+                         }
+                        this.domain.loadOptions = params.loadOptions;               
                         if(this.isExporting ){
                             params.exportingData = true;
                         }else{
