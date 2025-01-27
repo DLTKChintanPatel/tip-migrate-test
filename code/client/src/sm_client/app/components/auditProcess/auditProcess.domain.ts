@@ -203,6 +203,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
     setSelectedListRow(selectedListRow: AuditListResultDTO) {
         this.selectedListRow = selectedListRow;
+        this.gridStateInfo.selectedHeaderRowIndex = this.currentAuditRecordIndex;
+        this.gridStateInfo.selectedHeaderRowPageIndex = this.currentPageIndex;
     }
 
     setAuditList(auditList: AuditListResultDTO[]) {
