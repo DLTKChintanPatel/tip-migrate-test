@@ -3361,16 +3361,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
                 if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "P" && !message) {
                     // Will prompt with yes/no and all lines associated
-                    let params2: NcSerialCreateListDTO = {
-                        "ncSerailCreateList": null
-                    };
-                    params2.ncSerailCreateList = selected.map(item => ({ ncsn: this.domain.ncData.ncRecord.ncsn, 
-                                                                                              businessUnit: this.userData.businessUnit, 
-                                                                                              ncTransactSn: item.transactSn }));
-  
                     if(isLetterSplit) {
                         this.showMessageWithSelectedLineLetterAndTaskPlanForSplit(selected, selected, newNcQty, isLetterSplit, result.taskPlanData);
                     } else {
+                        let params2: NcSerialCreateListDTO = {
+                            "ncSerailCreateList": null
+                        };
+                        params2.ncSerailCreateList = selected.map(item => ({ ncsn: this.domain.ncData.ncRecord.ncsn, 
+                                                                                                  businessUnit: this.userData.businessUnit, 
+                                                                                                  ncTransactSn: item.transactSn }));
+                                                                                                  
                         this.nonconformanceService.getNcSerialDispListWithLetterLine(params2).subscribe(data => {
                             const uniqueLineLetter = new Set();
                             let ncSerialDispList: NcSerialDisp[] = data.ncSerialDispList.filter(item => {

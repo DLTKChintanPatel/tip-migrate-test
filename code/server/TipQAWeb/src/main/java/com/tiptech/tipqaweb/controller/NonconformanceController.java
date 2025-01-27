@@ -3027,15 +3027,9 @@ public class NonconformanceController {
     public @ResponseBody
     NcSerialMasterListResponseDTO getNcSerialDispListWithLetterLine(@RequestBody NcSerialCreateListDTO req) {
         NcSerialMasterListResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    response = nonconformanceService.getNcSerialDispListWithLetterLine(req);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcSerialDispListWithLetterLine(req);
             }
         } catch (Exception e) {
             response = new NcSerialMasterListResponseDTO();

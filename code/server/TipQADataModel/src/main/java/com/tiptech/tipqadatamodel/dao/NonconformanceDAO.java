@@ -6971,10 +6971,10 @@ public class NonconformanceDAO extends BaseDAO {
         }
         return supplierPOLineDTOList;
     }
-    public List<NcSerialDisp> getNcSerialDispListByNcTransactSn(long ncsn, long ncTransactSn, String businessUnit) {
+    public List<NcSerialDisp> getNcSerialDispListByNcTransactSn(long ncsn, List<Long> ncTransactSnList, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "ncTransactSn", ncTransactSn));
+        conditions.add(new QueryCondition(ConditionType.IN, "ncTransactSn", ncTransactSnList));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<NcSerialDisp> record = queryList(NcSerialDisp.class, conditions);
         return record;
