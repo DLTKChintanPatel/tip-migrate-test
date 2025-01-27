@@ -11422,11 +11422,15 @@ public class NonconformanceService {
 
     public NcSerialMasterListResponseDTO getNcSerialDispListWithLetterLine(NcSerialCreateListDTO req){
         NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
-        List<NcSerialDisp> ncSerialDispList = new ArrayList<>();
+        long ncsn = req.getNcSerailCreateList().get(0).getNcsn();
+        String businessUnit = req.getNcSerailCreateList().get(0).getBusinessUnit();
+        List <Long> ncTransactSnList = new ArrayList<>();
 
         for(NcSerialCreateDTO ncSerial: req.getNcSerailCreateList()) {
-            ncSerialDispList.addAll(nonconformanceDAO.getNcSerialDispListByNcTransactSn(ncSerial.getNcsn(), ncSerial.getNcTransactSn(), ncSerial.getBusinessUnit()));
+            ncTransactSnList.add(ncSerial.getNcTransactSn());
         }
+
+        List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispListByNcTransactSn(ncsn, ncTransactSnList, businessUnit);
 
         response.setNcSerialDispList(ncSerialDispList);
         return response;
