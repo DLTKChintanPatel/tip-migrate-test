@@ -6728,6 +6728,10 @@ export class AngularDataService {
         return this.doPut<NcClsLetterResponseDTO>('nc/getClsLetter', params);
     }
 
+    getNcSerialDispListWithLetterLine(params: NcSerialCreateListDTO): Observable<HttpResponse<NcSerialMasterListResponseDTO>> {
+        return this.doPut<NcClsLetterResponseDTO>('nc/getNcSerialDispListWithLetterLine', params);
+    }
+
     getStandardText(params: CaStdLinesRequestDTO) {
         return this.doPut<CaStdLinesResponseDTO>('ca/standardText', params);
     }
