@@ -11,6 +11,9 @@ import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relati
 import { DmProcessDomain } from '../../dmProcess.domain';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { Observable } from 'rxjs';
+import { SupplierPartNumberRelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartNumberRelResponseDTO.model';
+import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -23,14 +26,12 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
         return lodash.get(this.domain, "dmData.items", []) ;
     }
 
-    updateSaveRelationRecord(params: GDmItemMasterRequestDTO) {
-        return this.angularDataService.updateSavedmAssocPartNumberRecord(params)
-            .pipe(map(response => response.body));
+    updateSaveRelationRecord(params: GDmItemMasterRequestDTO): Observable<ResultDTO> {
+        return this.angularDataService.updateSavedmAssocPartNumberRecord(params).pipe(map(response => response.body));
     }
 
-    getSupplierPartNumberRelList(params: GDmItemMasterRequestDTO) {
-        return this.angularDataService.getSupplierPartNumberRelList(params)
-            .pipe(map(response => response.body));
+    getSupplierPartNumberRelList(params: GDmItemMasterRequestDTO): Observable<SupplierPartNumberRelResponseDTO> {
+        return this.angularDataService.getSupplierPartNumberRelList(params).pipe(map(response => response.body));
     }
 
     saveSupplierDMRelRecord(params: GDmVendorRelRequestDTO) {
@@ -41,6 +42,10 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
     deleteRelationRecord(params: GDmItemMasterRel) {
         return this.angularDataService.deleteAssociatePartNumRecord(params)
             .pipe(map(response => response.body));
+    }
+
+    deleteSupplierDmRelationRecords(params: GDmVendorRelRequestDTO): Observable<ResultDTO> {
+        return this.angularDataService.deleteAssociateSuplRecord(params).pipe(map(response => response.body));
     }
 
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
@@ -140,8 +145,8 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
     }
 
 
-    getSupplierPartNumberGridColumns(lang: Map<string, string>): TipGridColumn[] {
-        let columns: TipGridColumn[] = [
+    getSupplierPartNumberGridColumns(lang: Map<string, string>, isDeleting: boolean = false): TipGridColumn[] {
+        let pnColumns: TipGridColumn[] = [
             {
                 "alignment":    'center',
                 "dataField":    'partNumber',
@@ -151,7 +156,9 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "alignment":    'center',
                 "dataField":    'partDesc',
                 "caption":      lang['DESCRIPTION']
-            },
+            }
+        ];
+        let otherColumns: TipGridColumn[] = [
             {
                 "alignment":    'center',
                 "dataField":    'supplierNumber',
@@ -178,7 +185,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "caption":      lang['HOST_ORGANIZATION']
             }
         ];
-        return columns;
+        return isDeleting ? otherColumns : [...pnColumns, ...otherColumns];
     }
     
     getItemMaster(params: ItemMasterRequestDTO) {

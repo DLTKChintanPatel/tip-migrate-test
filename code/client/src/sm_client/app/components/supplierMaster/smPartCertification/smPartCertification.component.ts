@@ -18,7 +18,6 @@ import { SupplierPartCertificationListDTO } from 'src/sm_client/app/common/datas
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { SrCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model';
 import { PartValidateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partValidateRequestDTO.model';
-import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 import { BaseSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 import { GBusinessUnit } from 'src/sm_client/app/common/dataservice/domain/gBusinessUnit.model';
@@ -31,7 +30,8 @@ import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, EditorPreparingEvent, InitNewRowEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 @Component({
     selector: 'sm-part-certification',
@@ -44,11 +44,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     smPartCertificationGridHelper: GridHelper;
     smPartCertificationGridData: SupplierPartCertificationDTO[];
     smPartCertificationGridDataCopy: SupplierPartCertificationDTO[];
-    partListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    partListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    partListGridConfig: TipGridConfig<GItemMaster>;
-    partListGridHelper: GridHelper;
-    partListGridData: GItemMaster[];
     buRecord: GBusinessUnit;
     commentAttachSettings: TipAttachmentSettings;
     commentText: string;
@@ -65,22 +60,22 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     selectedCertFlag: string;
     certRevCode: string;
     clearExistingCertRev: boolean;
-    partNumberToFind: string;
-    partGroupToFind: string;
-    commodityCodeToFind: string;
-    routeCodeToFind: string;
-    altMfgPartToFind: string;
     suppliermasterSelectedRow: any;
     pnCertParams: SrPnCertParamsResponseDTO;
     isSkipLotEnabled: boolean;
     gridSelectionMode: string;
     isMassInsert: boolean;
-    partNumberMRUValues: string[];
+    selectedPartNumbers: GItemMaster[];
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
 
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
     @ViewChild("commentEditor") commentEditor: DxHtmlEditorComponent;
     @ViewChild('smPartCertificationGrid') smPartCertificationGrid: GridComponent;
     @ViewChild('partListGrid') partListGrid: GridComponent;
+
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
+    }
     
     constructor(public smPartCertificationService: SmPartCertificationService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
@@ -92,8 +87,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.smPartCertificationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_CERT_GRID_CONTAINER;
         this.smPartCertificationGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
-        this.partListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_LIST_GRID_CONTAINER;
-        this.partListGenericName = GRID_CONTAINERS_GENERIC_NAMES.PART_LIST_GENERIC_NAME;
         if (!this.domain.accessMap.tsPnCertifications7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -106,7 +99,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         }
         this.isSmPartCertiViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartCertiViewOnly;
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         this.targetRow = null;
         this.isSkipLotEnabled = false;
@@ -183,12 +175,10 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     ngAfterViewInit(): void {
         this.smPartCertificationGridHelper = new GridHelper(this.angularDataService, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.smPartCertificationGrid.getGridInstance());
-        this.partListGridHelper = new GridHelper(this.angularDataService, this.partListGridContainer, this.partListGenericName, this.partListGrid.getGridInstance());
         this.setEditorConfig();
         this.loadData().then(() => {
             this.smPartCertificationGridConfig = this.getPartCertGridConfig();
         });
-        this.partListGridConfig = this.getPartListGridConfig();
     }
 
     applyMenuItemAccess(): void {
@@ -615,59 +605,16 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     findPartNumberForm(): void {
-        this.gridSelectionMode = 'multiple';
-        showModal('#partNumberFindForm');
-        let element:HTMLElement = document.getElementById('fprtQuery') as HTMLElement;
-        element.click();
-    }
-
-    getPartListGridConfig(): TipGridConfig<GItemMaster> {
-        let gridConfig: TipGridConfig<GItemMaster> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smPartCertificationService.getPartListGridColumns(this.vari[0]);
-        gridConfig.height = 300;
-        gridConfig.scrolling = {
-            "mode": 'infinite',
-            "showScrollbar":   "always",
-            "useNative":       false,
-            "scrollByContent": true,
-            "scrollByThumb":   true
-        };
-        return gridConfig;
-    }
-
-    clearPartNumber (): void {
-        this.partNumberToFind = null;
-        this.partGroupToFind = null;
-        this.commodityCodeToFind = null;
-        this.routeCodeToFind = null;
-        this.altMfgPartToFind = null;
-    }
-
-    findPartNumber (): void {
-        if (this.partNumberToFind) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.partNumberToFind);
-        }
-        let request: FindPartNumberRequestDTO = {
-            "partNumber":    this.partNumberToFind ? lodash.toUpper(this.partNumberToFind) : null,
-            "partGroup":     this.partGroupToFind ? lodash.toUpper(this.partGroupToFind) : null,
-            "commodityCode": this.commodityCodeToFind ? lodash.toUpper(this.commodityCodeToFind) : null,
-            "routeCode":     this.routeCodeToFind ? lodash.toUpper(this.routeCodeToFind) : null,
-            "altMfgPart":    this.altMfgPartToFind ? lodash.toUpper(this.altMfgPartToFind) : null,
-            "businessUnit":  this.userData.businessUnit
-        };
-        this.partListGridData = [];
-        let dataGrid: dxDataGrid = this.partListGrid.getGridInstance();
-        dataGrid.option('selection.mode', this.gridSelectionMode);
-        this.smPartCertificationService.getPartNumberList(request).subscribe(data => {
-            if (data.message) {
-                $log.info('error retriving partnumberList', data.message);
-            } else {
-                this.partListGridData = data.gItemMasterList;
-                dataGrid.option('selection.mode', this.gridSelectionMode);
-                let element:HTMLElement = document.getElementById('fprtResult') as HTMLElement;
-                element.click();
-            }
+        this.partNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(false, {"fromScreen": "smpartcertification"});
         });
+    }
+
+    partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent): void {
+        if (selectedRows) {
+            this.selectedPartNumbers = selectedRows;
+            this.massUpdatePopup(true);
+        }
     }
 
     toggleSelection(): void {
@@ -707,9 +654,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     massInsert(): void {
-        let keys: GItemMaster[] = this.partListGrid.getGridInstance().getSelectedRowKeys();
-        if (keys.length > 0) {
-            keys?.forEach(key => this.initNewRow(key));
+        if (this.selectedPartNumbers.length > 0) {
+            this.selectedPartNumbers?.forEach(key => this.initNewRow(key));
             this.savePartCertification(true);
         }
     }

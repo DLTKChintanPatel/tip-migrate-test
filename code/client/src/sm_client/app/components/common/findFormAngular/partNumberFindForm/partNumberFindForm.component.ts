@@ -235,7 +235,7 @@ export class PartNumberFindFormComponent implements OnInit {
             "partDesc":               this.findFormData.partDesc,
             "commodityCode":          this.findFormData.commodityCode,
             "routeCode":              this.findFormData.routeCode,
-            "altMfgPart":             null,
+            "altMfgPart":             this.findFormData.altMfgPart,
             "isTypeAhead":            false,
             "itemMake":               prepareCheckboxParams(this.findFormData, "itemMake"),
             "inspRequired":           prepareCheckboxParams(this.findFormData, "inspRequired"),
@@ -298,9 +298,9 @@ export class PartNumberFindFormComponent implements OnInit {
     showFindForm(multiSelect?: boolean, params?: any) {
         this.clearFields();
         this.loadAuxillaryData();
-        this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.params = params? params : {};
+        this.findFormComponent.showFindForm();
         this.handleParameterConditions(this.params);
     }
 
@@ -351,6 +351,7 @@ type FindFormDataType = {
     traceBySerialNumber?: boolean;
     intervalControlledItem?: boolean;
     availableForMtbf?: boolean;
+    altMfgPart?: string;
 }
 
 export type PartNumberFindFormEvent = GItemMaster[];
