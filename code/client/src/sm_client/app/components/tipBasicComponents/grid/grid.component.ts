@@ -413,7 +413,7 @@ export class GridComponent implements OnInit, OnChanges {
 			allSelectedRows = [];
 		}	
 
-		allSelectedRows.push(...selectedRowKeys.map(key => ({ rowKey: key, pageIndex: currentPageIndex })));
+		allSelectedRows.push(...selectedRowKeys.map(key => ({ rowKey: key, pageIndex: currentPageIndex, rowIndex: this.getRowIndexesByRowKeys([key])[0] })));
 		if (shouldUpdateHeader) {
 			this.updateHeaderRowSelection(allSelectedRows[allSelectedRows.length - 1], navigateToRecord);
 		}
