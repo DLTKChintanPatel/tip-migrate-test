@@ -82,11 +82,8 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 	}
 
     loadListData() {
-        if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 ) {
-            if (!this.domain.snParamsGridData) {
-                this.domain.snParamsGridData = [];
-            }
-        } else {
+        if (!this.domain.snParamsGridData || this.domain.snParamsGridData.length == 0 
+            || !this.tipSharedService.stateInfoService.getPreviousState().includes('app.snparams')) {
             this.snParamsHistListService.getSnParamsHistList().subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
