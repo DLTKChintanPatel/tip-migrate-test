@@ -3074,16 +3074,16 @@ public class DMDocumentDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        if(!StringHelper.isNullorEmpty(docRev)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        }
         List<DmNotifications> result = queryList(DmNotifications.class, conditions, session);
+        evictEntities(session, result);
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
 
         if(result != null && result.size() > 0)
         {
             for(DmNotifications dm : result){
-                if(dm.getDocReviewDate() != null){
-                    dm.setDocReviewDate(dateUtils.convertToBuTimeZone(dm.getDocReviewDate(), buTimeZoneId));
-                }
                 if(dm.getSupplier() != null){
                     GVendor vendor = gVendorDAO.getGVendor(dm.getSupplier(), businessUnit);
                     if(vendor != null){
@@ -3146,23 +3146,6 @@ public class DMDocumentDAO extends BaseDAO {
             result.add(record);
         }
         return result;
-    }
-    
-    public void clearDmNotifications ( Session session, String businessUnit, Long dmsn ) {
-
-        StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " DELETE FROM DM_NOTIFICATIONS \n" );
-        sb.append( " WHERE DM_NOTIFICATIONS.DMSN = :DMSN AND \n" );
-        sb.append( " DM_NOTIFICATIONS.BUSINESS_UNIT = :BUSINESS_UNIT" );
-
-        if(session == null){
-            session = sessionFactory.getCurrentSession();
-        }
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( DmDocument.class );
-        query.setParameter( "BUSINESS_UNIT", businessUnit );
-        query.setParameter( "DMSN", dmsn );
-        query.executeUpdate();
     }
     
     public List<DmSubscriptionDTO> getDmSubscriptionList(long dmsn, String BusinessUnit) {

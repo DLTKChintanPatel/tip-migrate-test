@@ -1760,7 +1760,7 @@ public class DMDocumentService {
             } else {
                 if(req.isIsDelete() && dmNotifications != null){
                     dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(dmNotifications.getDmsn(),
-                            dmNotifications.getApprovalGroup(), dmNotifications.getBusinessUnit(), dmNotifications.getSupplier(), dmNotifications.getCustomer());
+                            dmNotifications.getApprovalGroup(), dmNotifications.getBusinessUnit(), dmNotifications.getSupplier(), dmNotifications.getCustomer(), dmNotifications.getDocRev());
                         return response;
 //                    dmNotificationsDAO.deleteDmNotifications(dmNotifications.getDmsn(),
 //                            dmNotifications.getApprovalGroup(), dmNotifications.getBusinessUnit());
@@ -1791,37 +1791,27 @@ public class DMDocumentService {
                         }
                     }
                 
-                    // check matching pk to element 
+                    // check matching pk to element
                     if(dmNotification.getDmNotificationsPk() != 0) {
-                    DmNotifications dmNotificationVal = dmNotificationsDAO.getDmNotifications(
-                            dmNotification.getBusinessUnit(), dmNotification.getDmNotificationsPk());
-                    if(dmNotificationVal != null) {
-                        if (!dmNotificationVal.getApprovalGroup().equals(
-                                dmNotification.getApprovalGroup()) && dmNotifications == null) {
-                            // remove old approval from hist and set pk back to 0
-                            dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), dmNotificationVal.getApprovalGroup(),
-                                    dmNotificationVal.getBusinessUnit(), dmNotificationVal.getSupplier(), dmNotificationVal.getCustomer());
-                            dmNotification.setDmNotificationsPk(0L);
-                        } else {
-                            response.setMessage("DUPLICATE_APPROVAL_GROUP");
-                            return response;
+                        DmNotifications dmNotificationVal = dmNotificationsDAO.getDmNotifications(dmNotification.getBusinessUnit(), dmNotification.getDmNotificationsPk());
+                        if(dmNotificationVal != null) {
+                            if (dmNotification.getApprovalGroup().equals(dmNotificationVal.getApprovalGroup()) || dmNotifications != null) {
+                                response.setMessage("DUPLICATE_APPROVAL_GROUP");
+                                return response;
+                            }
                         }
                     }
-                    } 
-                
-                    //check if history 
-                List<DmNotificationsHist> histList = dmNotificationsDAO.getDmNotificationHistList(
-                        businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()),
-                        dmNotification.getApprovalGroup(), req.getDmsn());
-                    if(histList.size() > 0){
+
+                    //check if history
+                    List<DmNotificationsHist> histList = dmNotificationsDAO.getDmNotificationHistList(businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()),
+                        dmNotification.getApprovalGroup(), req.getDmsn(), dmNotification.getDocRev());
+                    if(histList.size() > 0) {
                         dmNotification.setRevision(histList.get(0).getRevision() + 1);
                     }
-                    
                     dmNotification.setDmsn(req.getDmsn());
                     dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
-                response.setDmNotifications(
-                        dmNotificationsDAO.getDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup(),
-                                businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
+                    response.setDmNotifications(dmNotificationsDAO.getDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup(),
+                                    businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()), dmNotification.getDocRev()));
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
             }
@@ -2180,7 +2170,7 @@ public class DMDocumentService {
                 
               //  response.setDmNotifications(dmNotificationsDAO.getDmNotifications(businessUnits, req.getDmsn()));
 
-                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
+                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(null, req.getBusinessUnit(), req.getDmsn()));
 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
@@ -2311,7 +2301,7 @@ public class DMDocumentService {
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
                             dmDocument.getOwner(), "", false);
                 }
-                response.setDmNotifications(dmNotoficationsList);
+                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn()));
                 break;
             case "REL":
                 //updateRelation function
@@ -2346,9 +2336,6 @@ public class DMDocumentService {
 
                 //each doc_revision will have different change management record
                 dmDocument.setCmRecordPk(null);
-      
-                //clear notifications
-                dmDocumentDAO.clearDmNotifications(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn());
 
                 //save and add to hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
@@ -3165,7 +3152,7 @@ public class DMDocumentService {
         DmReleased released = dmDocumentDAO.getDmReleased(dmRecord.getBusinessUnit(), dmRecord.getDmsn(),
                 dmRecord.getDocRev());
         List<DmReleased> releasedList = dmDocumentDAO.getDmReleasedList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
-        List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmRecord.getDocRev(),
+        List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(null,
                 dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(dmRecord.getBusinessUnit(),
