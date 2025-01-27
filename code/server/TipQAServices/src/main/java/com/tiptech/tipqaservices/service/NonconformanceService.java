@@ -11419,4 +11419,20 @@ public class NonconformanceService {
         }
         return null;
     }
+
+    public NcSerialMasterListResponseDTO getNcSerialDispListWithLetterLine(NcSerialCreateListDTO req){
+        NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
+        long ncsn = req.getNcSerailCreateList().get(0).getNcsn();
+        String businessUnit = req.getNcSerailCreateList().get(0).getBusinessUnit();
+        List <Long> ncTransactSnList = new ArrayList<>();
+
+        for(NcSerialCreateDTO ncSerial: req.getNcSerailCreateList()) {
+            ncTransactSnList.add(ncSerial.getNcTransactSn());
+        }
+
+        List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispListByNcTransactSn(ncsn, ncTransactSnList, businessUnit);
+
+        response.setNcSerialDispList(ncSerialDispList);
+        return response;
+    }
 }
