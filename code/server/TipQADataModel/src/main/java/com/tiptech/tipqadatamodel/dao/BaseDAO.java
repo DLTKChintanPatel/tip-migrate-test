@@ -716,4 +716,12 @@ public class BaseDAO {
     public String getNolockString() {
         return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
     }
+
+    public <T> void evictEntities(Session session, List<T> entities) {
+        if (session != null && entities != null && !entities.isEmpty()) {
+            for (T entity : entities) {
+                session.evict(entity);
+            }
+        }
+    }
 }
