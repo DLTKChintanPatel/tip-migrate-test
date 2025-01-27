@@ -3022,4 +3022,26 @@ public class NonconformanceController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/nc/getNcSerialDispListWithLetterLine", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcSerialMasterListResponseDTO getNcSerialDispListWithLetterLine(@RequestBody NcSerialCreateListDTO req) {
+        NcSerialMasterListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceService.getNcSerialDispListWithLetterLine(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            response = new NcSerialMasterListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

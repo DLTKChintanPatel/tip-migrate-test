@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -716,6 +717,41 @@ public class NonconformSplitService {
                         }
 
                         nonconformanceDAO.writeNclineD(session, newLineD);
+
+                        // Begin NC Task Plan Migration if required
+                        if (req.isCopyNcTaskPlan()) {
+                            // Migrate NC Task Plan
+                            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(curLineD.getBusinessUnit(), curLineD.getNcsn(), Arrays.asList(curLineD.getNcLetter()), new long[] { curLineD.getLineNumber() });
+                            String[] ignoredProperties = {"ncTaskPlanPk", "ncsn", "ncLetter", "lineNumber", "tpsn"};
+                            for (NcTaskPlan ntp : ncTaskPlansFromDb) {
+                                // copy properties into a new NcTaskPlan
+                                NcTaskPlan newNcTaskPlan = new NcTaskPlan();
+                                BeanUtils.copyProperties(ntp, newNcTaskPlan, ignoredProperties);
+                                newNcTaskPlan.setNcsn(rec.ncRec.getNcsn());
+                                newNcTaskPlan.setNcLetter(newLetter);
+                                newNcTaskPlan.setLineNumber(didx);
+
+                                ZNextId zNextIdNonconform = null;
+                                zNextIdNonconform = nonconformanceTaskDAO.getNext("NC_TASK_PLAN", curLineD.getBusinessUnit(), "TPSN");
+                                newNcTaskPlan.setTpsn(zNextIdNonconform.getNextId());
+
+                                // No need to delete old NcTaskPlan or manually create NcTaskPlanHist record as saveNcTaskPlan method handles properly
+                                nonconformanceTaskDAO.saveOrUpdate(newNcTaskPlan);
+                            }
+
+                            // Migrate NC Task Plan Hist for Audit Trail preservation
+                            List<NcTaskPlanHist> ncTaskPlanHistsFromDb = nonconformanceTaskDAO.getNcTaskPlanHistsFromDb(curLineD.getBusinessUnit(), curLineD.getNcsn(), Arrays.asList(curLineD.getNcLetter()), new long[] { curLineD.getLineNumber() });
+                            String[] ignoredHistProperties = {"ncTaskPlanHistPk", "ncsn", "ncLetter", "lineNumber"};
+                            for (NcTaskPlanHist ntph: ncTaskPlanHistsFromDb) {
+                                NcTaskPlanHist newNcTaskPlanHist = new NcTaskPlanHist();
+                                BeanUtils.copyProperties(ntph, newNcTaskPlanHist, ignoredHistProperties);
+                                newNcTaskPlanHist.setNcsn(rec.ncRec.getNcsn());
+                                newNcTaskPlanHist.setNcLetter(newLetter);
+                                newNcTaskPlanHist.setLineNumber(didx);
+
+                                nonconformanceTaskDAO.saveOrUpdate(newNcTaskPlanHist);
+                            }
+                        }
                         
                         List<NcCustomData> lineCdListD = nonconformanceDAO.getNcCustomData(session, ncOrig.getNcsn(), busUnit, "ncDisposition", dlet, dlineNum);
                         for(NcCustomData cd : lineCdListD) {
@@ -1130,30 +1166,36 @@ public class NonconformSplitService {
 
                 // Begin NC Task Plan Migration if required
                 if (req.isCopyNcTaskPlan()) {
+                    // Migrate NC Task Plan
+                    List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(d.getBusinessUnit(), d.getNcsn(), Arrays.asList(d.getNcLetter()), new long[] { d.getLineNumber() });
+                    String[] ignoredProperties = {"ncTaskPlanPk", "ncsn", "ncLetter", "lineNumber", "tpsn"};;
+                    for (NcTaskPlan ntp : ncTaskPlansFromDb) {
+                        // copy properties into a new NcTaskPlan
+                        NcTaskPlan newNcTaskPlan = new NcTaskPlan();
+                        BeanUtils.copyProperties(ntp, newNcTaskPlan, ignoredProperties);
+                        newNcTaskPlan.setNcsn(nc.getNcsn());
+                        newNcTaskPlan.setNcLetter(newLetter);
+                        newNcTaskPlan.setLineNumber(lineIdx);
+
+                        ZNextId zNextIdNonconform = null;
+                        zNextIdNonconform = nonconformanceTaskDAO.getNext("NC_TASK_PLAN", d.getBusinessUnit(), "TPSN");
+                        newNcTaskPlan.setTpsn(zNextIdNonconform.getNextId());
+
+                        // No need to delete old NcTaskPlan or manually create NcTaskPlanHist record as saveNcTaskPlan method handles properly
+                        nonconformanceTaskDAO.saveOrUpdate(newNcTaskPlan);
+                    }
+
                     // Migrate NC Task Plan Hist for Audit Trail preservation
                     List<NcTaskPlanHist> ncTaskPlanHistsFromDb = nonconformanceTaskDAO.getNcTaskPlanHistsFromDb(d.getBusinessUnit(), d.getNcsn(), Arrays.asList(d.getNcLetter()), new long[] { d.getLineNumber() });
+                    String[] ignoredHistProperties = {"ncTaskPlanHistPk", "ncsn", "ncLetter", "lineNumber"};
                     for (NcTaskPlanHist ntph: ncTaskPlanHistsFromDb) {
                         NcTaskPlanHist newNcTaskPlanHist = new NcTaskPlanHist();
-                        BeanUtils.copyProperties(ntph, newNcTaskPlanHist);
+                        BeanUtils.copyProperties(ntph, newNcTaskPlanHist, ignoredHistProperties);
                         newNcTaskPlanHist.setNcsn(nc.getNcsn());
                         newNcTaskPlanHist.setNcLetter(newLetter);
                         newNcTaskPlanHist.setLineNumber(lineIdx);
 
                         nonconformanceTaskDAO.saveOrUpdate(newNcTaskPlanHist);
-                    }
-
-                    // Migrate NC Task Plan
-                    List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(d.getBusinessUnit(), d.getNcsn(), Arrays.asList(d.getNcLetter()), new long[] { d.getLineNumber() });
-                    for (NcTaskPlan ntp : ncTaskPlansFromDb) {
-                        // copy properties into a new NcTaskPlan
-                        NcTaskPlan newNcTaskPlan = new NcTaskPlan();
-                        BeanUtils.copyProperties(ntp, newNcTaskPlan);
-                        newNcTaskPlan.setNcsn(nc.getNcsn());
-                        newNcTaskPlan.setNcLetter(newLetter);
-                        newNcTaskPlan.setLineNumber(lineIdx);
-
-                        // No need to delete old NcTaskPlan or manually create NcTaskPlanHist record as saveNcTaskPlan method handles properly
-                        nonconformanceTaskDAO.saveOrUpdate(newNcTaskPlan);
                     }
                 }
 

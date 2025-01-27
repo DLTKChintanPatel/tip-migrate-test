@@ -44,6 +44,9 @@ import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.
 import { NcTypeSaveRequestDTO } from "../../common/dataservice/dto/ncTypeSaveRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { BaseDTO } from "../../common/dataservice/dto/baseDTO.model";
+import { NcSerialCreateListDTO } from "../../common/dataservice/dto/ncSerialCreateListDTO.model";
+import { Observable } from "rxjs";
+import { NcSerialMasterListResponseDTO } from "../../common/dataservice/dto/ncSerialMasterListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -427,6 +430,10 @@ export class NonconformanceService {
 
     getPopupCodeSetupData(params: BaseDTO) {
         return this.angularDataService.getPopupCodeSetupData(params).pipe(map(response => response.body));
+    }
+
+    getNcSerialDispListWithLetterLine(params: NcSerialCreateListDTO): Observable<NcSerialMasterListResponseDTO> {
+        return this.angularDataService.getNcSerialDispListWithLetterLine(params).pipe(map(response => response.body));
     }
 }
 
