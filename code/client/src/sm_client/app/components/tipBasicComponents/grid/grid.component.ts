@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges } from '@angular/core';
 import lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { TipGridConfigPreparationParams, TipGridConfig, TipGridRowCickTrackerType, TipPaginatedGridStateInfo } from './grid.types';
+import { TipGridConfigPreparationParams, TipGridConfig, TipGridRowCickTrackerType, TipPaginatedGridStateInfo, TipPaginatedGridRowMetaData } from './grid.types';
 import { GridHelper } from './gridHelper.util';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxDateBox from 'devextreme/ui/date_box';
@@ -394,15 +394,15 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.allSelectedRows = allSelectedRows.filter(rowData => !rowKeys.includes(rowData.rowKey));
 
 		const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
-		this.updateHeaderRowSelection(lastSelectedRow.rowKey, lastSelectedRow.pageIndex, false);
+		this.updateHeaderRowSelection(lastSelectedRow, false);
 	}
 
 	handleGridRowSelection(rowKeys: any[]): void {
 		const { currentPageIndex, allSelectedRows } = this.currentGridState;
-		allSelectedRows.push(...rowKeys.map(key => ({ rowKey: key, pageIndex: currentPageIndex })));
+		allSelectedRows.push(...rowKeys.map(key => ({ rowKey: key, pageIndex: currentPageIndex, rowIndex: this.getRowIndexesByRowKeys([key])[0] })));
 
 		const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
-		this.updateHeaderRowSelection(lastSelectedRow.rowKey, lastSelectedRow.pageIndex, false);
+		this.updateHeaderRowSelection(lastSelectedRow, false);
 	}
 
 	selectGridCurrentPageRowsByKey(selectedRowKeys: any[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, shouldUpdateHeader?: boolean): void {
@@ -415,7 +415,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 		allSelectedRows.push(...selectedRowKeys.map(key => ({ rowKey: key, pageIndex: currentPageIndex })));
 		if (shouldUpdateHeader) {
-			this.updateHeaderRowSelection(allSelectedRows[allSelectedRows.length - 1].rowKey, currentPageIndex, navigateToRecord);
+			this.updateHeaderRowSelection(allSelectedRows[allSelectedRows.length - 1], navigateToRecord);
 		}
 	}
 
@@ -426,14 +426,13 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.totalCount =  dataGrid.totalCount();
 	}
 
-	updateHeaderRowSelection(selectedRowKey: number, pageIndex: number, navigateToRecord?: boolean): void {
-		const selectedRowIndex = this.getRowIndexesByRowKeys([selectedRowKey])[0]; // To be removed
-		this.currentGridState.selectedHeaderRowIndex = this.getRowIndexesByRowKeys([selectedRowKey])[0]; // To be removed
-		this.currentGridState.selectedHeaderRowPageIndex = pageIndex;
-		this.currentGridState.selectedHeaderRow = { rowKey: selectedRowKey, pageIndex };
+	updateHeaderRowSelection(selectedRow: TipPaginatedGridRowMetaData, navigateToRecord?: boolean): void {
+		this.currentGridState.selectedHeaderRowIndex = selectedRow.rowIndex; 
+		this.currentGridState.selectedHeaderRowPageIndex = selectedRow.pageIndex;
+		this.currentGridState.selectedHeaderRow = { rowKey: selectedRow.rowKey, pageIndex: selectedRow.pageIndex, rowIndex: selectedRow.rowIndex };
 
-		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(pageIndex)) {
-			this.onHeaderSelectionChangedFunc(this.currentGridState.pageData.get(pageIndex)[selectedRowIndex], navigateToRecord);
+		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(selectedRow.pageIndex)) {
+			this.onHeaderSelectionChangedFunc(this.currentGridState.pageData.get(selectedRow.pageIndex)[selectedRow.rowIndex], navigateToRecord);
 		}
 	}
 
