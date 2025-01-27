@@ -72,7 +72,6 @@ import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncomplete
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
-import { NcSerialCreateDTO } from '../../common/dataservice/dto/ncSerialCreateDTO.model';
 import { NcSerialCreateListDTO } from '../../common/dataservice/dto/ncSerialCreateListDTO.model';
 import { TaskPlanDataDTO } from '../../common/dataservice/dto/taskPlanDataDTO.model';
 import { NcSerialDisp } from '../../common/dataservice/domain/ncSerialDisp.model';
