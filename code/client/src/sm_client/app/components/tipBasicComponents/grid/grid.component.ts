@@ -412,7 +412,7 @@ export class GridComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		if (!isObjectNullOrEmpty(this.rowClickTracker)) {
+		if (!isObjectNullOrEmpty(this.rowClickTracker)) { // TODO: use this.shouldTriggerGridSelectionChange
 			return;
 		}
 
@@ -487,7 +487,11 @@ export class GridComponent implements OnInit, OnChanges {
 	updateHeaderRowSelection(selectedRow: TipPaginatedGridRowMetaData, navigateToRecord?: boolean): void {
 		this.currentGridState.selectedHeaderRowIndex = selectedRow.rowIndex; 
 		this.currentGridState.selectedHeaderRowPageIndex = selectedRow.pageIndex;
-		this.currentGridState.selectedHeaderRow = { rowKey: selectedRow.rowKey, pageIndex: selectedRow.pageIndex, rowIndex: selectedRow.rowIndex };
+		this.currentGridState.selectedHeaderRow = { 
+			rowKey: selectedRow.rowKey, 
+			pageIndex: selectedRow.pageIndex, 
+			rowIndex: selectedRow.rowIndex 
+		};
 
 		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(selectedRow.pageIndex)) {
 			this.onHeaderSelectionChangedFunc(selectedRow.rowData, navigateToRecord);
