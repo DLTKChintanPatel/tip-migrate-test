@@ -222,7 +222,7 @@ public class ShopFloorDAO extends BaseDAO {
 
     private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp) {
         sb.append("WITH \n");
-        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
+        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false));
         sb.append(addSerialTransactionQuery(false));
         sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
@@ -334,7 +334,7 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION " +
                 "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append(addSerialTransactionQuery(true));
-        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql());
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false));
         if("T".equals(showBatchOp)) {
             sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+" ON " +
                     "gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
