@@ -109,10 +109,12 @@ public class TestInspectValidateService {
         // ToDo: Add Exclusion: not implementing this yet
         // If OperationCode > '' and BU.InterfaceType = 'DELTEK' and ActivateOutboundIpInspect then ...
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
-        if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
+        if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && !requestDTO.getSkipRetestValidation() && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
             // Add warning that this is a retest - mcRetestWarning - yes/no continue?
-            message.append("This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.\n");
             response.setAskToContinue(true);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("RETEST_INSPECTION_WARNING");
+            return response;
         }
 
         if(!isNull(requestDTO.getOperationCustomPopupDTO())) {

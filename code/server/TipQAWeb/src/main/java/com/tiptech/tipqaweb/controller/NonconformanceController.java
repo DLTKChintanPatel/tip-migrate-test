@@ -3022,4 +3022,20 @@ public class NonconformanceController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/nc/getNcSerialDispListWithLetterLine", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcSerialMasterListResponseDTO getNcSerialDispListWithLetterLine(@RequestBody NcSerialCreateListDTO req) {
+        NcSerialMasterListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcSerialDispListWithLetterLine(req);
+            }
+        } catch (Exception e) {
+            response = new NcSerialMasterListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

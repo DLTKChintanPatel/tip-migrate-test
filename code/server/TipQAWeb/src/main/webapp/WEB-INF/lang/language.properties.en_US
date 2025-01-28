@@ -12289,3 +12289,4 @@ PART_NUMBER_DELETION_SUPPLIER_ASSOCIATION_REMOVED=As a result of the pending Par
 SELECT_OK_CANCEL_PART_NUMBER_DELETION=Select 'Ok' to continue, or Cancel the Part Number Deletion.
 DOCUMENT_LIST_PART_NUMBER_ASSOCIATION_DELETED=Document List that contain the Part Number association that is being deleted.
 TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
+RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.

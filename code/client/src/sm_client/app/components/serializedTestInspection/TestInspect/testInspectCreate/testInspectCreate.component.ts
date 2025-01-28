@@ -154,6 +154,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     isToolsValidationFail: any;
     skipPartValidation: any;
     skipSupplierValidation: any;
+    skipRetestValidation: boolean;
     disableRetestCheckbox: boolean;
     hasDestroyedSerial: boolean;
     serialNumbers: string[];
@@ -281,6 +282,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.copyNewDefCode = false;
         this.serialWorkOrderSelectionLock = false;
         this.isQueryParamsChanged = true;
+        this.skipRetestValidation = false;
     }
 
     ngOnDestroy(): void {
@@ -747,10 +749,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.warningMessage = this.getVariMessage("SERIAL_NUM_CANNOT_BE_TRANSACTED");
                 this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
                 this.showOkWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this));
-            } else if (validRtn.validated && validRtn.askToContinue) {
-                this.warningMessage = validRtn.message + "\rDo you wish to continue?";
-                this.warningMessOkEvent = this.pre2DoTestInspectComplete;
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this), this.warningMessNoClick.bind(this));
+            }  else if (validRtn.askToContinue) {
+                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                if (validRtn.validated) {
+                    this.warningMessOkEvent = this.pre2DoTestInspectComplete;
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this), this.warningMessNoClick.bind(this));
+                } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToComplete.bind(this));
+                }
             } else if (!validRtn.validated) {
                 this.warningMessage = validRtn.message.includes("YES_NO") ? this.getVariMessage(validRtn.message) : validRtn.message;
                 if  (validRtn.failedFields?.length > 0) {
@@ -772,6 +778,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.pre2DoTestInspectComplete();
             }
         });
+    }
+
+    allowRetestInspToComplete(): void {
+        this.skipRetestValidation = true;
+        this.preDoTestInspectComplete();
     }
 
     setBaseParams(): TestInspectValidationRequestDTO {
@@ -831,6 +842,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "inspectionQty":          this.dataObject.inspQty,
             "skipPartValidation":     this.skipPartValidation ? this.skipPartValidation : false,
             "skipSupplierValidation": this.skipSupplierValidation ? this.skipSupplierValidation : false,
+            "skipRetestValidation":    this.skipRetestValidation,
             "planNumber":             this.workOrder ? this.workOrder.planNumber : 0,
             "planRevision":           this.workOrder ? this.workOrder.planRevision : 0,
             "goperationHistPk":       null,
@@ -999,7 +1011,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
             this.showCompletionModal();
             this.queryParamsChanged();
-            // this.$scope.$emit('UPDATE_OP_STATUS');
+            this.skipRetestValidation = false;
         });
     }
 
@@ -1188,6 +1200,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.currentDateCodeEntry = {};
         this.serialWorkOrderSelectionLock = false;
         this.ncCreationDone = false;
+        this.skipRetestValidation = false;
     }
 
     clearAll(): void {
@@ -1436,6 +1449,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     }
                 }
             }
+            this.skipRetestValidation = false;
         });
     }
 
@@ -1662,17 +1676,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "lineNumber":        0,
             "releaseNumber":     0
         };
-        //if (this.isSerialized){
+
         setTimeout(() => {
             this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
-
-            //this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+            this.skipRetestValidation = false;
         }, 250);
-        // } else {
-        //     setTimeout(()=>{
-        //     this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
-        //     }, 250);
-        // }
     }
 
     createNCDefectRecord(params): any {
@@ -1702,7 +1710,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
 
         this.testInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
-            if (!validRtn.validated && validRtn.message == "YES_NO_VARIABLE") {
+            if (validRtn.askToContinue) {
+                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                if (validRtn.validated) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToCreateNC.bind(this));
+                }
+            } else if (!validRtn.validated) {
                 this.warningMessage = validRtn.message;
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
@@ -1711,19 +1726,22 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     }
                     this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
                 }
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
-            } else if (!validRtn.validated) {
-                this.warningMessage = validRtn.message;
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
-            } else if (validRtn.validated && validRtn.askToContinue) {
-                this.warningMessage = validRtn.message + "\r Do you wish to continue?";
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                if (validRtn.message.includes("YES_NO")) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                } else {
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                }
             } else if (validRtn.message && validRtn.messageType == 'ERROR') {
                 this.showOkWarningMessageForTestInspCret(validRtn.message);
             } else {
                 this.doCreateNC();
             }
         });
+    }
+
+    allowRetestInspToCreateNC(): void {
+        this.skipRetestValidation = true;
+        this.createNC();
     }
 
     showYesNoWarningMessageForTestInspCret(message: string, onYesClick: Function, onNoClick?: Function): void {
@@ -3040,6 +3058,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     queryParamsChanged(): void {
         this.isQueryParamsChanged = true;
+    }
+
+    updateSkipRetestValidation(): void {
+        this.skipRetestValidation = false;
     }
 }
 
