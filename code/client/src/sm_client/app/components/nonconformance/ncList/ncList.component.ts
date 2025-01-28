@@ -379,6 +379,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			"dataSource": this.ncListGridCustomStore,
 			"gridContainer": this.ncListGridContainer,
 			"gridHelper": this.ncListGridHelper,
+			"performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
 			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
 		} as TipGridConfigPreparationParams;
 	}
@@ -406,12 +407,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {            
             e.component.beginUpdate();
-
-			// if (this.domain.gridStateInfo.listQueryInitiated && this.domain.gridStateInfo.currentPageIndex === 0) {		
-			// 	setTimeout(() => {
-			// 		this.buildAdditionalGridColumns();
-			// 	}, 20);
-			// }
 
             superOnContentReady(e);
 			this.ncListGridContentReadyHandler(e);
