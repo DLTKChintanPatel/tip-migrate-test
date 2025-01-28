@@ -1,189 +1,97 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
-import lodash, { isNull } from 'lodash';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
-	selector: 'tip-nav-bar',
-	templateUrl: './tip-nav-bar.html'
-})
+    selector: 'tip-nav-bar',
+    templateUrl: './tip-nav-bar.html'
+  })
 
-export class TipNavigationBarComponent implements OnInit, AfterViewInit {
+  export class TipNavigationBarComponent implements OnInit, AfterViewInit {
+    
+	  @Input() lang: any;
+    @Input() navigationList: any[];
+    @Input() currentRecordIndex: number | undefined;
+    @Input() currentGridState: TipPaginatedGridStateInfo;
+    @Input() hidden: boolean;
+    @Input() allowPrevious: boolean;
+    @Input() allowNext: boolean;
+    @Input() navigationAcrossPages: boolean;
 
-	@Input() lang: any;
-	@Input() navigationList: any[];
-	@Input() currentRecordIndex: number | undefined;
-	@Input() currentGridState: TipPaginatedGridStateInfo;
-	@Input() hidden: boolean;
-	@Input() allowPrevious: boolean;
-	@Input() allowNext: boolean;
-	@Input() navigationAcrossPages: boolean;
+    @Output() onNavigation = new EventEmitter<any>();
+	  
 
-	@Output() onNavigation = new EventEmitter<any>();
+    constructor() { }
+    ngOnInit(): void { 
+    }
 
+    ngAfterViewInit(): void {
+      
+    }
 
-	constructor() { }
-	ngOnInit(): void {
-	}
+    firstRecord(){
+      this.navigateToRecord(0);
+    }
 
-	ngAfterViewInit(): void {
+    prevRecord(){
+      this.navigateToRecord(-1);
+    }
 
-	}
+    nextRecord(){
+      this.navigateToRecord(1);
+    }
 
-	firstRecord() {
-		if (this.currentGridState.allSelectedRows.length > 1) {
-			this.onNavigationEmit(this.getFirstSelectedIndex());
-			return;
-		}
-		this.navigateToRecord(0);
-	}
-
-	prevRecord() {
-		if (this.currentGridState.allSelectedRows.length > 1) {
-			this.navigateBetweenSelectedRecords(-1);
-			return;
-		}
-		this.navigateToRecord(-1);
-	}
-
-	nextRecord() {
-		if (this.currentGridState.allSelectedRows.length > 1) {
-			this.navigateBetweenSelectedRecords(1);
-			return;
-		}
-		this.navigateToRecord(1);
-	}
-
-	lastRecord() {
-		if (this.currentGridState.allSelectedRows.length > 1) {
-			this.onNavigationEmit(this.getLastSelectedIndex());
-			return;
-		}
-		this.navigateToRecord(2);
-	}
-
-	isFirstRecordSelected() {
-		if(isNullOrEmpty(this.currentGridState.selectedHeaderRow)) {
-			return true;
-		}
-		if(this.currentGridState.allSelectedRows.length === 1) {
-            return this.currentGridState.selectedHeaderRow.rowIndex === 0;
+    lastRecord(){
+      if(this.navigationList.length > 1){
+        this.navigateToRecord(this.navigationList.length);
+      }
+    }
+    navigateToRecord(indexMove: number) {
+      const currentPageRowCnt = this.navigationList.length; //3
+     
+      if (this.navigationList) {
+        if (indexMove == 0) {
+            this.selectGridRow(0, this.navigationList);
+        } else if (indexMove >= currentPageRowCnt - 1) {
+            this.selectGridRow(currentPageRowCnt - 1, this.navigationList);
         } else {
-            return this.getFirstSelectedIndex() == this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex);;
+            this.selectGridRow(this.currentRecordIndex + indexMove, this.navigationList);
+        }
+      }
+    }
+    selectGridRow(index: number, navigationList: any[]) {
+      if(index > -1){
+        let record = navigationList[index];
+        this.currentRecordIndex = index;
+        if(this.navigationAcrossPages && this.currentGridState.selectedRowDataAcrossPagesList[index]){
+            let object = this.currentGridState.selectedRowDataAcrossPagesList[index];
+            if(object){
+              this.currentGridState.selectedHeaderRowIndex = object.rowIndex;
+              this.currentGridState.selectedHeaderRowPageIndex = object.pageIndex;
+            }
+        }else{
+          this.currentGridState.selectedHeaderRowIndex = index;
         }  
-	}
+        let data = {
+          "index" : this.currentRecordIndex,
+          "record" : record,
+          "currentGridState": this.currentGridState
+        } 
+        this.onNavigation.emit(data);
+      }
+      
+    }
 
-	isLastRecordSelected() {
-		if(isNullOrEmpty(this.currentGridState.selectedHeaderRow)) {
-			return true;
-		}
-		if(this.currentGridState.allSelectedRows.length === 1) {
-			let totalRecords = this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex);
-            return this.currentGridState.selectedHeaderRow.rowIndex === totalRecords.length-1;
-        } else {
-            return this.getLastSelectedIndex() == this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex)
-        }  
-	}
+    isHidden(){
+      return this.hidden;
+    }
 
-	getFirstSelectedIndex(): any {
-		let firstSelectedIndex = 10000000;
-		this.currentGridState.allSelectedRows.forEach((row) => {
-			firstSelectedIndex = Math.min(this.getIndex(row.pageIndex, row.rowIndex), firstSelectedIndex);
-		})
-		return firstSelectedIndex;
-	}
+    allowPrev(){
+      return this.allowPrevious;
+    }
 
-	getLastSelectedIndex() {
-		let lastSelectedIndex = -1;
-		this.currentGridState.allSelectedRows.forEach((row) => {
-			lastSelectedIndex = Math.max(this.getIndex(row.pageIndex, row.rowIndex), lastSelectedIndex);
-		})
-		return lastSelectedIndex;
-	}
-
-	navigateToRecord(indexMove: number) {
-
-		let currentIndex = this.currentGridState.selectedHeaderRow.rowIndex;
-		switch (indexMove) {
-			case 1:
-				currentIndex = currentIndex + 1;
-				break;
-			case -1:
-				currentIndex = currentIndex - 1;
-				break;
-			case 0:
-				currentIndex = 0;
-				break;
-			case 2:
-				currentIndex = this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).length - 1;
-		}
-
-		let record = this.currentGridState.pageData.get(this.currentGridState.currentPageIndex)[currentIndex];
-		this.currentGridState.selectedHeaderRow = { pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex };
-		this.currentGridState.selectedHeaderRowIndex = currentIndex; 
-		let rowKey = record[this.currentGridState.rowKey as keyof typeof record];
-		this.currentGridState.allSelectedRows = [{rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex}];
-		let data = {
-			"index": currentIndex,
-			"record": record,
-			"currentGridState": this.currentGridState
-		}
-		this.onNavigation.emit(data);
-	}
-	
-	navigateBetweenSelectedRecords(direction: number): void {
-
-		let allSelectedListRows = lodash.cloneDeep(this.currentGridState.allSelectedRows);
-		let prevSelectedIndex = -1, nextSelectedIndex = 10000000;
-		let prevSelectedHeaderRowIndex = this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex);
-
-		for (let i = 0; i < allSelectedListRows.length; i++) {
-			let selectedRowIndex = this.getIndex(allSelectedListRows[i].pageIndex, allSelectedListRows[i].rowIndex)
-			if (selectedRowIndex < prevSelectedHeaderRowIndex) {
-				prevSelectedIndex = Math.max(prevSelectedIndex, selectedRowIndex);
-			} else if (selectedRowIndex > prevSelectedHeaderRowIndex) {
-				nextSelectedIndex = Math.min(nextSelectedIndex, selectedRowIndex);
-			}
-		}
-
-		let currentRecordIndex = direction > 0 ? nextSelectedIndex : prevSelectedIndex;
-
-		this.onNavigationEmit(currentRecordIndex);
-	}
-
-	isHidden(): boolean {
-		return this.hidden;
-	}
-
-	allowPrev(): boolean {
-		return  this.allowPrevious && !this.isFirstRecordSelected();
-	}
-
-	allowNxt(): boolean {
-		return  this.allowNext && !this.isLastRecordSelected();
-	}
-
-	getIndex(pageIndex?: number, rowIndex?: number) {
-		return pageIndex * 100 + rowIndex;
-	}
-
-	onNavigationEmit(selectedRowIndex: number) {
-		
-		let rowIndex = selectedRowIndex % 100;
-		let pageIndex = Math.floor(selectedRowIndex / 100);
-		let record = this.currentGridState.pageData.get(pageIndex)[rowIndex] as Object;
-		let rowKey = record[this.currentGridState.rowKey as keyof typeof record];
-		this.currentGridState.selectedHeaderRow = { rowKey: rowKey, pageIndex: pageIndex, rowIndex: rowIndex };
-		this.currentGridState.selectedHeaderRowIndex = rowIndex;
-		this.currentGridState.selectedHeaderRowPageIndex = pageIndex;
-	
-		let data = {
-			"index": rowIndex,
-			"record": record,
-			"currentGridState": this.currentGridState
-		}
-		this.onNavigation.emit(data);
-	}
-} 
+    allowNxt(){
+      return this.allowNext;
+    }
+  } 
