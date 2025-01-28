@@ -4158,7 +4158,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "        SNSN,\n" +
                 "        BUSINESS_UNIT\n" +
                 "),\n");
-   sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql());
+   sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(true));
 
     }
 
@@ -4183,7 +4183,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "    AND nc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
                 "    AND nc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
                 "    AND nc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
-        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql());
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(true));
         sb.append("LEFT JOIN MinStepSN msn ON\n" +
                 "    msn.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
                 "    AND msn.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
