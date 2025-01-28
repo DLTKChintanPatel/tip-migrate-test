@@ -12284,3 +12284,4 @@ PERSONNEL_ID_NOT_ALLOWED_IN_CURRENT_BU_PLEASE_UPDATE_BU_ACCESS=The entered Perso
 LOCK_COUNTRY_OF_MELT=Lock Country of Melt
 LOCK_COUNTRY_OF_ORIGIN=Lock Country of Origin
 TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
+RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.
