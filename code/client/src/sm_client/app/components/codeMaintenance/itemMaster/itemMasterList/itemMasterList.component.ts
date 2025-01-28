@@ -102,6 +102,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     vari: any;
     listQueryInitiated: boolean;
+    optionsApplied: boolean;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(e);
@@ -172,6 +173,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
 		}
+        this.optionsApplied = false;
         super.setupNavigationParameters();
         super.onDestroy();
     }
@@ -212,39 +214,66 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             "showCheckBoxesMode": 'always'
         };
 
+        // this.gridConfig.pager = {
+        //     "visible": true,
+        //     "showInfo": true,
+        //     "showNavigationButtons": true,
+        //     "allowedPageSizes":     [ 20, 50, 100 ],
+        //     "displayMode": 'compact',
+        //     "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
+        // };
+
         this.gridConfig.pager = {
-            "visible": true,
-            "showInfo": true,
-            "showNavigationButtons": true,
-            "allowedPageSizes":     [ 20, 50, 100 ],
-            "displayMode": 'compact',
+            ...this.gridConfig.pager,
             "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
-        };
+        }
 
         let superOnContentReady = this.gridConfig.onContentReady;
 
         this.gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            
+            $log.info('onContentReady');   
             e.component.beginUpdate();
             superOnContentReady(e);
+            this.onLoadData(e);
             this.itemMasterListGridContentReadyHandler(e);
             e.component.endUpdate();
-
+           
         };
         const superOnSelectionChanged = this.gridConfig.onSelectionChanged;
         this.gridConfig.onSelectionChanged = (e) => {
             superOnSelectionChanged(e);
             this.onSelectionChangedHandler(e);
-            this.gridConfig = {
-                ...this.gridConfig,
-                "pager": {
-                  ...this.gridConfig.pager,
-                  "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
-                }
-              };
-          
+            e.component.option('pager.infoText', 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})');
         } 
+        this.gridConfig.onOptionChanged = (e) => {
+            if (e.fullName === 'paging.pageSize') {
+                const newPageSize = e.value;
+                const oldPageSize = e.previousValue;
+                if(!isNullOrUndefined(newPageSize) && !isNullOrUndefined(oldPageSize) && !isNullOrUndefined(this.domain.gridStateInfo?.selectedRowDataAcrossPagesList)
+                && this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
+                    console.log("onOptionChanged oldPageSize ",oldPageSize, " newPagesize ", newPageSize);
+                    this.updateSelectedRowsForNewPageSize(oldPageSize, newPageSize);
+                }
+            }
+
+            if (e.fullName.includes('sortOrder') || e.fullName.includes('filterValue')) {
+                const currentSort = e.component?.getDataSource()?.sort() || [];
+                const currentFilter = e.component?.getCombinedFilter(true) || [];
+        
+                // Update based on whether loadOptions is a Map or object
+                if (this.domain.loadOptions instanceof Map) {
+                    this.domain.loadOptions.set('sort', JSON.stringify(currentSort));
+                    this.domain.loadOptions.set('filter', JSON.stringify(currentFilter));
+                } else {
+                    this.domain.loadOptions = {
+                        ...this.domain.loadOptions,
+                        sort: JSON.stringify(currentSort),
+                        filter: JSON.stringify(currentFilter)
+                    };
+                }
+            }
+            
+        }
         this.gridConfig.onRowClick = (e) => {
            
             if (e.data && e.rowType !== 'group' && e.rowType !== 'groupFooter') {
@@ -284,7 +313,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         };
 
         this.gridConfig.onInitialized = (e) => {
-            this.angularDataService.getGridLayout(this.angularDataService.getUser(),  this.gridGenericName, null).then((state)=> {
+
+            this.tipSharedService.angularDataService.getGridLayout(this.tipSharedService.angularDataService.getUser(),  this.gridGenericName, null).then((state)=> {
                 if(!isNullOrUndefined(state)){
                     e.component?.state(state);
                 }
@@ -293,16 +323,80 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             if (!state.pageSize) {
                 e.component?.pageSize(20); // Set default page size if none is set
             }
+            
         };
 
         this.gridConfig.onExporting = (e) => { 
             GridHelper.handleExporting(e, (value) => this.isExporting = value)
         };
-      //  this.gridConfig.stateStoring = this.gridHelper.initGridStateStoringForPagination(this.domain.getGridSetting());
         this.gridConfig.toolbar = this.gridHelper.getToolBarConfig(this.gridConfig.columns);
         this.gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         this.gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         
+    }
+    onLoadData(e) {
+        if (this.domain.loadOptions && !this.optionsApplied) {
+            // Handle both Map and object types
+            const sortParams = this.domain.loadOptions instanceof Map 
+                ? this.domain.loadOptions.get('sort')
+                : this.domain.loadOptions['sort'];
+    
+            const filterParams = this.domain.loadOptions instanceof Map
+                ? this.domain.loadOptions.get('filter')
+                : this.domain.loadOptions['filter'];
+    
+            // Parse sort params if they exist
+            if (sortParams) {
+                const parsedSortParams = typeof sortParams === 'string' 
+                    ? JSON.parse(sortParams)
+                    : sortParams;
+    
+                parsedSortParams.forEach(sortItem => {
+                    e.component?.columnOption(
+                        sortItem.selector,
+                        'sortOrder',
+                        sortItem.desc ? 'desc' : 'asc'
+                    );
+                });
+            }
+    
+            // Parse filter params if they exist
+            if (filterParams) {
+                const parsedFilterParams = typeof filterParams === 'string'
+                    ? JSON.parse(filterParams)
+                    : filterParams;
+                    
+                e.component?.filter(parsedFilterParams);
+            }
+    
+            this.optionsApplied = true;
+        }
+    }
+    updateSelectedRowsForNewPageSize(oldPageSize: any, newPageSize: any) {
+        const updatedSelectedRows: TipPaginatedGridRowMetaData[] = [];
+
+        this.domain.gridStateInfo?.selectedRowDataAcrossPagesList.forEach(selectedRow => {
+          // Calculate the absolute position of the row across all pages
+          const absoluteRowPosition = 
+            (selectedRow.pageIndex * oldPageSize) + selectedRow.rowIndex;
+    
+          // Calculate new page index and row index based on new page size
+          const newPageIndex = Math.floor(absoluteRowPosition / newPageSize);
+          const newRowIndex = absoluteRowPosition % newPageSize;
+    
+          // Create updated row entry
+          updatedSelectedRows.push({
+            ...selectedRow,
+            pageIndex: newPageIndex,
+            rowIndex: newRowIndex
+          });
+        });
+
+        console.log("onOptionChanged updateSelectedRowsForNewPageSize updatedSelectedRows", updatedSelectedRows);
+    
+        // Update the selected rows list
+        this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
+        this.domain.gridStateInfo.selectedRowDataAcrossPagesList.push(...updatedSelectedRows);
     }
     
 
@@ -373,7 +467,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             
         }
        
-       
 	}
 
     onSelectionChangedHandler(e){
@@ -385,25 +478,17 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         );
 
         const currentPage = dataGrid.pageIndex(); // Get the current page index
-        // Extract all keys from the selectedRowDataAcrossPages map that belong to the current page
-      //  const removedKeys = this.domain.selectedRowKeys.filter((key: any) => !e.selectedRowKeys.includes(key));
        
-        // this.domain.selectedRowKeys = [
-        //     ...this.domain.selectedRowKeys.filter(key => !removedKeys.includes(key)),
-        //     ...addedKeys
-        // ];
-
         this.domain.allSelectedListRows = e.selectedRowsData;
         if (selectedRowOnCurrentPage) {
             GridHelper.scrollToSelectedListRowStandard(dataGrid);
         }
         
-
         const currentPageKeys = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
         .filter((entry) => entry.pageIndex === currentPage) // Check if pageIndex matches
         .map((entry) => entry.rowData?.partNumber?.toString() ?? "");  
         
-        const removedKeys = currentPageKeys.filter((key: any) => !e.selectedRowKeys.includes(key)); 
+        const removedKeys = currentPageKeys.filter((key: any) => !e.selectedRowKeys.includes(k => k.toString()).includes(key)); 
         this.deselectRecordAndUpdateSelectionMapAccrossPages(removedKeys);
         this.selectCurrentRecordAndSetInHeader(e.selectedRowsData, dataGrid);
     
@@ -414,8 +499,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             const indexToRemove = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.findIndex(
                 (entry) => entry.rowData?.partNumber === key
               );
-            console.log("entryToRemove", indexToRemove);
-            // Remove the entry if found
+           
             if (indexToRemove !== -1) {
                 const listLengthBeforeRemoval = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length;
                 this.domain.gridStateInfo.selectedRowDataAcrossPagesList.splice(indexToRemove, 1);
@@ -423,8 +507,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                     this.domain.allSelectedRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length-1;
                 }
             }
+            
             setTimeout(() => { 
-            if(key.toString().trim() === this.domain.currentSelectedRecord?.partNumber?.toString().trim() && this.domain.getSelectedRowDataAcrossPages().length > 0 && this.domain.allSelectedRecordIndex && Number(this.domain.allSelectedRecordIndex) > -1){
+            if(key.toString().trim() === this.domain.currentSelectedRecord?.partNumber?.toString().trim() && this.domain.getSelectedRowDataAcrossPages().length > 0 && !isNullOrUndefined(this.domain.allSelectedRecordIndex) && Number(this.domain.allSelectedRecordIndex) > -1){
                 let updateSelectedRowData = this.domain.getSelectedRowDataAcrossPages()[this.domain.allSelectedRecordIndex];
                 this.setRecord(updateSelectedRowData);
                 this.domain.setCurrentSelectedRecord(updateSelectedRowData);    
@@ -492,6 +577,11 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         params.dateModifiedFrom = this.domain.queryData.dateModifiedFrom ? dateToFrmtDate(this.domain.queryData.dateModifiedFrom) : this.domain.queryData.dateModifiedFrom;
         params.dateModifiedTo = this.domain.queryData.dateModifiedTo ? dateToFrmtDate(this.domain.queryData.dateModifiedTo) : this.domain.queryData.dateModifiedTo;
         params.maxRecordCount = this.userData.setupObj.maxRecordCount;
+        if(this.domain.loadOptions && Object.keys(this.domain.loadOptions).length > 0)
+        {
+            params.loadOptions = this.domain.loadOptions;
+        } 
+        
         this.convertCheckBoxToValues(params);
         this.itemMasterdata = {};
 
@@ -523,15 +613,27 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                                  map.set(i, JSON.stringify(optionValue));
                             }
                         });
-
                         const plainObject: { [key: string]: string } = {};
                         map.forEach((value, key) => {
                             plainObject[key] = value;
                         });
-                        if(plainObject){
+                        if(plainObject && params.loadOptions && Object.keys(params.loadOptions).length > 0) {
+                           const previousOptions = params.loadOptions;
+                           params.loadOptions = {
+                               ...plainObject,
+                               sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
+                               filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
+                           };
+                        }else if(plainObject){
                             params.loadOptions = plainObject;
-                            this.domain.loadOptions = plainObject; 
-                        }                  
+                        } 
+                        if (loadOptions.skip !== undefined) {
+                            params.loadOptions['skip'] = JSON.stringify(loadOptions.skip);
+                        }
+                        if (loadOptions.take !== undefined) {
+                            params.loadOptions['take'] = JSON.stringify(loadOptions.take);
+                        }
+                        this.domain.loadOptions = params.loadOptions;              
                         if(this.isExporting ){
                             params.exportingData = true;
                         }else{
@@ -903,11 +1005,14 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 		} as TipGridConfigPreparationParams;
 	}
 
+    //commenting out this as this being handled in onSelectionChanged 
     listGridSelect(rowData: GetItemMasterQueryResponseObject, navigateToPage: boolean): void {
 
-		this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
-		this.domain.setCurrentSelectedRecord({ ...rowData });
-		this.changeSelectedRow();
+		// this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+        // console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedRecord);
+		// this.domain.setCurrentSelectedRecord({ ...rowData });
+        // console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedRecord);
+		// this.changeSelectedRow();
     }
    
     loadSelectedListRow(selectedListRow: GetItemMasterQueryResponseObject, navigateToPage?: boolean): void {

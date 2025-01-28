@@ -225,7 +225,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
             return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex > 0) ? true: false;
         }else{
-            console.log("allowPrev getListGridHeaderPageResults" , this.domain.getListGridHeaderPageResults());
             return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true: false;
         }  
     }

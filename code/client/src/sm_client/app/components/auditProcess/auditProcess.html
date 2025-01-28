@@ -65,10 +65,16 @@
     <div class="pull-right">
         <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
         <button id='auditProcessButton3' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-        <button id='auditProcessButton4' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrev()" [hidden]="isHidden()" (click)="goToFirstRecord($event)"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button id='auditProcessButton5' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" [hidden]="isHidden()" (click)="goToPreviousRecord($event)"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button id='auditProcessButton6' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" [hidden]="isHidden()" (click)="goToNextRecord($event)"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button id='auditProcessButton7' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNext()" [hidden]="isHidden()" (click)="goToLastRecord($event)"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <tip-nav-bar 
+            [lang]= "vari[0]"
+            [navigationList] = "domain.navigationList"
+            [currentRecordIndex] = "domain.navigationIndex"
+            [currentGridState] = "domain.gridStateInfo"
+            [navigationAcrossPages] = "domain.navigationAcrossPagesFlag"
+            [hidden] = "isHidden()"
+            [allowPrevious] = "allowPrev()"
+            [allowNext] = "allowNext()"
+            (onNavigation) = "navigationClicked($event)"></tip-nav-bar>
         <button id='auditProcessButton8' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         <button id='auditProcessButton9' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="canDeleteAudit()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button id='auditProcessButton10' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -262,6 +268,13 @@
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess1' type="radio" [(ngModel)]="processReport.reportOption" value="selectedHeaderAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_CURRENT_AUDIT, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" />
+                                    <label>{{vari[0].PRINT_CURRENT_AUDIT}}</label>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <input id='auditProcess4' type="radio" [(ngModel)]="processReport.reportOption" value="selectedAm"
