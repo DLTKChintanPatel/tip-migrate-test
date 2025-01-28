@@ -876,25 +876,27 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.navigateNcRecord(this.domain.getHeaderPageRowCount());
     }
 
-    navigateNcRecord(indexMove: number): void {
-		const currentPageRowCnt = this.domain.getHeaderPageRowCount();
-        if (currentPageRowCnt > 0) {
-            if (indexMove == 0) {
-                this.selectNcGridRow(0);
-            } else if (indexMove >= currentPageRowCnt - 1) {
-                this.selectNcGridRow(currentPageRowCnt - 1);
-            } else {
-                this.selectNcGridRow(this.domain.currentNcRecordIndex + indexMove);
-            }
-        }
+    navigateNcRecord(data): void {
+		// const currentPageRowCnt = this.domain.getHeaderPageRowCount();
+        // if (currentPageRowCnt > 0) {
+        //     if (indexMove == 0) {
+        //         this.selectNcGridRow(0);
+        //     } else if (indexMove >= currentPageRowCnt - 1) {
+        //         this.selectNcGridRow(currentPageRowCnt - 1);
+        //     } else {
+        //         this.selectNcGridRow(this.domain.currentNcRecordIndex + indexMove);
+        //     }
+        // }
+        // this.domain.gridStateInfo.selectedHeaderRowIndex = data.currentGridState.selectedHeaderRowIndex;
+        this.selectNcGridRow(data)
     }
 
-    selectNcGridRow(index: number): void {
-        if (index > -1) {
+    selectNcGridRow(data): void {
+        if (data.index > -1) {
             this.unlockNc(this.domain.ncData.ncsn);
-            this.domain.currentNcRecordIndex = index;
+            this.domain.currentNcRecordIndex = data.index;
             this.clearSelectedLetterAndLine();
-            this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
         }
     }
 
@@ -3371,5 +3373,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
                 });         
          }
+    }
+
+    hidden(): boolean {
+       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist'
     }
 }
