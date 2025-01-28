@@ -437,8 +437,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	ncListGridContentReadyHandler(e) {
-		this.domain.updateHeaderRowSelectedIndex();
-
 		if (this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad) {
 			if (this.domain.gridStateInfo.currentPageIndex !== this.domain.gridStateInfo.selectedHeaderRowPageIndex) {
 				e.component.pageIndex(this.domain.gridStateInfo.selectedHeaderRowPageIndex);
@@ -447,8 +445,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				this.listQueryInitiated = false;
 				
 				setTimeout(() => {
-					// e.component.selectRowsByIndexes([this.domain.gridStateInfo.selectedHeaderRowIndex]);				
-					this.ncListGrid.selectGridCurrentPageRowsByKey(this.domain.gridStateInfo.allSelectedRows.map(row => row.rowKey), false, false, false);
+					const selectedRowKeys = this.domain.gridStateInfo.allSelectedRows.map(row => row.rowKey);	
+					this.domain.gridStateInfo.allSelectedRows = [];		
+					this.ncListGrid.selectGridCurrentPageRowsByKey(selectedRowKeys, false, false, false);
 				}, 1000);
 			}
 		} else if (this.listQueryInitiated) {

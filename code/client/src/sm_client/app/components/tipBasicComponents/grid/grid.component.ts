@@ -339,13 +339,7 @@ export class GridComponent implements OnInit, OnChanges {
 		superOnContentReady(e);
 
 		const dataGrid = e.component;
-		this.updateGridCurrentStateMetaData(dataGrid);	
-
-		// if (this.shouldUpdateHeaderWithCurrentPagesSelection()) {
-		// 	const currentPageIndex = this.currentGridState.currentPageIndex
-		// 	const selectedRowsInCurrentPage = this.currentGridState.selectedRowIndexesInPage.get(currentPageIndex);
-		// 	this.updateHeaderRowSelection(selectedRowsInCurrentPage[0], currentPageIndex, false);
-		// }
+		this.updateGridCurrentStateMetaData(dataGrid);
 	}
 
 	paginatedListGridRowClickHandler(e: RowClickEvent): void {
@@ -399,7 +393,16 @@ export class GridComponent implements OnInit, OnChanges {
 
 	handleGridRowSelection(rowKeys: any[]): void {
 		const { currentPageIndex, allSelectedRows } = this.currentGridState;
-		allSelectedRows.push(...rowKeys.map(key => ({ rowKey: key, pageIndex: currentPageIndex, rowIndex: this.getRowIndexesByRowKeys([key])[0] })));
+
+		allSelectedRows.push(...rowKeys.map(key => {
+			const rowIndex = this.getRowIndexesByRowKeys([key])[0];
+			return { 
+				rowKey: key, 
+				pageIndex: currentPageIndex, 
+				rowIndex: rowIndex,
+				rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
+			};
+		}));
 
 		const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
 		this.updateHeaderRowSelection(lastSelectedRow, false);
@@ -413,7 +416,15 @@ export class GridComponent implements OnInit, OnChanges {
 			allSelectedRows = [];
 		}	
 
-		allSelectedRows.push(...selectedRowKeys.map(key => ({ rowKey: key, pageIndex: currentPageIndex, rowIndex: this.getRowIndexesByRowKeys([key])[0] })));
+		allSelectedRows.push(...selectedRowKeys.map(key => {
+			const rowIndex = this.getRowIndexesByRowKeys([key])[0];
+			return { rowKey: key, 
+				pageIndex: currentPageIndex, 
+				rowIndex: rowIndex,
+				rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
+			};
+		}));
+
 		if (shouldUpdateHeader) {
 			this.updateHeaderRowSelection(allSelectedRows[allSelectedRows.length - 1], navigateToRecord);
 		}
@@ -432,7 +443,7 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.selectedHeaderRow = { rowKey: selectedRow.rowKey, pageIndex: selectedRow.pageIndex, rowIndex: selectedRow.rowIndex };
 
 		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(selectedRow.pageIndex)) {
-			this.onHeaderSelectionChangedFunc(this.currentGridState.pageData.get(selectedRow.pageIndex)[selectedRow.rowIndex], navigateToRecord);
+			this.onHeaderSelectionChangedFunc(selectedRow.rowData, navigateToRecord);
 		}
 	}
 
