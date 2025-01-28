@@ -43,6 +43,7 @@ export class GridComponent implements OnInit, OnChanges {
 	rowClickTracker: TipGridRowCickTrackerType;
 	onHeaderSelectionChangedFunc: Function;
 	isExporting: boolean;
+	shouldTriggerGridSelectionChange?: boolean;
 
 	constructor() {
 		console.log("GridComponent");
@@ -54,6 +55,7 @@ export class GridComponent implements OnInit, OnChanges {
 			this.setLoadIndicatorAfterPause();
 		}
 		this.rowClickTracker = {};
+		this.shouldTriggerGridSelectionChange = true;
 	}
 
 	ngOnChanges(): void {
@@ -340,6 +342,36 @@ export class GridComponent implements OnInit, OnChanges {
 
 		const dataGrid = e.component;
 		this.updateGridCurrentStateMetaData(dataGrid);
+
+		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
+			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRowPageIndex) {
+				e.component.pageIndex(this.currentGridState.selectedHeaderRowPageIndex);
+			} else {
+				this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
+				this.currentGridState.listQueryInitiated = false;
+				
+				setTimeout(() => {
+					const selectedRowKeys = this.currentGridState.allSelectedRows.map(row => row.rowKey);
+					
+					if (selectedRowKeys.length < 1) {
+						selectedRowKeys.push(this.currentGridState.selectedHeaderRow.rowKey);
+					}
+					
+					this.shouldTriggerGridSelectionChange = false;
+					this.selectGridCurrentPageRowsByKey(selectedRowKeys, false, false, false);
+				}, 1000);
+			}
+		} else if (this.currentGridState.listQueryInitiated) {
+			if (this.currentGridState.currentPageIndex === 0) {
+				this.currentGridState.listQueryInitiated = false;
+
+				setTimeout(() => {
+					this.selectGridCurrentPageRowsByKey([this.currentGridState.pageData.get(0)[0].ncsn], false, false, true);
+				}, 20);
+			} else {				
+				e.component.pageIndex(0);
+			}
+		}
 	}
 
 	paginatedListGridRowClickHandler(e: RowClickEvent): void {
@@ -369,6 +401,11 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
 
+		if (!this.shouldTriggerGridSelectionChange) {
+			this.shouldTriggerGridSelectionChange = true;
+			return;
+		}
+
 		if (!isObjectNullOrEmpty(this.rowClickTracker)) {
 			return;
 		}
@@ -387,8 +424,10 @@ export class GridComponent implements OnInit, OnChanges {
 
 		this.currentGridState.allSelectedRows = allSelectedRows.filter(rowData => !rowKeys.includes(rowData.rowKey));
 
-		const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
-		this.updateHeaderRowSelection(lastSelectedRow, false);
+		if (this.currentGridState.allSelectedRows.length > 0) {
+			const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
+			this.updateHeaderRowSelection(lastSelectedRow, false);
+		}
 	}
 
 	handleGridRowSelection(rowKeys: any[]): void {
@@ -570,7 +609,6 @@ export class GridComponent implements OnInit, OnChanges {
 				
 				return queryFunc(params);
 			}
-				
 		});
 
 		return customStore;
