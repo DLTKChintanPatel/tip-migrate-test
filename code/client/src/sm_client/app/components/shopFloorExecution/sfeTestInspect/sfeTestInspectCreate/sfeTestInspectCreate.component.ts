@@ -1001,6 +1001,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk,
             "project":                 this.dataObject.gWorkOrders.project,
+            "isMultipleDefect":       this.isMultiple
         };
     }
     isNeedsFailChain(): boolean {
