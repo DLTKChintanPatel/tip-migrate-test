@@ -17,6 +17,7 @@ public class NonconformSplitTraceRequestDTO extends RequestDTO {
     private String splitToSingle;
     private List<TraceableElementDTO> splitList;
     private boolean splitFromDisposition;
+    private Boolean copyNcTaskPlan;
     
     public NonconformSplitTraceRequestDTO() {
     }
@@ -59,6 +60,14 @@ public class NonconformSplitTraceRequestDTO extends RequestDTO {
 
     public void setSplitFromDisposition(boolean splitFromDisposition) {
         this.splitFromDisposition = splitFromDisposition;
+    }
+
+    public Boolean isCopyNcTaskPlan() {
+        return copyNcTaskPlan;
+    }
+
+    public void setCopyNcTaskPlan(Boolean copyNcTaskPlan) {
+        this.copyNcTaskPlan = copyNcTaskPlan;
     }
 
     @Override

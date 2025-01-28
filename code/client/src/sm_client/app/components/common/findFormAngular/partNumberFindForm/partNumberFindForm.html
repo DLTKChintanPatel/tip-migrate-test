@@ -50,6 +50,16 @@
                 </datalist>
             </div>
         </div>
+        <div class="row" [hidden]="params?.fromScreen != 'smpartcertification'">
+            <div class="col-sm-4">
+                <label>{{lang.ALT_MFG_PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input id='partNumberFindForm9' type="text" class="form-control input-sm"
+                    [(ngModel)]="findFormData.altMfgPart" capitalize="true" name="altMfgPart"
+                    autocomplete="off" />
+            </div>
+        </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-4">
                 <label>{{lang.RI_PLANNING}}</label>

@@ -8,6 +8,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { SmPartCertificationComponent } from "./smPartCertification.component";
 import { smPartCertificationState } from "./smPartCertification.state";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { smPartCertificationState } from "./smPartCertification.state";
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
+        PartNumberFindFormModule,
         UIRouterModule.forChild({
           states: [smPartCertificationState]
         }),

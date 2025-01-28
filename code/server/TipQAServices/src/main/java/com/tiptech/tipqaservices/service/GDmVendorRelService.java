@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestFromSmDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import org.apache.logging.log4j.LogManager;
@@ -29,13 +30,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+
+import java.util.ArrayList;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
-import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import static java.util.Objects.isNull;
-import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import java.util.Set;
 import java.util.HashSet;
@@ -171,18 +172,26 @@ public class GDmVendorRelService {
         return response;
     }
 
-    public ResultDTO deleteGDmVendorRel(GDmVendorRel req) {
+    public ResultDTO deleteGDmVendorRel(GDmVendorRelRequestDTO req) {
         ResultDTO response = new ResultDTO();
-        GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel( req.getDmsn(),
-                req.getSupplier(),
-                req.getSiteCode(),
-                req.getBusinessUnit() );
-        long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
-        boolean isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
-        if (isDeleted) {
-            response.setSuccess(isDeleted);
+        List<Pair<GDmVendorRel, Long>> gDmVendorListToDelete = new ArrayList<>();
+        try {
+            for (GDmVendorRel dmVendorRel : req.getDmVendorRelList()) {
+                GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(dmVendorRel.getDmsn(),
+                        dmVendorRel.getSupplier(),
+                        dmVendorRel.getSiteCode(),
+                        dmVendorRel.getBusinessUnit());
+                long latestRevision = gVendorDAO.getMaxSupplierRevision(dmVendorRel.getSupplier(), req.getBusinessUnit());
+                gDmVendorListToDelete.add(new Pair<>(gDmVendorRel, latestRevision));
+            }
+            gDmVendorRelDAO.deleteGDmVendorRelList(gDmVendorListToDelete, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
+            response.setSuccess(true);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } catch (Exception e) {
+            response.setSuccess(false);
+            response.setMessage("ERROR_ENCOUNTERED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
