@@ -200,6 +200,7 @@ export type TipPaginatedGridStateInfo = {
 	"shouldUpdateSelectionOnNextLoad"?: boolean,	
 	"allSelectedRows"?: TipPaginatedGridRowMetaData[],
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
+	"listQueryInitiated"?: boolean,
 
 	// below properties are to be removed along with the usages
     "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,
