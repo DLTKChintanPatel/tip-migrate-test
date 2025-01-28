@@ -495,9 +495,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         gridConfig.onEditorPreparing = (e) => {
             this.editorPreparing(e);
         };
-        gridConfig.onEditorPrepared = (e) => {
-            this.editorPrepared(e);
-        };
         gridConfig.height = 250;
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart');
@@ -558,7 +555,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     }
                 }
                 if (found) {
-                    e.cellElement.attr('title', tooltip);
+                    $(e.cellElement).attr('title', tooltip);
                 }
             }
         });
@@ -573,11 +570,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     .attr('title', itemData.defLongDesc);
             };
         }
-    }
 
-    editorPrepared(e) { //! TODO Migrate Latter
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
-            e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (evt) => {
                 let key = e.row.data;
                 for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
                     if (this.dataObject.defectCodeList[i].defectCode == evt.value) {
@@ -594,29 +589,36 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         e.component.columnOption("isNcRequired", "allowEditing", true);
                     }
                 }
-            });
+            };
         }
         // if user enters a part number and leaves the refDesignator field blank,
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (evt) => {
                 let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
                 key[0].partNumber = evt.value;
                 if ((!e.row.data.refDesignator) && (evt.value)) {
                     this.setGridRefDesFromBOM(e);
                 }
-            });
+            };
         }
         // if user enters a refDesignator and leaves the part number field blank,
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (evt) => {
                 let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
                 key[0].refDesignator = evt.value;
                 if ((!e.row.data.partNumber) && (evt.value)) {
                     this.setGridPartFromBOM(e);
                 }
-            });
+            };
+        }
+
+        if (e.parentType == 'dataRow' && e.dataField == 'supplier') {
+            e.editorOptions.onValueChanged = (args) => {
+                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                key[0].supplier = args.value;
+            };
         }
     }
 
@@ -999,6 +1001,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk,
             "project":                 this.dataObject.gWorkOrders.project,
+            "isMultipleDefect":       this.isMultiple
         };
     }
     isNeedsFailChain(): boolean {

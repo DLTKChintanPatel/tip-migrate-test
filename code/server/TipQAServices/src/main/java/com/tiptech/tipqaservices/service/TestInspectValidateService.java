@@ -182,8 +182,11 @@ public class TestInspectValidateService {
         }
 
         List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
-        if(isSuccessful && "F".equals(snSetup.getDisableCompDetails())) {
-            TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass(), requestDTO.getSkipPartValidation(), requestDTO.getSkipSupplierValidation());
+        if(isSuccessful && (requestDTO.isIsMultipleDefect() || "F".equals(snSetup.getDisableCompDetails()) || "T".equals(snSetup.getForceCompDetailsByDefect())
+                || "T".equals(snSetup.getReqCnfmDfctInfo()) || defectCodeList.size() < 1 || "T".equals(defectCodeList.get(0).getComponentDefect()))) {
+            TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(),
+                    requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass(),
+                    requestDTO.getSkipPartValidation(), requestDTO.getSkipSupplierValidation());
             if(!validateDTO.getIsSuccessful()) {
                 response.setFailedFields(validateDTO.getFailedFields());
                 response.setValidationTypeOfFailure(validateDTO.getValidationTypeOfFailure());
@@ -572,10 +575,6 @@ public class TestInspectValidateService {
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
         DefectCodeDTO defectCode;
 
-        if("T".equals(snSetup.getDisableCompDetails())) {
-            responseDTO.setIsSuccessful(true);
-            return responseDTO;
-        }
 
         for(TestInspectComponentsDTO component : components) {
             if(isFailure && (("0".equals(component.getDefectCode())) || (isNullorEmpty(component.getDefectCode())))) {
