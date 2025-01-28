@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRelHist;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
+import com.tiptech.tipqadatamodel.util.Pair;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -75,6 +76,24 @@ public class GDmVendorRelDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    public void deleteGDmVendorRelList(List<Pair<GDmVendorRel, Long>> gDmVendorList, String revisedBy, Date dateRevised) {
+        try (Session session = sessionFactory.openSession()) {
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for (Pair<GDmVendorRel, Long> gDmVendorRelPair : gDmVendorList) {
+                GDmVendorRelHist gDmVendorRelHist = makeHistoryObjectForDmVendorRel(gDmVendorRelPair.getLeft(), gDmVendorRelPair.getRight(), true);
+                gDmVendorRelHist.setDateModified(dateRevised);
+                gDmVendorRelHist.setWhoModified(revisedBy);
+                session.persist(gDmVendorRelHist);
+                session.remove(gDmVendorRelPair.getLeft());
+            }
+            tx.commit();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            throw e;
+        }
     }
 
     private GDmVendorRelHist makeHistoryObjectForDmVendorRel(GDmVendorRel gDmVendorRel, long supplierRevision, boolean delete) {

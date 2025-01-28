@@ -222,8 +222,10 @@ public class RskTypeService {
         }
         rskTypeDAO.saveOrUpdateRskType(rskType, request.isIsNew());
         response.setRskType(rskType);
-        Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
-        userInfo.setAllowDenyMap(allowDenyMap);
+        if(request.isIsNew()){
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
+        }
         return response;
     }
 

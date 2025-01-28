@@ -276,11 +276,17 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     }
 
     deleteRelation(): void {
-        let params: GDmVendorRel = {
+        let vendorRelToSave: GDmVendorRel = {
             "supplier":     this.gridData[this.selectedRelationIndex].supplier,
             "siteCode":     this.gridData[this.selectedRelationIndex].siteCode,
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.userData.businessUnit
+        };
+        let params: GDmVendorRelRequestDTO = {
+            "dmsn":                     this.domain.dmData.dmRecord.dmsn,
+            "dmVendorRelList":          [vendorRelToSave],
+            "businessUnit":             this.userData.businessUnit,
+            "dmsnBusinessUnit":         this.domain.dmData.dmRecord.businessUnit
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (!data.success) {
