@@ -78,7 +78,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
     
     @ViewChild(AuditListComponent, { static: false }) auditListComponent: AuditListComponent;
-    private navigationSubscription: Subscription | null = null;
+    
     private isNavigating: boolean = false;
     
     constructor(public auditProcessService: AuditProcessService, 
@@ -123,36 +123,19 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     
     ngOnInit(): void {
         super.onInit();
+        const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
+		this.domain.previousState = fromState;
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         super.activate();
-        this.setupNavigationSubscription();
     }
         
     ngOnDestroy(): void {
         super.onDestroy();
-        this.cleanupNavigationSubscription();
+        this.domain.clearAndInitiate();
     }
 
-    setupNavigationSubscription() {
-        if (this.navigationSubscription) {
-            return; // Subscription already exists
-        }
-
-        this.navigationSubscription = this.auditProcessService.navigate$.pipe().subscribe(navAction => { 
-                console.log('Navigation started:', navAction);
-                 this.setupNavigation(navAction);
-                console.log('Navigation finished:', navAction);
-        });
-    }
-
-    cleanupNavigationSubscription() {
-        if (this.navigationSubscription) {
-            this.navigationSubscription.unsubscribe();
-            this.navigationSubscription = null;
-          }
-    }
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.domain.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
@@ -269,23 +252,20 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         }
     }
 
-    allowPrev() {
-        if (this.domain.recordChanged || this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
-            return false;
-        }
-        let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
-        return result;
+    allowPrev(): boolean {
+        if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+            return (this.domain.getSelectedRowDataAcrossPages() && !this.domain.recordChanged && this.domain.allSelectedRecordIndex > 0) ? true: false;
+        }else{
+            return (this.domain.getListGridHeaderPageResults() && !this.domain.recordChanged && this.domain.currentAuditRecordIndex > 0) ? true: false;
+        }  
     }
 
-    allowNext() {
-        if (this.domain.recordChanged || this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
-            return false;
+    allowNext(): boolean {
+        if(this.domain.getSelectedRowDataAcrossPages()  && this.domain.getSelectedRowDataAcrossPages().length > 1){
+            return (this.domain.getSelectedRowDataAcrossPages() && !this.domain.recordChanged && this.domain.allSelectedRecordIndex < (this.domain.getSelectedRowDataAcrossPages().length - 1)) ? true: false;
+        }else{
+            return (this.domain.getListGridHeaderPageResults() && !this.domain.recordChanged && this.domain.currentAuditRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
         }
-         let result = false;
-        if ( this.domain.currentGridResults ) {
-            result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        }
-        return result;
     }
 
     saveChanges() {
@@ -727,11 +707,12 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.headerImage = this.processReport.headerImage;
         if (this.processReport.reportOption == "selectedAm") {
-            let selectedRows = this.domain.allSelectedListRows;
-            params.amsnList = selectedRows.map(item => item.amsn);
-            
-        }
-        else if (!this.processReport || !this.processReport.reportOption) {
+            let selectedRows = this.domain.getSelectedRowDataAcrossPages();
+            params.amsnList = selectedRows.map(item => item.amsn);  
+        }else if(this.processReport.reportOption == "selectedHeaderAm"){
+            const matchedRow = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.find(row => row.rowIndex == this.domain.gridStateInfo.selectedHeaderRowIndex);
+            params.amsnList = matchedRow?.rowData?.amsn;  
+        }else if (!this.processReport || !this.processReport.reportOption) {
             params.amsn = this.domain.selectedListRow.amsn;
         } else {
             if(this.domain.lastQuery){
@@ -816,39 +797,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         copyLinkToClipboard(params);
     }
 
-    async goToFirstRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-          this.isNavigating = true;
-          await this.auditProcessService.navigate({ action : 'first'}, event);
-          this.isNavigating = false;
-        }
-    }
-    
-      async goToPreviousRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-            this.isNavigating = true;
-            await this.auditProcessService.navigate({ action : 'previous'}, event);
-            this.isNavigating = false;
-        }
-      }
-    
-     async goToNextRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-            this.isNavigating = true;
-            await this.auditProcessService.navigate({ action : 'next'}, event);
-            this.isNavigating = false;
-        }
-      }
-    
-      async goToLastRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-            this.isNavigating = true;
-            this.auditProcessService.navigate({ action: 'last'}, event);
-            this.isNavigating = false;
-        }
-      }
 
-       async loadListForAuditDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+    async loadListForAuditDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
         if (!isNullOrUndefined(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         } 
@@ -891,49 +841,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         
     }  
 
-    async setupNavigation(navAction) {
-        if (this.isSubscribed) {
-            console.log('Navigation in progress, skipping');
-            return;
-        }
-
-        this.isSubscribed = true;
-        console.log('setupNavigation started', navAction);
-        try {
-            const pageSize = this.domain.pageSize;
-            switch (navAction.action) {
-                case 'first':
-                    this.domain.currentAuditRecordIndex = 0;
-                    break;
-
-                case 'previous':
-                    if (this.domain.currentAuditRecordIndex !== 0) {
-                        this.domain.currentAuditRecordIndex = this.domain.currentAuditRecordIndex - 1;
-                    }
-                    break;
-
-                case 'next':
-                    if (this.domain.currentAuditRecordIndex !== (pageSize - 1)) {
-                        this.domain.currentAuditRecordIndex = this.domain.currentAuditRecordIndex + 1;
-                    }
-                    break;
-
-                case 'last':
-                    this.domain.currentAuditRecordIndex = pageSize - 1;
-                    break;
-
-            }
-
-            // Common code outside the switch block
-            await this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
-                this.domain.dispatchEvent("AM_RECORD_CHANGED");
-            }
-        } finally {
-            this.isSubscribed = false;
-            console.log('setupNavigation finished', navAction);
-        }
-    } 
     
     ncPopuDataClickOk(data: popupOkClickType) : void {
         this.domain.popupOkClickedData = data;
@@ -942,6 +849,28 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     ncPopupDataClickCancel() : void {
         this.domain.dispatchEvent("POP_UP_DATA_CANCEL_CLICKED");
+    }
+
+    async navigationClicked(data){
+        if(data.index > -1){
+            this.domain.gridStateInfo = data.currentGridState;
+            if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+                this.domain.allSelectedRecordIndex = data.index;
+                if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
+                    {
+                        this.domain.currentAuditRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
+                        if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
+                             this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+                        } 
+                    }
+            }else{
+                this.domain.currentAuditRecordIndex = data.index;
+            }
+            await this.setRecord(data.record);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
+                this.domain.dispatchEvent("AM_RECORD_CHANGED");
+            }
+        }
     }
    
     
