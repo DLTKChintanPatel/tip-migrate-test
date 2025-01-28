@@ -833,7 +833,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "skipSupplierValidation": this.skipSupplierValidation ? this.skipSupplierValidation : false,
             "planNumber":             this.workOrder ? this.workOrder.planNumber : 0,
             "planRevision":           this.workOrder ? this.workOrder.planRevision : 0,
-            "goperationHistPk":       null
+            "goperationHistPk":       null,
+            "isMultipleDefect":       this.isMultiple
         };
     }
 
