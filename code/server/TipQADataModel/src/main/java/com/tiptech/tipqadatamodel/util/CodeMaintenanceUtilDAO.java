@@ -174,28 +174,58 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         }
     }
 
-    public String getNcCountsSubQuerySql() {
+    public String getNcCountsSubQuerySql(boolean isOperationStepSpecificNC) {
         String lockString = "";
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             lockString = " WITH (NOLOCK) ";
         }
-        return "OpenNcCounts AS (\n" +
-                "    SELECT \n" +
-                "        WORK_ORDER,\n" +
-                "        BUSINESS_UNIT,\n" +
-                "        SUM(CASE WHEN NC_STATUS <> 'CLS' \n" +
-                "                 AND NC_STATUS <> 'VD'\n" +
-                "                 THEN 1 ELSE 0 END) as OPEN_COUNT\n" +
-                "    FROM NONCONFORM\n" + lockString +
-                "    GROUP BY \n" +
-                "        WORK_ORDER,\n" +
-                "        BUSINESS_UNIT\n" +
-                ")\n";
+        StringBuilder sb = new StringBuilder();
+        sb.append("OpenNcCounts AS (\n")
+          .append("    SELECT \n")
+          .append("        WORK_ORDER,\n")
+          .append("        BUSINESS_UNIT");
+
+        if (isOperationStepSpecificNC) {
+            sb.append(",\n")
+              .append("        OPERATION_CODE,\n")
+              .append("        STEP_ORDER,\n")
+              .append("        STEP_ORDER_SUB");
+        }
+
+        sb.append(",\n")
+          .append("        SUM(CASE WHEN NC_STATUS <> 'CLS' \n")
+          .append("                 AND NC_STATUS <> 'VD'\n")
+          .append("                 THEN 1 ELSE 0 END) as OPEN_COUNT\n")
+          .append("    FROM NONCONFORM\n")
+          .append(lockString)
+          .append("    GROUP BY \n")
+          .append("        WORK_ORDER,\n")
+          .append("        BUSINESS_UNIT");
+
+        if (isOperationStepSpecificNC) {
+            sb.append(",\n")
+              .append("        OPERATION_CODE,\n")
+              .append("        STEP_ORDER,\n")
+              .append("        STEP_ORDER_SUB");
+        }
+        sb.append("\n)\n");
+
+        return sb.toString();
+
     }
 
-    public String getNcCountsJoinSql() {
-        return  "LEFT JOIN OpenNcCounts onc ON\n" +
-                "    onc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n" +
-                "    AND onc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n";
+    public String getNcCountsJoinSql(boolean isOperationStepSpecificNC) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("LEFT JOIN OpenNcCounts onc ON\n")
+          .append("    onc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n")
+          .append("    AND onc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
+
+        if (isOperationStepSpecificNC) {
+            sb.append("    AND onc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n")
+              .append("    AND onc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n")
+              .append("    AND onc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
+        }
+
+        return sb.toString();
     }
 }
