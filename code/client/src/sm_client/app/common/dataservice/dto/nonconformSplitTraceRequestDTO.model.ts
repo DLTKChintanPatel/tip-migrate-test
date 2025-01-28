@@ -6,4 +6,5 @@ export interface NonconformSplitTraceRequestDTO extends RequestDTO {
     splitToSingle?: string;
     splitList?: TraceableElementDTO[];
     splitFromDisposition?: boolean;
+    copyNcTaskPlan?: boolean;
 }
