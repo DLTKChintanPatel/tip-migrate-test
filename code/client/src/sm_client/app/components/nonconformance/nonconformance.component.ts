@@ -732,13 +732,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowPrev(): boolean {
-        return (this.domain.getHeaderPageRowCount() > 0 && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
+       return !this.isEditingRecord();
     }
 
     allowNext(): boolean {
-        return (this.domain.getHeaderPageRowCount() > 0
-			&& !this.isEditingRecord() 
-			&& this.domain.currentNcRecordIndex < (this.domain.getHeaderPageRowCount() - 1)) ? true : false;
+        return !this.isEditingRecord();
     }
 
     allowReverse(): boolean {
@@ -880,17 +878,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     navigateNcRecord(data): void {
-		// const currentPageRowCnt = this.domain.getHeaderPageRowCount();
-        // if (currentPageRowCnt > 0) {
-        //     if (indexMove == 0) {
-        //         this.selectNcGridRow(0);
-        //     } else if (indexMove >= currentPageRowCnt - 1) {
-        //         this.selectNcGridRow(currentPageRowCnt - 1);
-        //     } else {
-        //         this.selectNcGridRow(this.domain.currentNcRecordIndex + indexMove);
-        //     }
-        // }
-        // this.domain.gridStateInfo.selectedHeaderRowIndex = data.currentGridState.selectedHeaderRowIndex;
         this.selectNcGridRow(data)
     }
 

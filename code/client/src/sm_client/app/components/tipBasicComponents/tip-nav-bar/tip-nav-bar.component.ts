@@ -2,6 +2,7 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Outp
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
 import lodash, { isNull } from 'lodash';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -64,17 +65,26 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 	}
 
 	isFirstRecordSelected() {
-		if (this.currentGridState.allSelectedRows.length < 2) {
+		if(isNullOrEmpty(this.currentGridState.selectedHeaderRow)) {
 			return true;
 		}
-		return this.getFirstSelectedIndex() != this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex);
+		if(this.currentGridState.allSelectedRows.length === 1) {
+            return this.currentGridState.selectedHeaderRow.rowIndex === 0;
+        } else {
+            return this.getFirstSelectedIndex() == this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex);;
+        }  
 	}
 
 	isLastRecordSelected() {
-		if (this.currentGridState.allSelectedRows.length < 2) {
+		if(isNullOrEmpty(this.currentGridState.selectedHeaderRow)) {
 			return true;
 		}
-		return this.getLastSelectedIndex() != this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex)
+		if(this.currentGridState.allSelectedRows.length === 1) {
+			let totalRecords = this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex);
+            return this.currentGridState.selectedHeaderRow.rowIndex === totalRecords.length-1;
+        } else {
+            return this.getLastSelectedIndex() == this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex)
+        }  
 	}
 
 	getFirstSelectedIndex(): any {
@@ -148,11 +158,11 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 	}
 
 	allowPrev(): boolean {
-		return  this.allowPrevious && this.isFirstRecordSelected();
+		return  this.allowPrevious && !this.isFirstRecordSelected();
 	}
 
 	allowNxt(): boolean {
-		return  this.allowNext && this.isLastRecordSelected();
+		return  this.allowNext && !this.isLastRecordSelected();
 	}
 
 	getIndex(pageIndex?: number, rowIndex?: number) {
