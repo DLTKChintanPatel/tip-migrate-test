@@ -327,10 +327,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 				setTimeout(() => { 
                     if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
                         e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                        this.dataGrid.selectGridCurrentPageRowsByIndex(rowsToSelectIndexes, true, false);
+                        this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectIndexes, true, false);
                     }else{
                         e.component.selectRowsByIndexes([this.domain.gridStateInfo.selectedHeaderRowIndex]);				
-					    this.dataGrid.selectGridCurrentPageRowsByIndex([this.domain.gridStateInfo.selectedHeaderRowIndex], false, false);
+					    this.dataGrid.selectGridCurrentPageRowsByKey([this.domain.gridStateInfo.selectedHeaderRowIndex], false, false);
                     }    	
 				}, 1000);
 			}
@@ -348,9 +348,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 				setTimeout(() => {
                     if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
                         e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                        this.dataGrid.selectGridCurrentPageRowsByIndex(rowsToSelectIndexes, true, false);
+                        this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectIndexes, true, false);
                     }else{
-                        this.dataGrid.selectGridCurrentPageRowsByIndex([0], false, false);
+                        this.dataGrid.selectGridCurrentPageRowsByKey([0], false, false);
                         this.buildAdditionalGridColumns();
                     }	
 				}, 20);
@@ -368,7 +368,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 .map(row => row.rowIndex); 
             if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
                 e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                this.dataGrid.selectGridCurrentPageRowsByIndex(rowsToSelectIndexes, true, false);
+                this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectIndexes, true, false);
             }
             
         }

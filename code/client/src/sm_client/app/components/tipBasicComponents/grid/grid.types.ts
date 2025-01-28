@@ -180,7 +180,7 @@ export type TipGridDropdownDTO = {
 
 export type TipGridRowCickTrackerType = {
 	"clickTimerId"?: number,
-	"lastRowClickedId"?: number,
+	"lastRowClickedId"?: any,
 }
 
 export type TipGridConfigPreparationParams = {
@@ -188,6 +188,7 @@ export type TipGridConfigPreparationParams = {
 	"gridContainer"?: string, 
 	"gridHelper"?: GridHelper,
 	"isListGrid"?: boolean,
+	"performTaskAfterQueryFunc": () => void,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
 }
 
@@ -196,16 +197,23 @@ export type TipPaginatedGridStateInfo = {
     "pageSize"?: number,
     "pageCount"?: number,
     "totalCount"?: number,
-	"pageData"?: Map<number, any[]>,
-	"selectedRowIndexesInPage"?: Map<number, number[]>,
-	"selectedHeaderRowPageIndex"?: number,
-	"selectedHeaderRowIndex"?: number,
-	"shouldUpdateSelectionOnNextLoad"?: boolean,
+	"pageData"?: Map<number, any[]>, // do we need a map or just tracking the current page is enough?
+	"shouldUpdateSelectionOnNextLoad"?: boolean,	
+	"allSelectedRows"?: TipPaginatedGridRowMetaData[],
+	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
+	"listQueryInitiated"?: boolean,
+    "rowKey"?: string,
+
+	// below properties are to be removed along with the usages
     "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,
-    "selectedRowDataAcrossPagesList"?: TipPaginatedGridRowMetaData[]
+    "selectedRowDataAcrossPagesList"?: TipPaginatedGridRowMetaData[],
+	"selectedRowIndexesInPage"?: Map<number, number[]>,
+	"selectedHeaderRowIndex"?: number,
+	"selectedHeaderRowPageIndex"?: number,
 }
 
 export type TipPaginatedGridRowMetaData = {
+	"rowKey"?: any,
     "rowIndex"? : number,
     "pageIndex"? : number,
     "rowData"? : any
