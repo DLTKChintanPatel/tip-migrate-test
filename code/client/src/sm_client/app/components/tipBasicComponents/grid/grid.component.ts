@@ -40,10 +40,12 @@ export class GridComponent implements OnInit, OnChanges {
 	LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
 
 	@Input() currentGridState: TipPaginatedGridStateInfo;
-	rowClickTracker: TipGridRowCickTrackerType;
-	onHeaderSelectionChangedFunc: Function;
-	isExporting: boolean;
+	rowClickTracker?: TipGridRowCickTrackerType;
+	isExporting?: boolean;
 	shouldTriggerGridSelectionChange?: boolean;
+	
+	onHeaderSelectionChangedFunc?: Function;
+	performTaskAfterQueryFunc?: Function;
 
 	constructor() {
 		console.log("GridComponent");
@@ -263,6 +265,9 @@ export class GridComponent implements OnInit, OnChanges {
 		if (params.onHeaderSelectionChangedFunc) {
 			this.onHeaderSelectionChangedFunc = params.onHeaderSelectionChangedFunc;
 		}
+		if (params.performTaskAfterQueryFunc) {
+			this.performTaskAfterQueryFunc = params.performTaskAfterQueryFunc;
+		}
 
 		let config: TipGridConfig<T> = {
 			...GridComponent.getGridDefaultConfig<T>(gridContainer, false),
@@ -367,6 +372,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 				setTimeout(() => {
 					this.selectGridCurrentPageRowsByKey([this.currentGridState.pageData.get(0)[0].ncsn], false, false, true);
+					this.performTaskAfterQueryFunc();
 				}, 20);
 			} else {				
 				e.component.pageIndex(0);
