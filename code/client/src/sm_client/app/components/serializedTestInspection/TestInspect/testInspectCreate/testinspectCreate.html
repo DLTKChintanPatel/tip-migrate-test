@@ -102,7 +102,7 @@
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
-                                <input id="testInspectCreate5" type="text" class="form-control uppercase"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()"  autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate5" type="text" class="form-control uppercase"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()" (ngModelChange)="updateSkipRetestValidation()" autocomplete="off" capitalize="true">
                             </div>
                             <div *ngIf="!dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
