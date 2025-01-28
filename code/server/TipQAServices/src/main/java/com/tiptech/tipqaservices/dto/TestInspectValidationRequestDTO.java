@@ -26,7 +26,7 @@ public class TestInspectValidationRequestDTO {
     private BigDecimal inspectionQty;
     private Boolean skipPartValidation;
     private Boolean skipSupplierValidation;
-    
+    private Boolean skipRetestValidation;
     private Long planNumber;
     private Long planRevision;
     private Long GOperationHistPk;
@@ -175,6 +175,14 @@ public class TestInspectValidationRequestDTO {
 
     public void setSkipSupplierValidation(Boolean skipSupplierValidation) {
         this.skipSupplierValidation = skipSupplierValidation;
+    }
+
+    public Boolean getSkipRetestValidation() {
+        return skipRetestValidation;
+    }
+
+    public void setSkipRetestValidation(Boolean skipRetestValidation) {
+        this.skipRetestValidation = skipRetestValidation;
     }
 
     public Long getPlanNumber() {
