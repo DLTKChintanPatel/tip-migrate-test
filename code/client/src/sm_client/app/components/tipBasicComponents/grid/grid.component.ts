@@ -288,7 +288,7 @@ export class GridComponent implements OnInit, OnChanges {
 				"showNavigationButtons": true,
 				"allowedPageSizes": [20, 50, 100],
 				"displayMode": 'compact',
-				"infoText": 'Page {0} of {1} ({2})'
+				"infoText": `Currently Selected Rows: ${this.currentGridState.allSelectedRows.length } || Page {0} of {1} ({2})`
 			},
 			"scrolling": {
 				"mode": 'standard',
@@ -417,6 +417,8 @@ export class GridComponent implements OnInit, OnChanges {
 		if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
 			this.handleGridRowSelection(e.currentSelectedRowKeys);
 		}
+
+		e.component.option('pager.infoText', `Currently Selected Rows: ${this.currentGridState.allSelectedRows.length } || Page {0} of {1} ({2})`);
 	}
 
 	handleGridRowDeselection(rowKeys: any[]): void {
