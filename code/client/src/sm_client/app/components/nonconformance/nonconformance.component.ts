@@ -732,13 +732,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowPrev(): boolean {
-        return (this.domain.getHeaderPageRowCount() > 0 && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
+       return !this.isEditingRecord();
     }
 
     allowNext(): boolean {
-        return (this.domain.getHeaderPageRowCount() > 0
-			&& !this.isEditingRecord() 
-			&& this.domain.currentNcRecordIndex < (this.domain.getHeaderPageRowCount() - 1)) ? true : false;
+        return !this.isEditingRecord();
     }
 
     allowReverse(): boolean {
@@ -879,25 +877,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.navigateNcRecord(this.domain.getHeaderPageRowCount());
     }
 
-    navigateNcRecord(indexMove: number): void {
-		const currentPageRowCnt = this.domain.getHeaderPageRowCount();
-        if (currentPageRowCnt > 0) {
-            if (indexMove == 0) {
-                this.selectNcGridRow(0);
-            } else if (indexMove >= currentPageRowCnt - 1) {
-                this.selectNcGridRow(currentPageRowCnt - 1);
-            } else {
-                this.selectNcGridRow(this.domain.currentNcRecordIndex + indexMove);
-            }
-        }
+    navigateNcRecord(data): void {
+        this.selectNcGridRow(data)
     }
 
-    selectNcGridRow(index: number): void {
-        if (index > -1) {
+    selectNcGridRow(data): void {
+        if (data.index > -1) {
             this.unlockNc(this.domain.ncData.ncsn);
-            this.domain.currentNcRecordIndex = index;
+            this.domain.currentNcRecordIndex = data.index;
             this.clearSelectedLetterAndLine();
-            this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
         }
     }
 
@@ -3338,6 +3327,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 });         
          }
     }
+
+    hidden(): boolean {
+       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist';
+	}
 
     promptUserForTaskPlanCopy(selected: any, newNcQty: number, isLetterSplit: boolean): void {
         // prompt user for task planning copy based on nc type setup

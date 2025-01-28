@@ -63,7 +63,7 @@
 			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
 				<i class="fa fa-unlock fa-lg"></i>
 		</button>
-        <button id='navigateToFirstBtn' 
+        <!-- <button id='navigateToFirstBtn' 
 			class="btn" title="Beginning" 
 			[hidden]="areNavigationButtonsHidden()"
 			[disabled]="!allowPrev()" 
@@ -90,7 +90,18 @@
 			[disabled]="!allowNext()" 
 			(click)="lastRecord()">
 				<i class="glyphicon glyphicon-step-forward noMargin"></i>
-		</button>
+		</button> -->
+        <tip-nav-bar 
+        [lang]= "vari[0]"
+        [navigationList] = "domain.ncResults"
+        [currentRecordIndex] = "domain.currentNcRecordIndex"
+        [currentGridState] = "domain.gridStateInfo"
+        [navigationAcrossPages] = "false"
+        [hidden] = "hidden()"
+        [allowPrevious] = "allowPrev()"
+        [allowNext] = "allowNext()"
+        (onNavigation) = "navigateNcRecord($event)"
+         ></tip-nav-bar>
         <button id='createNewBtn' 
 			*ngIf="domain.userHasEditAccess"
 			class="btn" title="New" 

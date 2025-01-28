@@ -272,11 +272,15 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     }
 
 	initGridStateInfo() {
+		const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
+
 		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
 				|| !this.previousState?.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
 			this.gridStateInfo = {};
 			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
 			this.gridStateInfo.pageData = new Map<number, any[]>();
+			this.gridStateInfo.allSelectedRows = [];
+			this.gridStateInfo.listQueryInitiated = listQueryInitiated;
     	}
     }
 

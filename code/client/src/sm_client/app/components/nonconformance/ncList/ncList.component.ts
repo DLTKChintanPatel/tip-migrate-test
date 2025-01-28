@@ -95,7 +95,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	isExporting: boolean = false;
     lastSelectedRow: any;	
 	isPivotGridUpdated: boolean = false;
-	listQueryInitiated: boolean;
 	selectionUpdated: boolean = false;
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
@@ -176,7 +175,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
 		this.domain.previousState = fromState;
 
-		this.listQueryInitiated  = false;
+		this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.selectionUpdated = false;
 		this.isPivotGridUpdated = false;
 		this.domain.isPivotGridUpdated = false;
@@ -248,7 +247,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
             this.refreshData();
         } else if (this.passedQuery) {
-			this.listQueryInitiated = true;
+			this.domain.gridStateInfo.listQueryInitiated = true;
             this.loadNcListGrid(this.passedQuery);
             this.passedQuery = null;
         } else if (!this.objectIsNullOrEmpty(this.domain.lastQuery)) {
@@ -274,7 +273,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     queryNc($event: QueryParamsType): void {
-		this.listQueryInitiated = true;
+		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.isPivotGridUpdated = false;
         this.loadNcListGrid($event.params, $event.querySource);
     }
@@ -380,6 +379,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			"dataSource": this.ncListGridCustomStore,
 			"gridContainer": this.ncListGridContainer,
 			"gridHelper": this.ncListGridHelper,
+			"performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
 			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
 		} as TipGridConfigPreparationParams;
 	}
@@ -437,33 +437,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	ncListGridContentReadyHandler(e) {
-		this.domain.updateHeaderRowSelectedIndex();
-
-		if (this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad) {
-			if (this.domain.gridStateInfo.currentPageIndex !== this.domain.gridStateInfo.selectedHeaderRowPageIndex) {
-				e.component.pageIndex(this.domain.gridStateInfo.selectedHeaderRowPageIndex);
-			} else {
-				this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
-				this.listQueryInitiated = false;
-				
-				setTimeout(() => {
-					e.component.selectRowsByIndexes([this.domain.gridStateInfo.selectedHeaderRowIndex]);				
-					this.ncListGrid.selectGridCurrentPageRowsByIndex([this.domain.gridStateInfo.selectedHeaderRowIndex], false, false);
-				}, 1000);
-			}
-		} else if (this.listQueryInitiated) {
-			if (this.domain.gridStateInfo.currentPageIndex === 0) {
-				this.listQueryInitiated = false;
-
-				setTimeout(() => {
-					this.ncListGrid.selectGridCurrentPageRowsByIndex([0], false, false);
-					this.buildAdditionalGridColumns();
-				}, 20);
-			} else {				
-				e.component.pageIndex(0);
-			}
-		}
-
 		if (this.userData && this.userData.showPartCost !== "T") {
 			e.component.columnOption("ncPnCost", "visible", false);
 			e.component.columnOption("partExtendedCost", "visible", false);
@@ -489,7 +462,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
 
-		this.listQueryInitiated = true;
+		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.isPivotGridUpdated = false;
         this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
         this.domain.lineItemUpdated = false;
