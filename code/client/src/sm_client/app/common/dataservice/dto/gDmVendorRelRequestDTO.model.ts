@@ -1,5 +1,7 @@
 import { GDmVendorRel } from '../domain/gDmVendorRel.model';
-export interface GDmVendorRelRequestDTO {
+import { BaseDTO } from './baseDTO.model';
+
+export interface GDmVendorRelRequestDTO extends BaseDTO {
     dmsn?: number;
     businessUnit?: string;
     dmsnBusinessUnit?: string;

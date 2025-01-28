@@ -130,15 +130,15 @@ export class CharManagement extends CharManagementCommonController implements On
     }
 
     createTesseractWorker(data?: any) {
-        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('/TipQAWeb'));
+        let url = data;
         if (isNullOrEmptyString(url)) {
             this.getIpAndCreateTesseractWorker();
             return;
         }
         Tesseract.createWorker({
-            "workerPath": url + '/TipQAWeb/views/scripts/worker.min.js',
-            "corePath":   url + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
-            "langPath":   url + '/TipQAWeb/views/scripts',
+            "workerPath": './scripts/worker.min.js',
+            "corePath":   './scripts/tesseract-core.wasm.js',
+            "langPath":   './scripts',
             "gzip":       false,
             "logger":     m => console.log(m)
         }).then(worker => {

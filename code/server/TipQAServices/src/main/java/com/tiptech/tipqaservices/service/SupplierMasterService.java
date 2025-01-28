@@ -3029,49 +3029,42 @@ public class SupplierMasterService {
     }
 
     public List<DmDocumentResultDTO> validateRelationWithDmAndSmUsingPn(DmVendorRelValidationRequestDTO request) {
-        List<DmDocumentResultDTO> resultDTOS = new ArrayList<>();
-        List<GDmItemMasterRel> dmItemMasterRelByPnList;
-        List<GDmVendorRel> dmVendorRelations;
-        DmDocumentResultDTO dmDocument;
-        boolean shouldAddThisDmDocument;
-
+        Set<DmDocumentResultDTO> resultDTOS = new HashSet<>();
         for(PartStatusSaveRequestDTO partStatusRecord: request.getPartStatusRecords()){
             SrValidStatus srValidStatus = supplierStatusCodesDao.getSupplierStatusCode(partStatusRecord.getSupplierStatus(), partStatusRecord.getBusinessUnit());
             if("D".equals(srValidStatus.getStatusCode())) {
                 continue;
             }
-            dmItemMasterRelByPnList = dmDocumentDAO.getDmItemMasterRelByPn(partStatusRecord.getPartNumber(), partStatusRecord.getBusinessUnit());
+            List<GDmItemMasterRel> dmItemMasterRelByPnList = dmDocumentDAO.getDmItemMasterRelByPn(partStatusRecord.getPartNumber(), partStatusRecord.getBusinessUnit());
             for(GDmItemMasterRel dmItemMasterRel: dmItemMasterRelByPnList) {
-                dmVendorRelations = dmDocumentDAO.getDmVendorRelByPn(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
-                shouldAddThisDmDocument = true;
-                for(GDmVendorRel dmVendorRel: dmVendorRelations) {
-                    if(dmVendorRel.getSupplier().equals(partStatusRecord.getSupplierNumber())
-                            && dmVendorRel.getSiteCode().equals(partStatusRecord.getSiteCode())){
-                        shouldAddThisDmDocument = false;
-                        break;
-                    }
-                }
-                if(!shouldAddThisDmDocument) {
+                List<GDmVendorRel> dmVendorRelations = dmDocumentDAO.getDmVendorRelByPn(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
+                boolean isSmSiteCodeAssociated = isSmSiteCodeAssociated(dmVendorRelations, partStatusRecord);
+                if (shouldSkipDmForSmSiteCode(request, isSmSiteCodeAssociated)) {
                     continue;
                 }
-
-                dmDocument = dmDocumentDAO.getDmDocument(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
-                if("VD".equals(dmDocument.getDmStatus())) {
+                DmDocumentResultDTO dmDocument = dmDocumentDAO.getDmDocument(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
+                if (shouldSkipDmForStatus(dmDocument)) {
                     continue;
                 }
-                for(DmDocumentResultDTO dto: resultDTOS){
-                    if(dto.getDmsn() == dmDocument.getDmsn()){
-                        shouldAddThisDmDocument = false;
-                        break;
-                    }
-                }
-                if(shouldAddThisDmDocument) {
-                    resultDTOS.add(dmDocument);
-                }
+                resultDTOS.add(dmDocument);
             }
         }
 
-        return resultDTOS;
+        return new ArrayList<>(resultDTOS);
+    }
+
+    private boolean isSmSiteCodeAssociated(List<GDmVendorRel> dmVendorRelations, PartStatusSaveRequestDTO partStatusRecord) {
+        return dmVendorRelations.stream()
+                .anyMatch(dmVendorRel -> dmVendorRel.getSupplier().equals(partStatusRecord.getSupplierNumber())
+                        && dmVendorRel.getSiteCode().equals(partStatusRecord.getSiteCode()));
+    }
+
+    private boolean shouldSkipDmForSmSiteCode(DmVendorRelValidationRequestDTO request, boolean isSmSiteCodeAssociated) {
+        return request.getIsPartStatusDeleting() != isSmSiteCodeAssociated;
+    }
+
+    private boolean shouldSkipDmForStatus(DmDocumentResultDTO dmDocument) {
+        return "VD".equals(dmDocument.getDmStatus());
     }
 
     private void removeSupplierSiteCodeAssociationFromDocument(List<PartStatusSaveRequestDTO> partStatusRecords) {

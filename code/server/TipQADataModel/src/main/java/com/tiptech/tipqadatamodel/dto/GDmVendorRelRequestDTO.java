@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author CSD5597
  */
-public class GDmVendorRelRequestDTO {
+public class GDmVendorRelRequestDTO extends BaseDTO {
     
     private long dmsn;
     private String businessUnit;
