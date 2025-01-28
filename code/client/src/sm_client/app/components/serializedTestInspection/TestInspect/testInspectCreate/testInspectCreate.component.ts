@@ -1847,16 +1847,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 }
             };
         }
-
-       
-        // if (e.dataField == 'defectCode') {
-        //     e.editorOptions.onValueChanged = (args) => {
-        //         $log.info('onValueChanged', args);
-        //         if (e.row.data.ncRequired == true) {
-        //             this.dataObject.component[e.row.rowIndex].isNcRequired = true;
-        //         }
-        //     };
-        // }
+        if (e.parentType == 'dataRow' && e.dataField == 'supplier') {
+            e.editorOptions.onValueChanged = (args) => {
+                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                key[0].supplier = args.value;
+            };
+        }
     }
 
    

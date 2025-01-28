@@ -327,6 +327,15 @@ export class SfeTestInspectCreateService {
                     $(container)[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'supplier',
+                "caption":      'Supplier',
+                "calculateCellValue":  (data) => {
+                    return (data.supplier) ? data.supplier.toUpperCase() : "";
+                },
+                "visible": dataObject.snSetup.componentValidate === 'D' ? false : true
             }
         ];
     }

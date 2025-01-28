@@ -185,7 +185,17 @@ export class TestInspectCreateService {
                     return (data.dateCode) ? data.dateCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'supplier',
+                "caption":      'Supplier',
+                "calculateCellValue":  (data) => {
+                    return (data.supplier) ? data.supplier.toUpperCase() : "";
+                },
+                "visible": dataObject.snSetup.componentValidate === 'D' ? false : true
             }
+
         ];
     }
 

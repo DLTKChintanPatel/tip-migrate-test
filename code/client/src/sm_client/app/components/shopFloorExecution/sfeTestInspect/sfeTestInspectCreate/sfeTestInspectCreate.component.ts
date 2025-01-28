@@ -613,6 +613,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 }
             };
         }
+
+        if (e.parentType == 'dataRow' && e.dataField == 'supplier') {
+            e.editorOptions.onValueChanged = (args) => {
+                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                key[0].supplier = args.value;
+            };
+        }
     }
 
     newCopiedItem(toCopy): void {
