@@ -111,12 +111,13 @@ public class TestInspectValidateService {
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
         if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && !requestDTO.getSkipRetestValidation() && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
             // Add warning that this is a retest - mcRetestWarning - yes/no continue?
-            message.append("RETEST_INSPECTION_WARNING");
             response.setAskToContinue(true);
-            isSuccessful = false;
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("RETEST_INSPECTION_WARNING");
+            return response;
         }
 
-        if(isSuccessful && !isNull(requestDTO.getOperationCustomPopupDTO())) {
+        if(!isNull(requestDTO.getOperationCustomPopupDTO())) {
             if(!isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields()) && !isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus())) {
                 int size = requestDTO.getOperationCustomPopupDTO().getDecimalFields().size();
                 if(size == requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().size()) {
