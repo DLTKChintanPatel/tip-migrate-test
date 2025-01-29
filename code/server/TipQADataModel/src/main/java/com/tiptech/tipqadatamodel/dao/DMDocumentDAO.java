@@ -3149,8 +3149,13 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
-    
+
     public List<DmSubscriptionDTO> getDmSubscriptionList(long dmsn, String BusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmSubscriptionList(dmsn, BusinessUnit, session);
+    }
+    
+    public List<DmSubscriptionDTO> getDmSubscriptionList(long dmsn, String BusinessUnit, Session session) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT sub.LOGINID, sub.BUSINESS_UNIT, sub.DATE_MODIFIED, sub.WHO_MODIFIED, \n"
@@ -3162,7 +3167,6 @@ public class DMDocumentDAO extends BaseDAO {
                 + " WHERE sub.DMSN = :DMSN \n"
                 + " AND bom.BUSINESS_UNIT = :BU \n");
         
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         List<DmSubscriptionDTO> result = new ArrayList<>();
         query.setParameter("DMSN", dmsn);
