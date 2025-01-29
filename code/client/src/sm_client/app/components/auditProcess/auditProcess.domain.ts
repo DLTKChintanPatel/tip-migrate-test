@@ -171,6 +171,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
                 this.gridStateInfo.pageData = new Map<number, any[]>();
                 this.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
                 this.gridStateInfo.selectedRowDataAcrossPagesList = [];
+				this.gridStateInfo.allSelectedRows = [];
             }
     }
 
