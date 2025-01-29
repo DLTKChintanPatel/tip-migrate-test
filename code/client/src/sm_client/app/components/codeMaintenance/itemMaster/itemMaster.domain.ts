@@ -186,6 +186,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
 			this.gridStateInfo.pageData = new Map<number, any[]>();
             this.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
             this.gridStateInfo.selectedRowDataAcrossPagesList = [];
+			this.gridStateInfo.allSelectedRows = [];
 		}
 	}
 

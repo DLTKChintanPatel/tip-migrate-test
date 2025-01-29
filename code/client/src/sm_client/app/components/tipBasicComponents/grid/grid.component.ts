@@ -293,7 +293,6 @@ export class GridComponent implements OnInit, OnChanges {
 				"showNavigationButtons": true,
 				"allowedPageSizes": [20, 50, 100],
 				"displayMode": 'compact',
-				"infoText": `Currently Selected Rows: ${this.currentGridState.allSelectedRows.length } || Page {0} of {1} ({2})`
 			},
 			"scrolling": {
 				"mode": 'standard',
@@ -316,6 +315,10 @@ export class GridComponent implements OnInit, OnChanges {
 					e.component?.pageSize(20); 
 				}
 			},
+		}
+
+		if (this.currentGridState?.allSelectedRows != null) {
+			config.pager.infoText = `Currently Selected Rows: ${this.currentGridState.allSelectedRows.length } || Page {0} of {1} ({2})`;
 		}
 
 		config.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
@@ -349,8 +352,8 @@ export class GridComponent implements OnInit, OnChanges {
 		this.updateGridCurrentStateMetaData(dataGrid);
 
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
-			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRowPageIndex) {
-				e.component.pageIndex(this.currentGridState.selectedHeaderRowPageIndex);
+			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
+				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
 				this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
 				this.currentGridState.listQueryInitiated = false;
@@ -371,7 +374,7 @@ export class GridComponent implements OnInit, OnChanges {
 				this.currentGridState.listQueryInitiated = false;
 
 				setTimeout(() => {
-					this.selectGridCurrentPageRowsByKey([this.currentGridState.pageData.get(0)[0].ncsn], false, false, true);
+					this.selectGridCurrentPageRowsByKey(this.getRowKeysByRowIndexes([0]), false, false, true);
 					this.performTaskAfterQueryFunc();
 				}, 20);
 			} else {				
@@ -423,8 +426,10 @@ export class GridComponent implements OnInit, OnChanges {
 		if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
 			this.handleGridRowSelection(e.currentSelectedRowKeys);
 		}
-
-		e.component.option('pager.infoText', `Currently Selected Rows: ${this.currentGridState.allSelectedRows.length } || Page {0} of {1} ({2})`);
+		
+		if (this.currentGridState?.allSelectedRows != null) {
+			e.component.option('pager.infoText', `Currently Selected Rows: ${this.currentGridState.allSelectedRows.length } || Page {0} of {1} ({2})`);
+		}
 	}
 
 	handleGridRowDeselection(rowKeys: any[]): void {

@@ -241,7 +241,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         };
         const superOnSelectionChanged = this.gridConfig.onSelectionChanged;
         this.gridConfig.onSelectionChanged = (e) => {
-            superOnSelectionChanged(e);
+            // superOnSelectionChanged(e);
             this.onSelectionChangedHandler(e);
             e.component.option('pager.infoText', 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})');
         } 
@@ -414,17 +414,15 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
                 .map((entry) => entry.rowData.partNumber.toString());
 
-                const rowsToSelectIndexes = currentPageData
+                const rowsToSelectKeys = currentPageData
                 .filter(row => selectedPartNums.includes(row.data.partNumber.toString())) 
-                .map(row => row.rowIndex); 
+                .map(row => row.data.partNumber); 
 
 				setTimeout(() => { 
-                    if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
-                        e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                        this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectIndexes, true, false);
-                    }else{
-                        e.component.selectRowsByIndexes([this.domain.gridStateInfo.selectedHeaderRowIndex]);				
-					    this.dataGrid.selectGridCurrentPageRowsByKey([this.domain.gridStateInfo.selectedHeaderRowIndex], false, false);
+                    if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+                        this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
+                    }else{			
+					    this.dataGrid.selectGridCurrentPageRowsByKey([this.domain.gridStateInfo.selectedHeaderRow.rowKey], false, false);
                     }    	
 				}, 1000);
 			}
@@ -436,15 +434,16 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
                .map((entry) => entry.rowData.partNumber.toString());
 
-                const rowsToSelectIndexes = currentPageData
+                const rowsToSelectKeys = currentPageData
                 .filter(row => selectedPartNums.includes(row.data.partNumber.toString())) 
-                .map(row => row.rowIndex);
+                .map(row => row.data.partNumber);
 				setTimeout(() => {
-                    if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
-                        e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                        this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectIndexes, true, false);
+                    if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+                        this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
                     }else{
-                        this.dataGrid.selectGridCurrentPageRowsByKey([0], false, false);
+						const key = this.domain.gridStateInfo.pageData.has(0) && !listNullOrEmpty(this.domain.gridStateInfo.pageData.get(0)) 
+							? this.domain.gridStateInfo.pageData.get(0)[0].partNumber : 0;
+                        this.dataGrid.selectGridCurrentPageRowsByKey([key], false, false);
                         this.buildAdditionalGridColumns();
                     }	
 				}, 20);
@@ -457,12 +456,11 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
             .map((entry) => entry.rowData.partNumber.toString());
 
-            const rowsToSelectIndexes = currentPageData
+            const rowsToSelectKeys = currentPageData
                 .filter(row => selectedPartNums.includes(row.data.partNumber.toString())) 
-                .map(row => row.rowIndex); 
-            if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
-                e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectIndexes, true, false);
+                .map(row => row.data.partNumber); 
+            if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+                this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
             }
             
         }
@@ -488,7 +486,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         .filter((entry) => entry.pageIndex === currentPage) // Check if pageIndex matches
         .map((entry) => entry.rowData?.partNumber?.toString() ?? "");  
         
-        const removedKeys = currentPageKeys.filter((key: any) => !e.selectedRowKeys.includes(k => k.toString()).includes(key)); 
+        const removedKeys = currentPageKeys.filter((key: any) => !e.selectedRowKeys.includes(k => k.toString().includes(key))); 
         this.deselectRecordAndUpdateSelectionMapAccrossPages(removedKeys);
         this.selectCurrentRecordAndSetInHeader(e.selectedRowsData, dataGrid);
     
@@ -662,6 +660,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                                     this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
                                     const datagrid = this.dataGrid.getGridInstance();
                                     this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
+									this.dataGrid.updateGridCurrentStateMetaData(datagrid);
                                     this.domain.originalGridData = data.itemMasterList;
                                     this.domain.currentGridResults =  this.domain.originalGridData;
                                     for (let item of this.domain.originalGridData) {
@@ -997,7 +996,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
 		return {
-			"isListGrid": true,
+			"isListGrid": false,
 			"dataSource": this.customStore,
 			"gridContainer": this.gridContainer,
 			"gridHelper": this.gridHelper,
