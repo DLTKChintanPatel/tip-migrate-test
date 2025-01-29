@@ -744,6 +744,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     deleteTasks(): void {
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
+        this.dmRecordLocked = true;
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         for (let dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
@@ -763,6 +765,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             let selectedRowsCopy = lodash.cloneDeep(selectedRows);
 
             if (selectedRowsCopy.length > 0) {
+                super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
+                this.dmRecordLocked = true;
                 let request: GTaskPlanUpdateDTO = {
                     "businessUnit": this.userData.businessUnit,
                     "sn":           this.domain.dmData.dmRecord.dmsn,
