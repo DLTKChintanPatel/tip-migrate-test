@@ -497,14 +497,15 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
                 const rowsToSelectKeys = currentPageData
                 .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
-                .map(row => row.data.amsn.toString); 
+                .map(row => row.data.amsn.toString()); 
 
 				setTimeout(() => { 
                     if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
                         e.component.selectRowsByIndexes(rowsToSelectKeys);
                         this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
                     }else{				
-					    this.auditListGridComponent.selectGridCurrentPageRowsByKey([this.domain.gridStateInfo.selectedHeaderRow.rowKey], false, false);
+						const selectedHeaderRowKey = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.selectedHeaderRowPageIndex)[this.domain.gridStateInfo.selectedHeaderRowIndex].amsn.toString();
+					    this.auditListGridComponent.selectGridCurrentPageRowsByKey([selectedHeaderRowKey], false, false);
                     }    	
 				}, 1000);
 			}
