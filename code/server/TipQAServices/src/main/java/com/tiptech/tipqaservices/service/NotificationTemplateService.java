@@ -1477,7 +1477,7 @@ public class NotificationTemplateService {
                                          String comments, boolean escalation, String toId, String ccLoginId,
                                          boolean forApprovalRow, Set<String> notifiedLogins) throws Exception {
         if (dmRecord == null) {
-            return true;
+            return false;
         }
         if (notifiedLogins == null) {
             notifiedLogins = new HashSet<>();
