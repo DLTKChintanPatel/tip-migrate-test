@@ -238,11 +238,11 @@ public class GDmVendorRelService {
 
                 dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
                         dmDocument.getBusinessUnit(), dmDocument.getDmsn());
-                Set<String> ignoreLoginIds = new HashSet<>();
+                Set<String> notifiedLogins = new HashSet<>();
                 for (DmNotifications dmNotification : dmNotificationsList) {
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmNotification.getApprovalGroup(), "", false, ignoreLoginIds);
+                            dmNotification.getApprovalGroup(), "", false, notifiedLogins);
                 }
             }
         }
