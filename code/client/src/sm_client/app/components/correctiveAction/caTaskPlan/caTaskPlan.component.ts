@@ -895,6 +895,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.warningMessage = this.vari[0].RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID;
 			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else if (row) {
+			this.lockCaRecord(this.caRecord.casn);
 			row.isTaskCompleting = !row.dateVerified ? true : false;
 			row.isTaskReopening = row.dateVerified ? true : false;
 			this.isModified = true;
@@ -903,6 +904,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
     deleteTasks(): void {
+		this.lockCaRecord(this.caRecord.casn);
         let dataGrid = this.caTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         for ( var dataIndex = 0; dataIndex < selectedRows.length; dataIndex++ ) {

@@ -1239,6 +1239,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     deleteTasks(): void {
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+            super.lockNc(this.ncRecord.ncsn);
+        }
         let dataGrid = this.ncTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         for (let dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {

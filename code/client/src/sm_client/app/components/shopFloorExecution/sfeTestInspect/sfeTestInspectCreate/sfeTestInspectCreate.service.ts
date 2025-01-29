@@ -252,7 +252,7 @@ export class SfeTestInspectCreateService {
                 },
                 "caption":      'Defect Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.defectCode;
+                    $(container)[0].innerText = options.data.defectCode;
                 }
             }, {
                 "alignment": "center",
@@ -264,7 +264,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'refDesignator',
                 "caption":      'Ref Designator',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentRefDesigValidate === 'D' ? false : true,
             }, {
@@ -272,7 +272,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'partNumber',
                 "caption":      'Part Number',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentValidate === 'D' ? false : true,
             }, {
@@ -300,7 +300,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'serialNumber',
                 "caption":      'Serial Number',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentSnValidate === 'D' ? false : true,
             }, {
@@ -308,7 +308,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'lotCode',
                 "caption":      'Lot Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentLotValidate === 'D' ? false : true,
             }, {
@@ -316,7 +316,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'heatCode',
                 "caption":      'Heat Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentHeatValidate === 'D' ? false : true,
             }, {
@@ -324,9 +324,18 @@ export class SfeTestInspectCreateService {
                 "dataField":    'dateCode',
                 "caption":      'Date Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'supplier',
+                "caption":      'Supplier',
+                "calculateCellValue":  (data) => {
+                    return (data.supplier) ? data.supplier.toUpperCase() : "";
+                },
+                "visible": dataObject.snSetup.componentValidate === 'D' ? false : true
             }
         ];
     }

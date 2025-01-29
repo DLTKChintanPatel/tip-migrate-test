@@ -534,6 +534,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     deleteTasks() {
+        this.lockApqRecord(this.apqRecord.apqsn);
         let dataGrid = this.apqTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         selectedRows.forEach(row => {
@@ -567,6 +568,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     clickComplete() {
         let row = this.getSelectedRow();
         if (row && this.isOkToCompleteTask(row)) {
+            this.lockApqRecord(this.apqRecord.apqsn);
             row.taskReopening = row.taskComplete;
             row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
             this.triggerTaskPlanSave();
@@ -576,6 +578,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     clickApproveDisapprove() {
         let row = this.getSelectedRow();
         if (row) {
+            this.lockApqRecord(this.apqRecord.apqsn);
             if (isNullOrEmpty(row.approvedBy)) {
                 row.approvedBy = this.userData.loginId;
                 row.dateApproved = this.getCurrentDatetime();

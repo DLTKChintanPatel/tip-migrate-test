@@ -242,8 +242,7 @@ public class GDmVendorRelService {
                 for (DmNotifications dmNotification : dmNotificationsList) {
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmNotification.getApprovalGroup(), "", false);
-                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                            dmNotification.getApprovalGroup(), "", false, notifiedLogins);
                 }
             }
         }
