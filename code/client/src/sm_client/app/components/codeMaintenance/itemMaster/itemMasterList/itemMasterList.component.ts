@@ -239,9 +239,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             e.component.endUpdate();
            
         };
-        const superOnSelectionChanged = this.gridConfig.onSelectionChanged;
+
         this.gridConfig.onSelectionChanged = (e) => {
-            // superOnSelectionChanged(e);
             this.onSelectionChangedHandler(e);
             e.component.option('pager.infoText', 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})');
         } 
@@ -421,8 +420,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 				setTimeout(() => { 
                     if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
                         this.dataGrid.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
-                    }else{			
-					    this.dataGrid.selectGridCurrentPageRowsByKey([this.domain.gridStateInfo.selectedHeaderRow.rowKey], false, false);
+                    }else{	
+						const selectedHeaderRowKey = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.selectedHeaderRowPageIndex)[this.domain.gridStateInfo.selectedHeaderRowIndex].partNumber;
+					    this.dataGrid.selectGridCurrentPageRowsByKey([selectedHeaderRowKey], false, false);
                     }    	
 				}, 1000);
 			}
