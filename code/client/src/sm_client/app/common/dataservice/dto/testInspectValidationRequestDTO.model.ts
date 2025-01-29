@@ -23,4 +23,5 @@ export interface TestInspectValidationRequestDTO {
     planNumber?: number;
     planRevision?: number;
     goperationHistPk?: number;
+    isMultipleDefect?: boolean;
 }

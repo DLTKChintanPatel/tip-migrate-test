@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -59,6 +60,7 @@ import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
@@ -216,6 +218,9 @@ public class NotificationTemplateService {
 
     @Autowired
     TmPersonnelDAO tmPersonnelDAO;
+
+    @Autowired
+    DMDocumentDAO dmDocumentDAO;
 
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
@@ -1447,14 +1452,16 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean forApprovalRow) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean forApprovalRow,
+                                         Set<String> notifiedLogins) {
         boolean res = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId, forApprovalRow);
+            res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId,
+                    forApprovalRow, notifiedLogins);
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
@@ -1467,157 +1474,203 @@ public class NotificationTemplateService {
     }
 
     public boolean writeEmailRecordForDm(Session session, DmDocument dmRecord, String templateDescription,
-                                         String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean forApprovalRow) throws Exception {
-        boolean result = false;
-        if (dmRecord != null) {
-            if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification " +
-                 "Template";
-            }
-            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, dmRecord.getBusinessUnit(), "CRONS", "EMAIL",
-                    "CRONS");
-            TEmailOptions emailOptions = new TEmailOptions();
-            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-            }
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(dmRecord.getBusinessUnit());
+                                         String comments, boolean escalation, String toId, String ccLoginId,
+                                         boolean forApprovalRow, Set<String> notifiedLogins) throws Exception {
+        if (dmRecord == null) {
+            return false;
+        }
+        if (notifiedLogins == null) {
+            notifiedLogins = new HashSet<>();
+        }
+        if (isNullorEmpty(templateDescription)) {
+            templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification Template";
+        }
 
-            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
-                    templateDescription, "DM", businessUnitList);
-            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
-            if (notificationTemplateDb != null) {
-                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
-            } else {
-                notificationTemplate.setBusinessUnit(dmRecord.getBusinessUnit());
-                notificationTemplate.setContent("");
-                notificationTemplate.setContentText("");
-                notificationTemplate.setFromEmail("SMTP_USERNAME");
-                notificationTemplate.setModuleType("DM");
-                notificationTemplate.setSubject(escalation ? "DM Escalation" : "DM Notification");
-                notificationTemplate.setDescription("Template Not Found");
-            }
+        GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                templateDescription, "DM", List.of(dmRecord.getBusinessUnit()));
+        GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+        if (notificationTemplateDb != null) {
+            BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+        } else {
+            notificationTemplate.setBusinessUnit(dmRecord.getBusinessUnit());
+            notificationTemplate.setContent("");
+            notificationTemplate.setContentText("");
+            notificationTemplate.setFromEmail("SMTP_USERNAME");
+            notificationTemplate.setModuleType("DM");
+            notificationTemplate.setSubject(escalation ? "DM Escalation" : "DM Notification");
+            notificationTemplate.setDescription("Template Not Found");
+        }
 
-            Map<String, String> emailByLogin = new HashMap<>();
-            Map<String, String> nameByLogin = new HashMap<>();
-            Set<String> primaryLogins = new HashSet<>();
-            Set<String> ccLogins = new HashSet<>();
+        Map<String, String> emailByLogin = new HashMap<>();
+        Map<String, String> nameByLogin = new HashMap<>();
+        Set<String> primaryLogins = new HashSet<>();
+        Set<String> ccLogins = new HashSet<>();
 
-            if (StringHelper.isNullorEmpty(toId)) {
-                toId = dmRecord.getWhoResp();
-            }
-            String rtype = "U";
-            if (TipUtils.isApprovalGroup(toId)) {
-                approvalGroupLogins(session, toId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
-                        nameByLogin, 0, false, MODULE_NAME.DM, false, forApprovalRow);
-                rtype = "G";
-            } else {
-                AcIds acIds = businessUnitDAO.getAcIds(session, toId);
-                if (acIds != null && "T".equals(acIds.getReceiveDmEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
-                    primaryLogins.add(toId);
-                    emailByLogin.put(toId, acIds.getEmail());
-                    String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
-                    nameByLogin.put(toId, fullName);
+        if (StringHelper.isNullorEmpty(toId)) {
+            toId = dmRecord.getWhoResp();
+        }
+        String rtype = "U";
+        if (TipUtils.isApprovalGroup(toId)) {
+            approvalGroupLogins(session, toId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
+                    nameByLogin, 0, false, MODULE_NAME.DM, false, forApprovalRow);
+            rtype = "G";
+        } else {
+            AcIds acIds = businessUnitDAO.getAcIds(session, toId);
+            if (acIds != null && "T".equals(acIds.getReceiveDmEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
+                primaryLogins.add(toId);
+                emailByLogin.put(toId, acIds.getEmail());
+                String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                nameByLogin.put(toId, fullName);
 
-                    if (escalation && !updateCCForEscalation(session, ccLogins, dmRecord.getWhoResp(), toId,
-                            dmRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.DM)) {
-                        return true;
-                    }
-                }
-            }
-
-            if (StringUtils.isNotEmpty(ccLoginId)) {
-                if (TipUtils.isApprovalGroup(ccLoginId)) {
-                    approvalGroupLogins(session, ccLoginId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins,
-                            emailByLogin, nameByLogin, 0, true, MODULE_NAME.DM);
-                } else {
-                    AcIds acIds = businessUnitDAO.getAcIds(session, ccLoginId);
-                    if (acIds != null && "T".equals(acIds.getReceiveDmEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
-                        ccLogins.add(ccLoginId);
-                        emailByLogin.put(ccLoginId, acIds.getEmail());
-                        String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
-                        nameByLogin.put(ccLoginId, fullName);
-                    }
-                }
-            }
-
-            ccLogins.removeAll(primaryLogins);
-
-            String userLogin = "";
-            try {
-                userLogin = userInfo.getLoginId();
-            } catch (Exception e) {
-                // will arrive here if coming from cron job, as there is no userInfo object
-            }
-            primaryLogins.remove(userLogin);
-            ccLogins.remove(userLogin);
-
-//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-//                primaryLogins.addAll(ccLogins);
-//                ccLogins.removeAll(ccLogins);
-//            }
-
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
-                primaryLogins.add(userLogin);
-            }
-
-            if (!primaryLogins.isEmpty()) {
-                populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
-
-                //removing inactive logins from primary logins
-                processInactiveLoginsForShowingLog("DM", primaryLogins, true, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
-                if (primaryLogins.isEmpty()) {
+                if (escalation && !updateCCForEscalation(session, ccLogins, dmRecord.getWhoResp(), toId,
+                        dmRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.DM)) {
                     return true;
                 }
-
-                //removing inactive logins from cc logins
-                processInactiveLoginsForShowingLog("DM", ccLogins, false, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
-
-                String sep = System.lineSeparator();
-                String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
-                if (primlog.length() > 200) {
-                    primlog = primlog.substring(0, 197) + "...";
-                }
-                String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
-                if (cclog.length() > 1000) {
-                    cclog = cclog.substring(0, 997) + "...";
-                }
-
-                List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(
-                        Collectors.toList());
-                List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
-                final int limit = 255;
-                StringBuilder sb1 = new StringBuilder(limit);
-                StringBuilder sb2 = new StringBuilder(limit);
-                boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
-
-                String toEmails1 = sb1.toString();
-                String toEmails2 = sb2.toString();
-
-                sb1.setLength(0);
-                sb2.setLength(0);
-                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
-
-                String ccEmails1 = sb1.toString();
-                String ccEmails2 = sb2.toString();
-
-                Date today = dateUtils.getCurrentUTCDate();
-
-                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, dmRecord.getWhoResp(), rtype, primlog,
-                        cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
-
-                sendEmailAndInsertLogEmail(emailMsg, today,
-                        getEmailErrorTextHeader(templateDescription, "Document Management",
-                                String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
-                        getEmailSuccessfulMessage(templateDescription, "Document Management",
-                                String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()), emailOptions);
-
-                result = allFit && allFitCc;
             }
         }
-        session.flush();
-        return result;
+
+        if (StringUtils.isNotEmpty(ccLoginId)) {
+            if (TipUtils.isApprovalGroup(ccLoginId)) {
+                approvalGroupLogins(session, ccLoginId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins,
+                        emailByLogin, nameByLogin, 0, true, MODULE_NAME.DM);
+            } else {
+                AcIds acIds = businessUnitDAO.getAcIds(session, ccLoginId);
+                if (acIds != null && "T".equals(acIds.getReceiveDmEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
+                    ccLogins.add(ccLoginId);
+                    emailByLogin.put(ccLoginId, acIds.getEmail());
+                    String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                    nameByLogin.put(ccLoginId, fullName);
+                }
+            }
+        }
+
+        ccLogins.removeAll(primaryLogins);
+
+        String userLogin = "";
+        try {
+            userLogin = userInfo.getLoginId();
+        } catch (Exception e) {
+            // will arrive here if coming from cron job, as there is no userInfo object
+        }
+        primaryLogins.remove(userLogin);
+        primaryLogins.removeAll(notifiedLogins);
+        ccLogins.remove(userLogin);
+        ccLogins.removeAll(notifiedLogins);
+
+        if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+            primaryLogins.add(userLogin);
+        }
+
+        notifiedLogins.addAll(primaryLogins);
+        notifiedLogins.addAll(ccLogins);
+
+        return sendDmEmail(session, notificationTemplate, templateDescription, escalation, dmRecord,
+                this.getEmailOptions(session, dmRecord.getBusinessUnit()), rtype, comments, primaryLogins, ccLogins, emailByLogin);
+    }
+
+    boolean sendDmEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+                        boolean escalation, DmDocument dmRecord, TEmailOptions emailOptions, String rtype,
+                        String comments, Set<String> primaryLogins, Set<String> ccLogins,
+                        Map<String, String> emailByLogin) throws ExecutionException, InterruptedException {
+
+        if (primaryLogins.isEmpty()) {
+            return true;
+        }
+        populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
+
+        //removing inactive logins from primary logins
+        processInactiveLoginsForShowingLog("DM", primaryLogins, true, escalation,
+                dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
+        if (primaryLogins.isEmpty()) {
+            return true;
+        }
+
+        //removing inactive logins from cc logins
+        processInactiveLoginsForShowingLog("DM", ccLogins, false, escalation,
+                dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
+
+        String sep = System.lineSeparator();
+        String primlog = StringHelper.getConcatenatedString(new ArrayList<>(primaryLogins), sep);
+        if (primlog.length() > 200) {
+            primlog = primlog.substring(0, 197) + "...";
+        }
+        String cclog = StringHelper.getConcatenatedString(new ArrayList<>(ccLogins), sep);
+        if (cclog.length() > 1000) {
+            cclog = cclog.substring(0, 997) + "...";
+        }
+
+        List<String> toEmails = primaryLogins.stream().map(emailByLogin::get).toList();
+        List<String> ccEmails = ccLogins.stream().map(emailByLogin::get).toList();
+        final int limit = 255;
+        StringBuilder sb1 = new StringBuilder(limit);
+        StringBuilder sb2 = new StringBuilder(limit);
+        boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
+
+        String toEmails1 = sb1.toString();
+        String toEmails2 = sb2.toString();
+
+        sb1.setLength(0);
+        sb2.setLength(0);
+        boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
+
+        String ccEmails1 = sb1.toString();
+        String ccEmails2 = sb2.toString();
+
+        Date today = dateUtils.getCurrentUTCDate();
+
+        GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, dmRecord.getWhoResp(), rtype, primlog,
+                cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+
+        sendEmailAndInsertLogEmail(session, emailMsg, today,
+                getEmailErrorTextHeader(templateDescription, "Document Management",
+                        String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                getEmailSuccessfulMessage(templateDescription, "Document Management",
+                        String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                emailOptions);
+
+        return allFit && allFitCc;
+    }
+
+    @Transactional
+    public boolean sendDmSubscriptionEmailsWhileProcessing(DmDocument dmRecord, String comments, Set<String> notifiedLogins) throws Exception {
+        if (notifiedLogins == null) {
+            notifiedLogins = new HashSet<>();
+        }
+        Session session = sessionFactory.getCurrentSession();
+        String templateDescription = "Default DM Notification Template";
+        GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+        GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                templateDescription, "DM", List.of(dmRecord.getBusinessUnit()));
+        if (notificationTemplateDb != null) {
+            BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+        } else {
+            subscriberNotificationTemplate.setBusinessUnit(dmRecord.getBusinessUnit());
+            subscriberNotificationTemplate.setContent("");
+            subscriberNotificationTemplate.setContentText("");
+            subscriberNotificationTemplate.setFromEmail("SMTP_USERNAME");
+            subscriberNotificationTemplate.setModuleType("DM");
+            subscriberNotificationTemplate.setSubject("DM Notification");
+            subscriberNotificationTemplate.setDescription("Template Not Found");
+        }
+        subscriberNotificationTemplate.setContentText(subscriberNotificationTemplate.getContentText() +
+                "<br><br>Note: You are receiving this message as part of the subscription.");
+        Set<String> subscriberLogins = new HashSet<>();
+        Map<String, String> subscriberEmailByLogin = new HashMap<>();
+        getDmSubscriptions(session, dmRecord.getDmsn(), dmRecord.getBusinessUnit(), subscriberLogins, subscriberEmailByLogin);
+        subscriberLogins.removeAll(notifiedLogins);
+        subscriberLogins.remove(userInfo.getLoginId());
+        notifiedLogins.addAll(subscriberLogins);
+        return sendDmEmail(session, subscriberNotificationTemplate, templateDescription, false, dmRecord,
+                this.getEmailOptions(session, dmRecord.getBusinessUnit()), "U", comments, subscriberLogins,
+                new HashSet<>(), subscriberEmailByLogin);
+    }
+
+    private void getDmSubscriptions(Session session, long dmsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<DmSubscriptionDTO> subscriptions = dmDocumentDAO.getDmSubscriptionList(dmsn, bu, session);
+        for (DmSubscriptionDTO dto : subscriptions) {
+            subLogins.add(dto.getLoginId());
+            emailByLogin.put(dto.getLoginId(), dto.getEmail());
+        }
     }
 
     public boolean writeEmailRecordForTm(Session session, TmNotificationTemplateFieldsDTO templateFieldsDTO, String templateDescription, List<String> toIds, String subject, boolean escalation) throws Exception {
@@ -2453,52 +2506,6 @@ public class NotificationTemplateService {
         return text;
     }
 
-    public void writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments,
-                                      boolean escalation) throws Exception {
-        if (dmRecord != null) {
-            if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification " +
-                 "Template";
-            }
-
-            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(dmRecord.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
-            TEmailOptions emailOptions = new TEmailOptions();
-            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-            }
-
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(dmRecord.getBusinessUnit());
-            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(
-                    templateDescription, "DM", businessUnitList);
-            populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
-
-            String userLogin = "";
-            try {
-                userLogin = userInfo.getLoginId();
-            } catch (Exception e) {
-                // will arrive here if coming from cron job, as there is no userInfo object
-            }
-
-            String whoResp = dmRecord.getWhoResp();
-            if (!userLogin.equals(whoResp)) {
-                AcIds acIds = businessUnitDAO.getAcIds(whoResp);
-                if (acIds != null && "T".equals(acIds.getReceiveDmEmail())) {
-                    Date today = dateUtils.getCurrentUTCDate();
-                    List<String> toEmails = new ArrayList<>();
-                    toEmails.add(acIds.getEmail());
-                    GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
-
-                    sendEmailAndInsertLogEmail(emailMsg, today,
-                            getEmailErrorTextHeader(templateDescription, "Document Management",
-                                    String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
-                            getEmailSuccessfulMessage(templateDescription, "Document Management",
-                                    String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()), emailOptions);
-                }
-            }
-        }
-    }
-
     public void populateTemplateFieldsForDM(GNotificationTemplate template, DmDocument dmRecord, String comments,
                                             TEmailOptions emailOptions) {
         template.setContentText(
@@ -2978,7 +2985,8 @@ public class NotificationTemplateService {
                     response = false;
                     showErrorLogForInactiveApprovalGroups("DM", toId, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), "G");
                 } else {
-                    response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "", false);
+                    response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId,
+                            "", false, null);
                 }
             } else {
                 emailResponse.setSupervisorNotFound(true);
