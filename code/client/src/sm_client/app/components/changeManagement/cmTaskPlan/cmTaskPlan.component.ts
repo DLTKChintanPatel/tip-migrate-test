@@ -413,6 +413,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     deleteTasks(): void {
+        this.lockCmRecord(this.cmRecord.cmsn);
         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         selectedRows.forEach(row => {
@@ -428,6 +429,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             let msg: string = row.taskComplete == 'F' ? 'COMPLETE_TASK_CONFIRM' : 'REOPEN_TASK_CONFIRM';
             this.showMessageBox(msg, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.lockCmRecord(this.cmRecord.cmsn);
                     row.taskReopening = row.taskComplete;
                     row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
                     this.triggerTaskPlanSave();

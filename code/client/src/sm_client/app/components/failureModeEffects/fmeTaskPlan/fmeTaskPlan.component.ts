@@ -222,52 +222,24 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 if (limitLengthFields.indexOf(e.dataField) != -1) {
                     e.editorOptions.maxLength = 255;
                 }
-                if (e.dataField == "severity") {
-                    e.editorOptions.onValueChanged = ( args ) => {
-                        e.row.data.severity = args.value;
-                        this.updateRpn(e.row.data);
+                let dataFields = [
+                    "severity", "occurrence", "detection", "reEvalSeverity", "reEvalOccurrence", 
+                    "reEvalDetection", "dateActionDue", "klass"
+                ];
+                if(dataFields.indexOf(e.dataField) != -1) {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data[e.dataField] = args.value;
                         this.lockFmeRecord(this.fmeRecord.fmesn);
-                    };
-                } else if (e.dataField == "occurrence") {
-                    e.editorOptions.onValueChanged = ( args ) => {
-                        e.row.data.occurrence = args.value;
-                        this.updateRpn(e.row.data);
-                        this.lockFmeRecord(this.fmeRecord.fmesn);
-                    };
-                } else if (e.dataField == "detection") {
-                    e.editorOptions.onValueChanged = ( args ) => {
-                        e.row.data.detection = args.value;
-                        this.updateRpn(e.row.data);
-                        this.lockFmeRecord(this.fmeRecord.fmesn);
-                    };
-                } else if (e.dataField == "reEvalSeverity") {
-                    e.editorOptions.onValueChanged = ( args ) => {
-                        e.row.data.reEvalSeverity = args.value;
-                        this.updateReEvalRpn(e.row.data);
-                        this.lockFmeRecord(this.fmeRecord.fmesn);
-                    };
-                } else if (e.dataField == "reEvalOccurrence") {
-                    e.editorOptions.onValueChanged = ( args ) => {
-                        e.row.data.reEvalOccurrence = args.value;
-                        this.updateReEvalRpn(e.row.data);
-                        this.lockFmeRecord(this.fmeRecord.fmesn);
-                    };
-                } else if (e.dataField == "reEvalDetection") {
-                    e.editorOptions.onValueChanged = ( args ) => {
-                        e.row.data.reEvalDetection = args.value;
-                        this.updateReEvalRpn(e.row.data);
-                        this.lockFmeRecord(this.fmeRecord.fmesn);
-                    };
-                } else if (e.dataField == "dateActionDue") {
-                    e.editorOptions.onValueChanged = ( args ) => {
-                        if (!this.isScreenReadOnly() && e.row.data.dateActionDue && this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate == 'T') {
-                            if (!args.value) {
-                                e.row.data.assignTo = null;
-                                this.clearEscalation(e.row.data);
-                            }
+                        if(["dataActionDue", "klass"].indexOf(e.dataField) == -1) {
+                            this.updateRpn(e.row.data);
                         }
-                        e.row.data.dateActionDue = args.value;
-                    };
+                        if (e.dataField == "dateActionDue" && !this.isScreenReadOnly() && 
+                            e.row.data.dateActionDue && this.domain.getFmeType() && 
+                            this.domain.getFmeType().reqTaskActionDueDate == 'T' && !args.value) {
+                            e.row.data.assignTo = null;
+                            this.clearEscalation(e.row.data);
+                        }
+                    }
                 }
             }
 
@@ -326,7 +298,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
-            this.isModified = true;
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
                 let params: NcBaseDTO = {
                     "loginId": e.newData.assignTo,
@@ -348,11 +319,15 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         } else {
                             e.key.assignTo = e.newData.assignTo;
                             this.isModified = true;
+                            this.lockFmeRecord(this.fmeRecord.fmesn);
                             return Promise.resolve(false);
                         }
                     }).catch(() => {
                         return Promise.resolve(true);
                     })
+            } else {
+                this.isModified = true;
+                this.lockFmeRecord(this.fmeRecord.fmesn);
             }
         };
         gridConfig.customizeColumns = (columns) => {
@@ -572,6 +547,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     clickDelete() {
         this.showMessageBox('DO_YOU_WISH_TO_DELETE_THIS_TASK_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.lockFmeRecord(this.fmeRecord.fmesn);
                 this.deleteTask();
             }
         });
@@ -609,6 +585,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             }
             promise.then(success => {
                 if (success) {
+                    this.lockFmeRecord(this.fmeRecord.fmesn);
                     row.taskReopening = row.taskComplete;
                     row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
                     this.saveTaskPlans();
@@ -1252,6 +1229,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {
         this.isModified = true;
+        this.lockFmeRecord(this.fmeRecord.fmesn);
         let datagrid = this.fmeTaskPlanGridComponent.getGridInstance();
         let key = datagrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
         if (rows && rows[0]) {
@@ -1376,6 +1354,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     taskPlanDrilldownAssignedTo(drilldownValue: string): void {
         this.viewInfoDrilldown(drilldownValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    onKeyPressValueChanged(options, event): void {
+        this.lockFmeRecord(this.fmeRecord.fmesn);
+        options.setValue(event.value);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
