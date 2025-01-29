@@ -419,6 +419,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.gridStateInfo.pageData = new Map<number, any[]>();
         this.domain.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
         this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
+		this.domain.gridStateInfo.allSelectedRows = [];
        }
        this.domain.loadOptions = {};
        this.navToTab('app.itemmaster.itemmasterlist');

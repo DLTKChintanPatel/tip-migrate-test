@@ -225,7 +225,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
        
         const superOnSelectionChanged = this.gridConfig.onSelectionChanged;
         this.gridConfig.onSelectionChanged = (e) => {
-            superOnSelectionChanged(e);
+            // superOnSelectionChanged(e);
             $log.info('onSelectionChanged', e);
             console.log("OnSelectionChanged", e);
             this.onSelectionChangedHandler(e);
@@ -495,17 +495,17 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
                 .map((entry) => entry.rowData.amsn.toString());
 
-                const rowsToSelectIndexes = currentPageData
+                const rowsToSelectKeys = currentPageData
                 .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
-                .map(row => row.rowIndex); 
+                .map(row => row.data.amsn.toString()); 
 
 				setTimeout(() => { 
-                    if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
-                        e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                        this.auditListGridComponent.selectGridCurrentPageRowsByIndex(rowsToSelectIndexes, true, false);
-                    }else{
-                        e.component.selectRowsByIndexes([this.domain.gridStateInfo.selectedHeaderRowIndex]);				
-					    this.auditListGridComponent.selectGridCurrentPageRowsByIndex([this.domain.gridStateInfo.selectedHeaderRowIndex], false, false);
+                    if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+                        e.component.selectRowsByIndexes(rowsToSelectKeys);
+                        this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
+                    }else{				
+						const selectedHeaderRowKey = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.selectedHeaderRowPageIndex)[this.domain.gridStateInfo.selectedHeaderRowIndex].amsn.toString();
+					    this.auditListGridComponent.selectGridCurrentPageRowsByKey([selectedHeaderRowKey], false, false);
                     }    	
 				}, 1000);
 			}
@@ -517,15 +517,16 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
                .map((entry) => entry.rowData.amsn.toString());
 
-                const rowsToSelectIndexes = currentPageData
+                const rowsToSelectKeys = currentPageData
                 .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
-                .map(row => row.rowIndex);
+                .map(row => row.data.amsn.toString());
 				setTimeout(() => {
-                    if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
-                        e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                        this.auditListGridComponent.selectGridCurrentPageRowsByIndex(rowsToSelectIndexes, true, false);
+                    if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+                        this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
                     }else{
-                        this.auditListGridComponent.selectGridCurrentPageRowsByIndex([0], false, false);
+						const key = this.domain.gridStateInfo.pageData.has(0) && !listNullOrEmpty(this.domain.gridStateInfo.pageData.get(0)) 
+							? this.domain.gridStateInfo.pageData.get(0)[0].amsn : 0;
+                        this.auditListGridComponent.selectGridCurrentPageRowsByKey([key], false, false);
                         this.buildAdditionalGridColumns();
                     }	
 				}, 20);
@@ -538,12 +539,11 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
             .map((entry) => entry.rowData.amsn.toString());
 
-            const rowsToSelectIndexes = currentPageData
+            const rowsToSelectKeys = currentPageData
                 .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
-                .map(row => row.rowIndex); 
-            if(rowsToSelectIndexes.length > 0 && selectedPartNums.length > 1){
-                e.component.selectRowsByIndexes(rowsToSelectIndexes);
-                this.auditListGridComponent.selectGridCurrentPageRowsByIndex(rowsToSelectIndexes, true, false);
+                .map(row => row.data.amsn.toString()); 
+            if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+                this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
             }
             
         }
@@ -556,6 +556,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.domain.gridStateInfo.pageData = new Map<number, any[]>();
             this.domain.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
             this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
+			this.domain.gridStateInfo.allSelectedRows = [];
         }
         this.domain.loadOptions = {};
         this.listQueryInitiated = true;
