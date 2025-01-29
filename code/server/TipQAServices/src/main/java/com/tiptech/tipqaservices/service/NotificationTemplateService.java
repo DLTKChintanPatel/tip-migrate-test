@@ -1453,7 +1453,7 @@ public class NotificationTemplateService {
     @Transactional
     public boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId, boolean forApprovalRow,
-                                         Set<String> ignoreLoginIds) {
+                                         Set<String> notifiedLogins) {
         boolean res = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1461,7 +1461,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                    forApprovalRow, ignoreLoginIds);
+                    forApprovalRow, notifiedLogins);
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
@@ -1475,12 +1475,12 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForDm(Session session, DmDocument dmRecord, String templateDescription,
                                          String comments, boolean escalation, String toId, String ccLoginId,
-                                         boolean forApprovalRow, Set<String> ignoreLoginIds) throws Exception {
+                                         boolean forApprovalRow, Set<String> notifiedLogins) throws Exception {
         if (dmRecord == null) {
             return true;
         }
-        if (ignoreLoginIds == null) {
-            ignoreLoginIds = new HashSet<>();
+        if (notifiedLogins == null) {
+            notifiedLogins = new HashSet<>();
         }
         if (isNullorEmpty(templateDescription)) {
             templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification Template";
@@ -1553,16 +1553,16 @@ public class NotificationTemplateService {
             // will arrive here if coming from cron job, as there is no userInfo object
         }
         primaryLogins.remove(userLogin);
-        primaryLogins.removeAll(ignoreLoginIds);
+        primaryLogins.removeAll(notifiedLogins);
         ccLogins.remove(userLogin);
-        ccLogins.removeAll(ignoreLoginIds);
+        ccLogins.removeAll(notifiedLogins);
 
         if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
             primaryLogins.add(userLogin);
         }
 
-        ignoreLoginIds.addAll(primaryLogins);
-        ignoreLoginIds.addAll(ccLogins);
+        notifiedLogins.addAll(primaryLogins);
+        notifiedLogins.addAll(ccLogins);
 
         return sendDmEmail(session, notificationTemplate, templateDescription, escalation, dmRecord,
                 this.getEmailOptions(session, dmRecord.getBusinessUnit()), rtype, comments, primaryLogins, ccLogins, emailByLogin);
@@ -1632,9 +1632,9 @@ public class NotificationTemplateService {
     }
 
     @Transactional
-    public boolean sendDmSubscriptionEmailsWhileProcessing(DmDocument dmRecord, String comments, Set<String> ignoreLoginIds) throws Exception {
-        if (ignoreLoginIds == null) {
-            ignoreLoginIds = new HashSet<>();
+    public boolean sendDmSubscriptionEmailsWhileProcessing(DmDocument dmRecord, String comments, Set<String> notifiedLogins) throws Exception {
+        if (notifiedLogins == null) {
+            notifiedLogins = new HashSet<>();
         }
         Session session = sessionFactory.getCurrentSession();
         String templateDescription = "Default DM Notification Template";
@@ -1657,9 +1657,9 @@ public class NotificationTemplateService {
         Set<String> subscriberLogins = new HashSet<>();
         Map<String, String> subscriberEmailByLogin = new HashMap<>();
         getDmSubscriptions(session, dmRecord.getDmsn(), dmRecord.getBusinessUnit(), subscriberLogins, subscriberEmailByLogin);
-        subscriberLogins.removeAll(ignoreLoginIds);
+        subscriberLogins.removeAll(notifiedLogins);
         subscriberLogins.remove(userInfo.getLoginId());
-        ignoreLoginIds.addAll(subscriberLogins);
+        notifiedLogins.addAll(subscriberLogins);
         return sendDmEmail(session, subscriberNotificationTemplate, templateDescription, false, dmRecord,
                 this.getEmailOptions(session, dmRecord.getBusinessUnit()), "U", comments, subscriberLogins,
                 new HashSet<>(), subscriberEmailByLogin);
