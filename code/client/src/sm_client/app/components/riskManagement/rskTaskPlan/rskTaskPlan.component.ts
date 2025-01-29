@@ -226,30 +226,16 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     e.editorOptions.maxLength = 255;
                 }
 
-                if (e.dataField == "severity") {
+                let dataFields = ["ptAreasOfImp", "severity", "likelihood", "reEvalSeverity", 
+                    "reEvalLikelihood", "dateActionDue", "dateExtended"]
+                if(dataFields.indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.severity = args.value;
-                        this.updateRiskRatio(e.row.data);
+                        e.row.data[e.dataField] = args.value;
+                        if(["ptAreasOfImp", "dateActionDue", "dateExtended"].indexOf(e.dataField) != -1) {
+                            this.updateReEvalRiskRatio(e.row.data);
+                        }
                         this.lockRskRecord(this.rskRecord.rsksn);
-                    };
-                } else if (e.dataField == "likelihood") {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.likelihood = args.value;
-                        this.updateRiskRatio(e.row.data);
-                        this.lockRskRecord(this.rskRecord.rsksn);
-                    };
-                } else if (e.dataField == "reEvalSeverity") {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.reEvalSeverity = args.value;
-                        this.updateReEvalRiskRatio(e.row.data);
-                        this.lockRskRecord(this.rskRecord.rsksn);
-                    };
-                } else if (e.dataField == "reEvalLikelihood") {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.reEvalLikelihood = args.value;
-                        this.updateReEvalRiskRatio(e.row.data);
-                        this.lockRskRecord(this.rskRecord.rsksn);
-                    };
+                    }
                 }
             }
 
@@ -643,6 +629,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     deleteTask(): void {
+        this.lockRskRecord(this.rskRecord.rsksn);
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
         let selectedRows: RskTaskPlanDTO[] = dataGrid.getSelectedRowsData();
         selectedRows.forEach(row => {
@@ -675,6 +662,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 }
                 promise.then(success => {
                     if (success) {
+                        this.lockRskRecord(this.rskRecord.rsksn);
                         row.taskReopening = row.taskComplete;
                         row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
                         this.saveTaskPlans();
