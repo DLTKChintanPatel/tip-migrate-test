@@ -179,6 +179,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     }
 
     initGridStateInfo() {
+        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
 		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
 				|| !this.previousState.includes('app.itemmaster') || isObjectNullOrEmpty(this.queryData)) {
 			this.gridStateInfo = {};
@@ -187,6 +188,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
             this.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
             this.gridStateInfo.selectedRowDataAcrossPagesList = [];
 			this.gridStateInfo.allSelectedRows = [];
+            this.gridStateInfo.listQueryInitiated = listQueryInitiated;
 		}
 	}
 
@@ -279,7 +281,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     setCurrentSelectedRecord(currentSelectedRecord: GetItemMasterQueryResponseObject) {
         this.currentSelectedRecord = currentSelectedRecord;
         this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex;
-        this.gridStateInfo.selectedHeaderRowPageIndex = this.currentPageIndex;
+       // this.gridStateInfo.selectedHeaderRowPageIndex = this.currentPageIndex;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
@@ -411,5 +413,13 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
             return [];
         }
     }
+
+    // setNcList(itemMasterList: NcSQMListDTO[]): void {
+    //     this.itemMasterResult = itemMasterList;
+    // }
+    
+    // getNcList(): NcSQMListDTO[] {
+    //     return this.itemMasterResult;
+    // }
 
 }
