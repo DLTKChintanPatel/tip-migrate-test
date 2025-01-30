@@ -57,10 +57,9 @@ public class MigrateSrAttachmentUtil {
             session.beginTransaction();
             StringBuilder sql = getAttachmentCntBeforeMigrationSql();
             NativeQuery query = session.createNativeQuery(sql.toString());
-            return query.list().isEmpty();
+            long value = ((Number) query.uniqueResult()).longValue();
+            return value == 0;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
             return false;
         } finally {
             session.close();
@@ -68,13 +67,6 @@ public class MigrateSrAttachmentUtil {
         }
     }
 
-    /*
-    SELECT * FROM SR_SETUP_HIST ssh
-inner join
-(select * from SQL_UPDATE where UPDATE_FILENAME like '_200327b') su
-on ssh.REVISION_DATE < su.COMPLETED
-where ssh.ATTACHMENT_GRP > 0;
-     */
     private StringBuilder getAttachmentCntBeforeMigrationSql() {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("Select count(*) \n");
@@ -96,8 +88,6 @@ where ssh.ATTACHMENT_GRP > 0;
             long value = ((Number)query.uniqueResult()).longValue();
             return value == 0;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while fetching data", e);
-            e.printStackTrace();
             return false;
         } finally {
             session.close();
@@ -119,8 +109,6 @@ where ssh.ATTACHMENT_GRP > 0;
 
             return value == 0;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while fetching data", e);
-            e.printStackTrace();
             return false;
         } finally {
             if (session != null) {
@@ -147,8 +135,6 @@ where ssh.ATTACHMENT_GRP > 0;
             List<Date> results = query.getResultList();
             return results.isEmpty() ? null : results.get(0);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while fetching script completion date", e);
-            e.printStackTrace();
             return null;
         } finally {
             session.close();
@@ -434,8 +420,6 @@ where ssh.ATTACHMENT_GRP > 0;
             }
             tx.commit();
         } catch (Exception e) {
-            Log.appendLog("Error occurred while processing records", e);
-            e.printStackTrace();
             throw e;
         } finally {
             session.close();
@@ -492,8 +476,7 @@ where ssh.ATTACHMENT_GRP > 0;
             }
             tx.commit();
         } catch (Exception e) {
-            Log.appendLog("Error occurred while updating records", e);
-            e.printStackTrace();
+            throw e;
         } finally {
             session.close();
             sessionFactory.close();
@@ -549,8 +532,6 @@ where ssh.ATTACHMENT_GRP > 0;
             }
             tx.commit();
         } catch (Exception e) {
-            Log.appendLog("Error occurred processing record", e);
-            e.printStackTrace();
             throw e;
         } finally {
             session.close();
@@ -618,8 +599,6 @@ where ssh.ATTACHMENT_GRP > 0;
             }
             return srAttachmentsList;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while processing records", e);
-            e.printStackTrace();
             return new ArrayList<>();
         } finally {
             session.close();
@@ -657,8 +636,7 @@ where ssh.ATTACHMENT_GRP > 0;
                 zNextIdHashMap.put(zNextKey, zNextId);
             }
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
+            throw e;
         } finally {
             session.close();
             sessionFactory.close();
@@ -699,8 +677,6 @@ where ssh.ATTACHMENT_GRP > 0;
             List<Object[]> queryResponse = query.list();
             return setDomainFromQueryResponse(domain, queryResponse);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
             return new ArrayList<>();
         } finally {
             session.close();
@@ -846,41 +822,6 @@ where ssh.ATTACHMENT_GRP > 0;
         return sql;
     }
 
-    private void insertSrGroupToAttachRecord(SrGrpToAttach srGrpToAttach) throws Exception {
-        StringBuilder sql = new StringBuilder();
-        sql.append(" INSERT INTO SR_GRP_TO_ATTACH (ATTACHMENT_GRP, AT_SN, AT_REV, R_STATUS, BUSINESS_UNIT) \n");
-        sql.append(" VALUES (:attachmentGrp, :atSn, :atRev, :rStatus, :businessUnit) \n");
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("attachmentGrp", srGrpToAttach.getAttachmentGrp());
-        query.setParameter("atSn", srGrpToAttach.getAtSn());
-        query.setParameter("atRev", srGrpToAttach.getAtRev());
-        query.setParameter("rStatus", srGrpToAttach.getRStatus());
-        query.setParameter("businessUnit", srGrpToAttach.getBusinessUnit());
-        query.executeUpdate();
-    }
-
-    private void insertSrCritAttachRecord(SrCritAttach srCritAttach) throws Exception {
-        StringBuilder sql = new StringBuilder();
-        sql.append(" INSERT INTO SR_CRIT_ATTACH (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT, BUSINESS_UNIT, STORE_DOC, DMSN, \n");
-        sql.append(" PROPRIETARY, DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) \n");
-        sql.append(" VALUES (:atSn, :atRev, :filename, :storeFile, :attachment, :businessUnit, :storeDoc, :dmsn, :proprietary, :dmsnBusinessUnit, :docRev, :docViewed, :page) \n");
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("atSn", srCritAttach.getAtSn());
-        query.setParameter("atRev", srCritAttach.getAtRev());
-        query.setParameter("filename", srCritAttach.getFilename());
-        query.setParameter("storeFile", srCritAttach.getStoreFile());
-        query.setParameter("attachment", srCritAttach.getAttachment());
-        query.setParameter("businessUnit", srCritAttach.getBusinessUnit());
-        query.setParameter("storeDoc", srCritAttach.getStoreDoc());
-        query.setParameter("dmsn", srCritAttach.getDmsn());
-        query.setParameter("proprietary", srCritAttach.getProprietary());
-        query.setParameter("dmsnBusinessUnit", srCritAttach.getDmsnBusinessUnit());
-        query.setParameter("docRev", srCritAttach.getDocRev());
-        query.setParameter("docViewed", srCritAttach.getDocViewed());
-        query.setParameter("page", srCritAttach.getPage());
-        query.executeUpdate();
-    }
-
     private void updateGVendorRecord(GVendor gVendor) throws Exception {
         StringBuilder sql = new StringBuilder();
         sql.append("UPDATE G_VENDOR SET ATTACHMENT_GRP = :attachmentGrp WHERE G_VENDOR_PK = :gVendorPk");
@@ -916,24 +857,6 @@ where ssh.ATTACHMENT_GRP > 0;
         query.setParameter("pnCertAttachmentGrp", srPnCertAudit.getPnCertAttachmentGrp());
         query.setParameter("srPnCertAuditPk", srPnCertAudit.getSrPnCertAuditPk());
         query.executeUpdate();
-    }
-
-    private List<SrAttachments> queryListOfSrAttachments(ConnectionSettings connectionSettings, String sql) throws Exception {
-        try {
-            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
-            session = sessionFactory.openSession();
-            session.beginTransaction();
-            NativeQuery query = session.createNativeQuery(sql);
-            query.addEntity(SrAttachments.class);
-            return query.list();
-        } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
-            return new ArrayList<>();
-        } finally {
-            session.close();
-            sessionFactory.close();
-        }
     }
 
     private void clearProcessedBatchCollection() {
