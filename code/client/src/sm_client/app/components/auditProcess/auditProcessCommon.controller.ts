@@ -4,7 +4,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateDetailedToDate, frmtDateToDate, dateToFrmtDateDetailedWithoutAmPm } from '../../utils/dateUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -392,10 +392,33 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+        if(elementToView.elementType == 'datetime'){
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = this.startStampClickEvent.bind(this);
+        }
         if(isFieldsReadOnly){
             uiLayoutUtils.updateVlidationIconAndFlowOverIconStatus(elementToView, isAdminDrawerElement);
         }
         return elementToView;
+    }
+
+    startStampClickEvent(event?: Event,  element?: TipQaUiElement): void {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
+                    //this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
+                    this.dataModified();
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                //this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
+                this.dataModified();
+            }
+        }
     }
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
@@ -611,6 +634,9 @@ export class AuditProcessCommonController extends BaseComponentController {
                         case 'date':
                         case 'datetime':
                             data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            break;
+                        case 'datetimewithstamp':
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;

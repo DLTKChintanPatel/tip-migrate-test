@@ -1003,6 +1003,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
             elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+        if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = (event, element) => this.stampButtonClickHandler(event, element, this.domain.dispatchEvent.bind(this.domain, new CustomEvent("CUSTOM_DATE_TIME_MODIFIED")) ); 
+        }
         return elementToView;
     }
 

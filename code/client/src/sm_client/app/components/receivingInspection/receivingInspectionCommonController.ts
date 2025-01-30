@@ -305,7 +305,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {
             elementToView.elementType = 'datetimewithstamp';
-            elementToView.startStampClickEvent = this.startStampClickEvent.bind(this);
+            elementToView.startStampClickEvent = (event, element) => this.stampButtonClickHandler(event, element, this.domain.dispatchEvent.bind(this.domain, new CustomEvent("CUSTOM_DATE_TIME_MODIFIED")) ); 
         }
 
         if (this.name == "receivingInspectionIdentification") {
@@ -1526,6 +1526,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 
+    /*
     startStampClickEvent(e: Event, element: TipQaUiElement): void {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
@@ -1541,6 +1542,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             }
         }
     }
+    */
 
     clearSourceInspQueryCheckBox() {
         this.domain.queryCheckBoxData.waitingSourceInspection = false;

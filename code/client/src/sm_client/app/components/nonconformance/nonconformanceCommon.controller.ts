@@ -1034,6 +1034,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         } else if (elementToView.elementType == 'datetime') {
             elementToView.elementType = 'datetimewithstamp';
             elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = (event, element) => this.stampButtonClickHandler(event, element, this.domain.dispatchEvent.bind(this.domain, new CustomEvent("CUSTOM_DATE_TIME_MODIFIED")) ); 
         }
         //Convert String to JSON object
         if (element.attributes) {

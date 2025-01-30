@@ -3060,7 +3060,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
-    startStampClickEvent(element: TipQaUiElement): void {
+    startStampClickEvent(event?: Event,  element?: TipQaUiElement): void {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
