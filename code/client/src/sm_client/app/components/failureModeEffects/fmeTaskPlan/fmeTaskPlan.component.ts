@@ -222,15 +222,20 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 if (limitLengthFields.indexOf(e.dataField) != -1) {
                     e.editorOptions.maxLength = 255;
                 }
-                let dataFields = [
+                let findFormAndSelectDataFields = [
                     "severity", "occurrence", "detection", "reEvalSeverity", "reEvalOccurrence", 
-                    "reEvalDetection", "dateActionDue", "klass"
+                    "reEvalDetection"
                 ];
-                if(dataFields.indexOf(e.dataField) != -1) {
+                let textBoxAndDateDataFields = [
+                    "item", "functions", "requirements", "effects", "causes", "action", 
+                    "dateActionDue", "dateExtended", "klass"
+                ];
+                if([...findFormAndSelectDataFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data[e.dataField] = args.value;
                         this.lockFmeRecord(this.fmeRecord.fmesn);
-                        if(["dataActionDue", "klass"].indexOf(e.dataField) == -1) {
+                        this.isModified = true;
+                        if(textBoxAndDateDataFields.indexOf(e.dataField) == -1) {
                             this.updateRpn(e.row.data);
                         }
                         if (e.dataField == "dateActionDue" && !this.isScreenReadOnly() && 
@@ -1347,6 +1352,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.clearEscalation(options.data);
             }
             options.setValue(e.value);
+            this.isModified = true;
             this.lockFmeRecord(this.fmeRecord.fmesn);
         }
 
@@ -1359,6 +1365,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     onKeyPressValueChanged(options, event): void {
         this.lockFmeRecord(this.fmeRecord.fmesn);
         options.setValue(event.value);
+        this.isModified = true;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
