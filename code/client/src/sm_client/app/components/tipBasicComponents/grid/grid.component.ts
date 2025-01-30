@@ -352,7 +352,7 @@ export class GridComponent implements OnInit, OnChanges {
 		this.updateGridCurrentStateMetaData(dataGrid);
 		
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
-			this.onLoadData(e);
+			this.refreshGridToolBarOnLoad(e);
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
@@ -617,10 +617,10 @@ export class GridComponent implements OnInit, OnChanges {
 		const customStore = new CustomStore({
 			"key": key,
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+				const plainObject: { [key: string]: string } = this.getProcessedLoadOptions(loadOptions);
 				if (plainObject) {
 					params.loadOptions = plainObject; 
-					params.loadOptions.take = params.loadOptions.take || "20"; // to be removed
+					params.loadOptions.take = params.loadOptions.take || "20";
 				}                  
 				params.exportingData = this.isExporting ? true : false;
 				params.requireTotalCount = true;
@@ -631,6 +631,32 @@ export class GridComponent implements OnInit, OnChanges {
 
 		return customStore;
 	}	
+
+	getProcessedLoadOptions(loadOptions: LoadOptions): { [key: string]: string } {
+		const plainObject = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+		
+		let previousLoadOptions = this.currentGridState.loadOptions ? this.currentGridState.loadOptions : {};
+		let updatedLoadOptions: { [key: string]: string } = {};
+		if (plainObject && previousLoadOptions && Object.keys(previousLoadOptions).length > 0) {
+			updatedLoadOptions = {
+				...plainObject,
+				sort: plainObject.sort != null ? plainObject.sort : previousLoadOptions['sort'],
+				filter: plainObject.filter != null ? plainObject.filter : previousLoadOptions['filter']
+			};
+		} else if (plainObject){
+			updatedLoadOptions = plainObject;
+		 } 
+
+		if (loadOptions.skip != null) {
+			updatedLoadOptions['skip'] = JSON.stringify(loadOptions.skip);
+		}
+		if (loadOptions.take != null) {
+			updatedLoadOptions['take'] = JSON.stringify(loadOptions.take);
+		}
+
+		this.currentGridState.loadOptions = updatedLoadOptions;
+		return updatedLoadOptions;
+	} 
 
 	extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
 		let map = new Map<string, string>();
@@ -677,30 +703,10 @@ export class GridComponent implements OnInit, OnChanges {
 			plainObject[key] = value;
 		});
 
-		let previousLoadOptions = this.currentGridState.loadOptions ? this.currentGridState.loadOptions : {};
-		let updatedLoadOptions: { [key: string]: string } = {};
-		if (plainObject && previousLoadOptions && Object.keys(previousLoadOptions).length > 0) {
-			updatedLoadOptions = {
-				...plainObject,
-				sort: plainObject.sort != null ? plainObject.sort : previousLoadOptions['sort'],
-				filter: plainObject.filter != null ? plainObject.filter : previousLoadOptions['filter']
-			};
-		} else if (plainObject){
-			updatedLoadOptions = plainObject;
-		 } 
-
-		if (loadOptions.skip != null) {
-			updatedLoadOptions['skip'] = JSON.stringify(loadOptions.skip);
-		}
-		if (loadOptions.take != null) {
-			updatedLoadOptions['take'] = JSON.stringify(loadOptions.take);
-		}
-
-		this.currentGridState.loadOptions = updatedLoadOptions;
-		return updatedLoadOptions;
+		return plainObject;
 	}
 
-	onLoadData(e) {
+	refreshGridToolBarOnLoad(e: ContentReadyEvent): void {
         if (this.currentGridState.loadOptions) {
             // Handle both Map and object types
             const sortParams = this.currentGridState.loadOptions instanceof Map 
