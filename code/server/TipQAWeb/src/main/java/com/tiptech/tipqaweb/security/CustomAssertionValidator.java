@@ -1,6 +1,5 @@
 package com.tiptech.tipqaweb.security;
 
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.saml2.core.Saml2ResponseValidatorResult;
 import org.springframework.security.saml2.provider.service.authentication.OpenSaml4AuthenticationProvider;
