@@ -319,6 +319,13 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
             elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+        if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = (event, element) => this.stampButtonClickHandler(event, element, null, 
+                () => this.tipUiDataModified.bind(this)()
+            ); 
+        }
     }
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
@@ -498,6 +505,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             case 'date':
                             case 'datetime':
                                 this.customElementData[dataFromDb[i].elementId] = dateToFrmtDateDetailedWithoutAmPm(dataFromDb[i].dateValue);
+                                break;
+                            case 'datetimewithstamp':
+                                this.customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             case 'timeControlled':
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
@@ -741,6 +751,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+                            break;
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled':
