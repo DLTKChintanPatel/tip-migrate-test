@@ -12,13 +12,9 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 
 	@Input() lang: any;
-	@Input() navigationList: any[];
-	@Input() currentRecordIndex: number | undefined;
 	@Input() currentGridState: TipPaginatedGridStateInfo;
-	@Input() hidden: boolean;
 	@Input() allowPrevious: boolean;
 	@Input() allowNext: boolean;
-	@Input() navigationAcrossPages: boolean;
 
 	@Output() onNavigation = new EventEmitter<any>();
 
@@ -150,10 +146,6 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		let currentRecordIndex = direction > 0 ? nextSelectedIndex : prevSelectedIndex;
 
 		this.onNavigationEmit(currentRecordIndex);
-	}
-
-	isHidden(): boolean {
-		return this.hidden;
 	}
 
 	allowPrev(): boolean {
