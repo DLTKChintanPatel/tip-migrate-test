@@ -222,21 +222,24 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     allowPrev(): boolean {
-        if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
-            return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex > 0) ? true: false;
-        }else{
-            return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true: false;
-        }  
+        return this.domain.saveDataDisable ? true : false;
+        // if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+        //     return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex > 0) ? true: false;
+        // }else{
+        //     return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true: false;
+        // }  
     }
 
     allowNext(): boolean {
-        if(this.domain.getSelectedRowDataAcrossPages()  && this.domain.getSelectedRowDataAcrossPages().length > 1){
-            return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex < (this.domain.getSelectedRowDataAcrossPages().length - 1)) ? true: false;
-        }else{
-            return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
-        }
+         return this.domain.saveDataDisable ? true : false;
+        // if(this.domain.getSelectedRowDataAcrossPages()  && this.domain.getSelectedRowDataAcrossPages().length > 1){
+        //     return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex < (this.domain.getSelectedRowDataAcrossPages().length - 1)) ? true: false;
+        // }else{
+        //     return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
+        // }
     }
 
+    
     checkSaveDataFlag(): boolean {
         return this.domain.saveDataDisable;
     }
@@ -929,22 +932,36 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     
-    navigationClicked(data){
-        if(data.index > -1){
-            this.domain.gridStateInfo = data.currentGridState;
-            if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
-                this.domain.allSelectedRecordIndex = data.index;
-                if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
-                    {
-                        this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
-                        if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
-                             this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-                        } 
-                    }
-            }else{
-                this.domain.currentRecordIndex = data.index;
-            }
-            this.setRecord(data.record);
+    // navigationClicked(data){
+    //     if(data.index > -1){
+    //         this.domain.gridStateInfo = data.currentGridState;
+    //         if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+    //             this.domain.allSelectedRecordIndex = data.index;
+    //             if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
+    //                 {
+    //                     this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
+    //                     if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
+    //                          this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+    //                     } 
+    //                 }
+    //         }else{
+    //             this.domain.currentRecordIndex = data.index;
+    //         }
+    //         this.setRecord(data.record);
+    //         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
+    //             this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
+    //         }
+    //     }
+    // }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data)
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentRecordIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
                 this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
             }
