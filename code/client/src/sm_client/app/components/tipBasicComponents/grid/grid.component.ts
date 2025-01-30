@@ -630,7 +630,7 @@ export class GridComponent implements OnInit, OnChanges {
 	getProcessedLoadOptions(loadOptions: LoadOptions): { [key: string]: string } {
 		const plainObject = this.extractValidLoadOptionsAsPlainObject(loadOptions);
 		
-		let previousLoadOptions = this.currentGridState.loadOptions ? this.currentGridState.loadOptions : {};
+		let previousLoadOptions = this.currentGridState?.loadOptions ? this.currentGridState.loadOptions : {};
 		let updatedLoadOptions: { [key: string]: string } = {};
 		if (plainObject && previousLoadOptions && Object.keys(previousLoadOptions).length > 0) {
 			updatedLoadOptions = {
@@ -649,7 +649,9 @@ export class GridComponent implements OnInit, OnChanges {
 			updatedLoadOptions['take'] = JSON.stringify(loadOptions.take);
 		}
 
-		this.currentGridState.loadOptions = updatedLoadOptions;
+		if (this.currentGridState) {
+			this.currentGridState.loadOptions = updatedLoadOptions;
+		}
 		return updatedLoadOptions;
 	} 
 
