@@ -290,7 +290,7 @@ where ssh.ATTACHMENT_GRP > 0;
             //load/reload ZNext map
             createZNextIdHashMap(connectionSettings);
             List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize, offset);
-            if (attachments == null || attachments.isEmpty()){
+            if (attachments == null || attachments.isEmpty() || offset >= 5000){
                 break;
             }
             offset += batchSize;
@@ -309,8 +309,8 @@ where ssh.ATTACHMENT_GRP > 0;
         if (isTableEmpty) {
             for (SrAttachments srAttachment : srAttachmentsList) {
                 if (!state.getOldBusinessUnit().isEmpty() && !state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
-                    getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", "ATTACHMENT", state.getOldBusinessUnit());
-                    getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", state.getOldBusinessUnit());
+                    getZNextIdAndAddToHashMap("SR_CRIT_ATTACH",  state.getOldBusinessUnit(), "ATTACHMENT");
+                    getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", state.getOldBusinessUnit(), "ATTACHMENT_GRP");
                 }
                 state.setOldBusinessUnit(srAttachment.getBusinessUnit());
                 state.setLastAtSn(srAttachment.getAtSn());
@@ -319,8 +319,8 @@ where ssh.ATTACHMENT_GRP > 0;
                 addSrCritAttachToUpdateList(srAttachment, state.getLastAtSn(), 0l);
             }
             if (!state.getOldBusinessUnit().isEmpty()) {
-                getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", "ATTACHMENT", state.getOldBusinessUnit());
-                getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", state.getOldBusinessUnit());
+                getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", state.getOldBusinessUnit(),"ATTACHMENT");
+                getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", state.getOldBusinessUnit(), "ATTACHMENT_GRP");
             }
             inserOrUpdateZNextId(connectionSettings);
             insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
