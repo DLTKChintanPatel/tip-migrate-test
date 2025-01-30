@@ -453,7 +453,20 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 }
             })
         };
-        
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            if(e.parentType == 'dataRow') {
+                let dataFields = ['scheduledStartDate', 'dateActionDue', 'dateExtended', 'scheduleStatus'];
+                if(dataFields.indexOf(e.dataField) != -1) {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data[e.dataField] = args.value;
+                        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                            this.lockApq(this.apqRecord.apqsn);
+                        }
+                    }
+                }
+            }
+        }
         return gridConfig;
     }
 
@@ -1289,6 +1302,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             row.riskDesc = this.riskDesc;
             row.riskMitigations = this.riskMitigations;
             this.isModified = true;
+            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                this.lockApqRecord(this.apqRecord.apqsn);
+            }
         }
         hideModal('#riskAssessmentModal');
     }
@@ -1360,9 +1376,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     dmTaskCodeFindFormGridClickOK(data: DmTaskCodeFindFormEvent) {
         if (data && data.length > 0) {
             this.setTaskCodeData(data[0], this.rowIndexForTaskCodeFindForm);
-            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
-                this.lockApq(this.apqRecord.apqsn);
-            }
         }
     }
 
@@ -1392,6 +1405,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.apqTaskPlanGridData[index].isHeader = taskCodeData.header;
             this.apqTaskPlanGridData[index].approvalRequired = taskCodeData.taskApprovalRequired;
             this.isModified = true;
+            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                this.lockApqRecord(this.apqRecord.apqsn);
+            }
         }
     }
 
@@ -1407,6 +1423,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             return false;
         }
         options.setValue(e.value);
+        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            this.lockApqRecord(this.apqRecord.apqsn);
+        }
         return true;
     }
 
@@ -1612,5 +1631,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             return false;
         }
         return true;
+    }
+
+    onKeyPressInput(options: ColumnEditCellTemplateData<ApqTaskPlanDTO, ApqTaskPlanDTO>, event: ValueChangedEvent): void {
+        options.setValue(event.value);
+        this.isModified = true;
+        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            this.lockApqRecord(this.apqRecord.apqsn);
+        }
     }
 }

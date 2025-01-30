@@ -1778,6 +1778,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.isRowUpdated = true;
                     this.skipDateActionDueValidation = true;
                     dataGrid.selectRowsByIndexes([options.rowIndex]);
+                    if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
                 } else {
                     options.data.assignTo = oldAssignTo;
                     dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "assignTo"));

@@ -38,6 +38,8 @@ import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
 import DataSource from "devextreme/data/data_source";
+import { ValueChangedEvent } from "devextreme/ui/number_box";
+import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 
 @Component({
 	selector: 'ca-task-plan',
@@ -429,6 +431,24 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
 				e.editorOptions.maxLength = 8;
 			}
+			let dataFields = ["taskSequence", "assignTo", "dateActionDue", "dateExtended", "daysRequired"];
+			if(dataFields.indexOf(e.dataField) != -1) {
+				e.editorOptions.onValueChanged = (args) => {
+					if (e.dataField == 'taskSequence' && isNullOrEmpty(e.value)) {
+						this.tipSharedService.messageDialogBoxService.show("INVALID_TASK_SEQUENCE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+							let dataGrid = this.caTaskPlanGrid.getGridInstance();
+							let selectedRowIndex = e.component.getRowIndexByKey(e.component.getSelectedRowKeys());
+							dataGrid.focus(dataGrid.getCellElement(selectedRowIndex, "taskSequence"));
+							dataGrid.editCell(selectedRowIndex, "taskSequence");
+						});
+					} else {
+						e.row.data[e.dataField] = args.value;
+						this.isModified = true;
+						this.lockCaRecord(this.caRecord.casn);
+					}
+				}
+			}
+			
 		};
 		gridConfig.onCellClick = (e) => {
 			$log.info('onCellClick ', e);
@@ -1399,5 +1419,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             "store":    this.caTaskPlanGridData.slice(),
             "paginate": false
         });
+	}
+
+	onKeyPressValueChanged(options: ColumnEditCellTemplateData<CaTaskPlanDTO, CaTaskPlanDTO>, event: ValueChangedEvent): void {
+		options.setValue(event.value);
+		this.lockCaRecord(this.caRecord.casn);
+        this.isModified = true;
 	}
 }

@@ -89,7 +89,8 @@ export class DmTaskPlanService {
                 "dataField": 'taskSequence',
                 "caption":   lang['TASK_SEQUENCE'],
                 "allowEditing": true,
-                "sortOrder": 'asc'
+                "sortOrder": 'asc',
+                "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
                 "alignment":    'center',

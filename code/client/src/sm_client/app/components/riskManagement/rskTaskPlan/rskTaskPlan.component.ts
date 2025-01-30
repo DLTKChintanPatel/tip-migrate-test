@@ -226,15 +226,20 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     e.editorOptions.maxLength = 255;
                 }
 
-                let dataFields = ["ptAreasOfImp", "severity", "likelihood", "reEvalSeverity", 
-                    "reEvalLikelihood", "dateActionDue", "dateExtended"]
-                if(dataFields.indexOf(e.dataField) != -1) {
+                let findFormAndSelectDataFields = [
+                    "ptAreasOfImp", "severity", "likelihood", "reEvalSeverity", "reEvalLikelihood"
+                ];
+                let textBoxAndDateDataFields = [
+                    "risk", "action", "reEvalRiskImpact", "dateActionDue", "dateExtended"
+                ];
+                if([...findFormAndSelectDataFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
+                        this.lockRskRecord(this.rskRecord.rsksn);
+                        this.isModified = true;
                         e.row.data[e.dataField] = args.value;
                         if(["ptAreasOfImp", "dateActionDue", "dateExtended"].indexOf(e.dataField) != -1) {
                             this.updateReEvalRiskRatio(e.row.data);
                         }
-                        this.lockRskRecord(this.rskRecord.rsksn);
                     }
                 }
             }
@@ -298,6 +303,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
             this.isModified = true;
+            this.lockRskRecord(this.rskRecord.rsksn);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -326,6 +332,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         gridConfig.onRowUpdated = ( e ) =>{
             $log.info( 'onRowUpdated', e );
+            this.isModified = true;
             this.lockRskRecord(this.rskRecord.rsksn);
         }
 
@@ -365,6 +372,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         } else {
             this.setOwnerOrAssignToData(loginId, field, rowIndex);
         }
+        this.isModified = true;
     }
 
     setOwnerOrAssignToData(loginId: string, field: string, rowIndex: number): void {
@@ -981,11 +989,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     closeAndNavBack() {
-		if (this.isModified) {
-			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-		} else {
-			this.navBackToRskProcessing();
-		}
+		setTimeout( () => {
+            if (this.isModified) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.navBackToRskProcessing();
+            }
+        }, 100);
 	}
 
     cancelAndNavBack(): void {
