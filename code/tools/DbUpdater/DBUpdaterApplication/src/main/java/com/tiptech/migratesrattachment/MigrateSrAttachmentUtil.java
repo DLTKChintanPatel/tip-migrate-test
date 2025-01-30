@@ -319,7 +319,7 @@ where ssh.ATTACHMENT_GRP > 0;
             //load/reload ZNext map
             createZNextIdHashMap(connectionSettings);
             List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize, offset);
-            if (attachments == null || attachments.isEmpty() || offset >= 2000){
+            if (attachments == null || attachments.isEmpty()){
                 break;
             }
             offset += batchSize;
