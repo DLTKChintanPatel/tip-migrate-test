@@ -34,6 +34,7 @@ import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUs
 import { NotificationService } from '../common/notification/notification.service';
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
+import { TipQaUiElement } from './tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 
 export type StateTransitionInfo = {
@@ -2013,6 +2014,46 @@ class BaseComponentController {
 
             suppressMessage = suppressMessage.replace("%1%", suppressedSerials);
             this.tipSharedService.messageDialogBoxService.show(suppressMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    /**
+     * Handles the click event for the stamp button in a custom data segment.
+     *
+     * This method adds the current date and time to the data segment when the stamp button is clicked 
+     * and removes the date and time when clicked again (un-stamp).
+     *
+     * @param {Event} event - The click event object.
+     * @param {TipQaUiElement} element - The UI element associated with the timestamp.
+     * @param {() => void} [dispatchEventCallback] - An optional function to dispatch an event after the operation.
+     * @param {Function} [callback] - An optional function to execute after stamping or unstamping.
+     * 
+     */
+    stampButtonClickHandler(event: Event, element: TipQaUiElement, dispatchEventCallback?: () => void, callback?: Function ): void {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                // Stamp
+                this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
+                    // Execute the callback if provided
+                    if (callback) {
+                        callback();
+                    }
+                    if (dispatchEventCallback) {
+                        dispatchEventCallback();
+                    }
+                });
+            } else {
+                // Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                // Execute the callback if provided
+                if (callback) {
+                    callback();
+                }
+                if (dispatchEventCallback) {
+                    dispatchEventCallback();
+                }
+            }
         }
     }
 }
