@@ -352,7 +352,7 @@ export class GridComponent implements OnInit, OnChanges {
 		this.updateGridCurrentStateMetaData(dataGrid);
 		
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
-			//this.onLoadData(e);
+			this.refreshGridToolBarOnLoad(e);
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
@@ -383,44 +383,6 @@ export class GridComponent implements OnInit, OnChanges {
 			}
 		}	   
 	}
-
-	onLoadData(e) {
-        if (this.currentGridState.loadOptions) {
-            // Handle both Map and object types
-            const sortParams = this.currentGridState.loadOptions instanceof Map 
-                ? this.currentGridState.loadOptions.get('sort')
-                : this.currentGridState.loadOptions['sort'];
-    
-            const filterParams = this.currentGridState.loadOptions instanceof Map
-                ? this.currentGridState.loadOptions.get('filter')
-                : this.currentGridState.loadOptions['filter'];
-    
-            // Parse sort params if they exist
-            if (sortParams) {
-                const parsedSortParams = typeof sortParams === 'string' 
-                    ? JSON.parse(sortParams)
-                    : sortParams;
-    
-                parsedSortParams.forEach(sortItem => {
-                    e.component?.columnOption(
-                        sortItem.selector,
-                        'sortOrder',
-                        sortItem.desc ? 'desc' : 'asc'
-                    );
-                });
-            }
-    
-            // Parse filter params if they exist
-            if (filterParams) {
-                const parsedFilterParams = typeof filterParams === 'string'
-                    ? JSON.parse(filterParams)
-                    : filterParams;
-                    
-                e.component?.filter(parsedFilterParams);
-            }
-    
-        }
-    }
 
 	paginatedListGridRowClickHandler(e: RowClickEvent): void {
 		$log.info("onRowClick", e);
@@ -655,10 +617,10 @@ export class GridComponent implements OnInit, OnChanges {
 		const customStore = new CustomStore({
 			"key": key,
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+				const plainObject: { [key: string]: string } = this.getProcessedLoadOptions(loadOptions);
 				if (plainObject) {
 					params.loadOptions = plainObject; 
-					params.loadOptions.take = params.loadOptions.take || "20"; // to be removed
+					params.loadOptions.take = params.loadOptions.take || "20";
 				}                  
 				params.exportingData = this.isExporting ? true : false;
 				params.requireTotalCount = true;
@@ -669,6 +631,32 @@ export class GridComponent implements OnInit, OnChanges {
 
 		return customStore;
 	}	
+
+	getProcessedLoadOptions(loadOptions: LoadOptions): { [key: string]: string } {
+		const plainObject = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+		
+		let previousLoadOptions = this.currentGridState.loadOptions ? this.currentGridState.loadOptions : {};
+		let updatedLoadOptions: { [key: string]: string } = {};
+		if (plainObject && previousLoadOptions && Object.keys(previousLoadOptions).length > 0) {
+			updatedLoadOptions = {
+				...plainObject,
+				sort: plainObject.sort != null ? plainObject.sort : previousLoadOptions['sort'],
+				filter: plainObject.filter != null ? plainObject.filter : previousLoadOptions['filter']
+			};
+		} else if (plainObject){
+			updatedLoadOptions = plainObject;
+		 } 
+
+		if (loadOptions.skip != null) {
+			updatedLoadOptions['skip'] = JSON.stringify(loadOptions.skip);
+		}
+		if (loadOptions.take != null) {
+			updatedLoadOptions['take'] = JSON.stringify(loadOptions.take);
+		}
+
+		this.currentGridState.loadOptions = updatedLoadOptions;
+		return updatedLoadOptions;
+	} 
 
 	extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
 		let map = new Map<string, string>();
@@ -715,28 +703,46 @@ export class GridComponent implements OnInit, OnChanges {
 			plainObject[key] = value;
 		});
 
-		let previousLoadOptions = this.currentGridState.loadOptions ? this.currentGridState.loadOptions : {};
-		if(plainObject && previousLoadOptions && Object.keys(previousLoadOptions).length > 0) {
-			const previousOptions = previousLoadOptions;
-			previousLoadOptions = {
-				...plainObject,
-				sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
-				filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
-			};
-		 }else if(plainObject){
-			previousLoadOptions = plainObject;
-		 } 
-
-		 if (loadOptions.skip !== undefined) {
-			previousLoadOptions['skip'] = JSON.stringify(loadOptions.skip);
-		}
-		if (loadOptions.take !== undefined) {
-			previousLoadOptions['take'] = JSON.stringify(loadOptions.take);
-		}
-
-		this.currentGridState.loadOptions = previousLoadOptions;
-		return previousLoadOptions;
+		return plainObject;
 	}
+
+	refreshGridToolBarOnLoad(e: ContentReadyEvent): void {
+        if (this.currentGridState.loadOptions) {
+            // Handle both Map and object types
+            const sortParams = this.currentGridState.loadOptions instanceof Map 
+                ? this.currentGridState.loadOptions.get('sort')
+                : this.currentGridState.loadOptions['sort'];
+    
+            const filterParams = this.currentGridState.loadOptions instanceof Map
+                ? this.currentGridState.loadOptions.get('filter')
+                : this.currentGridState.loadOptions['filter'];
+    
+            // Parse sort params if they exist
+            if (sortParams) {
+                const parsedSortParams = typeof sortParams === 'string' 
+                    ? JSON.parse(sortParams)
+                    : sortParams;
+    
+                parsedSortParams.forEach(sortItem => {
+                    e.component?.columnOption(
+                        sortItem.selector,
+                        'sortOrder',
+                        sortItem.desc ? 'desc' : 'asc'
+                    );
+                });
+            }
+    
+            // Parse filter params if they exist
+            if (filterParams) {
+                const parsedFilterParams = typeof filterParams === 'string'
+                    ? JSON.parse(filterParams)
+                    : filterParams;
+                    
+                e.component?.filter(parsedFilterParams);
+            }
+    
+        }
+    }
 
 	static getCellElement(e: ColumnEditCellTemplateData) {
 		return (e as any).cellTemplate as HTMLElement;
