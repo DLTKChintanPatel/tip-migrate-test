@@ -92,12 +92,12 @@
 				<i class="glyphicon glyphicon-step-forward noMargin"></i>
 		</button> -->
         <tip-nav-bar 
+        *ngIf = "!hidden()"
         [lang]= "vari[0]"
         [navigationList] = "domain.ncResults"
         [currentRecordIndex] = "domain.currentNcRecordIndex"
         [currentGridState] = "domain.gridStateInfo"
         [navigationAcrossPages] = "false"
-        [hidden] = "hidden()"
         [allowPrevious] = "allowPrev()"
         [allowNext] = "allowNext()"
         (onNavigation) = "navigateNcRecord($event)"
