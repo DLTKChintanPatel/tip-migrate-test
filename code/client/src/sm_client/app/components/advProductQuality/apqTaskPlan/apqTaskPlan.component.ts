@@ -462,6 +462,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                         e.row.data[e.dataField] = args.value;
                         if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
                             this.lockApq(this.apqRecord.apqsn);
+                            this.isModified = true;
                         }
                     }
                 }
@@ -1425,6 +1426,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         options.setValue(e.value);
         if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
             this.lockApqRecord(this.apqRecord.apqsn);
+            this.isModified = true;
         }
         return true;
     }

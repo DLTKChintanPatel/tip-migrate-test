@@ -383,6 +383,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data[e.dataField] = args.value;
                         this.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
+                        this.isRowUpdated = true;
                     }
                 }
             }
