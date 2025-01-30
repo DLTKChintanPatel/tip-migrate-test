@@ -63,41 +63,10 @@
 			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
 				<i class="fa fa-unlock fa-lg"></i>
 		</button>
-        <!-- <button id='navigateToFirstBtn' 
-			class="btn" title="Beginning" 
-			[hidden]="areNavigationButtonsHidden()"
-			[disabled]="!allowPrev()" 
-			(click)="firstRecord()">
-				<i class="glyphicon glyphicon-step-backward noMargin"></i>
-		</button>
-        <button id='navigateToPrevBtn' 
-			class="btn" title="Back" 
-			[hidden]="areNavigationButtonsHidden()"
-			[disabled]="!allowPrev()" 
-			(click)="prevRecord()">
-				<i class="glyphicon glyphicon-backward noMargin"></i>
-		</button>
-        <button id='navigateToNextBtn' 
-			class="btn" title="Forward" 
-			[hidden]="areNavigationButtonsHidden()"
-			[disabled]="!allowNext()" 
-			(click)="nextRecord()">
-				<i class="glyphicon glyphicon-forward noMargin"></i>
-		</button>
-        <button id='navigateToLastBtn' 
-			class="btn" title="End" 
-			[hidden]="areNavigationButtonsHidden()"
-			[disabled]="!allowNext()" 
-			(click)="lastRecord()">
-				<i class="glyphicon glyphicon-step-forward noMargin"></i>
-		</button> -->
         <tip-nav-bar 
         *ngIf = "!hidden()"
         [lang]= "vari[0]"
-        [navigationList] = "domain.ncResults"
-        [currentRecordIndex] = "domain.currentNcRecordIndex"
         [currentGridState] = "domain.gridStateInfo"
-        [navigationAcrossPages] = "false"
         [allowPrevious] = "allowPrev()"
         [allowNext] = "allowNext()"
         (onNavigation) = "navigateNcRecord($event)"
