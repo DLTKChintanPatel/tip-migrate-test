@@ -61,13 +61,7 @@ export class SfeTestInspectCreateService {
                     tempResponseData.defectFCChildNum = 0;
                     tempResponseData.inspPartRevision = null;
                     tempResponseData.toolUsageData = [];
-                    let blankItem = { "defectCode": null, "defLongDesc": null };
-                    let defaultItem = { "defectCode": '0', "defLongDesc": 'No Defect' };
-                    tempResponseData.defectCodeList.unshift(defaultItem);
-                    tempResponseData.defectCodeList.unshift(blankItem);
-
-                    tempResponseData.selectedDefectCode = JSON.stringify(defaultItem);
-                    tempResponseData.defectQty = null;
+                    tempResponseData.defectQty = 0;
                     tempResponseData.defectCodeDesc = 'No Defect';
                     tempResponseData.tIPopup = {
                         "chamber": null,
