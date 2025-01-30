@@ -36,7 +36,7 @@
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right" id="navBar">
-                <tip-nav-bar 
+                <!-- <tip-nav-bar 
                 [lang]= "vari[0]"
                 [navigationList] = "domain.navigationList"
                 [currentRecordIndex] = "domain.navigationIndex"
@@ -46,7 +46,18 @@
                 [allowPrevious] = "allowPrev()"
                 [allowNext] = "allowNext()"
                 (onNavigation) = "navigationClicked($event)"
-                 ></tip-nav-bar>        
+                 ></tip-nav-bar>  -->
+                <tip-nav-bar 
+                [lang]= "vari[0]"
+                [navigationList] = "domain.currentGridResults"
+                [currentRecordIndex] = "domain.currentRecordIndex"
+                [currentGridState] = "domain.gridStateInfo"
+                [navigationAcrossPages] = "false"
+                [hidden] = "isHidden()"
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+                 ></tip-nav-bar> 
                 <button id='itemMasterButton7' class="btn" title="New" (click)="createNewRecord()" [disabled]="domain.createNewDisable"
                         [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
