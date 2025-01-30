@@ -1,7 +1,6 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
-import lodash, { isNull } from 'lodash';
+import lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
@@ -32,7 +31,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 
 	}
 
-	firstRecord() {
+	firstRecord(): void {
 		if (this.currentGridState.allSelectedRows.length > 1) {
 			this.onNavigationEmit(this.getFirstSelectedIndex());
 			return;
@@ -40,7 +39,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		this.navigateToRecord(0);
 	}
 
-	prevRecord() {
+	prevRecord(): void {
 		if (this.currentGridState.allSelectedRows.length > 1) {
 			this.navigateBetweenSelectedRecords(-1);
 			return;
@@ -48,7 +47,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		this.navigateToRecord(-1);
 	}
 
-	nextRecord() {
+	nextRecord(): void {
 		if (this.currentGridState.allSelectedRows.length > 1) {
 			this.navigateBetweenSelectedRecords(1);
 			return;
@@ -56,7 +55,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		this.navigateToRecord(1);
 	}
 
-	lastRecord() {
+	lastRecord(): void {
 		if (this.currentGridState.allSelectedRows.length > 1) {
 			this.onNavigationEmit(this.getLastSelectedIndex());
 			return;
@@ -64,7 +63,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		this.navigateToRecord(2);
 	}
 
-	isFirstRecordSelected() {
+	isFirstRecordSelected(): boolean {
 		if(isNullOrEmpty(this.currentGridState.selectedHeaderRow)) {
 			return true;
 		}
@@ -75,7 +74,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
         }  
 	}
 
-	isLastRecordSelected() {
+	isLastRecordSelected(): boolean {
 		if(isNullOrEmpty(this.currentGridState.selectedHeaderRow)) {
 			return true;
 		}
@@ -87,7 +86,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
         }  
 	}
 
-	getFirstSelectedIndex(): any {
+	getFirstSelectedIndex(): number {
 		let firstSelectedIndex = 10000000;
 		this.currentGridState.allSelectedRows.forEach((row) => {
 			firstSelectedIndex = Math.min(this.getIndex(row.pageIndex, row.rowIndex), firstSelectedIndex);
@@ -95,7 +94,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		return firstSelectedIndex;
 	}
 
-	getLastSelectedIndex() {
+	getLastSelectedIndex(): number {
 		let lastSelectedIndex = -1;
 		this.currentGridState.allSelectedRows.forEach((row) => {
 			lastSelectedIndex = Math.max(this.getIndex(row.pageIndex, row.rowIndex), lastSelectedIndex);
@@ -103,7 +102,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		return lastSelectedIndex;
 	}
 
-	navigateToRecord(indexMove: number) {
+	navigateToRecord(indexMove: number): void {
 
 		let currentIndex = this.currentGridState.selectedHeaderRow.rowIndex;
 		switch (indexMove) {
@@ -165,7 +164,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		return  this.allowNext && !this.isLastRecordSelected();
 	}
 
-	getIndex(pageIndex?: number, rowIndex?: number) {
+	getIndex(pageIndex: number, rowIndex: number) {
 		return pageIndex * 100 + rowIndex;
 	}
 
