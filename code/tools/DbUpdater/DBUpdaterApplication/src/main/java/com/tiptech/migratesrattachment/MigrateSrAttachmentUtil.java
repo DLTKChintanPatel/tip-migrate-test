@@ -105,6 +105,34 @@ where ssh.ATTACHMENT_GRP > 0;
         }
     }
 
+    private boolean isSrCritAttachAndSrGrpExistsInZNext(ConnectionSettings connectionSettings) throws Exception {
+        try {
+            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            session = sessionFactory.openSession();
+            session.beginTransaction();
+
+            // SQL query to count rows
+            String sql = "SELECT COUNT(*) FROM Z_NEXT_ID WHERE TABLE_NAME IN ('SR_GRP_TO_ATTACH', 'SR_CRIT_ATTACH')";
+
+            NativeQuery query = session.createNativeQuery(sql);
+            long value = ((Number) query.uniqueResult()).longValue();
+
+            return value == 0;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while fetching data", e);
+            e.printStackTrace();
+            return false;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+            if (sessionFactory != null) {
+                sessionFactory.close();
+            }
+        }
+    }
+
+
     private Date getScriptCompletionDate (ConnectionSettings connectionSettings, String fileName) throws Exception{
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
@@ -283,18 +311,21 @@ where ssh.ATTACHMENT_GRP > 0;
         int offset = 0;
 
         boolean isTableEmpty = isSrCritAttachAndSrGrpToAttachEmpty(connectionSettings);
-        if(!isTableEmpty) {
+        boolean isTablesExistsInZNext = isSrCritAttachAndSrGrpExistsInZNext(connectionSettings);
+        if(!(isTableEmpty && isTablesExistsInZNext)) {
             createDataMapsForMigration(connectionSettings, false);
         }
         while (true) {
             //load/reload ZNext map
             createZNextIdHashMap(connectionSettings);
             List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize, offset);
-            if (attachments == null || attachments.isEmpty()){
+            if (attachments == null || attachments.isEmpty() || offset >= 2000){
                 break;
             }
             offset += batchSize;
-            migrateSRAttachments(connectionSettings, attachments, state, isTableEmpty);
+            migrateSRAttachments(connectionSettings, attachments, state, (isTableEmpty && isTablesExistsInZNext));
+            isTableEmpty = false;
+            isTablesExistsInZNext = false;
             //clear ZNext map
             zNextIdHashMap.clear();
             // Clear processed data to Free Memory
@@ -309,8 +340,8 @@ where ssh.ATTACHMENT_GRP > 0;
         if (isTableEmpty) {
             for (SrAttachments srAttachment : srAttachmentsList) {
                 if (!state.getOldBusinessUnit().isEmpty() && !state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
-                    getZNextIdAndAddToHashMap("SR_CRIT_ATTACH",  state.getOldBusinessUnit(), "ATTACHMENT");
-                    getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", state.getOldBusinessUnit(), "ATTACHMENT_GRP");
+                    addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_CRIT_ATTACH", "ATTACHMENT", state.getLastAtSn());
+                    addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", state.getLastGroup());
                 }
                 state.setOldBusinessUnit(srAttachment.getBusinessUnit());
                 state.setLastAtSn(srAttachment.getAtSn());
@@ -319,8 +350,8 @@ where ssh.ATTACHMENT_GRP > 0;
                 addSrCritAttachToUpdateList(srAttachment, state.getLastAtSn(), 0l);
             }
             if (!state.getOldBusinessUnit().isEmpty()) {
-                getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", state.getOldBusinessUnit(),"ATTACHMENT");
-                getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", state.getOldBusinessUnit(), "ATTACHMENT_GRP");
+                addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_CRIT_ATTACH", "ATTACHMENT", state.getLastAtSn());
+                addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", state.getLastGroup());
             }
             inserOrUpdateZNextId(connectionSettings);
             insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
@@ -350,6 +381,14 @@ where ssh.ATTACHMENT_GRP > 0;
             //save the updated records(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit) to the database
             updateCorrespondingRecord(connectionSettings);
         }
+    }
+
+
+
+    private void addToZNextIdHashMap(String businessUnit, String tableName, String filedName, long nextId) {
+        ZNextKey zNextKey = new ZNextKey(businessUnit, tableName, filedName);
+        ZNextId zNextId = new ZNextId( 0, tableName, filedName, nextId, businessUnit );
+        zNextIdHashMap.put(zNextKey, zNextId);
     }
 
     private long getZNextIdAndAddToHashMap(String tableName, String businessUnit, String fieldName) {
