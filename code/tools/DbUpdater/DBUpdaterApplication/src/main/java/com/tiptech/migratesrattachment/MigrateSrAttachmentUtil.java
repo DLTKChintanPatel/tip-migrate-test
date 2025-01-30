@@ -674,8 +674,8 @@ public class MigrateSrAttachmentUtil {
             session = sessionFactory.openSession();
             session.beginTransaction();
             NativeQuery query = session.createNativeQuery(sql);
-            List<Object[]> queryResponse = query.list();
-            return setDomainFromQueryResponse(domain, queryResponse);
+            query.addEntity(domain);
+            return query.list();
         } catch (Exception e) {
             return new ArrayList<>();
         } finally {
@@ -683,47 +683,6 @@ public class MigrateSrAttachmentUtil {
             sessionFactory.close();
         }
     }
-
-    private <T> List<T> setDomainFromQueryResponse(Class<T> domain, List<Object[]> queryResponse) throws Exception {
-        String className = domain.getSimpleName();
-        List response = new ArrayList<>();
-        switch (className) {
-            case "GVendor":
-                for (Object[] item : queryResponse) {
-                    response.add(new GVendor(item));
-                }
-                break;
-            case "GVendorHist":
-                for (Object[] item : queryResponse) {
-                    response.add(new GVendorHist(item));
-                }
-                break;
-            case "SrPnCert":
-                for (Object[] item : queryResponse) {
-                    response.add(new SrPnCert(item));
-                }
-                break;
-            case "SrPnCertAudit":
-                for (Object[] item : queryResponse) {
-                    response.add(new SrPnCertAudit(item));
-                }
-                break;
-            case "SrPnCertAuditExt":
-                for (Object[] item : queryResponse) {
-                    response.add(new SrPnCertAuditExt(item));
-                }
-                break;
-            case "SrGrpToAttach":
-                for (Object[] item : queryResponse) {
-                    response.add(new SrGrpToAttach(item));
-                }
-                break;
-            default:
-                return new ArrayList<>();
-        }
-        return response;
-    }
-
 
     private void createGVendorsMap(ConnectionSettings connectionSettings, String sql) throws Exception {
         List<GVendor> gVendorList = queryList(connectionSettings, sql, GVendor.class);
