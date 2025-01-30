@@ -9,6 +9,7 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
 import { GridHelper } from "./gridHelper.util";
+import { LoadOptions } from "devextreme/data";
 
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
@@ -203,6 +204,7 @@ export type TipPaginatedGridStateInfo = {
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
 	"listQueryInitiated"?: boolean,
     "rowKey"?: string,
+    "loadOptions"?: { [key: string]: string; },
 
 	// below properties are to be removed along with the usages
     "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,
@@ -210,6 +212,7 @@ export type TipPaginatedGridStateInfo = {
 	"selectedRowIndexesInPage"?: Map<number, number[]>,
 	"selectedHeaderRowIndex"?: number,
 	"selectedHeaderRowPageIndex"?: number,
+   
 }
 
 export type TipPaginatedGridRowMetaData = {
