@@ -95,6 +95,15 @@ export class FindFormGridUtils {
         const config = new GridComponent().getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
 
+		const superOnSelectionChanged = config.onSelectionChanged
+		config.onSelectionChanged = (e) => {
+			e.component.option('pager.infoText', `Currently Selected Rows: ${e.selectedRowKeys.length} || Page {0} of {1} ({2})`);
+			
+			if (superOnSelectionChanged) {
+				superOnSelectionChanged(e);
+			}
+		};
+
         return config;
     }
 

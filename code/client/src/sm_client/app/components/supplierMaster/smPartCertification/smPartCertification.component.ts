@@ -606,7 +606,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     findPartNumberForm(): void {
         this.partNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(false, {"fromScreen": "smpartcertification"});
+            element.showFindForm(this.multipleSelection ? true : false, {"fromScreen": "smpartcertification"});
         });
     }
 
