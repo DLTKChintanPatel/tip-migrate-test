@@ -19,7 +19,8 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import $log from 'hlog';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import lodash from 'lodash';
-import { SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { ColumnEditCellTemplateData, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GTaskLoadRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskLoadRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
@@ -39,7 +40,7 @@ import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoo
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { MODULE_NAME } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../../common/enums-angular';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -374,6 +375,19 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 				e.cancel = Promise.resolve(false);
 			}
         };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            if(e.parentType == 'dataRow') {
+                let dataFields = ['dateActionDue', 'dateExtended'];
+                if(dataFields.indexOf(e.dataField) != -1) {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data[e.dataField] = args.value;
+                        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
+                        this.isRowUpdated = true;
+                    }
+                }
+            }
+        }
         
         return gridConfig;
     }
@@ -1212,6 +1226,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     onCellValueChanged(options, event) {
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
+        this.isRowUpdated = true;
 		options.setValue(event.value);
 	}
 
@@ -1248,6 +1264,28 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             }
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
+    }
+
+    taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        $log.info('taskSequenceChanged', e, options);
+        if(this.validateTaskSequence(e, options)) {
+            options.setValue(e.value);
+            this.isRowUpdated = true;
+        }
+    }
+
+    validateTaskSequence(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
+        if (isNullOrEmpty(e.value)) {
+            let cellElement: HTMLElement = GridComponent.getCellElement(options);
+            let rowIndex: number = options.rowIndex;
+            this.showMessageBox("INVALID_TASK_SEQUENCE", MESSAGE_DIALOG_BOX.OK).then(() => {
+                let dataGrid = this.dmTaskPlanGrid.getGridInstance();
+                dataGrid.focus(cellElement);
+                dataGrid.editCell(rowIndex, "taskSequence");
+            });
+            return false;
+        }
+        return true;
     }
 
 
