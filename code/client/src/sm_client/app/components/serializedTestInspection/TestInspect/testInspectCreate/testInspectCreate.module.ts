@@ -4,7 +4,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+		    TipTrimSpaceModule,
         BrowserModule,
         GridModule,
         WorkOrderFindFormModule,
@@ -41,6 +41,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TipInfoDrilldownModule,
         TestInspectionNcCreateModule,
         TipAttributeDirectivesModule,
+        DxCheckBoxModule,
         UIRouterModule.forChild({
           states: [
             testInspectCreateState

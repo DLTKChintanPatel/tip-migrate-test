@@ -42,6 +42,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { SnToolUsageListDTO } from 'src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -2722,5 +2723,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     queryParamsChanged(): void {
         this.isQueryParamsChanged = true;
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }

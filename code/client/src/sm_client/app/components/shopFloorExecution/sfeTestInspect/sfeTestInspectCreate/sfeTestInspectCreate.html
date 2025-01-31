@@ -30,7 +30,8 @@
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input id="sfeTestInspectCreate5" type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly"> {{vari[0].RETEST_REINSPECTION}}
+                    <dx-check-box id="testInspectCreate1" [(value)]="isRetest" (onValueChanged)="checkBoxToggled($event)" [disabled]="disableRetestCheckbox || inspectionViewOnly"></dx-check-box>
+                    <label>{{vari[0].RETEST_REINSPECTION}}</label>
                 </label>
             </div>
             <div class="col-sm-2">
