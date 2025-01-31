@@ -591,20 +591,20 @@ public class TestInspectService {
     public SerialReworkResponseDTO getReworkResponse(SerialReworkRequestDTO request) {
         SerialReworkResponseDTO response = new SerialReworkResponseDTO();
         List<String> serialNums = request.getSerialNums();
-        boolean alreadyInspected = false, notInspected = false;
+        boolean alreadyInspectedSerial = false, notInspectedSerial = false;
         Boolean rework;
         for(String serial : serialNums) {
             rework = serialReworkOrScrapDAO.getSerialIsRework(request.getOperation(), request.getBusinessUnit(), request.getPartNumber(), serial, request.getStepOrder(), request.getStepOrderSub(), false);
             if(rework) {
-                alreadyInspected = true;
+                alreadyInspectedSerial = true;
             } else {
-                notInspected = true;
+                notInspectedSerial = true;
             }
-            if (alreadyInspected && notInspected) {
+            if (alreadyInspectedSerial && notInspectedSerial) {
                 break;
             }
         }
-        rework = alreadyInspected && notInspected ? null : alreadyInspected ? true : false;
+        rework = alreadyInspectedSerial && notInspectedSerial ? null : alreadyInspectedSerial ? true : false;
         response.setRework(rework);
         return response;
     }
