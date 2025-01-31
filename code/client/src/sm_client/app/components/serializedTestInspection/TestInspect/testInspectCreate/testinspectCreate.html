@@ -29,9 +29,8 @@
                         (click)="defectToggle('multiple')" (focus)="helpModalListener(vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{vari[0].MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
-                <label class="checkbox-inline">
-                    <input id="testInspectCreate1" type="checkbox" [(ngModel)]="dataObject.isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly" (focus)="helpModalListener(vari[0].REINSPECTION_CB, 'Reinspection')"> {{vari[0].RETEST_REINSPECTION}}
-                </label>
+                <dx-check-box id="testInspectCreate1" [(value)]="dataObject.isRetest" (onValueChanged)="checkBoxToggled($event)" [disabled]="disableRetestCheckbox || inspectionViewOnly"></dx-check-box>
+                <label>{{vari[0].RETEST_REINSPECTION}}</label>
             </div>
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
