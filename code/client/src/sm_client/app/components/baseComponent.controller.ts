@@ -443,6 +443,7 @@ class BaseComponentController {
                 break;
             case "tip:logout":
             case "unloadHandler":
+				sessionStorage.clear();
                 this.removeOrAddListeners(false);
                 break;
         }
