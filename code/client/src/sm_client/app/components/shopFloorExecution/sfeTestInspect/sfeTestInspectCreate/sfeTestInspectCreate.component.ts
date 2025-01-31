@@ -42,6 +42,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { SnToolUsageListDTO } from 'src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -374,6 +375,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data ? data : this.dataObject;
+        this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
         if (this.dataObject && objectIsEmpty(this.dataObject.serialNumberList)) {
             this.dataObject.serialNumberList = [];
         }
@@ -518,7 +520,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.resultAttachSettings.attachmentGrp = 0;
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
-        this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
+        this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
         this.selectDefectCode();
         this.dataObject.inspPartRevision = null;
         this.componentDetails.partNumber = null;
@@ -1324,10 +1326,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     resultToggle(selected: string): void {
         $log.info("resultToggle::selected", selected);
         if (selected === "Pass") {
-            this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+            this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
             this.dataObject.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
-            this.dataObject.defectQty = null;
+            this.dataObject.defectQty = 0;
             this.disabledNCCreate = true;
             this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F";
         } else {
@@ -1527,10 +1529,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.componentDetails.supplier = null;
         this.componentDetails.siteCode = null;
         this.componentDetails.operatorResponsible = null;
-
-        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+        this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
         this.dataObject.defectCodeDesc = 'No Defect';
-        this.dataObject.defectQty = null;
+        this.dataObject.defectQty = 0;
 
         this.dataObject.component = [];
     }
@@ -2722,5 +2723,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     queryParamsChanged(): void {
         this.isQueryParamsChanged = true;
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }

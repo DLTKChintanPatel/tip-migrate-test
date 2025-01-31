@@ -2215,6 +2215,7 @@ public class SnProcDAO extends BaseDAO {
             } else if (aRequest.getSerialnum().isEmpty()) {
                 aRequest.getSerialnum().add("");
             }
+            Boolean reInspectionValue = aRequest.getReinspect();
             for(String serialnum : aRequest.getSerialnum()){
                 try {
                     if (!testInspectList.isEmpty() && "".equals(serialnum) && !aRequest.isFromTestInspectScreen()) {
@@ -2228,7 +2229,7 @@ public class SnProcDAO extends BaseDAO {
                         }
                     }
                     snTransSnDTO = processSerialNumber(aRequest, serialnum, isFromInterface,
-                            "T".equals(gBusinessUnit.getActivateOutSnAssignments()), workOrder);
+                            "T".equals(gBusinessUnit.getActivateOutSnAssignments()), workOrder, reInspectionValue);
                     if(snTransSnDTO.getRevision() == null) {
                         Long ones = Long.valueOf(1L);
                         snTransSnDTO.setRevision(ones);
@@ -2356,7 +2357,7 @@ public class SnProcDAO extends BaseDAO {
     }
     
     private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum, boolean isFromInterface,
-                                             boolean createOutboundSerial, StgWorkOrder workOrder) throws Exception{
+                                             boolean createOutboundSerial, StgWorkOrder workOrder, Boolean reInspectionValue) throws Exception{
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
@@ -2476,7 +2477,7 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
         snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
 
-        if (!"".equals(serialNum) && !aRequest.isFromTestInspectScreen()) {
+        if (!"".equals(serialNum) && (aRequest.isFromTestInspectScreen() && isNull(reInspectionValue))) {
             Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), 
                     aRequest.getPartNumber(), serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub(), isFromInterface);
             snTransCurr.setReworkStep(rework ? "T" : "F");
