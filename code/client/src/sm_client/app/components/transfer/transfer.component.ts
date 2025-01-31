@@ -717,7 +717,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
     }
 
     reAuthAttemptNo() {
-        if(window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "CHANGE_PASSWORD") {
+        if(window.localStorage.getItem("chgPwNextLogin") && window.localStorage.getItem("loginIdModify")) {
             window.localStorage.removeItem('chgPwNextLogin');
             window.localStorage.removeItem('confirmpassword');
             window.localStorage.removeItem('loginIdModify');
