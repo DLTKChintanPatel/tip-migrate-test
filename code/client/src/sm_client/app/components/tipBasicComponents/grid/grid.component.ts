@@ -347,6 +347,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 		const dataGrid = e.component;
 		this.updateGridCurrentStateMetaData(dataGrid);
+		console.log("oncontentReadyHandler after updateGridCurrentStateMetaData", this.currentGridState);
 		
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
@@ -455,7 +456,11 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	selectGridCurrentPageRowsByKey(selectedRowKeys: any[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, shouldUpdateHeader?: boolean): void {
-		this.getGridInstance().selectRows(selectedRowKeys, keepPreviousSelections);
+		const grid = this.getGridInstance();
+		//grid.selectRows(selectedRowKeys, keepPreviousSelections);
+		grid.selectRowsByIndexes(this.getRowIndexesByRowKeys(selectedRowKeys));
+		console.log("grid options", grid.option());
+		
 		let { currentPageIndex, allSelectedRows } = this.currentGridState;
 
 		if (!keepPreviousSelections) {
@@ -489,7 +494,8 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.selectedHeaderRow = { 
 			rowKey: selectedRow.rowKey, 
 			pageIndex: selectedRow.pageIndex, 
-			rowIndex: selectedRow.rowIndex 
+			rowIndex: selectedRow.rowIndex,
+			rowData: selectedRow.rowData 
 		};
 
 		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(selectedRow.pageIndex)) {

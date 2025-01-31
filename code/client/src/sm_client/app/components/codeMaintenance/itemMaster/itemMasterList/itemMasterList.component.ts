@@ -248,35 +248,35 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
            // this.onSelectionChangedHandler(e);
           //  e.component.option('pager.infoText', 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})');
         } 
-       gridConfig.onOptionChanged = (e) => {
-            if (e.fullName === 'paging.pageSize') {
-                const newPageSize = e.value;
-                const oldPageSize = e.previousValue;
-                if(!isNullOrUndefined(newPageSize) && !isNullOrUndefined(oldPageSize) && !isNullOrUndefined(this.domain.gridStateInfo?.selectedRowDataAcrossPagesList)
-                && this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
-                    console.log("onOptionChanged oldPageSize ",oldPageSize, " newPagesize ", newPageSize);
-                    this.updateSelectedRowsForNewPageSize(oldPageSize, newPageSize);
-                }
-            }
+    //    gridConfig.onOptionChanged = (e) => {
+    //         if (e.fullName === 'paging.pageSize') {
+    //             const newPageSize = e.value;
+    //             const oldPageSize = e.previousValue;
+    //             if(!isNullOrUndefined(newPageSize) && !isNullOrUndefined(oldPageSize) && !isNullOrUndefined(this.domain.gridStateInfo?.selectedRowDataAcrossPagesList)
+    //             && this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
+    //                 console.log("onOptionChanged oldPageSize ",oldPageSize, " newPagesize ", newPageSize);
+    //                 this.updateSelectedRowsForNewPageSize(oldPageSize, newPageSize);
+    //             }
+    //         }
 
-            if (e.fullName.includes('sortOrder') || e.fullName.includes('filterValue')) {
-                const currentSort = e.component?.getDataSource()?.sort() || [];
-                const currentFilter = e.component?.getCombinedFilter(true) || [];
+    //         if (e.fullName.includes('sortOrder') || e.fullName.includes('filterValue')) {
+    //             const currentSort = e.component?.getDataSource()?.sort() || [];
+    //             const currentFilter = e.component?.getCombinedFilter(true) || [];
         
-                // Update based on whether loadOptions is a Map or object
-                if (this.domain.loadOptions instanceof Map) {
-                    this.domain.loadOptions.set('sort', JSON.stringify(currentSort));
-                    this.domain.loadOptions.set('filter', JSON.stringify(currentFilter));
-                } else {
-                    this.domain.loadOptions = {
-                        ...this.domain.loadOptions,
-                        sort: JSON.stringify(currentSort),
-                        filter: JSON.stringify(currentFilter)
-                    };
-                }
-            }
+    //             // Update based on whether loadOptions is a Map or object
+    //             if (this.domain.loadOptions instanceof Map) {
+    //                 this.domain.loadOptions.set('sort', JSON.stringify(currentSort));
+    //                 this.domain.loadOptions.set('filter', JSON.stringify(currentFilter));
+    //             } else {
+    //                 this.domain.loadOptions = {
+    //                     ...this.domain.loadOptions,
+    //                     sort: JSON.stringify(currentSort),
+    //                     filter: JSON.stringify(currentFilter)
+    //                 };
+    //             }
+    //         }
             
-        }
+    //     }
        gridConfig.onRowClick = (e) => {
            
             if (e.data && e.rowType !== 'group' && e.rowType !== 'groupFooter') {
@@ -702,6 +702,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     refreshData() {
         if ( this.domain.queryData ) {
+           this.domain.gridStateInfo.listQueryInitiated = true;
            this.loadGridData();
         }
     }
@@ -726,10 +727,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         params.dateModifiedFrom = this.domain.queryData.dateModifiedFrom ? dateToFrmtDate(this.domain.queryData.dateModifiedFrom) : this.domain.queryData.dateModifiedFrom;
         params.dateModifiedTo = this.domain.queryData.dateModifiedTo ? dateToFrmtDate(this.domain.queryData.dateModifiedTo) : this.domain.queryData.dateModifiedTo;
         params.maxRecordCount = this.userData.setupObj.maxRecordCount;
-        if(this.domain.loadOptions && Object.keys(this.domain.loadOptions).length > 0)
-        {
-            params.loadOptions = this.domain.loadOptions;
-        } 
+        // if(this.domain.loadOptions && Object.keys(this.domain.loadOptions).length > 0)
+        // {
+        //     params.loadOptions = this.domain.loadOptions;
+        // } 
         
         this.convertCheckBoxToValues(params);
         this.itemMasterdata = {};
@@ -766,23 +767,25 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                         map.forEach((value, key) => {
                             plainObject[key] = value;
                         });
-                        if(plainObject && params.loadOptions && Object.keys(params.loadOptions).length > 0) {
-                           const previousOptions = params.loadOptions;
-                           params.loadOptions = {
-                               ...plainObject,
-                               sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
-                               filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
-                           };
-                        }else if(plainObject){
+                        // if(plainObject && params.loadOptions && Object.keys(params.loadOptions).length > 0) {
+                        //    const previousOptions = params.loadOptions;
+                        //    params.loadOptions = {
+                        //        ...plainObject,
+                        //        sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
+                        //        filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
+                        //    };
+                        // }else 
+                        if(plainObject){
                             params.loadOptions = plainObject;
                         } 
-                        if (loadOptions.skip !== undefined) {
-                            params.loadOptions['skip'] = JSON.stringify(loadOptions.skip);
-                        }
-                        if (loadOptions.take !== undefined) {
-                            params.loadOptions['take'] = JSON.stringify(loadOptions.take);
-                        }
-                        this.domain.loadOptions = params.loadOptions;              
+                        // if (loadOptions.skip !== undefined) {
+                        //     params.loadOptions['skip'] = JSON.stringify(loadOptions.skip);
+                        // }
+                        // if (loadOptions.take !== undefined) {
+                        //     params.loadOptions['take'] = JSON.stringify(loadOptions.take);
+                        // }
+                        this.domain.loadOptions = params.loadOptions; 
+                       // this.domain.gridStateInfo.loadOptions = params.loadOptions;               
                         if(this.isExporting ){
                             params.exportingData = true;
                         }else{

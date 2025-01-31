@@ -104,7 +104,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     
     ngOnInit(): void {
         super.onInit();
-        this.listQueryInitiated  = false;
+        this.domain.gridStateInfo.listQueryInitiated  = false;
         this.fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
@@ -130,7 +130,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
 		}
         this.optionsApplied = false;
-        this.setupNavigationParameters();
+      //  this.setupNavigationParameters();
         super.onDestroy();
     }
   
@@ -158,7 +158,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         if (this.domain.lastQuery  && !this.passedQuery) {
             this.refreshData();
         } else if (this.passedQuery) {
-            this.listQueryInitiated = true;
+            this.domain.gridStateInfo.listQueryInitiated = true;
             this.loadAuditList(this.passedQuery);
             this.passedQuery = null;
         } else if (!isNullOrEmpty(this.domain.lastQuery)) {
@@ -211,109 +211,109 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 "allowExportSelectedData": true
             };
         }
-        
+                
         this.gridConfig.selection = {
             mode: 'multiple',
             allowSelectAll: true,
             showCheckBoxesMode: 'always'
         };
        
-        this.gridConfig.pager = {
-            ...this.gridConfig.pager,
-            "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
-        }
+        // this.gridConfig.pager = {
+        //     ...this.gridConfig.pager,
+        //     "infoText": 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})'
+        // }
        
         const superOnSelectionChanged = this.gridConfig.onSelectionChanged;
         this.gridConfig.onSelectionChanged = (e) => {
-            // superOnSelectionChanged(e);
-            $log.info('onSelectionChanged', e);
-            console.log("OnSelectionChanged", e);
-            this.onSelectionChangedHandler(e);
-            console.log("after onselectionChangedHandler getSelectedRowDataAcrossPages", this.domain.getSelectedRowDataAcrossPages());
-            e.component.option('pager.infoText', 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})');
+             superOnSelectionChanged(e);
+            // $log.info('onSelectionChanged', e);
+            // console.log("OnSelectionChanged", e);
+            // this.onSelectionChangedHandler(e);
+            // console.log("after onselectionChangedHandler getSelectedRowDataAcrossPages", this.domain.getSelectedRowDataAcrossPages());
+            // e.component.option('pager.infoText', 'Currently Selected Rows: '+ this.domain.getSelectedRowDataAcrossPages().length + '   ||   Page {0} of {1} ({2})');
           
         };
-        this.gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick');
+        // this.gridConfig.onRowClick = (e) => {
+        //     $log.info('onRowClick');
 
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                const self = this;
-                self.domain.currentAuditRecordIndex = e.rowIndex;
-                self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
-                self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
-                self.setHeaderInfo(e.data);
-                e.component.selectRowsByIndexes( [e.rowIndex] );
-                // Handle double click
-                if (self.clickTimer && self.lastRowCLickedId === e.rowIndex) {
-                    clearTimeout(self.clickTimer);
-                    self.clickTimer = null;
-                    self.lastRowCLickedId = e.rowIndex;
-                    this.navigateBasedOnStatus(e.data);
-                    return;
-                }
+        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+        //         const self = this;
+        //         self.domain.currentAuditRecordIndex = e.rowIndex;
+        //         self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+        //         self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+        //         self.setHeaderInfo(e.data);
+        //         e.component.selectRowsByIndexes( [e.rowIndex] );
+        //         // Handle double click
+        //         if (self.clickTimer && self.lastRowCLickedId === e.rowIndex) {
+        //             clearTimeout(self.clickTimer);
+        //             self.clickTimer = null;
+        //             self.lastRowCLickedId = e.rowIndex;
+        //             this.navigateBasedOnStatus(e.data);
+        //             return;
+        //         }
 
-                // Handle single click
-                self.lastRowCLickedId = e.rowIndex;
-                self.clickTimer = setTimeout(() => {
-                    if (e.data) {
-                        if (!e.event.target.classList.contains('dx-select-checkbox')) {
-                            if (!e.event.ctrlKey && !e.event.metaKey) {
-                                self.auditListGridComponent.getGridInstance().clearSelection();
-                                if(self.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
-                                    self.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
-                                }
-                            }
-                            self.auditListGridComponent.getGridInstance().selectRows([e.key], true);
-                        }
+        //         // Handle single click
+        //         self.lastRowCLickedId = e.rowIndex;
+        //         self.clickTimer = setTimeout(() => {
+        //             if (e.data) {
+        //                 if (!e.event.target.classList.contains('dx-select-checkbox')) {
+        //                     if (!e.event.ctrlKey && !e.event.metaKey) {
+        //                         self.auditListGridComponent.getGridInstance().clearSelection();
+        //                         if(self.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
+        //                             self.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
+        //                         }
+        //                     }
+        //                     self.auditListGridComponent.getGridInstance().selectRows([e.key], true);
+        //                 }
 
-                        self.domain.currentAuditRecordIndex = self.domain.auditListGridData.indexOf(e.data);
-                        self.domain.selectedListRow = e.data;
-                        self.setRecord(e.data);
-                        self.domain.setSelectedListRow(self.domain.selectedListRow);
+        //                 self.domain.currentAuditRecordIndex = self.domain.auditListGridData.indexOf(e.data);
+        //                 self.domain.selectedListRow = e.data;
+        //                 self.setRecord(e.data);
+        //                 self.domain.setSelectedListRow(self.domain.selectedListRow);
                         
-                    }
-                }, 400);
+        //             }
+        //         }, 400);
 
-            }
-        };
+        //     }
+        // };
         let superOnContentReady = this.gridConfig.onContentReady;
         this.gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            this.onLoadData(e);
-            this.auditListGridContentReadyHandler(e);
-            e.component.endUpdate();
+            // this.onLoadData(e);
+            // this.auditListGridContentReadyHandler(e);
+             e.component.endUpdate();
         };
 
-        this.gridConfig.onOptionChanged = (e) => { 
-            if (e.fullName === 'paging.pageSize') {
-                const newPageSize = e.value;
-                const oldPageSize = e.previousValue;
+        // this.gridConfig.onOptionChanged = (e) => { 
+        //     // if (e.fullName === 'paging.pageSize') {
+        //     //     const newPageSize = e.value;
+        //     //     const oldPageSize = e.previousValue;
                
-                if(!isNullOrUndefined(newPageSize) && !isNullOrUndefined(oldPageSize) && !isNullOrUndefined(this.domain.gridStateInfo?.selectedRowDataAcrossPagesList)
-                && this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
-                    console.log("onOptionChanged oldPageSize ",oldPageSize, " newPagesize ", newPageSize);
-                    this.updateSelectedRowsForNewPageSize(oldPageSize, newPageSize);
-                }
-            }
+        //     //     if(!isNullOrUndefined(newPageSize) && !isNullOrUndefined(oldPageSize) && !isNullOrUndefined(this.domain.gridStateInfo?.selectedRowDataAcrossPagesList)
+        //     //     && this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0){
+        //     //         console.log("onOptionChanged oldPageSize ",oldPageSize, " newPagesize ", newPageSize);
+        //     //         this.updateSelectedRowsForNewPageSize(oldPageSize, newPageSize);
+        //     //     }
+        //     // }
 
-            if (e.fullName.includes('sortOrder') || e.fullName.includes('filterValue')) {
-                const currentSort = e.component?.getDataSource()?.sort() || [];
-                const currentFilter = e.component?.getCombinedFilter(true) || [];
+        //     // if (e.fullName.includes('sortOrder') || e.fullName.includes('filterValue')) {
+        //     //     const currentSort = e.component?.getDataSource()?.sort() || [];
+        //     //     const currentFilter = e.component?.getCombinedFilter(true) || [];
         
-                // Update based on whether loadOptions is a Map or object
-                if (this.domain.loadOptions instanceof Map) {
-                    this.domain.loadOptions.set('sort', JSON.stringify(currentSort));
-                    this.domain.loadOptions.set('filter', JSON.stringify(currentFilter));
-                } else {
-                    this.domain.loadOptions = {
-                        ...this.domain.loadOptions,
-                        sort: JSON.stringify(currentSort),
-                        filter: JSON.stringify(currentFilter)
-                    };
-                }
-            }
-        };    
+        //     //     // Update based on whether loadOptions is a Map or object
+        //     //     if (this.domain.loadOptions instanceof Map) {
+        //     //         this.domain.loadOptions.set('sort', JSON.stringify(currentSort));
+        //     //         this.domain.loadOptions.set('filter', JSON.stringify(currentFilter));
+        //     //     } else {
+        //     //         this.domain.loadOptions = {
+        //     //             ...this.domain.loadOptions,
+        //     //             sort: JSON.stringify(currentSort),
+        //     //             filter: JSON.stringify(currentFilter)
+        //     //         };
+        //     //     }
+        //     // }
+        // };    
         this.gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.event.key);
             switch ( e.event.key ) {
@@ -324,16 +324,18 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             }
         };
 
+        const superOnIninitialized = this.gridConfig.onInitialized;
         this.gridConfig.onInitialized = (e) => {
-            this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.auditListGenericName, null).then((state)=> {
-                if(!isNullOrUndefined(state)){
-                    e.component?.state(state);
-                }
-            });
-            const state = e.component?.state();
-            if (!state.pageSize) {
-                e.component?.pageSize(20); // Set default page size if none is set
-            }
+            superOnIninitialized(e);
+            // this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.auditListGenericName, null).then((state)=> {
+            //     if(!isNullOrUndefined(state)){
+            //         e.component?.state(state);
+            //     }
+            // });
+            // const state = e.component?.state();
+            // if (!state.pageSize) {
+            //     e.component?.pageSize(20); // Set default page size if none is set
+            // }
         };
 
         this.gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
@@ -342,43 +344,43 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
     }
 
-    onLoadData(e) {
-        if (this.domain.loadOptions && !this.optionsApplied) {
-            const sortParams = this.domain.loadOptions instanceof Map 
-                ? this.domain.loadOptions.get('sort')
-                : this.domain.loadOptions['sort'];
+    // onLoadData(e) {
+    //     if (this.domain.loadOptions && !this.optionsApplied) {
+    //         const sortParams = this.domain.loadOptions instanceof Map 
+    //             ? this.domain.loadOptions.get('sort')
+    //             : this.domain.loadOptions['sort'];
     
-            const filterParams = this.domain.loadOptions instanceof Map
-                ? this.domain.loadOptions.get('filter')
-                : this.domain.loadOptions['filter'];
+    //         const filterParams = this.domain.loadOptions instanceof Map
+    //             ? this.domain.loadOptions.get('filter')
+    //             : this.domain.loadOptions['filter'];
     
-            // Parse sort params if they exist
-            if (sortParams) {
-                const parsedSortParams = typeof sortParams === 'string' 
-                    ? JSON.parse(sortParams)
-                    : sortParams;
+    //         // Parse sort params if they exist
+    //         if (sortParams) {
+    //             const parsedSortParams = typeof sortParams === 'string' 
+    //                 ? JSON.parse(sortParams)
+    //                 : sortParams;
     
-                parsedSortParams.forEach(sortItem => {
-                    e.component?.columnOption(
-                        sortItem.selector,
-                        'sortOrder',
-                        sortItem.desc ? 'desc' : 'asc'
-                    );
-                });
-            }
+    //             parsedSortParams.forEach(sortItem => {
+    //                 e.component?.columnOption(
+    //                     sortItem.selector,
+    //                     'sortOrder',
+    //                     sortItem.desc ? 'desc' : 'asc'
+    //                 );
+    //             });
+    //         }
     
-            // Parse filter params if they exist
-            if (filterParams) {
-                const parsedFilterParams = typeof filterParams === 'string'
-                    ? JSON.parse(filterParams)
-                    : filterParams;
+    //         // Parse filter params if they exist
+    //         if (filterParams) {
+    //             const parsedFilterParams = typeof filterParams === 'string'
+    //                 ? JSON.parse(filterParams)
+    //                 : filterParams;
                     
-                e.component?.filter(parsedFilterParams);
-            }
+    //             e.component?.filter(parsedFilterParams);
+    //         }
     
-            this.optionsApplied = true;
-        }
-    }
+    //         this.optionsApplied = true;
+    //     }
+    // }
 
     updateSelectedRowsForNewPageSize(oldPageSize: any, newPageSize: any) {
         const updatedSelectedRows: TipPaginatedGridRowMetaData[] = [];
@@ -482,72 +484,73 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             });
         }
     }
-    auditListGridContentReadyHandler(e: ContentReadyEvent) {
-        this.domain.updateHeaderRowSelectedIndex();
-        if (this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad) {
-			if (this.domain.gridStateInfo.currentPageIndex !== this.domain.gridStateInfo.selectedHeaderRowPageIndex) {
-				e.component.pageIndex(this.domain.gridStateInfo.selectedHeaderRowPageIndex);
-			} else {
-				this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
-				this.listQueryInitiated = false;
-                const currentPageData = e.component.getVisibleRows();
+    
+    // auditListGridContentReadyHandler(e: ContentReadyEvent) {
+    //     this.domain.updateHeaderRowSelectedIndex();
+    //     if (this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad) {
+	// 		if (this.domain.gridStateInfo.currentPageIndex !== this.domain.gridStateInfo.selectedHeaderRowPageIndex) {
+	// 			e.component.pageIndex(this.domain.gridStateInfo.selectedHeaderRowPageIndex);
+	// 		} else {
+	// 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
+	// 			this.listQueryInitiated = false;
+    //             const currentPageData = e.component.getVisibleRows();
 
-                const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
-                .map((entry) => entry.rowData.amsn.toString());
+    //             const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
+    //             .map((entry) => entry.rowData.amsn.toString());
 
-                const rowsToSelectKeys = currentPageData
-                .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
-                .map(row => row.data.amsn.toString()); 
+    //             const rowsToSelectKeys = currentPageData
+    //             .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
+    //             .map(row => row.data.amsn.toString()); 
 
-				setTimeout(() => { 
-                    if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
-                        e.component.selectRowsByIndexes(rowsToSelectKeys);
-                        this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
-                    }else{				
-						const selectedHeaderRowKey = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.selectedHeaderRowPageIndex)[this.domain.gridStateInfo.selectedHeaderRowIndex].amsn.toString();
-					    this.auditListGridComponent.selectGridCurrentPageRowsByKey([selectedHeaderRowKey], false, false);
-                    }    	
-				}, 1000);
-			}
-		} else if (this.listQueryInitiated) {
-			if (this.domain.gridStateInfo.currentPageIndex === 0) {
-				this.listQueryInitiated = false;
-                const currentPageData = e.component.getVisibleRows();
+	// 			setTimeout(() => { 
+    //                 if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+    //                     e.component.selectRowsByIndexes(rowsToSelectKeys);
+    //                     this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
+    //                 }else{				
+	// 					const selectedHeaderRowKey = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.selectedHeaderRowPageIndex)[this.domain.gridStateInfo.selectedHeaderRowIndex].amsn.toString();
+	// 				    this.auditListGridComponent.selectGridCurrentPageRowsByKey([selectedHeaderRowKey], false, false);
+    //                 }    	
+	// 			}, 1000);
+	// 		}
+	// 	} else if (this.listQueryInitiated) {
+	// 		if (this.domain.gridStateInfo.currentPageIndex === 0) {
+	// 			this.listQueryInitiated = false;
+    //             const currentPageData = e.component.getVisibleRows();
                
-                const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
-               .map((entry) => entry.rowData.amsn.toString());
+    //             const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
+    //            .map((entry) => entry.rowData.amsn.toString());
 
-                const rowsToSelectKeys = currentPageData
-                .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
-                .map(row => row.data.amsn.toString());
-				setTimeout(() => {
-                    if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
-                        this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
-                    }else{
-						const key = this.domain.gridStateInfo.pageData.has(0) && !listNullOrEmpty(this.domain.gridStateInfo.pageData.get(0)) 
-							? this.domain.gridStateInfo.pageData.get(0)[0].amsn : 0;
-                        this.auditListGridComponent.selectGridCurrentPageRowsByKey([key], false, false);
-                        this.buildAdditionalGridColumns();
-                    }	
-				}, 20);
-			} else {				
-				e.component.pageIndex(0);
-			}
-		}else{
-            const currentPageData = e.component.getVisibleRows();
+    //             const rowsToSelectKeys = currentPageData
+    //             .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
+    //             .map(row => row.data.amsn.toString());
+	// 			setTimeout(() => {
+    //                 if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+    //                     this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
+    //                 }else{
+	// 					const key = this.domain.gridStateInfo.pageData.has(0) && !listNullOrEmpty(this.domain.gridStateInfo.pageData.get(0)) 
+	// 						? this.domain.gridStateInfo.pageData.get(0)[0].amsn : 0;
+    //                     this.auditListGridComponent.selectGridCurrentPageRowsByKey([key], false, false);
+    //                     this.buildAdditionalGridColumns();
+    //                 }	
+	// 			}, 20);
+	// 		} else {				
+	// 			e.component.pageIndex(0);
+	// 		}
+	// 	}else{
+    //         const currentPageData = e.component.getVisibleRows();
             
-            const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
-            .map((entry) => entry.rowData.amsn.toString());
+    //         const selectedPartNums = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
+    //         .map((entry) => entry.rowData.amsn.toString());
 
-            const rowsToSelectKeys = currentPageData
-                .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
-                .map(row => row.data.amsn.toString()); 
-            if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
-                this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
-            }
+    //         const rowsToSelectKeys = currentPageData
+    //             .filter(row => selectedPartNums.includes(row.data.amsn.toString())) 
+    //             .map(row => row.data.amsn.toString()); 
+    //         if(rowsToSelectKeys.length > 0 && selectedPartNums.length > 1){
+    //             this.auditListGridComponent.selectGridCurrentPageRowsByKey(rowsToSelectKeys, true, false);
+    //         }
             
-        }
-    }
+    //     }
+    // }
 
     queryData(queryParams: QueryParamsType) {
         if(this.domain.gridStateInfo){
@@ -559,7 +562,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 			this.domain.gridStateInfo.allSelectedRows = [];
         }
         this.domain.loadOptions = {};
-        this.listQueryInitiated = true;
+        this.domain.gridStateInfo.listQueryInitiated = true;
         this.loadAuditList(queryParams.params, queryParams.querySource);
     }
 
@@ -567,13 +570,16 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         if (!isNullOrUndefined(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
+        this.domain.gridStateInfo.listQueryInitiated = true;
         this.domain.lastQuery = params;
         this.firstQuery = true;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        if(this.domain.loadOptions && Object.keys(this.domain.loadOptions).length > 0)
-        {
-            params.loadOptions = this.domain.loadOptions;
-        } 
+        // if(this.domain.loadOptions && Object.keys(this.domain.loadOptions).length > 0)
+        // {
+        //     params.loadOptions = this.domain.loadOptions;
+        // } 
+
+       //this.domain.initGridStateInfo();
         if (params) {
             this.customStore = new CustomStore({
                 "key": "amsn",
@@ -623,24 +629,26 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                         map.forEach((value, key) => {
                             plainObject[key] = value;
                         });
-                        if(plainObject && params.loadOptions && Object.keys(params.loadOptions).length > 0) {
-                            const previousOptions = params.loadOptions;
-                            params.loadOptions = {
-                                ...plainObject,
-                                // Only preserve sort and filter if new values aren't provided
-                                sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
-                                filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
-                            };
-                         }else if(plainObject){
+                        // if(plainObject && params.loadOptions && Object.keys(params.loadOptions).length > 0) {
+                        //     const previousOptions = params.loadOptions;
+                        //     params.loadOptions = {
+                        //         ...plainObject,
+                        //         // Only preserve sort and filter if new values aren't provided
+                        //         sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
+                        //         filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
+                        //     };
+                        //  }else 
+                         if(plainObject){
                              params.loadOptions = plainObject;
                          } 
-                         if (loadOptions.skip !== undefined) {
-                             params.loadOptions['skip'] = JSON.stringify(loadOptions.skip);
-                         }
-                         if (loadOptions.take !== undefined) {
-                             params.loadOptions['take'] = JSON.stringify(loadOptions.take);
-                         }
-                        this.domain.loadOptions = params.loadOptions;               
+                        //  if (loadOptions.skip !== undefined) {
+                        //      params.loadOptions['skip'] = JSON.stringify(loadOptions.skip);
+                        //  }
+                        //  if (loadOptions.take !== undefined) {
+                        //      params.loadOptions['take'] = JSON.stringify(loadOptions.take);
+                        //  }
+                        this.domain.loadOptions = params.loadOptions;   
+                      //  this.domain.gridStateInfo.loadOptions = params.loadOptions;       
                         if(this.isExporting ){
                             params.exportingData = true;
                         }else{
@@ -664,6 +672,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                                 this.domain.setQuery(params);
                                 const datagrid = this.auditListGridComponent.getGridInstance();
                                 this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.auditResponseDTO ? data.auditResponseDTO : []);
+                                this.domain.gridStateInfo.rowKey = "amsn";
                                 this.domain.auditListGridData = data.auditResponseDTO;
                                 this.domain.currentGridResults = this.domain.auditListGridData;
                                 return Promise.resolve( {
@@ -774,6 +783,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             "dataSource": this.customStore,
             "gridContainer": this.gridContainer,
             "gridHelper": this.auditListGridHelper,
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
             "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
         } as TipGridConfigPreparationParams;
     }
@@ -781,14 +791,16 @@ export class AuditListComponent extends AuditProcessCommonController implements 
      listGridSelect(rowData: AuditListResultDTO, navigateToPage: boolean): void {
         this.domain.currentAuditRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
         this.domain.setSelectedListRow({ ...rowData });
-      //  this.changeSelectedRow();
+        this.changeSelectedRow();
     }
+
+   
 
     changeSelectedRow(shouldUpdateDatagrid: boolean = false): void {
         let dataGrid = this.auditListGridComponent.getGridInstance();
         if (dataGrid && shouldUpdateDatagrid) {
-            if (this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1) {
-                dataGrid.selectRows(this.domain.getSelectedRowDataAcrossPages(), false);
+            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
+                dataGrid.selectRows(this.domain.allSelectedListRows, false);
             } else {
                 dataGrid.selectRows([this.domain.getSelectedListRow()], false);
             }
@@ -796,10 +808,22 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
         let auditRecord = this.domain.getSelectedListRow();
         if (!isNullOrUndefined(auditRecord)) {
-          //  this.setRecord(auditRecord);
-          this.setHeaderInfo(auditRecord);
+            this.setRecord(auditRecord);
+         // this.setHeaderInfo(auditRecord);
         }
 
     }
+
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            let gridPageIndex = dataGrid.pageIndex();
+            if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
+    }
+
 
 }

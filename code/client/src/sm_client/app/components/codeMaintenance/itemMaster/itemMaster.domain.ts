@@ -100,7 +100,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     totalCount: number;
     selectedRowKeys: any[] = [];
     allSelectedListRows: (GetItemMasterQueryResponseObject) [];
-    loadOptions:  Map<string, string> | { [key: string]: string };
+    loadOptions:  { [key: string]: string };
     gridStateInfo?: TipPaginatedGridStateInfo;
     previousState: string;
     allSelectedRecordIndex: number;
