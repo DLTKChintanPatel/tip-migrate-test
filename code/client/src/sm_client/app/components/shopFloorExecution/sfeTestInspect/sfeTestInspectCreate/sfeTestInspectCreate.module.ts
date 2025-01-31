@@ -11,6 +11,7 @@ import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/n
 import { sfeTestInspectCreateState } from "./sfeTestInspectCreate.state";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         NcWorkFlowHoldStatusPromptModule,
         TipDownloadFileModule,
         TipAttributeDirectivesModule,
+        DxCheckBoxModule,
         UIRouterModule.forChild({
             states: [
                 sfeTestInspectCreateState
