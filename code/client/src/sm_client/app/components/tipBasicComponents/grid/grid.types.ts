@@ -204,7 +204,6 @@ export type TipPaginatedGridStateInfo = {
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
 	"listQueryInitiated"?: boolean,
     "rowKey"?: string,
-    "loadOptions"?: { [key: string]: string; },
 
 	// below properties are to be removed along with the usages
     "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,
