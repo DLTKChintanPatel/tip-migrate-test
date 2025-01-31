@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { assetInventoryListState } from './assetInventoryList.state';
 import { AssetInventoryList } from './assetInventoryList.component';
@@ -13,6 +14,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     GridModule,
     TipAttributeDirectivesModule,
     TipDateFieldModule,

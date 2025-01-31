@@ -13,13 +13,12 @@ import java.util.List;
  *
  * @author CSD5597
  */
-public class GDmItemMasterRequestDTO {
-    
-    
+public class GDmItemMasterRequestDTO extends BaseDTO {
     private long dmsn;
     private String businessUnit;
     private List<GDmItemMasterRel> dmItemMasterRelList;
     private boolean warningsAccepted;
+    private boolean deletingAssociatedPN;
 
     public long getDmsn() {
         return dmsn;
@@ -50,5 +49,13 @@ public class GDmItemMasterRequestDTO {
 
     public void setWarningsAccepted(boolean warningsAccepted) {
         this.warningsAccepted = warningsAccepted;
+    }
+
+    public boolean isDeletingAssociatedPN() {
+        return deletingAssociatedPN;
+    }
+
+    public void setDeletingAssociatedPN(boolean deletingAssociatedPN) {
+        this.deletingAssociatedPN = deletingAssociatedPN;
     }
 }

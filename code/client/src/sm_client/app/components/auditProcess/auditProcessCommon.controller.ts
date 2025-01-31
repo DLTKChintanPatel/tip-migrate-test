@@ -109,11 +109,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', params);
     }
 
-    async setRecord(record) {
-        await this.setHeaderInfo(record);
-        await this.domain.setSelectedListRow(record);
-        await this.domain.setAuditIdentificationParams(record);
-        await this.domain.setAuditResultsParams("");
+    setRecord(record) {
+        this.setHeaderInfo(record);
+        this.domain.setSelectedListRow(record);
+        this.domain.setAuditIdentificationParams(record);
+        this.domain.setAuditResultsParams("");
     }
 
     lockAuditRecord(amsn: number): Promise<RecordLockStatusDTO> {
@@ -768,5 +768,21 @@ export class AuditProcessCommonController extends BaseComponentController {
                 resolve('');
              });
         });
+    }
+
+    setupNavigationParameters(){
+        if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+            this.domain.navigationList = this.domain.getSelectedRowDataAcrossPages();
+            this.domain.navigationIndex = this.domain.allSelectedRecordIndex;
+            this.domain.navigationAcrossPagesFlag = true;
+        }else if(this.domain.getListGridHeaderPageResults()) {
+            this.domain.navigationList = this.domain.getListGridHeaderPageResults();
+            this.domain.navigationIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+            this.domain.navigationAcrossPagesFlag = false;
+        }else{
+            this.domain.navigationList = [];
+            this.domain.navigationIndex = -1;
+            this.domain.navigationAcrossPagesFlag = false;
+        } 
     }
 }

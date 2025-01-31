@@ -26,6 +26,10 @@
                     {
                         templateName: 'taskCodeEditTemplate',
                         template: taskCodeEditTemplate
+                    },
+                    {
+                        templateName: 'taskSequenceEditTemplate',
+                        template: taskSequenceEditTemplate
                     }]"
             ></tip-grid>
         </div>
@@ -246,12 +250,20 @@
 
 <ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assignTo" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
+        <dx-text-box [value]="options.data.assignTo" [maxLength]="8" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>
 
+<ng-template #taskSequenceEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-number-box 
+            [value]="options.value"min="-9999999999" max="9999999999"
+            (onValueChanged)="taskSequenceChanged($event, options)">
+        </dx-number-box>
+    </div>
+</ng-template>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 

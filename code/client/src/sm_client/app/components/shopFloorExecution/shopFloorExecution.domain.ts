@@ -32,7 +32,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ItemMasterControlFindFormComponent } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
@@ -49,7 +49,6 @@ import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.mo
 import { SfeBatchToSerialNums } from "../../common/dataservice/dto/sfeBatchToSerialNums.model";
 import { TimeLapseOperationDataForAllBatchesResponseDTO } from "../../common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model";
 import { GUiAssetSpecData } from "../../common/dataservice/domain/gUiAssetSpecData.model";
-import { CustomElementGetResponseDTO } from "../../common/dataservice/dto/customElementGetResponseDTO.model";
 import { SFEInstructionDataResponseDTO } from "../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { SnAssetCustomData } from "../../common/dataservice/domain/snAssetCustomData.model";
 import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
@@ -67,7 +66,6 @@ import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegm
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { TipSfeIncompleteOperationComponent } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component";
 import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
 import { SnPwadmin } from "../../common/dataservice/domain/snPwadmin.model";
 import { SnSetupDTO } from "../../common/dataservice/dto/snSetupDTO.model";
@@ -405,7 +403,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     operationFindFormParams: any;
     reassignFindFormSettings: any;
 
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;

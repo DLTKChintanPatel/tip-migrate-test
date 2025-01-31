@@ -28,9 +28,6 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 export class AuditProcessService {
     constructor(private angularDataService: AngularDataService) {}
 
-    private navigationSubject  = new Subject<NavAction>();
-    navigate$ = this.navigationSubject.asObservable();
-
     deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
         return this.angularDataService.deleteAudit(params).pipe(
             map(res => res.body)
@@ -169,16 +166,6 @@ export class AuditProcessService {
         ];
         return columns;
     }
-
-    navigate(navAction: NavAction, e: MouseEvent) {
-        e.preventDefault();
-        e.stopPropagation();
-        console.log('Navigation triggered: auditProcesService', navAction);
-        this.navigationSubject.next(navAction);
-    }
  
 }
 
-export interface NavAction {
-    action: 'first' | 'previous' | 'next' | 'last' ;
-}

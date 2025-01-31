@@ -17,22 +17,16 @@ import { TipPaginatedGridStateInfo } from '../grid/grid.types';
     @Input() hidden: boolean;
     @Input() allowPrevious: boolean;
     @Input() allowNext: boolean;
+    @Input() navigationAcrossPages: boolean;
 
     @Output() onNavigation = new EventEmitter<any>();
 	  
 
     constructor() { }
     ngOnInit(): void { 
-      console.log("tip-nav-bar navigationList" , this.navigationList);
-      console.log("tip-nav-bar currentRecordIndex", this.currentRecordIndex);
-      console.log("tip-nav-bar hidden", this.hidden);
-      console.log("tip-nav-bar currentGridState", this.currentGridState);
-      console.log("tip-nav-bar allowPrevious", this.allowPrevious);
-      console.log("tip-nav-bar allowNext", this.allowNext);
     }
 
     ngAfterViewInit(): void {
-      
       
     }
 
@@ -68,14 +62,11 @@ import { TipPaginatedGridStateInfo } from '../grid/grid.types';
     }
     selectGridRow(index: number, navigationList: any[]) {
       if(index > -1){
-        //this.domain.allSelectedRecordIndex = index;
         let record = navigationList[index];
         this.currentRecordIndex = index;
-        //this.setRecord(navigationList[index]);
-        if(this.currentGridState.selectedRowDataAcrossPages.has(index)){
-            let object = this.currentGridState.selectedRowDataAcrossPages.get(index);
+        if(this.navigationAcrossPages && this.currentGridState.selectedRowDataAcrossPagesList[index]){
+            let object = this.currentGridState.selectedRowDataAcrossPagesList[index];
             if(object){
-              // this.currentRecordIndex = object.rowIndex;
               this.currentGridState.selectedHeaderRowIndex = object.rowIndex;
               this.currentGridState.selectedHeaderRowPageIndex = object.pageIndex;
             }

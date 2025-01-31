@@ -1988,7 +1988,7 @@ public class DMDocumentService {
         dmRecord.setWhoResp(assignedTo);
         if (dmType.getDmTypeExt() != null && "T".equals(dmType.getDmTypeExt().getUseEmailForDm())) {
             notificationTemplateService.writeEmailRecordForDm(dmRecord, dmType.getDmTypeExt().getNotiTempltReassigned(),
-                "", false, assignedTo, "", true);
+                "", false, assignedTo, "", true, null);
         }
     }
 
@@ -2034,6 +2034,7 @@ public class DMDocumentService {
     }
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
+        Set<String> notifiedLogins = new HashSet<>();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
          
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
@@ -2122,7 +2123,7 @@ public class DMDocumentService {
                            if(isParallelEmailAllowed(dmType) && sendEmailAllowed) { // skipping sending email for first record since code already existed to send email to the first record
                                notificationTemplateService.writeEmailRecordForDm(dmDocument,
                                        dmType.getDmTypeExt().getNotiTempltReassigned(),
-                                       "", false, tempGrp.getPresp(), "", true);
+                                       "", false, tempGrp.getPresp(), "", true, notifiedLogins);
                            }
                            sendEmailAllowed = true;
                         }
@@ -2138,7 +2139,7 @@ public class DMDocumentService {
                     //Email
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             ((dmType != null && dmType.getDmTypeExt() != null)  ? dmType.getDmTypeExt().getNotiTempltReassigned():null),
-                            "", false, approvalResponse.get(0).getPresp(), "", false);
+                            "", false, approvalResponse.get(0).getPresp(), "", false, notifiedLogins);
                     response.setDmApprGroup(approvalResponse);
                 }
                 
@@ -2292,18 +2293,16 @@ public class DMDocumentService {
                 }
                 dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
                         dmDocument.getBusinessUnit(), dmDocument.getDmsn());
-                Set<String> notifiedLogins = new HashSet<>();
                 for(DmNotifications dmNotification: dmNotoficationsList){
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmNotification.getApprovalGroup(), "", false);
-                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                            dmNotification.getApprovalGroup(), "", false, notifiedLogins);
                 }
                 //Notify the owner if not notified already
                 if(!isNullorEmpty(dmDocument.getOwner()) && !notifiedLogins.contains(dmDocument.getOwner())) {
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmDocument.getOwner(), "", false);
+                            dmDocument.getOwner(), "", false, notifiedLogins);
                 }
                 response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn()));
                 break;
@@ -2357,6 +2356,8 @@ public class DMDocumentService {
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), req.getDmStatus(), dmDocument.getDmStatus(),
                 dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), null, userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
+
+        notificationTemplateService.sendDmSubscriptionEmailsWhileProcessing(dmDocument, "", notifiedLogins);
         
         //by Pass process children
         boolean byPassProcessChild = false;
@@ -2906,10 +2907,8 @@ public class DMDocumentService {
         }
         GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
         if("T".equals(dmTypeExt.getUseEmailForDm()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
-//            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned()
-            //            , req.getComments(), false);
             notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(),
-                    req.getComments(), false, req.getNewDmWhoResp(), req.getEmailResp(), false);
+                    req.getComments(), false, req.getNewDmWhoResp(), req.getEmailResp(), false, null);
         }
         
         return response;
@@ -3330,6 +3329,8 @@ public class DMDocumentService {
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
                 dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
+
+        notificationTemplateService.sendDmSubscriptionEmailsWhileProcessing(dmDocument, req.getComments(), null);
 
         // Update Children Dm records
         if (req.isUpdateChildren()) {
@@ -3809,13 +3810,7 @@ public class DMDocumentService {
     public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {
         DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
 
-        List<String> buList;
-
-        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
-            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        } else{
-            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        }
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         //Update the allow deny map in userInfo
         Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), buList,

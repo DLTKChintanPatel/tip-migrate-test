@@ -646,11 +646,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk(), "I");
             if(!isNull(riCriteria)){
                 riCriteria.setRStatus("A");
+                riCriteria.setCritRev(riCriteria.getCritRev() + 1L);
             } else {
                 request.setMessage("RI_SPEC_CRIT_NOT_FOUND");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return request;
             }
+
             riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false, request.getRequiredToolsList());
             return request;
         } else if(request.isIsUpdating()) {

@@ -130,14 +130,14 @@
 
 <ng-template #approvedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
+        {{options.data.approvedBy}}
+        <i *ngIf="options.data.approvedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.data.assignTo)"></i>
     </div>
 </ng-template>
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
+        {{options.data.assignTo}}
+        <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
         <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
@@ -145,7 +145,7 @@
 
 <ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressInput(options, $event)">
         </dx-text-box>
         <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'"
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
@@ -154,7 +154,7 @@
 
 <ng-template #taskCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.taskCode}}
         <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
     </div>
@@ -177,7 +177,7 @@
 
 <ng-template #riskLevelViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.riskAssessmentLevel}}
         <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
     </div>

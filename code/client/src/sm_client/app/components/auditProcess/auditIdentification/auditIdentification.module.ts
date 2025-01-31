@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { auditIdentificationState } from "./auditIdentification.state";
@@ -30,6 +31,7 @@ import { AuditListModule } from "../auditList/auditList.module";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         UIRouterModule.forChild({
             states: [auditIdentificationState]
         }),

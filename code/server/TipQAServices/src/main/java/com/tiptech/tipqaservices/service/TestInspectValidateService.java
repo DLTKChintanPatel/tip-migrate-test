@@ -109,10 +109,12 @@ public class TestInspectValidateService {
         // ToDo: Add Exclusion: not implementing this yet
         // If OperationCode > '' and BU.InterfaceType = 'DELTEK' and ActivateOutboundIpInspect then ...
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
-        if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
+        if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && !requestDTO.getSkipRetestValidation() && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
             // Add warning that this is a retest - mcRetestWarning - yes/no continue?
-            message.append("This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.\n");
             response.setAskToContinue(true);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("RETEST_INSPECTION_WARNING");
+            return response;
         }
 
         if(!isNull(requestDTO.getOperationCustomPopupDTO())) {
@@ -182,10 +184,13 @@ public class TestInspectValidateService {
         }
 
         List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
-        if(isSuccessful && "F".equals(snSetup.getDisableCompDetails())) {
-            TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass(), requestDTO.getSkipPartValidation(), requestDTO.getSkipSupplierValidation());
+        if(isSuccessful && (requestDTO.isIsMultipleDefect() || "F".equals(snSetup.getDisableCompDetails()) || "T".equals(snSetup.getForceCompDetailsByDefect())
+                || "T".equals(snSetup.getReqCnfmDfctInfo()) || defectCodeList.size() < 1 || "T".equals(defectCodeList.get(0).getComponentDefect()))) {
+            TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(),
+                    requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass(),
+                    requestDTO.getSkipPartValidation(), requestDTO.getSkipSupplierValidation());
             if(!validateDTO.getIsSuccessful()) {
-                response.setFailedField(validateDTO.getFailedField());
+                response.setFailedFields(validateDTO.getFailedFields());
                 response.setValidationTypeOfFailure(validateDTO.getValidationTypeOfFailure());
                 message.append(validateDTO.getMessage());
                 isSuccessful = false;
@@ -572,10 +577,6 @@ public class TestInspectValidateService {
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
         DefectCodeDTO defectCode;
 
-        if("T".equals(snSetup.getDisableCompDetails())) {
-            responseDTO.setIsSuccessful(true);
-            return responseDTO;
-        }
 
         for(TestInspectComponentsDTO component : components) {
             if(isFailure && (("0".equals(component.getDefectCode())) || (isNullorEmpty(component.getDefectCode())))) {
@@ -586,6 +587,7 @@ public class TestInspectValidateService {
 
             defectCode = getDefectCodeFromList(defectCodeList, component.getDefectCode());
 
+            List<String> failedFields = new ArrayList<>();
             if(forceComponentDataEntry(defectCode)) {
                 if(isNullorEmpty(component.getPartNumber()) || isNullorEmpty(component.getRefDesignator())) {
                     responseDTO.setIsSuccessful(false);
@@ -598,22 +600,21 @@ public class TestInspectValidateService {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
                 ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
                 if(!isSkipPartNumber && !resultPair.isSuccessful) {
-                    responseDTO.setFailedField("PART_NUMBER");
+                    failedFields.add("PART_NUMBER");
                     responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
 
-                //if (!"".equals(component.getSupplier())) {
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
                 resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
                 if(!isSkipSupplier && !resultPair.isSuccessful) {
-                    responseDTO.setFailedField("SUPPLIER_OR_SITE_CODE");
+                    failedFields.add("SUPPLIER_OR_SITE_CODE");
                     responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
-                //}
+                responseDTO.setFailedFields(failedFields);
                 if(!resultPair.isSuccessful) {
                     return responseDTO;
                 }
@@ -621,7 +622,7 @@ public class TestInspectValidateService {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
                 ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
                 if(!isSkipPartNumber && !resultPair.isSuccessful) {
-                    responseDTO.setFailedField("PART_NUMBER");
+                    failedFields.add("PART_NUMBER");
                     responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
@@ -629,11 +630,12 @@ public class TestInspectValidateService {
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
                 resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
                 if(!isSkipSupplier && !resultPair.isSuccessful) {
-                    responseDTO.setFailedField("SUPPLIER_SITE_COMBINATION");
+                    failedFields.add("SUPPLIER_SITE_COMBINATION");
                     responseDTO.setValidationTypeOfFailure(validation.getText());
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
+                responseDTO.setFailedFields(failedFields);
                 if(!resultPair.isSuccessful) {
                     return responseDTO;
                 }

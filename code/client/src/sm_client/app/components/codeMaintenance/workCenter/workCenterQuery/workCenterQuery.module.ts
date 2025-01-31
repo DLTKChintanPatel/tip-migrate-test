@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { workCenterQueryState } from './workCenterQuery.state';
 import { WorkCenterQuery } from './workCenterQuery.component';
@@ -12,6 +13,7 @@ import { CommonModule } from "@angular/common";
   imports: [
     DxCheckBoxModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     BrowserModule,
     CommonModule,

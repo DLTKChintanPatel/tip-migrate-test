@@ -14,7 +14,7 @@ public class TestInspectValidationResponseDTO extends BaseDTO {
     private List<String> failedSerialNumList;
     private List<WorkOrderOperationsResponseDTO> workOrderOperationsList;
     private boolean toolsValidationFail;
-    private String failedField;
+    private List<String> failedFields;
     private String validationTypeOfFailure;
 
     public boolean getValidated() {
@@ -65,12 +65,12 @@ public class TestInspectValidationResponseDTO extends BaseDTO {
         this.toolsValidationFail = toolsValidationFail;
     }
 
-    public String getFailedField() {
-        return failedField;
+    public List<String> getFailedFields() {
+        return failedFields;
     }
 
-    public void setFailedField(String failedField) {
-        this.failedField = failedField;
+    public void setFailedFields(List<String> failedFields) {
+        this.failedFields = failedFields;
     }
 
     public String getValidationTypeOfFailure() {

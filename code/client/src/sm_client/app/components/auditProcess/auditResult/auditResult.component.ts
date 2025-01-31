@@ -1042,25 +1042,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 // }
 
                 if (this.uiDataSource && this.uiDataSource.amsn > 0) {
-                    if (!this.isRecordViewOnly) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.uiDataSource.amsn).then( data => {
-                            if (!this.objectIsEmpty(data)) {
-                                if (data.message) {
-                                    this.warningMessage = this.getVariMessage(data.message);
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.uiDataSource.amsn).then( data => {
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                showModal('#warningMessAm');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly();
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
                                     showModal('#warningMessAm');
-                                } else if ( data.isLocked && this.domain.lockedByOther) {
-                                    this.setScreenViewOnly();
-                                    if (data.lockedBy != this.userData.loginId) {
-                                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                        showModal('#warningMessAm');
-                                    }
-                                } else {
-                                    this.subscribeRecordLockUpdate(this.uiDataSource);
                                 }
+                            } else {
+                                this.subscribeRecordLockUpdate(this.uiDataSource);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
@@ -1523,9 +1521,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if(this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let offendingRecords = this.auditCriteriaGridData
             .filter(row => {
-                return row.minScore != null && 
+                return (row.minScore != null && 
                        row.maxScore != null && 
-                       row.amResult.score == null;
+                       row.amResult.score == null) &&
+                       this.getPfStatusFromCode(row.amResult.pfCode) != 'N';
             })
             .map(row => row.amResult.critCode);
             if (offendingRecords.length > 0) {
@@ -3212,7 +3211,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
     }
 
-    getPfStatusFromCode(code: string): string {
+    getPfStatusFromCode(code: string | null): string | undefined {
         return this.pfCodeToStatus.get(code);
     }
 

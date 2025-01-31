@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { tmSkillsExpirationState } from './tmSkillsExpiration.state';
@@ -21,6 +22,7 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
     PersonnelIdFindFormModule,
     SkillLevelFindFormModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [

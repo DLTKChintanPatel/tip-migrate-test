@@ -196,6 +196,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     recordSaved: any;
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
+    recordLockIsProcessing: boolean = false;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild('tcLowerLevelGrid') tcLowerLevelGrid: GridComponent;
@@ -1879,7 +1880,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
             self.gridCanEdit = self.userCanEditLower;
 
-            self.domain.snUpperLevel = self.snUpperLevel;
+            self.domain.snUpperLevel = lodash.cloneDeep(self.snUpperLevel);
 
             let index = this.domain.partList.findIndex(row => row.partNo == self.snUpperLevel.ulPartNumber
                                                             && row.ulsn == self.snUpperLevel.ulsn);
@@ -2671,11 +2672,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     cancel () {
         const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
         dataGrid.cancelEditData();
-        TipAttachmentBarComponent.cancelAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
+        return TipAttachmentBarComponent.cancelAttachmentBars( this.domain.allAttachmentBarComponents ).then(() => {
             this.domain.tcLowerLevelList = lodash.cloneDeep(this.domain.tcLowerLevelListCopy);
             this.enableTcLowerApply = false;
             this.confirmRowButtonClicked = false;
             this.isTcDetailFromChange = false;
+            this.isTcLowerUpdated = false;
             if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
                 this.unlockRecord(this.snUpperLevel.ulsn);
             }
@@ -2953,7 +2955,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                         self.configurationComplete = true;
                                         self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
                                         self.gridCanEdit = self.userCanEditLower;
-                                        self.domain.snUpperLevel = self.snUpperLevel;
+                                        self.domain.snUpperLevel = lodash.cloneDeep(self.snUpperLevel);
                                     }
                                     this.domain.listRefreshForDetail = true;
                                     self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
@@ -3095,9 +3097,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.isLowerLevelTextRevised = true;
             row.llcustText = this.domain.lowerLevelComments;
             this.isTcLowerUpdated = true;
+            this.dataModified();
         }
-        
-        this.dataModified();
     }
 
     saveLowerLevelAttachments ( attachmentGrp ) {
@@ -3110,8 +3111,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             row.isModified = true;
             row.attachmentGrp = attachmentGrp;
             this.isTcLowerUpdated = true;
+            this.dataModified();
         }
-        this.dataModified();
     }
 
     updateUpperLevelCommentsText () {
@@ -4598,8 +4599,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     lockIfUnlocked() {
-        if (this.snUpperLevel && this.snUpperLevel.ulsn && this.domain.lockedSn != this.snUpperLevel.ulsn) {
-            this.lockRecord(this.snUpperLevel.ulsn);
+        if (this.snUpperLevel && this.snUpperLevel.ulsn && this.domain.lockedSn != this.snUpperLevel.ulsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            this.lockRecord(this.snUpperLevel.ulsn).then(() => {
+                this.recordLockIsProcessing = false;
+            });
         }
     }
 
@@ -4635,7 +4639,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "lockSN":       lockSn,
                 "moduleCode":   "SN"
             };
-            this.tcDetailService.lockRecord(params).subscribe( result => {
+            return firstValueFrom(this.tcDetailService.lockRecord(params)).then( result => {
                 if (result && result && result.lockStatus) {
                     if (result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
@@ -4746,6 +4750,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( dataGrid ) {
             dataGrid.option("editing.allowUpdating", false);
         }
+        let combinedArrayOfAllSection = [ this.upperLevelView ];
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     unsetScreenViewOnly() {
@@ -6075,7 +6081,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     canModifyKeyData() {
-        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == 'E';
+        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == 'E'
+        && !this.isScreenViewOnly;
     }
     
     isUpperLevelElementsReadonly() {
@@ -6173,6 +6180,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     isModelKeyDataFieldDisable(): boolean {
         return this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'E';
+    }
+
+    cancelUpperLevelEdit(): void {
+        this.cancel().then(() => {
+            this.snUpperLevel = lodash.cloneDeep(this.domain.snUpperLevel);
+            this.initializeUILayout();
+        })
     }
 }
 

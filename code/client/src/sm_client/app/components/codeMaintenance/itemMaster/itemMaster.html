@@ -36,14 +36,13 @@
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right" id="navBar">
-                <button id='itemMasterButton3' class="btn" title="Beginning" (click)="goToFirstRecord($event)" [disabled]="!allowPrev()" [hidden]="isHidden()"><i
-                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='itemMasterButton4' class="btn" title="Back" (click)="goToPreviousRecord($event)" [disabled]="!allowPrev()" [hidden]="isHidden()"><i
-                        class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button id='itemMasterButton5' class="btn" title="Forward" (click)="goToNextRecord($event)" [disabled]="!allowNext()" [hidden]="isHidden()"><i
-                        class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button id='itemMasterButton6' class="btn" title="End" (click)="goToLastRecord($event)" [disabled]="!allowNext()" [hidden]="isHidden()"><i
-                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <tip-nav-bar *ngIf = "!isHidden()"
+                [lang]= "vari[0]"
+                [currentGridState] = "domain.gridStateInfo" 
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+                 ></tip-nav-bar> 
                 <button id='itemMasterButton7' class="btn" title="New" (click)="createNewRecord()" [disabled]="domain.createNewDisable"
                         [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>

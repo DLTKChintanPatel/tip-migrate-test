@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { procedureToCommonRelationQueryState } from './procedureToCommonRelationQuery.state';
 import { ProcedureToCommonRelationQuery } from './procedureToCommonRelationQuery.component';
@@ -13,6 +14,7 @@ import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/pro
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

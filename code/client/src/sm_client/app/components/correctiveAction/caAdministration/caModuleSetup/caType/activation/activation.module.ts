@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
@@ -14,6 +15,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     LoginIdFindFormModule,
     ReassigneeFindFormModule,
     NotificationTemplateFindFormModule,

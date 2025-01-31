@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { sampleAdjustQueryState } from './sampleAdjustQuery.state';
 import { SampleAdjustQuery } from './sampleAdjustQuery.component';
@@ -13,6 +14,7 @@ import {BrowserModule} from "@angular/platform-browser";
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

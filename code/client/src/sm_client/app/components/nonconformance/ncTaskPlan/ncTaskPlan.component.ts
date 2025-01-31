@@ -1197,6 +1197,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (attachmentGrp != row.attachGrpTaskPlan) {
                 row.attachGrpTaskPlan = attachmentGrp;
                 this.isRowUpdated = true;
+                if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                    super.lockNc(this.ncRecord.ncsn);
+                }
             }
         }
     }
@@ -1210,6 +1213,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (attachmentGrp != row.attachGrpResult) {
                 row.attachGrpResult = attachmentGrp;
                 this.isRowUpdated = true;
+                if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                    super.lockNc(this.ncRecord.ncsn);
+                }
             }
         }
     }
@@ -1233,6 +1239,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     deleteTasks(): void {
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+            super.lockNc(this.ncRecord.ncsn);
+        }
         let dataGrid = this.ncTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         for (let dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
@@ -1769,6 +1778,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.isRowUpdated = true;
                     this.skipDateActionDueValidation = true;
                     dataGrid.selectRowsByIndexes([options.rowIndex]);
+                    if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
                 } else {
                     options.data.assignTo = oldAssignTo;
                     dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "assignTo"));

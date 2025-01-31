@@ -72,7 +72,7 @@
                 <button id="saveSFETcDetailFrom" [hidden]="snUpperLevel.rstatus == 'D'" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange" (click)="clickSave(snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button id="cancelSFETcDetailFrom"  [hidden]="snUpperLevel.rstatus == 'D'" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange"  (mousedown)="cancel()">
+                <button id="cancelSFETcDetailFrom"  [hidden]="snUpperLevel.rstatus == 'D'" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange"  (mousedown)="cancelUpperLevelEdit()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
                 <button id='tcDetailButton14' class="btn btn-primary" title="Reactivate" [disabled]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.businessUnit != userData.businessUnit" [hidden]="snUpperLevel.rstatus != 'D'" (click)="reactivateTc()"> {{ vari[0].REACTIVATE }} </button>

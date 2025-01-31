@@ -234,6 +234,8 @@
 
     <bean id="samlExtensionUrlForwardingFilter" class="com.tiptech.tipqaweb.security.SamlExtensionUrlForwardingFilter" />
     <bean id="customResponseAuthenticationConverter" class="com.tiptech.tipqaweb.security.CustomResponseAuthenticationConverter" />
+    <bean id="customAssertionValidator" class="com.tiptech.tipqaweb.security.CustomAssertionValidator" />
+
     <bean id="relayStateResolver" class="com.tiptech.tipqaweb.config.RelayStateResolver"/>
     <bean id="customAuthnRequest" class="com.tiptech.tipqaweb.security.CustomAuthnRequest"/>
     <bean id="customAuthenticationRequestResolve" class="org.springframework.security.saml2.provider.service.web.authentication.OpenSaml4AuthenticationRequestResolver">
@@ -267,6 +269,7 @@
     <!-- SAML Authentication Provider responsible for validating of received SAML messages -->
     <bean id="samlAuthenticationProvider" class="org.springframework.security.saml2.provider.service.authentication.OpenSaml4AuthenticationProvider">
         <property name="responseAuthenticationConverter" ref="customResponseAuthenticationConverter" />
+        <property name="assertionValidator" ref="customAssertionValidator" />
     </bean>
 
 </beans>

@@ -58,6 +58,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
+import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationResponseDTO.model";
 
 @Component({
     selector: 'test-inspect-create',
@@ -149,10 +150,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     validationWarningMessage: any;
     supplierNumberField: boolean;
     lastOperationCode: any;
-    validRtn: any;
+    validRtn: TestInspectValidationResponseDTO;
     isToolsValidationFail: any;
     skipPartValidation: any;
     skipSupplierValidation: any;
+    skipRetestValidation: boolean;
     disableRetestCheckbox: boolean;
     hasDestroyedSerial: boolean;
     serialNumbers: string[];
@@ -280,6 +282,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.copyNewDefCode = false;
         this.serialWorkOrderSelectionLock = false;
         this.isQueryParamsChanged = true;
+        this.skipRetestValidation = false;
     }
 
     ngOnDestroy(): void {
@@ -740,31 +743,46 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.isToolsValidationFail = validRtn.toolsValidationFail ? validRtn.toolsValidationFail : false;
             if (!validRtn.validated && (validRtn.message == "SERIAL_NUM_CANNOT_BE_TRANSACTED")) {
                 let stringOfFailedSerials = "";
-                for (let i = 0; i < validRtn.failedSerialNumList.length; i++) {
-                    stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.failedSerialNumList[i];
+                for (const field of validRtn.failedSerialNumList) {
+                    stringOfFailedSerials += " " + field;
                 }
-                this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED;
+                this.warningMessage = this.getVariMessage("SERIAL_NUM_CANNOT_BE_TRANSACTED");
                 this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
-                showModal('#warningMess');
-            } else if (validRtn.validated && validRtn.askToContinue) {
-                this.warningMessage = validRtn.message + "\rDo you wish to continue?";
-                this.warningMessOkEvent = this.pre2DoTestInspectComplete;
-                showModal('#warningMessYesNo');
+                this.showOkWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this));
+            }  else if (validRtn.askToContinue) {
+                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                if (validRtn.validated) {
+                    this.warningMessOkEvent = this.pre2DoTestInspectComplete;
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this), this.warningMessNoClick.bind(this));
+                } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToComplete.bind(this));
+                }
             } else if (!validRtn.validated) {
-                this.warningMessage = validRtn.message.includes("YES_NO") ? this.vari[0][validRtn.message] : validRtn.message;
+                this.warningMessage = validRtn.message.includes("YES_NO") ? this.getVariMessage(validRtn.message) : validRtn.message;
+                if  (validRtn.failedFields?.length > 0) {
+                    let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
+                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                    }
+                    this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
+                }
                 if (this.warningMessage.includes("?")) {
                     this.warningMessOkEvent = this.pre2DoTestInspectComplete;
-                    showModal('#warningMessYesNo');
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.warningMessageYesClick.bind(this), this.warningMessNoClick.bind(this));
                 } else {
-                    showModal('#warningMess');
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this));
                 }
             } else if (validRtn.message && validRtn.messageType == 'ERROR') {
-                this.warningMessage = validRtn.message;
-                showModal('#warningMess');
+                this.showOkWarningMessageForTestInspCret(validRtn.message, this.warningMessOkClick.bind(this));
             } else {
                 this.pre2DoTestInspectComplete();
             }
         });
+    }
+
+    allowRetestInspToComplete(): void {
+        this.skipRetestValidation = true;
+        this.preDoTestInspectComplete();
     }
 
     setBaseParams(): TestInspectValidationRequestDTO {
@@ -824,9 +842,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "inspectionQty":          this.dataObject.inspQty,
             "skipPartValidation":     this.skipPartValidation ? this.skipPartValidation : false,
             "skipSupplierValidation": this.skipSupplierValidation ? this.skipSupplierValidation : false,
+            "skipRetestValidation":    this.skipRetestValidation,
             "planNumber":             this.workOrder ? this.workOrder.planNumber : 0,
             "planRevision":           this.workOrder ? this.workOrder.planRevision : 0,
-            "goperationHistPk":       null
+            "goperationHistPk":       null,
+            "isMultipleDefect":       this.isMultiple
         };
     }
 
@@ -991,7 +1011,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
             this.showCompletionModal();
             this.queryParamsChanged();
-            // this.$scope.$emit('UPDATE_OP_STATUS');
+            this.skipRetestValidation = false;
         });
     }
 
@@ -1179,6 +1199,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
         this.serialWorkOrderSelectionLock = false;
+        this.ncCreationDone = false;
+        this.skipRetestValidation = false;
     }
 
     clearAll(): void {
@@ -1427,6 +1449,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     }
                 }
             }
+            this.skipRetestValidation = false;
         });
     }
 
@@ -1653,17 +1676,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "lineNumber":        0,
             "releaseNumber":     0
         };
-        //if (this.isSerialized){
+
         setTimeout(() => {
             this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
-
-            //this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+            this.skipRetestValidation = false;
         }, 250);
-        // } else {
-        //     setTimeout(()=>{
-        //     this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
-        //     }, 250);
-        // }
     }
 
     createNCDefectRecord(params): any {
@@ -1693,19 +1710,38 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
 
         this.testInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
-            if (!validRtn.validated) {
+            if (validRtn.askToContinue) {
+                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                if (validRtn.validated) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToCreateNC.bind(this));
+                }
+            } else if (!validRtn.validated) {
                 this.warningMessage = validRtn.message;
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
-            } else if (validRtn.validated && validRtn.askToContinue) {
-                this.warningMessage = validRtn.message + "\r Do you wish to continue?";
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this))
+                if  (validRtn.failedFields?.length > 0) {
+                    let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
+                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                    }
+                    this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
+                }
+                if (validRtn.message.includes("YES_NO")) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                } else {
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                }
             } else if (validRtn.message && validRtn.messageType == 'ERROR') {
-                this.warningMessage = validRtn.message;
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                this.showOkWarningMessageForTestInspCret(validRtn.message);
             } else {
                 this.doCreateNC();
             }
         });
+    }
+
+    allowRetestInspToCreateNC(): void {
+        this.skipRetestValidation = true;
+        this.createNC();
     }
 
     showYesNoWarningMessageForTestInspCret(message: string, onYesClick: Function, onNoClick?: Function): void {
@@ -1830,16 +1866,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 }
             };
         }
-
-       
-        // if (e.dataField == 'defectCode') {
-        //     e.editorOptions.onValueChanged = (args) => {
-        //         $log.info('onValueChanged', args);
-        //         if (e.row.data.ncRequired == true) {
-        //             this.dataObject.component[e.row.rowIndex].isNcRequired = true;
-        //         }
-        //     };
-        // }
+        if (e.parentType == 'dataRow' && e.dataField == 'supplier') {
+            e.editorOptions.onValueChanged = (args) => {
+                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                key[0].supplier = args.value;
+            };
+        }
     }
 
    
@@ -2313,6 +2345,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     warningMessOkClick(): void {
         this.warningMessOkEvent(this.toolNumEntry, this.shopToolsGridData);
         this.warningMessOkEvent = this.defaultWarningOkEvent;
+    }
+
+    warningMessageYesClick(): void {
+        this.validRtn.askToContinue = true;
+        this.warningMessOkClick();
     }
 
     warningMessNoClick(): void {
@@ -3021,6 +3058,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     queryParamsChanged(): void {
         this.isQueryParamsChanged = true;
+    }
+
+    updateSkipRetestValidation(): void {
+        this.skipRetestValidation = false;
     }
 }
 

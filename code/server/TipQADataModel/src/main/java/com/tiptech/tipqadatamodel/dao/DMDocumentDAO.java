@@ -3149,8 +3149,13 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
-    
+
     public List<DmSubscriptionDTO> getDmSubscriptionList(long dmsn, String BusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmSubscriptionList(dmsn, BusinessUnit, session);
+    }
+    
+    public List<DmSubscriptionDTO> getDmSubscriptionList(long dmsn, String BusinessUnit, Session session) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT sub.LOGINID, sub.BUSINESS_UNIT, sub.DATE_MODIFIED, sub.WHO_MODIFIED, \n"
@@ -3162,7 +3167,6 @@ public class DMDocumentDAO extends BaseDAO {
                 + " WHERE sub.DMSN = :DMSN \n"
                 + " AND bom.BUSINESS_UNIT = :BU \n");
         
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         List<DmSubscriptionDTO> result = new ArrayList<>();
         query.setParameter("DMSN", dmsn);
@@ -3510,7 +3514,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("    AND vr.SUPPLIER = :supplier\n");
         sql.append("    AND vr.SITE_CODE = :siteCode\n");
         sql.append("    AND vr.BUSINESS_UNIT = :businessUnit\n");
-        sql.append("    AND (dd.DM_STATUS <> 'VD' AND dd.DM_STATUS <> 'OBS')\n");
+        sql.append("    AND (dd.DM_STATUS <> 'VD')\n");
         sql.append(")\n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
