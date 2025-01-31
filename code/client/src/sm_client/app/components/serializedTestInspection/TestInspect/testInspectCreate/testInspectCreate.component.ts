@@ -59,6 +59,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_cli
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
 import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationResponseDTO.model";
+import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 
 @Component({
     selector: 'test-inspect-create',
@@ -1036,6 +1037,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //angular.element("#serialCompletionModal").modal("show");
     }
 
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
     getSelectedSerials(): void {
         if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
             let params: GetGSerialAssignRecordsRequestDTO = {
@@ -1067,17 +1072,23 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         if (!this.dataObject.selectedSerials) {
                             this.dataObject.selectedSerials = [];
                         }
+                        let isSelectedSerialUnassign = false;
                         for (let i = 0; i < this.dataObject.selectedSerials.length; i++) {
                             if (!data.gSerialUnassigned.includes(this.dataObject.selectedSerials[i])) {
                                 reinspect = true;
                             }
+
+                            if (data.gSerialUnassigned.includes(this.dataObject.selectedSerials[i])) {
+                                isSelectedSerialUnassign = true;
+                            }
                         }
+                        reinspect = reinspect && isSelectedSerialUnassign ? null : reinspect;
                         if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
                             this.dataObject.isRetest = true;
                             this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T" ? true : false;
                         } else {
                             this.disableRetestCheckbox = false;
-                            this.dataObject.isRetest = false;
+                            this.dataObject.isRetest = reinspect;
                         }
                     }
                 }
