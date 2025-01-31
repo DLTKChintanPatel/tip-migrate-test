@@ -43,7 +43,6 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { SkillLevelOverrideDTO } from '../../common/dataservice/dto/skillLevelOverrideDTO.model';
 import { MaterialExpirSupOverrideDTO } from '../../common/dataservice/dto/materialExpirSupOverrideDTO.model';
-import { WorkOrderRequestDTO } from '../../common/dataservice/dto/workOrderRequestDTO.model';
 import { AssignedSerialNumberForWorkOrderDTO } from '../../common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
 import { TCMInventoryFindFormQueryRequestDTO } from '../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
@@ -60,7 +59,7 @@ import DataSource from 'devextreme/data/data_source';
 import { DeletePieceDataRequestDTO } from '../../common/dataservice/dto/deletePieceDataRequestDTO.model';
 import { SnCustomElementDataDTO } from '../../common/dataservice/dto/snCustomElementDataDTO.model';
 import { CustomElementSaveResponseDTO } from '../../common/dataservice/dto/customElementSaveResponseDTO.model';
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from '../../utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../utils/dateUtils';
 import { CureMaterialAllocationRecordRequestDTO } from '../../common/dataservice/dto/cureMaterialAllocationRecordRequestDTO.model';
 import { CustomElementDataDTO } from '../../common/dataservice/dto/customElementDataDTO.model';
 import { OperationStepBatchDTO } from '../../common/dataservice/dto/operationStepBatchDTO.model';
@@ -101,8 +100,6 @@ import { ActionItem } from '../../common/dataservice/domain/actionItem.model';
 import { ActionItemHistoryRequestDTO } from '../../common/dataservice/domain/actionItemHistoryRequestDTO.model';
 import { MDCategoryCodeQueryRequestDTO } from '../../common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
 import { SFEToolUsageDTO } from '../../common/dataservice/dto/sFEToolUsageDTO.model';
-import { SFEToolUsageSaveResponseDTO } from '../../common/dataservice/dto/sFEToolUsageSaveResponseDTO.model';
-import { Observable } from 'rxjs';
 import { TCMAllocationStatusDTO } from '../../common/dataservice/dto/tcmAllocationStatusDTO.model';
 import { ItemMasterRequestDTO } from '../../common/dataservice/dto/itemMasterRequestDTO.model';
 import { ItemMasterDTO } from '../../common/dataservice/dto/itemMasterDTO.model';
@@ -3806,16 +3803,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    getCustomElementAttachmentComponents(): TipAttachmentBarComponent[] {
-        return this.customDataCaptureView.filter(element => element.attachmentBarComponent).map(element => element.attachmentBarComponent);
-    }
-
     saveInitCustomElementsData(groupManagementInfo?: OperationStepBatchDTO, specificElemSet?: number[]): Promise<void> {
-        return TipAttachmentBarComponent.saveAttachmentBars(this.getCustomElementAttachmentComponents()).then(() => {
+        const customElementList = objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
+        return TipAttachmentBarComponent.saveAttachmentBars(this.getCustomElementAttachmentComponents(customElementList)).then(() => {
             let dataToSaveOperationLevel: SfeSnCustomElementDataDTO[] = this.createCustomElemenetDataDto(specificElemSet, !objectIsEmpty(groupManagementInfo));
             //Prepare elements for next data collection
-            let customElementSource = objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
-            customElementSource.forEach(record => record.addedToCustomDTO = false);
+            customElementList.forEach(record => record.addedToCustomDTO = false);
             if (objectIsEmpty(groupManagementInfo)) {
                 let dataToSaveOperationPieceLevel: SfeSnCustomElementDataDTO[] = this.createPieceLeveCustomElemenetDataDto(specificElemSet);
                 this.dataToSave = dataToSaveOperationLevel.concat(dataToSaveOperationPieceLevel);
@@ -4093,50 +4086,52 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     createPieceLeveCustomElemenetDataDto(specificElemSet: number[]): SfeSnCustomElementDataDTO[] {
         let customElementDataDTO: SfeSnCustomElementDataDTO[] = [];
         //For each element id, loop through serial num and get the value
-        for (let elementId of this.elementMap.keys()) {
-            if (specificElemSet && specificElemSet.length > 0
-                && !specificElemSet.includes(Number(elementId))) {
-                continue;
+        if (this.elementMap && this.elementMap.size > 0) {
+            for (let elementId of this.elementMap.keys()) {
+                if (specificElemSet && specificElemSet.length > 0
+                    && !specificElemSet.includes(Number(elementId))) {
+                    continue;
+                }
+                this.pieceLevelElementsGridData.forEach((rowData) => {
+                    let data: SfeSnCustomElementDataDTO = {};
+                    data.elementId = elementId as number;
+                    data.guiElementsFk = this.elementMap.get(elementId).guiElementsPk;
+                    data.serialNum = rowData.serialNum;
+                    if (rowData.pieceSequence != null) {
+                        data.pieceSequence = rowData.pieceSequence;
+                    }
+                    if (rowData.isNewPieceDataRow != null) {
+                        data.isNewPieceDataRow = rowData.isNewPieceDataRow;
+                    }
+                    switch (this.elementMap.get(elementId).elementType) {
+                        case 'input':
+                        case 'dropdown': {
+                            data.textValue = rowData[elementId];
+                            break;
+                        }
+                        case 'checkbox': {
+                            data.textValue = rowData[elementId] == true ? 'T' : 'F';
+                            break;
+                        }
+                        case 'number': {
+                            data.numberValue = (rowData[elementId] != null) ? Number(rowData[elementId]) : rowData[elementId];
+                            data.numMaxValue = this.elementMap.get(elementId).tempNumMaxValue;//TODO- Need this for validation
+                            data.numMinValue = this.elementMap.get(elementId).tempNumMinValue;//TODO
+                            break;
+                        }
+                        case 'date':
+                        case 'datetime': {
+                            data.dateValue = rowData[elementId] ? dateToFrmtDateDetailedWithoutAmPm(rowData[elementId], true) : null;
+                            break;
+                        }
+                        default: {
+                            break;
+                        }
+                    }
+                    data.screenName = "shopData";
+                    customElementDataDTO.push(data);
+                });
             }
-            this.pieceLevelElementsGridData.forEach((rowData) => {
-                let data: SfeSnCustomElementDataDTO = {};
-                data.elementId = elementId as number;
-                data.guiElementsFk = this.elementMap.get(elementId).guiElementsPk;
-                data.serialNum = rowData.serialNum;
-                if (rowData.pieceSequence != null) {
-                    data.pieceSequence = rowData.pieceSequence;
-                }
-                if (rowData.isNewPieceDataRow != null) {
-                    data.isNewPieceDataRow = rowData.isNewPieceDataRow;
-                }
-                switch (this.elementMap.get(elementId).elementType) {
-                    case 'input':
-                    case 'dropdown': {
-                        data.textValue = rowData[elementId];
-                        break;
-                    }
-                    case 'checkbox': {
-                        data.textValue = rowData[elementId] == true ? 'T' : 'F';
-                        break;
-                    }
-                    case 'number': {
-                        data.numberValue = (rowData[elementId] != null) ? Number(rowData[elementId]) : rowData[elementId];
-                        data.numMaxValue = this.elementMap.get(elementId).tempNumMaxValue;//TODO- Need this for validation
-                        data.numMinValue = this.elementMap.get(elementId).tempNumMinValue;//TODO
-                        break;
-                    }
-                    case 'date':
-                    case 'datetime': {
-                        data.dateValue = rowData[elementId] ? frmtDateDetailedToDate(rowData[elementId], true) : null;
-                        break;
-                    }
-                    default: {
-                        break;
-                    }
-                }
-                data.screenName = "shopData";
-                customElementDataDTO.push(data);
-            });
         }
         return customElementDataDTO;
     }
@@ -9973,7 +9968,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
-            params.inventory.dateRevised = frmtDateDetailedToDate(params.inventory.dateRevised);
+            params.inventory.dateRevised = dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateRevised);
         }
 
         if (typeof params.inventory.shelfLifeExpirationDate === 'object') {

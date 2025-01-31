@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -14,6 +15,7 @@ import { IpCommonCriteriaReviewModule } from "./ipCommonCriteriaReview/ipCommonC
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     IpCommonCriteriaQueryModule,
     IpCommonCriteriaListModule,
     IpCommonCriteriaDetailModule,

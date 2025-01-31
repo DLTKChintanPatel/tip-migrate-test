@@ -4,11 +4,11 @@
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <label>{{vari[0].ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION}}</label>
             <input id='gtMasterStockRoomLocation1' type="checkbox" tipTrueFalseValue  trueValue="T" falseValue="F" 
-                [disabled]="isGtMasterDisabled() || originalGridData.length > 0 || relationDataEdited"
-                [(ngModel)]="domain.gtMaster.useAssetStockLocRel" (click)="useAssetToStockLocRelCheckBoxClick()">
+                [disabled]="isGtMasterDisabled() || originalGridData.length > 0 || relationDataEdited || tabViewOnly"
+                [(ngModel)]="domain.gtMaster.useAssetStockLocRel" (ngModelChange)="useAssetToStockLocRelCheckBoxClick()">
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button id='gtMasterStockRoomLocationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isGtMasterDisabled() || domain.gtMaster.useAssetStockLocRel != 'T' || !domain.saveDataDisable || relationDataEdited"
+            <button id='gtMasterStockRoomLocationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isGtMasterDisabled() || domain.gtMaster.useAssetStockLocRel != 'T' || !domain.saveDataDisable || relationDataEdited || tabViewOnly"
                     (click)="openStockRoomLocationFindForm(null, true)">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
@@ -16,13 +16,13 @@
             <button id='gtMasterStockRoomLocationButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button id='gtMasterStockRoomLocationButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='gtMasterStockRoomLocationButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id='gtMasterStockRoomLocationButton6' class="btn" title="New" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || relationDataEdited"
+            <button id='gtMasterStockRoomLocationButton6' class="btn" title="New" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || relationDataEdited || tabViewOnly"
                     [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="addStockRoomLocationRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='gtMasterStockRoomLocationButton7' class="btn" title="Delete" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable ||  relationDataEdited || domain.gtMaster.useAssetStockLocRel != 'T' || currentStockLocationSelectedRecord == null"
+            <button id='gtMasterStockRoomLocationButton7' class="btn" title="Delete" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable ||  relationDataEdited || domain.gtMaster.useAssetStockLocRel != 'T' || currentStockLocationSelectedRecord == null || tabViewOnly"
                     [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteStockRoomLocationRelWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button id='gtMasterStockRoomLocationButton8' class="btn" title="Save" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || !relationDataEdited"
+            <button id='gtMasterStockRoomLocationButton8' class="btn" title="Save" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || !relationDataEdited || tabViewOnly"
                     [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="!domain.currentSelectedRecord || saveStockRoomLocationRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='gtMasterStockRoomLocationButton9' class="btn" title="Cancel" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || !relationDataEdited"
+            <button id='gtMasterStockRoomLocationButton9' class="btn" title="Cancel" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || !relationDataEdited || tabViewOnly"
                     [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>

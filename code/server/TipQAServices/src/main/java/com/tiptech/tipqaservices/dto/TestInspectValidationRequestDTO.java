@@ -26,10 +26,12 @@ public class TestInspectValidationRequestDTO {
     private BigDecimal inspectionQty;
     private Boolean skipPartValidation;
     private Boolean skipSupplierValidation;
-    
+    private Boolean skipRetestValidation;
     private Long planNumber;
     private Long planRevision;
     private Long GOperationHistPk;
+
+    private boolean isMultipleDefect;
 
     public List<String> getSelectedSerials() {
         return selectedSerials;
@@ -175,6 +177,14 @@ public class TestInspectValidationRequestDTO {
         this.skipSupplierValidation = skipSupplierValidation;
     }
 
+    public Boolean getSkipRetestValidation() {
+        return skipRetestValidation;
+    }
+
+    public void setSkipRetestValidation(Boolean skipRetestValidation) {
+        this.skipRetestValidation = skipRetestValidation;
+    }
+
     public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
     }
@@ -197,6 +207,14 @@ public class TestInspectValidationRequestDTO {
 
     public void setGOperationHistPk(Long GOperationHistPk) {
         this.GOperationHistPk = GOperationHistPk;
+    }
+
+    public boolean isIsMultipleDefect() {
+        return isMultipleDefect;
+    }
+
+    public void setMultipleDefect(boolean multipleDefect) {
+        isMultipleDefect = multipleDefect;
     }
 
     public boolean validate() throws Exception {

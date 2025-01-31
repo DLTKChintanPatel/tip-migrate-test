@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riMasterRelationListState } from './riMasterRelationList.state';
 import { RiMasterRelationList } from './riMasterRelationList.component';
@@ -13,6 +14,7 @@ import { CommonModule } from "@angular/common";
     GenericCodeMaintenanceListModule,
     DxCheckBoxModule,
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({

@@ -38,6 +38,8 @@ import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
 import DataSource from "devextreme/data/data_source";
+import { ValueChangedEvent } from "devextreme/ui/number_box";
+import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 
 @Component({
 	selector: 'ca-task-plan',
@@ -429,6 +431,24 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
 				e.editorOptions.maxLength = 8;
 			}
+			let dataFields = ["taskSequence", "assignTo", "dateActionDue", "dateExtended", "daysRequired"];
+			if(dataFields.indexOf(e.dataField) != -1) {
+				e.editorOptions.onValueChanged = (args) => {
+					if (e.dataField == 'taskSequence' && isNullOrEmpty(e.value)) {
+						this.tipSharedService.messageDialogBoxService.show("INVALID_TASK_SEQUENCE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+							let dataGrid = this.caTaskPlanGrid.getGridInstance();
+							let selectedRowIndex = e.component.getRowIndexByKey(e.component.getSelectedRowKeys());
+							dataGrid.focus(dataGrid.getCellElement(selectedRowIndex, "taskSequence"));
+							dataGrid.editCell(selectedRowIndex, "taskSequence");
+						});
+					} else {
+						e.row.data[e.dataField] = args.value;
+						this.isModified = true;
+						this.lockCaRecord(this.caRecord.casn);
+					}
+				}
+			}
+			
 		};
 		gridConfig.onCellClick = (e) => {
 			$log.info('onCellClick ', e);
@@ -764,6 +784,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.isModified = false;
 
 								this.caTaskPlanSaved = true;
+								if (this.caRecord && this.caRecord.casn > 0 ) {
+									super.unlockCa( this.caRecord.casn );
+								}
 							}
 						});
 				}
@@ -892,6 +915,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.warningMessage = this.vari[0].RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID;
 			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else if (row) {
+			this.lockCaRecord(this.caRecord.casn);
 			row.isTaskCompleting = !row.dateVerified ? true : false;
 			row.isTaskReopening = row.dateVerified ? true : false;
 			this.isModified = true;
@@ -900,6 +924,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
     deleteTasks(): void {
+		this.lockCaRecord(this.caRecord.casn);
         let dataGrid = this.caTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         for ( var dataIndex = 0; dataIndex < selectedRows.length; dataIndex++ ) {
@@ -1165,6 +1190,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             row = this.targetRow;
         }
         if ( row != null ) {
+			this.lockCaRecord(this.caRecord.casn);
             this.isModified = true;
             row.attachGrpTaskPlan = attachmentGrp;
         }
@@ -1176,6 +1202,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             row = this.targetRow;
         }
         if ( row != null ) {
+			this.lockCaRecord(this.caRecord.casn);
             this.isModified = true;
             row.attachGrpFollowup = attachmentGrp;
         }
@@ -1392,5 +1419,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             "store":    this.caTaskPlanGridData.slice(),
             "paginate": false
         });
+	}
+
+	onKeyPressValueChanged(options: ColumnEditCellTemplateData<CaTaskPlanDTO, CaTaskPlanDTO>, event: ValueChangedEvent): void {
+		options.setValue(event.value);
+		this.lockCaRecord(this.caRecord.casn);
+        this.isModified = true;
 	}
 }

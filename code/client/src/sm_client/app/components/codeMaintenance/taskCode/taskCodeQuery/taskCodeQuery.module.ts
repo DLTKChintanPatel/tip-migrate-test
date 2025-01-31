@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { TaskCodeQueryState } from './taskCodeQuery.state';
 import { TaskCodeQuery } from './taskCodeQuery.component';
@@ -11,6 +12,7 @@ import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillL
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     DxCheckBoxModule,
     CommonModule,
     SkillLevelFindFormModule,

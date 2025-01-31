@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 
@@ -34,11 +35,13 @@ import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
 import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar-1/tip-nav-bar.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         BrowserModule,
         TipAuditTrailModule,
         NcAdministrationModule,
@@ -69,6 +72,7 @@ import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module
         Popup5WhyModule,
         TipSfeIncompleteOperationModule,
         TipPopupModule,
+        TipNavigationBarModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

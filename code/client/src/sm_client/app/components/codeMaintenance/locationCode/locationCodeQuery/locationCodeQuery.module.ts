@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { locationCodeQueryState } from './locationCodeQuery.state';
 import { LocationCodeQuery } from './locationCodeQuery.component';
@@ -14,6 +15,7 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     DxCheckBoxModule,
     LoginIdFindFormModule,
     TipAttributeDirectivesModule,

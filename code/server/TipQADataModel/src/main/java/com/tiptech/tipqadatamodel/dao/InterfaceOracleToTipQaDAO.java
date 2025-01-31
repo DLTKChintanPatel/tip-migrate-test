@@ -4853,6 +4853,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setInspOrigin("R");
                         hostRecordDateList.add((Date) queryResult[10]);
                         asnFlag = (String) queryResult[33];
+                        stgReceiver.setCountry((String) queryResult[34]);
                     } else {
                         stgReceiver.setReleaseNum( Long.parseLong(queryResult[5].toString()));
                         BigDecimal orderNumber = (BigDecimal) queryResult[3];
@@ -4911,22 +4912,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String transactionType = (String) queryResult[11-salesOrderIndex];
                     if("RECEIVE".equals(transactionType)) {
                         BigDecimal lineShipToLocationId = (BigDecimal) queryResult[15-salesOrderIndex];
-                        StgLocationCodes stgLocationCodes = stgLocationCodesDAO.getLocationById(lineShipToLocationId.longValue(), agentInfo.getBusinessUnit());
-                        if(isNull(stgLocationCodes)) {
-                            BigDecimal headerShipToLocationId = (BigDecimal) queryResult[14-salesOrderIndex];
-                            stgLocationCodes = stgLocationCodesDAO.getLocationById(headerShipToLocationId.longValue(), agentInfo.getBusinessUnit());
-                            if(!isNull(stgLocationCodes)) {
-                                location = stgLocationCodes.getLocationCode();
-                            } else {
-                                List<Object[]> locationCodesByIdList = getHostLocationCodeByID(
-                                        sessionFactoryORA, lineShipToLocationId.longValue(), headerShipToLocationId.longValue(), orgIds);
-                                if(locationCodesByIdList != null && locationCodesByIdList.size() > 0) {
-                                    Object[] LocationCodeRecord = locationCodesByIdList.get(0);
-                                    location = LocationCodeRecord[2] != null ? (String)LocationCodeRecord[2] : null;
+                        BigDecimal headerShipToLocationId = (BigDecimal) queryResult[14-salesOrderIndex];
+                        List<Object[]> locationCodesByIdList = getHostLocationCodeByID(
+                                sessionFactoryORA, lineShipToLocationId.longValue(), headerShipToLocationId.longValue(), orgIds);
+                        if(locationCodesByIdList != null && locationCodesByIdList.size() > 0) {
+                            Object[] LocationCodeRecord = locationCodesByIdList.get(0);
+                            if(locationCodesByIdList.size() > 1) {
+                                long locationId = utilDAO.getLongValueWithNullCheck(locationCodesByIdList.get(1)[4]);
+                                if(locationId == lineShipToLocationId.longValue()) {
+                                    LocationCodeRecord = locationCodesByIdList.get(1);
                                 }
                             }
-                        } else{
-                            location = stgLocationCodes.getLocationCode();
+                            location = LocationCodeRecord[2] != null ? (String)LocationCodeRecord[2] : null;
                         }
                     }
                     stgReceiver.setLocation(location);
@@ -5126,7 +5123,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewColumns.append(" WORK_ORDER, ");
             viewColumns.append(" STEP_ORDER, ");
             viewColumns.append(" STEP_ORDER_DESC, ");
-            viewColumns.append(" ASN_FLAG ");
+            viewColumns.append(" ASN_FLAG, ");
+            viewColumns.append(" COUNTRY_OF_ORIGIN ");
         } else if("TIPQA_INTERNAL_RECEIVER_V".equals(viewName)) {
             viewColumns.append(" LAST_UPDATE_DATE, ");
             viewColumns.append(" RECEIPT_NUM, ");

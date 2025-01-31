@@ -123,7 +123,8 @@
               "exceljs",
               "tesseract.js",
               "qrcode",
-              "raf"
+              "raf",
+			  "file-saver"
             ]
           },
           "configurations": {

@@ -19,7 +19,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
+
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -681,7 +681,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         "      RI_DATE_MRP, PO_DATE_SCHEDULED, PO_DATE_PROMISED, PO_DATE_MRP, PO_NULL_DATE_ONTIME, \n" +
         "      D_RI_DEL, D_PO_DEL, Q_QUAL_ANALYSIS, Q_NC, R_PO_DEL, R_QUAL_ANALYSIS, R_NC, \n" +
         "      PO_WINDOW_OR_SCALE, PO_EARLY_SHIP_DAYS, PO_LATE_SHIP_DAYS, NC_WEIGHT_PIECES, \n" +
-        "      NCP_WEIGHT_LOTS, NCR_WEIGHT_LOTS, BIDCALC_USE_RATE)  \n" +
+        "      NCP_WEIGHT_LOTS, NCR_WEIGHT_LOTS, BIDCALC_USE_RATE, RI_DELIV_LOTS, RI_WEIGHT_LOTS)  \n" +
         "      values (:SR_CATEGORY, :SR_CATEGORY_DESC, :SR_CATEGORY_REV, :REVISED_BY,  \n" +
         "      :REVISION_DATE, :VENDOR_TYPE_VALIDATE, :COMMODITY_VALIDATE,  \n" +
         "      :CAPABILITY_VALIDATE, :PN_VALIDATE, :USE_NC_CCA_CODE, :USE_CA_CCA_CODE,  \n" +
@@ -701,7 +701,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         "      :RI_DATE_MRP, :PO_DATE_SCHEDULED, :PO_DATE_PROMISED, :PO_DATE_MRP, :PO_NULL_DATE_ONTIME, \n" +
         "      :D_RI_DEL, :D_PO_DEL, :Q_QUAL_ANALYSIS, :Q_NC, :R_PO_DEL, :R_QUAL_ANALYSIS, :R_NC, \n" +
         "      :PO_WINDOW_OR_SCALE, :PO_EARLY_SHIP_DAYS, :PO_LATE_SHIP_DAYS, :NC_WEIGHT_PIECES, \n" +
-        "      :NCP_WEIGHT_LOTS, :NCR_WEIGHT_LOTS, :BIDCALC_USE_RATE)  \n");
+        "      :NCP_WEIGHT_LOTS, :NCR_WEIGHT_LOTS, :BIDCALC_USE_RATE, :RI_DELIV_LOTS, :RI_WEIGHT_LOTS)  \n");
 
 
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -785,6 +785,8 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query.setParameter("NCP_WEIGHT_LOTS", 0L);
         query.setParameter("NCR_WEIGHT_LOTS", 0L);
         query.setParameter("BIDCALC_USE_RATE", "O12");
+        query.setParameter("RI_DELIV_LOTS", 0L);
+        query.setParameter("RI_WEIGHT_LOTS", 0L);
         query.executeUpdate();
     }
     

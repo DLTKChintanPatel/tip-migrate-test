@@ -2,6 +2,7 @@
 // LINT_TAG 16F46420EC78D756FFC424B1E93C5185CABCFA676EA3EAA8B241054D8E675B2C
 'use strict';
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular"; 
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -22,6 +23,7 @@ import { DevExtremeModule } from "devextreme-angular";
     imports: [
       CommonModule,
       FormsModule,
+		TipTrimSpaceModule,
       TipAttributeDirectivesModule,
       GridModule,
       DevExtremeModule,

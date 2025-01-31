@@ -1,5 +1,6 @@
 import { DashboardComponent } from './dashboard.component'
 import { UIRouterModule } from '@uirouter/angular';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { dashboardState } from './dashboard.state';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
@@ -18,6 +19,7 @@ import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-u
     imports: [ 
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         BrowserModule,
         GridModule,
         TipAttributeDirectivesModule,

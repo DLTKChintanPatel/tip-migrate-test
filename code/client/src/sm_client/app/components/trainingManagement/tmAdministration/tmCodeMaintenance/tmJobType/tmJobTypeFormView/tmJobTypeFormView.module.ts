@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { tmJobTypeFormViewState } from './tmJobTypeFormView.state';
 import {TmJobTypeFormView } from './tmJobTypeFormView.component';
@@ -9,6 +10,7 @@ import { FormsModule } from "@angular/forms";
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({

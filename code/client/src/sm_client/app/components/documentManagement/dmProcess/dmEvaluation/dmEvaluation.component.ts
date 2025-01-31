@@ -15,7 +15,7 @@ export class DmEvaluationComponent extends DmProcessCommonController implements 
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         public dmProcessService: DmProcessService, notificationService: NotificationService) {
-        super("dmEvaluation", domain, tipSharedService, dmProcessService);
+        super("dmEvaluation", domain, tipSharedService, dmProcessService, notificationService);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
         this.notificationService = notificationService;

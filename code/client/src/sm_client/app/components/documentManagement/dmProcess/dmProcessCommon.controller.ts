@@ -77,7 +77,6 @@ export class DmProcessCommonController extends BaseComponentController {
     isFromUIConfiguration: boolean;
     goToApprovals: boolean;
     receiving: boolean;
-    notificationService: NotificationService;
     goingToStateWithoutSaving: string;
     userAcceptedAllWarnings: boolean;
     focusId: string;
@@ -87,14 +86,16 @@ export class DmProcessCommonController extends BaseComponentController {
     isRecordLockProcessing: boolean = false;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
-            public dmProcessService: DmProcessService) {
+            public dmProcessService: DmProcessService, public notificationService: NotificationService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;      
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();
-	if (!this.domain.startMs) {
+	    if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    } 
+        }    
+        this.notificationService = notificationService;
+    } 
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
@@ -803,7 +804,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "dmsn":         this.domain.dmData.dmRecord.dmsn
             };
             $log.info('params: ' + params);
-            this.dmProcessService.unlockDocument(params, cleanup);
+            this.dmProcessService.unlockDocument(params, cleanup).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
     }
@@ -1178,9 +1179,7 @@ export class DmProcessCommonController extends BaseComponentController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    if (this.notificationService) {
-                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
-                    }
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
         });

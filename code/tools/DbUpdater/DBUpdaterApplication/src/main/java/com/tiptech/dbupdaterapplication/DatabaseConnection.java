@@ -205,24 +205,31 @@ public class DatabaseConnection {
                 }
 
                 if (file.getName().contains("240619b") && "Update".equals(directoryName)) {
-                    String getOmittedFileName;
-                    getOmittedFileName = file.getName().substring(0, file.getName().length() - 4);
-                    if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
-                        continue;
-                    }
-
-                    if ("oracle".equalsIgnoreCase(databaseType)) {
-                        getOmittedFileName = "o200327b";
-                    } else {
-                        getOmittedFileName = "m200327b";
-                    }
-
-                    if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
-                        if (!isSrAttachmentMigrated(connectionSettings, migrateSrAttachmentUtil)) {
-                            transferAttachmentsAfterMigration(connectionSettings, migrateSrAttachmentUtil);
+                    try{
+                        String getOmittedFileName;
+                        getOmittedFileName = file.getName().substring(0, file.getName().length() - 4);
+                        if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                            Log.appendLog(file.getName() + " : Skipped");
+                            System.out.println(file.getName() + " : Skipped");
+                            continue;
                         }
-                    } else {
-                        executeSRAttachmentMigration(connectionSettings, migrateSrAttachmentUtil);
+
+                        if ("oracle".equalsIgnoreCase(databaseType)) {
+                            getOmittedFileName = "o200327b";
+                        } else {
+                            getOmittedFileName = "m200327b";
+                        }
+                        if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                            if (!isSrAttachmentMigrated(connectionSettings, migrateSrAttachmentUtil)) {
+                                transferAttachmentsAfterMigration(connectionSettings, migrateSrAttachmentUtil);
+                            }
+                        } else {
+                            executeSRAttachmentMigration(connectionSettings, migrateSrAttachmentUtil);
+                        }
+                    } catch (Exception e) {
+                        Log.appendLog("Error occurred while executing sql file "+file.getName()+ ": "+ e.getMessage(), e);
+                        e.printStackTrace();
+                        continue;
                     }
                 }
 
@@ -752,8 +759,6 @@ public class DatabaseConnection {
             boolean isMigrated = migrateSrAttachmentUtil.isSrAttachmentMigrated(connectionSettings);
             return isMigrated;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-            e.printStackTrace();
             throw e;
         }
     }
@@ -762,19 +767,14 @@ public class DatabaseConnection {
         try {
             migrateSrAttachmentUtil.executeSRAttachmentMigration(connectionSettings);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-            e.printStackTrace();
             throw e;
         }
     }
 
     public static void transferAttachmentsAfterMigration(ConnectionSettings connectionSettings, MigrateSrAttachmentUtil migrateSrAttachmentUtil) throws Exception {
         try {
-            //function call
             migrateSrAttachmentUtil.transferAttachmentsAfterMigration(connectionSettings);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-            e.printStackTrace();
             throw e;
         }
     }

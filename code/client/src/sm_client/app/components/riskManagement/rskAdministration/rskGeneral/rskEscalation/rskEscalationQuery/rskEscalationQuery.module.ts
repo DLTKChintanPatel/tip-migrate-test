@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { rskEscalationQueryState } from './rskEscalationQuery.state';
 import { RskEscalationQuery } from './rskEscalationQuery.component';
@@ -12,6 +13,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../../codeM
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

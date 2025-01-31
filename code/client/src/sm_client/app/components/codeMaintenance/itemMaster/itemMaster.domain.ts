@@ -13,6 +13,8 @@ import {TipAttachmentBarComponent} from "../../tipBasicComponents/tip-attachment
 import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
 import CustomStore from 'devextreme/data/custom_store';
+import { TipPaginatedGridStateInfo } from '../../tipBasicComponents/grid/grid.types';
+import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes
     | "SET_CURRENT_SCREEN"
@@ -99,6 +101,12 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     selectedRowKeys: any[] = [];
     allSelectedListRows: (GetItemMasterQueryResponseObject) [];
     loadOptions:  Map<string, string> | { [key: string]: string };
+    gridStateInfo?: TipPaginatedGridStateInfo;
+    previousState: string;
+    allSelectedRecordIndex: number;
+    navigationList: any[];
+    navigationIndex: number | undefined;
+    navigationAcrossPagesFlag: boolean = false;
 
     constructor() {
         super();
@@ -130,6 +138,8 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.allAttachmentBarComponents = [];
         this.clearUpdateTcBomModalProperties();
         this.clear();
+        this.navigationList = [];
+        this.navigationIndex = -1;
     }
 
     clearUpdateTcBomModalProperties() : void {
@@ -163,7 +173,24 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.currentRecordIndex = -1;
         this.gridSettings = {};
         this.uiConfig = {};
+        this.initGridStateInfo();
+        this.allSelectedListRows = [];
+        this.loadOptions = {};
     }
+
+    initGridStateInfo() {
+        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
+		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
+				|| !this.previousState.includes('app.itemmaster') || isObjectNullOrEmpty(this.queryData)) {
+			this.gridStateInfo = {};
+			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+			this.gridStateInfo.pageData = new Map<number, any[]>();
+            this.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
+            this.gridStateInfo.selectedRowDataAcrossPagesList = [];
+			this.gridStateInfo.allSelectedRows = [];
+            this.gridStateInfo.listQueryInitiated = listQueryInitiated;
+		}
+	}
 
     getUpdateTcBomLowerList(): SnLowerLevelByPnDTO[] {
         return this.updateTcBomLowerList;
@@ -253,6 +280,8 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
 
     setCurrentSelectedRecord(currentSelectedRecord: GetItemMasterQueryResponseObject) {
         this.currentSelectedRecord = currentSelectedRecord;
+        this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex;
+       // this.gridStateInfo.selectedHeaderRowPageIndex = this.currentPageIndex;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
@@ -325,5 +354,72 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         };
     }
 
+    getListGridCurrentPageResults(): GetItemMasterQueryResponseObject[] {
+		if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
+		} else {
+			return [];
+		}
+	}
+
+    getListGridHeaderPageResults() : GetItemMasterQueryResponseObject[] {
+		if (this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
+		} else {
+			return [];
+		}
+	}
+
+    getAllSelectedDataAcrossPages() : GetItemMasterQueryResponseObject[] {
+        return [];
+    }
+
+    getCurrentPageSelectedRowsData(): GetItemMasterQueryResponseObject[] {
+		const currentPageIndex = this.gridStateInfo.currentPageIndex;
+		const currentPageData = this.gridStateInfo.pageData.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
+		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
+
+		const selectedRowsData = [];
+		currentPageData.forEach((data, index) => {
+			if(selectedRowIndexes.includes(index)) {
+				selectedRowsData.push(data);
+			}
+		});
+
+		return selectedRowsData;
+	}
+    updateHeaderRowSelectedIndex(): void {
+		if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+			return;
+		}
+
+		const pageData = this.getListGridHeaderPageResults(); 
+		const selectedRow = pageData[this.gridStateInfo.selectedHeaderRowIndex];
+
+    if (this.currentSelectedRecord.partNumber !== selectedRow.partNumber) {
+			const selectedIndex = pageData.findIndex(data => data.partNumber === this.currentSelectedRecord.partNumber);
+			if(selectedIndex != -1) {
+				this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
+			}
+		}
+	}
+
+    getSelectedRowDataAcrossPages() : GetItemMasterQueryResponseObject[] {
+        if(this.gridStateInfo?.selectedRowDataAcrossPagesList){
+            const allRowData: GetItemMasterQueryResponseObject[] = this.gridStateInfo.selectedRowDataAcrossPagesList
+                                .map(entry => entry.rowData);
+            return allRowData;
+        }else{
+            return [];
+        }
+    }
+
+    // setNcList(itemMasterList: NcSQMListDTO[]): void {
+    //     this.itemMasterResult = itemMasterList;
+    // }
+    
+    // getNcList(): NcSQMListDTO[] {
+    //     return this.itemMasterResult;
+    // }
 
 }

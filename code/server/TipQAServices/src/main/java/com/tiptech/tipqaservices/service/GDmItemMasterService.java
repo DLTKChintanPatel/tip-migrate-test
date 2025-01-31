@@ -107,7 +107,7 @@ public class GDmItemMasterService {
                 partNumberList.add(gDmItemMasterRel.getPartNumber());
             }
         }
-        return supplierMasterDAO.getSupplierPartNumberRelList(req.getBusinessUnit(), partNumberList, req.getDmsn());
+        return supplierMasterDAO.getSupplierPartNumberRelList(req.getBusinessUnit(), partNumberList, req.getDmsn(), req.isDeletingAssociatedPN());
     }
     
 }

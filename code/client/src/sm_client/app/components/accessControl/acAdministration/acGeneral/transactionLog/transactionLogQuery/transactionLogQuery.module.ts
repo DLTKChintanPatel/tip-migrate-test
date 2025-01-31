@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { transactionLogQueryState } from './transactionLogQuery.state';
 import { TransactionLogQuery } from './transactionLogQuery.component';
@@ -14,6 +15,7 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
     CommonModule,
     LoginIdFindFormModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

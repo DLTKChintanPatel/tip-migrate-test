@@ -52,6 +52,7 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -734,12 +735,14 @@ public class QueryService {
         }
 
         //For checkbox datasegment false check includes both false and null
-        if("tfOnly".equals(opGroup) && "E".equals(value.get(0))) {
+        if("tfOnly".equals(opGroup) && CollectionUtils.isNotEmpty(value) && !"T".equals(value.get(0))) {
             String eitherCheck = template.replace("snip", "snip2");
             String additionalCheckForDataSegment = template.replace("=", "is");
             additionalCheckForDataSegment = additionalCheckForDataSegment.replace("'snip'", "NULL");
             template +=  " OR " + additionalCheckForDataSegment;
-            template += " OR " + eitherCheck;
+            if ("E".equals(value.get(0))) {
+                template += " OR " + eitherCheck;
+            }
         }
         
         if( "T".equals(field.getForceUpper()) && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text") ) {

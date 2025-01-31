@@ -24,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 
 /**
@@ -261,6 +262,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
+        GWorkOrderOperationSteps record = null;
         StringBuilder SQL_QUERY = new StringBuilder(1024);
         SQL_QUERY.append("SELECT MAX (ROUTE_REV)\n" +
                                 "                  FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n" +
@@ -279,18 +281,18 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         query.setParameter("stepOrderSub", stepOrderSub);
         query.setParameter("businessUnit", businessUnit);
         List maxRouteRev = query.list();
-
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LT, "routeRev", routeRev+1));
-        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", ((Number)maxRouteRev.get(0)).longValue()));
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-
-        GWorkOrderOperationSteps record = querySingle(session, GWorkOrderOperationSteps.class, conditions);
+        if (!isNull(maxRouteRev.get(0))) {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.LT, "routeRev", routeRev+1));
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", ((Number)maxRouteRev.get(0)).longValue()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+            record = querySingle(session, GWorkOrderOperationSteps.class, conditions);
+        }
         return record;
     }
 

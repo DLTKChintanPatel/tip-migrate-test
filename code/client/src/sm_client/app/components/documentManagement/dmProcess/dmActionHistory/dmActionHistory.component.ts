@@ -18,6 +18,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 // import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 
 @Component({
@@ -47,8 +48,8 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     }
 
     constructor (private dmActionHistoryService: DmActionHistoryService, tipSharedService: TipSharedService,
-        domain: DmProcessDomain, dmProcessService: DmProcessService ) {
-        super( 'dmActionHistory', domain, tipSharedService, dmProcessService);
+        domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService ) {
+        super( 'dmActionHistory', domain, tipSharedService, dmProcessService, notificationService);
     }
 
     ngOnInit(): void {
@@ -70,9 +71,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (this.notificationService) {
-                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
-                    }
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
         });

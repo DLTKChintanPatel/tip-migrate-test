@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { dmVoidDocumentQueryState } from './dmVoidDocumentQuery.state';
 import { DmVoidDocumentQuery } from './dmVoidDocumentQuery.component';
@@ -18,6 +19,7 @@ import { DmCategoryFindFormModule } from '../../../common/findFormAngular/dmCate
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     ReassigneeFindFormModule,
     DepartmentFindFormModule,
     DmNumberFindFormModule,

@@ -155,8 +155,8 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-2">
                         <label>{{vari[0].COUNTRY_OF_ORIGIN}}</label>
-                        <input id='default7' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
-                            [(ngModel)]="domain.currentSelectedRevision.country" (ngModelChange)="valueChanged()"  name="none" autocomplete="off"
+                        <input id='default7' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control" maxlength="3"
+                            [(ngModel)]="domain.currentSelectedRevision.country" (ngModelChange)="valueChanged()"  name="none" autocomplete="off" capitalize="true"
                             (focus)="helpModalListener(vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:14')"/>
                     </div>
                     <div class="col-md-6">
@@ -164,15 +164,15 @@
                         <label>
                             <input id='default8' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipCoOfOrigin"
-                                (focus)="helpModalListener(vari[0].SKIP_COUNTRY_OF_ORIGIN_FIELD, 'Skip_Country_of_Origin', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:15')" />
-                            {{vari[0].SKIP_COUNTRY_OF_ORIGIN_FIELD}}</label>
+                                (focus)="helpModalListener(vari[0].LOCK_COUNTRY_OF_ORIGIN, 'Skip_Country_of_Origin', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:15')" />
+                            {{vari[0].LOCK_COUNTRY_OF_ORIGIN}}</label>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
                     <div class="col-md-2">
                         <label>{{vari[0].COUNTRY_OF_MELT}}</label>
-                        <input id='default9' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
-                            [(ngModel)]="domain.currentSelectedRevision.countryOfMelt" (ngModelChange)="valueChanged()"  name="none" autocomplete="off"
+                        <input id='default9' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control" maxlength="3"
+                            [(ngModel)]="domain.currentSelectedRevision.countryOfMelt" (ngModelChange)="valueChanged()"  name="none" autocomplete="off" capitalize="true"
                             (focus)="helpModalListener(vari[0].COUNTRY_OF_MELT, 'Country_of_Melt', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:16')" />
                     </div>
                     <div class="col-md-6">
@@ -180,8 +180,8 @@
                         <label>
                             <input id='default10' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                 tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipCoOfMelt"
-                                (focus)="helpModalListener(vari[0].SKIP_COUNTRY_OF_MELT_FIELD, 'Skip_Country_of_Melt', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:17')"/>
-                            {{vari[0].SKIP_COUNTRY_OF_MELT_FIELD}}</label>
+                                (focus)="helpModalListener(vari[0].LOCK_COUNTRY_OF_MELT, 'Skip_Country_of_Melt', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:17')"/>
+                            {{vari[0].LOCK_COUNTRY_OF_MELT}}</label>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">

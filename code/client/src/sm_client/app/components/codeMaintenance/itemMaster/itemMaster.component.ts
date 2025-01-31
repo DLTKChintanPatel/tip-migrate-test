@@ -85,6 +85,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
@@ -128,38 +129,21 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, "OPEN_HOLD_MODAL", (data: any) => {
             this.openItemMasterRecordHoldModal(data.payload.gItemMasterHold, data.payload.isScreenReadOnly);
         });
-        this.setupNavigationSubscription();
+        
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-        this.cleanupNavigationSubscription();
+        this.domain.clear();
     }
 
     ngAfterViewInit(): void {
         this.initAttachmentBars();
         this.setEditorConfig();
         this.setupGrid();
+       
     }
 
-    setupNavigationSubscription() {
-        if (this.navigationSubscription) {
-            return; // Subscription already exists
-        }
-
-        this.navigationSubscription = this.itemMasterService.navigate$.pipe().subscribe(navAction => { 
-                console.log('Navigation started:', navAction);
-                 this.setupNavigation(navAction);
-                console.log('Navigation finished:', navAction);
-        });
-    }
-
-    cleanupNavigationSubscription() {
-        if (this.navigationSubscription) {
-            this.navigationSubscription.unsubscribe();
-            this.navigationSubscription = null;
-          }
-    }
     setupGrid(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.updateTcBomGridContainer, this.updateTcBomGridGenericName, this.tcBomDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
@@ -231,44 +215,31 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
+                    this.uiRouter.stateService.go('app.itemmaster.itemmasterlist');
                 }
             });
         }
     }
 
-    // Navigation
-    prevRecord(): void {
-        $log.info('prevRecord');
-        this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
-    nextRecord(): void {
-        $log.info('nextRecord');
-        this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
-    firstRecord(): void {
-        $log.info('firstRecord');
-        this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
-    lastRecord(): void {
-        $log.info('lastRecord');
-        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
     allowPrev(): boolean {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+        return this.domain.saveDataDisable ? true : false;
+        // if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+        //     return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex > 0) ? true: false;
+        // }else{
+        //     return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true: false;
+        // }  
     }
 
     allowNext(): boolean {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
+         return this.domain.saveDataDisable ? true : false;
+        // if(this.domain.getSelectedRowDataAcrossPages()  && this.domain.getSelectedRowDataAcrossPages().length > 1){
+        //     return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex < (this.domain.getSelectedRowDataAcrossPages().length - 1)) ? true: false;
+        // }else{
+        //     return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
+        // }
     }
 
+    
     checkSaveDataFlag(): boolean {
         return this.domain.saveDataDisable;
     }
@@ -960,78 +931,40 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    async goToFirstRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-          this.isNavigating = true;
-          await this.itemMasterService.navigate({ action : 'first'}, event);
-          this.isNavigating = false;
-        }
+    
+    // navigationClicked(data){
+    //     if(data.index > -1){
+    //         this.domain.gridStateInfo = data.currentGridState;
+    //         if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+    //             this.domain.allSelectedRecordIndex = data.index;
+    //             if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
+    //                 {
+    //                     this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
+    //                     if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
+    //                          this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+    //                     } 
+    //                 }
+    //         }else{
+    //             this.domain.currentRecordIndex = data.index;
+    //         }
+    //         this.setRecord(data.record);
+    //         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
+    //             this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
+    //         }
+    //     }
+    // }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data)
     }
-    
-      async goToPreviousRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-            this.isNavigating = true;
-            await this.itemMasterService.navigate({ action : 'previous'}, event);
-            this.isNavigating = false;
-        }
-      }
-    
-     async goToNextRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-            this.isNavigating = true;
-            await this.itemMasterService.navigate({ action : 'next'}, event);
-            this.isNavigating = false;
-        }
-      }
-    
-      async goToLastRecord(event: MouseEvent) {
-        if (!this.isNavigating) {
-            this.isNavigating = true;
-            await this.itemMasterService.navigate({ action: 'last'}, event);
-            this.isNavigating = false;
-        }
-      }
 
-      async setupNavigation(navAction) {
-        if (this.isSubscribed) {
-            console.log('Navigation in progress, skipping');
-            return;
-        }
-
-        this.isSubscribed = true;
-        console.log('setupNavigation started', navAction);
-        try {
-            const pageSize = this.domain.pageSize;
-            switch (navAction.action) {
-                case 'first':
-                    this.domain.currentRecordIndex = 0;
-                    break;
-
-                case 'previous':
-                    if (this.domain.currentRecordIndex !== 0) {
-                        this.domain.currentRecordIndex = this.domain.currentRecordIndex - 1;
-                    }
-                    break;
-
-                case 'next':
-                    if (this.domain.currentRecordIndex !== (pageSize - 1)) {
-                        this.domain.currentRecordIndex = this.domain.currentRecordIndex + 1;
-                    }
-                    break;
-
-                case 'last':
-                    this.domain.currentRecordIndex = pageSize - 1;
-                    break;
-
-            }
-
-            await this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentRecordIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
                 this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
             }
-        } finally {
-            this.isSubscribed = false;
-            console.log('setupNavigation finished', navAction);
         }
     }
 

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riSpecificCriteriaQueryState } from './riSpecificCriteriaQuery.state';
 import { RiSpecificCriteriaQuery } from './riSpecificCriteriaQuery.component';
@@ -19,6 +20,7 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryModule,

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { traceElementStatusQueryState } from './traceElementStatusQuery.state';
 import { TraceElementStatusQuery } from './traceElementStatusQuery.component';
@@ -23,6 +24,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

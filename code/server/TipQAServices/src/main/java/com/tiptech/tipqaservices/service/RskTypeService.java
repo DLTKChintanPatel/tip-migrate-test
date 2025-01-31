@@ -111,6 +111,9 @@ public class RskTypeService {
     @Autowired
     private UtilService utilService;
 
+    @Autowired
+    private UserService userService;
+
 
 //    @Autowired
 //    private BusinessUnitDAO businessUnitDAO;
@@ -219,6 +222,10 @@ public class RskTypeService {
         }
         rskTypeDAO.saveOrUpdateRskType(rskType, request.isIsNew());
         response.setRskType(rskType);
+        if(request.isIsNew()){
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
+        }
         return response;
     }
 
