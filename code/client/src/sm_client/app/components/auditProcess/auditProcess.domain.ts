@@ -112,6 +112,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     navigationList: any[];
     navigationIndex: number | undefined;
     navigationAcrossPagesFlag: boolean = false;
+    isPivotGridUpdated: boolean;
 
     constructor() {
         super();
@@ -167,12 +168,10 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
 
         if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-                || !this.previousState.includes('app.auditprocess') || isObjectNullOrEmpty(this.lastQuery)) {
+                || !this.previousState.includes('auditprocess') || isObjectNullOrEmpty(this.lastQuery)) {
             this.gridStateInfo = {};
             this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
             this.gridStateInfo.pageData = new Map<number, any[]>();
-            this.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
-            this.gridStateInfo.selectedRowDataAcrossPagesList = [];
             this.gridStateInfo.allSelectedRows = [];
             this.gridStateInfo.listQueryInitiated = listQueryInitiated;
         }
