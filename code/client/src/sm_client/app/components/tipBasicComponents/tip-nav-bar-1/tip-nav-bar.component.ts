@@ -118,7 +118,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		let record = this.currentGridState.pageData.get(this.currentGridState.currentPageIndex)[currentIndex];
 		this.currentGridState.selectedHeaderRowIndex = currentIndex; 
 		let rowKey = record[this.currentGridState.rowKey as keyof typeof record];
-		this.currentGridState.allSelectedRows = [{rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex}];
+		this.currentGridState.allSelectedRows = [{rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex, rowData: record}];
 		this.currentGridState.selectedHeaderRow = {rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex};
 		let data = {
 			"index": currentIndex,

@@ -281,7 +281,6 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     setCurrentSelectedRecord(currentSelectedRecord: GetItemMasterQueryResponseObject) {
         this.currentSelectedRecord = currentSelectedRecord;
         this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex;
-       // this.gridStateInfo.selectedHeaderRowPageIndex = this.currentPageIndex;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
@@ -413,13 +412,5 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
             return [];
         }
     }
-
-    // setNcList(itemMasterList: NcSQMListDTO[]): void {
-    //     this.itemMasterResult = itemMasterList;
-    // }
-    
-    // getNcList(): NcSQMListDTO[] {
-    //     return this.itemMasterResult;
-    // }
 
 }
