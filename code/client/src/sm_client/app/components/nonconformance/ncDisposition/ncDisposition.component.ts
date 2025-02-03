@@ -82,7 +82,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
-import { NcTypeListModal } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 interface NcSerialDisposition extends NcSerialMaster {
@@ -2625,7 +2625,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     openNcTypeModal() {
         this.ncTypeListModal.loadComponent().then((element) => {
-            element.showModal("NC", this.domain.isShopFloorNc ? "P" : "");
+            let ncTypeListModalParams: NcTypeListParams = {
+                "modLinkFrom": "NC",
+                "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
+                "modalTitle": "PLEASE_ENTER_NC_TYPE",
+                "filterCurrentNcType": false,
+                "isAppliedToShopFloor": false
+            }
+            element.showModal(ncTypeListModalParams);
         });
     }
 

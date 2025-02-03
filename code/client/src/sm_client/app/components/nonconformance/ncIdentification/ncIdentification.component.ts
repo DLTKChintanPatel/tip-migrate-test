@@ -117,7 +117,7 @@ import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/data
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-import { NcTypeListModal } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 type SerialNumberObjectType = {
@@ -7190,8 +7190,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openNcTypeChangeModal(): void {
         this.ncTypeListModal.loadComponent().then(element => {
-            element.showModal(!isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC", 
-                this.domain.isShopFloorNc ? "P" : "" );
+            let ncTypeListModalParams: NcTypeListParams = {
+                "modLinkFrom": !isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC",
+                "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
+                "modalTitle": "SELECT_ANOTHER_NC_TYPE_TO_APPLY",
+                "filterCurrentNcType": true,
+                "isAppliedToShopFloor": false
+            }
+            element.showModal(ncTypeListModalParams);
         });
     }
 

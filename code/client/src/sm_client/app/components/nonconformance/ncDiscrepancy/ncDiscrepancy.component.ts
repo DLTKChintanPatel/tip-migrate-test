@@ -2264,7 +2264,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     openNcTypeModal(): void {
         this.ncTypeListModal.loadComponent().then((element) => {
-            element.showModal("NC", this.domain.isShopFloorNc ? "P" : "");
+            let ncTypeListModalParams: NcTypeListParams = {
+                "modLinkFrom": "NC",
+                "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
+                "modalTitle": "PLEASE_ENTER_NC_TYPE",
+                "filterCurrentNcType": false,
+                "isAppliedToShopFloor": false
+            }
+            element.showModal(ncTypeListModalParams);
         });
     }
 

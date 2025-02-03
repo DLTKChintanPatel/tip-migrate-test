@@ -1468,90 +1468,27 @@ export class NonconformanceCommonController extends BaseComponentController {
             let ncType: NcTypeExtDTO = selectedRows[0];
             this.domain.setSelectedListRow(null);
 
-            if(this.name == "nonconformance") {
-                this.domain.isNcCreating = true;
-                this.domain.isNcCreateInit = true;
-                if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
-                    $('#ncDisposition').hide();
-                    this.domain.clearSelectedData();
-                }
-            } else {
-                let ncResults = this.domain.getNcList();
-                let currentGridResults = this.domain.getCurrentGridResults();
-                let isNcCreateInit = this.domain.isNcCreateInit;
-                this.domain.clear();
-                this.domain.setNcList(ncResults);
-                this.domain.setCurrentGridResults(currentGridResults);
-                this.domain.isNcCreateInit = isNcCreateInit;
+            this.domain.isNcCreating = true;
+            this.domain.isNcCreateInit = true;
+            if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
+                $('#ncDisposition').hide();
+                this.domain.clearSelectedData();
             }
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
                 if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
-                    if(this.name="nonconformance") {
-                        this.domain.isNcCreating = false;
-                        this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
-                    }
+                    this.domain.isNcCreating = false;
+                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
             if (pass) {
                 this.domain.setNcType(ncType);
-
-                if(this.name="nonconformance") {
-                    this.domain.ncTypeObject = ncType;
-                    this.clearSelectedLetterAndLine();
-                    this.navigateToIdentification(null, true);
-                } else {
-                    this.domain.ncTypeObject = ncType;
-                    this.ncData = {};
-                    this.ncDataCopy = lodash.cloneDeep(this.ncData);
-                    this.ncData.ncsn = 0;
-                    this.ncData.ncnumber = ncType.typeCode + "-NEW";
-                    this.ncData.ncStatus = "NEW";
-                    let newNcRecord: ExtendedNonconform = {
-                        "ncsn":                 0,
-                        "ncnumber":             ncType.typeCode + "-NEW",
-                        "ncFailChain":          this.ncRecord.ncFailChain,
-                        "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
-                        "ncLocation":           this.ncRecord.ncLocation,
-                        "ncProject":            this.ncRecord.ncProject,
-                        "ncContract":           this.ncRecord.ncContract,
-                        "ncPriority":           this.ncRecord.ncPriority,
-                        "ncType":               ncType.typeCode,
-                        "modLinkFrom":          'NC',
-                        "modLinkSn":            this.ncRecord.ncsn,
-                        "originatingWorkOrder": this.ncRecord.workOrder,
-                        "ncEndItemSn":          this.ncRecord.ncEndItemSn,
-                        "ncLotQty":             1,
-                        "ncQtyInsp":            1,
-                        "ncQtyNc":              1
-                    };
-                    this.ncData.ncRecord = newNcRecord;
-                    if (this.ncLineItem.dispPn) {
-                        this.ncData.ncPn = this.ncLineItem.dispPn;
-                        this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
-                    }
-                    if (this.ncLineItem.dispPnSn) {
-                        this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
-                        this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
-                    }
-                    this.loadPartNumberDetailsForChildNc(this.ncData.ncRecord).then(() => {
-                        this.domain.setNcData(this.ncData);
-                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
-                        this.domain.isNcCreateInit = true;
-                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.domain.ncDataSaved;
-                        this.domain.parentNcData = lodash.cloneDeep(this.ncRecord);
-                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                        this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = true;
-                        this.tipSharedService.angularDataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
-                        this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
-                        this.domain.childNcNotSaved = true;
-                        this.navigateToIdentification(null, true);
-                    });
-                }
+                this.domain.ncTypeObject = ncType;
+                this.clearSelectedLetterAndLine();
+                this.navigateToIdentification(null, true);
             }
         }
     }
