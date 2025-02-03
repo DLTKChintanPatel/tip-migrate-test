@@ -293,7 +293,7 @@ export class GridComponent implements OnInit, OnChanges {
 				"showNavigationButtons": true,
 				"allowedPageSizes": [20, 50, 100],
 				"displayMode": 'compact',
-				"infoText": `Currently Selected Rows: 0 || Page {0} of {1} ({2})`,
+				"infoText": this.getGridFooterInfoText(0),
 			},
 			"scrolling": {
 				"mode": 'standard',
@@ -406,7 +406,7 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
 		
-		e.component.option('pager.infoText', `Currently Selected Rows: ${e.selectedRowKeys.length } || Page {0} of {1} ({2})`);
+		e.component.option('pager.infoText', this.getGridFooterInfoText(e.selectedRowKeys.length));
 
 		if (!this.shouldTriggerGridSelectionChange || this.currentGridState.shouldUpdateSelectionOnNextLoad) {
 			this.shouldTriggerGridSelectionChange = true;
@@ -635,6 +635,10 @@ export class GridComponent implements OnInit, OnChanges {
 		});
 
 		return plainObject;
+	}
+
+	getGridFooterInfoText(selectedCount) {
+		return `Currently Selected Rows: ${selectedCount} || Page {0} of {1} ({2} items)`;
 	}
 
 	static getCellElement(e: ColumnEditCellTemplateData) {
