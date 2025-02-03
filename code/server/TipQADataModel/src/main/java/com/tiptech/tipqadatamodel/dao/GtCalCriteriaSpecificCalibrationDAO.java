@@ -295,9 +295,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             } else {
                 session.update(gtCalCriteria);
             }
-             List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(gtCalCriteria.getBusinessUnit());
-            String[] excluded = {"gtCommCritPk"};
+            String[] excluded = {"gtCommCritPk"}; // when updating, also update the excluded list in businessUnitService.saveGtDefaultCriteriaHist
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
             gtCommCritHist.setInstMtsn(memoHistMtsn);
