@@ -5,7 +5,6 @@ import NonconformanceDomain from '../nonconformance.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NcListService } from './ncList.service';
 import NonconformanceService from '../nonconformance.service';
-import $log from 'hlog'
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { TipGridConfigPreparationParams, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -14,7 +13,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryConditionType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { NcSQMListDTO } from 'src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import lodash from 'lodash';
@@ -183,7 +182,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
-            $log.info("passedQuery: ", this.passedQuery);
         }
 
 		if(!isNullOrUndefined(this.domain.getSelectedListRow()) && !fromState.includes('nclist'))
@@ -285,7 +283,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     getNcTypeKeyList(): void {
         this.nonconformanceService.getNcTypeList()
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -400,7 +397,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
-			$log.info('ncList onInitialized', e);
 			superOnIninitialized(e);
 		}
 
@@ -420,7 +416,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			this.onSelectionChangedProcess(e);
 		}
 
-        gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);                
         gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);
 		
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -446,7 +441,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	ncListGridRowPreparedHandler(e: RowPreparedEvent) {
-		$log.info('onRowPrepared', e);
 
 		if (e.rowType == 'data') {
 			this.formatRows(e);
@@ -472,7 +466,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         if (params) {
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-            $log.info(`queryNcList start: ${new Date().getTime() - this.domain.startMs}`);          
 
 			this.setupCustomStoreForQuery(params);
         }
@@ -480,8 +473,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 	performNcListQuery(params: QueryBuilderQueryType, isPrivotGridQuery: boolean = false) {
 		return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO)).then(data => {
-			$log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
-			$log.info('loadNcListGrid Received: ', data);
 			if (data.message && data.messageType != "INFO") {
 				this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else if (!isPrivotGridQuery) {
@@ -529,7 +520,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     listGridSelect(rowData: NcSQMListDTO, navigateToPage: boolean): void {
-        $log.info('listGridSelect', rowData);
 
 		this.domain.currentNcRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
 		this.ncRowData = { ...rowData };
@@ -550,7 +540,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
         };
         this.ncListService.nonconformanceGetNcType(params)
             .subscribe( data => {
-                $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -568,7 +557,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     loadSelectedListRow(selectedListRow: NcSQMListDTO, navigateToPage?: boolean): void {
-        $log.info("loadSeletedListRow");
         if (selectedListRow) {
             let request = {
                 "loginId":        this.userData.loginId,
@@ -664,28 +652,24 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     checkOutSelected(): void {
-        $log.info("checkOutSelected");
         this.physAcctStatus = "O";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
     }
 
     checkInSelected(): void {
-        $log.info("checkInSelected");
         this.physAcctStatus = "I";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
     }
 
     releaseSelected(): void {
-        $log.info("releaseSelected");
         this.physAcctStatus = "R";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
     }
 
     unReleaseSelected(): void {
-        $log.info("unReleaseSelected");
         this.physAcctStatus = "U";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
@@ -743,7 +727,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     navigateToIdentificationTab(rowData: NcSQMListDTO): void {
         this.domain.ncDispositionHidden = this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(rowData);
         let params = { "ncDTO": rowData };
-        $log.info('navigateToCaIdentification', params);
         this.navigateToIdentification(params);
     }
 
@@ -951,7 +934,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             };
             this.ncListService.validateApprovedGrp(params)
                 .subscribe(data => {
-                    $log.info( 'Received: ', data );
                     if ( data.message ) {
                         hideModal('#changeApprovalModel');
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1024,7 +1006,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -1049,7 +1030,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             break;
                     } else {
                         super.cleanup();
-                        $log.info("goingtostate=", transitionInfo.goingToState);
                         // this.saveData();
                         if ((!transitionInfo.goingToState.includes("app.nonconformance"))) {
                             if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
@@ -1065,7 +1045,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 break;
             }
             case "tip:logout": {
-                $log.info("unloadHandler");
                 super.cleanup();
                 if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
                     this.unlockNc(this.domain.getNcData().ncsn, true);

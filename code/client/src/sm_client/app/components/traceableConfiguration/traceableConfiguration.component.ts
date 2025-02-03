@@ -1,14 +1,8 @@
-// LINT_TAG CC5132817FCE528963A943FB176992C8CF396AB85E20334BBD5972C1EDBFFBE9
 'use strict';
-import $log from 'hlog';
-
-import lodash from 'lodash';
-
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-
 import { TraceableConfigurationCommonController } from './traceableConfigurationCommon';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 

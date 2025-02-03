@@ -1,6 +1,4 @@
-// LINT_TAG C2C7D68C4D2BFD927C4B738B2F9ECD6746DA8F455AEB4F9B56E245307DC5DE6A
 'use strict';
-import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import {IpFaiDetaillistRequestDTO} from "../../../common/dataservice/dto/ipFaiDetaillistRequestDTO.model";
 import {map} from "rxjs/operators";
@@ -140,7 +138,6 @@ export  class IpInspectInspectService {
             "reasonModified":      "I",
             "ipResultToolUsagePk": 0
         };
-        $log.info('New Tool entered. ', newTool);
         //Save to database
         return this.saveTool(newTool).subscribe(result => {
             if (result.ipToolUsage) {
