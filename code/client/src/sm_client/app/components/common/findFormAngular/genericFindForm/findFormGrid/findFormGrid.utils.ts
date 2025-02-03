@@ -97,7 +97,7 @@ export class FindFormGridUtils {
 
 		const superOnSelectionChanged = config.onSelectionChanged
 		config.onSelectionChanged = (e) => {
-			e.component.option('pager.infoText', `Currently Selected Rows: ${e.selectedRowKeys.length} || Page {0} of {1} ({2})`);
+			e.component.option('pager.infoText', `Currently Selected Rows: ${e.selectedRowKeys.length} || Page {0} of {1} ({2} items)`);
 			
 			if (superOnSelectionChanged) {
 				superOnSelectionChanged(e);
