@@ -47,9 +47,7 @@ export class GridComponent implements OnInit, OnChanges {
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
 
-	constructor() {
-		console.log("GridComponent");
-	}
+	constructor() {}
 
 	ngOnInit(): void {
 		if (!this.gridConfig) {
@@ -126,7 +124,6 @@ export class GridComponent implements OnInit, OnChanges {
 			"wordWrapEnabled": true,
 			"cacheEnabled": false,
 			"onContentReady": function (e) {
-				console.info(`onContentReady super: ${gridContainer}`);
 				let gridInstance = e.component;
 				// $(".recordNumInfoSelector").hide();
 				if (gridContainer != '{{vm.gridcontainer}}') {

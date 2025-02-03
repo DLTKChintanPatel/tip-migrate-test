@@ -3108,8 +3108,6 @@ export class AngularDataService {
         let queryJson = JSON.stringify(queryData);
         this.updateLoggedInUsers();
 
-        // console.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
-
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
 
@@ -3204,7 +3202,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
-                console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+                
             })
         });
     }
@@ -3243,7 +3241,7 @@ export class AngularDataService {
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
-                console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+               
             })
         });
     }
@@ -3332,7 +3330,6 @@ export class AngularDataService {
                 let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
                 let queryParams = JSON.stringify(params);
                 this.lastUserActivityUpdated = this.lastUserActivity;
-                //$log.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
                 const putObservable = this.http.put<void>(queryUrl, queryParams);
                 return firstValueFrom(this.processPutResponse(putObservable, false, false, false, () => {}).pipe(map(response => response))).then(() => {
                     }, response => {

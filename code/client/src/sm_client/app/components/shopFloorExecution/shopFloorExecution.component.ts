@@ -1387,7 +1387,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     openQEMRU(): void {
-        $log.info("openQEMRU");
         switch (this.domain.QEChoice) {
             case "SN":
                 this.mruValues = this.angularDataService.getMRUList("serialNumberMRU");
@@ -1539,12 +1538,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     getSessionVars(): void {
-        $log.info("getSessionVars");
         let params: UserSettingsRequestDTO = {
             "loginId": this.userData.loginId
         };
         this.domain.sfSessionVarsPromise = firstValueFrom(this.shopFloorExecutionService.getSFSessionVars(params)).then(data => {
-            $log.info('get SFSessionVars: ', data);
             this.domain.QEChoice = 'WO';
             if (data.message) {
                 this.showWarningMessageOk(data.message);
@@ -1609,7 +1606,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             return firstValueFrom(this.shopFloorExecutionService.getSFEPwAdmin(params))
                 .then(data => {
-                    $log.info('get sfepwadmin: ', data);
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -1640,7 +1636,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (objectIsEmpty(this.domain.snSetup)) {
             return this.shopFloorExecutionService.getSnSetup()
                 .subscribe(data => {
-                    $log.info('get snSetup: ', data);
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -2020,7 +2015,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             this.shopFloorExecutionService.getSfeClock(params) //! not In service file
                 .subscribe(data => {
-                    $log.info('get sfepwadmin: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.showWarningMessageOk(this.warningMessage);
@@ -2879,7 +2873,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady - OperationQuickGetGridConfig', e);
             if (this.domain.originalOperationGridData.length > 0) {
                 superOnContentReady(e);
                 let dataGrid = e.component;
@@ -2946,7 +2939,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            
             if (e.rowType == "data") {
                 if (this.domain.stepsToColor) {
                     let index = this.domain.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
@@ -2978,7 +2971,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if (e.data.ncFlagCount > 0) {
                     e.cellElement.classList.add('tip-red-background');
@@ -4895,7 +4887,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if(e.rowType == "data") {
                 if (e.column.dataField == "llSerialNumber") {
                     if (this.shouldPaintCellBackgroundInBlue(e.data.traceBySerialNumber, e.data.llComponentType)) {
@@ -5487,7 +5478,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "mode": 'multiple'
         };
         travelerReportGridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
                     e.cellElement.classList.add('tip-purple-background');
@@ -5575,7 +5565,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             return firstValueFrom(this.shopFloorExecutionService.getSnPwAdmin(params))
                 .then(data => {
-                    $log.info('getSnPwAdmin: ', data);
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -5617,7 +5606,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         gridConfig.height = 300;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady - getBomPartRevisionGrid', e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -8425,7 +8413,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if (e.data.ncFlagCount > 0) {
                     e.cellElement.classList.add('tip-red-background');
@@ -8487,7 +8474,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
                     e.cellElement.classList.add('tip-purple-background');
@@ -9469,7 +9455,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     createSfeWorkOrderGroups(params: SfeWorkOrderGroupsCreateRequestDTO, groupCreateOption: string): Promise<void> {
         return firstValueFrom(this.shopFloorExecutionService.createSfeWorkOrderGroups(params)).then(data => {
-            $log.info('getClockState: ', data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {

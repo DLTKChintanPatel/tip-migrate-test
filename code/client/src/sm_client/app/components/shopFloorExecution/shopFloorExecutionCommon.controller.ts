@@ -336,7 +336,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     disableSubMenu(keepShopDataEnabled = false): void {
-        $log.info("disableSubMenu");
         this.enableCompletion(false);
         this.enableShopData(keepShopDataEnabled && this.domain.canInitiateOp && this.domain.woIsActive);
         this.enableClockOn(false);
@@ -355,7 +354,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     subMenuDisableAll(): void {
-        $log.info("subMenuDisableAll");
         this.disableSubMenu();
         this.enableViewTime();
         this.enableSerialNumbers(false);
@@ -914,7 +912,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             $log.info('onInitNewRow', e);
         };
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            
             if (e.rowType == "data") {
                 if (this.domain.stepsToColor) {
                     let index = this.domain.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
@@ -936,7 +934,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
         
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if (e.data.ncFlagCount > 0) {
                     e.cellElement.classList.add('tip-red-background');
@@ -1366,7 +1363,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            
             if (e.rowType == "data" && e.data.status === 'Completed') {
                 e.rowElement.classList.add('tip-light-gray-background');
             }
@@ -1418,7 +1415,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            
             if (e.rowType == "data" && e.data.isAssigned) {
                 e.rowElement.classList.add('tip-light-gray-background');
             }
@@ -3919,7 +3916,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.customeElementDataUpdated();
         };
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "variable") {
                 e.cellElement.classList.add(this.shopFloorExecutionService.getSpcDataEntryCellClass(e.data.variable, element.minimum, element.maximum));
             }
@@ -5819,7 +5815,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 "businessUnit": this.userData.businessUnit
             };
             this.domain.clockStatePromise = firstValueFrom(this.shopFloorExecutionService.getSfeClockState(params)).then(data => {
-                $log.info('getClockState: ', data);
                 if (data.message) {
                     this.showWarningMessageOk(data.message);
                 } else {
@@ -5843,7 +5838,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     actuallyGetSfeClockState(params: SFEClockRequestDTO): Promise<void> {
         return firstValueFrom(this.shopFloorExecutionService.getSfeClockState(params)).then(data => {
-            $log.info('getClockState: ', data);
             if (data.message) {
                 this.showWarningMessageOk(data.message);
             } else {
@@ -6017,7 +6011,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             params.stepOrderSub = currentSelectedRow.stepOrderSub ? currentSelectedRow.stepOrderSub : 0;
 
             this.shopFloorExecutionService.getSfeClockState(params).subscribe(data => {
-                $log.info('getClockState: ', data);
                 if (data.message) {
                     this.showWarningMessageOk(data.message);
                     this.domain.sfeClockState = null;
@@ -6628,7 +6621,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.columns = this.shopFloorExecutionService.getSfeRequiredToolListingGridColumns(this.vari[0]);
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            
             if (e.rowType == 'data') {
                 if (e.data.req_satisfied) {
                     e.rowElement.style.background = "green";
@@ -8774,7 +8767,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "measure") {
                 if (e.data.retrievalMethod == 'Formula') {
                     e.cellElement.classList.add('readonly');
