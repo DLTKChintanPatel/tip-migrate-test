@@ -1112,10 +1112,8 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     switchApplication(fromFavorite?: boolean) {
         if (this.userData.moduleId == 'SFE') {
-            console.log("Switching to TIPQA");
             this.loadUserOnSwitching("TIPQA", fromFavorite);
         } else {
-            console.log("Switching to TIPSFE");
             if (!this.userData.licenseInfo.sfe) {
                 this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
                 showModal("#warningMessageAMIAccess");
@@ -1519,7 +1517,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
 
         this.angularDataService.getUserFavorites(params).subscribe(result => {
-            console.log("getUserFavorites", result);
             if (result?.ldata) {
                 let ldata = JSON.parse(result.ldata);
                 this.selectedFavoriteMenu = [];
@@ -6403,9 +6400,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     loadAllGtAccessTypeOnceToCheckAccess() {
         this.gtMenuItemArray = [];
         let menuAccessArray = [];
-        this.gtStockRoomList.forEach((stockRel) =>{
-            menuAccessArray.push(this.getGtMenuItemAccess(stockRel));
-        });
+        menuAccessArray.push(this.getGtMenuItemAccess(this.gtStockRoomList.flatMap(gtStock => gtStock.gtsnGroup)));
         let self = this;
         Promise.all( menuAccessArray ).then( () => {
             if (self.gtMenuItemArray.length > 0) {
@@ -6416,10 +6411,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         } );
     }
 
-    async getGtMenuItemAccess(selectedStockRoom) {
+    async getGtMenuItemAccess(gtsnGroupList: number[]) {
         let request = {
             "businessUnit": this.userData.businessUnit,
-            "gtsnGroup":    selectedStockRoom.gtsnGroup
+            "gtsnGroup":    gtsnGroupList
         };
         const data = await this.angularDataService.getGtMenuItemAccess(request).toPromise();
         if (!data.message && Object.keys(data.menuItemAccess).length > 0) {

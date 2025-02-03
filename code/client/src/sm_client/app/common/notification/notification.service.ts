@@ -41,7 +41,6 @@ export class NotificationService {
     }
 
     connect() {
-        console.log("Websocket: ready to connect");
         this.ws.connect({}, () => {
             console.log("Websocket: connection success");
             this.connected = true;
