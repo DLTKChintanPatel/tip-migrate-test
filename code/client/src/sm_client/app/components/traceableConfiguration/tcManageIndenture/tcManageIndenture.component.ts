@@ -1,6 +1,5 @@
 
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -135,7 +134,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getSnSetup(): void {
         this.tcManageIndentureService.getSnSetup().subscribe(data => {
-            $log.info('get snSetup: ', data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -260,16 +258,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
             if (e.component.getSelectedRowKeys().length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig.onRowClick = (e: RowClickEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
-            $log.info('onRowClick', e);
-        };
         gridConfig.onRowPrepared = (e: RowPreparedEvent<ExtendedTcIndentureGrid, ExtendedTcIndentureGrid>) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == 'data') {
                 if (e.data.ncnumber) {
                     if (e.data.ncStatus && e.data.ncStatus == 'CLS') {

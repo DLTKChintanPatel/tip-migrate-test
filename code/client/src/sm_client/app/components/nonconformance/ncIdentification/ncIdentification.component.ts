@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import $log from 'hlog';
 import NonconformanceDomain from "../nonconformance.domain";
 import { ExtendedNonconform, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -490,7 +489,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            $log.info("CANCEL_DATA");
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -565,7 +563,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.defaultUiFields();
 
         if (this.domain.isNcCreateInit || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
-            console.log("ncTypeObj: ", this.domain.getNcType());
             this.isTraceByNone = !this.isTraceByMandatory;
             this.domain.isNcCreating = true;
             this.isTraceByLotDateHeat = false;
@@ -866,7 +863,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     updateViews(): void {
-        $log.info('updateViews');
         this.formatDate();
         this.populateCodes(this.lookUpUIElementById?.size > 0);
         this.ncRecordOrig = lodash.cloneDeep(this.ncRecord);
@@ -929,7 +925,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         try {
             JSON.parse(str);
         } catch (e) {
-            console.log(e);
             return false;
         }
         return true;
@@ -1007,7 +1002,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let currentLineD = lodash.cloneDeep(this.domain.ncLineItemSaved);
             this.updateMemosTextForLetterOfParentNc();
             this.ncIdentificationService.saveNcDisposition(params).subscribe(data => {
-                $log.info('Received: ', data);
                 let message = data.message;
                 if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                     if (message.indexOf("exception") >= 0) {
@@ -1220,7 +1214,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else {
             this.ncIdentificationService.saveNcIdentification(ncRecordParams)
                 .subscribe(data => {
-                    $log.info('saveNcDataToDb Received: ', data);
                     let message = data.message;
                     if (message) {
                         this.handleValidationErrors(message);
@@ -1269,7 +1262,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.isNcUpdating = data ? data.isNcUpdating : this.isNcUpdating;
         return firstValueFrom(this.ncIdentificationService.getNcRecord(reqParams))
             .then(ncData => {
-                $log.info("getNcRecord: ", ncData);
                 if (ncData.message) {
                     this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1399,7 +1391,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     isElementValid(element: TipQaUiElement): void {
-        $log.info("isElementValid --> " + element);
 
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
@@ -1542,7 +1533,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "businessUnit":  this.userData.businessUnit
         };
         return firstValueFrom(this.ncIdentificationService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
-            $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
             if (data.message) {
                 if (data.message == "INVALID_ROUTING_MESSAGE") {
                     this.warningMessage = this.vari[0].INVALID_ROUTING_MESSAGE;
@@ -1615,7 +1605,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "stepOrderSub":  this.ncRecord.stepOrderSub
             };
             this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
-                $log.info("getWoSerialNumbers: ", data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1627,7 +1616,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         self.workOrderSerials.push(serialNumObj);
                         foundSerial = true;
                     }
-                    console.log(`SERIALS: ${JSON.stringify(self.workOrderSerials)}`);
                     if (foundSerial) {
                         self.isTraceBySerial = true;
                         if (self.isTraceByLotDateHeatDisabled) {
@@ -1767,7 +1755,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             this.workOrderSerials = [];
             this.ncIdentificationService.getGSerialAssignRecordsForWos(params).subscribe(data => {
-                $log.info("getWoSerialNumbers: ", data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -2022,7 +2009,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return;
         }
         let dataGrid = this.traceByLotGrid.getGridInstance();
-        $log.info('traceByLotOk');
         dataGrid.saveEditData().then(() => {
             if (!disableValidateLot) {
                 this.validateTraceByLot().then(success => {
@@ -2091,7 +2077,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.domain.isNcUpdating = true;
                 this.isNcUpdating = true;
             }
-            $log.info('traceBySerialOk');
             if (!disableValidateSerial) {
                 this.validateTraceBySerial().then(success => {
                     if (success) {
@@ -2162,8 +2147,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     twoPaneDone(autoAssign?: boolean, confirm?: boolean): void {
-
-        $log.info("twoPaneDone");
         let transactSnBySerial = {};
         let serialByTransactSn = {};
         this.serialChange = true;
@@ -2576,7 +2559,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ]);
                         if (uiLayoutObj.criticalView) {
@@ -2601,11 +2583,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (uiLayoutObj.popupView) {
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
-                    }
-                } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode);
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues();
@@ -4834,7 +4811,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return;
         }
         this.isPoValid = true;
-        console.log('ngblur');
 
         if ((!this.domain.isNcCreating && !this.domain.isNcUpdating)) {
             return;
@@ -4988,7 +4964,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -5034,7 +5009,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
             lodash.forEach(rowKeys, (row) => {
-                $log.info('lotTraceDelete row', row);
                 if (!listNullOrEmpty(this.ncSerialCreateList) && this.isTraceabilityUsed(row)) {
                     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -5189,7 +5163,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
         gridConfig.height = 200;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             if (!listNullOrEmpty(this.traceByLotGridData) && this.selectedRowIndex != null) {
                 e.component.selectRowsByIndexes([this.selectedRowIndex]);
             } else if (this.selectedRowIndex == undefined || this.selectedRowIndex == null) {
@@ -5198,7 +5171,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             var index = this.traceByLotGridData.indexOf(e.data);
             if (index != this.selectedRowIndex && this.traceByLotGridData[this.selectedRowIndex].quantity == null) {
                 e.cancel = true;
@@ -5216,7 +5188,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (e.dataField === 'lotCode') {
                     if (this.ncRecord.lotCode && e.row.data.lotCode == this.ncRecord.lotCode) {
@@ -5235,7 +5206,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (!listNullOrEmpty(e.selectedRowsData)) {
                 let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
@@ -5250,7 +5220,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         };
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
             var index = this.traceByLotGridData.indexOf(e.data);
             if (index != this.selectedRowIndex && this.traceByLotGridData[this.selectedRowIndex].quantity == null) {
                 e.component.selectRowsByIndexes([this.selectedRowIndex]);
@@ -5258,21 +5227,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 e.component.selectRowsByIndexes([index]);
             }
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        };
-        gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
-        };
         gridConfig.onRowInserted = (e) => {
-            $log.info('onRowInserted', e);
             e.component.selectRows([ e.key ], true);
         };
-        gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
-        };
         gridConfig.onRowValidating = (e) => {
-            $log.info('onRowValidating', e);
             if (e.brokenRules.length > 0) {
                 let currentRow = e.component.getRowIndexByKey(e.key);
                 e.component.selectRowsByIndexes([currentRow]);
@@ -5321,14 +5279,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
         gridConfig.height = 300;
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             let currentRow = e.component.getRowIndexByKey(e.key);
             if (this.selectedRowIndex !== currentRow) {
                 e.component.selectRows(e.key, false);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowsData.length > 0) {
                 let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
@@ -5344,9 +5300,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }) : [];
             }
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        };
 
         gridConfig.onContentReady = (e) => {
             if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
@@ -5360,7 +5313,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     columnValueChanged(e, fieldName): void {
         e.editorOptions.onValueChanged = (args) => {
-            $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
         };
     }
@@ -5374,7 +5326,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.repaintGrid) { // grid isn't always loading showing all data
                 this.repaintGrid = false;
@@ -5389,7 +5340,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         };
         gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoved', e);
             this.assocWo = e.data; 
             this.updateAssociatedWO(null, null);
         };
@@ -5545,7 +5495,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -5572,7 +5521,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                     this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
                             || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
@@ -5594,7 +5542,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveNcDataToDb(true);
@@ -6283,23 +6230,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             this.selectReceiverRowFromList(e);
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            //On grid data update this event is getting fired with null selected data
-        };
         gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoved', e);
             this.saveReceiversData();
             this.selectReceiverRowFromList(e);
             //On grid data update this event is getting fired with null selected data
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             this.currentAssocReceiver = e.data;
         };
 
@@ -6391,10 +6331,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let dataGrid = this.associatedReceiversGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
-            $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
             let rowKeys = dataGrid.getSelectedRowKeys();
             lodash.forEach(rowKeys, (row) => {
-                $log.info('clickDelete row', row);
                 let rIndex = dataGrid.getRowIndexByKey(row);
                 dataGrid.deleteRow(rIndex);
             });
@@ -6486,7 +6424,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
         if (found == false) {
-            // console.log($('#inputAssignedSerial').val());
             for (i = 0; i < this.unassignedSerials.length; i++) {
                 if (this.unassignedSerials[i] == $('#inputAssignedSerial').val()) {
                     found = true;
@@ -6575,11 +6512,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClickForTrace', e);
             this.setDataToGlobalVar(e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.setDataToGlobalVar(e);
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
@@ -6829,7 +6764,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addNewAssociatedWO(workOrder: SfeWorkOrderDTO): void {
         let alreadyExists = (workOrder.workOrder == this.ncRecord.workOrder);
         this.associatedWoListGridData.forEach((element) => {
-            $log.info(element.workOrder);
             if (element.workOrder == workOrder.workOrder) {
                 alreadyExists = true;
             }
@@ -6936,7 +6870,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
             lodash.forEach(rowKeys, (row) => {
-                $log.info('clickDelete row', row);
                 let rIndex = dataGrid.getRowIndexByKey(row);          
                 dataGrid.deleteRow(rIndex);
             });
@@ -6978,7 +6911,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
 
         this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
-            $log.info("findSerialAssignList: ", data);
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -7025,7 +6957,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     saveWorkOrderTracebility(): void {
-        $log.info("saveWorkOrderTracebility");
         let selectedNcLetterLines = [];
         let dataGrid = this.ncLetterListGrid.getGridInstance();
         let selectedNcLineRows = dataGrid.getSelectedRowsData();
@@ -7055,7 +6986,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     autoAllocateWorkOrderTracebility(workOrder: string): void {
-        $log.info("autoAllocateWorkOrderTracebility");
         let params: FindFormSerialAssignRequestDTO = {
             "partNumber":   this.ncRecord.ncPn,
             "workOrder":    workOrder,
@@ -7197,7 +7127,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
             .subscribe(data => {
-                $log.info( 'Received: ', data );
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -7319,7 +7248,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         params.ncHoldRel = req;
         this.ncIdentificationService.holdOrRelNc(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
                     this.handleValidationErrors(message);
@@ -7500,7 +7428,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             return this.ncIdentificationService.saveNcDiscrepancy(param_B)
                 .subscribe(data1 => {
-                    $log.info('Received: ', data1);
                     let message = data1.message;
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
@@ -7549,7 +7476,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(param_B))
                 .then(data1 => {
-                    $log.info('Received: ', data1);
                     let message = data1.message;
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
@@ -7590,7 +7516,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(param_B))
                 .then(data1 => {
-                    $log.info('Received: ', data1);
                     let message = data1.message;
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
@@ -7798,7 +7723,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
                 saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
             }
-            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
             //$log.info('this.rowDelta', this.rowDelta); //could be useful
         }
 
@@ -7823,7 +7747,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         return firstValueFrom(this.ncIdentificationService.getNcRecord(reqParams))
             .then(ncData => {
-                $log.info("getNcRecord: ", ncData);
                 if (ncData.message) {
                     this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -7948,7 +7871,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "businessUnit":  this.userData.businessUnit
         };
         return firstValueFrom(this.ncIdentificationService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
-            $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
             if (data.message) {
                 return data.message;
             } else {

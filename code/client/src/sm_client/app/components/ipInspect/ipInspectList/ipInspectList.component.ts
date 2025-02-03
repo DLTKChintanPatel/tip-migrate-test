@@ -1,6 +1,4 @@
-// LINT_TAG 8A50818263E9D96ED5E07061EDAB257287563C412FD38A37726F53D2834CDB03
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
@@ -116,8 +114,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
         this.ipListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_GENERIC_NAME;
-        
-        $log.info( "locus: ", this.domain.locus );
         if ( this.domain.isShopFloorIP ) {
             // this.domain.externalDomain = shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
@@ -247,7 +243,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     cleanup ( eventType, transitionInfo? ) {
-        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "messageHandler":
@@ -265,7 +260,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
                         element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                             this.domain.alreadyWarnedForClockOn = true;
-                            $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
                             if (result.lessSerialValidationFailed) {
                                 return;
                             }
@@ -281,7 +275,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 } else {
                     super.cleanup(eventType, transitionInfo);
                     this.domain.alreadyWarnedForClockOn = false;
-                    $log.info( "goingtostate=", this.goingToStateWithoutSaving );
                 }
                 break;
             }
@@ -332,7 +325,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -349,11 +341,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         };
           
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             this.domain.allSelectedListRows = e.selectedRowsData;
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 this.domain.ipSelectRow = e.data;
                 this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
@@ -383,7 +373,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     "stepOrderSub": this.domain.step.stepOrderSub
                 };
                 this.ipListService.getIpInspectionListing( params ).subscribe( data => {
-                    $log.info( 'IpInspectList Received: ', data );
                     if ( data.message ) {
                         // error message
                         this.warningMessage = this.getVariMessage(data.message);
@@ -451,7 +440,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.passedQuery = null;
         if (params.queryType && params.conditions) {
             this.ipListService.queryIpList(params).subscribe(data => {
-                $log.info("queryIpList result: ", data);
                 if (data.message && data.messageType != "INFO") {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

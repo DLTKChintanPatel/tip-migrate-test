@@ -1,5 +1,4 @@
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
@@ -63,7 +62,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         if ( !this.domain.snSetup ) {
             let self = this;
             return firstValueFrom(this.traceableConfigurationService.getSnSetup()).then( data => {
-                $log.info( 'getSnSetup: ', data );
                 let message = data.message;
                 if ( message ) {
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
@@ -89,7 +87,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.traceableConfigurationService.getSnPwAdmin( params )).then( data => {
-                $log.info( 'getSnPwAdmin: ', data );
                 let message = data.message;
                 if ( message ) {
                     let warningMessage = this.getVariMessage(message);
@@ -569,7 +566,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     getClockState() {
         let self = this;
         this.clockStatePromise = this.traceableConfigurationService.getSfeClockState().subscribe(data => {
-            $log.info('getClockState: ', data);
             if (data.message) {
                 self.warningMessage = self.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -768,7 +764,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     validateReportRequestData() {
         let isValid = true;
         if (!this.userData.businessUnit) {
-            $log.info("Select Nonconformance before continue.");
             isValid = false;
         }
         return isValid;
