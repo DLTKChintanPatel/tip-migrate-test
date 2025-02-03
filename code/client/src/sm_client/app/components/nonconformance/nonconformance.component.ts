@@ -6,17 +6,14 @@ import { NotificationService } from '../../common/notification/notification.serv
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
+import { ExtendedNonconformanceDTO, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash, { isNull } from 'lodash';
-import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
-import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { frmtDateToDate } from '../../utils/dateUtils';
 import { NcCustomData } from '../../common/dataservice/domain/ncCustomData.model';
-import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { SaveLabelDataRequestDTO } from '../../common/dataservice/dto/saveLabelDataRequestDTO.model';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -26,7 +23,7 @@ import { VendorContactInfoRequestDTO } from '../../common/dataservice/dto/vendor
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { NonconformanceGetRequestDTO } from '../../common/dataservice/dto/nonconformanceGetRequestDTO.model';
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
-import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
@@ -75,6 +72,7 @@ import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/qu
 import { NcSerialCreateListDTO } from '../../common/dataservice/dto/ncSerialCreateListDTO.model';
 import { TaskPlanDataDTO } from '../../common/dataservice/dto/taskPlanDataDTO.model';
 import { NcSerialDisp } from '../../common/dataservice/domain/ncSerialDisp.model';
+import { NcTypeListModal } from '../common/ncTypeListModal/ncTypeListModal.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -176,7 +174,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     currentSelectedNcLetter: NcLineDDTO;
     ncDispInstAttachmentSettings: TipAttachmentSettings;
     ncDiscDescAttachmentSettings: TipAttachmentSettings;
-    ncTypeListGridHelper: GridHelper;
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
     ncTabUrlMap: Map<string, string> = new Map();
@@ -184,7 +181,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    @ViewChild('ncTypeGrid') ncTypeGrid: GridComponent;
     @ViewChild('forceReassignGrid') forceReassignGrid: GridComponent;
     @ViewChild('splitLetterGrid') splitLetterGrid: GridComponent;
     @ViewChild('splitGrid') splitGrid: GridComponent;
@@ -248,6 +244,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
         this.domain.tipPopupComponent.componentSetter(element);
     }
+
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
+        this.ncTypeListModal.componentSetter(element);
+    }
+
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain) {
@@ -258,8 +260,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.updateNcTabUrls();
 
         this.notificationService = notificationService;
-        this.ncTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
-        this.ncTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.purchasingDetailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER;
         this.purchasingDetailGenericName = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
         this.ncLetterListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_CONTAINER;
@@ -343,7 +343,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     ngAfterViewInit() {
-        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeGrid.getGridInstance());
         this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
         this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
@@ -949,27 +948,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.domain.isShopFloorNc) {
             this.checkClockOnAndPriorOperations();
         } else {
-            this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeGrid, this.ncTypeListGridHelper);
-            let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
-            let modLinkFrom = "NC"; //while we are not linking from NC, we need to set this query parameter to correctly filter the NC Type list
-
-            this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
-                .subscribe(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.ncTypeList) {
-                            this.ncTypeListGridData = data.ncTypeList;
-                            this.ncTypeListGridData = data.ncTypeList;
-                            this.domain.isNcCreating = true;
-                            this.domain.isNcCreateInit = true;
-                            showModal('#NcTypeSelect');
-                        } else {
-                            this.tipSharedService.messageDialogBoxService.show("ERROR_ENCOUNTERED", this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                    }
-                });
+            this.showNcTypeListModal();
         }
     }
 
@@ -1855,28 +1834,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncTypeSelectCreate(): void {
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeGrid, this.ncTypeListGridHelper);
-        let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
-        let modLinkFrom = "NC"; //while we are not linking from NC, we need to set this query parameter to correctly filter the NC Type list
-
-        this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
-            .subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    if (this.domain.isShopFloorNc) {
-                        this.ncTypeListGridData = this.ncTypeListGridData.filter((obj) => {
-                            if (obj.appliesToShopFloor == 'T') {
-                                return obj;
-                            }
-                        });
-                    }
-                    this.domain.isNcCreating = true;
-                    showModal('#NcTypeSelect');
-                }
-            });
+        this.showNcTypeListModal();
     }
 
     canClickDone(): boolean {
@@ -3430,6 +3388,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.copyNcTaskPlan = true;
             }
             this.ncSplit(selected, newNcQty, isLetterSplit)
+        });
+    }
+
+    showNcTypeListModal(): void {
+        this.ncTypeListModal.loadComponent().then(element => {
+            element.showModal("NC", this.domain.isShopFloorNc ? "P" : "");
         });
     }
 }

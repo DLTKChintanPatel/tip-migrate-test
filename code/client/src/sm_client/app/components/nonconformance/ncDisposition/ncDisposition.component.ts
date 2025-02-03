@@ -82,6 +82,8 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
+import { NcTypeListModal } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
@@ -114,13 +116,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	@ViewChild('standardDispoGrid') standardDispoGrid: GridComponent;
 	@ViewChild('dispositionManagerAuditGrid') dispositionManagerAuditGrid: GridComponent;
 	@ViewChild('llBomListGrid') llBomListGrid: GridComponent;
-	@ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 	@ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
 	@ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
 	@ViewChild('ncTraceableHistoryGrid') ncTraceableHistoryGrid: GridComponent;
 	ncTraceableHistoryGridHelper: GridHelper;
 	llBomListGridHelper: GridHelper;
-	ncTypeListGridHelper: GridHelper;
 
     @ViewChild("ncDescriptionAttachment") ncDescriptionAttachment: TipAttachmentBarComponent;
     @ViewChild("actionNeededAttachment") actionNeededAttachment: TipAttachmentBarComponent;
@@ -170,6 +170,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.reassignFindForm.componentSetter(element);
     }
 
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
+        this.ncTypeListModal.componentSetter(element);
+    }
+
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsSubAssyView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
@@ -185,7 +190,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	isCreateApprovalGroup: boolean = false;
 	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
 	llBomListGenericName: string;
-	ncTypeListGridContainer: string = "ncTypeListGridContainerDispo";
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
 	serialAssignGridContainer: string = 'serialAssignGridContainer';
 	traceGridContainer: string = 'traceGridContainer';
@@ -472,7 +476,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	}
 
 	ngAfterViewInit(): void {
-		this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
 		this.llBomListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
 		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid.getGridInstance());
         this.setEditorConfigForTemplateSelect();
@@ -2541,7 +2544,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                             this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                             
-                            this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
+                            this.loadPartNumberDetailsForChildNc(this.ncData.ncRecord).then(() => {
                                 this.domain.setNcData(this.ncData);
                                 this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                 this.ncData.ncTypeObject = data.ncType;
@@ -2621,44 +2624,25 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal() {
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeListGrid,this.ncTypeListGridHelper);
-        this.ncTypeListGridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
-                this.createChildNc();
-            }
-        };
-        let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "NC";
-
-        this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
-            .subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    showModal('#NcTypeList');
-                }
-            });
+        this.ncTypeListModal.loadComponent().then((element) => {
+            element.showModal("NC", this.domain.isShopFloorNc ? "P" : "");
+        });
     }
 
-    createChildNc(): void {
+    createChildNc(selectedRows: NcTypeRecResponseDTO[]): void {
         $log.info('Submit NC type');
-        let dataGrid = this.ncTypeListGrid.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
         let pass = true;
 
         if (!listNullOrEmpty(selectedRows)) {
             if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
                 this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
             }
-            let ncType = selectedRows[0];
+            let ncType: NcTypeExtDTO = selectedRows[0];
             this.domain.setSelectedListRow(null);
             let ncResults = this.domain.getNcList();
             let currentGridResults = this.domain.getCurrentGridResults();
             let isNcCreateInit = this.domain.isNcCreateInit;
             this.domain.clear();
-            hideModal('#NcTypeList');
             this.domain.setNcList(ncResults);
             this.domain.setCurrentGridResults(currentGridResults);
             this.domain.isNcCreateInit = isNcCreateInit;
@@ -2667,7 +2651,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (this.domain.isShopFloorNc) {
                 if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_REQUIRES_SERIAL_NUMBERS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
             if (pass) {
@@ -2705,7 +2689,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                     this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                 }
-                this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
+                this.loadPartNumberDetailsForChildNc(this.ncData.ncRecord).then(() => {
                     this.domain.setNcData(this.ncData);
                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.isNcCreateInit = true;
@@ -2720,57 +2704,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.navigateToIdentification(null, true);
                 });
             }
-        }
-    }
-
-    loadPartNumberDetails(ncRecord: ExtendedNonconform): Promise<void> {
-        if (ncRecord.ncPn) {
-            let params: ItemMasterRequestDTO = {
-                "partNumber":   ncRecord.ncPn,
-                "businessUnit": this.userData.businessUnit
-            };
-            return firstValueFrom(this.ncDispositionService.getItemMaster(params)).then(data => {
-                if (data.itemMaster) {
-                    this.partInfoFromItemMaster(ncRecord, data.itemMaster);
-                }
-            });
-        } else {
-            return Promise.resolve();
-        }
-    }
-
-    partInfoFromItemMaster(ncRecord: ExtendedNonconform, rec: ItemMasterDTO): void {
-        ncRecord.ncBuyer = rec.partBuyer;
-        ncRecord.ncPn = rec.partNumber;
-        ncRecord.ncPnDesc = rec.partDesc;
-        ncRecord.planner = rec.partPlanner;
-        /**
-         * Only if there is no workorder or receiver number or PO
-         */
-        if (!ncRecord.workOrder && !ncRecord.ncRecNum  && !ncRecord.ncPo) {
-            ncRecord.ncPnRev = rec.partRevision;
-        }
-        ncRecord.ncFactoryCode = rec.factoryCode;
-        ncRecord.ncCommodity = rec.commRefNum;
-        ncRecord.ncModelNumber = rec.modelNumber;
-        ncRecord.ncPartCriticality = rec.partCriticalityCode;
-        ncRecord.partFamily = rec.partFamily;
-        ncRecord.mslLevel = rec.mslLevel;
-        ncRecord.unitOfMeasure = rec.unitOfMeasure;
-        ncRecord.productGroup = rec.prodGroup;
-        ncRecord.productSubgroup = rec.productSubgroup;
-        ncRecord.ncDrawNum = rec.drawingNumber;
-        ncRecord.ncPnCost = rec.partStdCost;
-        if (ncRecord.ncQtyNc && ncRecord.ncPnCost) {
-            ncRecord.partExtendedCost = ncRecord.ncPnCost * ncRecord.ncQtyNc;
-        } else {
-            ncRecord.partExtendedCost = null;
-        }
-        ncRecord.ncSerials = rec.traceBySerialNumber;
-        if (rec.traceByLotCode == 'T' || rec.traceByHeatCode == 'T' || rec.traceByDateCode == 'T') {
-            ncRecord.ncLotControlled = 'T';
-        } else {
-            ncRecord.ncLotControlled = 'F';
         }
     }
 
