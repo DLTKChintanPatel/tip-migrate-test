@@ -17,7 +17,6 @@ import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
 import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcCauseCorrectiveActionService } from "./ncCauseCorrectiveAction.service";
-import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { NclineCListDTO } from "src/sm_client/app/common/dataservice/dto/nclineCListDTO.model";
 import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterRequestDTO.model";
@@ -595,7 +594,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 		} else {
 			return firstValueFrom(this.ncCaCoService.saveCaCoForNc(params))
 				.then(data => {
-					$log.info('Received: ', data);
 					let message = data.message;
 					if (message) {
 						if (message.indexOf("exception") >= 0) {
@@ -693,7 +691,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     clickLast(): void {
-        $log.info('clickLast');
         if (this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
             return;
         }
@@ -702,7 +699,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     clickCancel(): void {
-        $log.info('clickCancel');
         this.ncLineItem = this.ncDomainData.nclinesCaCo[this.currentLetterScope.currentNumber] = lodash.cloneDeep(this.ncLineItem);
         this.loadCustomElementsData(this.ncLineItem.ncLetter);
         this.checkModifyNclineC();
@@ -726,7 +722,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     updateViews(): void {
-        $log.info('updateViews');
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.populateCodes();
         this.getAllAttachments();
@@ -833,33 +828,28 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     saveCauseAttachments(attachmentGrp: number): void {
-        console.log("saveCauseAttachments");
         this.ncLineItem.attachGrpCause = attachmentGrp;
         this.ncLineItem.isCauseAttachmentRevised = 'T';
         this.dataModified();
     }
 
     saveCorrectiveActionAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        console.log("saveCorrectiveActionAttachments");
         this.ncLineItem.attachGrpCa = attachmentGrp;
         this.ncLineItem.isCaAttachmentRevised = 'T';
         this.dataModified();
     }
 
     updateCauseDescription(): void  {
-        console.log("updateCauseDescription");
         this.ncLineItem.isCauseTextRevised = 'T';
         this.dataModified();
     }
 
     updateCorrectiveActionDescription(): void  {
-        console.log("updateCorrectiveActionDescription");
         this.ncLineItem.isCaTextRevised = 'T';
         this.dataModified();
     }
 
     resetMemoTextFlags(): void  {
-        console.log("resetMemoTextFlags");
         if (this.ncDomainData.nclinesCaCo) {
             for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
                 this.ncDomainData.nclinesCaCo[i].isCauseTextRevised = 'F';
@@ -914,7 +904,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     isRequired(element: TipQaUiElementId, value: any, message: string): boolean {
-        $log.info("isValidField");
         if (this.lookUpUIElementById.get(element).isRequired && isNullOrEmpty(value)) {
             this.lookUpUIElementById.get(element).drawRedBorder = true;
             this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
@@ -1218,7 +1207,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.NCDrawerView, this.popupView]);
                         if (uiLayoutObj.adminDrawerView) {
@@ -1236,9 +1224,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + ncType);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.NCDrawerView, this.popupView);
@@ -1397,7 +1383,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -1447,7 +1432,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -1461,13 +1445,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "pageSize": 10
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick getLoginIdGridConfig', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false
@@ -1504,7 +1486,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -1530,7 +1511,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                     this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
                             || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
@@ -1552,7 +1532,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveData(true);

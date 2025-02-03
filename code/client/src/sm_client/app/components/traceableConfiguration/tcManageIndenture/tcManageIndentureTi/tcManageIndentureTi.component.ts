@@ -1,7 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from "hlog";
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
@@ -72,7 +71,6 @@ export class TcManageIndentureTiComponent extends TcManageIndentureCommmonContro
         gridConfig.onContentReady = ( e ) => {
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
         };
         return gridConfig;
     }

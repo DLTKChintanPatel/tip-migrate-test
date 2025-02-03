@@ -2,7 +2,6 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { NclineDListDTO } from "src/sm_client/app/common/dataservice/dto/nclineDListDTO.model";
 import { ReassignNcRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignNcRequestDTO.model";
@@ -413,12 +412,10 @@ export class NcDispositionService {
     }
 
     insertDispositionManagerData(data: NcDispositionManagerSaveRequestDto) {
-        $log.info('insertDispositionManagerData: data', data);
         return this.angularDataService.insertDispositionManagerData(data).pipe(map(result => result.body));
     }
 
     saveDispositionManager(data: DispositionManagerRequestDTO, cleanup: boolean = false) {
-        $log.info('saveDispositionManagerData: data', data);
         return this.angularDataService.saveDispositionManagerData(data, cleanup).pipe(map(result => result.body));
     }
 
@@ -431,12 +428,10 @@ export class NcDispositionService {
     }
 
     insertDisposition(data: NcDispositionManagerSaveRequestDto) {
-        $log.info('insertDisposition: data', data);
         return this.angularDataService.insertDisposition(data).pipe(map(result => result.body));
     }
 
     updateDispositionLine(data: NcDispositionManagerSaveRequestDto) {
-        $log.info('updateDispositionLine: data', data);
         return this.angularDataService.updateDispositionLine(data).pipe(map(result => result.body))
     }
 

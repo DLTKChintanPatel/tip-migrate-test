@@ -1,5 +1,4 @@
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Injectable } from '@angular/core';
@@ -143,19 +142,16 @@ export class TcDetailService {
     }
 
     checkLowerLevelRowInputs ( qryParms: TraceableConfigurationPickListRequestDTO ): Observable<LowerLevelRowValidationResponseDTO> {
-         $log.info('checkLowerLevelRowInputs()', qryParms);
       
         return this.angularDataService.checkLowerLevelRowInputs(qryParms).pipe(map(response => response.body));
     }
 
     checkTcLlDups(qryParms: TraceableConfigurationGetRequestDTO): Observable<UlLlDupCheckResponseDTO> {
-        $log.info( 'checkTcLlDups()', qryParms );
        
         return this.angularDataService.checkTcLlDups(qryParms).pipe(map(response => response.body));
     }
 
     validateLowerLevel(qryParms: ValidateLowerLevelRequestDTO): Observable<ValidateLowerLevelResponseDTO > {
-        $log.info( 'validateLowerLevel()', qryParms );
        return this.angularDataService.validateLowerLevel(qryParms).pipe(map(response => response.body));
     }
 
@@ -239,7 +235,6 @@ export class TcDetailService {
     }
 
     getLowerLevelGridColumns ( lang: Map<string, string>, userCanEdit?:any, domain?:any, isMassDataEntry?:any ) {
-        $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
@@ -1197,7 +1192,6 @@ export class TcDetailService {
     }
 
     getUpperLevelGridColumns ( lang: Map<string, string>, substPartRev, displayRStatus = false ) {
-        $log.info( "getUpperLevelGridColumns: " );
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'tcDetailGrid4',
@@ -1431,7 +1425,6 @@ export class TcDetailService {
     }
 
     getLowerLevelAuditGridColumns ( lang: Map<string, string> ) {
-        $log.info( "getLowerLevelAuditGridColumns: " );
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'tcDetailGrid35',
@@ -1919,9 +1912,6 @@ export class TcDetailService {
         }
         let tcLowerLevelListForResultList: TcLowerLevel[] = [];
         for ( let item of resultList ) {
-            if ( item.snUpperLevel.rstatus !== 'A' ) {
-                console.log( `HAS NON A R STATUS: ${JSON.stringify( item.snUpperLevel )}` );
-            }
             for ( let snLowerLevel of item.lowerConfigurationList ) {
                 let entry = {
                     "ulSerialNumber":        item.snUpperLevel.ulSerialNumber,
@@ -2203,7 +2193,6 @@ export class TcDetailService {
     }
 
     async rowUpdating(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): Promise<void> {
-        $log.info('rowUpdating:e', e);
         let skipLowerLevelValidation = true;
 
         if (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "") {
@@ -2624,7 +2613,6 @@ export class TcDetailService {
         let qryParms: ValidateLowerLevelRequestDTO = { "lowerConfigurationList": rows };
         qryParms = this.mergeWithCommonData(qryParms);
         let result = await firstValueFrom(this.validateLowerLevel(qryParms));
-        $log.info("validateLowerLevel", result);
 
         for (const row of result.llCheckRows) {
             shouldContinue = await this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope);

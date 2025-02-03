@@ -8,7 +8,6 @@ import lodash from 'lodash';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
 import { DataSegmentSupOverride } from "src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model";
 import { MaterialExpirSupOverride } from "src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model";
 import { SFEInstructionDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
@@ -118,7 +117,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         var self = this;
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
         this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (arg) => {
-            $log.info( "specificInstructions OPERATION_CHANGED" );
             let doNotResetBatch: boolean = lodash.get(arg, "payload.doNotResetBatch", false);
             self.getSpecificInstructions(doNotResetBatch);
             self.getOperationNotesData();
@@ -126,17 +124,14 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
 
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
-            $log.info( "specificInstructions OPERATION_CHANGED" );
             self.getSpecificInstructions();
         })
 
         this.subscribeToEventQueueService(this.domain, "LOAD_OPERATIONS", () => {
-            $log.info( "specificInstructions OPERATION_CHANGED" );
             self.getSpecificInstructions();
         })
 
         this.subscribeToEventQueueService(this.domain, "BATCH_NUMBER_UPDATE", () => {
-            $log.info( "Batch number changed" );
             self.customElementInstData = {};
             self.buildCustomDataInstElement();
             self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch);
@@ -231,7 +226,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || new Map();
         this.domain.currentSelectedBatchIndex = (doNotResetBatch && this.domain.currentSelectedBatchIndex) ? this.domain.currentSelectedBatchIndex : 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
             && this.domain.current.gridData[this.domain.current.recordIndex] &&
             (this.domain.current.gridData[this.domain.current.recordIndex].manufacturingPlanRequired != "T"
@@ -261,7 +255,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
             this.sfeInstructionsService.getSFEInstructionData( request )
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
                     }
@@ -1244,7 +1237,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
             }
         }
-        $log.info('customElementDataDTO', customElementDataDTO);
         return customElementDataDTO;
     }
 
@@ -1292,7 +1284,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 if (message) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         //this.customDataCaptureInstView = data.customElementsData;
                         this.customInstElementsDataFromDb = data.customElementsData;
@@ -1624,7 +1615,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "messageHandler":
@@ -1638,7 +1628,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
                 this.domain.fromSfeInstruction = false;
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
                 doLogout = false;
                 break;
             case "unloadHandler": {
@@ -1903,7 +1892,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
             }
         }
-        $log.info('customElementDataDTO', customElementDataDTO);
         return customElementDataDTO;
     }
 

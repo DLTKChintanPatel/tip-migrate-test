@@ -1,8 +1,6 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import {TraceableElementTransactionsService} from './traceableElementTransactions.service';
 import {TraceableElementTransactionsDomain} from './traceableElementTransactions.domain';
@@ -185,7 +183,6 @@ export class TraceableElementTransactions extends BaseComponentController implem
             "businessUnit": this.userData.businessUnit
         };
         this.traceableElementTransactionsService.getNcPwAdmin(params).subscribe(data => {
-            $log.info('get pwadmin: ', data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -211,7 +208,6 @@ export class TraceableElementTransactions extends BaseComponentController implem
     }
 
     saveDataToDb (isDeleting, isReactivating) {
-        $log.info( "saveDataToDb" );
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             if (this.domain.currentSelectedRecord) {
                 this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
@@ -246,7 +242,6 @@ export class TraceableElementTransactions extends BaseComponentController implem
                 //     return;
                 // }
                 this.traceableElementTransactionsService.updateDelTraceElemTransactions( params ).subscribe( data =>{
-                    $log.info( "saveDataToDb result: ", data );
                     if ( data.message ) {
                         if (data.message != "NO_CHANGES_MADE") {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
