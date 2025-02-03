@@ -73,7 +73,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     ngOnInit(): void {
         super.onInit();
-        $log.info("sfeList");
         this.hideSideBar();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.formattingConditions = [];
@@ -326,9 +325,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
-            $log.info("gridContainer: " + gridContainer);
 
             let lastSelectedRow: number;
             if (lodash.size(this.domain.current.gridData) > 0) {
@@ -475,7 +472,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             ));
         }
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            
             if (e.rowType == 'data') {
                 if (e.data.partIsOnHold == 'T' || (this.domain.showGroupOperationList && e.data.associatedToGroup)) {
                     $log.info('partIsOnHold', e);
@@ -486,7 +483,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         };
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
                     e.cellElement.classList.add('tip-purple-background');
