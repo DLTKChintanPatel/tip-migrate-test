@@ -42,7 +42,7 @@ import { NcAssocWorkOrder } from "src/sm_client/app/common/dataservice/dto/ncAss
 import { ValidatePartRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartRequestDTO.model";
 import { PartNumberValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberValidationResponseDTO.model";
 import lodash from "lodash";
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
@@ -117,6 +117,8 @@ import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/data
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { NcTypeListModal } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -241,19 +243,22 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.assetNumberFindForm.componentSetter(element);
     }
 
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
+        this.ncTypeListModal.componentSetter(element);
+    }
+
     @ViewChild('traceByLotGrid') traceByLotGrid: GridComponent;
     @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
     @ViewChild('associatedReceiversGrid') associatedReceiversGrid: GridComponent;
     @ViewChild('traceGrid') traceGrid: GridComponent;
     @ViewChild('assignGrid') assignGrid: GridComponent;
     @ViewChild('associatedWoListGrid') associatedWoListGrid: GridComponent;
-    @ViewChild('ncTypeUpdateListGrid') ncTypeUpdateListGrid: GridComponent;
     @ViewChild('ncSerialListGrid') ncSerialListGrid: GridComponent;
     @ViewChild('ncLetterListGrid') ncLetterListGrid: GridComponent;
     @ViewChild(TipTwoPaneFormComponent) tipTwoPaneForm: TipTwoPaneFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    ncTypeListGridHelper: GridHelper;
-    
+
     ncsn: number;
     goToApprovals: boolean;
     criticalView: TipQaUiElement[] = [];
@@ -265,7 +270,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
-    ncTypeUpdateListGridContainer: string = "ncTypeUpdateListGridContainer";
     traceGridContainer: string = "traceGridContainer";
     assignGridContainer: string = "assignGridContainer";
     traceByLotGridContainer: string = "traceByLotGridContainer";
@@ -523,7 +527,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     
     ngAfterViewInit(): void {
-        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
         this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
@@ -7186,41 +7189,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     openNcTypeChangeModal(): void {
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeUpdateListGridContainer, this.ncTypeUpdateListGrid, this.ncTypeListGridHelper);
-        this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.changeDocumentType();
-            }
-        };
-        let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = !isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC";
-
-        this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
-            .subscribe(data => {
-                $log.info( 'Received: ', data );
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    for (let i = 0; i < this.ncTypeListGridData.length; i++) {
-                        if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
-                            this.ncTypeListGridData.splice(i, 1);
-                            break;
-                        }
-                    }
-                    showModal('#NcTypeChange');
-                    // this.updateNcType = true;
-                }
-            } );
+        this.ncTypeListModal.loadComponent().then(element => {
+            element.showModal(!isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC", 
+                this.domain.isShopFloorNc ? "P" : "" );
+        });
     }
 
-    changeDocumentType(confirm?:boolean): void {
-        hideModal('#NcTypeChange');
-        if ( confirm ) {
-            let dataGrid = this.ncTypeUpdateListGrid.getGridInstance();
-            let selectedRows = dataGrid.getSelectedRowsData();
-            if (!listNullOrEmpty(selectedRows)) {
-                let ncType = selectedRows[0];
+    changeDocumentType(selectedRows: NcTypeRecResponseDTO[], confirm?:boolean): void {
+        if ( confirm && !listNullOrEmpty(selectedRows)) {
+                let ncType: NcTypeExtDTO = selectedRows[0];
                 this.domain.setNcType( ncType );
                 this.domain.ncTypeObject = ncType;
                 this.domain.ncTypeModified = true;
@@ -7231,13 +7208,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 super.setHeaderInfo(this.ncRecord);
                 this.dataModified();
                 this.loadUILayoutIdentification();
-            }
         } else {
             this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.changeDocumentType(true);
+                        this.changeDocumentType(selectedRows, true);
                     } 
                 });
         }

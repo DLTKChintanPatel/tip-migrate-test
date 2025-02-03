@@ -84,6 +84,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } fr
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
+import { NcTypeListModal } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -100,7 +102,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
     @ViewChild('llBomListGrid') llBomListGrid: GridComponent;
-    @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
     @ViewChild('standardDispoGrid') standardDispoGrid: GridComponent;
     @ViewChild('traceGrid') traceGrid: GridComponent;
@@ -111,7 +112,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
     @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
 	llBomListGridHelper: GridHelper;
-	ncTypeListGridHelper: GridHelper;
 	popUp75PnGridHelper: GridHelper;
 	ncTraceableHistoryGridHelper: GridHelper;
     @ViewChild("standardDispoAttach") standardDispoAttach: TipAttachmentBarComponent;
@@ -146,6 +146,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.loginIdFindForm.componentSetter(element);
     }
 
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
+        this.ncTypeListModal.componentSetter(element);
+    }
+
 	stateName: string;
     stateParams: StateParams;
 	screenPermNew: boolean;
@@ -155,7 +160,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	screenPermWd: boolean;
 	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
 	llBomListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-	ncTypeListGridContainerFailChain: string = "ncTypeListGridContainerFailChain";
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
 	serialAssignGridContainer: string = 'serialAssignGridContainer';
 	traceGridContainer: string = 'traceGridContainer';
@@ -432,7 +436,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	}
 
 	ngAfterViewInit(): void {
-		this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeListGridContainerFailChain, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
 		this.llBomListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
 		this.popUp75PnGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.popUp75PnContainer, this.popUp75PnGenericName, this.popUp75PnGrid.getGridInstance());
 		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid.getGridInstance());
@@ -2260,41 +2263,22 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal(): void {
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainerFailChain, this.ncTypeListGrid, this.ncTypeListGridHelper);
-        this.ncTypeListGridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
-                this.createChildNc();
-            }
-        };
-        let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "NC";
-
-        this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
-            .subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    showModal('#NcTypeList');
-                }
-            });
+        this.ncTypeListModal.loadComponent().then((element) => {
+            element.showModal("NC", this.domain.isShopFloorNc ? "P" : "");
+        });
     }
 
-    createChildNc(): void {
+    createChildNc(selectedRows: NcTypeRecResponseDTO[]): void {
         $log.info('Submit NC type');
-        let dataGrid = this.ncTypeListGrid.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
         let pass = true;
 
         if (!listNullOrEmpty(selectedRows)) {
             if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
                 this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
             }
-            let ncType = selectedRows[0];
+            let ncType: NcTypeExtDTO = selectedRows[0];
             this.domain.setSelectedListRow(null);
             this.domain.clear();
-            hideModal('#NcTypeList');
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
