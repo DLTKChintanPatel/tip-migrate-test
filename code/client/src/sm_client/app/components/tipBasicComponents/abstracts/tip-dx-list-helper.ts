@@ -97,7 +97,6 @@ export class TipDxListHelper {
                     return !objectIsEmpty(predefinedState) 
                         ? Promise.resolve(predefinedState) 
                         : this.getGridLayout().then((state) => {
-                            //state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
                             state.pageSize = state.pageSize != null ? state.pageSize : 20;  // Default pageSize
                             return state;
                         });
@@ -106,7 +105,6 @@ export class TipDxListHelper {
                         ? Promise.resolve(predefinedState) 
                         : this.getGridLayout().then((state)=> {
                             state.selectedRowKeys = [];
-                            // state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
                             state.pageSize = state.pageSize != null ? state.pageSize : 20;  // Default pageSize
                             return state;
                         });
@@ -114,9 +112,6 @@ export class TipDxListHelper {
             },
             "customSave": (e) => {
                 e.pageSize = e.pageSize != null ? e.pageSize : 20;  
-
-				//sessionStorage.setItem(this.genericConfigName, JSON.stringify(e));
-
                 return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
             }
         };
