@@ -11,7 +11,6 @@ import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
 import { ExtendedNonconform, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcActionHistoryService } from "./ncActionHistory.service";
-import $log from 'hlog';
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
@@ -143,7 +142,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let self = this;
             var keys = e.component.getSelectedRowKeys();
@@ -154,7 +152,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.isNcUpdating) {
                 let params = {
                     "mtsn":         e.data.agingMtsn,
@@ -164,7 +161,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (this.domain.isNcUpdating) {
                 let visibleRows = e.component.getVisibleRows();
                 let index = visibleRows.findIndex(row => row.data.ncAgingPk == this.selectedActionHistory.ncAgingPk);
@@ -174,7 +170,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onEditorPreparing', e);
             // if (e.dataField) {
             if (e.event.key == 'ArrowUp' || e.event.key == 'ArrowDown') {
                 let selKey = e.component.getSelectedRowKeys();
@@ -214,7 +209,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -228,7 +222,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                         break;
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
                             || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
@@ -244,7 +237,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0) {
                         super.unlockNc(this.domain.selectedListRow.ncsn, true);
