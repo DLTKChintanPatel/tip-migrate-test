@@ -892,8 +892,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.onRowClick = (e) => {
             e.component.selectRows([e.key], e.component.getSelectedRowKeys().length > 1);
         };
-        gridConfig.onInitNewRow = (e) => {
-        };
         gridConfig.onRowPrepared = (e) => {
             if (e.rowType == "data") {
                 if (this.domain.stepsToColor) {
@@ -6613,8 +6611,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getShopToolsGridConfig(): TipGridConfig<SFEToolUsageDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.shopToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.shopFloorExecutionService.getShopDataCollectionGridColumns(this.vari[0]);
-        gridConfig.onRowClick = (e) => {
-        };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -8677,8 +8673,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig['height'] = 350;
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
-        gridConfig.onContentReady = (e) => {
-        };
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
                 if (e.dataField == "measure") {

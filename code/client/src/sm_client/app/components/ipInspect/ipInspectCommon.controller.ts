@@ -4,6 +4,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import {IpInspectDomain} from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
+import $log from 'hlog';
 import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     dateToFrmtDateDetailed,
@@ -51,7 +52,6 @@ import { LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/
 import { PartCriticalityFindFormEvent } from "../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { GProcessCodeResponseDTO } from "../../common/dataservice/dto/gProcessCodeResponseDTO.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
 import { populateCustomerName } from "../../utils/customerUtils";
 
@@ -2043,10 +2043,6 @@ export class IpInspectCommonController extends BaseComponentController {
                         if (uiLayoutObj.criticalView) {
                             this.createView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.createView, allSavedElements, allDefaultElements);
                         }
-                    }
-                } else {
-                    // this.defaultUiFields();
-                    if ( result && result.message ) {
                     }
                 }
                 this.finalizeCreateUILayout(from);
@@ -4089,6 +4085,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 measurementPass = dateCapture ? true : false;
                 break;
             default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
     }

@@ -2121,8 +2121,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-        };
         return gridConfig;
     }
 

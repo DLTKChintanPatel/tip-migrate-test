@@ -285,8 +285,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onSelectionChanged = (e) => {
-        };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedRowData = e.data;
@@ -590,8 +588,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
-        };
-        gridConfig.onSelectionChanged = (e) => {
         };
         gridConfig.export = {
             "enabled": false

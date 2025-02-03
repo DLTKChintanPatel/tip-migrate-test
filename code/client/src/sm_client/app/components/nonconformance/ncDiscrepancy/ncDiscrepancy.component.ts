@@ -20,6 +20,7 @@ import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMList
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import $log from 'hlog';
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
@@ -3039,9 +3040,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
                     }
-                } else {
-                    if (result && result.message) {
-                    }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
@@ -3281,8 +3279,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.height = 300;
         gridConfig.scrolling = {
             "mode": "virtual"
-        };
-        gridConfig.onSelectionChanged = (e) => {
         };
         return gridConfig;
     }
@@ -3694,8 +3690,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.setData(e.data);
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-        };
         gridConfig.export = {
             "enabled": false
         };
@@ -4007,8 +4001,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             } else {
                 this.disableDeleteButton = false;
             }
-        };
-        gridConfig.onRowClick = (e) => {
         };
 
         gridConfig.onCellClick = (e) => {
@@ -4570,10 +4562,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-        };
-        gridConfig.onSelectionChanged = (e) => {
-        };
-        gridConfig.onRowClick = (e) => {
         };
         gridConfig.onKeyDown = (e) => {
             switch (e.event.key) {
@@ -5587,6 +5575,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
+                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -5604,6 +5593,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
+                    $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
                     return false;
             }
         } else {

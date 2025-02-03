@@ -509,8 +509,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             });
             
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-        };
         gridConfig.onRowPrepared = (e) => {
             if (e.rowType === 'data' && e.data.isConfigComplete === 'T') {
                 e.rowElement.classList.add('disabled-row');
@@ -747,12 +745,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 break;
         }
         return doLogout;
-    }
-
-    clickAddLower () {
-    }
-
-    clickDeleteLower () {
     }
 
     changeSelectedRow () {

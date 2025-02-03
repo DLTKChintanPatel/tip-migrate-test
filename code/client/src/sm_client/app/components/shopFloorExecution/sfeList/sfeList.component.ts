@@ -444,9 +444,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         };
 
-        gridConfig.onInitNewRow = (e) => {
-        };
-
         let gridHelper: GridHelper = this.getGridHelperBasedOnQueryType(queryType);
 
         gridConfig.stateStoring = gridHelper.initGridStateStoring();

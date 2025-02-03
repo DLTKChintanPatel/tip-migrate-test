@@ -1223,9 +1223,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
                     }
-                } else {
-                    if (result && result.message) {
-                    }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.NCDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
@@ -1448,8 +1445,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
-        };
-        gridConfig.onSelectionChanged = (e) => {
         };
         gridConfig.export = {
             "enabled": false

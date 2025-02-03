@@ -1737,8 +1737,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     getShopToolsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.shopToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.traceableElementTransactionsFormViewService.getShopDataCollectionGridColumns(this.vari[0]);
-        gridConfig.onRowClick = (e) => {
-        };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
