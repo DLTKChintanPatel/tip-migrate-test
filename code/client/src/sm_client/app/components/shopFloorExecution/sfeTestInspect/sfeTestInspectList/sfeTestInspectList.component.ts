@@ -1,6 +1,4 @@
-// LINT_TAG 5F25E861B9A3CA60A5FCF695C7252A288A7A3652A7CDB1EE7A4CC8D78B16B3B4
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
@@ -12,10 +10,6 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TestInspectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { SaveDataClockOnClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDataClockOnClockOffRequestDTO.model';
-import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
-import { UpdateWorkOrderOperationStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TestInspectDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -82,7 +76,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         
         this.activate();
         this.subscribeToEventQueueService(this.domain,'OPERATION_CHANGED',  ()  =>{
-            $log.info( "sfeTestInspectList OPERATION_CHANGED" );
             this.operationSetup();
             this.activate();
         } );
@@ -121,7 +114,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         super.activate();
         this.getGridAndData()
             .then(hasMoreThanOne => {
-                $log.info('TestInspectListController', hasMoreThanOne);
             });
     }
 
@@ -137,10 +129,8 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
             "pageSize": 10
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -165,7 +155,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
             };
             return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms))
                 .then(data => {
-                    $log.info('Received: ', data);
                     this.results = data;
                     this.sfeTestInspectionGridData = data.testInspectList;
                     this.selectedPartNumber = data.partNumber;
@@ -224,7 +213,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     createTestInspect(): void {
         let parms = {};
-        $log.info('navToTestInspectDetail');
         this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
     }
 

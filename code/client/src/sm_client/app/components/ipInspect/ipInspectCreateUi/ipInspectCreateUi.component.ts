@@ -1,6 +1,4 @@
-// LINT_TAG B7C581DABC13FEFC3C35BE7DD11F1ED33A21370AFD5565F0D222109F220C148C
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -14,7 +12,6 @@ import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
 import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipZoomMemoFormComponent} from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
@@ -89,7 +86,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
     }
 
     initUISortingOptions () {
-        $log.info( "initUISortingOptions" );
         this.sortableOptionsAdminDrawer = {
             "stop": () => {
                 this.updateIpType(this);
@@ -151,7 +147,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     if ( result && lodash.isString( result.layoutObject ) ) {
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
-                            $log.info( "Loading custom layout from server" );
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                             let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
@@ -162,9 +157,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                             }
                         }
                     } else {
-                        $log.info( "using default UI Layout for screen:" + params.screenName );
                         if ( result && result.message ) {
-                            $log.warn( "Error from server on uiLoad: ", result.message );
                         }
                     }
 
@@ -945,7 +938,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;

@@ -1,6 +1,4 @@
-// LINT_TAG 1A3E6E1EBF5541D1503816CA23906238B8C3274BEDD6FBA9ED95BE26C54C1BEA
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewChecked, AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -438,7 +436,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
             return this.getInspectionData().then( data => {
-                $log.info( "getData: ", data );
                 this.traceableRecord = ( this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is traceable
                 if ( this.traceableRecord ) {
                     for ( let i = 0; i < this.domain.inspectDetails.serialList.length; i++ ) {
@@ -500,7 +497,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = e.component;
             var lastSelectedRow = !isObjectNullOrEmpty(this.ipResultTransRow)? this.ipResultTransRow: null;
@@ -546,7 +542,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.updateUidEnabled();
         };
         gridConfig.onRowUpdated = (e) => {
-            $log.info("onRowUpdated", e);
             this.setHasChanged();
         };
 
@@ -557,7 +552,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipInspectResultNonTraceGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipInspectResultService.getIpResultLinkedNcGridColumns( lang );
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
@@ -601,7 +595,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -612,7 +605,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.BOMPartRevRowSelectedData = e.data;
                 if ( this.multipleTCBom ) {
@@ -1171,7 +1163,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     AcceptAllTraceable () {
-        $log.info( "AcceptAllTraceable" );
         for(let ipInspectResult of this.ipInspectResultGridData) {
             if (ipInspectResult.mrpStatus == "O") {
                 let qty = ipInspectResult.quantity;
@@ -1185,7 +1176,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     AcceptAllNonTraceable() {
-        $log.info( "AcceptAllNonTraceable" );
         this.quantities = {
             "openQuantity":       0,
             "qtyAcceptedChanged": 0,
@@ -1212,7 +1202,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     completionsClick(ignoreRequiredToolValidation?, ignorePassFailValidation?) {
-        $log.info("completionsClick openQuantity: ", this.quantities.openQuantity);
 
         // SFE Action Item validation
         if (this.domain.isShopFloorIP && !this.ignoreActionItemValidationWhenCompleting) {
@@ -1455,7 +1444,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     completionValidations (fromCreateNc?) {
-        $log.info( "completionValidations" );
         var ok = true;
         this.warningMessage = "";
 
@@ -1551,7 +1539,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     checkOpenUnlinkedNc() {
-        $log.info("checkOpenUnlinkedNc", this.inspectionData.ipTypeObj.checkForOpenNc);
 
         let params = {
             "workOrder":    this.inspectionData.ipRec.workOrder,
@@ -1604,13 +1591,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     continueWithOpenUnlinkedNc () {
-        $log.info( "continueWithOpenNc" );
         hideModal(this.ipWarningMessageResult.nativeElement);
         this.checkOpenNc();
     }
 
     checkOpenNc () {
-        $log.info( "checkOpenNc", this.inspectionData.ipTypeObj.checkForOpenNc );
         //Check for open Nc's
 
         let serialList = [];
@@ -1625,7 +1610,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ||
             this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
             this.ipInspectResultService.getNonconformList( params ).subscribe( data => {
-                $log.info( "result getNonconformList: ", data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage( data.message );
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1713,7 +1697,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     continueWithOpenNc () {
-        $log.info( "continueWithOpenNc" );
         hideModal(this.ipWarningMessageResult.nativeElement);
         this.inspectionCompletion();
     }
@@ -2044,7 +2027,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
 
         this.ipInspectResultService.ipInspectionSave( params ).subscribe( data => {
-            console.log( "saveCompletion", data );
             if ( data.message ) {
                 this.handleValidationErrors( data.message );
                 showModal(this.ipWarningMessageResult.nativeElement);
@@ -2108,7 +2090,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     getFinalClockState() {
         let self = this;
         this.clockStatePromise = this.ipInspectResultService.getSfeClockState().subscribe(data => {
-            $log.info('getClockState: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2405,7 +2386,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
 
         this.ipInspectResultService.ipInspectionSave( params ).subscribe( data => {
-            console.log( "saveCompletion", data );
             if ( data.message ) {
                 this.handleValidationErrors( data.message );
                 showModal(this.ipWarningMessageResult.nativeElement);
@@ -2621,7 +2601,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     promptForNcCreation ( saveMode ) {
-        $log.info( 'IpInspectionDetailController::promptForNcCreation()' );
         this.createNcPromptGridConfiguration = this.getCreateNcPromptGridConfiguration();
         this.saveMode = saveMode;
         showModal(this.createNcPrompt.nativeElement);
@@ -2766,7 +2745,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         gridConfig.height = 400;
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             this.hasSelected = e.selectedRowsData.length > 0;
             this.selectAllRelated( e );
         };
@@ -2897,7 +2875,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var dataGrid = e.component;
             var keys = dataGrid.getSelectedRowKeys();
@@ -2906,7 +2883,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
@@ -2935,15 +2911,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.selectedNcType = ncTypes[0];
             }
         }
-        $log.info( 'Create NC Onclick' );
         let selectedKeys = [];
         if ( this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1 ) {
             selectedKeys = this.criteriaSelectGridData;
         } else {
             selectedKeys = this.selectCriteriaGrid.getGridInstance().getSelectedRowKeys();
         }
-
-        $log.info( 'Selected key row: ', selectedKeys );
         if ( selectedKeys.length > 0 ) {
             //Get the rest of the criteria rows from the serial key.
             this.selectedCriteria = [];
@@ -2974,7 +2947,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.allCriteriaUsed = this.criteriaSelectGridData.every( row => {
                 return row.consumed === true;
             } );
-            $log.info( 'All criteria used? ', this.allCriteriaUsed );
             this.generateNC();
         }
     }
@@ -2986,7 +2958,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.selectedNcType = ncTypes[0];
             }
         }
-        $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
         let prevCrit = {};
         var uniqueCriteriaList: ExtendedInspectionCriteriaDTO[] = [];
@@ -3015,8 +2986,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 uniqueCriteriaList.push( row );
             }
         } );
-
-        $log.info( 'GenerateNC, unique Criteria selected: ', uniqueCriteriaList );
         if ( this.inspectionData.ipTypeObj.critInstToNc === 'T' ) {
             let insturctionsListRequest: any = {};
             insturctionsListRequest.instructions = [];
@@ -3336,10 +3305,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.inspectionQty = 0;
         this.ncQty = 0;
         if ( nonconformanceListDto && nonconformanceListDto.lotQty ) {
-            $log.info( "using Lot Qty from IP record." );
             this.lotQty = nonconformanceListDto.lotQty;
             if ( nonconformanceListDto.ncQty ) {
-                $log.info( "using NC Qty from IP record." );
                 this.ncQty = nonconformanceListDto.ncQty;
             }
         }
@@ -3349,7 +3316,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     createNonSNNCFromIP () {
-        $log.info( 'Create NC Onclick' );
         let errorMessage = "";
         if ( this.inspectionQty < 1 ) {
             errorMessage = errorMessage.concat( "Inspection Quantity must be greater than zero. \n" );
@@ -3784,7 +3750,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     createConfig ( useTraceableBomConfirmed? ) {
-        $log.info( "createConfig" );
         //Ask user to use traceable config BOM
         if ( !useTraceableBomConfirmed ) {
             if ( this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T' ) {
@@ -3948,7 +3913,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     getSnSetup () {
         return this.ipInspectResultService.getSnSetup().subscribe( data => {
-            $log.info( 'getSnSetup: ', data );
             let message = data.message;
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -3968,7 +3932,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         return this.ipInspectResultService.getSnPwAdmin( params )
             .subscribe( data => {
-                $log.info( 'getSnPwAdmin: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -4015,7 +3978,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     resetToOrig () {
-        $log.info( "resetToOrig" );
         this.setFlagChange( false );
         this.unlockIP( false );
         this.getData();
@@ -4114,11 +4076,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             this.traceableHistoryListGrid.getGridInstance().option( 'selection.mode', 'single' );
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (e.component.getSelectedRowsData() && e.component.getSelectedRowsData()[0]) {
                 this.selectTraceHistRow = e.component.getSelectedRowsData()[0];
                 this.traceHistoryAttachSettings.attachmentGrp = this.selectTraceHistRow.attachmentGrp;
@@ -4126,7 +4086,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
         };
         return gridConfig;
     }

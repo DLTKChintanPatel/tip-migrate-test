@@ -1,10 +1,8 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TraceableElementTransactionsFormViewService } from './traceableElementTransactionsFormView.service';
 import { TraceableElementTransactionsDomain } from '../traceableElementTransactions.domain';
-import $log from 'hlog';
 import { StateParams } from "@uirouter/core";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -360,7 +358,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         };
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("traceableElementTransactionsFormView tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if (lodash.isUndefined(doLogout)) {
@@ -417,11 +414,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -623,7 +618,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onRowClick = ( e ) => {
@@ -1480,7 +1474,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     showModal('#sfeInstWarningMess');
                 } else {
-                    $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         // this.customDataCaptureInstView = data.customElementsData;
                         if (data.assetCustomData && data.assetCustomData.length > 0) {
@@ -1720,7 +1713,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
             this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params)
                 .subscribe(data => {
-                    $log.info('get shopTools Data: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1746,7 +1738,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         let gridConfig = GridComponent.getGridDefaultConfig(this.shopToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.traceableElementTransactionsFormViewService.getShopDataCollectionGridColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1816,7 +1807,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "stepOrderSub":    this.record.stepOrderSub ? this.record.stepOrderSub : null,
             "gtMasterUsagePk": 0
         };
-        $log.info('New Tool entered. ', newTool);
         //Save to database
         return this.saveTool(newTool).pipe(map(result => {
             if (result.sfeToolUsageDTO) {

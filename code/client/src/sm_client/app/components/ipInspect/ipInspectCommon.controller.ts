@@ -4,7 +4,6 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import {IpInspectDomain} from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
-import $log from 'hlog';
 import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     dateToFrmtDateDetailed,
@@ -145,7 +144,6 @@ export class IpInspectCommonController extends BaseComponentController {
 
 
     activate () {
-        $log.info( "IpInspectStateController activate" );
         super.activate();
     }
 
@@ -171,7 +169,6 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     setConditionalAttributes ( rec, luobj ) {
-        $log.info( "setConditionalAttributes", this.myType );
         let item;
 
         if ( this.myType ) {
@@ -846,7 +843,6 @@ export class IpInspectCommonController extends BaseComponentController {
             });
             return false;
         } else {
-            $log.info( "showNextWarn-save: ", this.domain.ipDto );
             if (isFromIpIdent) {
                 this.domain.dispatchEvent('IP_RECORD_SAVE');
             } else {
@@ -872,7 +868,6 @@ export class IpInspectCommonController extends BaseComponentController {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.YESNO);
             return false;
         } else {
-            $log.info( "showNextWarn-save: ", this.domain.ipDto );
             this.saveFunc();
             return true;
         }
@@ -978,7 +973,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 params.ipsn = this.domain.ipsn;
             }
             return this.getIPInspectDTO(params).then(data => {
-                $log.info( "getInspectionData: ", data );
                 if ( data.message ) {
                     this.setIpInspectMessage( this.getVariMessage( data.message ) );
                     this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -1034,7 +1028,6 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     cleanup ( eventType?, transitionInfo? ) {
-        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "messageHandler":
@@ -1060,7 +1053,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
                 super.cleanup();
                 let goingTo = transitionInfo.goingToState;
-                $log.info( "goingtostate=", goingTo );
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
                     if(!this.domain.wasRecordLockedByOther) {
                         this.domain.wasRecordLockedByOther = this.domain.lockedByOther;
@@ -1294,7 +1286,6 @@ export class IpInspectCommonController extends BaseComponentController {
             this.dateCode = null;
             this.lotCode = null;
             this.heatCode = null;
-            $log.info( "defaultTraceable: ", this.ipTraceGridData );
             let dataGrid = this.domain.ipTraceGrid.getGridInstance();
             dataGrid.refresh();
         }
@@ -1340,7 +1331,6 @@ export class IpInspectCommonController extends BaseComponentController {
             if ( this.isSerialized() ) {
                 this.newRec.lotQty = this.domain.ipDto.serialList.length;
             }
-            $log.info( "serialList: ", this.domain.ipDto.serialList );
             hideModal(this.domain.ipTraceabilityModal.nativeElement);
             if (this.workOrderLotInteg) {
                 this.workOrderLotInteg = false;
@@ -1443,14 +1433,12 @@ export class IpInspectCommonController extends BaseComponentController {
         if ( this.displayIPInspectList ) {
             let prom = firstValueFrom(this.ipInspectService.getIPInspectListForPartNumber(partNumber)).then(data => {
                 this.ipInspectGridData = data.records;
-                $log.info("ipInspectGridData", this.ipInspectGridData);
             });
             promises.push(prom);
         }
         if ( this.displayNCList ) {
             let prom = firstValueFrom(this.ipInspectService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus, serialList)).then( data => {
                 this.ncGridData = data.nonconformanceList;
-                $log.info("ncGridData", this.ncGridData);
             });
             promises.push(prom);
         }
@@ -1506,7 +1494,6 @@ export class IpInspectCommonController extends BaseComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
         };
         return gridConfig;
     }
@@ -1631,7 +1618,6 @@ export class IpInspectCommonController extends BaseComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
         };
         return gridConfig;
     }
@@ -1666,7 +1652,6 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.angularDataService.addMRUEntry('ipTypeMRU', this.domain.ipDto.ipRec.typeCode);
                     }
                     this.createIpRecord( this.domain.ipDto ).then( data =>{
-                        $log.info( "saveNewIpRecord: ", data );
                         if ( data.message ) {
                             if ( data.message == "EXISTING_IP_AVAILABLE_TO_OPEN" ) {
                                 //AutoCreation of IP from external system
@@ -1880,7 +1865,6 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     headerText () {
-        $log.info( "headerText", this.newRec.iptype );
         switch ( this.newRec.iptype ) {
             case 'F':
                 this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
@@ -1897,7 +1881,6 @@ export class IpInspectCommonController extends BaseComponentController {
             default:
                 this.banner = "";
         }
-        $log.info( "headerText", this.banner );
     }
     clickWarningNo () {
         switch ( this.ynSelect ) {
@@ -1991,7 +1974,6 @@ export class IpInspectCommonController extends BaseComponentController {
 
     getClockState () {
         this.clockStatePromise = this.ipInspectService.getSfeClockState().subscribe( data => {
-            $log.info( 'getClockState: ', data );
             if ( data.message ) {
                 let ipInspectMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2056,7 +2038,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 if ( result && lodash.isString( result.layoutObject ) ) {
                     let uiLayoutObj = JSON.parse( result.layoutObject );
                     if ( uiLayoutObj ) {
-                        $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.createView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -2065,9 +2046,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     }
                 } else {
                     // this.defaultUiFields();
-                    $log.info( "using default UI Layout for screen:" + params.screenName );
                     if ( result && result.message ) {
-                        $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
                 this.finalizeCreateUILayout(from);
@@ -2731,7 +2710,6 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     async faiCheckAdjust() {
-        $log.info( "faiCheckAdjust" );
         let ipType = this.getIPType( this.newRec.typeCode );
         if ( ipType && ipType.firstReceipt && ipType.firstReceipt == 'T' && (this.domain.operation ? this.domain.operation.useForFaiProcessing === 'T' : true )) {
             if ( !ipType ) {
@@ -2747,10 +2725,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 "businessUnit":  this.userData.businessUnit,
                 "typeCode":      this.newRec.typeCode
             };
-            $log.info( "Get fai ip records if any" );
             if (ipparam.partNumber) {
                 let data = await firstValueFrom(this.ipInspectService.findFaiIpRecords( ipparam ));
-                $log.info( "faiFindIpRecords data: ", data );
                 this.faiRecs = data.faiDetailList ? data.faiDetailList : [];
                 let fai_complete = false;
                 let fai_reinspect = false;
@@ -2954,7 +2930,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
            let data = await firstValueFrom(this.ipInspectService.getItemMaster(params));
-            $log.info ( "part data: ", data );
             if ( data.message ) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.domain.part = null;
@@ -3200,7 +3175,6 @@ export class IpInspectCommonController extends BaseComponentController {
 
     twoPaneDone () {
         // TODO?
-        $log.info( this.domain.assigned );
         switch ( this.getTpTrans() ) {
             case "ipCreate":
             default:
@@ -3217,7 +3191,6 @@ export class IpInspectCommonController extends BaseComponentController {
         };
 
         this.ipInspectService.getSerialDispositionFail( params ).subscribe( data => {
-            $log.info( "twoPaneDone results: ", data );
             if ( data.serialList && data.serialList.length > 0 ) {
                 let str = this.vari[0].NO_USE_SERIALS;
                 this.setIpInspectMessage( str.replace( "%1%", data.serialList ) );
@@ -3253,7 +3226,6 @@ export class IpInspectCommonController extends BaseComponentController {
         this.tpTrans = val;
     }
     async getSerialNums() {
-        $log.info( "getSerialNums" );
 
         if (this.domain.assigned && this.domain.assigned.length > 0) {
             return;
@@ -3275,7 +3247,6 @@ export class IpInspectCommonController extends BaseComponentController {
         };
 
         let data = await firstValueFrom(this.ipInspectService.getWorkOrderSerialList( params ));
-        $log.info( "serialNum: ", data );
         if ( data.message ) {
             if (this.newRec.workOrder) {
                 await this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3567,7 +3538,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             opProm = firstValueFrom(this.ipInspectService.getOperation ( oparm )).then( data => {
-                $log.info ( "op data: ", data );
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         setTimeout(() => {
@@ -3593,7 +3563,6 @@ export class IpInspectCommonController extends BaseComponentController {
 
         if ( opProm ) {
             opProm.then ( data => {
-                $log.info ( "data", data );
                 this.faiCheckAdjust();
             } );
         } else {
@@ -4120,7 +4089,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 measurementPass = dateCapture ? true : false;
                 break;
             default:
-                $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
     }

@@ -1,7 +1,4 @@
-// LINT_TAG 59EB727E5B8392F57108D0E73EC3641605223809A348EC3BDA9E811D3990BC82
 'use strict';
-import $log from 'hlog';
-
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MassEntryDataService } from './tcMassDataEntry.service';
@@ -117,7 +114,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
         this.applyMenuItemAccess();
         this.tcLowerLevelListCanEdit = this.userCanEditLower;
-        $log.info( "this.domain.massEntryLowerLevelListCanEdit: ", this.tcLowerLevelListCanEdit );
 
         this.defaultUiFields();
 
@@ -514,7 +510,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowPrepared = (e) => {
             if (e.rowType === 'data' && e.data.isConfigComplete === 'T') {
@@ -647,7 +642,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             "ulPartNumber":     this.snUpperLevelFilter.ulPartNumber ? this.snUpperLevelFilter.ulPartNumber : null
         };
         this.tcMassDataEntryService.filterTraceableConfiguration(params).subscribe(data => {
-            $log.info("getthis.domain.massEntryLowerLevelList: ", data);
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -658,9 +652,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     this.domain.massEntryLowerLevelList.pop();
                 }
                 for (let item of data.itemList) {
-                    if (item.snUpperLevel.rstatus !== 'A') {
-                        console.log(`HAS NON A R STATUS: ${JSON.stringify(item.snUpperLevel)}`);
-                    }
                     for (let snLowerLevel of item.lowerConfigurationList) {
                         let entry = {
                             "ulSerialNumber":   item.snUpperLevel.ulSerialNumber,
@@ -734,7 +725,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     cleanup ( eventType ) {
-        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -760,11 +750,9 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     clickAddLower () {
-        $log.info( "clickAddLower" );
     }
 
     clickDeleteLower () {
-        $log.info( "clickDeleteLower" );
     }
 
     changeSelectedRow () {

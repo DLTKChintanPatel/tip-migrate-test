@@ -1,6 +1,5 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
@@ -37,7 +36,6 @@ export class MassEntryDataService {
     }
 
     getLowerLevelGridColumns ( lang: Map<string, string> , userCanEdit, domain ) {
-        $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'tcMassDataEntryGrid1',
