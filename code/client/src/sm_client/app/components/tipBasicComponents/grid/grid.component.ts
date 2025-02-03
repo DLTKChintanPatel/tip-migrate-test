@@ -349,20 +349,26 @@ export class GridComponent implements OnInit, OnChanges {
 		this.updateGridCurrentStateMetaData(dataGrid);
 		
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
+			this.refreshGridToolBarOnLoad(e);
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
-				this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
 				this.currentGridState.listQueryInitiated = false;
-				
+				this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
 				setTimeout(() => {
 					const selectedRowKeys = this.currentGridState.allSelectedRows.map(row => row.rowKey);
+
+					const currentPageSelectedKeys = selectedRowKeys.filter(rowKey => 
+						this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow => 
+							pageRow[this.currentGridState.rowKey ?? 'defaultKey'] === rowKey
+						)
+					);
 					
 					if (selectedRowKeys.length < 1) {
 						selectedRowKeys.push(this.currentGridState.selectedHeaderRow.rowKey);
-						this.shouldTriggerGridSelectionChange = false;
-						this.selectGridCurrentPageRowsByKey(selectedRowKeys, false, false, false);
-					}			
+					}	
+					this.shouldTriggerGridSelectionChange = false;
+					this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, true, false, false);
 				}, 1000);
 			}
 		} else if (this.currentGridState.listQueryInitiated) {
@@ -375,6 +381,16 @@ export class GridComponent implements OnInit, OnChanges {
 				}, 20);
 			} else {				
 				e.component.pageIndex(0);
+			}
+		} else if (!this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 1) {
+			const selectedRowKeys = this.currentGridState.allSelectedRows.map(row => row.rowKey);
+			const currentPageSelectedKeys = selectedRowKeys.filter(rowKey => 
+				this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow => 
+					pageRow[this.currentGridState.rowKey ?? 'defaultKey'] === rowKey
+				)
+			);
+			if (currentPageSelectedKeys.length > 0) {
+				this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, true, false, false);
 			}
 		}	   
 	}
@@ -408,7 +424,7 @@ export class GridComponent implements OnInit, OnChanges {
 		
 		e.component.option('pager.infoText', this.getGridFooterInfoText(e.selectedRowKeys.length));
 
-		if (!this.shouldTriggerGridSelectionChange || this.currentGridState.shouldUpdateSelectionOnNextLoad) {
+		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
 			return;
 		}
@@ -440,40 +456,59 @@ export class GridComponent implements OnInit, OnChanges {
 	handleGridRowSelection(rowKeys: any[]): void {
 		const { currentPageIndex, allSelectedRows } = this.currentGridState;
 
-		allSelectedRows.push(...rowKeys.map(key => {
-			const rowIndex = this.getRowIndexesByRowKeys([key])[0];
-			return { 
-				rowKey: key, 
-				pageIndex: currentPageIndex, 
-				rowIndex: rowIndex,
-				rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
-			};
-		}));
+		rowKeys.forEach(key => {
+			// Check if the row with this key already exists in allSelectedRows
+			const exists = allSelectedRows.some(selectedRow => selectedRow.rowKey == key);
+	
+			if (!exists) {
+					const rowIndex = this.getRowIndexesByRowKeys([key])[0];
+					allSelectedRows.push({ 
+					rowKey: key, 
+					pageIndex: currentPageIndex, 
+					rowIndex: rowIndex,
+					rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
+            	});
+			}
+		});
 
-		const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
-		this.updateHeaderRowSelection(lastSelectedRow, false);
+		this.currentGridState.allSelectedRows = allSelectedRows;
+		
+		if(this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 0) {
+			const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
+		    this.updateHeaderRowSelection(lastSelectedRow, false);
+		}			
 	}
 
 	selectGridCurrentPageRowsByKey(selectedRowKeys: any[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, shouldUpdateHeader?: boolean): void {
-		this.getGridInstance().selectRows(selectedRowKeys, keepPreviousSelections);
+		const grid = this.getGridInstance();
+		grid.selectRows(selectedRowKeys, keepPreviousSelections);
+		
 		let { currentPageIndex, allSelectedRows } = this.currentGridState;
 
 		if (!keepPreviousSelections) {
 			allSelectedRows = [];
-		}	
+		}
 
-		allSelectedRows.push(...selectedRowKeys.map(key => {
-			const rowIndex = this.getRowIndexesByRowKeys([key])[0];
-			return { rowKey: key, 
-				pageIndex: currentPageIndex, 
-				rowIndex: rowIndex,
-				rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
-			};
-		}));
-
-		if (shouldUpdateHeader) {
+		selectedRowKeys.forEach(key => {
+			// Check if the row with this key already exists in allSelectedRows
+			const exists = allSelectedRows.some(selectedRow => selectedRow.rowKey == key);
+	
+			if (!exists) {
+				const rowIndex = this.getRowIndexesByRowKeys([key])[0];
+				allSelectedRows.push({ 
+					rowKey: key, 
+					pageIndex: currentPageIndex, 
+					rowIndex: rowIndex,
+					rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
+            	});
+			}
+		});
+		
+		if (shouldUpdateHeader && allSelectedRows && allSelectedRows.length > 0) {
 			this.updateHeaderRowSelection(allSelectedRows[allSelectedRows.length - 1], navigateToRecord);
 		}
+
+		this.currentGridState.allSelectedRows = allSelectedRows;
 	}
 
 	updateGridCurrentStateMetaData(dataGrid: dxDataGrid) {		
@@ -489,7 +524,8 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.selectedHeaderRow = { 
 			rowKey: selectedRow.rowKey, 
 			pageIndex: selectedRow.pageIndex, 
-			rowIndex: selectedRow.rowIndex 
+			rowIndex: selectedRow.rowIndex,
+			rowData: selectedRow.rowData 
 		};
 
 		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(selectedRow.pageIndex)) {
@@ -574,7 +610,7 @@ export class GridComponent implements OnInit, OnChanges {
 		const customStore = new CustomStore({
 			"key": key,
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+				const plainObject: { [key: string]: string } = this.getProcessedLoadOptions(loadOptions);
 				if (plainObject) {
 					params.loadOptions = plainObject; 
 					params.loadOptions.take = params.loadOptions.take || "20";
@@ -588,6 +624,34 @@ export class GridComponent implements OnInit, OnChanges {
 
 		return customStore;
 	}	
+
+	getProcessedLoadOptions(loadOptions: LoadOptions): { [key: string]: string } {
+		const plainObject = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+		
+		let previousLoadOptions = this.currentGridState?.loadOptions ? this.currentGridState.loadOptions : {};
+		let updatedLoadOptions: { [key: string]: string } = {};
+		if (plainObject && previousLoadOptions && Object.keys(previousLoadOptions).length > 0) {
+			updatedLoadOptions = {
+				...plainObject,
+				sort: plainObject.sort != null ? plainObject.sort : previousLoadOptions['sort'],
+				filter: plainObject.filter != null ? plainObject.filter : previousLoadOptions['filter']
+			};
+		} else if (plainObject) {
+			updatedLoadOptions = plainObject;
+		} 
+
+		if (loadOptions.skip != null) {
+			updatedLoadOptions['skip'] = JSON.stringify(loadOptions.skip);
+		}
+		if (loadOptions.take != null) {
+			updatedLoadOptions['take'] = JSON.stringify(loadOptions.take);
+		}
+
+		if (this.currentGridState) {
+			this.currentGridState.loadOptions = updatedLoadOptions;
+		}
+		return updatedLoadOptions;
+	} 
 
 	extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
 		let map = new Map<string, string>();
@@ -636,6 +700,45 @@ export class GridComponent implements OnInit, OnChanges {
 
 		return plainObject;
 	}
+
+	refreshGridToolBarOnLoad(e: ContentReadyEvent): void {
+        if (this.currentGridState.loadOptions) {
+            // Handle both Map and object types
+            const sortParams = this.currentGridState.loadOptions instanceof Map 
+                ? this.currentGridState.loadOptions.get('sort')
+                : this.currentGridState.loadOptions['sort'];
+    
+            const filterParams = this.currentGridState.loadOptions instanceof Map
+                ? this.currentGridState.loadOptions.get('filter')
+                : this.currentGridState.loadOptions['filter'];
+    
+            // Parse sort params if they exist
+            if (sortParams) {
+                const parsedSortParams = typeof sortParams === 'string' 
+                    ? JSON.parse(sortParams)
+                    : sortParams;
+    
+                parsedSortParams.forEach(sortItem => {
+                    e.component?.columnOption(
+                        sortItem.selector,
+                        'sortOrder',
+                        sortItem.desc ? 'desc' : 'asc'
+                    );
+                });
+            }
+    
+            // Parse filter params if they exist
+            if (filterParams) {
+                const parsedFilterParams = typeof filterParams === 'string'
+                    ? JSON.parse(filterParams)
+                    : filterParams;
+                    
+                e.component?.filter(parsedFilterParams);
+            }
+    
+        }
+    }
+
 
 	getGridFooterInfoText(selectedCount) {
 		return `Currently Selected Rows: ${selectedCount} || Page {0} of {1} ({2} items)`;
