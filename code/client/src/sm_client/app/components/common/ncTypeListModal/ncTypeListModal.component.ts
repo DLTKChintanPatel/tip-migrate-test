@@ -12,6 +12,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: "tip-nc-type-list-modal",
@@ -21,7 +22,6 @@ export class NcTypeListModal implements AfterViewInit {
 
     @Input() currentNcType?: string;
     @Input() lang: any;
-    @Input() tabName: string;
     @Output() onOkClicked = new EventEmitter<NcTypeExtDTO[]>();
 
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
@@ -47,40 +47,46 @@ export class NcTypeListModal implements AfterViewInit {
     ngAfterViewInit(): void {
         this.ncTypeListGridHelper = new GridHelper(this.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeListGrid, this.ncTypeListGridHelper);
-        this.modalTitle = this.tabName === "ncIdentification" ? 
-            this.lang.SELECT_ANOTHER_NC_TYPE_TO_APPLY : this.lang.PLEASE_ENTER_NC_TYPE;
     }
 
-    showModal(modLinkFrom?: string, typeSrClass?: string): void {
-        let userData = this.angularDataService.getUser().getUserData();
+    showModal(ncTypeListParams: NcTypeListParams): void {
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.modalTitle = this.lang[ncTypeListParams.modalTitle];
+        this.getNcTypeList(ncTypeListParams).then(response => {
+            if(response) {
+                showModal('#NcTypeList');
+            }
+        });
+    }
+
+    getNcTypeList(ncTypeListParams: NcTypeListParams): Promise<boolean> {
         let request: NcTypeRequestDTO = {
-            "businessUnit": userData.businessUnit,
-            "modLinkFrom":  modLinkFrom ? modLinkFrom : "NC",
-            "typeSrClass":  typeSrClass ? typeSrClass : ""
+            "businessUnit": this.userData.businessUnit,
+            "modLinkFrom":  ncTypeListParams.modLinkFrom,
+            "typeSrClass":  ncTypeListParams.typeSrClass
         };
-        this.angularDataService.getNcTypeList(request).pipe(map(response => response.body)).subscribe(data => {
+        return firstValueFrom(this.angularDataService.getNcTypeList(request).pipe(map(response => response.body))).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                return Promise.resolve(false);
             } else if(!listNullOrEmpty(data.ncTypeList)) {
                 this.ncTypeListGridData = data.ncTypeList;
-                if(this.tabName === "ncIdentification") {
+                if(ncTypeListParams.filterCurrentNcType) {
                     for (let i = 0; i < this.ncTypeListGridData.length; i++) {
                         if (this.ncTypeListGridData[i].typeCode == this.currentNcType) {
                             this.ncTypeListGridData.splice(i, 1);
                             break;
                         }
                     }
-                } else if (this.tabName == "nonconformance" && typeSrClass === "P") {
+                } else if (ncTypeListParams.isAppliedToShopFloor) {
                     this.ncTypeListGridData = this.ncTypeListGridData.filter((type) => {
                         if (type.appliesToShopFloor == 'T') {
                             return type;
                         }
                     });
                 }
-                showModal('#NcTypeList');
-            } else if(this.tabName == "nonconformance") {
-                this.messageDialogBoxService.show("ERROR_ENCOUNTERED", MESSAGE_DIALOG_BOX.OK);
+                return Promise.resolve(true);
             }
         });
     }
@@ -88,21 +94,15 @@ export class NcTypeListModal implements AfterViewInit {
     getNcTypeListGridConfigs(container: string, gridComponent: GridComponent, gridHelper: GridHelper): TipGridConfig<NcTypeExtDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(container);
         gridConfig.columns = this.getNcTypeListGridColumns();
-        gridConfig.editing = {
-            "mode": 'row'
-        };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
-            let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
                 if (!listNullOrEmpty(this.ncTypeListGridData)) {
                     e.component.selectRowsByIndexes([0]);
                 }
-            }
         };
 
         gridConfig.onRowClick = (e) => {
@@ -157,11 +157,18 @@ export class NcTypeListModal implements AfterViewInit {
     }
 
     typeSelectOkEnabled(): boolean {
-        if(this.tabName === "nonconformance") {
-        return ((!listNullOrEmpty(this.ncTypeListGridData)) || 
-            (!listNullOrEmpty(this.ncTypeListGrid.getGridInstance().getSelectedRowsData())));
-        } else {
-            return true;
-        }
+        return (
+            (!listNullOrEmpty(this.ncTypeListGridData)) || 
+            (!listNullOrEmpty(this.ncTypeListGrid?.getGridInstance().getSelectedRowsData()))
+        );
+
     }
+}
+
+export type NcTypeListParams = {
+    modLinkFrom?: string;
+    typeSrClass?: string;
+    modalTitle?: string;
+    filterCurrentNcType?: boolean;
+    isAppliedToShopFloor?: boolean;
 }

@@ -72,7 +72,7 @@ import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/qu
 import { NcSerialCreateListDTO } from '../../common/dataservice/dto/ncSerialCreateListDTO.model';
 import { TaskPlanDataDTO } from '../../common/dataservice/dto/taskPlanDataDTO.model';
 import { NcSerialDisp } from '../../common/dataservice/domain/ncSerialDisp.model';
-import { NcTypeListModal } from '../common/ncTypeListModal/ncTypeListModal.component';
+import { NcTypeListModal, NcTypeListParams } from '../common/ncTypeListModal/ncTypeListModal.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -3393,7 +3393,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     showNcTypeListModal(): void {
         this.ncTypeListModal.loadComponent().then(element => {
-            element.showModal("NC", this.domain.isShopFloorNc ? "P" : "");
+            let ncTypeListModalParams: NcTypeListParams = {
+                "modLinkFrom": "NC",
+                "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
+                "modalTitle": "PLEASE_ENTER_NC_TYPE",
+                "filterCurrentNcType": false,
+                "isAppliedToShopFloor": this.domain.isShopFloorNc ? true : false
+            }
+            element.showModal(ncTypeListModalParams);
         });
     }
 }
