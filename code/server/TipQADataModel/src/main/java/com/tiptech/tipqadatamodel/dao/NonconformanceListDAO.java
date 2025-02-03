@@ -637,7 +637,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, finalNcListCte.getCteName(), queryAlias));
 
             if (StringUtils.isEmpty(sortSelector)) {
-                sql.append("ORDER BY " + queryAlias + ".NCSN");
+                sql.append("ORDER BY " + queryAlias + ".NCSN" + " DESC");
             } else {
                 Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
                 if (columnInfo == null) {
