@@ -950,7 +950,9 @@ public class DateUtils {
     }
 
     public Object convertDateTimeOfCustomDataSegmentToBuTime(String customDataName, Object customValue, String businessUnit) {
-        if (customDataName.contains("DATE_TIME")) {
+        if(isNull(customValue)){
+            return customValue;
+        } else if (customDataName.contains("DATE_TIME")) {
             String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
             Date customDate = this.convertToBuTimeZone((Date) customValue, buTimeZoneId);
             SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
