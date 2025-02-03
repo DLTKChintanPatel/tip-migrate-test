@@ -534,8 +534,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.tmpSelectedCriteria = e.component.getSelectedRowsData()[0];
             this.handleSelection(e.component.getSelectedRowsData());
         };
-        gridConfig.onRowClick = ( e ) => {
-        };
         gridConfig.onEditorPreparing = ( e ) => {
             let self = this;
             if (e.parentType == 'dataRow') {
@@ -846,8 +844,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         };
         gridConfig.onCellClick = ( e ) => {
             e.component.selectRowsByIndexes( [e.rowIndex ]);
-        };
-        gridConfig.onRowUpdating = (e) => {
         };
         gridConfig.onRowUpdated = ( e ) => {
             this.dataModified(e.data);
@@ -1367,8 +1363,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "pageSize": 5
         };
         gridConfig.height = 200;
-        gridConfig.onSelectionChanged = ( e ) => {
-        };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.getFaiTextArea( e );

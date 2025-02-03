@@ -17,12 +17,13 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import {getAdditionalDmWhereUsedData, getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
+import {getAdditionalDmWhereUsedData, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import $log from 'hlog';
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineDListDTO } from "src/sm_client/app/common/dataservice/dto/nclineDListDTO.model";
@@ -2446,6 +2447,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
+                    $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
                     return false;
             }
         } else {
@@ -2464,6 +2466,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
+                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -3779,9 +3782,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
                     }
-                } else {
-                    if (result && result.message) {
-                    }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
                 let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
@@ -3950,8 +3950,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         gridConfig.paging = {
             "pageSize": 10
-        };
-        gridConfig.onSelectionChanged = (e) => {
         };
         gridConfig.export = {
             "enabled": false
@@ -4157,11 +4155,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             if (dataField === 'actionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly || !this.domain.relatedNcTypeAllowsEdit)) {
                 return;
-            } else {
             }
             if (dataField === 'inspectionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly || !this.domain.relatedNcTypeAllowsEdit)) {
                 return;
-            } else {
             }
 
             if (lodash.isEqual(dataField, 'inspectionCompleteBool')) {
@@ -4204,7 +4200,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     clickedCell.data.actionCompleteBool = false;
                     this.setProcessButton();
                 }
-            } else {
             }
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -4361,6 +4356,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
+                    $log.error('isActionCompleteEditable - invalid case: ', taskCode);
                     return false;
             }
         } else {
@@ -5165,8 +5161,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.setData(e.data);
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-        };
         gridConfig.export = {
             "enabled": false
         };
@@ -5676,10 +5670,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-        };
-        gridConfig.onSelectionChanged = (e) => {
-        };
-        gridConfig.onRowClick = (e) => {
         };
         gridConfig.onKeyDown = (e) => {
             switch (e.event.key) {

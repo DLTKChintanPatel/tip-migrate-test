@@ -156,9 +156,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                                 this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                             }
                         }
-                    } else {
-                        if ( result && result.message ) {
-                        }
                     }
 
                     this.initUISortingOptions();

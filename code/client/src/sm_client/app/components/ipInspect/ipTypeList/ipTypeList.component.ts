@@ -72,8 +72,6 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
                 e.component.selectRowsByIndexes( [0] );
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-        };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.navigateToIdentificationTab( e.data );

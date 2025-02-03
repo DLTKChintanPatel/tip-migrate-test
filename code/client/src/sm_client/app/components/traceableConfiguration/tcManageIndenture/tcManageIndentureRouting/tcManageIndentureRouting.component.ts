@@ -71,10 +71,6 @@ export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonC
             "mode": 'row'
         };
         gridConfig.height = 580;
-        gridConfig.onContentReady = ( e ) => {
-        };
-        gridConfig.onRowClick = ( e ) => {
-        };
         return gridConfig;
     }
 }

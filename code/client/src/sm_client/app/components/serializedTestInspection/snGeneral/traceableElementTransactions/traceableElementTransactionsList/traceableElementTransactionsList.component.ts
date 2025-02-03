@@ -81,7 +81,6 @@ export class TraceableElementTransactionsList extends BaseComponentController im
             };
             this.traceableElementTransactionsListService.getTransactionsHistory( params )
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {

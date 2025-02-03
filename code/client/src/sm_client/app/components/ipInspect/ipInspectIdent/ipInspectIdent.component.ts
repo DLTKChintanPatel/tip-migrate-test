@@ -200,9 +200,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.cancelIpIdent();
         });
 
-        this.subscribeToEventQueueService(this.domain, "IP_FOCUS", (event) => {
-        });
-
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "SAVE_CONFIGURATION", (event) => {
             this.saveConfiguration();
         });
@@ -389,13 +386,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                             if (uiLayoutObj.adminDrawerView) {
                                 this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                             }
-                        }
-                        // else {
-                        //     this.defaultUiFields();
-                        // }
-                    } else {
-                        // this.defaultUiFields();
-                        if ( result && result.message ) {
                         }
                     }
 
@@ -1463,8 +1453,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
                     }
                 } else {
-                    if ( result && result.message ) {
-                    }
                     //need to create ui layout for create
                     adminDrawerView = this.ipIdentService.defaultUiFieldsAdmin(this.ipTypeParamsDomain);
                     criticalView = this.ipIdentService.defaultUiFieldsCrit(this.isInitiating, this.domain, this.isSerialized);
@@ -1849,14 +1837,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-        };
-        gridConfig.onRowRemoved = ( e ) => {
-        };
-
-        gridConfig.onRowClick = ( e ) => {
-        };
-
         return gridConfig;
     }
 
@@ -1933,14 +1913,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-        };
-        gridConfig.onRowRemoved = ( e ) => {
-        };
-
-        gridConfig.onRowClick = ( e ) => {
-        };
-
         return gridConfig;
     }
 

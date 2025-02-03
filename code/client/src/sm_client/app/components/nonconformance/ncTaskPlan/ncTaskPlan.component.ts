@@ -12,6 +12,7 @@ import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipA
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
+import $log from 'hlog';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import lodash from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
@@ -468,7 +469,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     if (hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '2') {
                     } else if ((!hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '1' && this.ncRecord.ncStatus == 'WCL') || (!hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '0')) {
                         if (this.selectTask && clickedRow && clickedRow.skillLevel) { //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during initial page load (constructor).
-                            // $log.info('user does not have appropriate skill level', [clickedRow.skillLevel, this.skillLevels]);
                             this.warningMessage = `This ${clickedRow.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
@@ -667,6 +667,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 case 'b':
                     return true;
                 default:
+                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -683,6 +684,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 case 'b':
                     return true;
                 default:
+                    $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {

@@ -2882,8 +2882,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 e.component.selectRowsByIndexes( [0] );
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-        };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.ncTypeSelectClickOk();
@@ -4084,8 +4082,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.traceHistoryAttachSettings.attachmentGrp = this.selectTraceHistRow.attachmentGrp;
                 this.getTcHistoryMemoText(this.selectTraceHistRow);
             }
-        };
-        gridConfig.onRowClick = ( e ) => {
         };
         return gridConfig;
     }

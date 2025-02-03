@@ -1191,9 +1191,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
                     }
-                } else {
-                    if (result && result.message) {
-                    }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.standardView, this.NCDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
@@ -1361,11 +1358,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         };
         gridConfig.paging = {
             "pageSize": 10
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
         };
         gridConfig.export = {
             "enabled": false
@@ -1746,8 +1738,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
-        };
-        gridConfig.onSelectionChanged = (e) => {
         };
         gridConfig.export = {
             "enabled": false

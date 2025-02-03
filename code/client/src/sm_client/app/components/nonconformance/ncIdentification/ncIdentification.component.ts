@@ -2584,9 +2584,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
                     }
-                } else {
-                    if (result && result.message) {
-                    }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues();
                 let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
@@ -5230,14 +5227,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 e.component.selectRowsByIndexes([index]);
             }
         };
-        gridConfig.onRowClick = (e) => {
-        };
-        gridConfig.onInitNewRow = (e) => {
-        };
         gridConfig.onRowInserted = (e) => {
             e.component.selectRows([ e.key ], true);
-        };
-        gridConfig.onRowUpdating = (e) => {
         };
         gridConfig.onRowValidating = (e) => {
             if (e.brokenRules.length > 0) {
@@ -5308,8 +5299,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     return snElement.transactSn;
                 }) : [];
             }
-        };
-        gridConfig.onRowClick = (e) => {
         };
 
         gridConfig.onContentReady = (e) => {
@@ -6243,9 +6232,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             this.selectReceiverRowFromList(e);
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            //On grid data update this event is getting fired with null selected data
         };
         gridConfig.onRowRemoved = (e) => {
             this.saveReceiversData();

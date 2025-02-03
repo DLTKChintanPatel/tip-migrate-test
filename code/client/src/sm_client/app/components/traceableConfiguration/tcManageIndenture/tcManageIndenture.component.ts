@@ -262,8 +262,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig.onRowClick = (e: RowClickEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
-        };
         gridConfig.onRowPrepared = (e: RowPreparedEvent<ExtendedTcIndentureGrid, ExtendedTcIndentureGrid>) => {
             if (e.rowType == 'data') {
                 if (e.data.ncnumber) {

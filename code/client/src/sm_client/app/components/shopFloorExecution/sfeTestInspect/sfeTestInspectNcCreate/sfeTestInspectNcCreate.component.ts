@@ -157,10 +157,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 e.component.selectAll();
             }
         };
-        gridConfig['onRowRemoving'] = (e) => {
-        };
-        gridConfig['onInitNewRow'] = (e) => {
-        };
 
         gridConfig['onInitialized'] = (e) => {
             e.component.selectAll();
@@ -224,8 +220,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
-        };
-        gridConfig['onSelectionChanged'] = (e) => {
         };
         gridConfig['onRowClick'] = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {

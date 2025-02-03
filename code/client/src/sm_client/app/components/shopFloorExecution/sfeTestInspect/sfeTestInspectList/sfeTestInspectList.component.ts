@@ -112,9 +112,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     activate() {
         super.activate();
-        this.getGridAndData()
-            .then(hasMoreThanOne => {
-            });
+        this.getGridAndData();
     }
 
     getListGridConfig(): TipGridConfig<any> {
@@ -127,10 +125,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         };
         gridConfig['paging'] = {
             "pageSize": 10
-        };
-        gridConfig['onSelectionChanged'] = (e) => {
-        };
-        gridConfig['onRowClick'] = (e) => {
         };
         return gridConfig;
     }

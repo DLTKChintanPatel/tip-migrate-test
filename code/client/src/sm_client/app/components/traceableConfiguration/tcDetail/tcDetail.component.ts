@@ -1408,9 +1408,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.tcDetailService.rowUpdating(e, this);
         };
 
-        gridConfig.onRowClick = ( e ) =>{
-        };
-
         gridConfig.onRowUpdated = ( e: RowUpdatedEvent<TcLowerLevel, number> ) => {
             let rowdata: any = {};
             this.tcLowerLevelGrid.getGridInstance().byKey( e.key ).then( result => {
@@ -3298,8 +3295,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "caption":   this.lang.OPERATION_CODE_DESC
             }
             ],
-            "onContentReady": (e) => {
-            },
             "masterDetail": {
                 "enabled":  true,
                 "template": function (container, options) {
@@ -3322,8 +3317,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             "columnAutoWidth": true,
                             "onRowClick":      (info) => {
                                 info.jQueryEvent.stopPropagation();
-                            },
-                            "onInitialized": (e) => {
                             },
                             "columns": [ {
                                 "alignment": 'center',
@@ -5041,9 +5034,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.domain.uiLayout = result;
                         if (uiLayoutObj) {
                             this.processUILayoutString(uiLayoutObj);
-                        }
-                    } else {
-                        if (result && result.message) {
                         }
                     }
                 });
