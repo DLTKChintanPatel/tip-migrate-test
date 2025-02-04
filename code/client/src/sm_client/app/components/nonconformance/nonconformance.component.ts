@@ -68,6 +68,7 @@ import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/qu
 import { NcSerialCreateListDTO } from '../../common/dataservice/dto/ncSerialCreateListDTO.model';
 import { TaskPlanDataDTO } from '../../common/dataservice/dto/taskPlanDataDTO.model';
 import { NcSerialDisp } from '../../common/dataservice/domain/ncSerialDisp.model';
+import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -388,10 +389,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     checkMultipleRecordsWithSameSupplierSelected(): boolean {
-        return this.domain.allSelectedListRows.length >= 1 &&
-            !this.domain.allSelectedListRows.some(record =>
-                record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
-                || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+        return allSelectedListRows.length >= 1 &&
+            !allSelectedListRows.some(record =>
+                record.ncSupplier != allSelectedListRows[0].ncSupplier
+                || record.siteCode != allSelectedListRows[0].siteCode);
     }
 
     useSupplierEmailChanged(): void {
@@ -500,7 +502,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         let ncsnList = [];
         if (this.processReport.reportOption == "selectedNc") {
-            let selectedRows = this.domain.allSelectedListRows;
+            let selectedRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
             ncsnList = selectedRows.map(item => item.ncsn);
         } else if (this.processReport.reportOption == "allNcInCq") {
             ncsnList = this.domain.ncResults.map(item => item.ncsn);
@@ -567,7 +569,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 params.ncsnList.push(this.domain.headerInfo.ncsn);
             }
         } else if (this.processReport.reportOption == "selectedNc") {
-            let selectedRows = this.domain.allSelectedListRows;
+            let selectedRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
             params.ncsnList = selectedRows.map(item => item.ncsn);
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.ncsn = this.domain.headerInfo.ncsn;
@@ -646,18 +648,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     filterReportSetup(): void {
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
         let selectedNcType = [];
         if (this.processReport.reportOption == "selectedCurNc") {
             selectedNcType.push(this.domain.ncData.ncType);
         } else if (this.processReport.reportOption == "selectedNc") {
-            selectedNcType = this.domain.allSelectedListRows.map(item => item.ncType);
+            selectedNcType = allSelectedListRows.map(item => item.ncType);
         } else {
             selectedNcType = this.domain.ncResults.map(item => item.ncType);
         }
 
         this.filterNcTypeProccessReportListBystatus = this.domain.ncProcessTypeList;
-        for (let i = 0; i < this.domain.allSelectedListRows.length; i++) {
-            this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+        for (let i = 0; i < allSelectedListRows.length; i++) {
+            this.checkNcReportStyleAvailableAtStatus(allSelectedListRows[i].ncStatus);
         }
 
         let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
@@ -691,9 +694,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     getVendorContactAndSend(): void {
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
         let params: VendorContactInfoRequestDTO = {
-            "supplier":     this.domain.allSelectedListRows[0].ncSupplier,
-            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
+            "supplier":     allSelectedListRows[0].ncSupplier,
+            "siteCode":     allSelectedListRows[0].siteCode,
             "contactType":  this.ncProcessReport.massEmailSelection,
             "businessUnit": this.userData.businessUnit
         };
